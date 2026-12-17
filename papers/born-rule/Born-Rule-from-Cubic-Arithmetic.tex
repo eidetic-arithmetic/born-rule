@@ -385,7 +385,7 @@ Neither $\sigma(x)^2$ nor $|\tau(x)|^2$ admits an exact phase-quadrature pair on
 \begin{proof}
 For $\sigma^2$, $\sigma(x+y)^2 = \sigma(x-y)^2 \iff 4\sigma(x)\sigma(y) = 0$, impossible by Lemma~\ref{lem:descent}. For $|\tau|^2$, $|\tau(x+y)|^2 = |\tau(x-y)|^2 \iff \operatorname{Re}(\overline{\tau(x)}\tau(y)) = 0$. Expanding $\operatorname{Re}(\overline{\tau(x)}\tau(y))$ in the basis $(1, \theta, \theta^2)$ yields a rational linear combination $c_0 + c_1 \theta + c_2 \theta^2 = 0$, so $c_0 = c_1 = c_2 = 0$ by Lemma~\ref{lem:descent}. In matrix form this is $M(x)\,y = 0$ where
 \[
-  M(x) = \begin{pmatrix} 2x_0 & -x_2 & -x_1 \\ -x_1 & -x_0 & 2x_2 \\ -x_2 & 2x_1 & -x_0 \end{pmatrix},
+  M(x) = \begin{pmatrix} 2x_0 & -2x_2 & -2x_1 \\ -x_1 & -x_0 & 4x_2 \\ -x_2 & 2x_1 & -x_0 \end{pmatrix},
   \qquad \det M(x) = 2\bigl(x_0^3 + 2x_1^3 + 4x_2^3 - 6x_0 x_1 x_2\bigr) = 2N(x) \neq 0,
 \]
 forcing $y = 0$, a contradiction.
