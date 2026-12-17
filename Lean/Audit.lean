@@ -1,0 +1,32 @@
+import BornRuleFromArithmetic
+import BornRuleSupplement
+-- Section 2
+#print axioms BornRuleFromArithmetic.real_splitting_sign_obstruction
+#print axioms BornRuleFromArithmetic.real_splitting_not_nonneg
+#print axioms BornRuleFromArithmetic.cubicNorm_factorization
+#print axioms BornRuleFromArithmetic.cubicNorm_nonneg
+#print axioms BornRuleFromArithmetic.cubicNorm_qToR_eq_zero
+#print axioms BornRuleFromArithmetic.σ_ne_zero_of_ne_zero
+#print axioms BornRuleFromArithmetic.τ_normSq_pos_of_ne_zero
+-- Section 3
+#print axioms BornRuleFromArithmetic.balancedScore_expansion
+#print axioms BornRuleFromArithmetic.splitter_normSq_values
+#print axioms BornRuleFromArithmetic.splitter_normSq_sum
+#print axioms BornRuleFromArithmetic.splitter_cross_sum
+#print axioms BornRuleFromArithmetic.splitter_conserves_balancedScore
+#print axioms BornRuleFromArithmetic.splitter_left_inverse
+-- Section 4
+#print axioms BornRuleFromArithmetic.stationary_metric_ray
+#print axioms BornRuleFromArithmetic.Hstar_quadForm
+#print axioms BornRuleFromArithmetic.Hstar_stationary
+-- Section 5
+#print axioms BornRuleFromArithmetic.isRatGram_normSq_sub_rankOne
+#print axioms BornRuleFromArithmetic.isRatPosDef_dominates_gram
+#print axioms BornRuleFromArithmetic.twoStep_det
+#print axioms BornRuleFromArithmetic.twoStep_gram_posDef
+-- Section 6
+#print axioms BornRuleFromArithmetic.born_rule_uniqueness
+#print axioms BornRuleFromArithmetic.bornRule_isValid
+#print axioms BornRuleFromArithmetic.realEmbeddingRule_countermodel
+#print axioms BornRuleFromArithmetic.realEmbeddingRule_axioms
+#print axioms BornRuleFromArithmetic.realEmbeddingRule_not_law

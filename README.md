@@ -1,0 +1,61 @@
+# The Born rule from cubic arithmetic
+
+A paper and Lean formalization on a uniqueness theorem for the Born rule, with amplitudes in the cubic field $\mathbb Q(\sqrt[3]{2})$.
+
+Jason Gray.
+
+[Read the paper (PDF)](papers/born-rule/Born-Rule-from-Cubic-Arithmetic.pdf) · [LaTeX source](papers/born-rule/Born-Rule-from-Cubic-Arithmetic.tex) · [Proof audit](papers/born-rule/PROOF-AUDIT.md)
+
+## The result
+
+Let $K=\mathbb Q(\sqrt[3]{2})$, written as $\mathbb Q^3$ in the basis $1,\sqrt[3]{2},\sqrt[3]{4}$. It has one real embedding $\sigma$ and one pair of complex embeddings $\tau,\bar\tau$, and its norm is $N(x)=\sigma(x)\,|\tau(x)|^2$. A probability law assigns to each finite list $x=(x_1,\dots,x_h)$ in $K$, not all zero, probabilities $P(x)_1,\dots,P(x)_h$ with sum 1. Two conditions are imposed.
+
+- **Gram-block invariance.** The total probability of a block of entries depends only on the rational matrix $\sum x_ix_i^t$ of the block and the same matrix of the whole list.
+- **Splitter invariance.** Replacing some entries $x_i$ by the pairs $(ux_i,vx_i)$, for the fixed integers $u=2+2\sqrt[3]{2}+\sqrt[3]{4}$ and $v=3+2\sqrt[3]{2}+2\sqrt[3]{4}$ of $K$, splits the probability of $x_i$ between the two new entries and leaves the others unchanged.
+
+**Theorem.** The only such law is the Born rule, $P(x)_i=|\tau(x_i)|^2/\sum_j|\tau(x_j)|^2$.
+
+The splitter satisfies $|\tau(u)|^2+|\tau(v)|^2=1$. The main step is that the corresponding equation $U^tHU+V^tHV=H$, with integer matrices $U$ and $V$, has exactly one ray of positive semidefinite solutions, spanned by the form $|\tau(x)|^2$. Splitter invariance cannot be dropped: the rule $\sigma(x_i)^2/\sum_j\sigma(x_j)^2$ satisfies the first condition.
+
+Continuity and phase invariance are not assumed.
+
+## Main formal statements
+
+| Paper | Lean declarations |
+| --- | --- |
+| Theorem 4.1 — the stationary ray | `stationary_metric_ray` |
+| Theorem 6.3 — uniqueness | `born_rule_uniqueness` |
+| Theorem 6.4 — existence | `bornRule_isValid` |
+| Theorem 6.5 — the rule that satisfies only the first condition | `realEmbeddingRule_axioms`, `realEmbeddingRule_countermodel`, `realEmbeddingRule_not_law` |
+
+Every numbered theorem and lemma is formalized, in Lean 4.36.0 with Mathlib v4.36.0. The [axiom audit](Lean/AXIOM-AUDIT.txt) covers 25 declarations, which depend only on propositional extensionality, classical choice, and quotient soundness. The [proof audit](papers/born-rule/PROOF-AUDIT.md) gives the Lean name of each claim and the one remark that is not formalized.
+
+## Reproduce
+
+Install [elan](https://github.com/leanprover/elan). From the repository root, the following checks file integrity, builds the library, and compares the axiom dependencies with the recorded audit.
+
+```sh
+bash scripts/verify.sh
+```
+
+The script prints the directory that holds its logs. Set `VERIFY_LOG_DIR` to choose it. To skip Lean and run only the integrity check, use `bash scripts/verify.sh --checks-only`.
+
+For the Lean build alone:
+
+```sh
+cd Lean
+lake exe cache get
+lake build
+lake env lean Audit.lean
+```
+
+To build the manuscript:
+
+```sh
+cd papers/born-rule
+latexmk -pdf -halt-on-error Born-Rule-from-Cubic-Arithmetic.tex
+```
+
+## License
+
+The Lean formalization and code are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
