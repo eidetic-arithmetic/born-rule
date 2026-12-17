@@ -22,7 +22,14 @@ Numbers refer to the compiled paper. Lean names are in the namespace `BornRuleFr
 | Theorem 6.3 | [L] | `born_rule_uniqueness` |
 | Theorem 6.4 | [L] | `bornRule_isValid` |
 | Theorem 6.5 | [L] | `realEmbeddingRule_axioms`*, `realEmbeddingRule_countermodel`, `realEmbeddingRule_not_law`* |
+| Lemma 7.1 | [L] | `balancedScore_quadratic_homogeneity_and_parallelogram` |
+| Theorem 7.2 | [L] | `no_exact_rational_phase_quadrature` |
+| Theorem 7.3 | [L] | `balanced_approx_quadrature_separates_tau_from_sigma` |
+| Theorem 7.4 | [L] | `any_nonrational_splitter_stationary_dichotomy`, `born_ray_of_any_nonrational_splitter_and_quadrature` |
+| Lemma 7.5 | [L] | `twoStep_any_nonrational_det_ne_zero`, `twoStep_any_nonrational_gram_posDef` |
+| Theorem 7.6 | [L] | `born_or_real_dichotomy_of_any_nonrational_splitter`, `born_rule_uniqueness_existential` |
 | Remark 6.2, Gram-block invariance as orthogonal mixing (not used in any proof) | [W] | |
+| Section 7 structural remark on $p$-adic sharpness $w_{p,\alpha}(x) = |\tau(x)|^2 |N(x)|_p^\alpha$ | [W] | |
 
 ## Differences in form
 

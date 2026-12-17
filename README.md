@@ -15,7 +15,7 @@ Let $K=\mathbb Q(\sqrt[3]{2})$, written as $\mathbb Q^3$ in the basis $1,\sqrt[3
 
 **Theorem.** The only such law is the Born rule, $P(x)_i=|\tau(x_i)|^2/\sum_j|\tau(x_j)|^2$.
 
-The splitter satisfies $|\tau(u)|^2+|\tau(v)|^2=1$. The main step is that the corresponding equation $U^tHU+V^tHV=H$, with integer matrices $U$ and $V$, has exactly one ray of positive semidefinite solutions, spanned by the form $|\tau(x)|^2$. Splitter invariance cannot be dropped: the rule $\sigma(x_i)^2/\sum_j\sigma(x_j)^2$ satisfies the first condition.
+The splitter satisfies $|\tau(u)|^2+|\tau(v)|^2=1$. The main step is that the corresponding equation $U^tHU+V^tHV=H$, with integer matrices $U$ and $V$, has exactly one ray of positive semidefinite solutions, spanned by the form $|\tau(x)|^2$. Splitter invariance cannot be dropped: the rule $\sigma(x_i)^2/\sum_j\sigma(x_j)^2$ satisfies the first condition. Moreover, fixing $(U,V)$ is not necessary: invariance under *any* nonrational algebraic binary splitter in $K$ forces $P$ globally to be either $\sigma^2$ or $|\tau|^2$, and operational balanced approximate phase quadrature on $\mathbb Q^3$ selects the Born rule uniquely.
 
 Continuity and phase invariance are not assumed.
 
@@ -27,8 +27,11 @@ Continuity and phase invariance are not assumed.
 | Theorem 6.3 — uniqueness | `born_rule_uniqueness` |
 | Theorem 6.4 — existence | `bornRule_isValid` |
 | Theorem 6.5 — the rule that satisfies only the first condition | `realEmbeddingRule_axioms`, `realEmbeddingRule_countermodel`, `realEmbeddingRule_not_law` |
+| Theorem 7.3 — balanced approximate phase quadrature on $\mathbb Q^3$ | `balanced_approx_quadrature_separates_tau_from_sigma` |
+| Theorem 7.4 — existential nonrational splitter ray dichotomy | `any_nonrational_splitter_stationary_dichotomy`, `born_ray_of_any_nonrational_splitter_and_quadrature` |
+| Theorem 7.6 — existential-splitter Born rule uniqueness | `born_or_real_dichotomy_of_any_nonrational_splitter`, `born_rule_uniqueness_existential` |
 
-Every numbered theorem and lemma is formalized, in Lean 4.36.0 with Mathlib v4.36.0. The [axiom audit](Lean/AXIOM-AUDIT.txt) covers 25 declarations, which depend only on propositional extensionality, classical choice, and quotient soundness. The [proof audit](papers/born-rule/PROOF-AUDIT.md) gives the Lean name of each claim and the one remark that is not formalized.
+Every numbered theorem and lemma is formalized, in Lean 4.36.0 with Mathlib v4.36.0. The [axiom audit](Lean/AXIOM-AUDIT.txt) covers 34 declarations, which depend only on propositional extensionality, classical choice, and quotient soundness. The [proof audit](papers/born-rule/PROOF-AUDIT.md) gives the Lean name of each claim and the two remarks that are not formalized.
 
 ## Reproduce
 

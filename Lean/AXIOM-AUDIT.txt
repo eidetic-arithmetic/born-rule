@@ -23,3 +23,22 @@
 'BornRuleFromArithmetic.realEmbeddingRule_countermodel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BornRuleFromArithmetic.realEmbeddingRule_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BornRuleFromArithmetic.realEmbeddingRule_not_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BornRuleFromArithmetic.balancedScore_quadratic_homogeneity_and_parallelogram' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BornRuleFromArithmetic.no_exact_rational_phase_quadrature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BornRuleFromArithmetic.balanced_approx_quadrature_separates_tau_from_sigma' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BornRuleFromArithmetic.any_nonrational_splitter_stationary_dichotomy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BornRuleFromArithmetic.born_ray_of_any_nonrational_splitter_and_quadrature' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BornRuleFromArithmetic.twoStep_any_nonrational_det_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BornRuleFromArithmetic.twoStep_any_nonrational_gram_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BornRuleFromArithmetic.born_or_real_dichotomy_of_any_nonrational_splitter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'BornRuleFromArithmetic.born_rule_uniqueness_existential' depends on axioms: [propext, Classical.choice, Quot.sound]

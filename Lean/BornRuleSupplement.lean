@@ -112,7 +112,7 @@ theorem realEmbeddingRule_not_law :
   let x : Fin 2 → (Fin 3 → ℚ) := ![![1, 0, 0], ![1, 1, 0]]
   have hx : ∃ i, x i ≠ 0 := ⟨0, fun h => by simpa [x] using congrFun h 0⟩
   have h := (hP x hx 1).symm.trans (born_rule_uniqueness P x hx 1)
-  rw [realEmbeddingRule, Fin.sum_univ_two, Fin.sum_univ_two] at h
-  exact realEmbeddingRule_countermodel h
+  exact realEmbeddingRule_countermodel
+    (by simpa [x, realEmbeddingRule_isPreSplitterLaw, bornRule_isValid, realEmbeddingRule] using h)
 
 end BornRuleFromArithmetic
