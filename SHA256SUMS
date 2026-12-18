@@ -10,7 +10,7 @@ a495bae9d4818ccd8830e4dc7576dc305b64fcc85bce6558e1ee677bd884b595  ./Lean/BornRul
 2c3fb66435e714083d74c02d7056870527cda350b0f7808bfbeb324ca26a290c  ./Lean/lake-manifest.json
 f8e8711649810ec15cd3c2dbc957db346d3ebf8cdbb081923024bc147aed636b  ./Lean/lakefile.toml
 582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a  ./Lean/lean-toolchain
-26caaea947a5b4107f1c7ff184489ec5a753e492dd6e294e2a1e68ad0191414d  ./README.md
+6909fbbc2d4644f3169aa205346eed25c0eb538d0c5cbe697f5845d3d434f237  ./README.md
 66483247725205e64cbc042a771e132f80a6745a42781b6ca01d3ac85fad9252  ./papers/born-rule/Born-Rule-from-Cubic-Arithmetic.pdf
 b5024353bea7d15aa603c4d28fabdf00d8270e37f809ecb429bcff5c2f3b7184  ./papers/born-rule/Born-Rule-from-Cubic-Arithmetic.tex
 2dc280892cd9d655ddc89fe4ac6fe82c399d17880215d1ba167d051ffd48f805  ./papers/born-rule/PROOF-AUDIT.md

@@ -61,7 +61,7 @@ latexmk -pdf -halt-on-error Born-Rule-from-Cubic-Arithmetic.tex
 
 ## Physics work in progress
 
-The folder [work-in-progress](work-in-progress/) holds unfinished physics drafts: random Ising systems, PPT entanglement, quantum dynamics, and papers 23 and 25 of the Math repository. They are separate from this paper, are not part of its Lean, and have not been verified.
+The folder [work-in-progress](work-in-progress/) holds unfinished physics drafts: random Ising systems, PPT entanglement, quantum dynamics, and paper 23 of the Math repository. They are separate from this paper, are not part of its Lean, and have not been verified.
 
 ## License
 

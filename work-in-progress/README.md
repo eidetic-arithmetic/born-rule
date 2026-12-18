@@ -13,6 +13,5 @@ Jason Gray.
 | [undecidable-quantum-dynamics](undecidable-quantum-dynamics/) | Positive matrix dynamics versus finite quantum dynamics |
 | [ppt-entanglement-notes](ppt-entanglement-notes/) | Notes on how long and how wide PPT entanglement can be |
 | [quantum-gravity-from-finite-capacity](quantum-gravity-from-finite-capacity/) | Paper 23 of the Math repository, with its Lean |
-| [spacetime-from-communication-constraints](spacetime-from-communication-constraints/) | Paper 25 of the Math repository, with its Lean |
 
 `SHA256SUMS` in this folder lists every file here.
