@@ -1,0 +1,953 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\rr}{\mathcal R}
+\title{Fusion at all scales of normalized critical Gaussian multiplicative chaos\\
+\large Sharp densities for arbitrary finite sample configurations}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give uniform two-sided bounds on the
+joint density of any fixed number of
+independent samples from a normalized critical
+Gaussian exponential measure, averaged over
+the field. They require only a bounded
+remainder in the logarithmic covariance
+on a cube of arbitrary dimension. Every
+nested cluster contributes an inverse
+three-halves power of its logarithmic
+separation, with a second explicit factor
+near the cutoff. We retain all simultaneous
+collisions and obtain the bounds also
+for every subsequential limit. An adaptive
+grid protects the sampled points on every
+scale. Gaussian comparison then leaves
+only a finite tree of occupied cells with
+a centered walk on each branch.
+\end{abstract}
+
+\section{The density}
+
+Let $Q=[0,1]^d$, $d\ge1$ an integer, with
+sup norm distances. For any $t\ge0$ let
+$X_t(x)$ be a jointly measurable centered
+real Gaussian field with covariance $C_t$.
+The sole assumption for our estimates is
+\begin{equation}\label{assume}
+  \left|C_t(x,y)-\log\frac1{|x-y|\vee e^{-t}}\right|\le B
+                        \qquad(x,y\in Q)
+\end{equation}
+for a fixed finite $B$. The probability
+measure is
+\[
+   P_t(\dd x)=\frac{M_t(\dd x)}{M_t(Q)},\qquad
+   M_t(\dd x)=
+       e^{\gamma X_t(x)-\gamma^2 C_t(x,x)/2}\,\dd x,\qquad
+                          \gamma=\sqrt{2d}.
+\]
+The fields can live on different probability
+spaces. No convergence of a particular
+regularization is required. The same results
+up to constants hold for base measures
+with densities bounded above and below by
+positive constants, or for omission of
+the diagonal subtraction, by \eqref{assume}
+and normalization.
+
+For $k$ labels at locations $x_1,\ldots,x_k$
+and each $A\subseteq\{1,\ldots,k\}$ of
+size at least two define
+\[
+ \begin{gathered}
+ r_A=e^{-t}\vee\max_{i,j\in A}|x_i-x_j|,
+ \qquad
+ R_A=e^{-t}\vee\min_{i\in A,\ j\notin A}|x_i-x_j|,\\
+     u_A=\log^+(R_A/r_A),\qquad v_A=t+\log r_A .
+ \end{gathered}
+\]
+Use $R_A=1$ for the whole set. The quantity
+$u_A$ is the length in log scale over which
+the group is smaller than its separation
+from the other labels. The remaining
+distance in log scale to the cutoff is
+$v_A\ge0$. Write $a\asymp b$ for two-sided
+bounds by positive constants depending
+only on $d,k,B$ unless otherwise specified.
+
+\begin{theorem}\label{main}
+The averaged law $\E P_t^{\otimes k}$ has
+Lebesgue density satisfying
+\begin{equation}\label{finite}
+ p_{k,t}(x_1,\ldots,x_k)
+   \ \asymp\
+    \prod_{A:\,|A|\ge2}
+          \frac{\exp(d(|A|-1)u_A)}{(1+u_A)^{3/2}}
+                      \sqrt{1+\frac{u_A}{1+v_A}} .
+\end{equation}
+The bounds are uniform in $t$ and in the
+configuration. Only subsets forming a
+nested or disjoint family can have a
+nontrivial factor.
+\end{theorem}
+
+For example when all $k\ge2$ points are in
+a single cube of side $e^{-t}$ the density
+has order $e^{d(k-1)t}/(1+t)$. The averaged
+probability that all samples have diameter
+at most $e^{-t}$ is therefore of order
+$(1+t)^{-1}$ for \emph{every} such $k$.
+At separations much larger than the cutoff
+the last square root is essential whenever
+$1+v_A$ is small relative to $u_A$.
+
+\begin{corollary}\label{limit}
+For every subsequential limit in law $P$
+of $P_t$ as $t\to\infty$, $P$ is almost
+surely atomless and
+\begin{equation}\label{infinite}
+   \frac{\dd\,\E P^{\otimes k}}{\dd x_1\cdots\dd x_k}
+   \ \asymp\
+     \prod_{A:\,|A|\ge2}
+          \frac{\exp(d(|A|-1)u_A)}{(1+u_A)^{3/2}}
+\end{equation}
+at distinct points, now setting the spatial
+cutoff to zero in $r_A,R_A$.
+\end{corollary}
+
+Thus the conclusion applies, in particular,
+whenever a standard critical chaos limit
+is known after deterministic renormalization
+of $M_t$. It gives bounds for the normalized
+random measure, without needing finite mean
+for the unnormalized limiting total mass.
+
+\begin{proof}[Proof of the corollary from Theorem~\ref{main}]
+Test the averaged laws off the diagonals
+with continuous functions on compact
+subsets there. Weak convergence in law
+of the probabilities gives convergence
+of their averaged products. On each such
+compact the displayed weights converge
+uniformly. For $k=2$, polar shells in the
+sup norm give the bound
+\[
+  \E P_t^{\otimes2}\{|x-y|<e^{-s}\}
+     \le C\left(\frac1{1+t}
+          +\int_s^t\frac{\sqrt{1+t}}
+                    {(1+u)^{3/2}\sqrt{1+t-u}}\,\dd u\right)
+       \le \frac C{\sqrt{1+s}}
+                             \quad (0\le s\le t).
+\]
+Split the integral at $t/2$. Thus the
+limiting pair law has no diagonal mass.
+This gives atomlessness and removes all
+diagonals for larger $k$ as well.
+\end{proof}
+
+The proof is self-contained apart from
+standard facts on Gaussian vectors,
+Brownian motion and Gaussian process
+regularity. The parent-time law of
+\texttt{genealogy.tex} suggested the
+incoming edge powers, but the argument
+here does not use the thermal model.
+
+\section{Gaussian comparison around specified points}
+
+\subsection{Two comparison tools}
+
+Abbreviate the field by $X$, its covariance
+by $C$ and its exponential measure by $M$.
+The Gaussian translation identity gives
+\begin{equation}\label{insert}
+ p_k(\mathbf x)=
+   \exp\left(\gamma^2\sum_{i<j} C(x_i,x_j)\right)
+     \E\left[\left(\int_Q
+           e^{\gamma^2\sum_i C(x_i,z)} M(\dd z)
+                                     \right)^{-k}\right].
+\end{equation}
+This specifies a density version. In using
+this formula we can change any insertion
+covariances in the displayed deterministic
+weights by a bounded amount at bounded
+multiplicative cost.
+
+We will also use the following form of
+Gaussian convexity comparison. For finite
+base measures $\lambda$ with positive total
+mass, use centered exponentials as in $M$,
+with the diagonal subtraction, and integrate
+against $\lambda$. For two fields of bounded
+covariance with $C_1\le C_2+B'$ pointwise,
+the mean of the power $-k$ of the integral
+for the first field is at most $C'$ times
+that for the second field. For powers
+$0<q<1$ the inequality reverses up to a
+constant. Indeed add one independent
+Gaussian of variance $B'\ge0$ constant
+over the second field. This changes power
+moments by fixed factors. Now ordinary
+Kahane comparison follows by interpolation
+of the two covariances. For a finite
+weighted sum $Z=\sum Z_i$ of the exponentials,
+the derivative of $\E F(Z)$ from the first
+to the second is
+\[
+    \frac{\gamma^2}{2}
+          \sum_{i,j} (C_2-C_1)_{ij}
+                    \E[Z_i Z_j F''(Z)]
+\]
+after the addition, with the diagonal
+derivative canceled by centering.
+This proves the assertions by convexity
+and concavity. Both \eqref{insert} and
+the comparisons apply to integrals by
+independent random quadrature, sampling
+from the normalized base measure. Indeed
+the strong law applies conditionally, and
+at each fixed cutoff positive and negative
+moments of the quadrature to any fixed
+order are bounded uniformly in sample
+count by Jensen and bounded point variances.
+The same argument permits the finite
+Gaussian change of mean in \eqref{insert}
+with factors at fixed inserted points.
+
+\subsection{A protected grid}
+
+Fix an integer $b\ge8$ large enough that
+$N=b^d>k$. Use the $b$-adic cubes with an
+unambiguous boundary convention. The next
+fact avoids all accumulated losses at
+grid boundaries.
+
+\begin{lemma}\label{protect}
+For every configuration in $Q$ there is a
+coordinatewise increasing bi-Lipschitz
+homeomorphism of $Q$ onto itself, with
+constants depending only on $k,b,d$, such
+that the images of the specified points
+satisfy the following. At every level $j$
+each is at distance at least $b^{-j-1}$
+from every internal grid hyperplane of
+that level.
+\end{lemma}
+
+\begin{proof}
+In each coordinate order the distinct values
+together with zero and one. Bisect this
+list at a largest gap, and do the same
+recursively on each sublist of size at
+least two. The largest gap is at least
+the diameter of its sublist divided by
+$k+1$. Represent each sublist of positive
+diameter by a $b$-adic interval, starting
+with $[0,1]$. Put its two children into
+the digit $1$ and digit $b-2$ subintervals,
+except that a child containing zero uses
+digit $0$ and one containing one uses
+digit $b-1$. For a child of positive
+diameter whose ratio of diameter to the
+parent diameter is $r$, use in total
+$1+\lfloor\log_b(1/r)\rfloor$ new digits.
+After the first digit repeat one fixed
+interior digit or continue the endpoint
+digit if the child contains an endpoint.
+Thus the ratio of assigned lengths lies
+between $r/b$ and $r$. For singleton lists
+continue indefinitely with the same rule
+after the first digit. This places the
+endpoints correctly.
+
+The number of bisections on any path is
+bounded by $k+1$. Distances of assigned
+points are therefore comparable with
+their original distances, by the gap
+and interval estimates at their separating
+bisection. Interpolate piecewise linearly.
+The assigned digit sequences have an
+initial run of zeros or of $b-1$'s,
+possibly empty, followed entirely by
+digits from $1$ to $b-2$, or represent
+the endpoints themselves. During an
+endpoint run the near side of the cell
+is an exterior boundary of the whole cube.
+Once interior digits start, the point is
+at least one subinterval away from both
+sides. This proves the claim.
+\end{proof}
+
+Apply the map for the given inserted
+points, changing coordinates in
+\eqref{insert}. All Jacobian factors
+are bounded above and below by positive
+constants. Covariance \eqref{assume}
+still holds with a bounded adjustment.
+This operation is pointwise in the
+configuration and needs no measurable
+selection. We use the transformed point
+coordinates below. Truncate the grid at
+$n=\lfloor t/\log b\rfloor$, which changes
+the covariance bounds by at most another
+constant. If $m$ is the last common depth
+of the grid paths of two points through
+$n$, one of which is specified, then
+\begin{equation}\label{protected}
+               C(x_i,z)=m\log b+O(1).
+\end{equation}
+Indeed if $m<n$ the next grid separation
+puts an internal hyperplane between the
+points. Use Lemma~\ref{protect} for the
+lower distance bound and the common cube
+for the upper one.
+
+
+\subsection{Decorations on unoccupied cubes}
+
+Use a centered Gaussian reference field
+$X_s^*$ on $Q$ with independent increments
+in $s$ and covariance
+\[
+     C_s^*(x,y)=\int_0^s K(e^v(x-y))\,\dd v .
+\]
+Here $K$ is the autocorrelation of a
+nonnegative smooth bump supported in
+$[-1/2,1/2]^d$, normalized by $K(0)=1$.
+This gives positive definite increments
+and $K$ vanishes at sup distances at least
+one. At each point the field is Brownian
+motion in $s$. A continuous version on
+finite time intervals follows by Gaussian
+moment bounds. Uniformly on $Q$ the
+covariance satisfies \eqref{assume}, since
+$K$ is Lipschitz and compactly supported.
+For integer $j\ge0$ put
+\[
+          Z_j=\sqrt{1+j}\int_Q
+                e^{\gamma X_{j\log b}^*(x)-d j\log b}\,\dd x .
+\]
+
+Follow the $k$ transformed points through
+the $b$-adic tree. Continue every occupied
+cube until depth $n$, stopping a child as
+soon as it is unoccupied. Write $\partial$
+for this stopping partition into cubes,
+including the occupied terminal ones.
+Put independent centered Gaussian increments
+$G_e$ of variance $\log b$ on all traversed
+edges, including edges to unoccupied children.
+For $w\in\partial$ of depth $j$ set
+\[
+      V(w)=\sum_{e\text{ to }w}(2d\log b-\gamma G_e),
+       \qquad
+      W(w)= e^{-V(w)}\frac{Z_{n-j}^{(w)}}{\sqrt{1+n-j}} ,
+\]
+where $Z_{n-j}^{(w)}$ are independent copies
+with the indicated indices independent of
+the tree increments. At depth $n$ these
+decorations are one. Write $w_i$ for the
+terminal cube of label $i$.
+
+\begin{lemma}\label{hybrid}
+Uniformly,
+\begin{equation}\label{tree}
+    p_{k,t}(\mathbf x)\asymp
+        N^{nk}\E\left[
+          \frac{\prod_{i=1}^k e^{-V(w_i)}}
+                         {(\sum_{w\in\partial} W(w))^k}\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First on every cube $w\in\partial$ use
+the sum of Gaussian increments up to that
+cube, plus an independent copy of $X^*$
+at time $(n-j)\log b$ rescaled to the cube.
+Its exponential integral there is $W(w)$
+because the cube volume is $b^{-dj}$.
+For a specified point the covariance with
+every point of $Q$ is exactly the common
+depth times $\log b$. The density at the
+specified points given this field uses
+$N^n e^{-V(w_i)}$ in each numerator.
+Thus the right side of \eqref{tree} is
+precisely \eqref{insert} for this field
+on the protected configuration. In this
+use of \eqref{insert} freeze the partition
+first.
+
+For general pairs in different stopping
+cubes this covariance is at most the
+desired one plus a constant, by the diameter
+of the common cube. Within one cube the
+two covariances differ by at most a constant
+by the reference bound. Consequently negative
+moment comparison and \eqref{protected}
+give the lower bound in \eqref{tree}.
+
+For the upper bound restrict the integral
+in \eqref{insert} for the original field
+in transformed coordinates to the concentric
+subcube of half the side length in each
+unoccupied stopping cube, leaving occupied
+terminal cubes whole. This only increases
+the negative moment. Use the comparison
+field as before but rescale each independent
+reference copy to its restricted subcube.
+The two covariances still differ by at most
+a constant within each piece. For points
+in different pieces of last common depth
+$m$ their distance or the cutoff is at
+least $c b^{-m}$. Indeed an unoccupied
+piece of depth at most $m+3$ has that
+separation from the exterior of its
+stopping cube by the central restriction.
+An occupied piece of such depth already
+has comparable cutoff. Otherwise each
+point is within $b^{-m-3}$ of a specified
+point in the same depth-$(m+1)$ cube,
+since the parent of its stopping cube
+is occupied. The separating hyperplane
+at depth $m+1$ is at distance at least
+$b^{-m-2}$ from the latter specified point.
+This proves the separation in all cases.
+
+The original covariance is therefore
+bounded above by this second comparison
+covariance plus a constant throughout
+the restricted domain. The insertion
+covariances still satisfy \eqref{protected}.
+Apply negative moment comparison and undo
+the Gaussian translation for the restricted
+comparison field. The integral in its
+denominator has the same law jointly with
+the inserted values as the sum in
+\eqref{tree} with all unoccupied contributions
+multiplied by $2^{-d}$. This changes the
+bound by at most $2^{dk}$. This proves
+\eqref{tree}.
+\end{proof}
+
+\section{Uniform moment estimates}
+
+We give details to keep independence of
+the proof from any convergence theorem
+for Gaussian multiplicative chaos. For
+all $0<q<1$ and $a>0$,
+\begin{equation}\label{moments}
+      \sup_{j\ge0}\E Z_j^q<\infty,\qquad
+      \sup_{j\ge0}\E Z_j^{-a}<\infty .
+\end{equation}
+
+\subsection{A centered Gaussian walk estimate}
+
+We first establish an elementary upper
+bound used several times below. Write
+$S_l$ in this subsection for a centered
+Gaussian random walk with step variance
+$\sigma_0^2=2d\log b$. For deterministic
+offsets $b_0=0$, $0\le b_l-b_{l-1}\le C/l$,
+\begin{equation}\label{walk}
+    \PP\{x+S_i+b_i\ge0,\ 1\le i\le l\}
+         \le C'\frac{1+x}{\sqrt{1+l}},\qquad x\ge0 .
+\end{equation}
+Write $p_l$ for the left side and stop
+at the first negative value. The expected
+negative overshoot, including the crossing
+indicator through step $l$, is bounded by
+a constant by the uniform Gaussian mean
+residual life above nonnegative thresholds.
+Thus the expected position at $l$ on survival,
+with indicator, is at most
+$x+C'+C\sum_{i=1}^l p_{i-1}/i$ by optional
+stopping. Survivors within $\delta\sqrt l$
+of zero cost at most $C'\delta p_{\lfloor l/2\rfloor}$
+by the density bound for the remaining
+steps. The rest cost at most the preceding
+mean divided by $\delta\sqrt l$. Induct
+on $l$ with bound $A(1+x)/\sqrt{1+l}$.
+Choose $\delta$ small so the first term
+uses less than a quarter of that bound.
+Use $p_{i-1}\le1$ up to a large fixed
+$i_0$, and choose $i_0$ so that the tail
+$\sum_{i>i_0}i^{-3/2}$ costs less than
+another quarter by the induction bound.
+Finally take $A$ large for the remaining
+terms. This proves \eqref{walk}.
+
+\subsection{Upper fractional moments}
+
+On the full $N$-ary tree use the Gaussian
+increments in Lemma~\ref{hybrid}. The
+exponential integral at depth $j$ is now
+$W_j=\sum_{|w|=j} e^{-V(w)}$. Weighting
+a step of $V$ by $N e^{-\Delta V}$ changes
+it to the centered Gaussian step just used,
+by completing the square. Thus the expected
+sum of weights of paths staying above $-u$
+is at most $C(1+u)/\sqrt{1+j}$ by
+\eqref{walk}. The chance of any violation
+is at most $e^{-u}$ by summing instead
+the expected weights of first violations,
+each at least $e^u$, and applying the
+same centered tilt. Consequently
+\[
+          \PP(\sqrt{1+j}\,W_j>e^u)
+                         \le C(1+u)e^{-u}\qquad(u\ge0).
+\]
+The covariance on this full tree is at
+most $C_{j\log b}^*$ plus a constant by
+the diameter of a common cube. Use the
+concave comparison of Section 2 to get
+the upper fractional moments in \eqref{moments}.
+
+\subsection{Lower tails}
+
+At arbitrary time $t$ retain in the reference
+integral only paths with
+$X_s^*(x)\le1+\gamma s$ for all $s\le t$,
+and denote the resulting integral by $Y_t$.
+Gaussian tilting at a fixed point and
+Brownian reflection give
+\[
+                \E Y_t\asymp (1+t)^{-1/2}.
+\]
+Also $\E Y_t^2\le C/(1+t)$. For this bound
+take two points $x,y$ and put
+$s=t\wedge\log(1/|x-y|)$. Increments from
+$s$ to $t$ at the two points are independent
+of one another and of the past by the
+covariance support. Conditional on the
+prefixes, a continuation surviving the
+barrier contributes in mean at most
+$C(1+U_x)/\sqrt{1+t-s}$ after tilting
+that point, where $U_x=1+\gamma s-X_s^*(x)$
+on survival through $s$. Apply the same
+bound to $y$. Cauchy--Schwarz on the two
+prefixes reduces the bound for the
+integrand to
+\[
+ \frac C{1+t-s}\E\!\left[
+ e^{2\gamma X_s^*(x)-2ds}(1+U_x)^2\,
+           \mathbf1_{\{\text{survival to }s\}}\right]
+       \ \le\
+          \frac{C e^{ds}}{(1+t-s)(1+s)^{3/2}} .
+\]
+Indeed tilt once at $x$. The remaining
+exponential equals $e^{ds+\gamma-\gamma U_x}$,
+and $U_x$ under the tilted survival measure
+has the killed Brownian density from one.
+For $s\ge1$ this density is at most
+$C u s^{-3/2}$ at $u>0$ by reflection,
+and smaller times are immediate.
+The volume at parameter $s<t$ is bounded
+by $C e^{-ds}\dd s$ and the terminal ball
+by $C e^{-dt}$. Integrate, splitting at
+$t/2$, to prove the second moment bound.
+The second moment inequality now yields
+$\inf_j\PP(Z_j>c)>c$ for some $c>0$.
+
+Take two corner cubes of side $1/b$
+at distance at least $1/b$. After time
+$\log b$ their future fields are independent,
+rescaled reference fields. Hence for $j\ge1$,
+\[
+          Z_j\ge W\,(Z_{j-1}'+Z_{j-1}'')
+\]
+with the two copies independent and
+independent of
+$W=b^{-2d}\exp(\gamma\inf_Q X_{\log b}^*)$.
+The negative logarithm of $W$ has a Gaussian
+upper tail by Gaussian supremum concentration
+on this fixed compact parameter set.
+Writing $F(u)=\sup_j\PP(Z_j\le e^{-u})$,
+for large $u$ this gives
+\[
+             F(u)\le C e^{-cu^2}+ F(3u/4)^2 .
+\]
+The limit at infinity is zero since it
+is strictly below one by the previous
+lower probability. For some $1<r<2$
+with $2(3/4)^r>1$ it follows that
+$F(u)\le e^{-c' u^r}$ at large $u$.
+For instance choose $A$ so large that
+$e^{-A(2(3/4)^r-1)}<1/2$, then take $u_0$
+large with $F(u)\le e^{-A}$ on
+$[3u_0/4,u_0]$. Induct with the bound
+$\exp(-A (u/u_0)^r)$ beyond $u_0$, enlarging
+$u_0$ to absorb the Gaussian term. This
+proves \eqref{moments}.
+
+\section{The occupied path with the cutoff retained}
+
+Write $s_r=\sqrt{1+r}$ for $r\ge0$ and
+$\delta_r=\log(s_r/s_{r-1})$ for $r\ge1$.
+For a single unweighted tree increment
+$A=2d\log b-\gamma G_e$, put
+\[
+      f_r(y)=\E\exp(-e^{-y+\delta_r-A} Z_{r-1}),
+          \qquad k_r(y)=f_r(y)^{N-1}.
+\]
+These are the contributions from one and
+from $N-1$ unoccupied siblings. Uniformly
+in $r$, \eqref{moments} gives
+\begin{align}
+  k_r(y)&\ge\exp(-C e^{-cy})\quad(y\ge0), \notag\\
+  f_r(y)&\le\rho<1\quad (y\le0),\qquad
+  f_r(y)\le C_a e^{ay}\quad(a>0).                          \label{f}
+\end{align}
+Indeed the last bounds follow from the
+positive lower probability for $Z_{r-1}$
+and its inverse moments. At positive $y$
+use a fractional moment to bound $1-f_r(y)$
+by $C e^{-cy}$, with a uniform positive
+lower bound for $f_r(0)$ by the same moment.
+
+Let $S_i$ again denote the centered Gaussian
+walk, and for $1\le l\le r$ start at $y$
+and put
+\[
+      X_i=y+S_i-\log(s_r/s_{r-i}),\qquad
+ J_{r,l}g(y)=\E\left[g(X_l)
+                    \prod_{i=0}^{l-1}k_{r-i}(X_i)\right].
+\]
+Use the identity operator for $l=0$.
+Write $y_-=\max(0,-y)$.
+The square root in \eqref{finite} will
+come from the factor $s_r/s_{r-l}$,
+while the shift inside $J_{r,l}$ will
+preserve the endpoint powers.
+
+\begin{lemma}\label{path}
+For $1\le l\le r$ the transition density
+$j_{r,l}(y,x)$ of $J_{r,l}$ satisfies
+\begin{align}
+ j_{r,l}(y,x)&\le
+       C e^{-2y_-}(1+y_+)(1+x_+)(1+l)^{-3/2},           \label{density}\\
+ j_{r,l}(y,x)&\ge c(1+l)^{-3/2}
+                         \qquad (1\le y,x\le2).          \label{lower}
+\end{align}
+Also, for $g_1(x)=\exp(-e^{-x})$,
+\begin{align}
+     J_{r,r}g_1(y)&\le C e^{-2y_-}(1+y_+)(1+r)^{-1/2},
+                                                                  \label{end}\\
+     J_{r,r}g_1(y)&\ge c(1+r)^{-1/2}
+                             \qquad(1\le y\le2).          \label{endlower}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For a path with the weights in $J_{r,l}$,
+the total surviving mass is at most
+$C(1+y_+)/\sqrt{1+l}$. The same is true
+for the reversed weights starting at $x$
+with $x$ replacing $y$. Indeed the forward
+increments have nonpositive added drift,
+and the reversed path after $i$ steps has
+added offset
+\[
+                      \log(s_{r-l+i}/s_{r-l})
+\]
+with successive increases at most $1/(2i)$.
+The reversed weights are evaluated at the
+arrivals, the forward ones at departures.
+In either case charge at most $\rho$ for
+each negative position among the weighted
+times, and at most one elsewhere.
+Nonnegative runs from a nonnegative start
+are bounded by \eqref{walk}, also when
+starting partway through the offsets.
+After any negative position, a run of $a$
+nonnegative positions costs at most
+$C/\sqrt{1+a}$ without any weights, by
+the bounded first positive-part moment of
+the next step and the same walk estimate.
+More explicitly, divide the sequence into
+the initial nonnegative run and the successive
+negative positions with their following
+nonnegative runs. Some piece of index
+$i\ge0$ must have length at least
+$c l/(i+1)^2$. The cost of reaching
+the $i$-th such negative visit with the
+preceding negative weights included is at
+most $\rho^{i-1}$, and then apply the
+run bound. Omitting an endpoint weight
+affects the estimate by at most a constant
+when using these $\rho$ weights. Summation
+gives the two claims. On the forward side
+also factor out the first $k_r(y)$, applying
+the mass bound from the next position.
+This supplies the factor $e^{-2y_-}$ by
+\eqref{f} and proves \eqref{end}.
+
+For \eqref{density} keep a third of the
+steps at each end and use the unrestricted
+density bound $C/\sqrt l$ in the middle,
+with the two survival bounds. Small $l$
+are covered by the first factor and the
+bounded Gaussian density.
+
+For the lower bound \eqref{lower}, compare
+the walk density on paths to the centered
+Gaussian one. Its ratio at positions $X_i$
+is
+\[
+    \exp\left\{-\frac1{\sigma_0^2}
+       \sum_{i=1}^l d_i(X_i-X_{i-1})
+         -\frac1{2\sigma_0^2}\sum_{i=1}^l d_i^2\right\},
+          \qquad d_i=\delta_{r-i+1}.
+\]
+The $d_i$ are nonnegative, nondecreasing
+and uniformly square summable. On paths
+with nonnegative positions and endpoints
+in $[1,2]$ the ratio is bounded below
+by a positive constant, since
+\[
+  -\sum_{i=1}^l d_i(X_i-X_{i-1})
+            =d_1 X_0-d_lX_l+
+                     \sum_{i=1}^{l-1}(d_{i+1}-d_i)X_i .
+\]
+For the centered walk restrict further to
+paths of a variance-$\sigma_0^2$ Brownian
+motion staying positive continuously up to
+$l$. Its transition density $p_l^+(y,x)$
+on these paths is comparable to $l^{-3/2}$
+for the stated endpoints by reflection.
+Under the corresponding positive bridge,
+\[
+           \E\sum_{i=0}^{l-1} e^{-c X_i}\le C .
+\]
+In fact for $0<i<l$ the position density
+is $p_i^+(y,z)p_{l-i}^+(z,x)/p_l^+(y,x)$.
+Bound each numerator density by
+$C z$ times its duration to power $-3/2$
+and sum the integrals against $e^{-cz}$.
+Now \eqref{f} and Jensen give a positive
+lower bound on the mean product of weights.
+This proves \eqref{lower}.
+
+For \eqref{endlower}, $r$ large, use the
+unshifted Brownian motion $Y_i=y+S_i$
+and $m=\lfloor r/2\rfloor$. Require its
+continuous path through $m$ to stay above
+$1/2$ and end in $[\sqrt r,2\sqrt r]$.
+This costs at least $c/\sqrt r$ by
+reflection. On this event the conditional
+mean of $\sum_{i=0}^{m}e^{-cY_i}$ is bounded.
+For the numerator of each expectation with
+$1\le i\le m$ use the killed density at
+time $i$ from $y-1/2$, bounded by
+$C z i^{-3/2}$ at height $z$ above the wall.
+Use the remaining survival bound
+$C(1+z)/\sqrt{1+m-i}$, dropping the final
+interval restriction there. Summation after
+integrating against $e^{-cz}$ gives
+$O(1/\sqrt r)$. The deterministic subtracted
+offset through $m$ is at most $\log\sqrt2$,
+so \eqref{f} and Jensen give a positive
+lower bound on the conditional mean of
+the product up to this time. During the
+remaining steps require the unshifted path
+never to drop by more than $\sqrt r/2$
+from its value at $m$. This has conditional
+probability bounded below, and all shifted
+positions there exceed $\sqrt r/4$ for
+large $r$, giving uniform lower bounds on
+the remaining product and $g_1$. Bounded
+$r$ follow directly by positivity and
+continuity. This proves the lemma.
+\end{proof}
+
+
+\section{Contraction of the occupied tree}
+
+Fix the configuration of marked terminal
+cubes. On any occupied node $v$ of depth
+$n-r$, use $k_v$ for the number of labels
+descending from it and $e_v$ for the number
+of edges to occupied children anywhere
+below it, counting the outgoing edges too.
+Denote the mass sum within its subtree
+by $M_v$ in reset units, meaning that the
+weight along the path to $v$ is removed.
+Similarly let $P_v^*$ be the product over
+its $k_v$ labels of their individual
+terminal factors $e^{-V(w_i)}$ with
+that same path removed in each. Put
+\[
+        G_v(y)= N^{e_v}e^y
+         \E\left[(s_r e^{-y})^{k_v} P_v^*
+                    \exp(-s_r e^{-y}M_v)\right].
+\]
+At $r=0$ this is
+$e^{-(k_v-1)y}\exp(-e^{-y})$.
+At $r\ge1$ let $m$ be its number of
+occupied children, and $\mathcal P_r$
+the centered Gaussian step with additional
+shift $-\delta_r$. Then
+\begin{equation}\label{recurse}
+   G_v(y)=e^{-(m-1)y} f_r(y)^{N-m}
+                (s_r/s_{r-1})^m
+                      \prod_{w\text{ occupied child}}
+                                    \mathcal P_r G_w(y).
+\end{equation}
+Indeed at one such child of increment $A$
+the new coordinate is $y+A-\delta_r$.
+Removing the leading exponential in $G_w$
+gives $e^{-y-A+\delta_r}$, so the factor
+$N$ in the edge count tilts precisely by
+$N e^{-A}$. The remaining $N-m$ children
+give independent factors $f_r$. This proves
+the recursion even with repeated labels
+in the same terminal cube.
+
+Contract the occupied tree as follows.
+For each set $A$ of at least two labels
+which occurs as the full label set of an
+occupied vertex, use the deepest such vertex.
+It either splits into two or more occupied
+children or is terminal. Call its depth
+$h_A$ and the depth of its immediate strict
+ancestor among these sets $h_A^-$, using
+zero if none. Write
+\[
+                l_A=h_A-h_A^-,
+              \qquad r_A^*=n-h_A .
+\]
+Use $\mathcal A$ for the resulting family.
+We claim
+\begin{equation}\label{contract}
+ \int_{\R} e^{-y}G_{\rm root}(y)\,\dd y
+    \ \asymp\
+        \prod_{A\in\mathcal A}
+                  (1+l_A)^{-3/2}
+                       \frac{s_{r_A^*+l_A}}{s_{r_A^*}} .
+\end{equation}
+
+Here are the details. Say that a nonnegative
+function has bounds at scale $a>0$ if it
+is at most $C a(1+y_+)e^{-2y_-}$ on the
+line and at least $c a$ on $[1,2]$.
+When additionally at most $C a e^{-c y}$
+for $y\ge0$, call the upper bounds integrable.
+A terminal with $k_v\ge2$ has the integrable
+bounds at scale one. A single terminal label
+has the first bounds. Through a chain of
+single occupied children all the way to
+such a single terminal label, its factor
+at the top is exactly $s_r J_{r,r}g_1$,
+so it has the first bounds at scale one
+by \eqref{end} and \eqref{endlower}.
+
+At a split with $m\ge2$ the first bounds
+for the children give integrable bounds
+for the vertex, at scale the product of
+the child scales. Indeed a Gaussian step
+preserves the lower bound on $[1,2]$
+up to a constant and maps the upper growth
+to at most $C(1+y_+)$ times its scale.
+The factor $e^{-(m-1)y}$ yields exponential
+decay at positive infinity, and $N-m\ge1$
+makes \eqref{f} available at negative
+infinity with arbitrarily high exponential
+rate. The bounded scale ratio in
+\eqref{recurse} changes only the constants
+at such splits.
+
+Through any chain of $l$ single occupied
+children, with $r$ levels remaining at
+the top, the operator in \eqref{recurse}
+is $(s_r/s_{r-l}) J_{r,l}$. Applied to
+integrable bounds at scale $a$, it gives
+the first bounds at scale
+\[
+                  a\, (1+l)^{-3/2}s_r/s_{r-l}
+\]
+by \eqref{density} and \eqref{lower},
+including the identity at $l=0$. For the
+vertex of $A\in\mathcal A$ the chain above
+it has length $l_A$ if it has no strict
+ancestor in this family, and $l_A-1$ otherwise
+since the first step there was counted in
+the split. Changing the length by one in
+the stated factor changes it only by a
+bounded ratio. There are at most $k-1$
+splits, and all the chain estimates have
+constants independent of length. The first
+bounds at the root now prove \eqref{contract}
+by integration.
+
+The gamma identity for the negative power
+in \eqref{tree}, with parameter $s_n e^{-y}$,
+gives its right side as
+\[
+             \frac{N^{nk-e_{\rm root}}}{\Gamma(k)}
+                    \int e^{-y}G_{\rm root}(y)\,\dd y .
+\]
+The exponent is
+\[
+             nk-e_{\rm root}
+                   =\sum_{A\in\mathcal A} (|A|-1)l_A
+\]
+since every occupied edge is counted once
+for each label passing through it on the
+left before subtraction of one. Thus the
+density equals, up to the claimed constants,
+\begin{equation}\label{finaltree}
+   \prod_{A\in\mathcal A}
+        \frac{b^{d(|A|-1)l_A}}{(1+l_A)^{3/2}}
+                           \sqrt{1+\frac{l_A}{1+r_A^*}} .
+\end{equation}
+
+Finally, use common depths $m_{ij}$ of the
+protected terminal paths. For every subset
+$A$ of size at least two define
+\[
+       a_A=\min_{i\ne j\in A}m_{ij},\qquad
+       b_A=\max_{i\in A,j\notin A}m_{ij}
+\]
+with zero exterior maximum for the whole
+set. If $a_A>b_A$, the labels of $A$
+occupy a common cube of depth $a_A$ with
+no other labels. Thus $A\in\mathcal A$.
+For every member of $\mathcal A$,
+$a_A=h_A$ and $b_A=h_A^-$. We can
+therefore use all subsets in \eqref{finaltree}
+with $l_A=(a_A-b_A)_+$ and $r_A^*=n-a_A$.
+The original log distances, with cutoff,
+differ from $m_{ij}\log b$ by bounded
+amounts by Lemma~\ref{protect} and the
+bi-Lipschitz bounds. Consequently
+\[
+           u_A=l_A\log b+O(1),\qquad
+           v_A=r_A^*\log b+O(1).
+\]
+Each factor in \eqref{finaltree} is comparable
+to the one in \eqref{finite}. There are
+only a bounded number of factors at fixed
+$k$. Also, two sets with intersecting but
+nonnested labels cannot both have $u_A>0$,
+as the diameter of each would then be
+strictly smaller than that of the other.
+This completes the proof of Theorem~\ref{main}.
+\end{document}

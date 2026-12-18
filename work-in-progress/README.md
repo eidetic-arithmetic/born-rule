@@ -1,0 +1,18 @@
+# Physics work in progress
+
+**Work in progress.** Each folder here holds drafts, notes, and checks for a physics result that is not yet a finished paper. Nothing here has been refereed or independently verified, and none of it is part of the Born rule paper or its Lean formalization. The license section of the main README covers only the Born rule paper and its Lean; these folders have no license yet.
+
+Jason Gray.
+
+| Folder | What it is |
+| --- | --- |
+| [golden-ratio-ising-exponent](golden-ratio-ising-exponent/) | Fisher's bulk exponent (3 − √5)/4 for random Ising systems |
+| [ising-entanglement](ising-entanglement/) | Entanglement in the critical random transverse-field Ising chain |
+| [kibble-zurek-random-ising](kibble-zurek-random-ising/) | Kibble–Zurek defect density for the random Ising sweep |
+| [smaller-ising-results](smaller-ising-results/) | Decimation, one-response, sign and critical chaos results |
+| [undecidable-quantum-dynamics](undecidable-quantum-dynamics/) | Positive matrix dynamics versus finite quantum dynamics |
+| [ppt-entanglement-notes](ppt-entanglement-notes/) | Notes on how long and how wide PPT entanglement can be |
+| [quantum-gravity-from-finite-capacity](quantum-gravity-from-finite-capacity/) | Paper 23 of the Math repository, with its Lean |
+| [spacetime-from-communication-constraints](spacetime-from-communication-constraints/) | Paper 25 of the Math repository, with its Lean |
+
+`SHA256SUMS` in this folder lists every file here.

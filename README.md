@@ -59,6 +59,10 @@ cd papers/born-rule
 latexmk -pdf -halt-on-error Born-Rule-from-Cubic-Arithmetic.tex
 ```
 
+## Physics work in progress
+
+The folder [work-in-progress](work-in-progress/) holds unfinished physics drafts: random Ising systems, PPT entanglement, quantum dynamics, and papers 23 and 25 of the Math repository. They are separate from this paper, are not part of its Lean, and have not been verified.
+
 ## License
 
 The Lean formalization and code are distributed under the [MIT License](LICENSE). The manuscript (PDF and LaTeX source) is distributed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

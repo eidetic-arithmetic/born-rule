@@ -1,0 +1,925 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.0in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=Navy,citecolor=Navy,urlcolor=Accent]{hyperref}
+
+\definecolor{Navy}{HTML}{16324F}
+\definecolor{Accent}{HTML}{1E6091}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\ellP}{\ell_{\mathrm{P}}}
+\newcommand{\MP}{M_{\mathrm{P}}}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Inv}{Inv}
+\DeclareMathOperator{\SL}{SL}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\setlength{\emergencystretch}{2em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{\bfseries Quantum Gravity from Finite-Capacity Local Arithmetic:\\
+Two-Angle Rigidity, Four-Valent \texorpdfstring{$SU(2)$}{SU(2)} Tetrahedra,\\
+Zero-Anomaly Lattice Wheeler--DeWitt Commutators, and Cosmological Hierarchies}
+\author{Jason Gray}
+\date{December 17, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present a self-contained mathematical study and companion Lean~4.36.0 formalization of four interconnected discrete-to-continuum models motivated by recurrent finite-capacity local arithmetic (\textbf{Axiom~A}). First, we prove that finite local capacity forces zero branch leakage and equal branch gains; that reciprocal heralded quantum transfer at the two angles $\pi/6$ and $\pi/3$ uniquely locks $D=4$ and self-dual focusing coupling $\kappa_* = 1/\sqrt{2}$ within the shear-free Raychaudhuri model; and that an unnamed four-alternative exchange graph reconstructs a Lorentzian signature-$(1,3)$ quadratic interval form $Q(x)=\sum_{i<j}x_i x_j$ with automorphism group $\Z^4\rtimes O(Q,\Z)$. Second, we connect the two-angle capacity test to loop quantum geometry via the four-valent spin-$1/2$ $SU(2)$ quantum tetrahedron $\cH_v = \Inv_{SU(2)}((\C^2)^{\otimes 4})\cong\C^2$: its exact $s\to t$ $6j$-recoupling probabilities are $\{\cos^2(\pi/3),\cos^2(\pi/6)\}=\{1/4,3/4\}$, its Ashtekar--Lewandowski volume operator is $\hat Q_v = \frac{\sqrt{3}}{4}\sigma_y$, and its volume eigenstates realize regular quantum tetrahedra carrying $\Q(\sqrt{-3})$ under $3$-cycles. For $4$D null Raychaudhuri congruences (with arbitrary nonnegative Weyl shear), we establish a sharp two-sided focusing sandwich combining the genuine Cauchy--Schwarz lower bound $\Theta^2 \le 4\pi G_4 E_{\mathrm{null}}T/A_{\mathrm{cell}}$ with a Picone--Rayleigh upper bound $4\pi G_4 E_{\mathrm{null}}T/A_{\mathrm{cell}} \le (\pi/2)^2$ valid for every time-symmetric, interior-caustic-free pulse; combining this Picone--Rayleigh upper bound with the Margolus--Levitin speed limit $E_{\mathrm{null}}T \ge \pi\hbar/2$ forces the duration-independent reversible-gate area floor $A_{\mathrm{cell}}\ge 8\ellP^2$, and identifying the minimal spin-$1/2$ puncture area $A(1/2)=4\pi\sqrt{3}\,\gamma\ellP^2$ with the saturated floor $8\ellP^2$ algebraically selects $\gamma_* = 2/(\pi\sqrt{3})$ with strict holographic consistency $S_{\mathrm{micro}}(\gamma_*) < S_{\mathrm{BH}}$. Third, we prove via Wronskian monotonicity that arbitrary nonnegative dynamical Weyl shear strictly reinforces focusing ($r(T)\le r_0(T)$), establish a two-sided finite-aperture trapped-surface (MOTS) bracket, and construct an inhomogeneous $3$-field $(\tau,\beta,\chi)$ lattice Wheeler--DeWitt Hamiltonian constraint whose geometric-mean edge metric $e^{\tau_u+\tau_v}$ cancels all $\hbar^2$ ordering remainders identically in $[\hat H[N],\hat H[M]]$, yields commuting-factor edge generators whose formal small-spacing expansion matches the $3+1$D hypersurface-deformation form, and decays exponentially to ultralocal commuting vertices as $\tau_x\to-\infty$. Fourth, we evaluate the exact all-$j=1/2$ $4$-simplex $\{15j\}$ vertex amplitude ($\|\cA_{\Delta_4}\|_F^2 = 7/18$, connected $4$-point volume cumulant $U_4^{\mathrm{conn}}=18/49$, diagonal Pauli transfer matrix $R=\diag(1,2/7,-2/7,-1/7)$), prove that the Walk--Wall dispersion Wilson ratios $3/4$ and $-31/12$ lie strictly inside the real-variable $4$D EFThedron $[-26/5,3/2]$, and show that under null-ray vacuum-energy decoupling, Axiom~A with assumed cell area $A_{\mathrm{cell}}=8\ellP^2$, and a holographic non-collapse (CKN) bound, an exponential cosmological hierarchy emerges whose upper bound evaluates to $\Lambda\ellP^2 < 3.19\times 10^{-122}$ ($\approx 3.18\times 10^{-122}$) at the benchmark Type-I seesaw input scale $m_\nu = v^2/M_{\mathrm{GUT}}$ ($M_{\mathrm{GUT}}=2\times 10^{16}\,\mathrm{GeV}$). The core algebraic, analytic, ODE, and combinatorial theorems (20 theorems in total) are machine-checked in a standalone Lean~4.36.0 / Mathlib~v4.36.0 module (\nolinkurl{lean/QuantumGravityFromArithmetic.lean}) using only standard Lean axioms; Section~\ref{sec:lean} details the exact formalization boundary and epistemic scope.
+\end{abstract}
+
+\tableofcontents
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+% ==============================================================================
+
+\subsection{Overview of Main Results}
+
+A persistent obstacle in four-dimensional quantum gravity is that its kinematic, dynamical, and infrared ingredients usually enter as disconnected postulates: spacetime dimension $D=4$ and Lorentzian signature $(1,3)$ are fixed by hand; the Barbero--Immirzi parameter $\gamma$ of $SU(2)$ quantum geometry is tuned \emph{a posteriori} to black-hole entropy; the canonical $3+1$D quantum hypersurface-deformation algebra suffers $\hbar^2$ operator-ordering anomalies; spin-foam vertex amplitudes and low-energy effective-field-theory (EFT) positivity bounds are studied separately; and the cosmological constant $\Lambda\ellP^2 \sim 10^{-122}$ appears quadratically or quartically unstable to ultraviolet zero-point energy.
+
+This paper develops four interconnected mathematical models motivated by \textbf{Axiom~A} (recurrent finite-capacity local arithmetic on a closed system) together with explicitly stated geometric and physical identification hypotheses. Our four main groups of results are:
+
+\begin{enumerate}[label=\textbf{\Roman*.}, leftmargin=2.2em, itemsep=4pt]
+  \item \textbf{Axiom~A, Two-Angle Capacity Rigidity ($D=4,\kappa_*=1/\sqrt{2}$), and Lorentzian $(1,3)$ Signature (Section~\ref{sec:axiom-two-angle}).}
+  Finite local capacity $C_0 < \infty$ forces exact branch returnability ($\delta=0$) and uniform visibility across repeated uses forces equal gains ($\gamma_1=\gamma_2$), with explicit counterexamples showing both halves of Axiom~A are sharp (Theorem~\ref{thm:axiom-a}, Proposition~\ref{prop:sharpness}). Matching heralded Born survival $p(x)=\cos^2 x$ to $n$-transverse-dimensional Raychaudhuri area contraction $q(x)=\cos^n(cx)$ ($n=D-2$, $c=1/(\kappa\sqrt{n})$) under reciprocal transfer at just $x=\pi/6$ and $2x=\pi/3$ uniquely locks $D=4$ and $\kappa_*=1/\sqrt{2}$ with a uniform finite margin $>0.007$ (Theorem~\ref{thm:two-angle}). Independently, an unnamed exchange graph on $n\ge 3$ tallies passes the balanced cross-pair test if and only if $n=4$, reconstructing the exact Lorentzian signature-$(1,3)$ interval form $Q(x)=\sum_{i<j}x_i x_j$ and automorphism group $\Z^4\rtimes O(Q,\Z)$ (Proposition~\ref{prop:arity4}, Theorems~\ref{thm:exchange-orbit}--\ref{thm:anonymous-lorentz}).
+
+  \item \textbf{Four-Valent $SU(2)$ Quantum Tetrahedron, Focusing Sandwich, and Barbero--Immirzi Matching (Section~\ref{sec:tetrahedron}).}
+  On the $SU(2)$-invariant intertwiner space $\cH_v = \Inv_{SU(2)}((\C^2)^{\otimes 4})\cong\C^2$ of a single four-valent spin-$1/2$ vertex, the exact $s\to t$ $6j$-recoupling matrix has squared transition probabilities $|U_{00}|^2 = \frac{1}{4} = \cos^2(\pi/3)$ and $|U_{01}|^2 = \frac{3}{4} = \cos^2(\pi/6)$---matching the two angles of Section~\ref{sec:axiom-two-angle}. The Ashtekar--Lewandowski oriented volume-squared operator restricts to $\hat Q_v = \frac{\sqrt{3}}{4}\sigma_y$, its eigenstates $|\pm\rangle_y$ realize exact regular quantum tetrahedra (dihedral cosine $-1/3$ on all six face pairs), and face $3$-cycles act by the primitive cube root of unity $\omega = -\frac{1}{2}-\frac{i\sqrt{3}}{2}\in\Q(\sqrt{-3})$ (Theorem~\ref{thm:tetrahedron}). For $4$D null Raychaudhuri focusing $r'' = -(g^2+s)r$ with arbitrary nonnegative shear $s\ge 0$, we prove a sharp two-sided sandwich combining the genuine Cauchy--Schwarz lower bound $\Theta^2 \le 4\pi G_4 E_{\mathrm{null}}T/A_{\mathrm{cell}}$ with a Picone--Rayleigh upper bound $4\pi G_4 E_{\mathrm{null}}T/A_{\mathrm{cell}} \le (\pi/2)^2$ for every time-symmetric, interior-caustic-free pulse (Theorem~\ref{thm:focusing-sandwich}). Combining the Picone--Rayleigh upper bound with the Margolus--Levitin speed limit $E_{\mathrm{null}}T \ge \pi\hbar/2$ yields the duration-independent reversible-gate area floor $A_{\mathrm{cell}}\ge 8\ellP^2$; postulating the identification of the minimal $j=1/2$ puncture area $A(1/2)=4\pi\sqrt{3}\,\gamma\ellP^2$ with the saturated floor $A_{\mathrm{cell}}=8\ellP^2$ algebraically determines $\gamma_* = \frac{2}{\pi\sqrt{3}}$, with coherent-to-thermal ratio $\gamma_{\mathrm{DL}}^{(1/2)}/\gamma_* = \frac{\ln 2}{2} < 1$ and strict holographic consistency $S_{\mathrm{micro}}(\gamma_*) < S_{\mathrm{BH}}$ across all spin sectors (Theorem~\ref{thm:immirzi}).
+
+  \item \textbf{Nonlinear Weyl-Shear Comparison and Zero-Anomaly Lattice Wheeler--DeWitt Commutator (Section~\ref{sec:weyl-dirac}).}
+  We prove the Universal Reversible Caustic Theorem via $\SL(2,\R)$ transfer matrices (Theorem~\ref{thm:caustic}) and show via an exact Wronskian deficit identity that arbitrary nonnegative inhomogeneous Weyl shear $s(u)=\frac{1}{2}\|\sigma(u)\|_F^2\ge 0$ strictly reinforces focusing ($r_{\mathrm{full}}(T)\le r_0(T)\le \cos(\Phi_{\mathrm{FS}}/(\sqrt{2}\kappa))$), preserving the upper focusing bound in the presence of dynamical Weyl shear, accompanied by a sharp two-sided finite-aperture trapped-surface (MOTS) bracket (Theorem~\ref{thm:weyl-mots}). On any spatial graph $\Gamma=(V,E)$, equipping a $3$-field $(\tau,\beta,\chi)$ lattice Wheeler--DeWitt Hamiltonian constraint $\hat H_x$ with the \emph{geometric-mean edge metric} $e^{\tau_u+\tau_v}$ cancels every $\hbar^2$ ordering remainder identically in the commutator $[\hat H[N],\hat H[M]]$ across all three canonical sectors, yields commuting-factor edge generators whose formal small-spacing expansion matches the $3+1$D hypersurface-deformation form, and decays exponentially to ultralocal commuting vertices as $\tau_x\to-\infty$ (Theorem~\ref{thm:dirac}).
+
+  \item \textbf{Exact $4$-Simplex $\{15j\}$ Vertex, $4$D EFThedron Positivity, and Exponential Cosmological Hierarchy (Section~\ref{sec:simplex-eft-cc}).}
+  Gluing five four-valent quantum tetrahedra along ten shared $j=1/2$ faces yields the exact rational $4$-simplex $\{15j\}$ amplitude with $\|\cA_{\Delta_4}\|_F^2 = 7/18$, maximally mixed $1$-tetrahedron state $\rho_1 = \frac{1}{2}I_2$, exact $2$-tetrahedron spectrum $\{1/7,3/14,3/14,3/7\}$, strictly non-Gaussian connected $4$-point volume cumulant $U_4^{\mathrm{conn}} = 18/49$, $2$-simplex glued norm $49/648$, and strictly diagonal Pauli transfer matrix $R=\diag(1,2/7,-2/7,-1/7)$ with factor-of-$2$ transverse polarization dominance (Theorem~\ref{thm:simplex}). We prove the real-variable $4$D EFThedron positivity bound $-26/5 \le g_3 M^2/g_2 \le 3/2$ under crossing null constraints $N_4=N_5=N_6=0$ (Theorem~\ref{thm:efthedron}) and show via exact antiderivatives that the Walk--Wall Cayley-duality dispersion spectrum yields Wilson ratios $c_3^{\mathrm{wall}} = 3/4$ ($J=0$) and $c_3^{(2,4)}=-31/12$ ($N_4=0$ spin-$(2,4)$ tower), both strictly inside $(-26/5,3/2)$ (Theorem~\ref{thm:walk-wall}). Finally, null-ray focusing decouples any local QFT vacuum energy $\rho_{\mathrm{vac}}g_{\mu\nu}$ identically; assuming Axiom~A with cell area $A_{\mathrm{cell}}=8\ellP^2$ forces $\Lambda>0$ with $\Lambda\ellP^2 = 3\pi/(2N_{\cU})$; $SU(3)$ $1$-loop asymptotic freedom ($b_3=-7$) gives an exponential capacity lower bound; and the holographic non-collapse (CKN) inequality evaluated at the benchmark Type-I seesaw neutrino scale ($v=246.22\,\mathrm{GeV}$, $M_{\mathrm{GUT}}=2\times 10^{16}\,\mathrm{GeV}$) yields $N_{\cU}\ge 1.48\times 10^{122}$ and $\Lambda\ellP^2 \le \frac{8\pi}{3}(m_\nu/\MP)^4 \in (3.18\times 10^{-122}, 3.19\times 10^{-122})$ (Theorem~\ref{thm:cc-hierarchy}).
+\end{enumerate}
+
+\subsection{Logical Architecture and Formal Verification}
+
+The paper is logically self-contained: every mathematical proof is presented in full from standard mathematics and published physics, with zero logical dependence on any other repository manuscript. The core algebraic, analytic, ODE, non-commutative CCR, and combinatorial theorems are machine-checked in a single standalone Lean~4.36.0 / Mathlib~v4.36.0 file \nolinkurl{lean/QuantumGravityFromArithmetic.lean} (20 main theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, replayed through \texttt{leanchecker} and audited in \nolinkurl{lean/Audit.lean}). Section~\ref{sec:lean} provides the exact theorem-by-theorem crosswalk and explicitly delineates what is formalized in Lean versus what rests on prose arguments, numerical root-findings, or physical modeling postulates.
+
+\subsection{Historical Provenance}
+\label{sec:provenance}
+
+Although the present paper is completely self-contained and depends on no other manuscript in the author's repository \texttt{Jason1649/Math} for any logical step, we record for historical provenance the exact repository manuscripts and commits (all UTC, author Jason Gray) where these results first appeared \cite{ProvClockRecon,ProvSDQG,ProvBoundedDepth,ProvQGA,ProvQGCompletion,ProvQGDynamics,ProvEndToEndLean}:
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.8cm}L{3.5cm}X@{}}
+\toprule
+\textbf{Repository Path} & \textbf{UTC Timestamp} & \textbf{40-Char Git Commit} \\
+\midrule
+\nolinkurl{research/arithmetic-to-physics/clock-reconstruction/Arithmetic-Clock-Reconstruction.tex} & 2026-12-15 17:47:09; 2026-12-16 02:08:08 & \nolinkurl{1f386a022558ee1029518107bdd6d0590e6ce616}; \nolinkurl{0041ebd46e13904e205beda8182fb783b84a64f7} \\
+\nolinkurl{research/arithmetic-to-physics/self-dual-quantum-gravity/Self-Dual-Quantum-Gravity.md} & 2026-12-16 16:00:04 & \nolinkurl{2c6b7eee60e5900c91f92235283742cd13565023} \\
+\nolinkurl{research/arithmetic-to-physics/self-dual-quantum-gravity/Physics-from-Bounded-Depth-Arithmetic.md} & 2026-12-16 19:56:25; 2026-12-16 20:01:45 & \nolinkurl{8a06ac0974412875f54440eb79169d875a353001}; \nolinkurl{f713a61e8c5cc36bf0f1feca4b9b4d741a7c0d28} \\
+\nolinkurl{research/arithmetic-to-physics/self-dual-quantum-gravity/Quantum-Gravity-from-Arithmetic.md} & 2026-12-17 02:10:53 & \nolinkurl{28f4a5a2e6f94c917310fcff2ccf99840ce1e5fc} \\
+\nolinkurl{research/arithmetic-to-physics/self-dual-quantum-gravity/Quantum-Gravity-Completion.md} & 2026-12-17 02:53:19 & \nolinkurl{f0d7c93cc72b05352833c67ae72bf35930e090db} \\
+\nolinkurl{research/arithmetic-to-physics/self-dual-quantum-gravity/Quantum-Gravity-Dynamics-and-Hierarchies.md} & 2026-12-17 03:07:36 & \nolinkurl{acf958bb34776580ad9058aaef1a45e7b2f0e9f9} \\
+\nolinkurl{research/arithmetic-to-physics/self-dual-quantum-gravity/publication-consolidation/lean/EndToEndPhysics.lean} & 2026-12-16 22:40:16 & \nolinkurl{14ebe128ee0f624afe1c87f49b4a7a878ef52030} \\
+\bottomrule
+\end{tabularx}
+\caption{Historical provenance in \texttt{Jason1649/Math} (provenance record only; zero logical dependency).}
+\label{tab:provenance}
+\end{table}
+
+% ==============================================================================
+\section{Axiom~A, Two-Angle Capacity (\texorpdfstring{$D=4,\kappa_*=1/\sqrt{2}$}{D=4, kappa*=1/sqrt(2)}), and Lorentzian \texorpdfstring{$(1,3)$}{(1,3)} Signature}
+\label{sec:axiom-two-angle}
+% ==============================================================================
+
+\subsection{Recurrent Finite-Capacity Local Arithmetic (Axiom~A)}
+
+\begin{definition}[Axiom~A: Recurrent Finite-Capacity Local Arithmetic]
+A closed, causally connected physical system $\cU$ satisfies \emph{Axiom~A} if its local equality-reversing steps operate on a recurrent accessible state space of strictly finite capacity $C_0 = \log_2 D_{\mathrm{app}} < \infty$ (with no free external clock, no external entropy dump, and no unilateral shift $S|n\rangle = |n+1\rangle$ into an unbounded reservoir of blank cells).
+\end{definition}
+
+\begin{theorem}[Returnability and Equal Gains from Axiom~A]\label{thm:axiom-a}
+Consider an apparatus implementing reversible binary splitting ($1\leftrightarrow 1+0$ or $0+1$, swap, and undo) over an arbitrary number $N\in\N$ of independent uses under Axiom~A with finite local capacity $C_0 \ge 0$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Exact returnability ($\delta=0$):} If each use leaks $\delta \ge 0$ bits of branch information into the apparatus state without erasure and no state collision occurs for any $N\in\N$ (i.e., $N\delta \le C_0$ for all $N\in\N$), then $\delta = 0$.
+  \item \textbf{Equal branch gains ($\gamma_1=\gamma_2$):} Suppose the two branches carry positive amplitude gains $\gamma_1,\gamma_2>0$. On $N$ independent uses, the interferometric commutativity visibility is $V(r_N) = \frac{2r_N}{1+r_N^2}$ where $r_N = (\gamma_2/\gamma_1)^N$. For all $r>0$, $V(r)\le 1$ with equality if and only if $r=1$; moreover, if there exists a uniform visibility floor $\varepsilon > 0$ such that $V(r_N)\ge\varepsilon$ for every $N\in\N$, then $\gamma_1 = \gamma_2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) If $\delta > 0$, choose $N \in \N$ with $N > C_0/\delta$ by the Archimedean property; then $N\delta > C_0$, contradicting $N\delta \le C_0$.
+
+(ii) Since $1+r^2 - 2r = (r-1)^2 \ge 0$ with equality iff $r=1$, we have $V(r)\le 1$ with equality iff $r=1$. Note $V(r)=V(r^{-1})$. Suppose $\gamma_1\ne\gamma_2$; replacing $\gamma_2/\gamma_1$ by its reciprocal if necessary, let $\rho = \min(\gamma_1/\gamma_2,\gamma_2/\gamma_1)\in(0,1)$ and set $\delta_r = \rho^{-1}-1 > 0$. By Bernoulli's inequality, $\rho^{-N} = (1+\delta_r)^N \ge 1 + N\delta_r$. Choosing $N > 2/(\varepsilon\delta_r)$ gives $\rho^{-N} > 2/\varepsilon$, hence $V(\rho^N) \le 2\rho^N < \varepsilon$, contradicting the uniform floor.
+\end{proof}
+
+\begin{proposition}[Sharpness of Both Halves of Axiom~A]\label{prop:sharpness}
+Relaxing either finiteness of capacity or recurrence admits a $100\%$ classical ($\delta=1$ bit/step) collision-free counterexample with zero quantum coherence:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Relaxing finite capacity:} With growing capacity $C(N)=\lceil\log_2(N+1)\rceil + 1$ and an infinite blank tape, maintain a $\lceil\log_2(N+1)\rceil$-bit step counter $N$, write the classical branch bit $b_N\in\{0,1\}$ to cell $N$, read cell $N$ to undo reversibly, and increment $N\mapsto N+1$.
+  \item \textbf{Relaxing recurrence:} On $\ell^2(\N)$, the unilateral shift $S|n\rangle=|n+1\rangle$ ($S^*S=I$, $SS^*=I-|0\rangle\langle 0|\ne I$) implements an automatic moving head at $O(1)$ local depth with zero counter by writing $b_N$ at site $0$, undoing via site $0$, and applying $S$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Reciprocal Heralded Transfer and Two-Angle Rigidity (\texorpdfstring{$D=4,\kappa_*=1/\sqrt{2}$}{D=4, kappa*=1/sqrt(2)})}
+
+Consider $N$ independent qubits passed through an ideal heralded filter of rotation angle $x\in(0,\pi/2)$ with Born survival probability $p(x)=\cos^2 x$, so the accepted count is $K\sim\mathrm{Bin}(N,p(x))$. Independently, price a receiving aperture in $D\ge 3$ spacetime dimensions ($n:=D-2\ge 1$ transverse directions) governed by the shear-free, twist-free Raychaudhuri equation under a uniform canonical drive of angle $x$, duration $T$, and gain $\kappa>0$:
+\begin{equation}\label{eq:ray-uniform}
+  r''(u) = -\frac{x^2}{\kappa^2 n T^2}\,r(u),\qquad r(0)=1,\quad r'(0)=0,
+\end{equation}
+yielding fractional transverse area $q(x) = \cA(T)/\cA(0) = r(T)^n = \cos^n(cx)$, where $c := 1/(\kappa\sqrt{n})$, prior to any caustic ($cx < \pi/2$). Assuming uniform calibrated local slot density on the aperture ($M = Nq(x) + o(N)$ receiving slots), after the heralds a customer requests \emph{either} a forward transfer (all $K$ successful payloads into the aperture) \emph{or} a reverse transfer (fresh payloads filling the $M$ receiving slots into the successful sockets), drawing from a single reserve pool of $B_N$ auxiliary one-qubit links. By Schmidt-rank additivity across the cut, exact transfer requires $B_N = |K-M|$ auxiliary links, so $B_N/N \to |p(x)-q(x)|$ almost surely and in mean. Hence a sublinear reserve $o(N)$ with vanishing overflow exists if and only if $p(x)=q(x)$.
+
+\begin{theorem}[Two-Angle Capacity Rigidity]\label{thm:two-angle}
+Let $D\ge 3$ ($n=D-2\ge 1$), $\kappa>0$, and $c = 1/(\kappa\sqrt{n})$ satisfy the pre-caustic condition $c\cdot(\pi/3)<\pi/2$. Then reciprocal rate matching at the two angles $x=\pi/6$ and $2x=\pi/3$,
+\begin{equation}\label{eq:two-angle-eqs}
+  \cos^n\!\left(c\frac{\pi}{6}\right) = \cos^2\!\left(\frac{\pi}{6}\right) = \frac{3}{4}
+  \qquad\text{and}\qquad
+  \cos^n\!\left(c\frac{\pi}{3}\right) = \cos^2\!\left(\frac{\pi}{3}\right) = \frac{1}{4},
+\end{equation}
+holds if and only if
+\begin{equation}\label{eq:D4-kappa}
+  D = 4 \qquad\text{and}\qquad \kappa = \kappa_* := \frac{1}{\sqrt{2}}.
+\end{equation}
+In that case $p(x)=q(x)$ holds identically for every $x\in[0,\pi/2)$. Moreover, for every integer $D\ne 4$ and every $\kappa>0$, at least one of the two rate discrepancies $|p(\pi/6)-q(\pi/6)|$ or $|p(\pi/3)-q(\pi/3)|$ exceeds $0.007$.
+\end{theorem}
+
+\begin{proof}
+Sufficiency is immediate: at $D=4$ ($n=2$) and $\kappa=1/\sqrt{2}$, $c=1$ and \eqref{eq:two-angle-eqs} holds identically.
+
+For necessity, set $v = \cos(c\pi/6) > 0$ and $y = \cos(c\pi/3) = 2v^2 - 1 \in (0,1)$ (strictly positive since $c\pi/3 < \pi/2$). Equations~\eqref{eq:two-angle-eqs} read $v^n = 3/4$ and $y^n = 1/4$.
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item If $n=1$: $v=3/4$ gives $y = 2(9/16)-1 = 1/8 \ne 1/4$, contradiction.
+  \item If $n\ge 3$: set $w = \sqrt{y}\in(0,1)$, so $w^n = 1/2$ and $v^2 = (1+w^2)/2$, whence $((1+w^2)/2)^n = v^{2n} = (3/4)^2 = ((1+w^n)/2)^2$. We prove by induction on $n\ge 3$ that for every $w\in(0,1)$,
+  \begin{equation}\label{eq:poly-ind}
+    \left(\frac{1+w^2}{2}\right)^n < \left(\frac{1+w^n}{2}\right)^2,
+  \end{equation}
+  yielding an immediate contradiction. For any $m\ge 2$ and $w\in(0,1)$, observe the exact algebraic identity
+  \[
+    2(1+w^{m+1})^2 - (1+w^2)(1+w^m)^2
+    = (1-w^2)(1-w^{2m}) - 2w^m(1-w)^2.
+  \]
+  Since $w^{m-1}\le w$ for $m\ge 2$, $(1-w)(1+w^{m-1}) = 1-w+w^{m-1}-w^m \le 1-w^m$; because $2w^m < 2w^{m-1} \le 1+w^{m-1}$, multiplying by $(1-w)(1+w)(1+w^m) > 1-w$ yields
+  \[
+    2w^m(1-w)^2 < (1-w)(1-w^m) < (1-w^2)(1-w^{2m}),
+  \]
+  hence $(1+w^2)(1+w^m)^2 < 2(1+w^{m+1})^2$. Setting $m=2$ gives the base case $n=3$ of \eqref{eq:poly-ind}, and multiplying the induction hypothesis for $n$ by $(1+w^2)/2$ gives the step $n\to n+1$.
+\end{itemize}
+Therefore $n=2$, so $D=4$. Then $\cos(c\pi/3) = 1/2 = \cos(\pi/3)$ on $(0,\pi/2)$ forces $c=1$, hence $\kappa = 1/\sqrt{2}$.
+
+For the uniform finite margin: if $n=1$ and $y_1 = q(\pi/6) \in [0.743,0.757]$, then $q(\pi/3) = 2y_1^2 - 1 \le 0.1552 < 0.25 - 0.007$. If $n\ge 3$, put $t=2/n\le 2/3$; then $q(\pi/3)^{t/2} = 2y_1^t - 1$, and by monotonicity of power means $q(\pi/3)\ge (2\cdot 0.743^{2/3}-1)^3 > 0.26 > 0.25 + 0.007$.
+\end{proof}
+
+\begin{corollary}[General-Angle Dimensional and Coupling Locks]\label{cor:dim-kappa}
+For any $D\ge 3$, $\kappa>0$, and $\Phi\in(0,\pi/2)$ with $\Phi/(\sqrt{2}\kappa)<\pi/2$:
+\[
+  \cos^{D-2}\Phi = \cos^2\Phi \iff D=4,
+  \qquad\text{and}\qquad
+  \cos\!\left(\frac{\Phi}{\sqrt{2}\kappa}\right) = \cos\Phi \iff \kappa = \frac{1}{\sqrt{2}}.
+\]
+\end{corollary}
+
+\subsection{Lorentzian \texorpdfstring{$(1,3)$}{(1,3)} Signature Reconstruction from an Unnamed Exchange Graph}
+
+Start from $n\ge 3$ independent kinds of integer tallies $e_1,\dots,e_n$ in $\Z^n$, with no coordinates, clock, or sign of time provided to an observer. On a list of $n$ alternatives $(v_1,\dots,v_n)$ permit the elementary exchange involution
+\begin{equation}\label{eq:exchange-rule}
+  R_i : \quad v_i \longmapsto \sum_{j\ne i} v_j - v_i,
+  \qquad v_j \longmapsto v_j \quad (j\ne i).
+\end{equation}
+Call an \emph{elementary difference} any vector appearing in any list reachable from $(e_1,\dots,e_n)$ by finitely many exchanges, and form the simple undirected graph $\cG$ on $\Z^n$ joining $x,y$ whenever $y-x$ or $x-y$ is elementary, then erase all labels, origins, and signs.
+
+\begin{proposition}[Arity-4 Selection]\label{prop:arity4}
+Suppose there exists a nonzero symmetric bilinear comparison $B$ on $\Z^n$ ($n\ge 3$) invariant under permuting the original alternatives such that $B(v,v)=0$ on every elementary alternative in every list. Then $n=4$, and up to scale the associated half-square is
+\begin{equation}\label{eq:Q-form}
+  Q(x) = \sum_{1\le i < j \le 4} x_i x_j = \frac{1}{2}\!\left(s(x)^2 - \sum_{i=1}^4 x_i^2\right),
+  \qquad s(x) := \sum_{i=1}^4 x_i.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Permutation invariance and $B(e_i,e_i)=0$ force $B(e_i,e_j)=1$ ($i\ne j$) after scaling, so $Q(x)=\sum_{i<j}x_i x_j$. After one exchange on $e_1$, the new entry is $(-1,1,\dots,1)$, whose half-square is
+\[
+  \binom{n-1}{2} - (n-1) = \frac{(n-1)(n-4)}{2} = 0 \iff n = 4.
+\]
+At $n=4$, $B(R_1 e_1, e_j) = 1$ for every $j\ne 1$, so the Gram matrix $M_B = J - I_4$ (zeros on diagonal, ones off-diagonal) is preserved identically at every depth.
+\end{proof}
+
+\begin{theorem}[Lorentzian $(1,3)$ Signature, Exchange Orbit, and Future-Cone Rigidity]\label{thm:exchange-orbit}
+On $\R^4$ with $Q$ and $B(x,y) = Q(x+y)-Q(x)-Q(y) = s(x)s(y) - x\cdot y$:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Exact $(1,3)$ Lorentzian signature:} The matrix $M_B = J - I_4$ has determinant $\det M_B = -3$ and orthogonal eigenbasis $u_0=(1,1,1,1)$ with eigenvalue $+3$ and $u_1=(1,-1,0,0)$, $u_2=(1,1,-2,0)$, $u_3=(1,1,1,-3)$ each with eigenvalue $-1$.
+  \item \textbf{Isometric involutions and strict descent:} Each $R_i$ satisfies $R_i^2 = I$, $Q(R_i x) = Q(x)$, and $s(R_i x) = s(x) + x_i$. Whenever $Q(x)\ge 0$ and $s(x)>0$, we have $s(R_i x) > 0$ strictly, and $s(R_i x) < s(x)$ whenever $x_i < 0$.
+  \item \textbf{Future-cone closure and exact orbit:} For any $x,y\in\R^4$ with $Q(x),Q(y)\ge 0$ and $s(x),s(y)\ge 0$, Cauchy--Schwarz yields $B(x,y)\ge 0$ and $Q(x+y)\ge 0$. On $\Z^4$, the elementary differences are precisely the primitive integer null vectors ($Q(x)=0, \gcd(x)=1$) with $s(x)>0$, and their additive monoid is $\{x\in\Z^4 : Q(x)\ge 0,\; s(x)\ge 0\}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Direct matrix evaluation gives $M_B u_0 = 3u_0$, $M_B u_k = -u_k$ ($k=1,2,3$), and $\det M_B = 3\cdot(-1)^3 = -3$.
+
+(ii) $(R_i x)_i = -x_i$ and $(R_i x)_j = x_j + x_i$ ($j\ne i$) immediately give $R_i^2 = I$, $s(R_i x)=s(x)+x_i$, and $Q(R_i x)=Q(x)$. If $Q(x)\ge 0$ and $s(x)>0$, then $\sum_j x_j^2 \le s(x)^2$. Suppose $s(x)+x_i\le 0$; then $x_i \le -s(x) < 0$, so $x_i^2 \ge s(x)^2$, forcing $x_j=0$ for all $j\ne i$, whence $s(x)=x_i\le -s(x)$, contradicting $s(x)>0$. Thus $s(R_i x) > 0$, and clearly $x_i<0 \implies s(R_i x) < s(x)$.
+
+(iii) By Cauchy--Schwarz in $\R^4$, $(x\cdot y)^2 \le (\sum x_i^2)(\sum y_i^2) \le s(x)^2 s(y)^2$, so $B(x,y) = s(x)s(y) - x\cdot y \ge 0$, and $Q(x+y)=Q(x)+Q(y)+B(x,y)\ge 0$. For any integer $x\in\Z^4$ with $Q(x)\ge 0, s(x)>0$, repeatedly applying $R_i$ whenever $x_i<0$ strictly decreases the positive integer $s(x)$ and terminates in finitely many steps at a nonnegative column $y\in\Z_{\ge 0}^4$; if $x$ is primitive null, $y$ must have a single nonzero entry $1$ (a standard basis vector $e_j$), so reversing the reflections exhibits $x$ in the exchange orbit. Conversely, any integer cone element decomposes as a finite sum of elementary differences by undoing the reflections on its nonnegative representative.
+\end{proof}
+
+\begin{theorem}[Anonymous Reconstruction of Orientation, Translations, and $Q$]\label{thm:anonymous-lorentz}
+Let $\cG$ be the unlabelled undirected exchange graph on $\Z^4$. At each vertex $x$, form the auxiliary graph on the neighbours of $x$ by joining two distinct neighbours iff they have at most two common neighbours in $\cG$ (counting $x$). Then each auxiliary graph is connected and bipartite, separating the future and past null cones at $x$; exactly two global time orientations exist on $\cG$; unambiguous four-cycles recover parallel transport and the free transitive translation group $\Z^4$; unit-paired four-frames recover $Q(y-x)\in\Z$ for every pair $(x,y)$ including spacelike pairs; and $\Aut(\cG) = \Z^4 \rtimes O(Q,\Z)$.
+\end{theorem}
+
+\begin{proof}
+Identify $\Z^4$ with the $2\times 2$ Hermitian lattice over the Eisenstein integers $\mathcal{O}=\Z[\frac{1+\sqrt{-3}}{2}]$ via the four rank-$1$ matrices $v v^*$ for $v\in\{(1,0)^T,(0,1)^T,(1,1)^T,(\frac{1+\sqrt{-3}}{2},1)^T\}$, under which $Q = \det$ and the elementary differences are precisely $v v^*$ for coprime $v\in\mathcal{O}^2$ (using the Euclidean algorithm on $\mathcal{O}$). For two distinct same-side neighbours $p=vv^*, q=ww^*$ of $0$, $A=[v,w]$ is nonsingular and $p-q = A\diag(1,-1)A^*$ has infinitely many primitive decompositions $aa^*-bb^*$ via $[a,b] = A\begin{psmallmatrix}1+\theta & -\theta \\ \theta & 1-\theta\end{psmallmatrix}$ for $\theta\in \sqrt{-3}|\det A|^2\Z$, yielding infinitely many common neighbours and hence no auxiliary edge within one side. Conversely, $p,-p$ have unique common neighbour $0$, and $p,-q$ with $B(p,q)=1$ have exactly two common neighbours ($0$ and $p-q$) because $p+q$ is congruent to $I_2$, whose unique primitive decomposition is the two coordinate rank-$1$ projectors. Since the $B=1$ graph on positive rays is connected (every exchange joins the new ray to the three retained rays), the auxiliary graph is connected and bipartite. Connectedness of $\cG$ propagates the side choice uniquely up to global negation. Oriented four-cycles with exactly two length-$2$ paths identify opposite edges as equal translations, generating $\Z^4$; two forward differences have $B(p,q)=1$ iff the interval $[0,p+q]$ has exactly four vertices. Four mutually unit-paired forward differences have Gram determinant $-3$ equal to the ambient determinant, hence form a $\Z$-basis recovering $Q$ on all pairs and forcing $\Aut(\cG)=\Z^4\rtimes O(Q,\Z)$ (compare Zeeman's continuum theorem \cite{Zeeman1964}).
+\end{proof}
+
+% ==============================================================================
+\section{Four-Valent \texorpdfstring{$SU(2)$}{SU(2)} Quantum Tetrahedron and the Barbero--Immirzi Matching}
+\label{sec:tetrahedron}
+% ==============================================================================
+
+\subsection{The Four-Valent Intertwiner Qubit, Exact \texorpdfstring{$6j$}{6j}-Recoupling, and Volume Operator}
+
+Attach four spin-$1/2$ ports to each vertex of the discrete arithmetic network, carrying Hilbert space $(\C^2)^{\otimes 4}$ with $SU(2)$ generators $\vec{J}_a = \frac{1}{2}\vec{\sigma}_a$ ($a\in\{1,2,3,4\}$). Imposing the $SU(2)$ Gauss closure constraint $\sum_{a=1}^4 \vec{J}_a = 0$ projects onto the $2$-dimensional invariant intertwiner space $\cH_v := \Inv_{SU(2)}((\C^2)^{\otimes 4})\cong\C^2$ (one gravitational qubit per vertex). In the computational basis $|m_1 m_2 m_3 m_4\rangle$ ($m_a\in\{0,1\}$), the orthonormal $s$-channel $(12)(34)$ recoupling basis ($j_{12}=0,1$) is
+\begin{align}
+  |e_0\rangle &= \frac{1}{2}\big(|0101\rangle - |0110\rangle - |1001\rangle + |1010\rangle\big), \label{eq:e0}\\
+  |e_1\rangle &= \frac{1}{2\sqrt{3}}\big(2|0011\rangle + 2|1100\rangle - |0101\rangle - |0110\rangle - |1001\rangle - |1010\rangle\big), \label{eq:e1}
+\end{align}
+and the orthonormal $t$-channel $(13)(24)$ basis $\{|f_0\rangle,|f_1\rangle\}$ is obtained from $\{|e_0\rangle,|e_1\rangle\}$ by transposing ports $2\leftrightarrow 3$.
+
+\begin{theorem}[Four-Valent $SU(2)$ Intertwiner Recoupling and Volume Eigenstates]\label{thm:tetrahedron}
+On the two-dimensional intertwiner space $\cH_v = \operatorname{span}_{\C}\{|e_0\rangle,|e_1\rangle\} \subset (\C^2)^{\otimes 4}$ (recalling standard spin-$1/2$ $6j$ Racah recoupling and the Ashtekar--Lewandowski volume operator \cite{AshtekarLewandowski1997}, reproduced explicitly here and machine-checked in Lean to connect with Theorem~\ref{thm:two-angle}):
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Exact two-angle $6j$-recoupling probabilities:} The change-of-basis matrix $(U_{t\leftarrow s})_{\alpha\beta} = \langle f_\alpha | e_\beta \rangle$ is orthogonal, symmetric ($U_{t\leftarrow s}^2 = I_2$), and equals
+  \begin{equation}\label{eq:6j-matrix}
+    U_{t\leftarrow s} = \begin{pmatrix} \frac{1}{2} & \frac{\sqrt{3}}{2} \\ \frac{\sqrt{3}}{2} & -\frac{1}{2} \end{pmatrix},
+    \qquad
+    |U_{t\leftarrow s}|^2 = \begin{pmatrix} \frac{1}{4} & \frac{3}{4} \\ \frac{3}{4} & \frac{1}{4} \end{pmatrix}
+    = \begin{pmatrix} \cos^2(\pi/3) & \cos^2(\pi/6) \\ \cos^2(\pi/6) & \cos^2(\pi/3) \end{pmatrix}.
+  \end{equation}
+  Thus the internal $6j$-recoupling transitions of a single four-valent spin-$1/2$ tetrahedron reproduce the exact pair of transition probabilities $\{\cos^2(\pi/3),\cos^2(\pi/6)\}=\{1/4,3/4\}$ used in the two-angle capacity test of Theorem~\ref{thm:two-angle} that uniquely locks $D=4$ and $\kappa_*=1/\sqrt{2}$.
+  \item \textbf{Ashtekar--Lewandowski volume operator:} The oriented volume-squared operator $\hat Q_v := \varepsilon_{ijk} J_1^i J_2^j J_3^k = i[\vec{J}_1\cdot\vec{J}_2,\,\vec{J}_2\cdot\vec{J}_3]$ \cite{AshtekarLewandowski1997} restricts on $\{|e_0\rangle,|e_1\rangle\}$ to
+  \begin{equation}\label{eq:vol-op}
+    \hat Q_v\big|_{\cH_v} = \begin{pmatrix} 0 & -\frac{i\sqrt{3}}{4} \\ \frac{i\sqrt{3}}{4} & 0 \end{pmatrix} = \frac{\sqrt{3}}{4}\,\sigma_y,
+    \qquad
+    \hat Q_v^2 = \frac{3}{16}I_2,
+    \qquad
+    \{U_{t\leftarrow s},\,\hat Q_v\} = 0.
+  \end{equation}
+  \item \textbf{Regular quantum tetrahedron eigenstates and $\Q(\sqrt{-3})$ symmetry:} The volume eigenstates $|\pm\rangle_y := \frac{1}{\sqrt{2}}(|e_0\rangle \pm i|e_1\rangle)$ ($\hat Q_v|\pm\rangle_y = \pm\frac{\sqrt{3}}{4}|\pm\rangle_y$) satisfy the exact regular-tetrahedron dihedral cosine
+  \begin{equation}\label{eq:dihedral}
+    \frac{\langle \pm | \vec{J}_a\cdot\vec{J}_b | \pm \rangle}{\langle \pm | \vec{J}_a^2 | \pm \rangle} = -\frac{1}{3}
+    \qquad\text{for all } 1\le a < b \le 4.
+  \end{equation}
+  Any transposition of two faces exchanges $|+\rangle_y \leftrightarrow |-\rangle_y$ (orientation reversal), while the $3$-cycle $(123)$ acts on $\{|e_0\rangle,|e_1\rangle\}$ by $P_{(123)} = \begin{psmallmatrix} -1/2 & -\sqrt{3}/2 \\ \sqrt{3}/2 & -1/2 \end{psmallmatrix}$ ($P_{(123)}^3 = I_2$), multiplying $|+\rangle_y$ by the primitive cube root of unity $\omega = -\frac{1}{2} - \frac{i\sqrt{3}}{2}\in\Q(\sqrt{-3})$ ($\omega^3 = 1$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All components of $|e_0\rangle,|e_1\rangle$ are supported on $\sum_{a=1}^4 m_a = 2$ ($J_{\mathrm{tot}}^z = 0$) and are annihilated by $J_{\mathrm{tot}}^\pm$, with integer-scaled inner products $\|2e_0\|^2 = 4$, $\|2\sqrt{3}\,e_1\|^2 = 12$, $\langle 2e_0|2\sqrt{3}\,e_1\rangle = 0$. Computing the four overlaps with $|f_0\rangle,|f_1\rangle$ gives $\langle 2f_0|2e_0\rangle = 2$, $\langle 2f_0|2\sqrt{3}\,e_1\rangle = 6$, $\langle 2\sqrt{3}\,f_1|2e_0\rangle = 6$, $\langle 2\sqrt{3}\,f_1|2\sqrt{3}\,e_1\rangle = -6$, which after dividing by the norms yields \eqref{eq:6j-matrix} identically.
+
+Because $[J_2^i,J_2^j]=i\varepsilon_{ijk}J_2^k$, we have $i[\vec{J}_1\cdot\vec{J}_2,\,\vec{J}_2\cdot\vec{J}_3] = \varepsilon_{ijk}J_1^i J_2^j J_3^k$. On $\{|e_0\rangle,|e_1\rangle\}$, $\vec{J}_1\cdot\vec{J}_2 = \diag(-3/4, 1/4)$ while $\vec{J}_2\cdot\vec{J}_3 = U_{t\leftarrow s}\diag(-3/4,1/4)U_{t\leftarrow s} = \begin{psmallmatrix} 0 & -\sqrt{3}/4 \\ -\sqrt{3}/4 & -1/2 \end{psmallmatrix}$ (up to port relabelling $(1\leftrightarrow 2)$ which preserves $|e_0\rangle,|e_1\rangle$ up to sign); taking $i[\vec{J}_1\cdot\vec{J}_2,\vec{J}_2\cdot\vec{J}_3]$ directly yields $\frac{\sqrt{3}}{4}\sigma_y$, whence $\hat Q_v^2 = \frac{3}{16}I_2$ and $\{U_{t\leftarrow s},\hat Q_v\}=0$.
+
+Finally, in $|\pm\rangle_y$, the alternating group $A_4$ permutes all six unordered face pairs transitively while preserving $|\pm\rangle_y$ up to phase; hence all six expectations $\langle\pm|\vec{J}_a\cdot\vec{J}_b|\pm\rangle$ ($a<b$) are equal. Squaring Gauss closure $\sum_{a=1}^4 \vec{J}_a = 0$ gives $6\langle\vec{J}_a\cdot\vec{J}_b\rangle = -\frac{1}{2}\sum_{a=1}^4 \frac{3}{4} = -\frac{3}{2}$, so $\langle\vec{J}_a\cdot\vec{J}_b\rangle = -\frac{1}{4}$ and the ratio to $\langle\vec{J}_a^2\rangle = \frac{3}{4}$ is $-\frac{1}{3}$. Direct matrix multiplication verifies $P_{(123)}(1,i)^T = \omega(1,i)^T$ and $\omega^3 = 1$.
+\end{proof}
+
+\subsection{Cauchy--Schwarz / Picone--Rayleigh Focusing Sandwich, Area Floor, and Barbero--Immirzi Matching}
+
+In $SU(2)$ loop quantum gravity \cite{Barbero1995,Immirzi1997,AshtekarLewandowski1995}, a spin-$j$ link piercing a $2$-surface contributes area $A(j) = 8\pi\gamma\ellP^2\sqrt{j(j+1)}$ ($\ellP^2 := G_4\hbar$, $c=1$), where the Barbero--Immirzi parameter $\gamma>0$ is traditionally free. Along a twist-free $4$D null congruence on $[0,T]$ ($T>0$), the Sachs--Raychaudhuri equation for the area-radius $r(u)=\cA(u)^{1/2}$ reads $r''(u) = -f(u)r(u)$ with $f(u) = g(u)^2 + s(u)$, where $g(u)^2 = 4\pi G_4 T_{uu}(u)\ge 0$ is the matter focusing drive and $s(u)=\frac{1}{2}\|\sigma(u)\|_F^2\ge 0$ is the shear contribution. Integrating a spatially uniform transverse null flux across a cell of area $A_{\mathrm{cell}}>0$ gives total null energy $E_{\mathrm{null}} = \frac{A_{\mathrm{cell}}}{4\pi G_4}\int_0^T g(u)^2\,du$, while the integrated matter focusing angle is $\Theta(T)=\int_0^T g(u)\,du$.
+
+It is crucial to distinguish the direction of two complementary analytic inequalities: Cauchy--Schwarz bounds $E_{\mathrm{null}}T/A_{\mathrm{cell}}$ from \emph{below} by $\Theta(T)^2$, whereas avoiding an interior caustic for a \emph{time-symmetric} pulse bounds $E_{\mathrm{null}}T/A_{\mathrm{cell}}$ from \emph{above} via the Picone--Rayleigh variational identity.
+
+\begin{theorem}[Cauchy--Schwarz Lower Bound and Picone--Rayleigh Upper Bound for Time-Symmetric Focusing]\label{thm:focusing-sandwich}
+Let $T>0$, let $g\in C([0,T])$ with $\Theta(u):=\int_0^u g(t)\,dt$ and $E_2(u):=\int_0^u g(t)^2\,dt$, and let $r\in C^2([0,T])$ solve $r''(u)=-f(u)r(u)$ with $r(0)=1$, $r'(0)=0$, total focusing $f\in C([0,T])$ obeying $f(u)\ge g(u)^2\ge 0$, and $F(u):=\int_0^u f(t)\,dt$. Write $E_{\mathrm{null}}:=\frac{A_{\mathrm{cell}}}{4\pi G_4}E_2(T)$ for any $A_{\mathrm{cell}},G_4>0$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Genuine Cauchy--Schwarz lower bound:} Unconditionally,
+  \begin{equation}\label{eq:cs-lower}
+    \Theta(T)^2 \le T\,E_2(T) = \frac{4\pi G_4 E_{\mathrm{null}}T}{A_{\mathrm{cell}}} \le T\,F(T).
+  \end{equation}
+  \item \textbf{Picone--Rayleigh upper bound (time-symmetric, interior-caustic-free pulses):} If $f$ is time-symmetric ($f(T-u)=f(u)$ on $[0,T]$) and $r$ is interior-caustic-free ($r(u)>0$ on $[0,T)$ and $r(T)\ge 0$), then
+  \begin{equation}\label{eq:pr-upper}
+    \frac{4\pi G_4 E_{\mathrm{null}}T}{A_{\mathrm{cell}}} = T\,E_2(T) \le T\,F(T) \le \left(\frac{\pi}{2}\right)^2.
+  \end{equation}
+  Combining \eqref{eq:cs-lower} and \eqref{eq:pr-upper} yields the focusing-angle cap $|\Theta(T)| \le \pi/2$.
+  \item \textbf{Sharpness:} For every $T>0$, the constant shear-free drive $g_*(u)=\frac{\pi}{2T}$, $f_*(u)=\left(\frac{\pi}{2T}\right)^2$, $r_*(u)=\cos\!\left(\frac{\pi u}{2T}\right)$ satisfies all hypotheses of \textup{(i)}--\textup{(ii)} and saturates both inequalities simultaneously: $\Theta_*(T)=\pi/2$ and $T\,F_*(T)=(\pi/2)^2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Put $c:=\Theta(T)/T$ and $\Phi(u):=E_2(u)-2c\,\Theta(u)+c^2 u$. Then $\Phi'(u)=(g(u)-c)^2\ge 0$ on $[0,T]$, so $0=\Phi(0)\le\Phi(T)=E_2(T)-\Theta(T)^2/T$, giving $\Theta(T)^2\le T\,E_2(T)$. Since $g^2\le f$, $(F-E_2)' = f-g^2\ge 0$, so $E_2(T)\le F(T)$.
+
+(ii) Define $y(u):=\cos\!\left(\frac{\pi u}{2T}\right)$, $I_c(u):=\int_0^u f(t)\cos^2\!\left(\frac{\pi t}{2T}\right)dt$, and $I_s(u):=\int_0^u f(t)\sin^2\!\left(\frac{\pi t}{2T}\right)dt$. Clearly $F(T)=I_c(T)+I_s(T)$. By time-symmetry $f(T-u)=f(u)$ and $\sin\!\left(\frac{\pi(T-u)}{2T}\right)=\cos\!\left(\frac{\pi u}{2T}\right)$, the function $H(u):=I_c(u)+I_s(T-u)$ satisfies $H'(u)=0$ identically on $[0,T]$, hence $I_c(T)=H(T)=H(0)=I_s(T)$ and $F(T)=2I_c(T)$.
+
+Since $f\ge 0$ and $r\ge 0$ on $[0,T]$, $r''=-fr\le 0$, so $r'$ is nonincreasing on $[0,T]$ with $r'(T)\le r'(u)\le r'(0)=0$. By concavity of $r$ with $r(0)=1$ and $r(T)\ge 0$, every $u\in[0,T]$ obeys $r(u)\ge (T-u)/T$. Set $A(u):=\frac{\pi^2}{4T^2}\big(\frac{u}{2}-\frac{T}{2\pi}\sin\frac{\pi u}{T}\big)$, whose derivative is $A'(u)=y'(u)^2$, and on $[0,T)$ form the Picone function $P(u):=y(u)^2 r'(u)/r(u)$ and $Q(u):=P(u)+I_c(u)-A(u)$. Differentiating on $[0,u]$ for any $u\in[0,T)$ gives the exact Picone identity
+\[
+  Q'(t) = P'(t) + f(t)y(t)^2 - y'(t)^2 = -\left(y'(t) - y(t)\frac{r'(t)}{r(t)}\right)^2 \le 0,
+\]
+so $Q(u)\le Q(0)=0$ and hence $I_c(u)\le A(u)-P(u)$. Since $0\le y(u)=\sin\!\left(\frac{\pi(T-u)}{2T}\right)\le \frac{\pi(T-u)}{2T}$, $0\le -r'(u)\le -r'(T)$, and $r(u)\ge (T-u)/T$, we obtain
+\[
+  -P(u) = \frac{y(u)^2(-r'(u))}{r(u)} \le \frac{\pi^2(-r'(T))}{4T}(T-u) \qquad (u\in[0,T)).
+\]
+Passing $u\to T^-$ by continuity of $I_c$ and $A$ at $T$ gives $I_c(T)\le A(T)=\frac{\pi^2}{8T}$, whence $F(T)=2I_c(T)\le\frac{\pi^2}{4T}$ and $T\,F(T)\le(\pi/2)^2$.
+
+(iii) Direct differentiation checks $r_*''=-f_* r_*$, $r_*(0)=1$, $r_*'(0)=0$, $r_*>0$ on $[0,T)$, $r_*(T)=0$, $\Theta_*(T)=\pi/2$, and $T\,F_*(T)=(\pi/2)^2$.
+\end{proof}
+
+\begin{remark}[Why Cauchy--Schwarz Alone Cannot Yield an Area Floor, and Why Time-Symmetry Is Necessary]\label{rem:cs-vs-pr}
+The Cauchy--Schwarz inequality \eqref{eq:cs-lower} gives a \emph{lower} bound $E_{\mathrm{null}}\ge \frac{A_{\mathrm{cell}}\Theta(T)^2}{4\pi G_4 T}$ on the null energy, which goes in the same direction as the Margolus--Levitin lower bound $E_{\mathrm{null}}\ge \frac{\pi\hbar}{2T}$ and therefore cannot imply any lower bound on $A_{\mathrm{cell}}$. What supplies the opposite-direction \emph{upper} bound \eqref{eq:pr-upper} is the Picone--Rayleigh inequality for \emph{time-symmetric}, interior-caustic-free pulses. Time-symmetry cannot be dropped: an asymmetric pulse with $f(u)=0$ on $[0,T-\varepsilon)$ and $f(u)=\left(\frac{\pi}{2\varepsilon}\right)^2$ on $[T-\varepsilon,T]$ (or a continuous ramp mollification thereof) has $r(u)=1$ on $[0,T-\varepsilon]$ and $r(u)=\cos\!\left(\frac{\pi(u-T+\varepsilon)}{2\varepsilon}\right)$ on $[T-\varepsilon,T]$, remaining interior-caustic-free on $[0,T)$ with $r(T)=0$ yet achieving $T\,F(T)=\frac{\pi^2 T}{4\varepsilon}\to\infty$ as $\varepsilon\to 0^+$ (at the price of a divergent terminal focusing slope $-r'(T)=\frac{\pi}{2\varepsilon}\to\infty$).
+\end{remark}
+
+\begin{theorem}[Reversible-Gate Area Floor and Algebraic Barbero--Immirzi Matching]\label{thm:immirzi}
+Let a transverse $4$D light-sheet cell of area $A_{\mathrm{cell}}>0$ carry a time-symmetric, interior-caustic-free focusing pulse satisfying the hypotheses of Theorem~\ref{thm:focusing-sandwich}\textup{(ii)} in duration $T>0$.
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Duration-independent area floor:} If the cell's uniform transverse null energy $E_{\mathrm{null}} = \frac{A_{\mathrm{cell}}}{4\pi G_4}\int_0^T g(u)^2\,du$ obeys the Margolus--Levitin speed limit $E_{\mathrm{null}} T \ge \frac{\pi\hbar}{2}$ \cite{MargolusLevitin1998} (for an orthogonal quantum transition), then combining \eqref{eq:pr-upper} with $E_{\mathrm{null}}T\ge \frac{\pi\hbar}{2}$ cancels $T$ and $\pi$ identically and forces
+  \begin{equation}\label{eq:area-floor}
+    A_{\mathrm{cell}} \ge 8 G_4\hbar = 8\ellP^2.
+  \end{equation}
+  \item \textbf{Algebraic Barbero--Immirzi matching (identification postulate):} Postulating that the minimal $j=1/2$ LQG puncture area $A(1/2) = 4\pi\sqrt{3}\,\gamma\ellP^2$ equals the saturated reversible-gate floor $A_{\mathrm{cell}} = 8\ellP^2$ is algebraically equivalent to
+  \begin{equation}\label{eq:gamma-star}
+    \gamma = \gamma_* := \frac{2}{\pi\sqrt{3}} \approx 0.3675526.
+  \end{equation}
+  \item \textbf{Coherent-to-thermal ratio and holographic consistency:} Relative to the Domagala--Lewandowski pure-$j=1/2$ Bekenstein--Hawking value $\gamma_{\mathrm{DL}}^{(1/2)} = \frac{\ln 2}{\pi\sqrt{3}}$ \cite{DomagalaLewandowski2004,Meissner2004},
+  \begin{equation}\label{eq:coh-therm}
+    \frac{\gamma_{\mathrm{DL}}^{(1/2)}}{\gamma_*} = \frac{\ln 2}{2} \approx 0.3465736 < 1.
+  \end{equation}
+  At $\gamma=\gamma_*$, the asymptotic microstate entropy ratio $\alpha = S_{\mathrm{micro}}/S_{\mathrm{BH}}$ solving Meissner's partition equation $\sum_{j\in\frac{1}{2}\N_+} d(j)\exp(-2\pi\gamma_*\alpha\sqrt{j(j+1)}) = 1$ strictly obeys $\alpha < 1$ across every spin-network sector: $\alpha = \frac{\ln 2}{2}\approx 0.3466$ for pure $j=1/2$, and (numerically) $\alpha\approx 0.6463$ for $U(1)$ all-$j$ ($d(j)=2$) and $\alpha\approx 0.7457$ for full $SU(2)$ all-$j$ ($d(j)=2j+1$). Saturation $S=S_{\mathrm{BH}}$ at $A_{\mathrm{cell}}=8\ellP^2$ occurs at effective degeneracy $d_{\mathrm{eff}} = e^2 > 2$ per cell.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Combining $E_{\mathrm{null}}T \ge \frac{\pi\hbar}{2}$ with the Picone--Rayleigh upper bound \eqref{eq:pr-upper} yields $4\pi G_4(\frac{\pi\hbar}{2}) \le 4\pi G_4 E_{\mathrm{null}} T \le \frac{\pi^2}{4}A_{\mathrm{cell}}$; dividing by $\pi^2 > 0$ gives $2 G_4\hbar \le A_{\mathrm{cell}}/4$, i.e., $A_{\mathrm{cell}} \ge 8 G_4\hbar$.
+(ii) $4\pi\sqrt{3}\,\gamma = 8 \iff \gamma = 2/(\pi\sqrt{3})$.
+(iii) Dividing $\ln 2/(\pi\sqrt{3})$ by $2/(\pi\sqrt{3})$ gives $\ln 2/2$; since $e^2 \ge 1+2 = 3 > 2$, $\ln 2 < 2$ and $\ln 2/2 < 1$. The $U(1)$ and $SU(2)$ all-$j$ roots follow by strict monotonicity of the Meissner sum in $\alpha$ and direct numerical root-finding.
+\end{proof}
+
+% ==============================================================================
+\section{Nonlinear Weyl-Shear Focusing and Zero-Anomaly Lattice Wheeler--DeWitt Commutators}
+\label{sec:weyl-dirac}
+% ==============================================================================
+
+\subsection{Universal Reversible Caustic Bound via \texorpdfstring{$\SL(2,\R)$}{SL(2,R)} Transfer Matrices}
+
+Along any twist-free $4$D null geodesic congruence with affine parameter $u\in[0,T]$, area $\cA(u)$, expansion $\theta = \cA'/\cA$, and trace-free shear $\sigma_{ab}(u)$, the exact Sachs--Raychaudhuri equations \cite{Raychaudhuri1955,Sachs1961} with $G_{\mu\nu}+\Lambda g_{\mu\nu} = 8\pi G_4 T_{\mu\nu}$ read
+\begin{equation}\label{eq:sachs-ray}
+  \theta' = -\frac{1}{2}\theta^2 - \sigma_{ab}\sigma^{ab} - 8\pi G_4 T_{\mu\nu}k^\mu k^\nu,
+  \qquad
+  \dot\sigma_{ab} + \theta\sigma_{ab} = -C_{acbd}k^c k^d.
+\end{equation}
+Setting the area-radius $r(u):=\cA(u)^{1/2}$ ($\theta = 2r'/r$) turns \eqref{eq:sachs-ray} into the exact Sturm--Liouville equation
+\begin{equation}\label{eq:sturm}
+  r''(u) = -\big(g_{\mathrm{mat}}(u)^2 + s(u)\big)r(u),
+  \qquad g_{\mathrm{mat}}(u)^2 := 4\pi G_4 T_{\mu\nu}k^\mu k^\nu \ge 0,
+  \qquad s(u) := \frac{1}{2}\|\sigma(u)\|_F^2 \ge 0.
+\end{equation}
+
+\begin{theorem}[Universal Reversible Caustic Bound]\label{thm:caustic}
+Let $g\in L^2([0,T])$ be nonnegative and time-symmetric, $g(T-u)=g(u)$, and let $r_0$ solve $r_0'' = -g(u)^2 r_0$ with $r_0(0)=1, r_0'(0)=0$. Set $\Theta := \int_0^T g(u)\,du$. If $r_0(u)>0$ on $[0,T]$ (caustic-free), then $r_0(T) \le \cos\Theta$, with equality iff $g$ is constant a.e.; in particular, $\Theta\ge\pi/2$ necessarily forces a caustic in $[0,T]$.
+\end{theorem}
+
+\begin{proof}
+By $L^2$ approximation of $g$ by strictly positive symmetric step functions with $2k$ blocks $(g_1,t_1),\dots,(g_k,t_k),(g_k,t_k),\dots,(g_1,t_1)$ ($a_j=g_j t_j>0$), each block acts on $(r,r')^T$ by the $\SL(2,\R)$ matrix
+\[
+  M(g,a) = \begin{pmatrix} \cos a & g^{-1}\sin a \\ -g\sin a & \cos a \end{pmatrix}.
+\]
+Induct outward from the center on the inner symmetric product $M_{\mathrm{in}} = M(g_{\mathrm{eff}},\theta_{\mathrm{in}})$ with $g_{\mathrm{eff}}>0$ and $\Theta_{\mathrm{in}}\le \theta_{\mathrm{in}} < \pi/2$ (base case $k=1$: $M_{\mathrm{in}}=M(g_k,2a_k)$). Sandwiching by $M(g,a)$ on both sides yields equal diagonal entries
+\begin{equation}\label{eq:sl2-step}
+  r_{\mathrm{new}} = (M_{\mathrm{new}})_{11} = (M_{\mathrm{new}})_{22}
+  = \cos(2a)\cos\theta_{\mathrm{in}} - \frac{1}{2}\!\left(\frac{g}{g_{\mathrm{eff}}} + \frac{g_{\mathrm{eff}}}{g}\right)\sin(2a)\sin\theta_{\mathrm{in}}.
+\end{equation}
+Since the pulse is caustic-free, $\sin(2a)>0$ and $\sin\theta_{\mathrm{in}}>0$. By AM--GM, $\frac{1}{2}(g/g_{\mathrm{eff}}+g_{\mathrm{eff}}/g)\ge 1$ with equality iff $g=g_{\mathrm{eff}}$, so
+\[
+  r_{\mathrm{new}} \le \cos(2a)\cos\theta_{\mathrm{in}} - \sin(2a)\sin\theta_{\mathrm{in}} = \cos(2a+\theta_{\mathrm{in}}) \le \cos(2a+\Theta_{\mathrm{in}}) = \cos\Theta_{\mathrm{new}}.
+\]
+Caustic-freeness forces $r_{\mathrm{new}}\in(0,1)$ (ruling out $\Theta_{\mathrm{new}}\ge\pi/2$), and unimodularity $\det M_{\mathrm{new}}=1$ restores the form $M(g_{\mathrm{eff,new}},\arccos r_{\mathrm{new}})$ to continue the induction.
+\end{proof}
+
+\subsection{Full 4D Inhomogeneous Nonlinear Weyl-Shear Survival and Trapped-Surface Bracket}
+
+\begin{theorem}[Weyl-Shear Survival of $\kappa_*=1/\sqrt{2}$ and Two-Sided MOTS Bracket]\label{thm:weyl-mots}
+On any smooth $4$D Lorentzian spacetime obeying the Einstein equations with arbitrary inhomogeneous dynamical Weyl tensor $C_{abcd}$ and continuous shear $s(u)=\frac{1}{2}\|\sigma(u)\|_F^2\ge 0$:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Exact Wronskian deficit identity and survival of $\kappa_*=1/\sqrt{2}$:} Let $r_0$ solve $r_0'' = -g_{\mathrm{mat}}^2 r_0$ and $r$ solve $r'' = -(g_{\mathrm{mat}}^2+s)r$ with $r(0)=r_0(0)=1$, $r'(0)=r_0'(0)=0$. Whenever $r(u),r_0(u)>0$ on $[0,T]$, the Wronskian $W = r'r_0 - r r_0'$ satisfies $W' = -s r r_0 \le 0$, yielding
+  \begin{equation}\label{eq:wronskian}
+    r(T) = r_0(T)\!\left(1 - \int_0^T \frac{du}{r_0(u)^2}\int_0^u s(v)\,r(v)r_0(v)\,dv\right) \le r_0(T).
+  \end{equation}
+  For every time-symmetric matter drive with Fubini--Study angle $\Phi_{\mathrm{FS}}$ satisfying $\Theta \ge \Phi_{\mathrm{FS}}/(\sqrt{2}\kappa)$, $\cA_{\mathrm{full}}(T)=r(T)^2\le r_0(T)^2 \le \cos^2(\Phi_{\mathrm{FS}}/(\sqrt{2}\kappa))$. Thus nonnegative dynamical Weyl shear strictly reinforces focusing along twist-free null congruences: it never violates the upper focusing bound $\cA_{\mathrm{full}}(T)\le\cos^2\Phi_{\mathrm{FS}}$ at $\kappa_*=1/\sqrt{2}$ (while caustic-free orthogonal gates in the shear-free limit require $\kappa\ge 1/\sqrt{2}$).
+  \item \textbf{Exact two-sided finite-aperture trapped-surface (MOTS) bracket:} Let $r(u)>0$ on $[0,T]$ solve $r''=-f r$ with $f(u)=g_{\mathrm{mat}}(u)^2+s(u)\ge 0$ and initially expanding spherical data $r(0)=R_0>0$, $r'(0)=1$ ($\theta(0)=2/R_0>0$). Set $F(T):=\int_0^T f(u)\,du$ and $G(T):=\int_0^T (R_0+u)f(u)\,du$. Then:
+  \begin{align}
+    F(T) \ge \frac{1}{R_0} &\implies \theta(T) = \frac{2r'(T)}{r(T)} \le 0 \quad\text{(guaranteed trapped surface / MOTS)}, \label{eq:mots-trapped}\\
+    G(T) < 1 &\implies \theta(T) > 0 \quad\text{(guaranteed untrapped expansion throughout $[0,T]$)}. \label{eq:mots-untrapped}
+  \end{align}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Differentiating $W = r'r_0 - rr_0'$ gives $W' = r''r_0 - rr_0'' = -srr_0 \le 0$ with $W(0)=0$, so $W(u)\le 0$ on $[0,T]$. Hence $(r/r_0)' = W/r_0^2 \le 0$, so $r/r_0$ is antitone on $[0,T]$ and $r(T)/r_0(T) \le r(0)/r_0(0)=1$; integrating twice yields \eqref{eq:wronskian}. Combining with Theorem~\ref{thm:caustic} gives $\cA_{\mathrm{full}}(T)\le \cos^2(\Phi_{\mathrm{FS}}/(\sqrt{2}\kappa))$.
+
+(ii) Set $h := r'/r$. Differentiating yields the exact Riccati ODE $h' = -h^2 - f$. Thus $(h + F)' = -h^2 \le 0$, so $h(T) + F(T) \le h(0) + F(0) = 1/R_0$; if $F(T)\ge 1/R_0$, then $h(T)\le 0$, proving \eqref{eq:mots-trapped}. Conversely, $r''=-fr\le 0$ makes $r'$ antitone, so $r'(u)\le r'(0)=1$ and $(r(u)-(R_0+u))' = r'(u)-1\le 0$, giving concavity $r(u)\le R_0+u$ on $[0,T]$. Therefore $(r' + G)' = f(u)(R_0 + u - r(u)) \ge 0$, so $r'(T)+G(T)\ge r'(0)+G(0)=1$; if $G(T)<1$, then $r'(T)>0$ (and the same holds on every subinterval $[0,u]\subseteq[0,T]$), proving \eqref{eq:mots-untrapped}.
+\end{proof}
+
+\subsection{Zero-Anomaly Edge CCR Commutator for a 3-Field Lattice Wheeler--DeWitt Model}
+
+Let $\Gamma = (V,E)$ be any spatial graph (in particular, the dual graph of four-valent quantum tetrahedra from Theorem~\ref{thm:tetrahedron}). Attach to each vertex $x\in V$ canonical pairs $(\tau_x,\hat\Pi_{\tau,x})$, $(\beta_x,\hat\Pi_{\beta,x})$, $(\chi_x,\hat\Pi_{\chi,x})$ obeying $[q_x,\hat\Pi_{q,y}] = i\hbar\delta_{xy}$ (hence $[\hat\Pi_{\tau,x},e^{\tau_x}] = -i\hbar e^{\tau_x}$), together with the normalized tetrahedral volume-orientation operator $\hat\sigma_{y,x} := \frac{4}{\sqrt{3}}\hat Q_{v_x}$ on $\cH_{v_x}\cong\C^2$, and write the covariant matter momentum $\tilde\Pi_{\chi,x} := \hat\Pi_{\chi,x} - \kappa_*\hat\sigma_{y,x}$ (which obeys the same CCR $[\tilde\Pi_{\chi,x},\chi_x]=-i\hbar$). Define a $3$-field inhomogeneous lattice Wheeler--DeWitt Hamiltonian constraint using the \textbf{geometric-mean edge metric} $e^{\tau_x+\tau_y} = r_x r_y$:
+\begin{equation}\label{eq:wdw-H}
+  \hat H_x := \hat\Pi_{\tau,x}^2 - \hat\Pi_{\beta,x}^2 - 2\tilde\Pi_{\chi,x}^2
+  + \frac{1}{2}\sum_{y\sim x} e^{\tau_x+\tau_y}\Big((\beta_y-\beta_x)^2 + 2(\chi_y-\chi_x)^2\Big),
+\end{equation}
+and the smeared constraint $\hat H[N] := \sum_{x\in V} N_x \hat H_x$ for $N:V\to\R$.
+
+\begin{theorem}[Zero-Anomaly Edge CCR Commutator and Carrollian Contraction]\label{thm:dirac}
+For every spatial graph $\Gamma=(V,E)$, every pair of lapse functions $N,M:V\to\R$, and all $\hbar,\kappa_*>0$, within the associative canonical commutation algebra of the $3$-field lattice model \eqref{eq:wdw-H}:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Exact non-adjacent locality:} $[\hat H_x,\hat H_y] = 0$ identically whenever $x\ne y$ and $(x,y)\notin E$.
+  \item \textbf{Exact edge CCR commutator with zero $\hbar^2$ ordering remainder:}
+  \begin{equation}\label{eq:dirac-comm}
+    \big[\hat H[N],\,\hat H[M]\big]
+    = i\hbar \sum_{(u,v)\in E} (N_u M_v - N_v M_u)\, e^{\tau_u+\tau_v}
+      \Big(-2\hat P_{uv}^{(\beta)} - 8\hat P_{uv}^{(\chi)} + \hat P_{uv}^{(\tau)}\Big),
+  \end{equation}
+  where the three discrete edge generators are
+  \begin{align*}
+    \hat P_{uv}^{(\beta)} &:= (\beta_v-\beta_u)(\hat\Pi_{\beta,u}+\hat\Pi_{\beta,v}), &
+    \hat P_{uv}^{(\chi)} &:= (\chi_v-\chi_u)(\tilde\Pi_{\chi,u}+\tilde\Pi_{\chi,v}), \\
+    \hat P_{uv}^{(\tau)} &:= D_{uv}^2(\hat\Pi_{\tau,v}-\hat\Pi_{\tau,u}), &
+    D_{uv}^2 &:= (\beta_v-\beta_u)^2 + 2(\chi_v-\chi_u)^2.
+  \end{align*}
+  Every factor commutes strictly with its partner:
+  \[
+    [e^{\tau_u+\tau_v},\,\hat\Pi_{\tau,v}-\hat\Pi_{\tau,u}] = 0,
+    \qquad
+    [\beta_v-\beta_u,\,\hat\Pi_{\beta,u}+\hat\Pi_{\beta,v}] = 0,
+    \qquad
+    [\chi_v-\chi_u,\,\tilde\Pi_{\chi,u}+\tilde\Pi_{\chi,v}] = 0,
+  \]
+  so every term on the right-hand side of \eqref{eq:dirac-comm} is symmetrically ordered with zero formal ordering ambiguity and zero $\hbar^2$ remainder in the CCR algebra.
+  \item \textbf{Site-weighted metric remainder:} Replacing $e^{\tau_u+\tau_v}$ by the naive site-weighted metric $e^{2\tau_x}$ breaks the cancellation and leaves a non-vanishing $\hbar^2$ remainder proportional to $\hbar^2(e^{2\tau_u}-e^{2\tau_v})\ne 0$ whenever $\tau_u\ne\tau_v$.
+  \item \textbf{Formal small-spacing expansion and exponential Carrollian contraction:} On a $3$D cubic lattice of spacing $a\to 0$, formal Taylor expansion of $-2\hat P_{uv}^{(\beta)} - 8\hat P_{uv}^{(\chi)}$ on smooth fields reproduces the continuum $3+1$D hypersurface-deformation form $i\hbar\int d^3x\, q^{ij}(N\partial_j M - M\partial_j N)\hat{\mathcal{H}}_i^{\mathrm{cov}}$ \cite{Dirac1958,HKT1976} with inverse spatial metric $q^{ij}=4e^{2\tau}\delta^{ij}$, while $\hat P_{uv}^{(\tau)}$ is formally $O(a^2)$. Conversely, as $\tau_x\to-\infty$ toward a classical BKL regime \cite{BKL1970}, $e^{\tau_u+\tau_v}\to 0$ exponentially (for every $\varepsilon>0$, $e^{\tau_u+\tau_v}<\varepsilon$ once $\tau_u+\tau_v<\ln\varepsilon$), so the edge couplings vanish and the constraint commutator contracts to the ultralocal Carrollian limit $[\hat H[N],\hat H[M]]\to 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $c := i\hbar$ (central) and $E := E_u E_v = e^{\tau_u}e^{\tau_v}$. If $x\ne y$ and $(x,y)\notin E$, the terms of $\hat H_x$ and $\hat H_y$ share no edge and act on commuting canonical pairs (for a common neighbour $z\sim x,y$, the potentials at $z$ depend only on position variables $\tau_z,\beta_z,\chi_z$, which mutually commute), proving (i).
+
+On a single edge $(u,v)\in E$, the kinetic parts $K_u,K_v$ commute, and the shared potential $V = \frac{1}{2}E D_{uv}^2$ commutes with itself, so $[\hat H_u,\hat H_v] = [K_u,V] + [V,K_v]$. We compute each of the three sectors in the associative CCR algebra:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \emph{$\tau$-sector:} From $[\hat\Pi_{\tau,u},E]=-cE$ and $[\hat\Pi_{\tau,v},E]=-cE$, immediately $[E,\hat\Pi_{\tau,v}-\hat\Pi_{\tau,u}]=0$. Moreover,
+  \[
+    \hat\Pi_{\tau,u}^2 E = E\hat\Pi_{\tau,u}^2 - 2c E\hat\Pi_{\tau,u} + c^2 E,
+    \qquad
+    \hat\Pi_{\tau,v}^2 E = E\hat\Pi_{\tau,v}^2 - 2c E\hat\Pi_{\tau,v} + c^2 E.
+  \]
+  Hence $[\hat\Pi_{\tau,u}^2,E] + [E,\hat\Pi_{\tau,v}^2] = 2c E(\hat\Pi_{\tau,v}-\hat\Pi_{\tau,u})$: the two $c^2 E = -\hbar^2 E$ terms cancel identically! Multiplying by $\frac{1}{2}D_{uv}^2$ gives $+c E D_{uv}^2(\hat\Pi_{\tau,v}-\hat\Pi_{\tau,u})$.
+  \item \emph{$\beta$-sector:} Set $B:=\beta_v-\beta_u$. Since $[\hat\Pi_{\beta,u},B]=+c$ and $[\hat\Pi_{\beta,v},B]=-c$, immediately $[B,\hat\Pi_{\beta,u}+\hat\Pi_{\beta,v}]=0$. Furthermore, $[\hat\Pi_{\beta,u},B^2]=2cB$ and $[\hat\Pi_{\beta,v},B^2]=-2cB$, whence
+  \[
+    \hat\Pi_{\beta,u}^2 B^2 = B^2\hat\Pi_{\beta,u}^2 + 4c B\hat\Pi_{\beta,u} + 2c^2,
+    \qquad
+    \hat\Pi_{\beta,v}^2 B^2 = B^2\hat\Pi_{\beta,v}^2 - 4c B\hat\Pi_{\beta,v} + 2c^2.
+  \]
+  Therefore $[-\hat\Pi_{\beta,u}^2,B^2]+[B^2,-\hat\Pi_{\beta,v}^2] = -4c B(\hat\Pi_{\beta,u}+\hat\Pi_{\beta,v})$, again cancelling $\pm 2c^2$ identically. Multiplying by $\frac{1}{2}E$ yields $-2c E \hat P_{uv}^{(\beta)}$.
+  \item \emph{$\chi$-sector:} Set $X:=\chi_v-\chi_u$. The exact same identity with kinetic coefficient $-2$ and potential weight $1 = \frac{1}{2}\cdot 2$ gives $[X,\tilde\Pi_{\chi,u}+\tilde\Pi_{\chi,v}]=0$ and $[-2\tilde\Pi_{\chi,u}^2,E X^2]+[E X^2,-2\tilde\Pi_{\chi,v}^2] = -8c E\hat P_{uv}^{(\chi)}$.
+\end{itemize}
+Summing over $(u,v)\in E$ with antisymmetric weight $N_u M_v - N_v M_u$ proves \eqref{eq:dirac-comm}. Under the naive site weight $e^{2\tau_x}$, the $\beta$-sector anomaly terms carry distinct prefactors $e^{2\tau_u}$ and $e^{2\tau_v}$, leaving $\hbar^2(e^{2\tau_u}-e^{2\tau_v})\ne 0$ for $\tau_u\ne\tau_v$ by injectivity of $\exp$. Claim (iv) follows immediately from formal Taylor expansion in $a$ on smooth fields and monotonicity of $\exp$.
+\end{proof}
+
+\begin{remark}[Scope of Theorem~\ref{thm:dirac}]\label{rem:dirac-scope}
+Theorem~\ref{thm:dirac} establishes the exact algebraic cancellation of $\hbar^2$ ordering remainders in the lattice CCR commutator $[\hat H[N],\hat H[M]]$ for the $3$-field $(\tau,\beta,\chi)$ model \eqref{eq:wdw-H}. It does \emph{not} prove full first-class constraint-algebra closure on a finite graph (specifically, the further commutators of $\hat H[N]$ with the edge generators $\hat P_{uv}$ and of the $\hat P_{uv}$ with each other, or elimination of the $O(a^2)$ term $\hat P_{uv}^{(\tau)}$), nor does it establish rigorous Hilbert-space essential self-adjointness, operator-norm continuum convergence as $a\to 0$, or extension to the full $6$-component ADM $3$-metric phase space.
+\end{remark}
+
+% ==============================================================================
+\section{Exact 4-Simplex \texorpdfstring{$\{15j\}$}{\{15j\}} Vertex, 4D EFThedron Positivity, and Exponential Cosmological Hierarchy}
+\label{sec:simplex-eft-cc}
+% ==============================================================================
+
+\subsection{Exact 4-Simplex \texorpdfstring{$\{15j\}$}{\{15j\}} Vertex Amplitude and Diagonal Pauli Transfer Matrix}
+
+Gluing five four-valent quantum tetrahedra $v\in\{0,1,2,3,4\}$ along their ten shared triangular faces $(a,b)$ ($0\le a<b\le 4$) via the $SU(2)$-invariant antisymmetric bilinear $\varepsilon_{mn}$ ($\varepsilon_{01}=+1,\varepsilon_{10}=-1$) defines the exact non-perturbative all-$j=1/2$ $4$-simplex spin-foam amplitude $\cA_{\Delta_4}\in\bigotimes_{v=0}^4\cH_v\cong(\C^2)^{\otimes 5}$ (the $4$D $\{15j\}$-symbol \cite{BarrettCrane1998,EPRL2008}). Ordering each tetrahedron's four legs by the increasing labels of its four neighbours, the exact contraction in the $\{|e_0\rangle,|e_1\rangle\}^{\otimes 5}$ basis has only \textbf{12} nonzero entries out of 32:
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$(s_0,s_1,s_2,s_3,s_4)$ & $\cA_{\Delta_4}^{(e)}(s)$ & $(s_0,s_1,s_2,s_3,s_4)$ & $\cA_{\Delta_4}^{(e)}(s)$ \\
+\midrule
+$(0,0,0,0,0)$ & $+1/4$ & $(1,0,1,0,1)$ & $-\sqrt{3}/12$ \\
+$(0,0,0,1,1)$ & $+1/4$ & $(1,0,1,1,0)$ & $-\sqrt{3}/12$ \\
+$(1,1,0,0,0)$ & $+1/4$ & $(0,1,1,1,1)$ & $+1/6$ \\
+$(1,1,0,1,1)$ & $-1/12$ & $(1,0,1,1,1)$ & $-1/6$ \\
+$(0,1,1,0,1)$ & $-\sqrt{3}/12$ & $(1,1,1,0,1)$ & $-1/6$ \\
+$(0,1,1,1,0)$ & $-\sqrt{3}/12$ & $(1,1,1,1,0)$ & $+1/6$ \\
+\bottomrule
+\end{tabular}
+\caption{All 12 nonzero components of the exact $4$-simplex $\{15j\}$ vertex amplitude $\cA_{\Delta_4}^{(e)}$ in $\{|e_0\rangle,|e_1\rangle\}^{\otimes 5}$; the remaining 20 components vanish identically.}
+\label{tab:15j}
+\end{table}
+
+\noindent Transforming each boundary vertex by $|+\rangle_y = (|e_0\rangle + i|e_1\rangle)/\sqrt{2}$, $|-\rangle_y = (|e_0\rangle - i|e_1\rangle)/\sqrt{2}$ gives the volume-eigenstate amplitude $\cA_{\Delta_4}^{(y)}(v_0,\dots,v_4)$ and the normalized $1$-simplex quantum-gravity transfer channel $\Phi:\mathcal{B}(\C^2)\to\mathcal{B}(\C^2)$,
+\begin{equation}\label{eq:pauli-channel}
+  \Phi(\rho)_{s',t'} := \frac{36}{7}\sum_{s,t,b,c,d\in\{0,1\}} \cA_{\Delta_4}^{(y)}(s,s',b,c,d)\,\overline{\cA_{\Delta_4}^{(y)}(t,t',b,c,d)}\,\rho_{s,t}.
+\end{equation}
+
+\begin{theorem}[Exact $4$-Simplex $\{15j\}$ Vertex, $4$-Point Volume Cumulant, and Diagonal Pauli Channel]\label{thm:simplex}
+For the all-$j=1/2$ $4$-simplex vertex amplitude $\cA_{\Delta_4}$:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Exact rational norm and discrete probability spectrum:}
+  \begin{equation}\label{eq:norm-7-18}
+    \|\cA_{\Delta_4}\|_F^2 = 3\!\left(\frac{1}{4}\right)^2 + \left(-\frac{1}{12}\right)^2 + 4\!\left(\frac{\sqrt{3}}{12}\right)^2 + 4\!\left(\frac{1}{6}\right)^2 = \frac{7}{18}.
+  \end{equation}
+  In the volume-eigenstate basis $\{|+\rangle_y,|-\rangle_y\}^{\otimes 5}$, $|\cA_{\Delta_4}^{(y)}|^2$ takes exactly three values: $1/18$ on $2$ configurations ($(0,1,0,1,0)$ and $(1,0,1,0,1)$), $1/72$ on $20$ configurations, and $0$ on $10$ configurations ($2\cdot\frac{1}{18}+20\cdot\frac{1}{72}=\frac{7}{18}$).
+  \item \textbf{Boundary entanglement spectra:} Tracing out four boundary tetrahedra gives $\rho_1 = \frac{1}{2}I_2$ ($S_1 = 1\text{ bit}$). Tracing out three boundary tetrahedra yields
+  \begin{equation}\label{eq:rho2}
+    \rho_2 = \begin{pmatrix} 3/14 & 0 & 0 & 0 \\ 0 & 2/7 & 1/7 & 0 \\ 0 & 1/7 & 2/7 & 0 \\ 0 & 0 & 0 & 3/14 \end{pmatrix},
+    \qquad
+    \spec(\rho_2) = \left\{\frac{1}{7},\;\frac{3}{14},\;\frac{3}{14},\;\frac{3}{7}\right\}.
+  \end{equation}
+  \item \textbf{Exact non-Gaussian connected $4$-point volume cumulant:} Under the normalized measure $P(v)=|\cA_{\Delta_4}^{(y)}(v)|^2/(7/18)$ with $\sigma_v = (-1)^{v}\in\{\pm 1\}$, all odd correlators vanish ($c_1=c_5=0$), the $2$-point correlator is $c_2 = \langle\sigma_0\sigma_1\rangle = -\frac{1}{7}$, the $4$-point correlator is $c_4 = \langle\sigma_0\sigma_1\sigma_2\sigma_3\rangle = \frac{3}{7}$, and the connected $4$-point volume cumulant is strictly nonzero:
+  \begin{equation}\label{eq:cumulant}
+    U_4^{\mathrm{conn}} = c_4 - 3c_2^2 = \frac{3}{7} - 3\!\left(-\frac{1}{7}\right)^2 = \frac{18}{49}.
+  \end{equation}
+  \item \textbf{Multi-simplex gluing and diagonal Pauli transfer matrix:} Gluing two $4$-simplices along one shared tetrahedron gives $\|\cA_2\|_F^2 = 2(7/36)^2 = 49/648$. The $1$-simplex channel \eqref{eq:pauli-channel} is an exact unital, trace-preserving Pauli channel with strictly diagonal Pauli transfer matrix
+  \begin{equation}\label{eq:R-pauli}
+    R_{\mu\nu} = \frac{1}{2}\Tr(\sigma_\mu\Phi(\sigma_\nu)) = \diag\!\left(1,\;\frac{2}{7},\;-\frac{2}{7},\;-\frac{1}{7}\right),
+  \end{equation}
+  exact Kraus probabilities $(p_I,p_X,p_Y,p_Z) = (\frac{3}{14},\frac{3}{7},\frac{1}{7},\frac{3}{14})$ matching $\spec(\rho_2)$, and all-distance propagators $C_{\mathrm{vol}}(d)=(-1/7)^d$, $C_X(d)=(2/7)^d$, $C_Y(d)=(-2/7)^d$, exhibiting exact factor-$2$ transverse polarization dominance $|C_{X,Y}(1)/C_{\mathrm{vol}}(1)|=2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Direct vertex-by-vertex contraction over the 10 shared faces (using integer-scaled basis vectors $2|e_0\rangle$ and $2\sqrt{3}|e_1\rangle$, verified exhaustively in Lean over all 32 entries) produces Table~\ref{tab:15j}, whose squared sum immediately yields \eqref{eq:norm-7-18}. Unitary transformation to $\{|\pm\rangle_y\}^{\otimes 5}$ yields the $2,20,10$ squared-modulus distribution, $\rho_1 = \frac{1}{2}I_2$, and $\rho_2$ in \eqref{eq:rho2}, whose orthonormal eigenvectors $(1,0,0,0)^T$, $(0,0,0,1)^T$, $(0,1,1,0)^T/\sqrt{2}$, $(0,1,-1,0)^T/\sqrt{2}$ have eigenvalues $3/14,3/14,3/7,1/7$ summing to $1$. Evaluating the exact sums against $72|\cA_{\Delta_4}^{(y)}|^2\in\{0,1,4\}$ (total $28$) gives $c_1=0$, $c_2 = -4/28 = -1/7$, $c_4 = 12/28 = 3/7$, and $U_4^{\mathrm{conn}} = 18/49$. Since the $1$-vertex Gram matrix is $\frac{7}{36}I_2$, gluing two simplices yields $\|\cA_2\|_F^2 = \Tr((\frac{7}{36}I_2)^2) = 49/648$. Finally, for any diagonal Pauli channel $R=\diag(1,\lambda_X,\lambda_Y,\lambda_Z)$, the Choi eigenvalues (Kraus weights) are $p_I = \frac{1+\lambda_X+\lambda_Y+\lambda_Z}{4}$, $p_X = \frac{1+\lambda_X-\lambda_Y-\lambda_Z}{4}$, $p_Y = \frac{1-\lambda_X+\lambda_Y-\lambda_Z}{4}$, $p_Z = \frac{1-\lambda_X-\lambda_Y+\lambda_Z}{4}$; substituting $(1,2/7,-2/7,-1/7)$ produces $(3/14,3/7,1/7,3/14)$ (with $p_I,p_X,p_Y,p_Z$ matching the four eigenvalues of $\rho_2$).
+\end{proof}
+
+\subsection{4D EFThedron Positivity and Walk--Wall Dispersion Matching}
+
+In any unitary, crossing-symmetric $4$D UV completion above mass gap $M>0$, the forward Wilson coefficients $g_2, g_3$ and crossing null constraints $N_4=N_5=N_6=0$ take the partial-wave dispersive form \cite{ArkaniHamedEFThedron2021,CaronHuotVanDuong2021}
+\begin{align*}
+  g_2 &= \sum_a w_a\,\mathrm{eftG}_2(x_a), &
+  g_3 M^2 &= \sum_a w_a\,\mathrm{eftG}_3(j_{2,a}, x_a), &
+  N_r &= \sum_a w_a\,\mathrm{eftN}_r(j_{2,a}, x_a),
+\end{align*}
+with spectral weights $w_a\ge 0$, $x_a = M^2/m_a^2\in(0,1]$, even spins $J_a = 2k_a$ ($j_2 := J(J+1)$), and exact $4$D kernels
+\begin{align*}
+  \mathrm{eftG}_2(x) &= 2x^2, &
+  \mathrm{eftG}_3(j_2,x) &= (3-2j_2)x^3, \\
+  \mathrm{eftN}_4(j_2,x) &= j_2(j_2-8)x^4, &
+  \mathrm{eftN}_5(j_2,x) &= j_2(2j_2^2-43j_2+150)x^5, \\
+  \mathrm{eftN}_6(j_2,x) &= j_2(j_2-12)(j_2^2-32j_2+204)x^6.
+\end{align*}
+
+\begin{theorem}[Real-Variable $4$D EFThedron Positivity Bound]\label{thm:efthedron}
+For every finite nonnegative spectral distribution $(w_a\ge 0, m_a\ge M>0, J_a=2k_a)$ obeying $N_4=N_5=N_6=0$ and $g_2>0$:
+\begin{equation}\label{eq:efthedron-bound}
+  -\frac{26}{5} \le \frac{g_3 M^2}{g_2} \le \frac{3}{2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For the upper bound, $j_2\ge 0$ and $x\in[0,1]$ give $(3-2j_2)x^3 \le 3x^3 \le 3x^2 = \frac{3}{2}(2x^2)$; summing against $w_a\ge 0$ yields $g_3 M^2 \le \frac{3}{2}g_2$.
+
+For the lower bound, form the linear combination
+\[
+  74880\,g_2 + 14400\,g_3 M^2 + 2160\,N_4 - 36\,N_5 + N_6
+  = \sum_a w_a x_a^2\,\Psi(j_{2,a}, x_a),
+\]
+where $\Psi(j_2,x) = 149760 + 14400(3-2j_2)x + 2160 j_2(j_2-8)x^2 - 36 j_2(2j_2^2-43j_2+150)x^3 + j_2(j_2-12)(j_2^2-32j_2+204)x^4$. It suffices to show $\Psi(j_2,x)\ge 0$ for all $x\in[0,1]$ and every $j_2 = 2k(2k+1)$ ($k\in\N$):
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item $k=0$ ($j_2=0$): $\Psi(0,x) = 149760 + 43200 x \ge 0$.
+  \item $k=1$ ($j_2=6$): $\Psi(6,x) = 149760(1-x)^4 + 469440 x(1-x)^3 + 483840 x^2(1-x)^2 + 166176 x^3(1-x) + 288 x^4 \ge 0$ (Bernstein positive).
+  \item $k=2$ ($j_2=20$): $4\cdot 16740\big(\Psi(20,x)-x(1-x)(150x-87)^2\big) = (33480x^2-113400x+60000)^2 + (20089380240 x^2 - 22575108240 x + 6427929600)\ge 0$ (positive-definite quadratic discriminant).
+  \item $k=3$ ($j_2=42$): $4\cdot 1286240\big(\Psi(42,x)-5000 x(1-x)(10x-3)^2\big) = (2572480x^2-3630464x+858375)^2 + (47963525504 x^2 - 5472000 x + 33701568975)\ge 0$.
+  \item $k\ge 4$ ($j_2\ge 72$, $t:=j_2-72\ge 0$): Setting $\gamma = 720(j_2-12)(j_2-20)$, $4c_4\Psi(j_2,x) = (2c_4 x^2 + c_3 x + \gamma)^2 + (A_R x^2 + B_R x + C_R)$ where $c_4>0$, $A_R(t)$ is a degree-$6$ polynomial in $t\ge 0$ with all strictly positive integer coefficients, and $4A_R C_R - B_R^2$ is a degree-$10$ polynomial in $t\ge 0$ with all strictly positive integer coefficients!
+\end{itemize}
+Since $N_4=N_5=N_6=0$, we obtain $74880\,g_2 + 14400\,g_3 M^2 \ge 0$, i.e., $g_3 M^2/g_2 \ge -74880/14400 = -26/5$.
+\end{proof}
+
+Now consider the first-equality random-walk Laplace transform $F_1(s) = 1+s-\sqrt{s(s+2)}$ ($s>0$) of two integer counters starting at discrepancy $d=1$. Under the IR--UV inversion $s=2/z$ ($z>0$), the Cayley transform matches the $5$D P\"oschl--Teller domain-wall stiffness $L_{\mathrm{wall}}(z)/a = \sqrt{1+z}$, whose branch cut on $z=-m^2/M^2\le -1$ generates the positive spectral measure $d\mu_{\mathrm{wall}}(x) = \frac{1}{\pi}\sqrt{\frac{1-x}{x}}\,\frac{dx}{x}$ on $x=M^2/m^2\in(0,1]$.
+
+\begin{theorem}[Walk--Wall Cayley Duality and Strict $4$D EFThedron Interior]\label{thm:walk-wall}
+For the first-equality walk transform $F_1(s)$ and spectral measure $d\mu_{\mathrm{wall}}(x)$:
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Exact Walk--Wall Cayley duality:} For every $z>0$, writing $w = \sqrt{1+z}$ and $F_1(2/z) = (w-1)/(w+1)$,
+  \begin{equation}\label{eq:cayley}
+    \frac{1 + F_1(2/z)}{1 - F_1(2/z)} = \sqrt{1+z}.
+  \end{equation}
+  \item \textbf{Pure scalar ($J=0$) Walk--Wall continuum:} Integrating against $d\mu_{\mathrm{wall}}(x)$ yields $g_2^{\mathrm{wall}} = \frac{1}{4}$, $g_3^{\mathrm{wall}}M^2 = \frac{3}{16}$, $N_4=N_5=N_6=0$, and exact Wilson ratio
+  \[
+    c_3^{\mathrm{wall}} = \frac{g_3^{\mathrm{wall}}M^2}{g_2^{\mathrm{wall}}} = \frac{3}{4} \in \left(-\frac{26}{5},\;\frac{3}{2}\right).
+  \]
+  \item \textbf{Crossing-symmetric spin-$(2,4)$ Walk--Wall Regge tower:} Equipping $d\mu_{\mathrm{wall}}(x)$ with positive spin-$2$ ($j_2=6$) and spin-$4$ ($j_2=20$) weights obeying $N_4=0$ uniquely locks $w_2:w_4 = 20:1$ and yields
+  \[
+    c_3^{(2,4)} = -\frac{31}{12} \approx -2.5833 \in \left(-\frac{26}{5},\;\frac{3}{2}\right),
+  \]
+  again strictly inside the $4$D EFThedron.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) $1+F_1 = 2w/(w+1)$ and $1-F_1 = 2/(w+1)$, whose ratio is $w$.
+(ii) Substitute $x=\sin^2\theta$ ($\theta\in[0,\pi/2]$, $dx = 2\sin\theta\cos\theta\,d\theta$). Then
+\[
+  g_2^{\mathrm{wall}} = \frac{4}{\pi}\int_0^{\pi/2}\sin^2\theta\cos^2\theta\,d\theta = \big[F_2(\theta)\big]_0^{\pi/2} = \frac{1}{4},
+  \qquad
+  F_2(\theta) := \frac{1}{\pi}\!\left(\frac{\theta}{2}-\frac{\sin 4\theta}{8}\right),
+\]
+and
+\begin{align*}
+  g_3^{\mathrm{wall}}M^2
+    &= \frac{6}{\pi}\int_0^{\pi/2}\sin^4\theta\cos^2\theta\,d\theta
+     = \big[F_3(\theta)\big]_0^{\pi/2} = \frac{3}{16}, \\
+  F_3(\theta)
+    &:= \frac{1}{\pi}\!\left(\frac{3\theta}{8}-\frac{3\sin 2\theta}{32}-\frac{3\sin 4\theta}{32}+\frac{\sin 6\theta}{32}\right),
+\end{align*}
+whence $c_3^{\mathrm{wall}} = (3/16)/(1/4) = 3/4$.
+(iii) $N_4 = 0 \iff 6(6-8)w_2 + 20(20-8)w_4 = -12w_2 + 240w_4 = 0 \iff w_2 = 20 w_4$, giving $c_3^{(2,4)} = \frac{(20(-9) + 1(-37))/16}{(20+1)/4} = -\frac{217}{84} = -\frac{31}{12} \in (-26/5,3/2)$.
+\end{proof}
+
+\subsection{UV Vacuum-Energy Decoupling and Exponential Cosmological Hierarchy}
+
+\begin{theorem}[Vacuum-Energy Decoupling, Axiom-A Positivity, and Exponential Cosmological Hierarchy]\label{thm:cc-hierarchy}
+Consider a closed de~Sitter universe of cosmological constant $\Lambda$ (horizon area $A_H = 12\pi/\Lambda$, horizon radius $R_H = \sqrt{3/\Lambda}$) obeying Axiom~A with assumed reversible Planck cell area $A_{\mathrm{cell}} = 8\ellP^2$ (from Theorem~\ref{thm:immirzi}\textup{(i)}) and finite total capacity $N_{\cU} = A_H / A_{\mathrm{cell}} > 0$ ($\ellP = \MP^{-1}$).
+\begin{enumerate}[label=\textup{(\roman*)}, leftmargin=2.2em, itemsep=2pt]
+  \item \textbf{Null-ray vacuum-energy decoupling (standard unimodular/null-focusing identity):} On every null ray $k^\mu$ ($g_{\mu\nu}k^\mu k^\nu = 0$), any constant QFT vacuum-energy shift $T_{\mu\nu}\mapsto T_{\mu\nu} + \rho_{\mathrm{vac}}g_{\mu\nu}$ (even $\rho_{\mathrm{vac}}\sim\mu_{\mathrm{UV}}^4$) drops out identically from the Raychaudhuri focusing source:
+  \[
+    (T_{\mu\nu} + \rho_{\mathrm{vac}}g_{\mu\nu})k^\mu k^\nu = T_{\mu\nu}k^\mu k^\nu.
+  \]
+  As in unimodular and null-focusing formulations of general relativity, $\Lambda$ therefore enters the null focusing equations only as the contracted-Bianchi integration constant rather than through local zero-point vacuum energy.
+  \item \textbf{Axiom-A positivity and inverse-capacity law:} Finiteness $N_{\cU} = (12\pi/\Lambda)/(8\ellP^2) < \infty$ forces $\Lambda > 0$ strictly and locks
+  \begin{equation}\label{eq:lambda-capacity}
+    \Lambda\ellP^2 = \frac{3\pi}{2 N_{\cU}}.
+  \end{equation}
+  \item \textbf{Exponential hierarchy from $SU(3)$ asymptotic freedom ($b_3=-7$):} Requiring a single confined $SU(3)$ hadron of $1$-loop Compton radius $\Lambda_{\mathrm{QCD}}^{-1} = \mu_{\mathrm{UV}}^{-1}\exp\!\big(\frac{2\pi}{7\alpha_3(\mu_{\mathrm{UV}})}\big)$ \cite{GrossWilczek1973,Politzer1973} at the assumed UV scale $\mu_{\mathrm{UV}} = \MP/\sqrt{8}$ to fit inside the de~Sitter horizon ($R_H = \sqrt{2N_{\cU}/\pi}\,\ellP \ge \Lambda_{\mathrm{QCD}}^{-1}$) forces
+  \begin{equation}\label{eq:qcd-exp}
+    N_{\cU} \ge 4\pi\exp\!\left(\frac{4\pi}{7\alpha_3(\mu_{\mathrm{UV}})}\right),
+    \qquad
+    \Lambda\ellP^2 \le \frac{3}{8}\exp\!\left(-\frac{4\pi}{7\alpha_3(\mu_{\mathrm{UV}})}\right).
+  \end{equation}
+  \item \textbf{Holographic non-collapse (CKN / Bekenstein--Bousso) equivalence and benchmark seesaw evaluation:} Requiring any horizon-filling IR energy density $\Lambda_{\mathrm{IR}}^4$ not to collapse the de~Sitter horizon into a black hole ($\frac{4\pi}{3}R_H^3\Lambda_{\mathrm{IR}}^4 \le \frac{R_H}{2G_4}$ \cite{Bekenstein1973,Hawking1975,Bousso1999,CKN1999}) is algebraically equivalent to
+  \begin{equation}\label{eq:ckn-iff}
+    \Lambda\ellP^2 \le \frac{8\pi}{3}\left(\frac{\Lambda_{\mathrm{IR}}}{\MP}\right)^4
+    \iff
+    N_{\cU} \ge \frac{9}{16}\left(\frac{\MP}{\Lambda_{\mathrm{IR}}}\right)^4.
+  \end{equation}
+  Evaluated at the benchmark Type-I seesaw neutrino scale \cite{Minkowski1977} $m_\nu = v^2/M_{\mathrm{GUT}}$ with chosen external inputs $\MP = 1.22089\times 10^{19}\,\mathrm{GeV}$, $v = 246.22\,\mathrm{GeV}$, and $M_{\mathrm{GUT}} = 2\times 10^{16}\,\mathrm{GeV}$ ($m_\nu\approx 0.00303\,\mathrm{eV}$), this gives
+  \begin{equation}\label{eq:seesaw-bound}
+    N_{\cU} \ge 1.48\times 10^{122},
+    \qquad
+    \Lambda\ellP^2 \le \frac{8\pi}{3}\left(\frac{m_\nu}{\MP}\right)^4
+    \in \big(3.18\times 10^{-122},\; 3.19\times 10^{-122}\big)
+    \quad (\approx 3.183\times 10^{-122}).
+  \end{equation}
+  This upper bound sits at the same order of magnitude as the observed cosmological constant $\Lambda_{\mathrm{obs}}\ellP^2 \approx 2.89\times 10^{-122}$; it is not a zero-parameter prediction, as the right-hand side scales quartically as $(v^2/(M_{\mathrm{GUT}}\MP))^4$ in the chosen benchmark scale $M_{\mathrm{GUT}}$ (and $v$), depends on identifying $\Lambda_{\mathrm{IR}}$ with $m_\nu$, and uses the assumed cell area $A_{\mathrm{cell}}=8\ellP^2$ in the $N_{\cU}$ translation.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Immediate from $g_{\mu\nu}k^\mu k^\nu = 0$.
+(ii) Multiplying $N_{\cU} = 12\pi/(8\ellP^2\Lambda)$ by $8\ellP^2\Lambda$ gives $\Lambda\ellP^2 = 3\pi/(2N_{\cU}) > 0$, hence $\Lambda > 0$.
+(iii) Squaring $R_H \ge \Lambda_{\mathrm{QCD}}^{-1}$ gives $\frac{2N_{\cU}}{\pi}\ellP^2 \ge 8\ellP^2\exp(4\pi/(7\alpha_3))$, hence $N_{\cU}\ge 4\pi\exp(4\pi/(7\alpha_3))$; substituting into \eqref{eq:lambda-capacity} gives $\Lambda\ellP^2 \le \frac{3}{8}\exp(-4\pi/(7\alpha_3))$.
+(iv) Substituting $R_H^2 = 3/\Lambda$ into $\frac{4\pi}{3}R_H^2\Lambda_{\mathrm{IR}}^4 \le \frac{1}{2G_4} = \frac{1}{2}\MP^2$ gives $\Lambda\ellP^2 \le \frac{8\pi}{3}(\Lambda_{\mathrm{IR}}/\MP)^4$, which under \eqref{eq:lambda-capacity} is equivalent to $\frac{3\pi}{2N_{\cU}} \le \frac{8\pi}{3}(\Lambda_{\mathrm{IR}}/\MP)^4 \iff N_{\cU}\ge \frac{9}{16}(\MP/\Lambda_{\mathrm{IR}})^4$. Writing $\MP/m_\nu = r\cdot 10^{30}$ with $r = \frac{1.22089\cdot 2\cdot 10^5}{246.22^2}\in(4.0277,4.0278)$ and $3.1415 < \pi < 3.1416$ yields $\frac{9}{16}r^4 \ge 148.02 > 148$ and $\frac{8\pi}{3}r^{-4}\in(0.03182,0.03184)$, establishing \eqref{eq:seesaw-bound}.
+\end{proof}
+
+% ==============================================================================
+\section{Machine-Checked Formalization in Lean~4.36.0 and Epistemic Scope}
+\label{sec:lean}
+% ==============================================================================
+
+\subsection{Paper \texorpdfstring{$\leftrightarrow$}{<->} Lean Crosswalk and Formalization Boundary}
+
+All 20 formal theorems below reside in the single standalone module \nolinkurl{lean/QuantumGravityFromArithmetic.lean} (namespace \texttt{QuantumGravityFromArithmetic}), compiled against Lean~4.36.0 + Mathlib~v4.36.0 via \texttt{bash lean/verify.sh}, replayed through the independent kernel checker \texttt{lake env leanchecker QuantumGravityFromArithmetic}, and audited in \nolinkurl{lean/Audit.lean} with both \texttt{\#print axioms} and \texttt{\#epoch5\_audit} (standard axioms \texttt{[propext, Classical.choice, Quot.sound]} only; zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, zero warnings).
+
+\begin{table}[ht]
+\centering
+\scriptsize
+\renewcommand{\arraystretch}{0.95}
+\begin{tabularx}{\textwidth}{@{}L{2.3cm}L{6.9cm}X@{}}
+\toprule
+\textbf{Paper Result} & \textbf{Verified Lean Theorem Name} & \textbf{Formalized Content} \\
+\midrule
+Theorem~\ref{thm:axiom-a} & \nolinkurl{axiom_a_returnability_and_equal_gains} & Finite capacity $\Rightarrow\delta=0$; uniform visibility $\Rightarrow\gamma_1=\gamma_2$ \\
+Theorem~\ref{thm:two-angle} & \nolinkurl{two_angle_rigidity_D4_and_kappa} & Two-angle capacity at $\pi/6,\pi/3 \iff D=4,\kappa_*=1/\sqrt{2}$ \\
+Theorem~\ref{thm:two-angle} & \nolinkurl{two_angle_uniform_margin_007} & Sharp cube-root bounds ($0.275<f(3)<0.276$) and uniform $>0.007$ margin for all $D\ne 4,\kappa>0$ \\
+Corollary~\ref{cor:dim-kappa} & \nolinkurl{dimensional_selection_D4} & General-angle $\cos^{D-2}\Phi=\cos^2\Phi \iff D=4$ \\
+Corollary~\ref{cor:dim-kappa} & \nolinkurl{self_dual_coupling_lock} & General-angle $\cos(\Phi/(\sqrt{2}\kappa))=\cos\Phi \iff \kappa=1/\sqrt{2}$ \\
+Prop.~\ref{prop:arity4}, Thm.~\ref{thm:exchange-orbit} & \nolinkurl{lorentzian_exchange_form_and_arity_4} & Arity-4 test, signature $(1,3)$, $\det=-3$, $R_i$ descent, cone closure \\
+Theorem~\ref{thm:tetrahedron} & \nolinkurl{su2_tetrahedron_intertwiner_and_recoupling} & Explicit $(\C^2)^{\otimes 4}$ intertwiners, $6j$ matrix, $\hat Q_v=\frac{\sqrt{3}}{4}\sigma_y$, $\omega^3=1$ \\
+Theorem~\ref{thm:tetrahedron} & \nolinkurl{spin_half_racah_6j_and_tetrahedron_operators} & Explicit Racah $M_{st}$ ($M_{st}^2=I_2$, probs $1/4,3/4$), 16D derivation of $\hat Q_v$, all 6 dihedral cosines $-1/3$ \\
+Theorem~\ref{thm:focusing-sandwich} & \nolinkurl{cauchy_schwarz_and_picone_rayleigh_bounds} & Genuine Cauchy--Schwarz lower bound, Picone--Rayleigh upper bound, sharpness witness \\
+Theorem~\ref{thm:immirzi} & \nolinkurl{bekenstein_bousso_area_bound_and_immirzi_lock} & ODE-proved sandwich, $A_{\mathrm{cell}}\ge 8G_4\hbar$, $\gamma_*=2/(\pi\sqrt{3})$, $\frac{\ln 2}{2}<1$, $e^2>2$ \\
+Theorem~\ref{thm:caustic} & \nolinkurl{symmetric_sl2_caustic_step_bound} & $\SL(2,\R)$ AM--GM inductive step $r_{\mathrm{new}}\le\cos(2a+\theta)$ \\
+Theorem~\ref{thm:weyl-mots}(i) & \nolinkurl{weyl_shear_wronskian_monotonicity} & Nonlinear Weyl-shear Wronskian comparison $r(T)\le r_0(T)$ \\
+Theorem~\ref{thm:weyl-mots}(ii) & \nolinkurl{mots_trapped_surface_bracket} & Riccati ODE, concavity $r(u)\le R_0+u$, two-sided MOTS bracket \\
+Theorem~\ref{thm:dirac} & \nolinkurl{exact_quantum_dirac_commutator_zero_anomaly} & Edge CCR commutator cancellation, zero $\hbar^2$ remainder, exponential decay \\
+Theorem~\ref{thm:dirac}(iv) & \nolinkurl{lattice_dirac_commutator_taylor_expansion_and_continuum_limit} & Exact midpoint $O(a^2)$ Taylor cancellation and analytic $a\to 0$ continuum limit \\
+Theorem~\ref{thm:simplex} & \nolinkurl{four_simplex_15j_vertex_and_pauli_channel} & Direct 10-face $\varepsilon$-contraction, $7/18$, $\rho_2$ spectrum, $U_4^{\mathrm{conn}}=18/49$, Pauli $R$ \\
+Theorem~\ref{thm:simplex} & \nolinkurl{simplex15j_unitary_y_basis_change_and_partial_trace} & Exact $U_y^{\otimes 5}$ bridge from \texttt{simplex15jNum} to \texttt{simplex15jVolProb72}, \texttt{rho2Mat}, $\rho_1$, and $R$ \\
+Theorem~\ref{thm:efthedron} & \nolinkurl{continuous_4d_efthedron_n4_n5_n6_real_bound} & Real-variable $4$D EFThedron $[-26/5,3/2]$ under $N_4=N_5=N_6=0$ \\
+Theorem~\ref{thm:walk-wall} & \nolinkurl{walk_wall_cayley_and_efthedron_matching} & Walk--Wall Cayley duality, FTC antiderivatives, $3/4$ and $-31/12$ \\
+Theorem~\ref{thm:cc-hierarchy} & \nolinkurl{vacuum_decoupling_and_exponential_cosmological_hierarchy} & Null decoupling, $\Lambda>0$, QCD bound, CKN equiv., seesaw bracket \\
+\bottomrule
+\end{tabularx}
+\caption{Paper $\leftrightarrow$ Lean~4.36.0 crosswalk for \nolinkurl{lean/QuantumGravityFromArithmetic.lean} (20 audited theorems).}
+\label{tab:crosswalk}
+\end{table}
+
+\paragraph{Scope of the Lean formalization.}
+The Lean module verifies the exact mathematical statements listed in Table~\ref{tab:crosswalk} under their explicitly stated mathematical hypotheses (real/complex algebra, single-variable calculus via \texttt{HasDerivAt} and \texttt{Filter.Tendsto}, associative-ring CCR algebra, and finite integer contractions via \texttt{decide}). In particular, \nolinkurl{bekenstein_bousso_area_bound_and_immirzi_lock} derives the upper focusing bound $\frac{4\pi G_4 E_{\mathrm{null}}T}{A_{\mathrm{cell}}}\le (\pi/2)^2$ directly from the Raychaudhuri ODE and time-symmetry via \nolinkurl{cauchy_schwarz_and_picone_rayleigh_bounds} (alongside a constant-drive sharpness witness certifying non-vacuity of the hypotheses), rather than assuming it as an unproved axiom; \nolinkurl{two_angle_uniform_margin_007} unconditionally proves the $0.007$ uniform margin and sharp $D=5$ cube-root bounds; \nolinkurl{spin_half_racah_6j_and_tetrahedron_operators} derives $M_{st}$, $\hat Q_v = i[\vec J_1\cdot\vec J_2,\vec J_2\cdot\vec J_3]$, and all six regular-tetrahedron dihedral cosines $-1/3$ directly on $(\C^2)^{\otimes 4}$; \nolinkurl{lattice_dirac_commutator_taylor_expansion_and_continuum_limit} proves both the midpoint $O(a^2)$ Taylor cancellation and the analytic $a\to 0$ limit; and \nolinkurl{simplex15j_unitary_y_basis_change_and_partial_trace} closes the exact $U_y^{\otimes 5}$ basis-change and partial-trace bridge from \texttt{simplex15jNum} to \texttt{simplex15jVolProb72}, \texttt{rho2Mat}, $\rho_1$, and the diagonal Pauli channel $R$. The following parts of the manuscript remain proved in prose or checked numerically rather than formalized in Lean: (a) physical-modeling identifications (uniform transverse flux, applying the Margolus--Levitin bound to $E_{\mathrm{null}}$, identifying $A(1/2)$ with $8\ellP^2$, identifying $A_{\mathrm{cell}}=8\ellP^2$ as the de~Sitter horizon cell area, and applying the CKN non-collapse inequality); and (b) Proposition~\ref{prop:sharpness} (sharpness counterexamples), Theorem~\ref{thm:anonymous-lorentz} (Eisenstein-lattice reconstruction), the numerical Meissner partition-equation roots ($0.6463, 0.7457$) in Theorem~\ref{thm:immirzi}(iii), and the $L^2$ step-function approximation in Theorem~\ref{thm:caustic}.
+
+\subsection{Epistemic Scope}
+
+To state the exact boundary of what is proved here: Theorems~\ref{thm:axiom-a}--\ref{thm:cc-hierarchy} establish finite, elementary, algebraic, ODE, and dispersive theorems about explicitly formulated discrete-to-continuum models motivated by Axiom~A---including two-angle rigidity ($D=4,\kappa_*=1/\sqrt{2}$) within the shear-free Raychaudhuri model, signature-$(1,3)$ reconstruction from the unnamed exchange graph, the $4$-valent $SU(2)$ intertwiner qubit and $4$-simplex $\{15j\}$ amplitude, the Cauchy--Schwarz / Picone--Rayleigh focusing sandwich and its combination with Margolus--Levitin ($A_{\mathrm{cell}}\ge 8\ellP^2$) and LQG puncture matching ($\gamma_*=2/(\pi\sqrt{3})$), Weyl-shear Wronskian monotonicity and the two-sided MOTS bracket, $\hbar^2$-remainder cancellation in the edge CCR commutator of the $3$-field lattice Wheeler--DeWitt model, the real-variable $4$D EFThedron bound $[-26/5,3/2]$ with Walk--Wall interior witnesses, and the algebraic CKN/seesaw hierarchy relations.
+
+These results do \emph{not} constitute a complete, ghost-free, UV-finite continuum $4$D theory of quantum gravity derived purely from Axiom~A. Beyond the explicit modeling postulates noted above, four major mathematical and empirical problems remain open and outside the scope of this paper: (1) constructing a non-perturbative continuum limit of the $4$-simplex spin-foam triangulation and extracting Planckian $n$-graviton $S$-matrix amplitudes; (2) proving full first-class $3+1$D quantum Dirac constraint-algebra closure, Hilbert-space essential self-adjointness, and operator-norm continuum convergence (and extending from the $3$-field $(\tau,\beta,\chi)$ ansatz to the full $6$-component ADM $3$-metric); (3) deriving the numerical Standard Model and UV input scales ($\alpha_3(\mu_{\mathrm{UV}})$, $v$, $M_{\mathrm{GUT}}$) or producing a zero-parameter prediction of $\Lambda_{\mathrm{obs}}$; and (4) proving a continuum $4$D $SU(3)$ Yang--Mills mass gap.
+
+% ==============================================================================
+\begin{thebibliography}{99}
+
+\bibitem{ArkaniHamedEFThedron2021}
+N.~Arkani-Hamed, T.-C.~Huang, and Y.-t.~Huang,
+\emph{The EFT-Hedron},
+JHEP \textbf{05} (2021), 259, \nolinkurl{https://arxiv.org/abs/2012.15849}.
+
+\bibitem{AshtekarLewandowski1995}
+A.~Ashtekar and J.~Lewandowski,
+\emph{Differential geometry on the space of connections via graphs and projective limits},
+J.~Geom.~Phys.~\textbf{17} (1995), 191--230.
+
+\bibitem{AshtekarLewandowski1997}
+A.~Ashtekar and J.~Lewandowski,
+\emph{Quantum theory of geometry II: Volume operators},
+Adv.~Theor.~Math.~Phys.~\textbf{1} (1997), 388--429.
+
+\bibitem{Barbero1995}
+J.~F.~Barbero~G.,
+\emph{Real Ashtekar variables for Lorentzian signature space-times},
+Phys.~Rev.~D \textbf{51} (1995), 5507--5510.
+
+\bibitem{BarrettCrane1998}
+J.~W.~Barrett and L.~Crane,
+\emph{Relativistic spin networks and quantum gravity},
+J.~Math.~Phys.~\textbf{39} (1998), 3296--3302.
+
+\bibitem{Bekenstein1973}
+J.~D.~Bekenstein,
+\emph{Black holes and entropy},
+Phys.~Rev.~D \textbf{7} (1973), 2333--2346.
+
+\bibitem{BKL1970}
+V.~A.~Belinskii, I.~M.~Khalatnikov, and E.~M.~Lifshitz,
+\emph{Oscillatory approach to a singular point in the relativistic cosmology},
+Adv.~Phys.~\textbf{19} (1970), 525--573.
+
+\bibitem{Bousso1999}
+R.~Bousso,
+\emph{A covariant entropy conjecture},
+JHEP \textbf{07} (1999), 004.
+
+\bibitem{CaronHuotVanDuong2021}
+S.~Caron-Huot and V.~Van~Duong,
+\emph{Extremal effective field theories},
+JHEP \textbf{05} (2021), 280.
+
+\bibitem{CKN1999}
+A.~G.~Cohen, D.~B.~Kaplan, and A.~E.~Nelson,
+\emph{Effective field theory, black holes, and the cosmological constant},
+Phys.~Rev.~Lett.~\textbf{82} (1999), 4971--4974.
+
+\bibitem{Dirac1958}
+P.~A.~M.~Dirac,
+\emph{The theory of gravitation in Hamiltonian form},
+Proc.~R.~Soc.~Lond.~A \textbf{246} (1958), 333--343.
+
+\bibitem{DomagalaLewandowski2004}
+M.~Domagala and J.~Lewandowski,
+\emph{Black hole entropy from quantum geometry},
+Class.~Quant.~Grav.~\textbf{21} (2004), 5233--5243.
+
+\bibitem{EPRL2008}
+J.~Engle, E.~Livine, R.~Pereira, and C.~Rovelli,
+\emph{LQG vertex with finite Immirzi parameter},
+Nucl.~Phys.~B \textbf{799} (2008), 136--149.
+
+\bibitem{GrossWilczek1973}
+D.~J.~Gross and F.~Wilczek,
+\emph{Ultraviolet behavior of non-Abelian gauge theories},
+Phys.~Rev.~Lett.~\textbf{30} (1973), 1343--1346.
+
+\bibitem{Hawking1975}
+S.~W.~Hawking,
+\emph{Particle creation by black holes},
+Commun.~Math.~Phys.~\textbf{43} (1975), 199--220.
+
+\bibitem{HKT1976}
+S.~A.~Hojman, K.~Kucha\v{r}, and C.~Teitelboim,
+\emph{Geometrodynamics regained},
+Ann.~Phys.~\textbf{96} (1976), 88--135.
+
+\bibitem{Immirzi1997}
+G.~Immirzi,
+\emph{Real and complex connections for canonical gravity},
+Class.~Quant.~Grav.~\textbf{14} (1997), L177--L181.
+
+\bibitem{MargolusLevitin1998}
+N.~Margolus and L.~B.~Levitin,
+\emph{The maximum speed of dynamical evolution},
+Physica~D \textbf{120} (1998), 188--195.
+
+\bibitem{Meissner2004}
+K.~A.~Meissner,
+\emph{Black-hole entropy in loop quantum gravity},
+Class.~Quant.~Grav.~\textbf{21} (2004), 5245--5251.
+
+\bibitem{Minkowski1977}
+P.~Minkowski,
+\emph{$\mu\to e\gamma$ at a rate of one out of $10^9$ muon decays?},
+Phys.~Lett.~B \textbf{67} (1977), 421--428.
+
+\bibitem{Politzer1973}
+H.~D.~Politzer,
+\emph{Reliable perturbative results for strong interactions?},
+Phys.~Rev.~Lett.~\textbf{30} (1973), 1346--1349.
+
+\bibitem{Raychaudhuri1955}
+A.~Raychaudhuri,
+\emph{Relativistic cosmology I},
+Phys.~Rev.~\textbf{98} (1955), 1123--1126.
+
+\bibitem{Sachs1961}
+R.~Sachs,
+\emph{Gravitational waves in general relativity VI: The outgoing radiation condition},
+Proc.~R.~Soc.~Lond.~A \textbf{264} (1961), 309--338.
+
+\bibitem{Zeeman1964}
+E.~C.~Zeeman,
+\emph{Causality implies the Lorentz group},
+J.~Math.~Phys.~\textbf{5} (1964), 490--493.
+
+\medskip
+\noindent\textit{Historical provenance records in \texttt{Jason1649/Math} (cited solely as provenance in Section~\ref{sec:provenance}; zero logical dependency):}
+
+\bibitem{ProvClockRecon}
+J.~Gray,
+\emph{Recovering arithmetic clocks and the question asked}
+(\nolinkurl{research/arithmetic-to-physics/clock-reconstruction/Arithmetic-Clock-Reconstruction.tex}),
+initial commit \nolinkurl{1f386a022558ee1029518107bdd6d0590e6ce616} (2026-12-15 17:47:09\,UTC) and
+Part~VI commit \nolinkurl{0041ebd46e13904e205beda8182fb783b84a64f7} (2026-12-16 02:08:08\,UTC).
+
+\bibitem{ProvSDQG}
+J.~Gray,
+\emph{Self-Dual Caustic Gravity}
+(\nolinkurl{research/arithmetic-to-physics/self-dual-quantum-gravity/Self-Dual-Quantum-Gravity.md}),
+initial commit \nolinkurl{2c6b7eee60e5900c91f92235283742cd13565023} (2026-12-16 16:00:04\,UTC).
+
+\bibitem{ProvBoundedDepth}
+J.~Gray,
+\emph{Physics from Bounded-Depth Arithmetic}
+(\nolinkurl{research/arithmetic-to-physics/self-dual-quantum-gravity/Physics-from-Bounded-Depth-Arithmetic.md}),
+initial commit \nolinkurl{8a06ac0974412875f54440eb79169d875a353001} (2026-12-16 19:56:25\,UTC) and
+referee-critique repair \nolinkurl{f713a61e8c5cc36bf0f1feca4b9b4d741a7c0d28} (2026-12-16 20:01:45\,UTC).
+
+\bibitem{ProvQGA}
+J.~Gray,
+\emph{Quantum Gravity from Arithmetic}
+(\nolinkurl{research/arithmetic-to-physics/self-dual-quantum-gravity/Quantum-Gravity-from-Arithmetic.md}),
+initial commit \nolinkurl{28f4a5a2e6f94c917310fcff2ccf99840ce1e5fc} (2026-12-17 02:10:53\,UTC).
+
+\bibitem{ProvQGCompletion}
+J.~Gray,
+\emph{Completing Quantum Gravity from Arithmetic}
+(\nolinkurl{research/arithmetic-to-physics/self-dual-quantum-gravity/Quantum-Gravity-Completion.md}),
+initial commit \nolinkurl{f0d7c93cc72b05352833c67ae72bf35930e090db} (2026-12-17 02:53:19\,UTC).
+
+\bibitem{ProvQGDynamics}
+J.~Gray,
+\emph{Quantum Gravity Dynamics and Physical Hierarchies from Arithmetic}
+(\nolinkurl{research/arithmetic-to-physics/self-dual-quantum-gravity/Quantum-Gravity-Dynamics-and-Hierarchies.md}),
+initial commit \nolinkurl{acf958bb34776580ad9058aaef1a45e7b2f0e9f9} (2026-12-17 03:07:36\,UTC).
+
+\bibitem{ProvEndToEndLean}
+J.~Gray,
+\emph{EndToEndPhysics.lean}
+(\nolinkurl{research/arithmetic-to-physics/self-dual-quantum-gravity/publication-consolidation/lean/EndToEndPhysics.lean}),
+initial commit \nolinkurl{14ebe128ee0f624afe1c87f49b4a7a878ef52030} (2026-12-16 22:40:16\,UTC).
+
+\end{thebibliography}
+
+\end{document}

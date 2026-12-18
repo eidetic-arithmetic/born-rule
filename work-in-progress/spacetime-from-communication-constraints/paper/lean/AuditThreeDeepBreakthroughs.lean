@@ -1,0 +1,16 @@
+import ThreeDeepBreakthroughs
+import MathOS.Epoch5Audit
+
+/-!
+# Kernel Axiom & Epoch V Audit for `ThreeDeepBreakthroughs`
+-/
+
+#print axioms ThreeDeepBreakthroughs.global_minkowski_isometry_polar_block
+#print axioms ThreeDeepBreakthroughs.minimal_21_quartic_hessian_lorentzian_signature
+#print axioms ThreeDeepBreakthroughs.damped_volterra_critical_shear_threshold
+#print axioms ThreeDeepBreakthroughs.pp_wave_gudermannian_and_bsd_probe_deficit
+
+#epoch5_audit ThreeDeepBreakthroughs.global_minkowski_isometry_polar_block
+#epoch5_audit ThreeDeepBreakthroughs.minimal_21_quartic_hessian_lorentzian_signature
+#epoch5_audit ThreeDeepBreakthroughs.damped_volterra_critical_shear_threshold
+#epoch5_audit ThreeDeepBreakthroughs.pp_wave_gudermannian_and_bsd_probe_deficit

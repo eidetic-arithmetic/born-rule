@@ -1,0 +1,917 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\rr}{\mathcal R}
+\title{Recovering a critical disordered chain from one linear response\\
+\large A single date, a single fixed source and the onset of thermal attenuation}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take the response of the longitudinal spin field
+to one fixed positive magnetic impulse in the
+critical random transverse-field Ising chain.
+At one activated date, the limiting signed
+spatial profile determines the entire Brownian
+potential. It gives the microscopic scale of
+the spin field and detects exactly when the
+inverse temperature is shorter than the
+observation time on the logarithmic scale.
+In that regime it recovers the temperature
+height and the absolute cosines of all thermally
+active rotations. We give the complete information
+in the profile, including its invisible angles.
+The main inversion separates a countable
+superposition of singular measures from the
+distribution of local masses at a typical
+point of each. A second-generation conservation
+formula reconstructs the displacement across
+the missing terminal supports.
+\end{abstract}
+
+\section{One spatial profile}
+
+Use the hypotheses and normalization of
+\texttt{bare.tex} for the critical transverse-field
+Ising chain. Coupling pairs $(h_i,j_i)$ are
+i.i.d.\ in a compact positive rectangle, with
+centered $\log(j_i/h_i)$ of positive variance
+$\sigma^2$. The zero-field Hamiltonian is
+$K=-\sum_i(h_i X_i+j_i Z_i Z_{i+1})/2$.
+The state $\omega_h$ is the ground state for
+$h=\infty$, otherwise the Gibbs state at
+inverse temperature $e^{hH}$ for $h>0$, with
+the spatial limit taken first. Use
+\[
+        X_H(g,t)=H^{-\phi}\sum_i g(i/H^2)
+                    e^{\mathrm i tK} Z_i e^{-\mathrm i tK},
+             \qquad \phi=(1+\sqrt5)/2 .
+\]
+Fix $d>0$ and a single source $f(x)=e^{-|x|}$.
+Use as observations at the single date $t=e^{dH}$
+the conditional linear responses
+\begin{equation}\label{obs}
+          R_H(I)=\frac{\mathrm i}{2}\,
+                   \omega_h([X_H(\mathbf1_I,t),X_H(f,0)])
+\end{equation}
+on all bounded rational open intervals $I$.
+Equivalently these are derivatives at zero after
+a unitary impulse $\exp(\mathrm i z X_H(f,0)/2)$
+on the state vector, with the corresponding
+density conjugation in a Gibbs state. The
+source need not vary with the observed interval.
+
+Write $B$ for the two-sided limiting Brownian
+potential of variance rate $\sigma^2$ with
+$B(0)=0$. The constant $c_1>0$ is the spin
+coefficient of \texttt{field.tex}, and put
+\[
+                       s=\min(d,h).
+\]
+
+\begin{theorem}\label{main}
+The profiles \eqref{obs} converge jointly in
+distribution, with the rescaled potential, to
+the rational interval values of a locally finite
+signed measure $R$. All mixed moments of finite
+lists converge. From these limiting values alone
+one can recover almost surely
+\[
+                  B/\sigma,\qquad d/\sigma,\qquad
+                   s/\sigma,\qquad c_1\sigma^\phi .
+\]
+The same measurable reconstruction works for
+all the indicated parameters. In particular
+with the date height $d$ known it recovers
+$B,\sigma,c_1$ and detects $h<d$, in which case
+it recovers $h$ as well. All $h\ge d$, including
+the ground state, give exactly the same profile
+law for fixed $d$ and coupling law.
+\end{theorem}
+
+This is an identifiability assertion for the
+limiting conditional spatial profile. It uses
+arbitrarily small rational intervals and exact
+values. At one site or with finitely many
+observations extra inversion errors would
+have to be controlled. We make no claim of
+reconstructing the original lattice disorder
+from a finite experiment.
+
+\subsection{The complete angular data}
+
+We use the paired intervals $e=[l_e,r_e]$ removed
+at height $v_e$ in the Brownian coarsening of
+\texttt{bare.tex}, for either orientation.
+Inclusion $e\supset D$ in this paper permits
+equality, and proper inclusion will be specified.
+These intervals are disjoint or nested up to
+endpoint conventions. For $v_e<d$ let $\theta_e$
+be the independent uniform angles in the
+single-date version of that theorem, conditional
+on $B$.
+
+Work on the unit variance potential $B/\sigma$.
+For each positive removal $D$ let $\xi_D$
+be its intrinsic mass measure, the retained
+positive measure on the interval immediately
+before its deletion, in this normalization.
+In particular the actual field amplitude at
+$D$ is $c_1\sigma^\phi \xi_D$ by the vertical
+scaling law of \texttt{inverse-field.tex}.
+Use $\xi_D(f)=\int f\,\dd\xi_D$. For
+$v_D<s$ set
+\[
+   \varphi_D=\sum_{e\supset D,\ v_e<s}\theta_e
+                                      \pmod {2\pi},\qquad
+   q_D=\prod_{e\supset D,\ s<v_e<d}\cos\theta_e .
+\]
+These sums and products are finite by local
+finiteness above a positive height. Use
+empty product one.
+
+\begin{theorem}\label{info}
+Almost surely the data in Theorem~\ref{main}
+together with
+\begin{align}
+    |\cos\theta_e| &\qquad(s<v_e<d,\ \text{either orientation}),
+                                                     \label{atten}\\
+    \operatorname{sgn}(q_D)\sin\varphi_D
+            &\qquad(v_D<s,\ D\text{ positive})        \label{lower}
+\end{align}
+generate exactly the information in $R$.
+In particular the absolute cosine of each
+individual thermally active rotation can
+be separated from the product along its
+ancestor chain. Conditional on the potential
+the numbers in \eqref{lower} are independent
+arcsine variables, independent also of the
+angles above $s$.
+\end{theorem}
+
+For example when $h\ge d$ the cumulative
+angles of the negative removals below $d$
+are completely invisible. Here use the same
+definition of $\varphi$ on both orientations.
+Given the potential the whole family of these
+cumulative angles, positive and negative, has
+product Haar law. In fact each is the sum
+of its own independent angle and the cumulative
+angle of its next containing interval below $s$,
+if any. Every finite list is contained in a
+finite ancestor-closed list. On this enlarged
+list the change of variables is triangular with
+diagonal one. This proves the assertion and
+the independence in Theorem~\ref{info}.
+
+\section{The forward formula}
+
+The limiting signed measure is
+\begin{equation}\label{forward}
+     R=(c_1\sigma^\phi)^2
+          \sum_{D\ {\rm positive},\ v_D<s}
+                       \xi_D(f)\,q_D\sin\varphi_D\,\xi_D .
+\end{equation}
+To see this, first truncate the source at
+a finite radius. In the two-point formula
+of \texttt{bare.tex} use the ground reference
+or a reference height $k>\max(h,d)$ when
+$h$ is finite. The two points must belong
+to one positive label in that reference
+field. Endpoints have zero mass. Every
+removal containing the whole label contributes
+the phase $e^{-\mathrm i\theta_e}$ below
+$s$, the cosine between $h$ and $d$ if
+$h<d$, and one above $d$ when it contains
+both insertions. Every removal properly
+inside the label misses its support, which
+is retained until its positive deletion
+or the terminal height. For labels $D$ with
+$v_D<s$ these inner removals all have height
+below $h$ and their factors are one. A
+disjoint interval also gives one, since
+both points are on the same side of it.
+This proves the indicated product on these
+labels. On every other label no removal
+of height below $s$ straddles either point.
+All remaining factors are real, including
+a possible zero from a thermal occupation
+between the two points. These terms disappear
+in minus the imaginary part, which is the
+commutator convention in \eqref{obs}.
+
+The source can be restored by splitting the
+tail into unit intervals. The field with
+bounded coefficients on any unit interval
+has all fixed moments bounded uniformly in
+the location in the annealed state by
+\texttt{spacetime.tex}. State Cauchy--Schwarz
+at the two times, invariance under time translation
+and H\"older over disorder bound the $L^p$
+norm of each response by a constant times
+the supremum of the source there. These
+suprema are summable. For the limit,
+$\sum_D \xi_D(I)^2$ over all positive
+deletions has all fixed moments for bounded
+$I$ by the ground field estimate. Hence the
+same summability and Cauchy--Schwarz give
+absolute convergence of \eqref{forward}
+in total variation locally, also in every
+finite disorder moment. This proves the
+convergence and moment claims, first in
+finite lists and then in the countable product
+topology by coordinate tightness. In particular
+$R$ is atomless. Its rational interval values
+determine it measurably, as well as $|R|$,
+for example by countable variation partitions.
+
+It remains to separate the terms of this one
+measure. Their supports are disjoint compact
+sets, but they accumulate on one another
+and their union is dense. A density with
+respect to ordinary length would vanish
+almost everywhere.
+
+\section{A universal distribution of local masses}
+
+In this section all intrinsic measures use
+unit variance. There is a probability measure
+$\lambda$ on $(0,\infty)$ such that almost
+surely, simultaneously on every positive
+deletion $D$, at $\xi_D$-almost every $x$,
+\begin{equation}\label{scenery}
+        \frac1n\sum_{j=1}^n
+          \delta_{\,2^{j\phi}\xi_D([x-4^{-j},x+4^{-j}])}
+                                      \Longrightarrow \lambda .
+\end{equation}
+We prove this with a mass-weighted choice of
+a marked slope and an invariant law under
+repeated restriction to a smaller slope.
+In particular the distribution is independent
+of the height and the shape of the original
+deletion.
+
+\subsection{The marked state}
+
+Start with the Palm law of a positive slope
+at height one and conditional excess $z$,
+so its absolute height is $1+z$. In the
+Palm law slopes are sampled by counting
+their starts. The ordinary excess density
+is $e^{-z}$ on $z>0$. Work with the ordered
+full refinement history of this slope as the
+threshold decreases. Denote by $\xi$ its
+retained mass and by $J$ its spatial interval
+translated to start at zero. Under decrease
+to $e^{-t}$, a split replaces a positive
+retained interval by two outer retained
+ones and a middle gap. The latter also has
+its own full refinement history. Observe
+only the heights and order up to time $t$.
+Given this information the future histories
+of all current intervals are independent
+with the conditional laws at their respective
+excesses after rescaling. These are the
+branching laws of \texttt{support.tex} and
+Section 2 of \texttt{inverse-field.tex}.
+In particular lengths are not part of the
+finite-time observation. The infinite full
+history determines all the lengths by the
+martingale formula of the latter section.
+The retained mass is itself given by the
+retained martingale, with
+\[
+                        \E_z \xi(J)=a(z)=1+\phi z .
+\]
+
+Let $T_t g(z)=\E_z\sum_i g(z_i(t))$ over
+the retained intervals only. Write
+\[
+ \mathcal H=L^2(e^{-z}\dd z),\qquad
+ b_0(z)=\frac{z(z+2\phi-2)}{(1+z)^\phi},\qquad
+ Z=\av{b_0,a}_{\mathcal H}.
+\]
+The first-moment estimates of Section 5
+of \texttt{support.tex} give
+\begin{equation}\label{gap}
+ T_t^*b_0=e^{\phi t} b_0,\qquad
+   \left\|e^{-\phi t}T_t g-
+              a\,\frac{\av{b_0,g}_{\mathcal H}}{Z}\right\|_{\mathcal H}
+                         \le C e^{-ct}\|g\|_{\mathcal H}.
+\end{equation}
+Use the probability law on histories with a
+marked point $x$ defined by
+\[
+       \mathbb U(F)=\frac1Z\int_0^\infty
+                   e^{-z} b_0(z)\,
+                           \E_z\int_J F(J,x)\,\xi(\dd x)\,\dd z ,
+\]
+where the notation $J$ in tests includes
+the whole ordered history. This law has the
+same null sets as Palm measure integrated
+against $\xi(\dd x)$ since $b_0>0$ almost
+everywhere.
+
+Let $S_t$ select the unique retained interval
+at height $e^{-t}$ containing the marked
+point, translate its start to zero, multiply
+its spatial coordinates by $e^{2t}$, its
+heights by $e^t$ and its mass by $e^{\phi t}$.
+Use its future refinement as the new history.
+Endpoints have zero mass. In particular for
+$S=S_{\log 2}$ we may iterate almost surely.
+For bounded $F$ write
+\[
+              f_F(z)=\E_z\int_J F(J,x)\,\xi(\dd x),
+       \qquad |f_F(z)|\le\|F\|_\infty a(z) .
+\]
+By decomposing the mark over the retained
+intervals and using the branching law,
+\[
+    \mathbb U(F\circ S_t)=
+              Z^{-1}\av{b_0,e^{-\phi t}T_t f_F}_{\mathcal H}
+                             =\mathbb U(F).
+\]
+Thus $S$ preserves the marked probability.
+
+In fact $S$ is mixing. Let $\calF_t$ consist
+of the full history of heights and order
+through $t$ and the address of the retained
+particle carrying the point at $t$. For
+$t'>t$, given $\calF_t$ and current marked
+excess $z'$, the conditional expectation of
+$F\circ S_{t'}$ is
+\[
+         \frac{e^{-\phi(t'-t)}T_{t'-t} f_F(z')}{a(z')}.
+\]
+Indeed selecting that particle biases its
+future by its total mass, with normalization
+$a(z')$, and then marks it by its own mass.
+No lengths have been fixed. By invariance
+$z'$ has density $e^{-z}b_0(z)a(z)/Z$.
+Thus \eqref{gap} and Cauchy--Schwarz give
+convergence in $L^1(\mathbb U)$ to
+$\mathbb U(F)$ as $t'-t\to\infty$.
+Finally the $\calF_{j\log 2}$ generate the
+marked history. The entire history of each
+split is included in their limit, so the
+intervals are recovered as above, and the
+successive addresses locate $x$ since the
+largest interval lengths tend to zero by
+the shrinking result of \texttt{support.tex}.
+Approximation by finite-history conditional
+expectations proves mixing for arbitrary
+bounded tests.
+
+\subsection{Balls across boundaries}
+
+For this marked state set
+\[
+               U_j=2^{j\phi}\xi([x-4^{-j},x+4^{-j}]),
+       \qquad p_m=\mathbb U(\operatorname{dist}(x,\partial J)
+                                                        \le4^{-m}).
+\]
+Then $p_m\downarrow0$ by nonatomicity.
+For $j\ge m$ one has
+\[
+                      U_j=U_m\circ S^{j-m}
+\]
+unless the exceptional boundary event defining
+$p_m$ occurs on the state $S^{j-m}$. Indeed
+otherwise the original ball is contained in
+the marked descendant, and restriction preserves
+the mass with the indicated rescaling. In
+particular the $\mathbb U$-laws of $U_j$ are
+Cauchy in total variation by invariance, with
+pairwise difference at most $2p_m$ for
+$j\ge m$. The limit $\lambda$ is a probability
+on $(0,\infty)$ since every $U_j$ is finite
+and strictly positive at a mass-typical point.
+
+For each bounded continuous test $g$ on
+$(0,\infty)$, the ergodic theorem at fixed $m$
+shows the empirical averages of $g(U_j)$ have
+limsup absolute distance at most
+$2\|g\|_\infty p_m$ from $\mathbb U(g(U_m))$.
+Take $m\to\infty$ and use a countable
+convergence-determining family to prove
+\eqref{scenery} under the marked law.
+Equivalence transfers it to the Palm
+mass-typical statement. By Brownian scaling
+this holds at all positive slopes of any
+height $2^r$, $r\in\mathbb Z$, since a
+dyadic scaling changes just the starting
+index in the averages. By the Palm counting
+formula it holds simultaneously at all these
+slopes in the Brownian line. A deleted
+positive slope at any scale has its mass
+partitioned over the finitely many retained
+positive descendants at a smaller dyadic
+threshold. For almost every marked point
+all sufficiently small balls stay inside
+the corresponding descendant. This proves
+\eqref{scenery} in the claimed generality.
+
+\section{Separating the superposition}
+
+Let $a_D$ be the nonzero real multiplier of
+$\xi_D$ in \eqref{forward}. Almost surely all
+these multipliers are nonzero and different.
+Indeed the geometric weights $\xi_D(f)$ are
+positive, the cosine products are nonzero,
+and after conditioning on all the upper angles
+and the potential, the lower sines are
+independent with continuous laws. The conclusion
+uses a countable collection of labels.
+
+Define the fixed strictly increasing continuous
+function
+\[
+              F(c)=\int_{(0,\infty)}\arctan(c y)\,\lambda(\dd y) .
+\]
+It maps $\R$ onto $(-\pi/2,\pi/2)$. Then for
+$|R|$-almost every $x$ the statistic
+\begin{equation}\label{split}
+ A_R(x)=F^{-1}\left(
+       \lim_{n\to\infty}\frac1n\sum_{j=1}^n
+             \arctan\!\big(2^{j\phi}
+                    R([x-4^{-j},x+4^{-j}])\big)\right)
+\end{equation}
+is defined, and it is exactly $a_D$ at
+$\xi_D$-almost every $x$. For the proof
+note the disjointness of the retained supports,
+proved in Section 5 of \texttt{inverse-field.tex}.
+The remainder $R-a_D\xi_D$ is singular with
+respect to $\xi_D$. By differentiation of
+Radon measures in centered intervals, the ratio
+of $R$ to $\xi_D$ on the indicated balls thus
+tends to $a_D$ at $\xi_D$-almost every point.
+The convergence
+$\arctan(c y)\to\arctan(a_D y)$ for $c\to a_D$
+is uniform over $y\ge0$ because $a_D\ne0$
+and the derivative in $c$ is bounded by
+$1/(2|c|)$ away from zero. Apply
+\eqref{scenery}. This proves the assertion.
+
+All steps are measurable. For example define
+the statistic arbitrarily on failures of the
+limit, take the atoms of its pushforward of
+$|R|$ on each bounded interval with rational
+endpoints, and combine the countably many
+lists without repetition. At the atom $a_D$
+we have exactly
+\begin{equation}\label{components}
+                 R|_{\{A_R=a_D\}}=a_D \xi_D .
+\end{equation}
+The support of the recovered $\xi_D$ determines
+its full closed hull $D$. Thus we have recovered
+the signed coefficients, the normalized component
+measures and the full family of positive
+deletions below $s$. This step needs no prior
+estimate of $s,\sigma$ or the spin coefficient.
+
+\section{Displacement across the invisible supports}
+
+Write $Y=B/\sigma$ and $r=s/\sigma$. The
+positive deletions of $Y$ below $r$ are the
+ones just recovered. Inside each such deletion
+$D$ we know the increments of $Y$. Indeed
+in a rational window of closure strictly
+inside $D$, its own measure and those of
+its positive descendants give the full
+equal-time ground support data. No higher
+ancestor has retained mass in its interior
+and no other branch can enter it. For
+any two rational subintervals of disjoint
+closures one can test whether a recovered
+component charges both. Apply Theorem 5.1
+of \texttt{inverse-field.tex} on each
+such window. Its reconstruction of the
+unit-variance increments holds simultaneously
+on all rational windows. By exhaustion and
+continuity we therefore know
+\[
+                w_D=Y(\max D)-Y(\min D)>0
+\]
+as well as all internal increments.
+
+Let $\calD$ be the inclusion-maximal intervals
+among the recovered $D$. The missing positive
+$r$-slope supports are an obstacle to using
+the ordinary one-generation prefix identity
+directly. We show that for any endpoints
+$x<y$ of members of $\calD$,
+\begin{equation}\label{patch}
+         Y(y)-Y(x)=
+           \left.\left(\sum_{D\in\calD,\ D\subset[x,y]}
+                                  w_D^z\right)\right|_{z=1}^{\rm cont}.
+\end{equation}
+The series converges absolutely for
+$\operatorname{Re}z>\phi$. It continues to
+$\operatorname{Re}z>\phi/2$ with at most
+a double pole at $\phi$.
+
+\subsection{One and two generations of gaps}
+
+We recall the calculation behind the
+continuation. Inside a slope of height
+threshold $v$, absolute height $v(1+\zeta)$
+and orientation $\epsilon=\pm1$, follow
+the two outer pieces at each split, retaining
+their orientation. The middle intervals
+left out form the gaps of its retained
+support. We call the closures of these
+gaps its children, enumerated by births.
+They are themselves deleted slopes of
+orientation $-\epsilon$, started with
+excess zero at their respective heights.
+Every proper descendant is inside a
+child. Write $w_i$ for the absolute heights
+of the children and $p(z)=z(z-1)-1$.
+Sections 2 and 3 of \texttt{inverse-field.tex}
+give
+\begin{equation}\label{one}
+       \sum_i w_i^z=v^z\left(
+            \frac{1+z\zeta}{p(z)}
+              +\frac{z(z-1)}{p(z)}\mathcal N(z)\right)
+                         \qquad(\operatorname{Re}z>\phi).
+\end{equation}
+Here $\mathcal N$ is a centered analytic
+random function on $\operatorname{Re}z>\phi/2$
+with locally bounded second moment, given
+by the Laplace transform of the compensated
+count of births in log height. In particular
+at $z=1$ the right side is $-v(1+\zeta)$.
+The prefix form is
+\begin{equation}\label{prefix}
+          Y(b)-Y(a)=
+            -\epsilon
+           \left.\left(\sum_{i:\ {\rm child}\ i\subset[a,b]}
+                            w_i^z\right)\right|_{z=1}^{\rm cont}
+\end{equation}
+for $a,b$ endpoints of the parent or of children.
+These prefix sums have at most a simple pole
+at $\phi$. One sees this by stopping at the
+births specifying the prefix endpoints. Only
+finitely many born gaps and finitely many
+retained particles with their future gaps
+are needed, so \eqref{one} applies. The
+identity holds simultaneously at the countably
+many such prefixes.
+
+Now let $w_{ij}$ be the heights of the
+children of child $i$. For any of the
+prefix differences $\mathcal I$ in
+\eqref{prefix} the double sum satisfies
+\begin{equation}\label{two}
+ \sum_{i\in\mathcal I}\sum_j w_{ij}^z
+     =\frac{1}{p(z)}\sum_{i\in\mathcal I} w_i^z
+        +\frac{z(z-1)}{p(z)}
+                      \sum_{i\in\mathcal I} w_i^z\mathcal N_i(z).
+\end{equation}
+In fact condition on the entire retained
+splitting history, including order and heights,
+without the spatial durations. Each child
+has a fresh independent history of initial
+excess zero. This is the independence at
+birth established in Section 2 of
+\texttt{inverse-field.tex}. In particular
+the functions $\mathcal N_i$ are centered
+independent copies for this initial excess.
+Here the prefix differences are taken by
+\emph{indices} of child endpoints and parent
+ends. These choices of $\mathcal I$ are
+determined by the conditioned order. The
+result will hold simultaneously for every
+such choice before applying it to observed
+spatial endpoints.
+
+For $t>\phi$ the conditional mean
+of the double sum of exponent $t$
+is $\sum_{i\in\mathcal I}w_i^t/p(t)$, finite
+almost surely by \eqref{one}. Thus \eqref{two}
+holds first on the half-plane of absolute
+convergence. The last sum extends analytically
+to $\operatorname{Re}z>\phi/2$. On every compact
+subset the conditional second moment of a tail
+is bounded by a constant times the corresponding
+tail of $\sum_i w_i^{2\operatorname{Re}z}$,
+uniformly tending to zero by taking the
+smallest real part there and treating any
+$w_i>1$ separately. The area mean-value
+inequality on a slightly larger compact
+neighborhood gives convergence locally in
+mean square of the supremum norm, hence an
+analytic version by subsequences and exhaustion.
+This reasoning can be applied under each
+conditional law. At $z=1$ the last term of
+\eqref{two} vanishes and $p(1)=-1$. Thus the
+double sum continues to the negative of the
+value of the single sum, with at most a
+double pole at $\phi$.
+
+\subsection{Application to the observed intervals}
+
+Work first on the actual $r$-slopes, without
+requiring that we know where they are. All
+the preceding probability-one statements apply
+simultaneously to them by Palm counting.
+Inside a negative $r$-slope, the maximal
+observed intervals are precisely its children.
+Inside a positive $r$-slope, they are precisely
+its grandchildren. This follows by refinement
+since every middle gap has the opposite sign,
+and every deletion below $r$ appears after
+finitely many generations above its own
+positive height. These intervals fill the
+line up to a null set since each retained
+support is null. They are disjoint and their
+union is dense.
+
+Partition $[x,y]$ at the finitely many
+$r$-extrema it meets. On a negative slope
+the increment of each resulting full or
+partial interval is exactly the continued
+sum of the contained positive child heights
+by \eqref{prefix} with $\epsilon=-1$.
+Indeed any cut in its interior is a child
+endpoint. On a positive slope, first separate
+the at most two partial children. These
+children are negative and the cuts in them
+are endpoints of their positive children.
+Apply the preceding argument to each such
+part, including the case that both cuts
+are in the same child. The remaining complete
+negative children form a prefix difference
+of the positive slope. By \eqref{prefix}
+with $\epsilon=+1$ and then \eqref{two}, their
+combined displacement is the continued sum
+of the positive grandchild heights in exactly
+these children. This proves \eqref{patch}
+by addition of a finite number of terms.
+
+The sum in \eqref{patch} is specified directly
+by $\calD$ and the known $w_D$. The continuation
+value is a measurable operation, for instance
+by multiplying by $(z-\phi)^2$ and taking the
+Taylor series at $z=2$ through the point $1$.
+The distance to the boundary of the half-plane
+of analyticity is $2-\phi/2>1$. Derivatives at
+two use absolutely convergent sums with powers
+of $\log w_D$, by convergence at nearby real
+exponents. No knowledge of the preceding
+partition is required. Thus we have all
+increments between endpoints of the maximal
+observed intervals and all increments inside
+them. Continuity and $Y(0)=0$ give $Y$ everywhere.
+
+\section{The two heights and the individual attenuations}
+
+By \eqref{components} and the preceding section
+we know
+\begin{equation}\label{r}
+                          r=\sup_D w_D .
+\end{equation}
+Here and below we use a simple abundance
+property. In every prescribed height interval
+strictly inside $(0,\infty)$ there are
+infinitely many positive deletions almost
+surely. Moreover, in an interval strictly
+above a fixed positive threshold $r$, one
+can take them to be the first removals
+of individual $r$-slopes. For a proof
+prescribe three successive near-linear
+runs of the unit-variance Brownian path
+on a fixed window, with signed displacements
+$-M,v,-M$ for $v$ in the target interval and
+$M$ much larger. For a sufficiently small
+uniform tolerance the central rise has the
+desired deletion height, with both flanking
+drops surviving through it. Its internal
+reverse excursions are arbitrarily small.
+In the second assertion it is already a
+single rise at threshold $r$ with the same
+extrema, so no prior merger is needed.
+The comparisons are witnessed inside the
+window. Independent trials and a countable
+basis of target intervals suffice. For
+\eqref{r} use intervals approaching $r$
+from below.
+
+Use the recovered $Y$ to identify its
+$r$-slopes $J$. Their physical heights
+are obtained by multiplying by $\sigma$,
+but the spatial intervals and coarsening
+order are already known. Write $e(J)$
+for the first removal of the slope following
+all intervening mergers of the same sign.
+This exists almost surely by the centered
+survival law of \texttt{signed.tex} and
+its sign reversal. Put
+\[
+                   v^0_e=|Y(r_e)-Y(l_e)|=v_e/\sigma .
+\]
+Every recovered $D$ lies inside one $J$.
+The upper factors $q_D$ are the same
+throughout it. In fact all removals enclosing
+$D$ at heights above $s$ contain this whole
+slope, and they are exactly $e(J)$ and its
+successive ancestors. For the observable
+\[
+              m_J=\sup_{D\subset J}\frac{|a_D|}{\xi_D(f)}
+\]
+we therefore have almost surely
+\begin{equation}\label{m}
+   m_J=(c_1\sigma^\phi)^2
+          \prod_{e\supset J,\ s<v_e<d}|\cos\theta_e| .
+\end{equation}
+Each $J$ contains infinitely many recovered
+positive deletions. Indeed its tree refines
+indefinitely with alternating signs and
+positive masses on every retained child.
+Conditionally on the potential and upper
+angles the lower sines are independent with
+support $[-1,1]$, so the supremum of their
+absolute values is one. The countably many
+slope assertions hold simultaneously.
+
+Write $m_*=\sup_J m_J$. Almost surely
+\begin{equation}\label{heights}
+      m_*=(c_1\sigma^\phi)^2,\qquad
+      \frac d\sigma=
+          \sup\big(\{r\}\cup\{v^0_{e(J)}: m_J<m_*\}\big).
+\end{equation}
+There are $r$-slopes whose first removal is
+above $d/\sigma$ in normalized units by the
+abundance assertion. These give the full
+supremum. Every nonempty product on the
+right of \eqref{m} is strictly between zero
+and one almost surely, simultaneously.
+If $r<d/\sigma$, first removals of $r$-slopes
+approach $d/\sigma$ from below, giving the
+second identity. If $r=d/\sigma$ all
+products are empty. This proves the
+identification in Theorem~\ref{main}.
+Its equality of laws at $h\ge d$ follows
+from \eqref{forward}.
+
+For any $e$ with $s<v_e<d$, choose an
+$r$-slope $J$ with $e(J)=e$. Such a slope
+exists by following an outer retained
+piece in refinement of the removed interval
+down to threshold $r$. Then $m_J/m_*$
+is the product of the absolute cosines
+from $e$ through all its ancestors below
+$d$. Divide by the corresponding product
+for the next ancestor, using one if there
+is none, to get $|\cos\theta_e|$. Finally
+\[
+      \frac{a_D}{m_J\,\xi_D(f)}
+                  =\operatorname{sgn}(q_D)\sin\varphi_D
+                              \qquad (D\subset J).
+\]
+Conversely the geometry, the two normalized
+heights, $c_1\sigma^\phi$ and
+\eqref{atten}--\eqref{lower} give every
+term of \eqref{forward}. This proves
+Theorem~\ref{info}.
+\qed
+
+\section{All the linear responses in a rational family of dates}
+
+It is natural to try to separate the remaining
+phases by changing the date. We give an exact
+obstruction. Let $\mathcal T$ be a countable
+rational vector space of deterministic real-time
+arrays $t=t(H)$, with
+\[
+           d_t=\lim H^{-1}\log(1+|t|)\in[0,d]
+\]
+for every member, and suppose $e^{dH}\in\mathcal T$.
+The same source $f$ is used throughout.
+For $v>0$ let $\mathcal T_{<v}=\{t:d_t<v\}$,
+a rational subspace. Use the limiting coupling
+of \texttt{bare.tex}, now written with independent
+additive circle characters
+\[
+    \theta_e:\mathcal T\longrightarrow\R/(2\pi\mathbb Z),
+         \qquad \theta_e|_{\mathcal T_{<v_e}}=0 ,
+                 \qquad v_e<d .
+\]
+Specifically take Haar measure on the compact
+group of these characters for each $e$, given
+the potential. This is consistent with every
+finite list of the dates by the Fourier description
+there. Indeed a product character on finitely
+many evaluations has expectation one or zero
+according as the indicated integer combination
+vanishes or does not vanish in the quotient.
+Every nonzero quotient element can be detected
+by composing a rational linear functional with
+reduction modulo $2\pi$. The finite-list growth
+bound used for the quantum limit can always
+be increased to $d+1$.
+
+For either sign below $s$ put
+\[
+             \varphi_e(t)=\sum_{a\supset e,\ v_a<s}
+                                                   \theta_a(t).
+\]
+The cumulative characters $\varphi_e$ are
+again independent with the same individual
+Haar laws as the $\theta_e$. The triangular
+argument applies since the character group
+allowed on an ancestor is a subgroup of that
+allowed at every descendant.
+
+\begin{theorem}\label{family}
+Together the limiting linear responses at
+all dates in $\mathcal T$ contain exactly the
+geometric and scalar data of Theorem~\ref{main}
+and the following angular data:
+\begin{enumerate}
+\item the full characters $\varphi_D$ of
+positive removals below $s$,
+\item each character $\theta_e$ for $s<v_e<d$
+up to a separate inversion $\theta_e\mapsto-\theta_e$.
+\end{enumerate}
+Every cumulative character on a negative
+removal below $s$ remains independent Haar
+conditionally on all the observations and
+the potential. The inversions in the second
+item remain independent fair choices.
+\end{theorem}
+
+\begin{proof}
+Work on the simultaneous probability-one
+event where no removal height equals a
+positive $d_t$. From the date $e^{dH}$ we
+already know all the geometry and scalars
+in Theorem~\ref{main}. For $d_t>0$ use
+the same argument at that date, with $d_t$
+in place of $d$. Each individual active
+angle at this date is uniform on the circle,
+by evaluation at the nonzero element of
+a rational vector space. The same holds
+for each active cumulative angle. Thus all
+the almost sure separations needed in that
+argument hold simultaneously at the countable
+list of dates, regardless of their dependencies.
+At $d_t=0$ all rotations vanish. Equivalently
+use \eqref{forward} for every $t$, using the
+full indicated list with $v_D<s$ and setting
+inactive angles to zero. When $d_t<s$ the
+extra terms then vanish because their lower
+sines are zero.
+
+For an upper mode we know $|\cos\theta_e(t)|$
+for every $t$, using one on inactive dates.
+Consequently
+\[
+             \cos\theta_e(t)=2|\cos\theta_e(t/2)|^2-1
+\]
+is known too. Real parts of a circle character
+determine it up to inversion. Indeed take a
+date with nonzero sine, choose its sign, and
+use the cosine of the difference with that
+date to read every other sine. Such a date
+exists almost surely by the maximal date.
+The choice can be made measurably at the
+first suitable date of an enumeration.
+
+In particular the signed attenuation is known
+at every date. Dividing it out gives
+$\sin\varphi_D(t)$ for every positive lower
+removal, again using zero for inactive dates.
+A nonzero sine gives the cosine by the sine
+at twice the date. Almost surely every active
+sine is nonzero and at an inactive date the
+cosine is one. This gives the whole character.
+Conversely these data give the profiles by
+\eqref{forward}, and the claimed residual
+laws follow from product Haar measure and
+the independent involutions by inversion
+on the upper modes. The countably many
+inversion actions preserve that law and
+are free in each coordinate almost surely.
+\end{proof}
+\end{document}

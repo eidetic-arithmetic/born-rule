@@ -1,0 +1,462 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\title{The full inverse of square Ising decimation\\
+\large Independent lines, exact ambiguity and the stability exponent}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a checkerboard Ising model we invert one decimation by solving
+fractional linear equations on straight lines. In the ferromagnetic
+finite torus case every fiber modulo hidden flips has size $2^j$,
+where $j$ counts certain rows and columns. The worst fiber on the
+$n$ by $n$ torus has size $4^n$. Signed bonds permit continuous
+ambiguities. We determine the asymptotic logarithmic condition
+number when the number of disclosures lies strictly between the
+linear and area scales. No frontier preprint assumptions are used.
+\end{abstract}
+\section{Experiment}
+There is one visible spin at each vertex of the square lattice
+and one hidden spin per unit face, joined to its four corners by
+arbitrary finite nonzero bonds $J_i$. Fields $h$ at hidden spins
+and $b$ at visible spins are arbitrary finite real numbers.
+The convention for log weights is $+Jst+hs$ with spins $\pm1$.
+Allow the plane or rectangular tori of both periods at least three.
+Use as data the conditional log odds at each visible vertex for
+all configurations of its visible blanket. A disclosure gives all
+four bonds and the field at one selected hidden spin, up to
+relabeling that spin. We classify all compatible parameters modulo
+such flips. The companion \texttt{README.md}, Sections 1--3,
+gives the Gibbs lifting proof, including infinite volume.
+
+After summing each hidden spin the face contributes, up to constants,
+\[
+              \log\cosh(h+J_1s_1+\cdots+J_4s_4)
+\]
+with corners numbered cyclically starting at the lower left.
+The data determine every nonconstant coefficient of the log weight
+in spin monomials: at a vertex take the coefficient of the remaining
+monomial in its log odds and divide by two. Conversely these
+coefficients determine the tables. For arbitrary tables require
+consistency across vertices and no unsupported terms.
+Each diagonal pair lies in just one face. Taking the mixed log
+difference along it eliminates all other faces. Theorem 1 of the
+companion detects $h=0$ and reconstructs every star with $h\ne0$.
+For clarity, for a private pair $p,q$ and complement $i,j$, apply
+$\coth(\cdot/2)$ to the mixed log difference. Its coefficient
+of $s_i s_j$ is $\cosh(2h)\sinh(2J_i)\sinh(2J_j)/
+(\sinh(2J_p)\sinh(2J_q))$. The product with the reversed coefficient
+is $\cosh^2(2h)$. The singleton $s_i$ coefficient divided by
+the pair coefficient is $\tanh(2h)/\tanh(2J_j)$, as follows
+by the sum formula for cosh. Use both diagonal choices.
+Subtract the known faces. Remaining stars have zero field,
+and visible fields follow from the singleton residuals.
+For image testing reject invalid operations and check the fitted
+tables at the end.
+
+\section{The zero-field star is an open orthant in four coordinates}
+Write
+\[
+ \log\cosh\Big(\sum J_i s_i\Big)
+     =C+\sum_{i<j}K_{ij}s_i s_j+L s_1s_2s_3s_4 .
+\]
+\begin{theorem}\label{star}
+For positive bonds this is a bijection, ignoring $C$, onto
+the following data. Take $\gamma=-L>0$ and any one coefficient
+from each of the three complementary pairings, independently in
+$(\gamma,\infty)$. The opposite coefficient is specified by
+\[
+     \tanh(2K_{ij})\tanh(2K_{kl})=-\tanh(2L).
+     \tag{1}
+\]
+For signed bonds the same assertion holds after changing the
+signs by vertex signs $\sigma_i=\operatorname{sign}J_i$, multiplying
+$K_{ij}$ by $\sigma_i\sigma_j$ and $L$ by $\prod\sigma_i$.
+The inverse is locally smooth throughout each sign choice.
+\end{theorem}
+\begin{proof}
+First use positive bonds. Fix $s_k,s_l$ with product $a$. The
+determinant of the two-by-two table of $\cosh(\sum J_i s_i)$
+in $s_i,s_j$ is $\sinh(2J_i)\sinh(2J_j)$ by the product identity.
+In the coefficient coordinates it is
+\[
+  2e^{2C+2aK_{kl}}\sinh(2K_{ij}+2aL).
+  \tag{2}
+\]
+Thus $K_{ij}>|L|$ for every pair. Equating the two expressions
+for $a=\pm1$ gives (1), hence $L<0$. The complementary value
+specified by (1) lies strictly above $\gamma$.
+
+The map to the four free coordinates is injective. Indeed the
+full normalized table determines the six pair moments
+$\tanh J_i\tanh J_j$ by expanding the two product laws obtained
+by fixing the hidden spin. These give all four positive factors
+by ratios and square roots, also proving local smoothness of
+the inverse. The image is open by invariance of domain.
+It is relatively closed: along a sequence converging to an
+interior target all coefficients except possibly $C$ are bounded
+by (1). The range of the log weight is bounded. Flipping the
+second-largest bond from the all-positive configuration shows
+that this range is at least twice that bond minus $\log 2$,
+since the remaining sum after the flip is nonnegative. Thus at
+most one bond can diverge. If one does, pass to a subsequence
+with fixed index $i$. Uniformly on spins the log weight is
+\[
+         J_i-\log2+\sum_{j\ne i} J_j s_i s_j+o(1),
+\]
+contradicting the nonzero limiting four-spin term. Bounded bonds
+have a convergent subsequence and no limiting bond can vanish
+since then $L=0$. The target is connected, proving surjectivity.
+Changing spin signs proves the signed claim, with signs determined
+up to a common flip from pair signs.
+\end{proof}
+
+\section{All fibers}
+On a zero-field face the diagonal coefficients and $L$ are known.
+Require the diagonal instance of (1), $L\ne0$ and both diagonal
+magnitudes greater than $|L|$. Each side interaction is unknown
+except for its sum with the contribution across that side, or
+its actual value when the other face was recovered. Set
+\[
+      x=\tanh(2K_{\rm in}),\qquad c=-\tanh(2L).
+\]
+Pass straight through the face to its opposite side. Its value
+in these coordinates is $c/x$, so the next face across a shared
+side with observed sum $S$ has incoming value
+\[
+     x'=\frac{d x-c}{x-dc},\qquad d=\tanh(2S),\qquad
+                        |c|<|x|<1 .                    \tag{3}
+\]
+This is a nonsingular fractional linear map since $c(1-d^2)\ne0$.
+The two directions are vertical through horizontal edges and
+horizontal through vertical edges. Known faces, including
+disclosures, fix endpoints. Thus a path with a fixed end is
+forced in either direction. On a cycle solve a quadratic fixed
+point equation or, for identity composition, take every starting
+value satisfying the propagated domain conditions. On the plane
+use the same prescription with forward and backward iteration,
+intersecting all domain conditions.
+
+For signed data there is precisely one additional local test.
+Require the product of the signs of $K_{12},K_{23},K_{13}$ to be
+positive. This determines consistent vertex signs on the first
+three corners and the sign of $K_{14}$ sets the fourth.
+Equation (1) then gives all remaining signs, including that of
+$L$. Theorem~\ref{star} proves sufficiency and reconstructs the
+star. This proves the full parametrization. In particular a
+change cannot stop along a line, so two different zero-field
+models on the plane with the same visible tables cannot differ
+only in a finite region.
+
+On a finite torus with exact real comparisons the signed feasibility test uses
+line sign lists and parity checks. For
+each free line and possible starting sign retain the admissible
+starting values, cutting the real line at preimages under the
+partial products of the forbidden boundaries and poles. On
+cycles also intersect with the fixed point set. Although a sum
+$S$ can have either sign, a sign at one end need not determine
+the next sign in (3). Accordingly use a sign variable for
+\emph{each} incoming edge and retain the list of feasible sign
+patterns per line. The local triple tests are parity checks on
+these variables. Enumerating the finite lists and applying those
+checks gives a finite union of products of points and open
+intervals. We claim no polynomial algorithm for the resulting
+discrete constraint problem.
+
+Continuous signed fibers really occur. On an even by even torus
+alternate the sign of every pair coefficient on the four sides
+from face to face in a checkerboard pattern, keeping the diagonals
+positive and $L<0$ constant. Choose the same magnitude on all
+sides solving $\tanh^2(2K)=-\tanh(2L)$ and likewise on diagonals.
+Every side sum vanishes. Then (3) is $x'=-c/x$, an involution.
+Each line can vary its starting magnitude independently throughout
+$(c,1)$ with its prescribed sign, preserving all tests.
+
+
+\section{Positive bonds: exact count and disclosure geometry}
+\begin{theorem}
+In the unrestricted positive-bond class on a finite torus every
+nonempty fiber has $2^j$ members, one bit per ambiguous unbroken
+line. A full line of undisclosed zero-field faces is ambiguous exactly
+when, evaluated in any realization,
+\[
+       \prod_{\rm line}\frac{\sinh(4K_{\rm out})}
+                              {\sinh(4K_{\rm in})}\ne1 .
+       \tag{4}
+\]
+The minimum number of disclosures for these data is the maximum
+of the numbers of ambiguous rows and columns. On the $n$ by $n$
+torus the maximum fiber size is $4^n$. A predetermined set of
+disclosures suffices for every model exactly when it meets every
+row and column.
+\end{theorem}
+\begin{proof}
+Here $c\in(0,1)$ and (3) is increasing strictly concave on
+$x>c$ since $x-dc>0$ and the derivative is
+$c(1-d^2)/(x-dc)^2$. It maps the endpoints $c,1$ to $-1$ and
+a value strictly below one, respectively. The composition for
+a full cycle is increasing strictly concave on an open interval
+ending at one. Indeed each further admissibility constraint
+cuts off the lower end, and a realizing orbit ensures nonemptiness.
+Its lower limit is $-1$ and its upper limit is below one.
+The difference from the identity is strictly concave and negative
+at both ends, so there are two fixed points precisely if the
+derivative at a realizing fixed point differs from one.
+In $K$ coordinates the absolute derivative through one face is
+$\sinh(4K_{\rm out})/\sinh(4K_{\rm in})$ by logarithmic
+differentiation of (1). The change to $x$ cancels around a
+period. This proves (4). There are no sign constraints coupling
+the two directions, and all choices are realized by
+Theorem~\ref{star}. Two choices on a line differ at every face
+by invertibility. Thus a disclosure reads precisely the available
+bits of the incident lines. Pair ambiguous rows and columns at
+their intersections, meeting remaining lines singly. The lower
+bound follows by flipping an untouched bit, also against adaptive
+choices.
+
+For sharpness use identical positive faces with incoming and
+outgoing coefficients different in both directions. They exist
+by the open parameter range of Theorem~\ref{star}, and every
+line satisfies (4). One can even take all bonds in the interior
+of any prescribed nondegenerate positive interval with all the
+alternatives still in that interval: perturb a uniform equal-bond
+star slightly in both free directions. Each alternate line
+solution simply exchanges the constant incoming and outgoing
+values. Continuity proves the assertion. The same construction
+prevents recovery missing a line, and propagation proves
+sufficiency even for signed bonds.
+\end{proof}
+
+\paragraph{Spontaneous disclosures.}
+Suppose independently each hidden field is nonzero with probability
+$p$, otherwise zero. Conditional on the pattern, the inverse is
+unique for every choice of the other parameters exactly when
+no row or column is missed. Indeed on zero faces use the constant
+asymmetric construction and exchange values only on a missed
+line. Thus on square tori, if $np-\log n\to s\in\R$, the probability
+of uniform identifiability tends to $\exp(-2e^{-s})$.
+For fixed $a,b$ the mixed falling factorial moments of empty
+row and column counts are
+$(n)_a(n)_b(1-p)^{n(a+b)-ab}\to e^{-s(a+b)}$.
+The factorial moment criterion gives independent Poisson limits.
+Monotonicity gives the two outer regimes. This conclusion concerns
+worst-case identifiability conditional on field locations.
+
+\section{Sharp logarithmic conditioning}
+Use the deterministic table-noise experiment of the companion,
+Theorem 5, with zero fields and positive bonds in $[m,M]$,
+$0<m<M$. A strategy has $q$ exact adaptive disclosures and all
+visible logits to absolute error $\epsilon$. Let $E$ be the
+minimum worst-case supremum bond error (infimum over strategies).
+Set $D=n^2/q$ and
+$\Lambda=\sinh^2(2M)/\sinh^2(2m)$.
+\begin{theorem}
+Along any sequence with $q/n\to\infty$, $D\to\infty$, for every
+$\epsilon>0$ varying along the sequence,
+\[
+        E(n,q,\epsilon)=
+        \min\{1,\epsilon\exp[(\tfrac12\log\Lambda+o(1))D]\}
+                         \ \exp(o(D)).
+\]
+More precisely, for each $\eta>0$ there are fixed positive constants
+bounding $E$ below and above by multiples of
+$\min(1,\epsilon\exp[(\tfrac12\log\Lambda\mp\eta)D])$,
+respectively, eventually along the sequence.
+\end{theorem}
+\begin{proof}
+The one-step factor in (4) is at most $\Lambda$. Indeed adding
+(2) over the two signs and dividing by its complementary version
+gives
+\[
+ \frac{\sinh(4K_{kl})}{\sinh(4K_{ij})}
+       =\frac{\sinh(2J_k)\sinh(2J_l)}
+              {\sinh(2J_i)\sinh(2J_j)}.
+\]
+Both forward and reverse factors obey the bound.
+
+Disclose $\lfloor q/n\rfloor$ diagonals of equally spaced
+differences of the two face indices, rounding positions down.
+Each row and column can be traversed from its nearest seed
+in at most $R=\lceil n/(2\lfloor q/n\rfloor)\rceil+1$
+steps. This is $(1/2+o(1))D$. Compare two admissible exact fits
+to the disclosures and noisy logits, one the truth. Their
+four-spin, diagonal and total edge coefficients agree to
+$O(\epsilon)$ by the Walsh formula. In $K$ coordinates the
+step is subtraction of the outgoing value from the observed sum.
+By compactness, for each $\lambda>\Lambda$ its derivative in
+the incoming variable has magnitude at most $\lambda$ on a
+fixed neighborhood of the admissible data, and its derivative
+in $L$ is bounded there. As long as the errors stay in this
+neighborhood they obey $e_{j+1}\le\lambda e_j+C\epsilon$
+starting with $e_0=0$. Thus if $\lambda^R\epsilon$ is sufficiently
+small the induction closes and the smooth star inverse on this
+compact set gives $O(\lambda^R\epsilon)$ bond error. Otherwise
+use the trivial diameter bound, adjusting the constant. Let
+$\lambda$ approach $\Lambda$ from above.
+
+For the lower bound use the paired segment construction of
+the companion, Section 5, now with $k=\lfloor q/n\rfloor+1$
+segments per column, so $nk>q$. For completeness take
+$m<a<b<M$, $U(t)=\tanh(2t)$, $V(t)=\log\cosh(2t)$.
+For equal bottom bonds $a$ and equal top bonds $b$, writing
+$x,y$ for the spin sums on those edges gives
+\[
+ \log\cosh(ax+by)=V(a)x^2/4+V(b)y^2/4+
+                   \log(1+U(a)U(b)xy/4).
+\]
+Increase $V(a)$ by $s$ while fixing $U(a)U(b)$, decreasing
+$V(b)$ by $F(s)$. Then $F(0)=0$ and
+$F'(0)=\sinh^2(2b)/\sinh^2(2a)$ by differentiation.
+For any $1<\lambda<\Lambda$ choose $a,b$ so this exceeds
+$\lambda$ and restrict to $0\le s\le A_0$ where $F'\ge\lambda$
+and all perturbed values stay in the interval.
+
+Take $2p=2\lfloor n/(2k)\rfloor$ faces per segment.
+For a bit flip change the first $p$ faces by the above prescription
+with $s_{p+1}=A\le A_0$ and $s_i=F^{-1}(s_{i+1})$.
+On the reflected half interchange top and bottom and reverse
+the two bit choices. In units of squared spin sums divided by
+four the changes are $(s_i,-s_{i+1})$ and
+$(s_{i+1},-s_i)$ at reflected positions. Thus all interior
+terms cancel. The endpoint terms are bounded by
+$s_1\le A\lambda^{-p}$ and a central bond differs by at least
+$A/2$ since $V'\le2$. Put arbitrary fixed bonds on unused faces.
+The logits of the average log weight over bits differ from
+each model's by at most $2A\lambda^{-p}$ since each vertex
+meets two horizontal edges and each edge carries at most two
+half endpoint changes. Take $A=\min(A_0,\epsilon\lambda^p/2)$.
+Some segment is never queried, and its bit can be reversed
+without changing the transcript. Hence $E\ge A/4$. Since
+$p=(1/2+o(1))D$ this gives the lower bound.
+\end{proof}
+
+\section{How a field competes with microscopic observations}
+Now allow unknown fields $|h|,|b|\le H$ for fixed $H>0$,
+with $|h|\ge\delta$, $0\le\delta\le H$, and retain
+$m\le J\le M$. Denote by $N_*$ the minimum number of independent
+full visible samples, with $q$ exact adaptive disclosures and
+randomization allowed, to estimate all bonds to supremum error
+$\rho$ with probability at least $3/4$ uniformly. Write
+$E_\delta$ for the deterministic noisy-table experiment with
+these fields, again measuring bond error.
+
+\begin{theorem}\label{phase}
+In the same regime $q/n\to\infty$, $D=n^2/q\to\infty$,
+put
+\[
+        R_\pm=\min\{\delta^{-1},
+                    \exp[(\tfrac12\log\Lambda\pm\eta)D]\},
+\]
+using infinity for the reciprocal at zero. For any $\eta>0$
+there are constants $c,C,\rho_0>0$ such that eventually
+\[
+\begin{split}
+ c\min(1,\epsilon R_-)&\le E_\delta\le C\min(1,\epsilon R_+),\\
+ c R_-^2\rho^{-2}\log n&\le N_*\le C R_+^2\rho^{-2}\log n
+                     \qquad (0<\rho\le\rho_0).
+\end{split}
+\]
+In particular if $\log(1/\delta)/D\to\alpha\in[0,\infty]$,
+\[
+      \frac1D\log\frac{N_*\rho^2}{\log n}
+                   \longrightarrow\min(2\alpha,\log\Lambda).
+\]
+\end{theorem}
+\begin{proof}
+For the direct field estimate use the private-pair inversion
+of the companion, Theorem 4. In comparing two fits orient all
+bonds positively; even if the field is negative the ratios there
+determine magnitudes with the same error. It suffices to consider
+$\epsilon\le c\delta$, otherwise the diameter bound applies.
+
+For the propagation estimate a field introduces triple coefficients
+$T_{ijk}$, each fully observable since no triple is shared. The
+two-spin determinant still equals $\sinh(2J_i)\sinh(2J_j)$
+regardless of the other spins $a=s_k,b'=s_l$ and the field.
+In log coordinates take the $ab'$ coefficient of the logarithm
+of that positive determinant. As in (2), terms independent of
+$i,j$ enter with factor two and terms linear in either free
+spin cancel in each diagonal product. Thus
+\[
+ K_{kl}=-\tfrac12\mathbb E_{a,b'}\,ab'
+  \log\sinh\!\left(2(K_{ij}+aT_{ijk}+b'T_{ijl}+ab'L)\right),
+\]
+with uniform independent signs. All arguments are strictly
+positive by the determinant formula and uniformly so by compactness.
+For $|h|$ sufficiently small the absolute derivative in $K_{ij}$
+is bounded in a fixed neighborhood by any prescribed
+$\lambda>\Lambda$, by the zero-field calculation. For larger
+fields restart the estimate at this face by direct inversion:
+if either of two fits exceeds the chosen small fixed cutoff,
+both exceed half the cutoff for sufficiently close tables by
+the private $\cosh^2(2h)$ test. This gives $O(\epsilon)$ error
+there. All other derivatives used in propagation are bounded.
+The preceding induction therefore applies in both directions.
+
+Once all nonsingleton coefficients are estimated, the local
+inverse is uniformly Lipschitz on admissible data. Indeed drop
+the unknown singletons, equivalent to adding bounded visible
+fields on the four corners. Pin the fourth corner to each sign.
+Use the two-product mixture inversion of the companion, Lemma 2,
+on the remaining three variables with these nuisance fields.
+The third-view eigenvalues are separated by compactness because
+the third bond is positive, and both other factor matrices are
+uniformly invertible. Align by the positive bonds. The conditional
+half logits give the three bonds and the two recovered hidden
+fields $h\pm J_4$ give the fourth. These smooth operations
+on a neighborhood of the compact image suffice for the claimed
+bound. Independent samples give uniform logit error $\epsilon$
+with $O(\epsilon^{-2}\log n)$ samples by the companion's finite
+blanket estimate (every fixed pattern has uniformly positive
+probability). Use the better of the two bounds.
+
+For the lower bounds take the paired segments with
+$k=\lceil(1+\xi)q/n\rceil$ for small fixed $\xi>0$, and put
+every hidden field equal to $\delta$ and visible fields zero.
+For one bit change the total absolute change in all microscopic
+bonds of its segment is $O(A)$, since the two bond functions
+are smooth and $\sum s_i\le A/(\lambda-1)$ for the lower-bound
+choice $1<\lambda<\Lambda$. The derivative of a face log weight
+in the field is a hyperbolic tangent, one-Lipschitz in its
+argument. Thus the change in the full unnormalized visible log
+weight is bounded pointwise by
+\[
+                  T=C_0 A(\lambda^{-p}+\delta).
+\]
+Each visible flip touches at most four segments, so the common
+average log weight gives logit errors at most $8T$ by changing
+only incident bits in the flip difference. Choosing $A$ up to
+the smaller of $A_0$ and
+$\epsilon/(8C_0(\lambda^{-p}+\delta))$ proves the deterministic
+lower bound.
+
+For sampling use independent fair bits, $B_*=nk$ in total,
+and $A=6\rho\le A_0$. All bits must be decoded since different
+strings have bond separation at least $3\rho$. Under any true
+string the one-sample log likelihood ratio against a one-bit
+neighbor has range length at most $2T$ and expectation at most
+$T^2/2$ by Hoeffding's lemma applied to the unnormalized change.
+If $NT^2\le(\log B_*)/512$, Hoeffding's inequality and a union
+bound give, except with probability $B_*^{-3}$, that all
+$N$-sample log ratios are at most $(\log B_*)/4$.
+At least $\xi B_* /(1+\xi)$ bits are unqueried. Flipping any
+one of them preserves the transcript given the samples and seed,
+even under adaptive choices. Thus on this event the posterior
+mass of the true string given the samples, seed and transcript is
+at most $(1+\xi B_*^{3/4}/(1+\xi))^{-1}$. The probability of
+correctly guessing a string of posterior mass at most this bound
+is at most the bound itself. Hence uniform success is impossible.
+Since $p/D\to1/(2(1+\xi))$ and $\log B_*\asymp\log n$, take
+$\xi$ small and $\lambda$ sufficiently close to $\Lambda$.
+This yields the stated inequalities and the limit.
+\end{proof}
+
+The sample estimates concern independent equilibrium draws.
+They require no single-phase assumption and give no mixing-time
+bound or computational bound for finding a feasible fit.
+\end{document}

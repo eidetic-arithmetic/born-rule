@@ -1,0 +1,1479 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\rr}{\mathcal R}
+
+\title{The Kibble--Zurek defect scale in the infinite random Ising chain\\
+\large Local transport of a spectral cutoff in an exponentially long system}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the linear quantum sweep from the transverse
+product vacuum to the classical ferromagnet we
+prove two-sided bounds of order $(\log\tau)^{-2}$
+on the final wall density, with the thermodynamic
+limit taken first. The constants are universal
+in units of the variance of the log coupling
+ratio. We localize an adiabatic commutator and a
+remaining near-zero spectral derivative on two
+different length scales. Isolated contacts of
+the tilted random potential transport one
+rank-one positive projection each. A variation
+estimate controls the cost of exceptional
+windows even when several levels interact.
+Opposite Majorana dimerizations at criticality
+then force a positive density on the activated
+length scale.
+\end{abstract}
+
+\section{The thermodynamic order of limits}
+
+Use the linear sweep of \texttt{ramp.tex},
+\[
+ K(s)=-\tfrac12\sum_i\big((1-s)h_i X_i+s j_i Z_i Z_{i+1}\big),
+          \qquad i\partial_s\psi=\tau K(s)\psi,\quad
+          0\le s\le1 .
+\]
+The initial state is the ground state
+at zero sweep parameter, the transverse
+product state. The pairs are i.i.d.\ in
+a compact positive range and
+\[
+       W_i=\log(j_i/h_i),\qquad
+              \E W_i=0,\qquad \Var W_i=\sigma^2>0.
+\]
+Atoms and within-pair dependencies are
+allowed. In the infinite chain write
+$\rho(\tau)$ for the disorder-averaged final
+expectation of $(I-Z_i Z_{i+1})/2$ at
+one bond. Equivalently this is the
+almost sure spatial mean of conditional
+wall expectations by ergodicity. We use
+\[
+      H=\log\tau,\quad
+      I_*=\pi^2/36-1/6,\quad
+      R_*=\tfrac12-4I_*>0 .
+\]
+
+\begin{theorem}\label{main}
+The thermodynamic wall density satisfies
+\begin{equation}\label{bound}
+ 0<\frac{R_*}2-\frac{\sin(2\pi R_*)}{4\pi}
+   \ \le\ \liminf_{\tau\to\infty}
+                   \frac{H^2\rho(\tau)}{\sigma^2}
+   \ \le\ \limsup_{\tau\to\infty}
+                   \frac{H^2\rho(\tau)}{\sigma^2}
+   \ \le\ \tfrac12+2 I_* .
+\end{equation}
+\end{theorem}
+
+These are bounds on the scale. The argument
+allows arbitrary transport among fast
+positive modes and leaves the sharp limiting
+coefficient open. The finite-\emph{rescaled}
+length result of \texttt{ramp.tex} alone
+does not imply \eqref{bound}, since the
+duration is exponential in the square
+root of the activated length.
+
+\subsection{Reduction to a long free chain}
+
+Use $n=\lceil e^{3H}\rceil$ sites with
+free ends and write
+\[
+         N=H^2/\sigma^2,\qquad
+         L=(n-1)/N,\qquad
+         \mathcal N=\sum_{i=1}^{n-1}(I-Z_i Z_{i+1})/2.
+\]
+Then
+\begin{equation}\label{bridge}
+             \rho(\tau)=\frac1{n-1}\E\av{\mathcal N}
+                                    +o(H^{-2}).
+\end{equation}
+Indeed truncate the infinite evolution
+to these sites. A bond at distance $d$
+from the ends has expectation error at
+most $C e^{C\tau-cd}$, with constants
+depending only on the coupling bound,
+by the finite-range Lieb--Robinson estimate
+for time-dependent bounded interactions.
+Equivalently iterate the commutator integral
+inequality from a bond to the omitted
+boundary interactions. The overlapping
+interaction chains have at most $C^k$
+choices of length $k$, require $k\ge d-O(1)$
+and have time integral at most
+$(C\tau)^k/k!$. Weighting the sum by
+$e^{ck}$ gives the stated estimate.
+Only $O(\tau)$ boundary bonds need the
+trivial bound.
+
+We recall the finite matrices used in
+Sections 3--5 of \texttt{ramp.tex}.
+Put $D_{ii}=d_i=(1-s)h_i$,
+$D_{i,i+1}=-s j_i$ and
+\[
+ \hh=\begin{pmatrix}0&D^T\\D&0\end{pmatrix},
+            \qquad i\partial_s U(s,s_0)=\tau\hh U(s,s_0).
+\]
+Let $\widehat P_0,\widehat P_1$ be the
+positive projections at the two ends of
+the sweep, transported to $s_*=1/2$
+by $U$, omitting the final zero modes.
+Then
+\begin{equation}\label{number}
+       \av{\mathcal N}=\Tr (I-\widehat P_0)\widehat P_1.
+\end{equation}
+Use $t=H^{100}e^{-H}$, and
+\begin{align*}
+    q(x)&=x/\sqrt{x^2+t^2},&
+        f(x)&=(q(x)^2+q(x)^3)/2,\\
+    g(x)&=t(x^2+t^2)^{-3/4},&
+        r_0(x)&=q(x)+\tfrac32 q(x)^2 .
+\end{align*}
+Set $P_t=f(\hh)$ and
+\begin{equation}\label{res}
+   \rr_t=\tfrac12 g(\hh)\big(r_0(\hh)\dot\hh+
+                                \dot\hh\,r_0(\hh)\big)g(\hh).
+\end{equation}
+On the compact interior sweep range
+$[s_0,1-s_0]$ of that paper
+\[
+   \dot P_t=[\hh,Y_t]+\rr_t,\qquad
+     Y_t=\sum_{x,y} k_t(x,y) P_x\dot\hh P_y ,
+\]
+where $P_x$ now denotes the eigenprojection
+at energy $x$ in this sum and
+\[
+    k_t(x,y)=\frac{f^{[1]}(x,y)
+             -g(x)g(y)(r_0(x)+r_0(y))/2}{x-y}.
+\]
+The singularity at equal arguments is
+removable. Denote by $Y_t^J,\rr_t^J$ the
+corresponding matrices in any free
+subinterval $J$. Lemma 3.1 of that paper
+gives
+\begin{equation}\label{cost}
+    \|Y_t^J\|+\|\partial_sY_t^J\|
+                \le C |J|^6/t,\qquad
+    \|\rr_t^J\|_1\le C |J|\sum_{x} w(x/t),
+       \quad w(y)=\frac{|y|}{(1+y^2)^{3/4}},
+\end{equation}
+with multiplicities in the sum over its
+energies and trace norm on the left of
+the second bound. The anticommutator
+derivative of $\hh$ is essential to both.
+The global dimension $n$ makes the
+first bound useless without localization.
+
+\section{Two localization lengths}
+
+Use site order on the $2n$ coordinates,
+alternating odd and even. The off-diagonal
+magnitudes of the tridiagonal $\hh$ are
+$b_{2i-1}=d_i$, $b_{2i}=s j_i$, bounded
+above and away from zero on the interior
+time range. Let the lattice potential $P$
+have increments $W_i+\lambda$, where
+$\lambda=\log(s/(1-s))$. We use a fixed
+large barrier height $A H$, say $A=10^4$,
+in either direction on a spatial segment.
+
+\begin{lemma}\label{barrier}
+For $y\ge t/10$ an entry of
+$y(\hh-i y)^{-1}$ across a segment
+containing such a barrier, with a two-site
+margin at either end, is at most
+$C e^{-(A-4)H}$ in absolute value.
+The estimate holds on every free
+interval containing the indicated points.
+\end{lemma}
+\begin{proof}
+Conjugate away the edge signs by diagonal
+signs. On the left of the source a column
+of the resolvent is a multiple, with
+successive phases powers of $i$, of
+the positive sequence
+\[
+     w_1=1,\quad w_0=0,\qquad
+           b_j w_{j+1}=y w_j+b_{j-1}w_{j-1}.
+\]
+Here the coordinates start at the left
+edge of the interval. We have
+\[
+      b_j w_j w_{j+1}=y\sum_{k\le j} w_k^2,\qquad
+                 w_{j+2}\ge (b_j/b_{j+1}) w_j .
+\]
+Thus at either chosen parity just before
+a barrier the value is at least
+$c\min(1,y^{3/2})$ times any earlier
+value, using the first identity then
+one forward step if needed. Across a
+drop use the odd subsequence in the
+second inequality and across a rise
+the even subsequence. The products of
+the ratios are at least $c e^{A H}$
+on the respective barriers, since the
+one-index shift of the $d_i$'s changes
+only a bounded endpoint ratio. At the
+far end use that every entry of the
+normalized resolvent is at most one,
+and $y\ge e^{-2H}$ eventually. Symmetry
+gives both orders of the two indices.
+\end{proof}
+
+\subsection{The commutator on polynomial windows}
+
+With failure probability $O(e^{-c H^2})$
+every lattice segment of length $\lceil H^4\rceil$
+contains a barrier uniformly for every
+$s$ in the interior range. In fact at
+zero tilt a block of $\lfloor N\rfloor$
+bonds has probability bounded below of
+a rise and a drop both exceeding $2A H$,
+by the invariance principle. Test disjoint
+blocks in each segment. Either the rise
+or the drop is preserved for every tilt
+according to its sign. A union bound over
+at most $n$ starting positions proves
+the assertion. Call this the global event.
+
+On this event form $\widetilde Y_t$ by
+using for each row the corresponding row
+of $Y_t^J$ in a free window of radius
+$\lceil H^8\rceil$ about its site, clipped
+at the original ends and extended by zero.
+We claim
+\begin{equation}\label{patchY}
+       \|Y_t-\widetilde Y_t\|\le e^{-20H},\qquad
+       \|\widetilde Y_t\|+\|\partial_s\widetilde Y_t\|
+                                          \le C H^{60}/t .
+\end{equation}
+The second bound follows from \eqref{cost}
+and the bandwidth. For the first use the
+two contour representation of the kernel
+$k_t$ with resolvents on either side of
+$\dot\hh$. Take the upper and lower arcs
+\[
+                   z=x\pm\tfrac i2\sqrt{t^2+x^2}
+\]
+and close by vertical segments at
+$x=\pm M$ for a constant $M>10(1+\|\hh\|)$.
+The chosen branches are analytic throughout
+a slightly enlarged region with $1/2$
+replaced by $2/3$, since $z^2+t^2$ has
+positive real part there. The kernel is
+bounded there on the two contours by
+$C t^{-10}$, for example by direct
+division when $|z-z'|\ge t/100$ and local
+Cauchy estimates in a disk of radius
+comparable to $t$ for closer points.
+For the latter use the vanishing of the
+numerator of $k_t$ on the diagonal.
+All contour lengths are bounded.
+
+On the vertical segments the Neumann
+series at infinity gives a band matrix
+approximation to the resolvent through
+$O(e^{-100H})$ by truncating at
+$\lceil3000H\rceil$ powers. On the arcs
+with $\operatorname{Im}z=v>0$, expand
+instead in powers of $z-i y$ about $i y$
+where $y=|z|^2/v$. Then
+$|z-i y|/y\le 2/\sqrt5$ and $y\ge t/2$.
+Use conjugation on the lower arcs.
+The same truncation works, absorbing a
+factor $1/y$. By Lemma \ref{barrier},
+each normalized imaginary resolvent has
+operator error at most $C n e^{-(A-4)H}$
+on truncating its bandwidth to $10H^4$,
+on either the full interval or the
+window. The product errors in all retained
+powers are negligible by the norm bound
+one before truncation.
+
+For explicit comparison of the two
+windows, first cut the bonds at the
+ends of $J$ within the full chain.
+The normalized imaginary resolvents
+before and after cutting differ on rows
+at distance at least $10H^4$ inside $J$
+by operator norm at most
+$C n e^{-(A-4)H}/y$, by the resolvent
+identity through the cut bonds. In
+products of at most $2\lceil3000H\rceil+2$
+band factors with one nearest-neighbor
+$\dot\hh$, all rows reached from the
+central row are within $O(H^5)$ of it,
+so this comparison applies throughout.
+A telescoping sum and the geometric
+coefficients bound the discrepancy
+also in the full product up to
+$O(e^{-90H})$ per row, including both
+resolvent prefactors. The polynomial
+expansions on vertical segments use the
+same locality directly. Thus even after
+contour integration and summing row errors
+the first bound of \eqref{patchY} holds.
+
+Transport to the reference time by
+$\mathcal T_s(M)=U(s_*,s)M U(s,s_*)$.
+Integration by parts using $\widetilde Y_t$
+in the commutator now costs
+$O(H^{60}/(\tau t)+e^{-20H})=o(H^{-2})$
+in operator norm. On the two exterior
+time ranges use the uniform isolated
+projections at the ends of Section 3 of
+\texttt{ramp.tex}. Those bounds are
+independent of $n$, and the error from
+$f$ at the single edge level at the
+ordered end is negligible. We conclude
+on the global event, with trace norm
+errors $o(L)$ and $F=P_t(s_*)$,
+\begin{align}
+    \widehat P_0&=F-\int_{s_0}^{s_*}
+                        \mathcal T_s(\rr_t)\,\dd s+o_1(L),
+                      \nonumber\\
+    \widehat P_1&=F+\int_{s_*}^{1-s_0}
+                        \mathcal T_s(\rr_t)\,\dd s+o_1(L).
+                                                        \label{flow}
+\end{align}
+
+\subsection{The residual on shorter windows}
+
+Write $\Pi_J$ for the coordinate restriction
+to sites in a set $J$. We will compare rows
+in one cell to the residual in an interval
+with a buffer on each side. The following
+consequence of Lemma \ref{barrier} will
+also be used on the polynomial windows.
+
+\begin{lemma}\label{patchR}
+Suppose that each buffer contains forty
+disjoint successive segments each having
+a barrier with the two-site margin, unless
+there is no cut at that end. Then the
+rows in the cell of $\rr_t$ differ from
+those of the window residual, extended
+by zero, by trace norm at most $e^{-20H}$.
+\end{lemma}
+\begin{proof}
+The factors $g$ and $g r_0$ in \eqref{res}
+are linear combinations of the functions
+$t x^j(x^2+t^2)^{-\alpha}$ with
+$(j,\alpha)=(0,3/4),(1,5/4),(2,7/4)$.
+Use
+\[
+    (x^2+t^2)^{-\alpha}
+           =c_\alpha\int_0^\infty
+               \frac{v^{1-\alpha}}{(x^2+t^2+v)^2}\,\dd v
+\]
+and factor the denominator into four
+resolvents at $\pm i\sqrt{t^2+v}$.
+With normalized resolvents the absolute
+coefficient integrals are at most
+$C t^{1-2\alpha}$. Hence each product
+in \eqref{res} has at most eight resolvent
+factors and five nearest-neighbor factors
+with uniformly bounded norms.
+
+To compare across a cut, telescope these
+products using the resolvent identity.
+Every path of indices from a cell row
+to the cut in such a term must cross at
+least one whole buffered barrier in a
+resolvent entry, even after allowing
+the extra resolvent and the nearest-neighbor
+steps. Its norm gain is $C e^{-(A-4)H}$
+by Lemma \ref{barrier}. The identity
+for a normalized resolvent costs at most
+$C/t$. Counting even all indices trivially
+costs less than $(2n)^{25}$ including
+conversion to trace norm. This proves
+the asserted bound with the stated $A$.
+\end{proof}
+
+In particular on the global event each
+cell of length at most $2N$ has row
+trace norm for $\rr_t$ bounded by
+$C H^{20}$, by using radius $H^8$ in
+\eqref{cost} and $w\le1$. This polynomial
+bound will suffice on very rare cells.
+
+\section{Local regularity and a variation budget}
+
+Set $a=H\lambda/\sigma^2$, so the scaled
+tilt is $a x$ at $x=(i-1)/N$. Use the
+following auxiliary scales, with $\ell=\log H$,
+\begin{equation}\label{pars}
+    p=\ell^6,\quad a_*=\ell^2,\quad
+    l=\ell^{-10},\quad \eta=H^{-1/5},\quad
+    \Delta=H^{-1/4},\quad \gamma=H^{-1/3}.
+\end{equation}
+Here $p,l$ are rescaled lengths, $a_*$
+a tilt bound, $\eta$ a height margin
+and $\Delta$ a tilt radius. In particular
+\[
+            p\Delta=o(\eta),\qquad
+            \gamma=o(l\Delta),\qquad
+            \log H=o(H\gamma).
+\]
+We use $O(\ell^C)$ with a possibly
+different fixed exponent at each occurrence.
+Partition the sites into cells of
+$\lfloor N\rfloor$ consecutive sites
+and a possible final shorter cell. Distances
+in the rest of the proof are in the
+rescaled spatial variable unless indicated.
+The standard window of a cell extends
+$\lceil100p\rceil$ full cells on each
+side. For convenience mark the cells
+within $10^5 p$ of the chain ends as
+exceptional, using the polynomial bound
+of Section 2 on their rows. Their total
+cost on the global event is $o(L)$ even
+with that bound.
+
+\subsection{The two types of error}
+
+Couple the entire untilted potential to
+a standard Brownian motion $B$ on $[0,L]$.
+This can be done independently on consecutive
+blocks of $\lfloor N\rfloor$ bonds by the
+Koml\'os--Major--Tusn\'ady strong approximation
+for bounded i.i.d.\ increments, then
+concatenate. Only local increments are
+compared, and a common additive constant
+on any tested interval is immaterial.
+
+On the window of radius $1000p$ about
+a cell require the following conditions.
+Call cells satisfying them regular.
+\begin{enumerate}
+\item The scaled interpolated untilted
+potential differs from $B$ up to a constant
+by at most $H^{-1/2}$.
+For $|a|\le a_*$ any displacement of
+magnitude $1/2$ on either tilted path
+requires distance at least $l$.
+\item Every interval of length $p$
+contains, on both untilted paths, a rise
+and a drop of magnitude at least $2A$,
+each with a two-site margin.
+\item At tilt $a_*$ no drop exceeds $1/2$,
+and at $-a_*$ no rise exceeds $1/2$,
+on either path.
+\end{enumerate}
+Failure for any one cell has probability
+$O(H^{-M})$ for every fixed $M$.
+For the first approximation, the block
+error in unscaled units has an exponential
+tail beyond $C\log H$, and only $O(p)$
+blocks are needed, with the Brownian
+interpolation error bounded by the reflection
+principle. For the displacement condition
+cover the window by overlapping intervals
+of length $3l$ and use the same principle,
+since $a_*l=o(1)$. For the barriers test
+independent unit intervals with a fixed
+larger margin and fixed positive probability,
+taking for instance a grid of half-$p$
+windows which every length-$p$ interval
+contains. For the last condition it
+suffices by the first to exclude on $B$
+a wrong-way excursion larger than $1/3$.
+Using the displacement modulus also with
+threshold $1/12$ on the $3l$ windows
+loses only a superpolynomially small
+probability. Start at a grid point within
+$l$ of a possible excursion start, no
+later than that start. A drop of $1/4$
+against positive drift $a_*$ from a
+fixed point has probability at most
+$e^{-a_*/2}$ by the exponential martingale,
+and likewise at negative drift. A union
+bound proves the claim.
+
+For a regular cell impose two further
+conditions on the Brownian path in the
+same enlarged window. Partition by a
+fixed mesh of intervals of lengths at
+most $l/100$, using also the endpoints
+of all standard windows meeting the region.
+The number of intervals is $O(\ell^C)$.
+Use as candidate values the maxima and
+minima of $B(x)+a x$ on these mesh
+intervals, including endpoint values at
+the standard window ends. We require
+\begin{enumerate}
+\item[(i)] At each of $a=0,\pm a_*$
+no two candidates from intervals at
+distance at least $l/2$ have difference
+within $1000\eta$ of one.
+\item[(ii)] At no $|a|\le a_*$ are two
+linearly independent differences of
+candidates both within $1000\eta$ of
+one, using distinct candidate locations
+on mesh intervals mutually at least
+$l/2$ apart. A common candidate used
+twice is a single location here.
+\end{enumerate}
+Call such a regular cell separated.
+The probability that a regular cell
+fails separation is $O(\ell^C\eta)$.
+Indeed condition on the increments
+within the at most four chosen mesh
+intervals, leaving independent Gaussian
+increments across the intervening gaps.
+At fixed tilt a difference has conditional
+density at most $C l^{-1/2}$ and two
+independent differences have joint density
+at most $C/l$. The coefficient vectors
+on the gap increments have full rank,
+since successive differences of locations
+span all the contrasts, and there are
+only finitely many coefficient patterns.
+The common initial level cancels.
+This argument includes endpoints viewed
+as degenerate intervals. For (ii) use
+a tilt grid of spacing $c\eta/p$,
+enlarging the margin by a constant
+factor. The contrasts are $O(p)$-Lipschitz
+in tilt, and the $O(\ell^C/\eta)$ grid
+cost leaves the asserted bound.
+
+These tests cover, in particular, the
+heights of consecutive slopes of any
+maximal-count optimizing list on the
+standard window or on the whole interval,
+at thresholds between $1-50\eta$ and
+$1+50\eta$, when their relevant endpoints
+are in the tested interior region.
+Indeed the successive extrema are at
+least $l$ apart and attain their type
+on the corresponding small cells. The
+test for two slopes in one list works
+also for adjacent slopes with one shared
+extremum. For multiple lists the tests
+are used one list at a time.
+
+\subsection{An integrated bound without separation}
+
+The following estimate is needed because
+a small probability of several simultaneous
+near contacts alone would not control an
+integral of time derivatives. For the
+standard window $J$ of every regular cell,
+\begin{equation}\label{budget}
+              \int_{s_0}^{1-s_0}\|\rr_t^J\|_1\,\dd s
+                                             \le C\ell^C .
+\end{equation}
+It therefore holds up to a negligible
+error for the global residual restricted
+to rows of that cell by Lemma \ref{patchR}.
+The forty barrier condition holds uniformly
+in tilt by the second regularity property.
+
+For $a\ge a_*$ all drops on the scaled
+lattice path in $J$ are below $1/2$ or
+equal to it. Its total rise exceeds two
+by the barriers, since positions before
+and after a large rise cost at most
+$1/2$ each in the wrong direction.
+Thus the inverse is within $C |J|e^{H/2}$
+of a rank-one matrix and has norm at
+least $c e^{2H}$. For $a\le-a_*$ all
+rises are bounded by $1/2$ and the
+inverse has norm at most $C |J| e^{H/2}$.
+Both contributions are negligible by
+\eqref{cost}.
+
+On the remaining range use the maximizing
+list of \texttt{ramp.tex}, Section 2,
+with threshold $1-\kappa$, where
+$\kappa=2000\log H/H$, on the actual
+scaled lattice path. Use lattice extrema
+on the finite window. There are at most
+$O(p/l)$ intervals by the displacement
+condition. Within any such list the
+opposite excursions are at most
+$1-\kappa$. The inverse triangular
+approximation in Section 4 of that paper
+shows that all but at most twice this
+many eigenvalues of $\hh^J$ have magnitude
+at least $e^{-(1-\kappa/2)H}$. Indeed the
+error in its inverse approximation is at
+most $C |J|e^{(1-\kappa)H}$. If all the
+slope heights exceed $1+\kappa$ then
+all the remaining energies have magnitude
+at most $e^{-(1+\kappa/2)H}$ by the raw
+vectors in that section. Consequently
+outside the occurrence of a height in
+$[1-\kappa,1+\kappa]$ the trace estimate
+\eqref{cost} is $O(H^{-100})$, while
+always it is at most $H^2 O(\ell^C)$.
+
+The exceptional tilt measure here is
+$O(\ell^C/H)$. Use the mesh candidates
+for this same lattice path. A slope
+with its ends in two specified separated
+mesh cells has height the appropriate
+difference of their extreme values.
+This function is strictly monotone with
+rate at least $l/2$ in absolute value.
+A finite union over the mesh pairs proves
+the bound, without comparing small
+$\kappa$ to the coupling error. Finally
+$\dd s/\dd a\le C/H$. This proves
+\eqref{budget}.
+
+Thus in expectation on the global event
+we can discard all nonseparated rows
+and even any fixed multiple of $p$ cells
+around them from the integrated residual,
+at cost $o(L)$ in trace norm before or
+after global conjugation. Indeed a regular
+row cell uses \eqref{budget}, a nonregular
+one the polynomial bound in Section 2,
+and the two probabilities just proved
+absorb these respective costs. We will
+use this conclusion only for windows
+meeting a discarded set, keeping full
+rank-one projections in the event sums.
+
+\section{Identifying a crossing on a separated window}
+
+We work on a separated cell and its
+standard window $J$. All Brownian lists
+in this section are for the scaled path
+$B(x)+a x$. A positive event is a unit
+rise giving a birth, a negative event a
+unit drop giving a death as in Section 2
+of \texttt{ramp.tex}. We give quantitative
+details ensuring that passage from the
+local list to the full one does not
+multiply the contribution of an event.
+
+\subsection{Uniform margins}
+
+At a tilt $|a|\le a_*$ take the Brownian
+maximal-count list on $J$ at threshold
+$1-40\eta$, including the two outer
+remainders. All opposite excursions
+in the list are bounded by $1-40\eta$.
+At most one slope can have magnitude
+in $[1-40\eta,1+1000\eta]$. Indeed its
+endpoints and those of any other such
+slope would violate separation (ii).
+Call this the candidate, if present.
+
+Here and below we can reoptimize the
+extremal positions in the ordered list
+when varying tilt by at most $4\Delta$,
+keeping its longer version even on the
+side of a contact where that list has
+one extra interval. We give the details.
+In the previous list notation $l_i,r_i$
+for minimum and maximum positions, take
+the new minimum between the old
+$r_{i-1},r_i$ and the new maximum between
+the old $l_i,l_{i+1}$ with the evident
+end convention. All the resulting
+heights between successive chosen extrema
+are within $O(p\Delta)=o(\eta)$ of
+the old ones. When every old height is
+at least $1-2\eta$, the new extrema
+remain in order and all opposite
+excursions are at most $1-39\eta$ for
+large $H$. In fact reversed adjacent
+positions would exhibit an opposite
+excursion of at least $1-3\eta$ inside
+their old interval. If a new positive
+interval starts to the left of the old
+one, the added prefix stays within
+$1-39\eta$ above its new minimum since
+this prefix is in the preceding negative
+segment. Thus no greater drop is possible
+from the prefix, either there or into
+the old interval. Likewise an added
+suffix stays within $1-39\eta$ below the
+new maximum, and the same comparison
+handles a drop from the prefix to the
+suffix. This also proves that the chosen
+endpoints are still extrema throughout
+their neighboring ranges. Reverse signs
+for a negative segment and use the
+one-sided comparison for an outer
+remainder. All these comparisons use a
+tilt change of oscillation $O(p\Delta)$
+on $J$.
+
+In particular, if the candidate has
+height between $1-2\eta$ and $1+2\eta$,
+this gives continuous continued heights,
+with only the candidate able to cross
+one. The candidate height is strictly
+monotone in the correct direction, with
+absolute slope at least $l$ almost
+everywhere. Indeed local minima and
+maxima in the fixed ranges are Lipschitz
+in tilt, with derivatives their attaining
+positions at differentiability points,
+and the displacement bound gives their
+separation. If a candidate is below one,
+remove it by the omission or merger
+rule. All remaining heights then exceed
+$1+900\eta$ for the reoptimized list,
+and the new opposite excursion bound
+is the larger of the old one and the
+removed height. This last assertion is
+deterministic also at the original tilt
+when the candidate is below $1-2\eta$.
+For example the merged positive segment
+has no larger drop than the old internal
+drops or the one joining the two old
+segments. The same argument applies to
+outer remainders.
+
+Consequently every unit contact is
+the unique candidate at its tilt, since
+otherwise the unit list has strict margins
+and persists in count locally. The list
+can have ties of location at other tilts,
+which do not affect the count. The
+contact charts
+\begin{equation}\label{chart}
+                   |a-a_e|\le\Delta
+\end{equation}
+for event dates $a_e$ on $J$ are disjoint,
+by the continued height calculation
+through $4\Delta$. No such chart meets
+$0,\pm a_*$ by (i) and the same calculation.
+Outside these charts the unit-height
+list has all heights above $1+\gamma$
+and all opposite excursions below
+$1-\gamma$, allowing equality in the
+margins. Indeed a candidate within
+$\gamma$ of one would cross inside
+$\Delta$ since $\gamma=o(l\Delta)$,
+with the endpoint tests excluding a
+truncated crossing. In the case of
+a candidate below one use the omission
+or merger and the bound on the merged
+segment. All asserted margins are on
+the Brownian path. They transfer with
+loss $o(\gamma)$ at rounded cuts to the
+scaled lattice path by the coupling.
+The rounding cost itself is $O(H^{-1/2})$
+by comparison to its interpolation,
+since each lattice increment in this
+tilt range is $O(H^{-1})$ after scaling.
+
+We will also use charts away from the
+contacts with fixed cuts on tilt steps
+of length at most $H^{-1/2}$. The same
+ordered-extremum argument applies there.
+To give a margin against ties, the unit
+list outside the contact charts has
+minimum height at least $1+\gamma$
+and opposite excursions at most
+$1-\gamma$. A perturbation of oscillation
+$o(\gamma)$ preserves the comparison
+with these margins halved. Cuts can
+therefore be held at a chosen tilt of
+each step, with extrema reoptimized at
+the next step. The total number of such
+steps is polynomial in $H$. There are
+only $O(\ell^C)$ actual contacts on $J$,
+since each uses two mesh candidates
+with separated intervals and each such
+difference can equal one at only one tilt.
+
+\subsection{Local spectral formula}
+
+Call an error negligible in this section
+if its norm is bounded by $C e^{-c\gamma H}$
+with constants independent of the
+separated cell. Polynomial losses are
+absorbed by a decrease of $c>0$.
+Off the charts \eqref{chart}, the inverse
+and raw-vector estimates of Section 4 of
+\texttt{ramp.tex}, now with margin a fixed
+fraction of $\gamma$, give only energies
+above $e^{-(1-\gamma/4)H}$ in magnitude
+or below $e^{-(1+\gamma/4)H}$ in magnitude.
+All dimension factors are polynomial
+in $H$ since $|J|=O(Np)$. Thus $\rr_t^J$
+has negligible trace norm there, also
+using the exterior tilt estimate of
+Section 3.
+
+On a contact chart take the fixed cuts
+of the longer list at $a_e$, obtained
+at threshold $1-40\eta$. All noncontact
+heights at the cuts exceed $1+900\eta$,
+the opposite excursions are below
+$1-38\eta$, and the continued contacting
+height and that at the fixed cuts are
+within $O(p\Delta+H^{-1/2})=o(\eta)$
+of one, including lattice errors.
+Use the vectors of that paper, in
+its notation
+\[
+ u_i=\frac{e^{-P}\mathbf1_{(r_{i-1},r_i]}}{g_i},
+       \qquad
+ v_j=\frac{e^P\mathbf1_{[l_j,l_{j+1})}/d}{f_j}.
+\]
+Here $P$ is the unscaled lattice potential,
+$d$ the vector of positive diagonal
+entries, $g_i,f_j$ the normalizations.
+For the contacting minimum $l_i$ and
+maximum $r_j$ put
+\begin{equation}\label{contact}
+     \Omega_e=1/(g_i f_j),\qquad
+      p_\pm^e=(u_i\pm\epsilon v_j)/\sqrt2,\qquad
+      \epsilon=\begin{cases}1&\text{birth},\\-1&\text{death}.
+                       \end{cases}
+\end{equation}
+Use the natural odd and even coordinate
+embeddings. With $[z]=z z^*$ the local
+formula is
+\begin{equation}\label{two}
+      \rr_t^J=\sum_\pm \partial_s f(\pm\Omega_e)
+                             [p_\pm^e]+\text{negligible error}
+\end{equation}
+in trace norm.
+
+We detail the uniformity behind the use
+of \texttt{ramp.tex} here. Its spectral
+comparison applies with opposite and
+noncontact margin $30\eta$ and contact
+tolerance $\eta$, with $30>20$. The
+dimension factors in the triangular
+inverse estimate and the residual
+projections are polynomial. Thus the
+contact eigenvectors have exponentially
+small errors in $\eta H$, as does their
+relative frequency, and the other modes
+are separated from the threshold by
+exponential factors in $\eta H$.
+In \eqref{res} the entries involving
+one contacting and one slower mode
+use the diagonal anticommutator in
+\texttt{ramp.tex}, with
+$\dot\hh=\mathcal A\hh+\hh\mathcal A$.
+Its matrix entries between those two
+groups are exponentially small after
+the polynomial bound on $\mathcal A$,
+by the disjoint raw coordinate supports.
+Other unwanted entries use the decay
+of the kernel in \eqref{res} or the
+vanishing between opposite energies.
+The logarithmic derivative of $\Omega_e$
+is $2\langle p_+^e,\mathcal A p_+^e\rangle$,
+so the same errors hold in the two
+derivative coefficients of \eqref{two}.
+This repeats the estimates of Section 5
+of that paper with no unbounded count
+factor beyond the polynomial dimension.
+
+At the two ends of \eqref{chart}, the
+continued height differs from one by at
+least $l\Delta$. The scaled negative log
+of $\Omega_e$ differs from that height
+by $O(H^{-1/2}+\log |J|/H)$ from the
+two normalizations. Hence the endpoint
+values of $f(+\Omega_e)$ differ by
+$-1$ at a birth or $+1$ at a death
+up to negligible error. Those of
+$f(-\Omega_e)$ are negligible. Moreover
+both scalar functions have uniformly
+bounded total variation here. Indeed
+$\Omega_e$ is monotone since its
+logarithmic derivative in $a$ is
+\[
+   H\big(\bar x_u-\bar x_v\big)
+                      -\frac1{1-s}\frac{\dd s}{\dd a},
+\]
+where $\bar x_u,\bar x_v$ are the means
+of the rescaled positions under the
+squared vectors. Their high-weight
+positions are uniformly ordered and at
+least $l$ apart, up to an immaterial
+constant factor. For example every
+position within $\eta$ in scaled
+potential of the appropriate minimum
+precedes every such near-maximum position
+at a birth. A reversal would give a drop
+above $1-4\eta$ in the central positive
+segment, and the displacement bound
+gives separation. The omitted weights
+are exponentially small in $\eta H$.
+Reverse the order for a death. The two
+functions of positive $\Omega_e$ have
+bounded variation along a monotone path
+by their explicit polynomial expression
+in $q$.
+
+\subsection{One operator per actual event}
+
+The row windows can now be made consistent.
+For a contact meeting the interior of
+a standard window, its two extremal
+locations are within $2p$ of one another,
+since the intervening range is one and
+every length-$p$ interval contains a
+barrier in one direction. Keep the cut
+at the other contacting extremum for
+each of the vectors in \eqref{contact}.
+On the exterior side of the minimum
+cut at the first point going outwards
+whose value exceeds the minimum by
+$1+10\eta$, and on the exterior side
+of the maximum at the first point below
+it by $1+10\eta$. Use the Brownian path
+at the contact tilt, round to lattice
+sites, and use the same side conventions
+as for the original neighboring extrema
+in the vector formulas. Hold these new
+cuts fixed across the chart. These
+will be our canonical supports.
+
+Whenever the contact is at distance
+at least $4p$ from the cut ends of $J$,
+both exterior cuts exist within $2p$ of
+the respective extrema. Indeed the adjacent
+slopes have the indicated strict heights,
+and on an outer remainder the opposite
+excursion bound and a barrier give the
+same witness. The range between the
+extremum and its first such witness is
+too small for a large barrier. The
+parts now discarded in either of the two
+normalized vectors have exponentially small
+norm in $\eta H$. For example, beyond
+the first exterior cut of the minimum,
+in the adjoining negative segment at a birth
+the potential cannot come back down
+to within $40\eta$ of that minimum.
+This would give a rise larger than
+$1-40\eta$ in that segment on the way
+to the cut. The analogous comparisons
+use the opposite orientation for an
+exterior cut on the other side, or at
+a maximum. The estimates persist with
+a decreased margin throughout the chart.
+Thus \eqref{two} is unchanged to negligible
+error with these canonical vectors and
+normalizations, including the logarithmic
+derivative estimate. If a contact is
+within $4p$ of a window end, an exterior
+cut which does not exist is left at
+the window end. The corresponding part
+of the support then has length at most
+$2p$ by the same range observation. In
+particular a contact near the artificial
+ends has negligible contribution on
+the central cell.
+
+For contacts with these witnesses the
+full Brownian interval has the same
+event. Indeed the two outer witnesses
+and the central rise or drop give the
+unit threshold test, or use a slightly
+smaller threshold with strict witnesses.
+Conversely a full event with an endpoint
+within $10p$ of the central cell has
+both endpoints and its witnesses inside
+the standard window. At unit threshold
+the witness searches on either side of
+each extremum finish before the path
+leaves the corresponding unit range.
+The barriers force completion within
+$2p$, also on the longer-list side of
+the event by taking a slightly smaller
+threshold. The consecutive unit extrema
+and their contact therefore agree by
+the alternating rise and drop construction.
+This proves that all local formulas
+affecting the cell use the same actual
+events, independent of the choice of
+window, with identical canonical vectors.
+A contact farther than $10p$ from the
+cell in its left endpoint contributes
+negligibly there by the support estimates.
+
+For the canonical pair \eqref{contact}
+on the full chain the propagation formula
+\begin{equation}\label{phase}
+   U(s',s)p_\pm^e(s)
+        =e^{\mp i\tau\int_s^{s'}\Omega_e\,\dd s}
+                     p_\pm^e(s')+\text{negligible error}
+\end{equation}
+holds throughout its chart. Indeed use
+the difference equations of Section 4
+of \texttt{ramp.tex}. The shortened
+supports retain opposite excursion
+margin at least $30\eta$ and exterior
+spike margin at least $8\eta$, and
+the contact tolerance is $o(\eta)$.
+In the primitive formula the right
+side is perpendicular to the respective
+raw vector, so the inverse has exact
+zero exterior residual. The error
+in Duhamel's formula, including the
+discarded spikes times $\tau$, is
+polynomial times $e^{-c\eta H}$.
+For the derivative bounds one may
+subtract the constant potential at
+any fixed site of the support before
+differentiating. This leaves the unit
+vectors and $\Omega_e$ unchanged and
+replaces global index factors by
+$O(Np)$. The relevant dynamics in
+\eqref{phase} is the actual full-chain
+propagator.
+
+\subsection{Assembly}
+
+Select the events of the full Brownian
+list at $|a|\le a_*$ whose left endpoints
+are in cells with only separated cells
+within distance $30p$, also excluding
+the marked boundary region and its
+$30p$ neighborhood. Define
+\[
+     Z_e(s)=\mathbf1_{\{|a-a_e|\le\Delta\}}
+         \sum_\pm\partial_s f(\pm\Omega_e)[p_\pm^e]
+\]
+using the canonical vectors. In expectation
+on the global event we have
+\begin{equation}\label{sum}
+       \int_{s_0}^{1-s_0}
+             \left\|\rr_t-\sum_{e\ {\rm selected}} Z_e(s)
+                       \right\|_1\dd s=o(L).
+\end{equation}
+To check this, on every row cell with
+only separated, unmarked cells within
+$50p$, use Lemma \ref{patchR} and the
+local formulas above. All events affecting
+the cell are selected and give the same
+operators. The error is negligible per
+cell. On remaining rows the global
+residual is handled by \eqref{budget}
+and the exceptional estimates following
+it. The selected terms meeting any such
+cell have integrated trace norm at most
+$O(\ell^C)$ together. Indeed their supports
+lie within $10p$ of their left endpoints.
+Each contributing event has a separated
+neighborhood that contains this cell,
+so its actual contacts within the relevant
+distance can be counted by the separated
+mesh tests on a standard window. Each
+integrated term costs a constant by
+bounded variation. The expected number
+of these exceptional row cells away
+from the ends is $O(L\ell^C\eta)$.
+The trace norm of a matrix is bounded
+by the sum of the trace norms of its
+row restrictions, proving \eqref{sum}.
+
+After conjugation and integration every
+selected term gives $-Q_e$ for a birth
+or $+Q_e$ for a death up to negligible
+trace norm, where
+$Q_e=\mathcal T_s([p_+^e(s)])$ at any
+one time on its chart. This follows
+from \eqref{phase}, bounded variation,
+and the endpoint values. The number
+of selected events is at most $O(L\ell^C)$
+by the mesh tests at their left endpoints.
+The same assembly applies on either side
+of $s_*$ since the charts avoid that time.
+It follows from \eqref{flow} that
+\begin{align}
+    \widehat P_0&=F+
+          \sum_{\mathcal B_-'}Q_e-\sum_{\mathcal D_-'}Q_e+E_0,
+          \nonumber\\
+    \widehat P_1&=F+
+          \sum_{\mathcal D_+'}Q_e-\sum_{\mathcal B_+'}Q_e+E_1,
+                                                     \label{balance}\\
+      \E\mathbf1_{\rm global}(\|E_0\|_1+\|E_1\|_1)&=o(L).
+          \nonumber
+\end{align}
+The primes denote selected events, with
+$\mathcal B$ for births and $\mathcal D$
+for deaths, and $-,+$ denoting the sides
+of zero tilt.
+
+\section{Macroscopic rank at criticality}
+
+Use the full Brownian list on $[0,L]$
+and the counts of \texttt{ramp.tex}.
+Let $m$ be the number of positive intervals
+at tilt zero, $d$ the number of earlier
+deaths and $b$ the number of later births.
+The number of deaths throughout the
+sweep in tilt is $m-1+d+b$.
+We need both a probability estimate and
+an expectation bound,
+\begin{align}
+     m/L&\longrightarrow\tfrac12,\quad
+       d/L\le I_*+o(1),\quad b/L\le I_*+o(1)
+                             &&\text{in probability},\nonumber\\
+     \E(m-1+d+b)&\le(\tfrac12+2I_*)L+O(1).
+                                                       \label{counts}
+\end{align}
+The first line is Section 2 of that paper.
+For the second, interior counts are bounded
+by the whole-line counts there in expectation,
+using $\rho(0)=1/2$ and
+\[
+       \int_0^\infty
+         \frac{a^2}{2\sinh^2 a}\,
+          a(\coth a-1)
+          \left(\frac{\coth a}a-\frac1{a^2}\right)\dd a
+                               =I_* .
+\]
+Only the first and last positive slopes
+at zero tilt and boundary births after
+zero can add an error. To bound the
+latter in mean, take the initial outer
+remainders at tilt zero. Their lengths
+are bounded by the first completed unit
+rise times from their respective ends
+with the appropriate sign, truncated at
+$L$. These have exponential tails by
+disjoint unit interval trials. Successive
+births at an outer side give disjoint
+unit drops in the corresponding untilted
+window as explained in \texttt{ramp.tex}.
+The number of disjoint unit drops on
+a deterministic interval of length $j$
+has second moment $O((1+j)^2)$.
+Indeed restart at every first unit
+drawdown from the running maximum,
+which attains the earliest possible
+finish of such a drop. The waiting
+times are independent copies of a
+strictly positive variable, so testing
+their sum with a negative exponential
+gives the bound. Cauchy--Schwarz and
+summation against the exponential tails
+prove a bounded expectation on both
+remainders. If there is no initial
+interval count the first birth once
+and use the same bound with the whole
+window on this exponentially rare event.
+This verifies \eqref{counts}.
+
+\subsection{Tracking selected pairs to zero tilt}
+
+At zero tilt use both the positive
+intervals and the $m-1$ negative gaps
+between them when $m\ge1$. Exclude a
+pair from use if its left endpoint lies
+within $200p$ of a nonseparated or marked
+cell. The number $k_{\rm bad}$ excluded
+in this way from the two lists together
+is $o(L)$ in expectation. Indeed the
+Brownian count of endpoints at tilt zero
+in one cell has bounded second moment,
+uniformly in $L$, by the alternating unit
+renewal and the bounded number of possible
+boundary changes. One may also bound
+alternating unit traversals in a unit
+window by restarting at successive range
+one times. Cauchy--Schwarz with the
+probabilities of Section 3 and the
+deterministic boundary count gives the
+claim.
+
+All remaining central pairs have length
+at most $2p$, and their neighboring
+extrema needed for the raw coordinate
+supports are within a further $2p$.
+Indeed at tilt zero a positive interval
+cannot contain the large drop and a
+negative interval cannot contain the
+large rise in a length-$p$ window.
+Use the central $u_i,v_i$ of
+\eqref{contact}, with the ordinary full
+neighboring supports between opposite
+extrema at tilt zero. At each retained
+endpoint these vectors, ordered by
+the full zero-tilt list, are well defined
+using rounded lattice cuts, since the
+adjacent locations are separated by at
+least $l$ in the tested windows. Vectors
+of the same type at distinct retained
+locations have disjoint supports, and
+the types themselves are orthogonal.
+When a location is used in both a positive
+and a negative pair use the very same
+vector. We need no lattice representative
+for endpoints used by neither list.
+
+We claim the following two inclusions
+up to negligible error in operator norm
+for each individual projection.
+\begin{itemize}
+\item Every nonexcluded central positive
+interval with no previous merger gives
+a projection onto
+$p_i=(u_i+v_i)/\sqrt2$ in the first
+positive sum of \eqref{balance}.
+\item Every nonexcluded interior negative
+gap which is never subsequently split
+by a birth gives a projection onto
+$q_i=(u_{i+1}-v_i)/\sqrt2$ in the second
+positive sum.
+\end{itemize}
+The events obtained within each assertion
+are distinct.
+
+We prove the first assertion and detail
+the controls on moving supports.
+Follow the positive interval back to
+its birth. Its extrema stay between its
+central endpoints by monotonicity under
+tilt, since it has no previous merger.
+The birth occurs after tilt $-a_*$
+by the absence of rises of height one
+there in the local window. The event
+is selected by the $200p$ margin.
+Use one fixed standard window of the
+central left endpoint throughout this
+motion. The full and window calculations
+agree on the tracked interval and its
+immediate witness tests. Indeed at
+every tilt the unit witnesses on both
+sides of each tracked extremum occur
+within $2p$ or else the first $2p$
+of the witness search would contain
+a barrier while staying inside the unit
+range. Thus the local maximizing list
+identifies both of the tracked extrema,
+also at any one of the isolated contacts
+by continuation. Possible location ties
+are resolved by the same choice on the
+identical local attaining sets.
+
+On the birth chart use its canonical
+projection of \eqref{phase} at the
+longer-list end. Its two scalar components
+are the individual raw coordinates of
+the new pair, with a common positive
+relative sign. Thereafter use the charts
+of Section 4 on this fixed window,
+subdividing between contacts as there.
+On each fixed-cut subinterval the two
+tracked coordinates propagate separately
+with zero phase up to negligible norm
+error. For a noncontact chart this
+is the primitive calculation of
+Section 4 of \texttt{ramp.tex} with
+margins at least a fixed multiple of
+$\gamma$. On the other contact charts
+the tracked endpoints are uninvolved.
+Indeed if one were involved, the interval
+would have a merger in its history or
+this would be its own birth. Use the
+longer list on those charts. The incident
+slopes of each uninvolved coordinate
+have heights above $1+900\eta$, and
+the opposite excursions stay below
+$1-38\eta$. Hence the same primitive
+estimate applies. The supports and
+spikes are all internal to the full
+chain. If an artificial window end is
+the boundary of a support of the tracked
+coordinate, the corresponding outer
+remainder contains a barrier with the
+correct orientation by its opposite
+excursion bound. The spike at that end
+in the full chain is then exponentially
+small as well. Equivalently shorten
+there at a first witness of height
+$1+5\gamma$ on that side. The omitted
+norm is negligible by the same excursion
+comparison as for the canonical supports.
+
+At switches one can replace the fixed-cut
+coordinates by the raw vectors at the
+switch tilt with reoptimized cuts. To
+see the uniform error, for a minimum
+the supports before and after adjustment
+both contain the reoptimized minimum.
+If a maximum cut moves inward, the
+discarded portion beyond it has height
+at least a fixed multiple of $\gamma$
+above the minimum. The cut rises above
+the minimum by at least $1+c\gamma$
+and the reverse excursion on that part
+is at most $1-c\gamma$. For an outward
+movement apply this argument to the
+old cut in the enlarged segment. For
+example the old right maximum cut still
+has height at least $1+c\gamma$ above
+the reoptimized minimum since the tilt
+oscillation over a noncontact step is
+$o(\gamma)$, or over a contact chart
+$o(\eta)$ against an uninvolved height
+margin of order $\eta$. If the longer
+list changes to the shorter one, use
+the old adjacent cut in the merged
+segment, whose opposite excursion is
+bounded by $1-c\gamma$ at the chart
+end by $l\Delta\gg\gamma$. The same
+argument with signs reversed applies
+at maxima. These comparisons also cover
+tied choices of cut and the canonical
+truncation at birth. After rounding
+and the local coupling error they give
+exponentially small weight outside
+the common support, so the normalized
+vectors differ negligibly. There are
+only polynomially many switches. At
+zero tilt the full neighboring supports
+are available in the fixed window.
+This proves the first assertion.
+
+For the second follow an unsplit negative
+gap forward to its death. Its endpoints
+move inward and its height must fall
+below one by tilt $a_*$. The same
+argument on its fixed standard window
+applies with the positive and negative
+roles exchanged, transporting backwards
+from the longer-list end of its death
+chart. The relative sign there is negative
+by \eqref{contact}. This proves both
+claims.
+
+\subsection{The two bounds}
+
+On the global event the upper bound follows
+by subtracting \eqref{balance} and tracing
+against $I-\widehat P_0$. Birth projections
+enter with a negative sign and at most
+$m-1+d+b$ death projections enter with
+a positive sign. The errors have expected
+trace norm $o(L)$ there. Off the global
+event use the trivial count $n$, whose
+contribution is $o(L)$ by Section 2.
+Equations \eqref{number} and \eqref{counts}
+give the desired upper bound after division
+by $L$.
+
+For the lower bound, at most $d$ central
+positive intervals have a past merger,
+and at most $b$ interior negative gaps
+will be split. In the span of the obtained
+$p_i$ choose a subspace $V_0$ perpendicular
+to all the negative terms on the first
+line of \eqref{balance}, losing at most
+$d$ more dimensions. Do the same in the
+span of the obtained $q_i$ for the second
+line, losing at most $b$ more. Write $V_1$
+for that subspace and use the same letters
+for orthogonal projections. Since $F\ge0$
+and the positive terms are nonnegative,
+\begin{align}
+    \|(I-\widehat P_i)V_i\|_2^2
+           &=\Tr V_i(I-\widehat P_i)=o_{\PP}(L),
+                               \qquad i=0,1 .
+                                                        \label{errors}
+\end{align}
+Here $\|\cdot\|_2$ is Hilbert--Schmidt
+norm. This follows by the preceding
+individual projection estimates and
+Markov's inequality on the trace errors.
+There are $O_{\PP}(L)$ projections
+used. The respective codimensions relative
+to the full $m$ and $m-1$ lists have
+sum at most $2d+2b+k_{\rm bad}$.
+
+As in \texttt{ramp.tex}, let $\mathcal C$
+be complex conjugation times $+1$ on
+odd and $-1$ on even coordinates. The
+initial particle-hole symmetry gives
+$\mathcal C\widehat P_0\mathcal C=I-\widehat P_0$.
+Consequently
+\[
+      \|(\mathcal C V_0\mathcal C)V_1\|_2
+           \le\|(I-\widehat P_0)\widehat P_1\|_2
+                                         +o_{\PP}(\sqrt L)
+\]
+by \eqref{errors}. The overlaps of used
+pairs are the corresponding entries of
+the $m$ by $m-1$ matrix
+\[
+                     (\mathbf1_{i=j}+\mathbf1_{i=j+1})/2.
+\]
+The unused rows and columns here may
+be regarded as formal. Only the used
+ones require lattice vectors. Compressing
+this matrix on the two sides by the
+stated codimensions leaves squared
+Hilbert--Schmidt norm at least
+\[
+       \sum_{j=1}^{(m-1-2d-2b-k_{\rm bad})_+}
+                                     \sin^2(\pi j/(2m)),
+\]
+by singular value interlacing as in
+Section 5 of \texttt{ramp.tex}.
+Use the empty sum at $m=0$.
+By \eqref{counts} and the excluded-pair
+bound, after division by $L$ this has
+lower bound in probability
+\[
+      \tfrac12\int_0^{2R_*}\sin^2(\pi x/2)\,\dd x
+                 =R_*/2-\sin(2\pi R_*)/(4\pi),
+\]
+up to a term tending to zero. The same
+lower bound holds for $\av{\mathcal N}/L$
+by \eqref{number}. Nonnegativity transfers
+it to the lower limit of its expectation.
+Finally \eqref{bridge} proves
+Theorem \ref{main}.
+
+The density can equivalently be measured
+in a single infinite-volume measurement
+at fixed $\tau$. The variance bound
+$\Var_{\rm quantum}\mathcal N\le2\av{\mathcal N}$
+from \texttt{ramp.tex} holds on any subset
+of measured bonds, by the identical
+contraction calculation after restricting
+the final mode list. It passes to every
+finite set in infinite volume. Thus the
+spatial mean of measured walls differs
+from its conditional expectation by a
+quantity tending almost surely to zero,
+first along square box lengths by
+summability and then on intervening
+lengths by monotonicity of the cumulative
+count. The ergodic assertion in Section 1
+identifies the limit.
+\end{document}

@@ -1,0 +1,756 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\av}[1]{\langle #1\rangle}
+\title{Direction alone determines the continuum Ising field\\
+\large Odd observations, a sharp renormalization error and the price of a sign}
+\author{Jason Gray's mathematical research program\\\small Research draft}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the continuum random Ising magnetization, summing a bounded odd
+function of the normalized microscopic increments recovers a constant
+multiple of the original field. The constant is strictly positive for
+every nonzero nondecreasing odd function. Even the direction of each
+increment therefore determines the intrinsically normalized field,
+and hence the Brownian disorder. We give the sharp squared error for
+signs, with matching bounds even when observations at many scales
+can be combined linearly. The proof uses the spectrum of a branching
+operator, mixing of the position modulo the measurement grid, and
+orthogonal sign tests which detect a local jump while larger-scale
+measurements see a smooth function.
+\end{abstract}
+
+\section{The observation}
+
+Consider the intrinsic equal-time spin primitive $Y$ of the continuum
+random Ising chain or the McCoy--Wu model in \cite{one}. Write
+\[
+        \phi=(1+\sqrt5)/2,\qquad H=\phi/2,\qquad
+        \beta=2-\phi.
+\]
+Our reference law is the unit-variance, zero-drift ground law. In
+that law $Y$ has stationary increments, is self-similar of exponent
+$H$ and has $Y(0)=0$. As in the companion papers $Y(J)$ denotes
+the increment on $J$. We allow any bounded odd Borel function $g$
+and use sign zero equal to zero.
+
+\begin{theorem}\label{main}
+There is a bounded linear functional $c(g)$ on these functions, for
+the supremum norm, with the following property. Let $I$ be a fixed
+bounded interval and $\mathcal J$ all the cells of a grid of mesh
+$r\le1$ wholly inside $I$. Under the reference law,
+\begin{equation}\label{law}
+   \E\left|r^H\sum_{J\in\mathcal J}g(r^{-H}Y(J))-c(g)Y(I)\right|^2
+               \le C_I\|g\|_\infty^2 r^{\phi-1}
+\end{equation}
+uniformly over the grid origin. If $g$ is nondecreasing and not
+identically zero then $c(g)>0$.
+\end{theorem}
+
+For a unit interval take the usual dyadic subdivisions. A deterministic
+design selects at most $m_n\le 2^n$ distinct level-$n$ cells.
+It receives the sign of each selected increment, with independent
+flips of known probability $(1-\rho_n)/2$, $0\le\rho_n\le1$.
+Write
+\[
+                 \mathcal I=\sum_n m_n\rho_n^2 2^{-n\beta}.
+\]
+All selections precede the measurements.
+
+\begin{theorem}\label{cost}
+Under the reference law, the infimum mean square error of linear
+estimation of the unit increment, over these designs and all linear
+combinations of their replies, satisfies
+\begin{equation}\label{risk}
+                        \mathrm{MSE}\asymp (1+\mathcal I)^{-1}.
+\end{equation}
+For countably many measurements use the closed linear span.
+The lower bound holds for arbitrary locations on the dyadic tree
+and does not require noise.
+\end{theorem}
+
+In particular each full level gives squared error of order
+$r^{\phi-1}$ and even all coarser levels taken together cannot
+improve that order. The assertion concerns linear estimation
+from signs. It does not exclude a more economical nonlinear decoder.
+
+\begin{cor}\label{local}
+For divergent $\mathcal I$ there is a single deterministic design
+on each integer unit interval using these budgets that almost surely
+recovers every increment of $Y$ locally in every open interval for
+every fixed drift and every fixed thermal height, including the
+ground law. Only the signs of increments, possibly flipped as above,
+are observed. The same design works if the path being measured is
+$A Y$ for any $A>0$. It returns $Y$, and cannot identify $A$.
+In particular the normalized potential increments are determined
+locally and the full line determines the normalized drift, thermal
+height and all label signs.
+\end{cor}
+
+The last deductions use \cite[Theorem 1.1]{one}. Unlike the clipping
+method in \cite{bits}, the test here has no thresholds to calibrate.
+We prove the results for the continuum law, with no uniformity in
+the passage to it from lattice spacings.
+
+\section{Slope inputs and a stronger spectral estimate}
+
+We state the inputs precisely to indicate the probability space
+throughout the argument. Use the unit-variance Brownian slopes of
+\cite[Sections 2--5]{support} and the signed series of
+\cite[Section 2]{signed}. Given the Brownian motion $B$,
+\[
+                         Y(I)=\sum_D\eta_D\xi_D(I),
+\]
+where $\eta_D$ are independent fair signs and $\xi_D$ are the
+positive nonatomic measures at the successive deletions of positive
+slopes. At height $v$ the $v$-extrema partition the line into
+positive and negative slopes. Here height denotes the threshold,
+and an individual slope has actual absolute height $v(1+z)$.
+When a slope is deleted its two neighbors merge through it.
+Positive masses add in a merger through a negative slope and are
+recorded under one label when the resulting positive slope is
+eventually deleted. In particular the final sign of a positive
+$v$-slope $K$ is denoted by $\eta(K)$. Its intrinsic mass $m(K)$
+has its original locations on that slope. The measure $\mu_v$ is
+the total of the surviving masses at height $v$. Write
+$Y_v$ for the sum of those measures with their final signs.
+We use
+\begin{equation}\label{cut}
+        \|Y(I)-Y_v(I)\|_2\le C_I v^{\phi-1}\qquad(0<v\le1)
+\end{equation}
+from the dyadic band estimate of \cite[Section 2]{signed}.
+The series converges in every finite moment on intervals.
+
+The Palm law samples a slope at its start by counting starts
+per unit length. For either sign the intensity is $1/(2v^2)$.
+The two-sided Palm list is independent, with alternating signs,
+standard exponential $z$, and conditional length transform
+\begin{equation}\label{length}
+ \E[\exp(-s|K|/v^2)\mid z]
+       =\frac{w}{\sinh w}\exp[-z(w\coth w-1)],
+                          \qquad w=\sqrt{2s}.
+\end{equation}
+The normalized lengths have exponential tails. The mass of a
+positive slope is $v^\phi W_z$, with the martingale $W_z$ of
+\cite[Lemma 4.1]{support} having all finite Palm moments.
+Finer subdivisions of a known slope are read from its own path.
+Coarser groupings of a two-sided list are determined by the heights
+without the lengths. Under the positive $u$-Palm law the positive
+$v$-slopes retained to $u$, where $v\le u$, form at time
+$t=\log(u/v)$ the particles of the branching process of
+\cite[Theorem 3.1]{support}. They are the slopes whose ancestors
+remain positive up to $u$. Conditional on the height history their
+internal paths are independent given their current excesses.
+The number of half-scale slopes within a Palm slope has all moments,
+by \cite[Section 2]{signed}.
+
+We sharpen the weighted estimate in that branching process.
+Write $\mathfrak m(f)=\int_0^\infty f(z)e^{-z}\dd z$,
+$\mathcal H=L^2(\mathfrak m)$ and
+\[
+ a_0(z)=1+\phi z,\quad
+ b_0(z)=\frac{z(z+2\phi-2)}{(1+z)^\phi},\quad
+ \pi(f)=\frac{\mathfrak m(b_0 f)}{\mathfrak m(b_0 a_0)}.
+\]
+Let $T_t f(z)$ be the expected sum of $f$ over the retained particles
+starting at $z$.
+
+\begin{lemma}\label{rate}
+The nonzero spectrum of $T_1$ on $\mathcal H$ consists of
+$e^\phi,e^{1-\phi}$. For a mark $M$ on a positive $v$-slope
+depending only on its relative path, write
+$f(z)=\E[M\mid z]$ under its Palm law. Then for $u\ge v$,
+\begin{equation}\label{branch}
+ \left\|\sum_{K\ {\rm retained}} M(K)
+                 -(u/v)^\phi\pi(f)W_{z(0)}\right\|_{L^2(\PP_{u,+})}
+               \le C (u/v)^{\gamma}\|M\|_{L^4(\PP_{v,+})}
+\end{equation}
+for some absolute $\gamma<1$. The mark may depend on the scales.
+\end{lemma}
+\begin{proof}
+We use the operator construction in \cite[Section 5]{support}.
+It proves that $T_t$ is strongly continuous, with generator
+\[
+ \mathcal B f=(1+z)f'-zf+2\int_0^z f(y)\dd y ,
+\]
+that $T_1$ is a compact perturbation of an operator of spectral
+radius zero and that $e^\phi$ is simple, with projector
+$a_0\pi$. Every nonzero spectral point therefore has a finite
+dimensional spectral subspace, invariant under the entire
+semigroup. On it the semigroup is a matrix exponential and has
+a generator eigenvector.
+
+For an eigenfunction of the generator of eigenvalue $\lambda$,
+the displayed equation holds also distributionally on $z>0$,
+by testing the transport semigroup of \cite[Section 5]{support}
+against compactly supported smooth functions and using its bounded
+integral perturbation. It implies local absolute continuity and
+then smoothness, with a regular extension to $z=0$ by the
+first-order equation and local integrability. Differentiating and
+writing $y=1+z$ gives
+\[
+          y f''+(2-\lambda-y)f'+f=0,\qquad f'(0)=\lambda f(0)
+\]
+where the boundary notation uses $z=0$. One solution on a tail
+is $y+\lambda-2$. A second is this solution times an integral of
+$e^y y^{\lambda-2}/(y+\lambda-2)^2$ by reduction of order.
+It grows as $e^y y^{\lambda-3}$ by integration by parts, so is
+excluded from $\mathcal H$. Thus $1=\lambda(\lambda-1)$.
+Both roots occur, by the first moments of the number of particles
+and the sum of excesses in \cite[Section 4]{support}. Hence for
+$\pi(g)=0$, $\|T_tg\|_2\le C e^{-\kappa t}\|g\|_2$ on $\mathcal H$
+for any fixed $0<\kappa<\phi-1$ by the spectral radius formula.
+
+Here is why a stronger second moment conclusion follows. The same
+operator construction gives $\|T_t\|_{1\to1}\le e^{2t}$ by positivity
+and $\|T_t\|_{2\to2}\le C e^{\phi t}$. Interpolate at $p=3/2$
+to get $\|T_t\|_{p\to p}\le C e^{\omega t}$ with
+$\omega=(2+2\phi)/3<2$. For convolution on the positive half-line,
+\[
+            |(g*g)(z)|\le e^{z/2}\|g\|_2^2,\qquad
+            \|g*g\|_p\le C\|g\|_2^2
+\]
+by Cauchy--Schwarz. For the centered mark $M-\pi(f)W_z$
+the conditional mean is $g=f-\pi(f)a_0$. In computing the square
+of its sum, the diagonal contributes at most
+$C e^{\phi t}\|M\|_4^2$ after averaging over the initial Palm
+excess, by the $L^2$ first moment estimate on the conditional
+second moment. The distinct pairs contribute
+\[
+              2\int_0^t\mathfrak m\left(
+                    T_s[(T_{t-s}g)*(T_{t-s}g)]\right)\dd s .
+\]
+This is the common-ancestor formula of \cite[Section 5]{support},
+using independence of the marks given their excesses and history.
+Its absolute value is at most $C\|M\|_4^2
+\int_0^t e^{\omega s-2\kappa(t-s)}\dd s$.
+The masses add exactly, so the centered sum is the difference in
+\eqref{branch}. This proves the lemma with $\gamma=\omega/2$.
+\end{proof}
+
+
+\section{Signed sums of marks at a deterministic grid}
+
+Write $x_K$ for the start of a slope, $\mathcal P_v(I)$ for
+the positive $v$-slopes starting in $I$. A mark $M(K,\theta)$
+on the internal path of such a slope may also depend on a phase
+$\theta\in\R/\Z$. Assume a measurable envelope $|M(K,\theta)|\le A(K)$
+whose positive $v$-Palm norms of every finite order are uniformly
+bounded. Define
+\[
+       \bar M(K)=\int_0^1 M(K,\theta)\dd\theta,\qquad
+       f(z)=\E_{v,+}[\bar M\mid z].
+\]
+All marks below are jointly measurable. Constants in the estimates
+may depend on the envelope bounds.
+
+\begin{lemma}\label{signedmarks}
+For any grid origin $x$, $0<r\le v^2\le1$,
+\[
+ \left\|v^\phi\sum_{K\in\mathcal P_v(I)}
+        \eta(K)M(K,(x_K-x)/r)-\pi(f)Y(I)\right\|_2
+                  \le C_I v^{\phi-1}.
+\]
+\end{lemma}
+\begin{proof}
+First consider $\bar M$. For a positive $u$-slope $P$, let
+\[
+  R(P)=\sum_{K\ {\rm retained\ in}\ P}
+            [\bar M(K)-\pi(f)v^{-\phi}m(K)].
+\]
+There exist $p>2$ and $\gamma'<1$ for which
+\begin{equation}\label{pmark}
+                \|R\|_{L^p(\PP_{u,+})}\le C(u/v)^{\gamma'}.
+\end{equation}
+Indeed Lemma \ref{rate} gives the $L^2$ bound with exponent
+$\gamma<1$. To interpolate, a polynomial $L^4$ bound suffices.
+Put $d=u/v$. A $u$-start is a $v$-start, hence the law on rooted
+paths at the former is dominated by $d^2$ times the latter Palm law.
+If $P$ contains at least $k$ small slopes, either $|P|\ge ckv^2$
+or the sum of the first $k$ small lengths is at most $ckv^2$.
+For fixed small $c$ the probability is bounded by
+$C e^{-c' k/d^2}+C d^2 e^{-c' k}$ by the exponential tail at
+$u$ and the lower deviation bound for independent lengths at $v$.
+The $L^8$ norms of individual summands at any specified small
+index (set to zero on negative slopes) are $O(d^{1/4})$ by the
+same domination. H\"older with the count tail and summation over
+indices prove the polynomial bound, and hence \eqref{pmark}.
+
+Let $S_u=\sum_{P\in\mathcal P_u(I)}\eta(P)R(P)$, holding $v$
+fixed. We claim
+\[
+          \|S_u-S_{2u}\|_2\le C_I u^{-1}(u/v)^{\gamma'}
+                       \qquad(v\le u\le 1/2).
+\]
+Each $u$-slope is contained in a unique $2u$-slope $P^*$.
+Each positive slope retained to $2u$ keeps its sign. Thus there
+are two errors. For positive slopes deleted by $2u$ with starts
+in $I$, group by deletion label. Given $B$ their signs are
+independent across groups. Every group lies in a single $P^*$.
+The conditional squared norm of this contribution is at most
+\[
+                \sum_{P\in\mathcal P_u(I)} N(P^*) R(P)^2,
+\]
+where $N(P^*)$ counts all $u$-slopes in that parent. Under the
+$u$-Palm law $N(P^*)$ and $|P^*|/u^2$ have bounded moments of
+all orders. Indeed, counting each parent once per child gives the
+parent Palm law weighted by $N$, up to the intensity ratio, and
+one may restrict the children to either orientation. Thus Campbell's
+formula and \eqref{pmark} give the claimed estimate for this term.
+
+For the retained slopes there is a mismatch only in parents meeting
+an endpoint of $I$. There are at most two such parents. Cauchy--Schwarz
+again bounds the square by twice the sum of $N(P^*)R(P)^2$ over
+the positive children of those parents. Integrating over the child
+start, the allowed translations have length at most $2|P^*|$.
+The same calculation gives a bound $C(u/v)^{2\gamma'}$ on this
+second moment. Finally if $1/2<u\le1$, then
+$\|S_u\|_2\le C_I(u/v)^{\gamma'}$ by Cauchy--Schwarz and Campbell's
+formula, since the number of starts within distance $|I|$ of a
+Palm start has uniformly bounded moments by the renewal bound.
+Summing the claim at $u=v,2v,\ldots$ up to this last scale gives
+$\|S_v\|_2\le C_I/v$. Replacing the signed sum of full $v$-masses
+with starts in $I$ by $Y_v(I)$ costs $O(v^\phi)$ in $L^2$, since
+only endpoint slopes can change and their Palm laws are length
+biased. Now \eqref{cut} gives the result for $\bar M$.
+
+We prove that the phase error before multiplication by $v^\phi$
+is $O_I(v^{-1})$ in $L^2$. Starting at the first positive
+$v$-start to the right of the left endpoint of $I$, enumerate
+successive pairs of slopes, positive then negative. Initially
+reveal the location of this start, the past up to it, the
+entire list of slope heights and the independent signs for the
+future coarsening. This determines every $\eta(K)$ in the sum.
+Given this information the paths of the listed pairs are independent,
+also within pairs, each with its Palm law at its given height.
+Indeed the stationary renewal construction length biases just the
+slope at the left endpoint. The pairs following the chosen start
+have the ordinary independent Palm laws before revealing the
+heights. In particular their unconditional envelope norms are
+uniformly bounded. Let $\mathcal F_i$ include in addition the
+internal paths of the first $i$ pairs, and write $D_j$ for the
+signed difference of the actual mark and its phase average at
+positive start $j$, without any right endpoint cutoff.
+
+A negative gap between successive positive starts adds to the
+phase an independent displacement given the heights. At frequency
+$k\ne0$ the modulus of its conditional Fourier coefficient is
+bounded, by \eqref{length}, by
+\[
+ \left|\frac{w}{\sinh w}\right|,
+ \qquad w=\sqrt{-4\pi i k v^2/r},\quad \Re w>0 .
+\]
+Here $\Re(w\coth w)\ge1$ by the partial fraction expansion of
+$\coth$. The bound is uniformly below one and at most
+$C e^{-c\sqrt{|k|}}$, since $|\sinh w|\ge\sinh(\Re w)$ and
+$\Re w\ge\sqrt{2\pi|k|}$. Consequently the sum of $l\ge1$
+such independent displacements has density within $C\tau^l$
+of one uniformly, for an absolute $\tau<1$, by summing the
+Fourier series. Conditional on the intervening positive paths
+these positive lengths only add a translation. Integrating also
+over the path at $j$ gives
+\[
+        \|\E[D_j\mid\mathcal F_i]\|_2\le C\tau^{j-i-1}
+                    \qquad(0\le i<j).
+\]
+For $i=j-1$ use the envelope directly.
+
+Expand each $D_j$ as its projection on $\mathcal F_0$ plus the
+successive martingale differences at $1\le i\le j$. At fixed
+lag $k=j-i$ these differences form a martingale difference
+sequence of $L^2$ norms at most $C'\tau^k$. Doob's inequality
+followed by summation over the lags yields
+\[
+      \left\|\max_{m\le n}\left|\sum_{j=1}^m D_j\right|\right\|_2
+                    \le C\sqrt n .
+\]
+Use $n=\lceil C_I/v^2\rceil$ with $C_I$ sufficiently large.
+The probability that start $j>n$ is still in $I$ is $O(e^{-cj})$
+by the lower deviation bound on the independent pair lengths.
+H\"older with the fourth moment of the envelope makes the remaining
+tail summable in $L^2$. This proves the phase bound and the lemma.
+\end{proof}
+
+
+\section{The coefficient of an odd observation}
+
+\begin{proof}[Proof of \eqref{law}]
+Normalize $\|g\|_\infty\le1$. Put $a=\sqrt r$ and take the levels
+$v_j=2^j a$ for $0\le j\le j_*$ with $j_*$ maximal such that
+$v_{j_*}\le1$. Assign each grid cell to the first of these levels
+at which it is contained in a single slope. Almost surely no grid
+vertex is an extremum at the levels in use. The unassigned cells
+inside $I$ meet last-level extrema, so their number is bounded in
+$L^2$ by $C_I$.
+
+On a slope $K$ of either orientation at $v=v_j$, count all the
+cells assigned there, for now without the restriction to $I$.
+For $j=0$ their number is at most $|K|/v^2$, and for $j>0$
+at most the number of $(v/2)$-slopes in $K$, since each newly
+assigned cell crosses an internal boundary at $v/2$. These bounds
+have uniformly bounded moments of all orders under the Palm laws,
+also after length biasing. Thus using all cells in slopes starting
+in $I$ in place of the cells contained in $I$ costs at most
+$C$ in $L^2$ in the unscaled sum per level, by the two endpoint
+slopes. The assignment is an internal rule on $K$ given its phase,
+by nesting of the partitions.
+
+Given $B$ and the final signs of all positive $v$-slopes, the sums
+of $g(a^{-\phi}Y(J))$ assigned to different slopes at this level
+are conditionally independent. Indeed each sign deleted before $v$
+is used inside just one slope. A negative slope has only these low
+signs, so its conditional mean is zero by oddness. On a positive
+slope the conditional mean is
+\[
+                  \eta(K) M_j(K,(x_K-x)/r)
+\]
+where $M_j$ is the mean with surviving sign fixed at $+1$,
+integrating over the low signs. This follows by flipping every
+sign. Its envelope is the count bound just proved. The conditional
+variance of each sum is bounded by the square of the same envelope.
+By Campbell's formula the $L^2$ cost of using just these conditional
+means over starts in $I$ is at most $C_I/v$.
+
+After scaling lengths by $v^2$, heights by $v$ and masses by
+$v^\phi$, the Palm rule defining $M_j$ depends only on $j$ and $g$.
+Write $f_j$ for its phase-averaged conditional mean at given
+excess as in Lemma \ref{signedmarks}. By that lemma the level
+contribution after multiplication by $a^\phi$ is
+\[
+       2^{-j\phi}\pi(f_j)Y(I)
+           + O_{L^2}\big(C_I a^\phi/v_j\big).
+\]
+Thus the asserted coefficient is
+\begin{equation}\label{c}
+                 c(g)=\sum_{j\ge0}2^{-j\phi}\pi(f_j).
+\end{equation}
+The norms of $f_j$ in $\mathcal H$ are uniformly bounded by the
+envelope estimates, so this is a bounded linear functional and
+the omitted tail costs $O_I(a^\phi)$ in $L^2$. Summing the errors
+gives $O_I(a^{\phi-1})$, as required.
+\end{proof}
+
+\section{Smooth noise inside every interval}
+
+For a bounded open interval $U$ of positive length, use all the
+labels with support compactly contained in $U$, and put
+\[
+             Z_U=|U|^{-H}\sum_{\operatorname{supp}\xi_D\Subset U}
+                                 \eta_D\,\xi_D(U).
+\]
+Membership in the sum is determined by $B$. We use the conditional
+law of these signs given $B$, also valid with every sign outside
+this group fixed.
+
+\begin{lemma}\label{density}
+Almost surely this law has an entire density $p_U$ strictly positive
+on $\R$. For each $l\ge0$ and finite $q\ge1$,
+\[
+                \E\big[\|p_U^{(l)}\|_\infty^q\big]\le C_{q,l},
+\]
+with the supremum taken on the real line. The same conclusions
+hold if one includes additional disjoint signs with $B$-measurable
+square-summable coefficients.
+\end{lemma}
+\begin{proof}
+It suffices first to take $U=(0,1)$. We record a trial on a
+Brownian interval of fixed length $L$ of positive success probability.
+It certifies a positive slope deletion strictly inside the interval,
+determined together with its measure by the increments there,
+of total mass in a fixed range $[c_0,C_0]\subset(0,\infty)$.
+Here are details ensuring locality of the trial. At height one
+take a positive slope with actual height between one and two,
+between two negative slopes of heights greater than three. Such
+a triple occurs almost surely somewhere on the positive half-line
+by the independent Palm list after the first renewal. It has
+finite exterior witnesses for the slopes at one and hence for
+all their refinements, as in \cite[Section 2]{one}. The central
+slope will be deleted unchanged before height two. In fact either
+neighbor can only grow by mergers from the outside while the
+central slope survives. Its mass is strictly positive and finite.
+One can therefore choose deterministic $L$ and then a mass range
+as claimed, by a countable union, searching only among triples
+with all witnesses inside the trial. The event can be tested on
+that interval alone. It suffices to keep the first successful
+triple there.
+
+Write $\chi_B(t)$ for the conditional characteristic function.
+For large $|t|$ pack disjoint trials of length $Ls^2$ into $U$,
+where $s=d|t|^{-1/\phi}$ and $d>0$ is small and fixed.
+Each success gives a distinct factor of the conditional product
+of cosines of modulus bounded by
+$\sup_{c_0\le y\le C_0}|\cos(d^\phi y)|<1$. These trials are
+independent under the Brownian law. All remaining factors have
+modulus at most one, and the product converges by square summability.
+Consequently
+\begin{equation}\label{fourier}
+                   \E|\chi_B(t)|\le C\exp(-c|t|^{2/\phi}).
+\end{equation}
+Since $2/\phi>1$, the transform is almost surely integrable against
+$e^{k|t|}$ for every positive integer $k$. Inversion gives an
+entire density. For the derivative bound use Minkowski's inequality
+in the inversion integral with
+$\|\chi_B(t)\|_q\le(\E|\chi_B(t)|)^{1/q}$. Scaling and translation
+give the same results for any such $U$. All these estimates are
+unchanged under multiplication by an additional conditional
+characteristic function.
+
+To get strict positivity split off two disjoint interior subintervals.
+Each gives an independent law with nonnegative density that vanishes
+only on a discrete set of the real line, almost surely. Their
+convolution is everywhere strictly positive, and convolving with
+the remaining probability law preserves strict positivity.
+\end{proof}
+
+\begin{proof}[Proof of strict positivity in Theorem \ref{main}]
+For nondecreasing $g$ all the marks in \eqref{c} are nonnegative.
+Indeed fixing the positive sign shifts a symmetric random variable
+up by the surviving mass. For $j=0$ it suffices that an assigned
+cell has strictly positive surviving mass and that its low-sign
+sum has full support on the real line. For then a strictly positive
+shift increases the mean of any nonconstant bounded nondecreasing
+function if the symmetric law charges every open interval. To see
+this, inside any interval of increase find two points of strict
+increase at distance less than the shift and translate an open
+neighborhood across them.
+
+The full-support assertion holds simultaneously for such cells.
+The support of the surviving mass is closed within a slope and
+has dimension $H<1$ by \cite[Section 4]{support}. There is a rational
+open subinterval of the cell away from it. All the labels compactly
+contained in that subinterval have already been deleted. Their
+independent sum has full support by Lemma \ref{density} applied
+simultaneously to rational subintervals. This argument also gives
+the property on a Palm slope. Indeed the property for every open
+subinterval of the interior away from the retained set follows from
+the countable property, is translation invariant as a property of
+the relative marked path, and passes to the Palm law by counting
+starts. A positive Palm slope at $a$ has length strictly larger
+than $a^2$ with positive probability. Its retained support contains
+its left endpoint, by persistence of that endpoint under refinement
+and positivity of the adjacent retained masses. Nonatomicity gives
+positive mass strictly inside and arbitrarily close to that endpoint.
+Averaging the phase gives positive expected mass in complete
+$a^2$-cells within the slope, since each interior point belongs to
+such a cell for a positive set of phases. Hence $f_0$ is positive
+on a set of positive $\mathfrak m$-measure and $\pi(f_0)>0$.
+\end{proof}
+
+
+\section{The cost of linear recovery}
+
+Write $S_J=\sgn Y(J)$ and $I_0=[0,1]$. We first give a
+lower frame estimate in the presence of the target.
+
+\begin{lemma}\label{frame}
+For every finite scalar array on the dyadic subintervals of $I_0$,
+including $I_0$ itself, one has
+\[
+       \left\|tY(I_0)+\sum_J\lambda_J S_J\right\|_2^2
+                         \ge c\sum_J|\lambda_J|^2
+                      \qquad(t\in\R).
+\]
+\end{lemma}
+\begin{proof}
+For each dyadic $J$ separate the signs compactly contained in
+its two open halves. Their contributions to $|J|^{-H}Y(J)$
+are $X,Y'$ respectively. Write the rest as $W$, so the
+normalized increment is $X+Y'+W$. These three variables are
+independent given $B$. Write $p_X,p_{Y'}$ for the conditional
+densities of the first two. Fix a sufficiently large $M$, and
+then a sufficiently small $b>0$, so that the event
+\[
+ G=\{|W|\le M,\quad
+        \min(p_X(s),p_{Y'}(s))\ge b\ \text{for all }|s|\le M+2\}
+\]
+has probability $g_0>0$. This is possible by Lemma \ref{density}
+and compactness, uniformly in $J$ by scaling. It uses neither of
+the first two sign groups given $B$.
+
+Take bounded real functions $p,q$ supported on $[-1,1]$, each
+of integral zero, with
+\[
+              h=\iint p(x)q(y)\sgn(x+y)\dd x\dd y>0 .
+\]
+For instance take differences of narrow unit-integral bumps
+centered at $1/2,-1/2$ for $p$ and at $0,0.85$ for $q$, in the
+indicated order. For $0<\delta<1$ set
+\[
+    D_J=\mathbf1_G
+    \frac{p(X/\delta)q((Y'+W)/\delta)}{p_X(X)p_{Y'}(Y')}.
+\]
+Conditioning on $B$ and the other signs, this test is centered
+in each of the two groups separately by integration. Its squared
+norm is at most $C\delta^2$ and
+\[
+                        \E[D_JS_J]=g_0 h\delta^2.
+\]
+It annihilates every linear combination of signs, in particular
+$Y(I_0)$. It annihilates $S_A$ unless $A\supseteq J$, since
+otherwise an entire half-group is unused by $S_A$. Tests at
+distinct dyadic cells are orthogonal by the same reasoning.
+Indeed each test uses only $B$ and signs meeting its cell, and
+for nested cells one group of the larger is unused by the smaller.
+
+For a strict ancestor $A$ at distance $k$ in the dyadic tree,
+integrate first over the signs compactly contained in the open
+half of $A$ opposite to $J$. They are independent given $B$ of
+everything used in $D_J$. Their contribution to $|A|^{-H}Y(A)$
+has a density with derivative norm of bounded expectation by
+Lemma \ref{density}. After this integration, with the other signs
+outside the two groups of $J$ fixed, the expected sign on $A$ is
+a smooth function of $X+Y'$ with second derivative bounded by
+$C(B)2^{-2Hk}$, $\E C(B)\le C$. Indeed expectation of sign after
+a shift has derivative twice a reflected density, and the shift
+multiplier is $2^{-Hk}$. Integration against $D_J$ now cancels
+both conditional densities. In variables $x=X/\delta$,
+$y=(Y'+W)/\delta$, the Jacobian is $\delta^2$. Subtracting the
+values on the two axes and adding back the value at zero does
+not change the integral, by centering of $p,q$. The resulting
+mixed difference costs $C(B)\delta^2 |xy|2^{-2Hk}$. Thus
+\[
+                      |\E[D_J S_A]|\le C\delta^4 2^{-2Hk}.
+\]
+
+On $\ell^2$ of the dyadic cells the operator copying coefficients
+to descendants at distance $k$ has norm $2^{k/2}$. The off-diagonal
+part of the pairing matrix therefore has norm at most
+$C\delta^4\sum_{k\ge1}2^{(1/2-2H)k}$. Choose $\delta$ fixed
+so small that this is at most half the diagonal $g_0h\delta^2$.
+Bessel's inequality with the orthogonal $D_J$ proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{pair}
+For dyadic $J\subseteq I_0$,
+\[
+                       0\le \E[Y(I_0)S_J]\le C|J|^{1-H}.
+\]
+\end{lemma}
+\begin{proof}
+For each label, conditioning on the other signs shows that its
+sign has nonnegative pairing with $S_J$. Thus the pairing with
+$Y(I)$ is nonnegative and nondecreasing under enlargement of $I$,
+using the series in $L^2$. For each translate $J'$ of $J$ in the
+same level, translate $I_0$ by the same displacement. It remains
+inside $[-1,2]$, so by stationarity
+\[
+              \E[Y(I_0) S_J]\le \E[Y([-1,2]) S_{J'}].
+\]
+Sum over $J'$ and use Theorem \ref{main} with Cauchy--Schwarz
+to bound the right hand sum by $C|J|^{-H}$. Division by the
+number of cells proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{cost}]
+Write $R_J$ for the channel output and $\rho_J=\rho_n$ at level
+$n$. By Lemma \ref{density} zero increments have probability zero.
+The residuals $R_J-\rho_JS_J$ are orthogonal to each other and
+to the field, with variances $1-\rho_J^2$. By Lemma \ref{frame}
+the squared risk $E$ of $\sum_J\lambda_JR_J$ is at least
+$c'\sum|\lambda_J|^2$. Lemma \ref{pair} therefore gives, with
+$V=\E Y(I_0)^2>0$,
+\[
+        V\le\sqrt{VE}+C\left(\sum|\lambda_J|^2\right)^{1/2}
+                            \sqrt{\mathcal I}
+            \le C'\sqrt{E(1+\mathcal I)}.
+\]
+Pass to the closed span by approximation. The same bound holds
+for affine estimates by centering.
+
+For the upper bound let $w_n=m_n\rho_n^2 r^\beta$ at $r=2^{-n}$,
+and omit levels of weight zero. Select $m_n$ cells uniformly
+without replacement independently at each level. For any fixed
+dyadic $I$ and levels at least as fine as $I$, use
+\[
+          L_n(I)=\frac{r^H}{c(\sgn)m_n r\rho_n}
+                      \sum_{\substack{J\subseteq I\\J\ {\rm selected}}}R_J.
+\]
+Given the field, its mean is $r^H\sum_{J\subseteq I} S_J/c(\sgn)$,
+summing at level $n$. Its conditional variance is at most $C/w_n$,
+since the variance of the sample sum from a population bounded
+by one, including zeros off $I$, is at most $m_n$, and the
+independent flips add at most $m_n$. For a finite block of weight
+$W\ge1$ average $L_n(I)$ with weights $w_n/W$. The conditional
+variance is at most $C/W$. The $L^2$ distance of the conditional
+mean from $Y(I)$ is bounded by
+\[
+        \frac{C_I}{W}\sum_n w_n 2^{-n(\phi-1)/2}
+                                \le C'_I W^{-1/2}
+\]
+by Theorem \ref{main}. For the inequality use $w_n\le 2^{n(\phi-1)}$
+up to the index where $2^{n(\phi-1)}$ first exceeds $W$,
+then bound the exponential factor by $W^{-1/2}$. Thus for $I_0$
+there is a deterministic choice attaining at most this order of
+squared risk. Take finite blocks approaching the total weight,
+or use zero for bounded weight. This proves \eqref{risk}.
+\end{proof}
+
+\section{Locality and the parameters}
+
+\begin{proof}[Proof of Corollary \ref{local}]
+For divergent total weight take successive finite blocks of weights
+at least $2^j$, $j=1,2,\ldots$. The estimates just constructed
+converge almost surely simultaneously for all dyadic $I$ by
+summability. By Fubini fix a single design for which this holds
+under the reference law with the independent flips. Translate
+the design to every integer unit interval. Each block estimate
+is additive in the target over dyadic partitions at least as
+coarse as every level it uses.
+
+For clarity, write $Q=B+ax$ for the normalized potential and
+$b\in(0,\infty]$ for the thermal height in the same units. We
+use the local transfer argument of \cite[Section 5]{one}.
+Fix $0<v<b$. On a dyadic interval of potential oscillation less
+than $v$ at most one positive $v$-slope meets the interior, since
+any two are separated by a negative one of height at least $v$.
+Restrict to paths for which exterior witnesses for the $v$-slopes
+on both sides have occurred in a fixed bounded enlargement. All
+low labels are then local, and the one possible surviving sign
+is independent and fair for any higher cutoff. Hence the conditional
+law of all increments there, with their noisy comparisons, is the
+same kernel of the potential in the enlargement for every such
+cutoff. On the enlargement the increments of $Q$ have absolutely
+continuous law relative to drift zero. Thus almost sure convergence
+transfers on these events. The witnesses occur almost surely as
+the enlargement grows by independent Brownian trials. Every bounded
+dyadic interval splits almost surely into finitely many finer
+ones of oscillation less than $v$ by continuity. Additivity of the
+estimates on sufficiently late blocks proves the assertion for
+each original interval. Countability and continuity give the local
+claim simultaneously for all open intervals.
+
+A positive overall amplitude does not enter the comparisons.
+Applying \cite[Theorem 1.1]{one} to the recovered path at amplitude
+one gives the remaining reconstructions. In physical units, if
+$P=\sigma B+\alpha x$ and the physical height is $h$, the observable
+parameters on the full line are $a=\alpha/\sigma$, $b=h/\sigma$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{one} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/scale-recovery/single-spin.pdf}{One sample of the Ising field determines its Brownian disorder}.
+\bibitem{support} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/scale-recovery/support.pdf}{A random measure on the surviving set of Brownian slopes}.
+\bibitem{signed} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/scale-recovery/signed.pdf}{The critical Ising spin field as a signed Brownian cluster series}.
+\bibitem{bits} Companion manuscript,
+\href{https://github.com/Jason1649/Math/blob/main/research/scale-recovery/bits.pdf}{How many microscopic bits determine a path?}
+\end{thebibliography}
+\end{document}
+

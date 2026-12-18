@@ -1,0 +1,1530 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\mm}{\mathfrak m}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\av}[1]{\langle #1\rangle}
+
+\DeclareMathOperator{\Tr}{Tr}
+\newcommand{\hh}{\mathcal H}
+\newcommand{\rr}{\mathcal R}
+
+\title{Phase equidistribution in a disordered quantum sweep\\
+\large The exact Kibble--Zurek coefficient at fixed time, including atomic couplings}
+\author{Research manuscript for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At a perfectly specified duration, even
+two-valued disorder suffices to make all
+the returning mode phases of a finite
+critical Ising sweep asymptotically
+independent and uniform. The conclusion
+holds conditionally on the unordered
+contents of every consecutive pair of
+sites and their Brownian approximation.
+It determines the limiting random
+measurement law and removes the scale
+regularity hypothesis in the thermodynamic
+defect coefficient. We use exchanges at
+a chosen depth above a single minimum
+of the disordered potential. A mixed
+difference cancels all the larger phase
+shifts. The remaining difference has a
+nonvanishing limit computed by moving
+the integration variable through the
+spectral resonances.
+\end{abstract}
+
+\section{The law at fixed duration}
+
+Use the free transverse-field Ising sweep
+of \texttt{ramp.tex},
+\[
+   K(s)=-\tfrac12\sum_i\big((1-s)h_i X_i+s j_i Z_i Z_{i+1}\big),
+       \qquad i\partial_s\psi=e^H K(s)\psi,\quad 0\le s\le1 ,
+\]
+omitting the last outgoing bond. Start
+in the ground state and count the walls
+at the end. Assume that the pairs
+$(h_i,j_i)$ are i.i.d.\ in a compact
+positive rectangle, with
+\[
+       W_i=\log(j_i/h_i),\qquad \E W_i=0,\qquad
+           \sigma^2=\E W_i^2>0 .
+\]
+The two entries may depend on one another.
+Put $N=H^2/\sigma^2$, $x_i=(i-1)/N$ and
+$a=H\log(s/(1-s))/\sigma^2$. Write
+\[
+      P(i+1)-P(i)=W_i+\sigma^2 a/H,\qquad
+                        P_a(x)=B(x)+ax ,
+\]
+where $B$ is a standard Brownian motion.
+Use disjoint pairs of consecutive sites,
+revealing the contents of each pair
+without their order, then using independent
+fair bits for their order. We may include
+the unused last bond in the sampling.
+A single unpaired site can be revealed
+entirely. The Brownian motion is coupled
+using the successive sums $W_i+W_{i+1}$
+on these pairs, independently of the
+order bits. Specifically we use the
+Koml\'os--Major--Tusn\'ady approximation
+of Section 3 of \texttt{kibble.tex},
+on blocks of order $N$ made of whole
+pairs. On any bounded rescaled window
+the error for $P/H$ against $P_a$, up to
+an additive constant, is $O(\log H/H)$
+with probability tending to one,
+uniformly for all orders. At the
+intermediate points one uses bounded
+increments and the Brownian modulus
+on the mesh. In particular the local
+and polylogarithmic window estimates
+of that paper still apply. Call the
+unordered data and Brownian motion
+the \emph{revealed data}.
+
+On $1+\lfloor LN\rfloor$ sites with
+fixed $L>0$ use the finite circuit of
+\texttt{links.tex}. Recall that a link
+is the path of a departing mode from
+the deletion of a unit drop of $P_a$
+to the later birth of a unit rise.
+The heights $v_j$ are the successive
+differences of the optimal total gains
+on $j$ ordered disjoint rises. At a tie
+of two levels of height $u$, continue
+on the same index when
+$u+2\sum(h_i-u)<1$, for the intervening
+slope heights $h_i$ at resolution just
+below $u$. Otherwise change index.
+The phase for a link $e$ is
+\begin{equation}\label{phase}
+  \theta_e=\alpha_{e,H}+\Lambda_{e,H},\qquad
+  \Lambda_{e,H}=e^H\int_e E_{e,H}(a)s'(a)\,\dd a,\qquad
+             s'(a)=\sigma^2 s(1-s)/H .
+\end{equation}
+Use the real sign convention, the
+actual positive one-particle energy
+and the microscopic switching dates
+of \texttt{crossings.tex} and
+\texttt{links.tex}. The angles
+$\alpha_{e,H}$ are multiples of $\pi/2$.
+Include the two short extensions into
+the frozen sides of the unit contacts.
+We choose the contact intervals,
+resonance charts and rounded anchors
+using $B$, with fixed strict margins
+as in those papers.
+
+\begin{theorem}\label{haar}
+Conditionally on the revealed data the
+link phases converge weakly to product
+Haar measure on the circles of the
+Brownian link list, in probability over
+the revealed data. More precisely every
+nonconstant Fourier coefficient tends
+to zero in mean absolute value on each
+event prescribing the number of links.
+The same holds for the complete links
+of the bounded tests of Section 3 of
+\texttt{constant.tex}, on bounded cut
+blocks. In each conclusion one may
+multiply the duration by any fixed or
+revealed multiplier $1\le z\le2$,
+replacing $\Lambda$ by $z\Lambda$.
+\end{theorem}
+
+Here and below frequencies for Fourier
+tests are indexed by ordering the links
+by departure. Weak convergence on the
+varying torus has the indicated
+fixed-dimension meaning. The block
+version allows a fixed auxiliary grid
+independent of the disorder, with the
+test and the choice of the block using
+only the Brownian motion and the grid.
+
+\begin{corollary}\label{law}
+The conditional quantum wall law on
+the finite interval, regarded as a
+random probability vector depending
+on all the couplings, has the following
+limit jointly with the Brownian path.
+Take the Brownian circuit and use
+independent uniform phases on its
+links. After averaging the order bits,
+the wall law differs in mean total
+variation from
+$\operatorname{Bin}(D_{\rm out},1/2)$
+by $o(1)$, where $D_{\rm out}$ counts
+the departing modes without return.
+For the infinite chain, averaging the
+disorder and measuring the wall density
+$\rho(\tau)$ with thermodynamic volume
+first, one has
+\begin{equation}\label{kz}
+      \lim_{\tau\to\infty}
+      \frac{(\log\tau)^2}{\sigma^2}\rho(\tau)
+       = C_{\rm K}
+       =\tfrac12\left(\tfrac12+2 I_*-\lambda_*\right),
+    \qquad I_*=\frac{\pi^2}{36}-\frac16 .
+\end{equation}
+Here $\lambda_*$ is the whole-line
+intensity of returning links in
+\texttt{constant.tex}. In particular
+$1/4<C_{\rm K}<1/12+\pi^2/36$.
+\end{corollary}
+
+We prove the phase theorem first.
+Simply approximating an energy by its
+leading exponential, even with a small
+relative error exponentially decreasing
+in $H$, would generally leave an unbounded
+error in \eqref{phase}. Our method
+approximates a high mixed difference of
+the phase instead.
+
+\section{One crossing and one variable per exchange}
+
+Fix a generic Brownian path in the
+finite interval or block and a nonzero
+integer combination
+\[
+                 \Phi=\sum_e n_e\Lambda_{e,H}.
+\]
+Keep only the links with $n_e\ne0$.
+The lowest height on all their paths is
+$v\in(0,1)$ at a unique tilt $a_*$ on
+a unique link $e_*$. Indeed the proof
+of Lemma 2.2 of \texttt{crossings.tex}
+separates all the candidate minima,
+including those of the same link.
+At this crossing the path follows the
+larger height of a decreasing drop
+and an increasing rise. Thus the lower
+energy is used on both sides. Write
+$A>0$ for the spatial length of that
+drop and $D>0$ for the length of that
+rise. Let $l$ be the location of the
+minimum of the drop, its right endpoint.
+The four extrema of the two crossing
+slopes are distinct. For some $b>0$,
+every tested height $u(a)$, including
+the small contact extensions, satisfies
+\begin{equation}\label{slope}
+                    u(a)\ge v+b|a-a_*|.
+\end{equation}
+This follows from the two nonzero
+one-sided derivatives at the minimum
+and compactness elsewhere.
+
+We will work along deterministic
+sequences of coupling lists approximating
+this path uniformly. In any crossing
+chart near a height $u$ take the
+successive extrema of a just-lower
+threshold list at its central tilt,
+rounded to fixed sites. The same
+convention applies at a simple height
+using a just-lower list there. Denote
+minima and maxima by $l_i,r_i$ and
+write, with $d_i=(1-s)h_i$,
+\begin{align}
+    G_i^2&=e^{-2P(i)},\qquad F_i^2=e^{2P(i)}/d_i^2,\nonumber\\
+    g_j^2&=\sum_{r_{j-1}<i\le r_j} G_i^2,\qquad
+    f_j^2=\sum_{l_j\le i< l_{j+1}} F_i^2 .                 \label{sums}
+\end{align}
+Use the free endpoints as in Section 3
+of \texttt{crossings.tex}. An edge between
+a neighboring minimum and maximum has
+leading absolute energy $1/(g_i f_j)$.
+All charts use fixed spatial supports
+on a small tilt interval. At the
+distinguished crossing denote the two
+leading energies by $h_-(a)$ for the
+drop and $h_+(a)$ for the rise, and
+the sum at $l$ by $g^2$. These letters
+with subscripts $-,+$ always mean edge
+energies. Use a base order for all the
+couplings. Then $h_-=h_+$ has a unique
+solution $a_c$ near $a_*$ for large $H$.
+Put
+\begin{equation}\label{L}
+     h_c=h_-(a_c),\qquad
+     L_H=e^H s'(a_c) h_c/H,\qquad
+                H^{-1}\log L_H\longrightarrow 1-v .
+\end{equation}
+Indeed $H^{-1}\partial_a\log h_-$
+and $H^{-1}\partial_a\log h_+$ converge
+respectively to $A,-D$ as $a\to a_*$
+by concentration of the weights in
+\eqref{sums}. The extrema here are
+unique. The log heights converge
+uniformly and the derivatives keep
+strict opposite signs on a small
+fixed neighborhood. This gives the
+root and \eqref{L}. If the scaled
+potential error is $O(\log H/H)$ the
+same error bound holds for $a_c-a_*$
+and for $H^{-1}\log L_H-(1-v)$,
+by the maximum term estimate in
+\eqref{sums} and the Brownian modulus
+at the mesh scale.
+
+Choose a sufficiently large fixed integer
+$k$. Put
+\[
+                 \delta=\frac{1-v}{2k}.
+\]
+Select $p>l$ with $P_{a_*}(p)-P_{a_*}(l)
+=\delta$, taking the first point with
+strictly higher values arbitrarily close
+on its right. This means the infimum of
+locations with value strictly above that
+level to the right of $l$. Every
+neighborhood of $p$ contains values on
+both sides of the level. For large $k$
+we have
+\begin{equation}\label{near}
+                          0<p-l\le\delta^{3/2}.
+\end{equation}
+The minimum at $l$ has a right
+neighborhood throughout which the
+path is no lower. On every interval
+of length $\delta^{3/2}$ there is
+a rise greater than $\delta$ for all
+sufficiently small $\delta$, by the
+proof of Lemma 2.1 of
+\texttt{crossings.tex}. Brownian paths
+have no linear pieces. This proves
+the assertions, and $p$ is in the
+interior of the support of $g^2$.
+
+Consider a fixed finite number of
+disjoint consecutive pairs with
+positions tending to $p$ and with
+the two values of $W$ separated by a
+fixed positive amount. Take the larger
+$W$ first in the base order on each.
+Changing this order alters just one
+odd weight $G_i^2$ in \eqref{sums},
+at the intermediate site $i$, and
+at most two even weights $F_j^2$. The
+change $\Delta G_i^2$ is positive. For
+the pair indexed by $r$ put
+\begin{equation}\label{xi}
+     \xi_r=\frac{\Delta G_i^2(a_c)}{g^2(a_c)}
+                     =\exp(-2\delta H+o(H)).
+\end{equation}
+Use a variable $t_r$ multiplying all
+the pair's changes by $t_r/\xi_r$,
+with the changes evaluated at the
+current tilt. Thus $t_r=0,\xi_r$
+are its two actual orders. In
+particular, at $a=a_c+w/H$ the
+odd mass increases by exactly
+\begin{equation}\label{t}
+                         t_r g^2(a_c)e^{-2w x_i}.
+\end{equation}
+Here the positions use a common local
+origin and the additive potential
+constant is independent of tilt with
+that convention.
+
+We prove the central deterministic
+assertion. Derivatives refer to a
+continuation of the phases to these
+variables, agreeing at all the vertices
+of the box of orders. Write
+$\partial_R=\prod_{r\in R}\partial_{t_r}$.
+\begin{theorem}\label{mixed}
+For all sufficiently large fixed $k$,
+for any $k$ distinct selected pairs $R$,
+uniformly on $0\le t_r\le\xi_r$ for
+all selected pairs,
+\begin{equation}\label{response}
+          L_H^{-1}\partial_R\Phi\longrightarrow n_{e_*} C_k,
+      \qquad
+      C_k=\left(\frac1{A-2k(p-l)}
+                 +\frac1{D+2k(p-l)}\right)
+             (-1)^k\prod_{j=0}^{k-1}
+                    \left(\frac{D+2k(p-l)}{2(A+D)}+j\right).
+\end{equation}
+In particular $C_k\ne0$. The sign angles
+$\alpha_{e,H}$ in \eqref{phase} can be
+taken constant on these vertices.
+\end{theorem}
+
+\section{A complex neighborhood of the spectral equations}
+
+We use finitely many fixed tilt charts
+on the selected paths. At the center
+of each the tested height is $u>0$.
+In its just-lower list every opposing
+excursion is strictly below $u$, and
+apart from the one or two critical
+edges all heights are strictly above
+$u$. Choose a margin $c>0$ so the two
+gaps are at least $20c$. The gaps
+include the rise bound on the free
+outer remainders. Choose one attaining
+location for each extremum. At simple
+levels we allow a choice among ties
+of locations. At a crossing the extrema
+are unique. For tilts close to the
+center keep the same rounded anchors.
+Shrink the chart so the strict gaps
+still exceed $15c$, and every one of
+the log weights divided by $H$ changes
+by less than $c/10$ from its value
+at the central tilt. These assertions
+use the fixed supports and the uniform
+potential convergence. Here and below
+a critical log edge energy has negative
+scaled logarithm within $c$ of $u$.
+The charts may first be chosen at all
+crossings with their two critical
+log-energy derivatives separated as
+in Section 3 of \texttt{crossings.tex}.
+Away from those open neighborhoods
+use compactness for the simple levels.
+This fixes finitely many positive
+margins before choosing $k$. In
+particular $\delta$ can be taken
+smaller than a hundredth of all these
+margins. We use the same charts for
+all larger $k$.
+
+Take
+\[
+       d=p-l,\qquad d_0=3\delta^{3/2}.
+\]
+All estimates in a chart apply to its
+subintervals as well. For a real
+subinterval $J$ use the polydisc
+\begin{equation}\label{disc}
+            |t_r|\le \eta\exp(-2d_0 H
+                         \sup_{a\in J}|a-a_c|).
+\end{equation}
+We also use complex tilt neighborhoods
+$|a-a'|\le \eta'/H$ of $a'\in J$.
+The positive constants $\eta,\eta'$
+are sufficiently small, and can depend
+on the fixed number of pairs. They do
+not depend on $J,H$. We now verify
+three uniform properties on such
+domains.
+
+\subsection{Mass sums}
+
+The sums in \eqref{sums} differ by
+arbitrarily small relative amounts
+from their base values at $a'$, and
+the change of any $f_j^2$ due to $t$
+alone is exponentially small in relative
+size. We give details because the
+individual mass multipliers in this
+disc can be exponentially large.
+
+At every chart center $l$ cannot
+be a local maximum at that tilt.
+Indeed it is a local minimum at $a_*$
+and opposite types at distinct tilts
+are impossible at the same interior
+point by comparing the two linear
+bounds on either side. At equal tilt
+the assertion follows from absence of
+linear pieces. Thus $l$ is separated
+from all the chosen maxima. Every
+even-weight support whose closure
+contains $l$ has a strictly greater
+maximum value than $P_a(l)$ there.
+At the boundary of a support use
+the positive rise or drop adjacent
+to that minimum. This gives a uniform
+strict margin on the finitely many
+charts after shrinking around their
+centers as necessary, with such
+shrinking understood before taking
+the finite cover. Consequently, for
+large $k$ the affected even weights
+are exponentially negligible in
+their own sums even after multiplication
+by $\exp(2\delta H+o(H))$. This is the
+largest relative amplification, since
+each original pair changes its even
+weights by bounded factors and
+\eqref{xi} holds. The concentration
+estimate uses the actual maximum on
+the rounded support and convergence
+of the potentials.
+
+On an outer remainder a parity can
+have no support covering the selected
+sites. Its sums are then unchanged.
+When present, the odd-weight support
+containing those sites contains a fixed
+neighborhood of $l$ in every chart.
+Use the part $|x-l|\le\delta^{3/2}$
+of that support. Its base sum at $a_c$
+is at least $g^2(a_c)/2$ for large
+$H$, by concentration at the unique
+minimum in the distinguished chart.
+Consequently the absolute ratio of
+\eqref{t} to the base sum at $a'$ is
+at most
+\[
+          C |t_r|\exp(2H|a'-a_c|d_0).
+\]
+Here $x_i\to p$, \eqref{near} holds
+and a bounded factor allows the complex
+tilt. This proves the required smallness
+by \eqref{disc}. The untilted
+comparison between the complex and
+real arguments of each unperturbed
+sum uses $\exp(O(\eta'))$ in modulus
+and $O(\eta')$ in argument term by
+term. All needed square roots are
+therefore defined by continuation
+from positive real sums. In particular
+all leading edge energies stay within
+arbitrarily small relative distance
+of their original positive values
+at $a'$.
+
+\subsection{Elimination with large individual masses}
+
+In spatial order the base one-particle
+matrix $\hh_0$ has successive off-diagonal
+entries $d_i,-s j_i$. Multiplying on
+both sides by the diagonal with entries
+$G_i,F_i$ gives the constant tridiagonal
+matrix with consecutive edges $1,-1$.
+Thus the secular equation in these
+coordinates uses the diagonal masses
+$G_i^2,F_i^2$. In the base physical
+coordinates it is
+\begin{equation}\label{weighted}
+                 \det(\hh_0-x\Omega)=0 ,
+\end{equation}
+where $\Omega$ is the diagonal of the
+modified masses divided by their base
+values. No square roots of modified
+individual masses are needed. At the
+actual orders this is exactly the
+physical equation for energy $x$.
+Throughout \eqref{disc} we have
+$\|\Omega\|\le\exp(2\delta H+o(H))$.
+
+Use the anchors of the chart and
+eliminate the remaining sites. Denote
+the unweighted base blocks, with
+anchors first, by
+$\left(\begin{smallmatrix}A_0&C\\ C^T&R\end{smallmatrix}\right)$.
+For
+\[
+                  e^{-(u+3c)H}\le |x|\le e^{-(u-3c)H}
+\]
+the internal inverses exist. Indeed
+$\|R^{-1}\|\le e^{(u-12c)H}$ by the
+alternating matching inverse estimate
+of \texttt{crossings.tex}, Section 3.
+Its proof uses products of ratios on
+the internal paths, so works in this
+complex tilt neighborhood as well.
+The base zero-energy extension
+$\mathcal U(0)=\binom{I}{-R^{-1}C^T}$
+has disjoint columns on each parity
+with weights equal to the base $G$
+or $F$ divided by the corresponding
+anchor value on the supports in
+\eqref{sums}. In particular
+$\|\mathcal U(0)\|\le e^{cH}$ by
+extremality at the center and the small
+chart variation.
+
+Let $M$ be the diagonal of base anchor
+values divided by the square roots
+of the corresponding modified sums in
+\eqref{sums}. Then $\|M\|=O(1)$ and
+\[
+                  M\mathcal U(0)^T\Omega\mathcal U(0)M=I .
+\]
+These are algebraic transposes. The
+first assertion follows because each
+base anchor value occurs in its own
+unperturbed sum. Write $S(x)$ for the
+Schur complement in \eqref{weighted}.
+We obtain the path matrix
+\begin{equation}\label{path}
+   M S(x) M:\qquad
+        -x(1+O(e^{-cH})),\qquad
+        \frac{\pm1}{g_i f_j}(1+O(e^{-cH}))
+\end{equation}
+on the diagonal and neighboring edges
+respectively, with the modified sums.
+The signs are positive on rises,
+negative on drops. In fact the extension
+$\mathcal U(x)$ uses
+$(R-x\Omega_R)^{-1}$ and differs from
+$\mathcal U(0)$ by at most
+$2|x|\|R^{-1}\|\|\Omega\|\|\mathcal U(0)\|$
+by the geometric series. Consequently
+the integrated identity
+$\partial_x S=-\mathcal U(x)^T\Omega\mathcal U(x)$
+gives the diagonal assertion, using
+the estimates also between zero and
+$x$. Each off-diagonal entry at zero
+is the reciprocal product in
+\eqref{path} with its sign by the
+zero-energy recurrence. Its relative
+change is the determinant ratio
+$\det R_j/\det(R_j-x\Omega_{R_j})$
+on the internal path, by the endpoint
+cofactor. This is $1+O(e^{-cH})$ by
+the same norm bounds and polynomial
+dimension. Thus every error in
+\eqref{path} is analytic and exponentially
+small on the stated domain. We may
+use its log-energy derivative on a
+slightly smaller annulus by Cauchy's
+estimate.
+
+\subsection{Isolated levels and the two roots}
+
+At a simple height the critical edges
+are one edge or two adjacent edges.
+Keeping just these and the diagonal
+$-xI$ gives a single simple root on
+the positive side, equal to the
+absolute energy $h$ of one edge or
+$\sqrt{h_1^2+h_2^2}$ for two. Here
+absolute energies at complex parameters
+mean the continuations with the
+fixed signs removed. These roots
+remain in a small sector about the
+positive axis. On a small fixed
+relative circle around that root
+the inverse of the leading matrix
+is $O(1/|x|)$ by the one-edge or
+three-site formula. All omitted terms
+are exponentially smaller than $|x|$
+there. Hence by continuation, or the
+argument principle, exactly one root
+persists, analytic in the mass variables.
+At real orders it is the required
+ordered energy by the log height
+comparison in Section 1 of
+\texttt{crossings.tex}. Its modulus
+is bounded by a constant times the
+base energy at the real tilt.
+
+At a crossing retain the two inner
+coordinates of the two critical edges
+as in Section 3 of that paper. On
+the same annulus the other coordinates
+after deleting these two have only
+weak edges. Their inverse is given
+by the geometric series around $-x I$.
+The resulting equation is
+\begin{align}
+           D_1(x)D_2(x)&=\kappa(x)^2, \nonumber\\
+           D_j(x)&=x(1+O(e^{-cH}))
+                        -h_j^2 x^{-1}(1+O(e^{-cH})),\nonumber\\
+           \kappa(x)&=\pm x^{1-m}\prod_{\nu=1}^m b_\nu
+                                      (1+O(e^{-cH})),             \label{pair}
+\end{align}
+where the $h_j$ are the two absolute
+critical edge energies and $b_\nu$
+the $m\ge1$ absolute intervening
+edge energies. Indeed the critical
+bond on each outside connects to
+a diagonal inverse entry
+$-x^{-1}(1+O(e^{-cH}))$, the other
+self-energy uses two weak bonds and
+the off-diagonal again uses the
+endpoint cofactor. In particular
+$|\kappa(x)/x|$ is exponentially small.
+Each $D_j$ has an analytic simple
+root $\zeta_j=h_j(1+O(e^{-cH}))$
+near its positive branch. For real
+orders the date $\zeta_1=\zeta_2$
+is precisely the microscopic date used
+in \eqref{phase} when the indices
+switch.
+
+Whenever the two real base edge energies
+have log ratio bounded away from zero
+by a fixed positive amount, choose the
+disc constants small in comparison.
+The roots of \eqref{pair} are then
+analytic separately near the two
+positive $\zeta_j$, with the same
+constant multiplier bounds as in the
+simple case for the respective ordered
+energies. One can use disjoint small
+relative circles, comparing the product
+of the $D_j$ to $\kappa^2$ on each.
+We only need extra work where the
+energies are close.
+
+
+\section{Integrating through an avoided crossing}
+
+Consider any of the crossing charts.
+Let $a_b$ solve equality of the two
+base critical edge energies, let $h_b$
+denote this common energy, and use
+$w=H(a-a_b)$. Transversality and
+concentration at the unique endpoints
+give this solution just as in
+\eqref{L}. In this section $W$ is a
+fixed large number independent of $H$.
+Use $J=[a_b-W/H,a_b+W/H]$ in
+\eqref{disc}. We claim that either
+routed integral
+\begin{equation}\label{int}
+        \int_{-W}^W \frac{x}{h_b}
+              \frac{s'(a_b+w/H)}{s'(a_b)}\,\dd w
+\end{equation}
+has a holomorphic continuation to the
+polydisc, bounded there independently
+of $H$, allowing the constants in the
+disc to depend on $W$. A routed integral
+uses one ordered root, changing order
+at $\zeta_1=\zeta_2$ if required.
+
+At $t=0$, in a fixed narrow complex
+strip about $[-W,W]$, the scaled edge
+energies $h_j/h_b$ tend to the two
+exponentials with slopes equal to the
+negatives of the signed spatial lengths.
+This follows directly from \eqref{sums}.
+For example, after normalization at
+$w=0$ the odd sums use averages of
+$e^{-2wx_i}$ over weights concentrating
+at a single location. Even sums use
+$e^{2wx_i}$ and a factor from $d_i$
+tending uniformly to one. The same
+limits hold for $\zeta_j/h_b$ by
+\eqref{pair}. Thus after naming the
+two edges appropriately
+\[
+                 r=\log(\zeta_1/\zeta_2)
+\]
+has $w$ derivative tending to a positive
+constant and $r(0)\to0$ at $t=0$.
+Use the branch real for the positive
+roots. Throughout the mass disc the
+changes in these functions and their
+$w$ derivatives are arbitrarily small
+on a narrower strip, by Section 3
+and Cauchy's estimate. Here the complex
+tilt width $\eta'/H$ can be fixed first
+and the mass constant $\eta$ decreased
+afterwards. For the derivative comparison,
+compare to the base functions at the
+same complex $w$, using the small
+relative changes of the modified sums
+and the exponentially small root errors.
+
+Take a small $r_0>0$. For every real
+$|r|\le r_0$ we can therefore solve for
+$w=w(r,t)$ holomorphically in $t$ with
+bounded $r$ derivative, and with
+$w(r,t)-w(r,0)$ as small as desired.
+This follows by the implicit function
+theorem uniformly, or by comparing
+to the limiting linear map on fixed
+small circles. In this parameterization
+$\zeta_1=e^r\zeta_2$ exactly.
+
+We verify that both roots can be
+integrated using real $r$ on this
+central segment. With $y=x/\zeta_2$
+factor
+\[
+              D_j(x)=(x-\zeta_j) d_j^*(y).
+\]
+Near $y=1$ the factors are
+$1+\zeta_j/x+O(e^{-cH})$, by
+\eqref{pair} and division at a simple
+zero, using the derivative estimate
+on slightly smaller domains. The
+equation is
+\begin{equation}\label{central}
+   (y-e^r)(y-1)=K(y,t)^2,\qquad
+      K(y,t)=\frac{\kappa(y\zeta_2)}
+                {\zeta_2\sqrt{d_1^*(y)d_2^*(y)}} .
+\end{equation}
+Write $K_0=K(1,0)$ at this same $r$.
+It is real, nonzero and exponentially
+small. Uniformly near $y=1$ the ratio
+$K(y,t)/K_0$ differs from one by
+$O(|y-1|)$ plus an arbitrarily small
+constant. To see this use the product
+in \eqref{pair}. Each factor changes
+by an arbitrarily small relative amount
+by the mass bounds and the small change
+in $w$. The latter affects each base
+sum by a small relative amount since
+the scaled positions are bounded.
+The number of intervening factors is
+fixed. This is where the relative
+bound even on the smallest coupling
+is used.
+
+The two real roots obtained on
+replacing $K$ by $K_0$ have separation
+$g=\sqrt{(e^r-1)^2+4K_0^2}$. On the
+circles about them of radius $g/5$
+the absolute value of the corresponding
+quadratic is at least $4g^2/25$.
+There $|y-1|\le 2g$, so choosing $r_0$
+and then the disc constant sufficiently
+small gives
+$|K(y,t)^2-K_0^2|<4g^2/25$.
+There is one simple analytic root
+in each circle, uniformly bounded.
+For real mass variables these roots
+are real by conjugation and ordered
+as their centers. There is no cost
+inverse in the smallest gap in this
+continuation.
+
+Integrate using real $r$, with Jacobian
+$\partial_r w$, switching roots at
+$r=0$ if prescribed. Connect the
+endpoints $w(\pm r_0,t)$ to $\pm W$
+by straight segments. The branches on
+these segments are separated, by the
+base log ratio and the small relative
+changes, and the circle argument at
+the end of Section 3 applies. They
+match the corresponding central branches
+by continuity from $t=0$. The resulting
+integral is holomorphic and bounded,
+since the parameter intervals, Jacobians
+and normalized energies are bounded.
+At real orders it is \eqref{int},
+including the exact switching date.
+This proves the claim.
+
+\subsection{All parts outside the distinguished crossing}
+
+Choose $k$ large enough that $2kd_0$
+is smaller than $b/10$ in \eqref{slope}
+and smaller than $\min(A,D)/10$.
+Also require $d_0\sup|a-a_c|<\delta/2$
+over the entire tilt range for large
+$H$. These choices are possible by
+\eqref{near}. Every box of actual
+orders then lies in half of
+\eqref{disc} for sufficiently large
+$H$. By the multivariable Cauchy
+estimate a mixed derivative of order
+$k$ costs at most a fixed constant
+times
+\begin{equation}\label{cost}
+             \exp(2kd_0 H\sup_{a\in J}|a-a_c|)
+\end{equation}
+relative to the analytic bound. We
+can apply this with $J$ a point at
+simple roots, or with the full interval
+of \eqref{int} at each crossing.
+Outside $|w|\le W$ in any crossing
+chart the two base log energies are
+uniformly separated, by the strict
+derivative of their difference in $w$.
+
+Remove a small fixed neighborhood
+of the distinguished minimum on its
+own path. On all remaining pieces
+the difference $u(a)-v$ has a fixed
+positive lower bound. The simple and
+separated root estimates bound the
+integrands in \eqref{phase} by
+$\exp((1-u(a))H+o(H))$ on their discs.
+The central crossing pieces have the
+same bound for the integral, using
+$u$ at the limiting crossing and the
+bounded normalized integral
+\eqref{int}. For the simple pieces
+the base estimate is uniform by the
+ordered log energy convergence.
+For separated roots in a crossing
+chart use the corresponding base
+branch outside its central interval.
+Here the switch dates differ from
+the limiting crossing tilt by $o(1)$,
+which does not affect the uniform
+log estimate since the heights agree
+there. Thus \eqref{slope}, \eqref{L}
+and \eqref{cost} give exponentially
+small mixed derivatives after division
+by $L_H$ on all these pieces.
+
+It remains to estimate the tails in
+the distinguished chart, taking $a_b=a_c$.
+In a sufficiently small fixed chart
+the base log derivatives with respect
+to $w$ of the two leading energies
+are respectively at least $A/2$ and
+at most $-D/2$. This follows by
+concentration in small neighborhoods
+of the unique extrema at $a_*$.
+For $|w|\ge W$ the lower energy is
+therefore bounded by
+$C h_c e^{-\min(A,D)|w|/2}$ on the
+pointwise discs, by the separated
+root estimate. The constants for
+these pointwise discs can be chosen
+independently of $W$ above a fixed
+lower bound. Using \eqref{cost} the
+contribution to the mixed derivative
+divided by $L_H$ is at most
+\begin{equation}\label{tail}
+            C\int_{|w|\ge W}
+                  e^{-(\min(A,D)/2-2kd_0)|w|}\,\dd w .
+\end{equation}
+This tends to zero with $W$. All the
+integrations of analytic functions
+here give a common continuation near
+the box of orders by using the fixed
+endpoints of the chosen pieces.
+
+\subsection{The surviving mixed derivative}
+
+In the distinguished central interval
+$|w|\le W$ the disc has fixed positive
+radius, possibly depending on $W$.
+By \eqref{t} and concentration at $l$
+the ratio of the modified odd sum at
+$l$ to its base value tends to
+\[
+                   1+T e^{-2d w},\qquad T=\sum_r t_r .
+\]
+No other odd sum changes and the even
+changes are relatively exponentially
+small. At real $t$ sufficiently close
+to zero the scaled energies in
+\eqref{pair} therefore have lower
+root tending to
+\[
+     \min\left(e^{Aw}(1+T e^{-2dw})^{-1/2},\
+                                 e^{-Dw}\right).
+\]
+Indeed both critical energies have
+these limits before ordering, and the
+coupling divided by $h_c$ tends to zero.
+This also follows at a coincidence by
+\eqref{central}. The order-preserving
+rule at this minimum uses the lower
+root throughout. Hence \eqref{int}
+converges on the real polydisc near
+zero to the integral of this minimum.
+The convergence holds with all
+derivatives on a smaller neighborhood,
+by the uniform holomorphic bound,
+normal families and uniqueness on
+a real open box. The physical box
+shrinks to zero. The normalization
+of \eqref{int} is exactly the division
+in \eqref{L}.
+
+We compute the $k$th derivative in
+$T$ at zero of the limiting integral.
+For finite $W$ it equals
+\begin{equation}\label{differentiate}
+ \left.\partial_f^k\right|_{f=1}
+       \int_{-W}^W e^{-2kd w}
+                     \min(e^{Aw} f^{-1/2},e^{-Dw})\,\dd w .
+\end{equation}
+This identity includes the motion of
+the equality point. To justify it,
+replace the minimum near the crossing
+by
+\[
+      e^{-Dw} m_\epsilon((A+D)w-\tfrac12\log f)
+\]
+where $m_\epsilon$ is a smooth convolution
+of $m(y)=\min(e^y,1)$ with an approximate
+identity supported on $[-\epsilon,\epsilon]$.
+For the smooth expression substitution
+$f=1+T e^{-2dw}$ and differentiation
+give the factor $e^{-2kd w}$ exactly.
+For either parameterization all
+derivatives of the integrated expression
+converge to the derivatives of the
+integral for the true minimum. Indeed
+localize by a smooth cutoff equal to
+one near the crossing and change
+integration variable there to the
+argument of $m$, whose $w$ derivative
+is bounded away from zero for parameters
+near their base values. Parameter
+derivatives now fall on the smooth
+weight and Jacobian on a fixed compact
+set. Away from the crossing the
+convergence is smooth directly.
+
+Put $A'=A-2kd$ and $D'=D+2kd$, both
+positive. With infinite limits the
+integral in \eqref{differentiate} is
+\[
+     \int_{\R}\min(e^{A'w}f^{-1/2},e^{-D'w})\,\dd w
+       =\left(\frac1{A'}+\frac1{D'}\right)
+                            f^{-D'/(2(A'+D'))}.
+\]
+The tails and their derivatives converge
+uniformly for $f$ near one by the
+fixed ordering there. Thus its $k$th
+derivative gives exactly $C_k$.
+Together with \eqref{tail} this proves
+the asserted mixed derivative in
+Theorem \ref{mixed}.
+
+Finally, choose a continuous real
+eigenvector gauge for positive energies,
+for example by positive first component
+in spatial order, which never vanishes
+by the irreducible recurrence. The
+alignments at the switches and contacts
+use real overlaps tending to unit
+modulus and fixed factors of $i$ as in
+Section 2 of \texttt{links.tex}.
+Their signs cannot change while exchanging
+the pairs. Indeed interpolate in the
+logs of the two coupling tuples in
+each pair, keeping the total $W$
+fixed. The coefficient bounds and
+uniform potential convergence hold
+throughout this connected interpolation.
+The resonance solutions, the lifted
+states at a switch in Section 3 of
+\texttt{crossings.tex} and the raw
+contact vectors all vary continuously.
+The comparisons giving nonzero overlaps
+hold uniformly by the same deterministic
+limits along every sequence of such
+interpolations. One may fix the small
+switch radii from the limiting data
+as in Section 4 of that paper. Thus
+the constant angles have the required
+common choice, completing Theorem
+\ref{mixed}.
+
+
+\section{Enough pairs at a microscopic target}
+
+All estimates in this section are on
+bounded rescaled windows. The window
+can be a larger deterministic one
+containing the interval or cut block.
+Use a local origin for positions and
+start the lattice potential at zero
+at a pair boundary, shifting Brownian
+values correspondingly. The uniform
+error $O(\log H/H)$ of Section 1
+allows shifts of the origin by a
+bounded number of lattice steps.
+
+\begin{lemma}\label{passes}
+Almost surely at the tilt $a_*$ of
+the distinguished crossing, in every
+sufficiently small open neighborhood
+of $p$, the path $P_{a_*}$ makes at
+least $(\log H)^3$ disjoint upward
+passages across the band of half-width
+$(\log H)^2/H$ about $P_{a_*}(p)$,
+for all sufficiently large $H$.
+\end{lemma}
+
+\begin{proof}
+First fix the tilt. We prove the
+assertion for every level interior
+to the range on any rational subinterval.
+By absolute continuity on a bounded
+interval we may use ordinary Brownian
+motion starting at zero at the left
+endpoint, translating levels by that
+starting value.
+
+We give the local time argument to
+specify the required uniformity. Almost
+surely the continuous local time at
+the right endpoint is strictly positive
+on the interior of the range. For
+example, stop on reaching each positive
+rational $r$ and use the first
+Ray--Knight theorem. The profile of
+local times at $r-y$, $0\le y\le r$,
+is a squared Bessel process of dimension
+two from zero and is strictly positive
+for every $y>0$. Use also the reflected
+path and monotonicity in time. This
+proves the assertion simultaneously
+for the whole interior.
+
+Use dyadic mesh $h\downarrow0$ and
+the successive times at which the
+path moves distance $h$ from its
+previous sampled value. The number
+of steps started before the right
+endpoint is eventually at most $h^{-4}$
+almost surely. Indeed the waiting
+times divided by $h^2$ are i.i.d.\
+positive variables of fixed law,
+so the lower-tail bound for their
+sum is summable by exponential Markov.
+During a step the only grid vertex
+accumulating local time is its starting
+point. The increment there has an
+exponential tail on scale $h$, including
+the complete step straddling the end.
+This follows from scaling and the strong
+Markov property at inverse local times
+at zero before first exit from $[-1,1]$.
+In detail the local time up to exit
+is finite almost surely, so its chance
+to exceed some fixed amount is below
+one. Survival through successive equal
+increments of local time then has
+geometrically decreasing probability.
+Thus all the first $h^{-4}$ contributions
+are at most $C h\log(1/h)$ eventually,
+by a union bound. Every vertex in a
+compact subinterval of the interior
+of the range has at least
+$c/(h\log(1/h))$ visits by the right
+endpoint, with a path-dependent $c>0$.
+
+At any vertex take trials on visits
+there, skipping the next five steps
+after starting a trial before taking
+the next one. Test whether all five
+steps go upwards. On the unlimited time
+extension these trials are independent
+with success probability $2^{-5}$,
+by recurrence and the strong Markov
+property. For the first $\lfloor
+h^{-1/2}\rfloor$ trials at each vertex
+of index $|j|\le h^{-2}$ a fixed positive
+fraction succeed eventually almost
+surely, by the exponential binomial
+bound and a union bound. At the
+vertices of the compact subinterval
+these trials fit before the right
+endpoint by the visit bound. For
+each interior level use the vertex
+two steps below the grid point just
+below the level. The successful trials
+cross its band of half-width $h$.
+Choose dyadic $h$ between
+$(\log H)^2/H$ and twice that value.
+This proves the fixed-tilt assertion
+for all interior levels, using a
+countable exhaustion by compact
+subintervals.
+
+We justify passage to the random
+crossing tilt. Choose disjoint rational
+neighborhoods of its four extrema,
+writing the crossing equation with
+the corresponding interval extrema.
+The difference of the two absolute
+heights is a strictly monotone Lipschitz
+function of tilt, since the orientations
+are opposite and the neighborhoods
+ordered. Choose a Cameron--Martin
+bump equal to one near one of the
+other three extrema, constant over its
+whole testing interval and zero on
+the remaining intervals. Take the
+passage test inside the neighborhood
+of $l$, which contains $p$ for all
+large $k$. For almost every Brownian
+sample the fixed-tilt property holds
+for almost every tilt by Fubini.
+Adding a scalar multiple of the bump
+preserves that property on the test
+interval and translates the crossing
+equation by that scalar up to sign.
+The bad tilt set has null image under
+the Lipschitz difference of heights.
+Consequently for almost every scalar
+shift the property holds at any
+solution of the shifted equation.
+Equivalence under the shifts, Fubini
+and countably many rational choices
+give the property at the actual
+crossing. There is no restriction on
+the level within the interior of
+the range. By the choice of $p$
+every neighborhood contains such a
+rational testing interval with level
+$P_{a_*}(p)$. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{choose}
+Fix $k$ as in Theorem \ref{mixed},
+a positive integer $m$ and $T>0$.
+Using only the revealed data, we can
+choose $km$ disjoint pairs as in
+Section 2 with
+\begin{equation}\label{factor}
+       \xi_r=L_H^{-1/k}\frac{T^{1/k}}{\sqrt m}\,b_r,
+                     \qquad 0<c_1\le b_r\le c_2<\infty .
+\end{equation}
+The bounds can depend on the limiting
+path, $k$ and the coupling law, and
+are independent of $T,m$. They hold
+for every order on the other pairs,
+using that order for the base data
+of \eqref{L} and \eqref{xi}. The
+assertions hold along any sequence
+with the same generic Brownian path,
+the approximation of Section 1 and
+the high probability pair test below.
+\end{lemma}
+
+\begin{proof}
+Call a pair good if its two $W$ values
+differ by at least $\chi$, choosing
+$\chi>0$ so this has positive probability
+by nondegeneracy. At a good pair
+starting at site $j$, the positive
+change at $i=j+1$ is
+\[
+     \Delta G_i^2(a)=e^{-2P(j)-2\sigma^2 a/H}
+             (e^{-2W_{\rm small}}-e^{-2W_{\rm large}}).
+\]
+The factor in parentheses is bounded
+above and away from zero uniformly.
+The starting potential uses only
+earlier pair sums.
+
+Here is a test on the unordered pairs
+which holds with probability tending
+to one. Uniformly in bounded tilts
+$a$, target heights $\lambda$ in
+unscaled units with $|\lambda|\le H^3$,
+and contiguous windows of pairs,
+whenever there are at least
+$(\log H)^2$ pair starts with
+$|P(j)-\lambda|\le C_0$, there
+are at least $c(\log H)^2$ good
+starts with $|P(j)-\lambda|\le C_0+2$.
+Use a fixed $C_0$ larger than the
+maximum change of the potential
+in a pair at these tilts. To prove
+the assertion use meshes of spacing
+$H^{-3}$ for both parameters and
+test the band $C_0+1$ there. For each
+mesh choice and starting index,
+eligibility of a pair is determined
+before seeing that pair. Its good
+indicator at an eligible step has
+the original Bernoulli law independently
+of the past. The probability that
+at least $\lfloor(\log H)^2\rfloor$
+tests occur but fewer than a fixed
+positive fraction of the first such
+number succeed is exponentially
+small in $(\log H)^2$. One may
+continue with independent trials
+after the window ends. A polynomial
+union bound proves the test, since
+the mesh change of $P(j)$ is $o(1)$.
+It suffices to use all fixed integer
+bounds on tilt successively. This
+test is unconditional on the Brownian
+coupling.
+
+Use a pilot order given by sorting
+each pair with larger $W$ first.
+Denote the resulting quantities by
+a superscript $0$, and set
+\[
+       \lambda=-\tfrac12\log\left(
+          (g^0(a_c^0))^2(L_H^0)^{-1/k}
+                                 T^{1/k}/\sqrt m\right).
+\]
+We seek starts within $C_0+2$ of
+this target at $a_c^0$. In scaled
+units $\lambda/H=P_{a_*}(l)+\delta
++O(\log H/H)$ by \eqref{L} and the
+maximum term bound in \eqref{sums}.
+The reference potential here has
+the common local normalization.
+Also $a_c^0-a_*=O(\log H/H)$.
+By Lemma \ref{passes} and the uniform
+approximation, every fixed neighborhood
+of $p$ therefore contains at least
+$(\log H)^2$ eligible starts even
+for the narrower band $C_0$.
+Indeed the passages exceed all these
+approximation errors, and consecutive
+pair starts change the value by at
+most $C_0$. Brownian mesh oscillations
+on the same scale are smaller than
+the passage margins. Distinct passages
+give distinct hits, using the endpoint
+margins. The uniform test gives enough
+good pairs. Choose the closest $km$
+to $p$ among the good starts meeting
+the wider band. They converge to $p$,
+and the explicit change formula gives
+\eqref{factor} at the pilot order.
+
+Changing the other orders changes
+every potential value by at most a
+fixed constant, hence every sum in
+\eqref{sums} by bounded factors in
+either direction. This changes $a_c$
+by $O(1/H)$ by the lower bound of
+order $H$ on the derivative of the
+base log ratio near the distinguished
+crossing. On a bounded spatial window
+this additional tilt change costs
+bounded factors again in all weights,
+and in $L_H$ and $\xi_r$. These
+constants are independent of $T,m$.
+This proves \eqref{factor} for all
+the required orders.
+\end{proof}
+
+
+\section{A mixed difference on the order bits}
+
+We now prove Theorem \ref{haar}.
+Fix a nonconstant Fourier test,
+a generic Brownian path and the
+corresponding choice of $k$.
+Take $km$ selected pairs from Lemma
+\ref{choose} and divide them into $k$
+groups of $m$ each. Condition further
+on all the other order bits. Index the
+remaining independent bits by
+$\epsilon_{ji}\in\{0,1\}$ for
+$1\le j\le k$ and $1\le i\le m$.
+Use independent copies $\epsilon'_{ji}$
+and write $\Delta_j$ for value at
+the first choice of group $j$ minus
+value at the second, keeping all other
+groups fixed.
+
+For any real function $F$ on the
+remaining bits, repeated Cauchy--Schwarz
+gives
+\begin{equation}\label{box}
+   \left|\E_{\epsilon} e^{i F}\right|^{2^k}
+       \le \E_{\epsilon,\epsilon'}
+                  \exp(i\Delta_1\cdots\Delta_k F).
+\end{equation}
+Indeed, square and use Cauchy--Schwarz
+over all groups except the first,
+creating a second independent first
+group. Square again over all variables
+except the second group, continuing
+until every group has been doubled.
+The right side is real and nonnegative.
+
+Take $F$ to be the integer combination
+of the phases, with duration multiplier
+$z$. The constants disappear by Theorem
+\ref{mixed}. Integrating successively
+on the $k$ straight segments joining
+the two choices in each group gives
+\[
+     \Delta_1\cdots\Delta_k F
+       =z\,n_{e_*} C_k T\prod_{j=1}^k S_j+o(1),\qquad
+     S_j=\frac1{\sqrt m}\sum_{i=1}^m
+                       b_{ji}(\epsilon_{ji}-\epsilon'_{ji}).
+\]
+In fact differentiation on a segment
+gives the sum of the corresponding
+partial derivatives multiplied by
+$\xi_{ji}(\epsilon_{ji}-\epsilon'_{ji})$.
+Use \eqref{response} and \eqref{factor}
+in the expanded product. The error
+tends to zero for fixed $m,T$ uniformly
+in the bits, including all choices
+conditioned on above. Uniformity
+follows because every sequence of
+such choices satisfies the same
+deterministic convergence hypotheses.
+
+The $S_j$ are independent centered
+sums. Their variances are between
+$c_1^2/2$ and $c_2^2/2$. As $m\to\infty$
+their joint law approaches that of
+independent normals with these
+respective variances, uniformly over
+the weights in \eqref{factor}, for
+bounded continuous tests of their
+product at fixed $T$. Indeed on
+any sequence pass to a subsequence
+where the variances and multiplier
+converge and apply the triangular
+array central limit theorem using
+the uniform $O(m^{-1/2})$ bound.
+For the normal product the absolute
+characteristic function at this
+frequency tends uniformly to zero
+as $T\to\infty$. Condition on all but
+one of the independent standard
+normals after factoring out the
+standard deviations. The remaining
+normal transform is
+$\exp(-t^2 Z^2/2)$ with $|t|$
+bounded below by a positive multiple
+of $T$ and $Z$ a product of finitely
+many standard normals, nonzero almost
+surely. Use $Z=1$ for $k=1$.
+
+Consequently in \eqref{box} one may
+first take the upper limit as
+$H\to\infty$, then take $m\to\infty$
+and finally $T\to\infty$. The bound
+is zero. The full conditional Fourier
+coefficient given the revealed data
+is bounded by the supremum over the
+additional conditioning used in
+\eqref{box}. It obeys the same limit.
+This argument does not assert a
+uniform rate in $k$.
+
+For the mean absolute convergence,
+from any sequence of $H$ one can
+take a subsequence and use a common
+Brownian path on the bounded window
+for all the revealed data, by their
+conditional laws given that path.
+The approximation errors of Section 1
+and the failures of the pair test
+in Lemma \ref{choose} may be taken
+summable, using successive fixed
+integer bounds for the tilts. Thus
+almost surely the preceding pathwise
+argument applies, including the
+choice of $k$ depending on the path.
+Bounded convergence and the subsequence
+criterion prove the asserted mean
+limit. The same reasoning applies to
+the block tests after fixing the grid
+and using the Brownian path before
+any selection of blocks. On a bounded
+window only finitely many grid intervals
+need be considered. Rounding shifts
+of at most a bounded number of sites
+do not affect the uniform approximation
+or the pair test, and no selected
+pair is near a cut endpoint. For
+translated grid windows the estimates
+hold uniformly in the translation,
+by using coordinates relative to the
+grid root and the same argument along
+any sequence of translations. This
+completes Theorem \ref{haar}.
+
+\subsection{Measurement laws and thermodynamic density}
+
+We prove Corollary \ref{law}. In
+finite volume the norm comparisons
+in Theorem 1.1 of \texttt{links.tex}
+hold in mean for this coupling since
+the deterministic approximations hold
+along every uniformly convergent
+sequence at a generic Brownian path.
+In the limiting circuit, which uses the
+Brownian combinatorial choices, each
+joint probability is a trigonometric
+polynomial of the link phases. First
+truncate the number of events at a
+fixed large constant. There are then
+only finitely many such polynomials.
+Theorem \ref{haar} thus gives the
+claimed convergence of random probability
+vectors by continuity, with any bounded
+measurable Brownian test. For the
+averaged law, on the same truncation
+all individual probabilities converge
+in mean after averaging the order bits,
+by the Fourier coefficient bounds.
+The average over independent uniform
+angles is the binomial law by the
+parity argument in Section 3 of
+\texttt{links.tex}. Removing the
+truncation costs a vanishing probability
+since the event list is almost surely
+finite. This proves both finite-volume
+claims. In particular weak convergence
+of the phase distribution is sufficient
+for the total variation conclusion on
+the integer count.
+
+In thermodynamic volume use the cut
+blocks, truncations and ideal circuits
+of Sections 3--5 of
+\texttt{constant.tex}. Their comparison
+to the actual mean wall count holds
+under the compact coupling hypotheses
+with no regularity in the scale
+variable. The block coupling by
+unordered pair sums used here has
+all the required estimates. In
+particular, partition the lattice into
+even-sized blocks of length
+$2\lfloor N/2\rfloor$ for the Brownian
+coupling. There are still $O((\log H)^6)$
+such blocks in each enlarged window
+of Section 3 of \texttt{kibble.tex},
+with the same exponential tail beyond
+$C\log H$ for unscaled errors on each.
+The deterministic trace comparison and
+the integrable truncated-root bounds
+of \texttt{constant.tex} are unchanged.
+
+For fixed tilt bound $M$, lower
+height cutoff $q$ and bounded block
+length and event count, the ideal
+mean per root is one of finitely many
+trigonometric polynomials on the
+complete links. Its expectation
+therefore differs by $o(1)$ from
+the independent Haar average, uniformly
+per translated root, by Theorem
+\ref{haar}. The input pairs stopped
+at the boundary of this test use the
+same ideal vacuum convention as in
+that paper. The average is half the
+number of tested outputs by its
+Section 5. Undoing the integrable
+root truncations gives precisely the
+fixed-time version of the mean limit
+in that section. Its comparison error
+tends to zero on sending first
+$q\downarrow0$ then $M\to\infty$,
+while the intensity of tested outputs
+tends to $1/2+2I_*-\lambda_*$. This
+gives \eqref{kz} and the strict bounds.
+
+\end{document}
