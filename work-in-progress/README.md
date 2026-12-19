@@ -9,9 +9,9 @@ Jason Gray.
 | [golden-ratio-ising-exponent](golden-ratio-ising-exponent/) | Fisher's bulk exponent (3 − √5)/4 for random Ising systems |
 | [ising-entanglement](ising-entanglement/) | Entanglement in the critical random transverse-field Ising chain |
 | [kibble-zurek-random-ising](kibble-zurek-random-ising/) | Kibble–Zurek defect density for the random Ising sweep |
-| [smaller-ising-results](smaller-ising-results/) | Decimation, one-response, sign and critical chaos results |
+| [smaller-ising-results](smaller-ising-results/) | Decimation, one-response, [sign recovery with continuum proofs](smaller-ising-results/drafts/sign.pdf), and critical chaos results |
 | [undecidable-quantum-dynamics](undecidable-quantum-dynamics/) | Positive matrix dynamics versus finite quantum dynamics |
-| [ppt-entanglement-notes](ppt-entanglement-notes/) | Notes on how long and how wide PPT entanglement can be |
+| [ppt-entanglement-notes](ppt-entanglement-notes/) | Notes on how long and how wide PPT entanglement can be, including [singular rank strata and the matching proofs](ppt-entanglement-notes/notes/ppt-singular-continuation.md) |
 | [quantum-gravity-from-finite-capacity](quantum-gravity-from-finite-capacity/) | Paper 23 of the Math repository, with its Lean |
 
 `SHA256SUMS` in this folder lists every file here.

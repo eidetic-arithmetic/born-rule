@@ -1,4 +1,4 @@
-25ee1b22dc18f5bcf148067f11e2ba4a5b481d24826e9509552190e0849d7b28  ./README.md
+4d910c908269874931658129b13bb471bea7589fa56e73abdf980eb20a5cafc3  ./README.md
 de37f80f05cc7814435339737cfd6b4e59736204cd74138bf337a30f59cfebe5  ./golden-ratio-ising-exponent/README.md
 cab85420a36f5e49d5e04a66f2cc3a838f4ab3c55804c2b29e0ea76627df28df  ./golden-ratio-ising-exponent/drafts/ISING.md
 261d9aa48499dee5ccb1663a47a1359148a8bf5120fe85985dc859d87a8bb2c5  ./golden-ratio-ising-exponent/drafts/bulk.pdf
@@ -32,7 +32,7 @@ f76745c53961da4fe220fd8120ba622e9aaa056851ca1af9b226c2868fd1747b  ./ppt-entangle
 832e0ac2bf10f56c7bd38b7a07745dce0f16b98809b2d2e313f9aacdeb31f606  ./ppt-entanglement-notes/notes/ppt-moving-cones.md
 5e1b0d9e436f312ec3fde99869b6869ad7c3602f6d237829c60cb92a1d43b256  ./ppt-entanglement-notes/notes/ppt-positive-ensembles-checks.py
 ed41d1034eeed8ce6b188f7c2af8bc6a3a58f3c556b3e17a8841049515dad3c2  ./ppt-entanglement-notes/notes/ppt-positive-ensembles.md
-96d3028a7bd10dd2e10dd856f82cfc5b0f72f0faa03d2702a90e8a280481dfeb  ./ppt-entanglement-notes/notes/ppt-singular-continuation.md
+e44bb0167c7be5784a4b98e242862dea9c33b1bfc3165a4be72308d7290632aa  ./ppt-entanglement-notes/notes/ppt-singular-continuation.md
 2d006efbf46203a22817bcd2e22b21c81d16813899f837147d7f0326bdb9fab9  ./ppt-entanglement-notes/notes/ppt-six.md
 1c4e4d9c267fbf1b9cb4ed4e55d15109e4e56e565ae949cb8907b861696ab040  ./ppt-entanglement-notes/notes/ppt-six.py
 5844a4b3a9f2210441b14e26871a54737c79fc9cc46e8ee420cc243090e69452  ./ppt-entanglement-notes/notes/ppt-support.md
@@ -52,8 +52,8 @@ f84efd14accd3aa6f0c539dfb89da2ca79eb06a2e9c788c3bf085e964e2df081  ./smaller-isin
 6f4fae9c88a382351d4979754e7cb59a38bd616af9ee5964eefb05ca77de4d19  ./smaller-ising-results/drafts/lines.tex
 96037b40956af96b9f271f666e785ad22abc45151e0ee05cf745b79389b0b809  ./smaller-ising-results/drafts/one-response.pdf
 b6dfa227270da0fa25334caf47a6f0467eff671e857def8d2b0f9ab76493cb29  ./smaller-ising-results/drafts/one-response.tex
-7e8a924d8209697d8062da972cc7e604dece293aeaf62d2a17275954b68111b4  ./smaller-ising-results/drafts/sign.pdf
-8646d23e2ab4b2cc632c7ce42ec9bbb9dfe70c3303470b4b65852a7797373079  ./smaller-ising-results/drafts/sign.tex
+9befe4a4f14f1c22b2a30cc0f71f56333e24edbccc823457e385bfe8c0091635  ./smaller-ising-results/drafts/sign.pdf
+18e2502ef3a15442ca6ac194f38b7a8c77ae655529bcbc1dffb7f618135e67ea  ./smaller-ising-results/drafts/sign.tex
 86f15a8f6821564c496862d711a3a7989385e8c51e187c10426f8e396c7bccc1  ./undecidable-quantum-dynamics/README.md
 b9e7d340b98ff3c30949332af29656b4c52f14560bfce7cc3cc964ed5dcd9821  ./undecidable-quantum-dynamics/drafts/static.pdf
 094bc1a99ba8997f640965929f7f1fe7b8fc55e513c1241a42e303e056688e47  ./undecidable-quantum-dynamics/drafts/static.tex
