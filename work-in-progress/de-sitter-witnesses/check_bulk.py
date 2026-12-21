@@ -1,4 +1,4 @@
-"""Finite checks for the bulk calculations in sections 21-34.
+"""Finite checks for the bulk calculations in sections 21-42.
 
 The Fourier variables record half-angles on a maximal torus of Spin(7).
 This is a test of the representation identity and the scale coefficients.
@@ -135,9 +135,82 @@ def source_response():
     print("PASS: reflected weights and numerical regular tide", a)
 
 
+def radial_and_projection():
+    # Exact completion of the radial square on a polynomial grid.
+    for a, l, gamma in product(range(3), repeat=3):
+        assert ((a-l)**2+gamma*a*a)*(1+gamma) == ((1+gamma)*a-l)**2+gamma*l*l
+
+    # Exterior algebra in the coordinate basis, indexed by ordered tuples.
+    def wedge(k, form):
+        result = Counter()
+        for I, value in form.items():
+            for j, x in enumerate(k):
+                if j not in I:
+                    sign = (-1)**sum(i < j for i in I)
+                    result[tuple(sorted(I+(j,)))] += sign*x*value
+        return result
+
+    def contract(k, form):
+        result = Counter()
+        for I, value in form.items():
+            for j, i in enumerate(I):
+                result[I[:j]+I[j+1:]] += (-1)**j*k[i]*value
+        return result
+
+    def star(form):
+        result = Counter()
+        for I, value in form.items():
+            J = tuple(i for i in range(5) if i not in I)
+            result[J] = value*(-1)**sum(i > j for i in I for j in J)
+        return result
+
+    for k in product((-1,0,1), repeat=5):
+        n = sum(x*x for x in k)
+        if not n:
+            continue
+        for I in combinations(range(5), 3):
+            # Multiply the projection by |k|^2 to keep integer arithmetic.
+            exact = wedge(k, contract(k, {I: 1}))
+            other = Counter({I: n})
+            other.subtract(exact)
+            curvature = star(other)
+            assert not any(wedge(k, exact).values())
+            assert not any(wedge(k, curvature).values())
+            assert star(curvature) == other
+            assert sum(x*other[J] for J,x in exact.items()) == 0
+    print("PASS: radial completion and 2420 Fourier projection tests")
+
+
+def wall_and_normal():
+    from math import factorial
+    # Compare sinh(x)/x times the asserted band series to the spin trace.
+    for n in range(0, 8, 2):
+        spin = 6*(n == 0) + Q(2*2**n - 8, factorial(n))
+        assert spin == (Q(1, factorial(n-3)) if n >= 4 else 0)
+    # Tangential Einstein form, point source and junction contact.
+    m = [-1]*2 + [1]*8
+    response = [x - Q(sum(m), 9) for x in m]
+    assert [x-sum(response) for x in response] == m
+    assert sum(response)**2-sum(x*x for x in response) == -6
+    # Integrate the linear response and its action exactly.
+    assert Q(1,3)-Q(1,2)+Q(1,6) == 0
+    norm = Q(4,3)-2+1
+    for susceptibility, target in [(sum(x*y for x,y in zip(m,response)), -1),
+                                    (Q(16,4-16), Q(2,9))]:
+        assert susceptibility*(norm/2-Q(2,6)) == target
+    # Curvature gradient and transverse field in the warp functional.
+    curvature = -Q(12,9)+Q(2,3)-Q(1,6)
+    assert -curvature/2-Q(1,6)+Q(1,4) == Q(1,2)
+    assert -10-1-4*Q(7,2) == -25
+    assert -10-8*2+2 == -24
+    print("PASS: wall band through degree six, junction, normal exchange and warp coefficients")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O so the assertions execute.")
+    wall_and_normal()
+    radial_and_projection()
     source_response()
     matched_square()
     polarizations()

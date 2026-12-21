@@ -31,8 +31,8 @@ and fibre quantization to obstruct large-radius families in several
 closed bulk models, including collapsing torus bundles. Localized
 sources and the complete quantum theory remain open.
 \end{abstract}
-\setcounter{tocdepth}{1}
-\begingroup\footnotesize\setlength{\baselineskip}{8.8pt}\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}\makeatother\tableofcontents\endgroup
+\medskip\section*{The source question}What would have to change in the quantum theory to support a family that escapes the reference model? Consider five comparable lengths of order $r$ and two longer directions $X,Y$. At fixed twist and wall data, a single scale variation requires an extra force in local units of order at least \[ r^{-11}\min\{(Y/r)^2,r^3\} \] when $Y/r$ tends to infinity. This lower bound in Section~\ref{onerad} uses the classical wall energy even if the large magnetic and curvature terms cancel almost perfectly.\par Under uniform spectral and propagation hypotheses, Sections~\ref{jointtrace} and \ref{switch} bound the irreducible Gaussian interaction between source regions separated by order $r$ by $O(r^{-11})$, including repeated propagation. Section~\ref{allmodes} solves the regulated magnetic square and its nonlinear Poisson feedback simultaneously on every transverse mode. Sections~\ref{warpbranch}--\ref{normalmetric} derive the constrained warp sign, a quantum wall contribution and the internal metric response in the normal direction. Their extension to a common localized background remains open. No universal exclusion in M theory follows from these estimates.\clearpage\setcounter{tocdepth}{1}
+\begingroup\small\setlength{\baselineskip}{12pt}\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}\makeatother\tableofcontents\endgroup
 \clearpage
 \section{The question and the sector}
 The number $7.02\cdot10^{-35}$ in \cite[Eq.~(4.26)]{DST} belongs to
@@ -5002,6 +5002,939 @@ justify those replacements or compute their signed errors at the
 force scale. The microscopic coefficient in \eqref{contact} has
 not been extracted from eleven-dimensional scattering.
 
+\section{One radial force suffices in the separated regime}\label{onerad}
+There is a shortcut to the exclusion of Section~\ref{landau}.
+It permits errors much larger than the full vacuum energy, requires
+no spectral cancellation and leaves every flux integer free.
+Use local energy units for forces, i.e.\ multiply the derivative
+of the Einstein potential by $\V/\kappa^2$ \emph{after} taking it.
+Write $\mathcal D$ for the first variation in \eqref{radial}.
+Let the five short lengths be comparable to $r\to\infty$,
+$Y/r\to\infty$, and take fixed twist, magnetic wall term $H$
+as in \eqref{energy}, and $m=1$. We need only $D=O(r^{-11})$
+for the reference winding term, as holds for bounded shear.
+In fact packing follows even at large $w$ by summing over the
+shifted third coordinate last, since the fourth already separates
+different $j_s$.
+
+\begin{theorem}[A necessary growing response]\label{growing}
+Set $z^2=A+P+C$. For every configuration
+\[
+ z^2\ge \frac{l^2}{4}\frac{\gamma}{1+\gamma},
+ \qquad \gamma=\frac{qY^2}{6ZU^2F^2}.
+\]
+At a stationary configuration of the corrected potential, its
+additional radial force $R$ must satisfy
+\[
+ R=18A+21P+24C-21D
+ \ \ge\ c r^{-11}\min\{(Y/r)^2,r^3\}-21D .
+\]
+In particular even corrections satisfying only the one-sided bound
+$R\le o(z^2)+O(r^{-11})$ are insufficient. No lower bound on
+the positive margin, or even a sign of the corrected energy, enters.
+\end{theorem}
+\begin{proof}
+Eliminate $X$ in the wall term to get $4H=\gamma a^2$.
+Complete the square in $(a-l)^2+\gamma a^2$.
+Now $l^2\asymp r^{-8}$ and $\gamma\asymp Y^2/r^5$.
+The derivative of the three powers in \eqref{radial} gives
+the equality for $R$. Thus $r^{-11}=o(z^2)$ and the asserted
+upper bound would contradict $18z^2\le R+21D$.
+\end{proof}
+
+This argument survives fixed positive changes of the coefficients
+of the square and of $H$, with the corresponding radial powers.
+For example a correction canceling a fixed fraction strictly below
+one of the magnetic wall action does not suffice. A correction
+nearly canceling it to relative accuracy $O((r/Y)^2)$ can evade
+the test when $\gamma$ is small. To see the distinction substitute
+$\eta H$ for $H$ in the completion. A bounded additional force
+in winding units would require $\eta\gamma=O(r^{-3})$ for
+$\eta\ge0$. This is a necessary condition, not a construction.
+
+\subsection{The fixed subtraction scale}
+One logarithm deserves attention if $Y/r$ diverges very slowly.
+Under the minimal wall hypotheses of Lemma~\ref{magwindow}, first
+allow $O((1+\log r)r^{-11})$ in the upper bound on $R$ from that
+block. The coarse radial estimate in Theorem~\ref{selfbound}
+gives $z^2=O((1+\log r)r^{-11})$ and hence power decay of the
+rescaled magnetic and nil curvatures. The local logarithm then
+costs $o(r^{-11})$. The remaining finite part need only be bounded
+in rescaled units. Theorem~\ref{growing} finishes the argument,
+without differentiating the holonomy in its amplitude or taking
+a supersymmetric limit. This step requires the other terms to
+obey the stated upper bound throughout the bootstrap.
+
+\section{A coupled determinant without a block decomposition}\label{jointtrace}
+We now keep the mixing to all orders within a Gaussian determinant.
+The separation used here is by propagation distance, not field type.
+The part inaccessible to short propagation can be bounded even
+when the short-distance expansion near a source is unknown.
+
+Choose a fixed physical unit $\ell$ at the candidate configuration,
+held fixed when differentiating. Write $P$ for the nonnegative
+dimensionless internal mass-squared operator of a coupled tower
+with flat external kinetic term, on a fixed Hilbert space after
+identification. Use compact resolvent and a differentiable family
+of forms on a common domain. The derivative is along $\mathcal D$.
+A fixed finite signed sum is allowed. Set $W_\ell=\V/\ell^7$ and
+assume uniformly on a small interval
+\begin{equation}\label{traceinput}
+ N_P(E)\le C W_\ell(1+E)^m,\qquad
+ |\dot P[u]|\le C(P[u]+\|u\|^2).
+\end{equation}
+No lower bound on nonzero masses occurs. We include neither an
+indefinite Euclidean Gaussian nor a claim that all constrained
+gravity operators have this realization.
+
+\begin{theorem}[Long propagation costs at most one density]\label{jointprop}
+After integration of the four flat momenta, the part of the
+one-loop vacuum action from wave times longer than order $\ell$
+has value and first radial derivative $O(\ell^{-11})$ in local
+energy units. This includes arbitrary mixing satisfying
+\eqref{traceinput}. The complementary term, including all ultraviolet
+subtractions, uses only wave times $|s|\le2$ in $\ell$ units.
+If the coupled wave equation has finite propagation speed $c$,
+its trace on a region is determined within distance $2c\ell$
+there, including any source conditions in that neighborhood.
+\end{theorem}
+\begin{proof}
+Fix an even smooth cutoff $\chi$ equal to one for $|s|\le1$
+and zero for $|s|\ge2$. In the identity
+\[
+ e^{-tP}=(4\pi t)^{-1/2}\int_{\R}e^{-s^2/(4t)}
+                      \cos(s\sqrt P)\,ds
+\]
+split by $\chi$ and $1-\chi$. With the real boson coefficient
+of Section~\ref{wallloop} the latter gives the multiplier
+\[
+ f(p)=-\frac{4^{5/2}\Gamma(5/2)}{2(4\pi)^{5/2}}
+       \int_{\R}(1-\chi(s))|s|^{-5}\cos(sp)\,ds .
+\]
+This follows by integrating $t^{-7/2}e^{-s^2/(4t)}$ first.
+The integrand and all its $s$ derivatives are integrable,
+also after multiplication by $s$ or $s^2$. Consequently $f$
+and its first two derivatives decay faster than every power,
+and $F(x)=f(\sqrt x)$ is $C^1$ through zero by evenness.
+The same bounds hold uniformly with a positive lower proper-time
+cutoff tending to zero. Indeed the omitted Gaussian on $|s|\ge1$
+and every fixed number of its derivatives has exponentially
+small weighted integral. Thus the long part has an ordinary trace
+and no subtraction ambiguity at fixed $\chi$.
+
+By min--max the ordered eigenvalues satisfy
+$|\lambda_j(p_0+h)-\lambda_j(p_0)|\le
+ (e^{C|h|}-1)(1+\lambda_j(p_0))$ for the variation parameter
+$p_0$. The counting bound and rapid decay give a summable
+majorant of total order $W_\ell$ for the value and difference
+quotients of $\operatorname{Tr}F(P)$. For each finite eigenvalue
+cluster the derivative of the sum is $F'(\lambda)$ times the
+trace of the compressed form derivative. Indeed the finite cluster
+projection is differentiable by the resolvent identity applied
+between the form space and its dual, and differentiating an
+orthonormal cluster basis cancels its frame terms in the trace.
+This suffices even at crossings. Multiplication by the external
+momentum factor $\ell^{-4}$ and division by $\V$ give the estimate.
+The logarithmic derivative of the Weyl factor is bounded.
+Finally the complementary trace is a wave distribution paired
+at finite times before removal of the proper-time regulator.
+Domain of dependence gives the stated locality, provided the
+subtractions themselves are local.
+\end{proof}
+
+\subsection{How to check the coupled hypotheses}
+For example, take a direct sum of bulk, boundary and resolved
+defect $L^2$ spaces, with arbitrary cross terms in the form.
+Suppose in the chosen units there are at most $C W_\ell$ uniformly
+regular unit patches with bounded overlap, including all strata,
+and the form plus a fixed multiple of the norm dominates the sum
+of the patch $H^1$ norms. Suppose the differentiated form is bounded
+by this same sum. This implies \eqref{traceinput}. To see the count,
+use a partition with sum of squares one and bounded first derivatives.
+On each chart impose orthogonality of the localized components to
+the Neumann modes of the coordinate box through frequency
+$A\sqrt{1+E}$, using half boxes at a boundary. These are at most
+$C_A W_\ell(1+E)^{7/2}$ linear conditions by counting integer
+vectors, with lower dimensions allowed. A vector satisfying them
+has summed gradient energy at least $cA^2(1+E)$ times its norm
+squared. Choose $A$ large and apply min--max. Domain constraints
+only reduce the count. No global eigenbasis adapted to the wall
+is required.
+
+On a regular hypersurface a bounded zeroth-order mixing of a
+bulk trace with a boundary field is infinitesimally form bounded.
+Integrate the normal derivative of the squared bulk component in
+a collar and use Young's inequality to bound its trace norm
+squared by $\epsilon\|\nabla u\|^2+C_\epsilon\|u\|^2$.
+This also handles the first derivative of such a mixing at bounded
+coefficients. There is a genuine difference in codimension five.
+A bump equal to one at the origin in the five transverse variables
+and supported on radius $h$ has squared gradient integral $O(h^3)$
+and squared norm $O(h^5)$. A point evaluation on the normal slice
+is therefore not continuous in this form norm. The hypersurface
+argument cannot be applied to an unresolved OM5 by changing the
+number of components.
+
+\begin{corollary}[Distance a successful correction must reach]\label{distance}
+Put $M=\min((Y/r)^2,r^3)$ in Theorem~\ref{growing}. For any
+fixed $0<\alpha<1/11$ choose $\ell=rM^{-\alpha}$. If
+\eqref{traceinput} holds there, the entire long propagation
+determinant costs $o(z^2)$ in radial force. Thus if other corrections
+outside this determinant are also $o(z^2)$, stationarity requires
+at least $(18-o(1))z^2$ from the complementary part of the
+determinant in the same subtraction convention.
+\end{corollary}
+\begin{proof}
+The ratio is $O(M^{11\alpha-1})$. In particular $\ell$ still
+diverges, since $\ell\ge r^{1-3\alpha}$. Apply
+Theorem~\ref{growing}.
+\end{proof}
+Short propagation is not identical with a finite list of local
+operators. The last result localizes the missing calculation
+without making a derivative expansion at a singularity.
+
+\section{The irreducible interaction between two source regions}\label{switch}
+A more physical subtraction removes the arbitrary wave cutoff
+altogether. It asks what one source does to the force of another
+when the common ambient background is held fixed during the
+comparison. This is different from assuming that the isolated
+source action has small coefficients.
+
+Let $P_{ab}$, $a,b\in\{0,1\}$, be four realizations as in
+Theorem~\ref{jointprop}. Switching $a$ changes local propagation
+only on a closed region $A$ and switching $b$ only on $B$.
+Require that local data outside either switch region agree for
+the two settings of that switch, including transmission conditions,
+and that equal local data imply the same wave evolution up to the
+domain of dependence. Realizations can contain additional fields
+confined to the switched regions. Use the same prescription for
+local subtractions. Hold these identifications on a neighborhood
+of the test parameter. Write $\Delta_{AB}F=F_{11}-F_{10}-F_{01}+F_{00}$.
+
+\begin{theorem}[Mixed source force]\label{mixedforce}
+Suppose the physical separation is at least $d>0$ throughout
+the comparison, the propagation speed bounded by $c$, and
+\eqref{traceinput} holds at $\ell=d/(8(1+c))$. For the signed
+zero external derivative Gaussian effective action per local
+volume, the irreducible interaction and its radial force are
+$O(d^{-11})$. The same force bound holds after Einstein rescaling
+and conversion back to the local force convention, using common
+volume and bounded logarithmic volume derivative. No coefficient
+of an isolated source counterterm is needed.
+\end{theorem}
+\begin{proof}
+Use the same $\ell$ for all four problems. Each ball of radius
+$2c\ell$ misses at least one of the two switch regions, with
+room to spare. Localize the short wave trace by a partition of
+unity on small patches subordinate to these alternatives. On a
+patch missing $A$ in its domain of dependence the two choices of
+$a$ give identical localized traces for each $b$, and conversely.
+This follows first for a smooth test of wave time by smoothing
+the kernel, then as a distribution. Additional degrees of freedom
+in a region are paired at fixed setting of that region. Thus the
+short part cancels before removing the regulator, including its
+local subtractions. It vanishes on a parameter neighborhood so
+its derivative vanishes too. Apply Theorem~\ref{jointprop} to the
+four remaining terms. The answer for the relative observable is
+independent of $\chi$.
+\end{proof}
+
+In particular this sums repeated propagation between the regions
+within the determinant, with no small mixing expansion. For any
+fixed number of regions separated by order $r$, the difference
+between the full answer and the empty background plus the sum of
+single-region changes is $O(r^{-11})$ under the same uniform
+conditions for the partial configurations. Indeed add one region
+at a time and take the previously inserted union as the second
+switch. In the unwarped array of \cite[Fig.~1]{DST} the wall and
+planes are separated by $Z/4$. The same lower order of separation
+persists for fixed microscopic neighborhoods under uniformly
+comparable metrics. In the radial problem this interaction is
+therefore too small by a factor at least of order
+$\min((Y/r)^2,r^3)$. The argument applies to changes of the local
+fluctuation operator on a common charged background. Removing a
+charge and resolving Gauss' law generally changes that background
+everywhere and is not such a switch.
+
+\subsection{How little regularity a matched core needs}
+In the same separated regime consider a fixed number of planes
+wrapping the two short directions of area comparable to $FW$.
+In local energy units a residual action per wrapped volume $e$
+has weight comparable to $1/(XYUVZ)$. With bounded logarithmic
+derivative of the weight,
+\begin{equation}\label{corefactor}
+ |R_{\rm plane}|\le C\frac{|e|+|\mathcal D e|}{XYUVZ}
+           \le C' r^{-4} a(|e|+|\mathcal D e|).
+\end{equation}
+Here $a=4F/(XY)$ again. Suppose the vacuum tension and its fixed
+charge term have already been matched. Put $g=z+r^{-4}$ as in
+Section~\ref{landau}. We claim that even
+\begin{equation}\label{holdercore}
+             |e|+|\mathcal D e|\le C g^\beta,\qquad
+                         \beta\ge3/4
+\end{equation}
+is harmless for the first radial test. In fact $a\le 2z+l\le Cg$.
+For $z\ge r^{-4}$ and bounded $z$, the ratio of the bound
+to $z^2$ is $O(r^{-4}z^{-1/4})=O(r^{-3})$.
+For $z<r^{-4}$ it is the absolute force that is $O(r^{-11})$.
+Theorem~\ref{growing} absorbs both. The exponent $3/4$ is the
+threshold of this power comparison when $a\asymp r^{-4}$ and
+$Y/r$ diverges arbitrarily slowly. This is not a claim of
+existence of an operator saturating it.
+
+Thus no Taylor expansion of a matched core through quadratic
+order is necessary. In particular a fixed continuously differentiable
+function of finitely many incident fields of size and first
+derivative $O(g)$, vanishing at zero, suffices by the chain rule.
+An example of how thresholds can enter is an energy
+$e=\inf_i e_i$ with a common Lipschitz constant in those fields,
+$e(0)=0$. The infimum has the same Lipschitz constant by testing
+near minimizers in both directions. Its upper and lower directional
+difference quotients obey the same bound even at a level crossing.
+This observation requires uniform control of the first insertions,
+not a uniform gap. It does not follow from matching a single value
+of $e$.
+
+\begin{corollary}[Combined test]\label{combinedswitch}
+Keep the reference weights of Theorem~\ref{growing}, $z=o(1)$,
+and subtract the common background and isolated regions as above.
+Allow a finite sum of the mixed determinants of
+Theorem~\ref{mixedforce} at separation comparable to $r$, residual
+plane terms satisfying \eqref{holdercore}, and arbitrary remaining
+radial forces bounded above in sum by
+$(18-\eta)z^2+O(r^{-11})$ for some fixed $\eta>0$.
+Then no stationary sequence exists. These remaining forces include
+any change in the common background and any contribution of a
+constraint not accounted for in the subtractions.
+\end{corollary}
+\begin{proof}
+The mixed terms cost $O(r^{-11})$ and the residual planes cost
+$o(z^2)+O(r^{-11})$. Compare with $18z^2-21D$.
+\end{proof}
+
+\section{Solving the sourced square on all transverse modes}\label{allmodes}
+The adjustments in \cite[Eqs.~(3.12)--(3.19)]{DST} split a
+three-form according to whether it contains the long differential
+$dx$. Replacing $dx$ by each Fourier covector separately permits
+an exact solution of that subsystem including the product feeding
+back into the Poisson equation.
+
+Work on the flat transverse five-torus of the reflected cover.
+Write $F_i$ for circle curvatures and $X_i$ for the three-forms
+in the magnetic components, $i=1,2$. Both are closed. Keep their
+constant means fixed, denoted by bars, allowing all exact periodic
+changes. Use $*$ on this five-space, $\Delta$ nonpositive and
+normalized volume average. Set
+\[
+ P_i=X_i+*F_i,\quad Q_i=\bar X_i+*\bar F_i,\qquad
+ S(F,X)=\sum_i *(F_i\wedge X_i).
+\]
+Consider the matched equations and energy
+\begin{align}
+ K=1+h,\quad \langle h\rangle=0,\qquad
+ \Delta h&=\Delta h_0+S(F,X)-S(\bar F,\bar X),\nonumber\\
+ \mathcal B&=\frac14\left\langle K^{-1}\sum_i |P_i|^2\right\rangle ,
+                      \qquad K>0 .\label{matchedsystem}
+\end{align}
+Here $h_0$ is the mean-zero solution with given regulated sources
+and homogeneous curvatures, including the mean charge balance.
+The feedback sign can be reversed without changing the estimates.
+Restrictions beyond periodicity and compatible symmetries must
+be checked separately.
+
+Let $\|h\|_{\rm A}=\sum_m|\widehat h(m)|$ using Euclidean
+coefficient norms. Put $L_*=(\min_{m\ne0}|k_m|)^{-1}$ for
+physical Fourier covectors $k_m$, $p=|Q|$ and
+$u=|\bar X|+|\bar F|$ with direct sum norms.
+
+\begin{theorem}[Exact adjustment with nonlinear feedback]\label{alladjust}
+Suppose $\|h_0\|_{\rm A}\le H$, $1+h_0\ge c_0>0$.
+For $L_*^2 p(u+p(1+H))$ sufficiently small in terms of $H,c_0$,
+there is a solution of \eqref{matchedsystem} with
+\[
+ P_i=K Q_i,\qquad
+ \|h-h_0\|_{\rm A}\le C_H L_*^2 p(u+p(1+H)).
+\]
+It attains the absolute minimum $\mathcal B=p^2/4$ of the
+subsystem. Any other minimizer in the same unit ball about $h_0$
+has the same curvatures and warp. On smooth parameter families
+satisfying the strict bounds all available derivatives of the
+minimum equal those of the homogeneous square.
+\end{theorem}
+\begin{proof}
+Let $\Pi$ on each nonzero mode be the orthogonal projection
+$k\wedge\iota_{k^\sharp}/|k|^2$ on three-forms. Set
+\[
+ X_i=\bar X_i+\Pi(h Q_i),\qquad
+ F_i=\bar F_i+*(1-\Pi)(h Q_i).
+\]
+The first change is exact. On the complement of $\Pi$ the star
+inserts a factor of $k$, so the second change also is exact.
+These are the only decompositions with the given sum and closed
+summands of zero mean change. Potentials are given modewise by
+contraction with $k^\sharp/(i|k|^2)$, with norm cost at most
+$L_*$. The formulas are real and equivariant under torus isometries
+when $X_i$ and $*F_i$ transform alike. In particular the normal
+reflection with odd $X_i$ and even $F_i$ preserves the split.
+
+The product change has zero mean by Stokes' theorem. Substitute
+the formulas into
+\[
+ h\longmapsto h_0+\Delta^{-1}\{S(F,X)-S(\bar F,\bar X)\}.
+\]
+The projections have norm at most one in the Fourier sum norm,
+the inverse costs $L_*^2$ and products obey the convolution bound.
+On $\|h-h_0\|_{\rm A}\le1$ the Lipschitz constant is at most
+$C L_*^2 p(u+p(1+H))$. The distance of the image from $h_0$
+is at most this bound times $C(1+H)$. Make these bounds less
+than $1/2$ and $\min(1,c_0/2)$ respectively. Contraction gives
+the claim and $K\ge c_0/2$. Smooth data give smooth solutions by
+bootstrapping the two derivatives of the inverse in polynomially
+weighted Fourier sums. Smooth parameter dependence follows by
+inverting identity minus the contraction derivative. The symbols
+are smooth in any nonsingular constant metric with locally uniform
+derivative bounds.
+
+Finally, for any admissible fields expansion gives
+\[
+ 4\mathcal B=p^2+\left\langle K^{-1}|P-KQ|^2\right\rangle .
+\]
+The constructed solution saturates this identity. Any equality
+case must use the above split, proving the local uniqueness claim.
+Differentiating the equality of values proves the response assertion.
+\end{proof}
+
+\subsection{A uniform regime for the source array}
+Take three transverse lengths comparable to $r$ and two lengths
+$X,Y$ much larger than $r$, with $XY\asymp r^5$. Smooth a fixed
+number of translated charges of bounded strength by the periodic
+heat kernel at fixed physical time $a_0^2$, $a_0\ge1$, subtracting
+the constant mode. Put $L=\max(X,Y)$ and $\mathcal W$ equal to
+the transverse volume. Then
+\begin{equation}\label{sourcebound}
+ \|h_0\|_{\rm A}\le C\left(a_0^{-3}
+       +r^{-3}(1+\log(L/r))+L^2/\mathcal W\right).
+\end{equation}
+Indeed each nonconstant coefficient is bounded by a constant
+times $e^{-a_0^2|k|^2}/(\mathcal W |k|^2)$. Integrate the Gaussian
+sum from $a_0^2$ to infinity. Up to $r^2$ the density is
+$O(t^{-5/2})$. From $r^2$ to $\min(X,Y)^2$ it is $O(r^{-3}/t)$.
+Up to $L^2$ it is $O(L/(\mathcal W\sqrt t))$, and thereafter
+$O(e^{-ct/L^2}/\mathcal W)$ by one-dimensional Gaussian comparison.
+Bounded adapted shears change only comparison constants. The same
+bounds hold for one radial derivative at fixed coordinate charge
+positions by Gaussian absorption. Since $L=o(r^4)$ and
+$\mathcal W\asymp r^8$, the last two terms vanish. Choosing a
+sufficiently large fixed $a_0$ supplies uniform positivity.
+This regulator does not describe a microscopic core.
+
+If $p,u=O(r^{-4})$ the contraction parameter tends to zero.
+The derivative of $h-h_0$ also tends to zero in Fourier sum norm
+if $\dot Q,\dot{\bar F},\dot{\bar X}=O(r^{-4})$ in orthonormal
+components. Differentiating the fixed point costs a bounded inverse
+and derivatives of the projections are uniformly bounded for
+bounded logarithmic metric strain. On the wall $h_0$ and its
+radial derivative are $o(1)$ in supremum norm. Below time $r^2$
+use the spatial heat kernel with normal separation at least $cr$
+from each center, giving $O(t^{-5/2}e^{-c' r^2/t})$ plus the
+subtracted constant $O(1/\mathcal W)$. The other times use the
+previous estimates. Thus the weight $1/K$ on the wall differs
+from one by $o(1)$ also in first radial derivative. For a fixed
+homogeneous magnetic representative of local energy $H$ this
+costs $o(H)$ in value and force.
+
+The equality for $\mathcal B$ removes the entire excess of
+\cite[Eq.~(3.13)]{DST} in the stated variation space. It is not
+an equality for the other terms of the action. A boundary
+Chern--Simons prescription, independent periods, induced kinetic
+terms and the gravitational constraint can affect whether this
+branch is admissible and how other contributions vary on it.
+
+\section{A nonperturbative test after integrating out short distances}\label{interacting}
+The single force of Section~\ref{onerad} also allows a test that
+uses neither a loop expansion nor decay of correlations. It is
+conditional on a physical Hamiltonian at a moving resolution.
+In particular it specifies which part of such a Hamiltonian cannot
+be freely discarded by normal ordering.
+
+Use three external spatial directions of physical volume $V_3$
+in the frame before the final Weyl factor. Choose $\ell$ as in
+Corollary~\ref{distance}, frozen during the radial variation.
+Set $N=V_3\V/\ell^{10}$, taking a large external box. Decompose
+a regulated Hamiltonian into a scalar $E_{\rm match}$ times the
+identity and $\ell^{-1} H$. The scalar collects terms already
+integrated out including vacuum counterterms. All explicit
+dependence of couplings on the varied background is to be
+differentiated. Use a fixed set of coordinates for the cutoff
+during this derivative, or include the derivative of the cutoff
+in matching.
+
+\begin{theorem}[Interacting low modes]\label{lowmode}
+Suppose $H$ is a sum of at most $C N$ local terms $h_j$ on a
+positive physical Hilbert space with common form domain. Assume
+there are nonnegative local forms $q_i$, also numbering at most
+$C N$, and constants independent of the member and box such that
+\[
+ H\ge c\sum_i q_i-CN,\qquad
+ |\langle\mathcal D h_j\rangle_\psi|
+ \le C\left(1+\sum_{i\in I_j}\langle q_i\rangle_\psi\right)
+\]
+on normalized vectors, with $c>0$ and bounded incidence
+$\sup_i\#\{j:i\in I_j\}$. Assume one normalized trial vector
+of energy at most $CN$ for $H$. Impose these bounds uniformly
+on a parameter neighborhood with the same comparison forms.
+Then the low-mode vacuum energy and its radial force in local
+density units are $O(\ell^{-11})=o(z^2)$, also for one-sided
+difference quotients at a crossing. The conclusion applies to
+limits of these energy densities. It gives no bound on the
+separated scalar $E_{\rm match}$.
+\end{theorem}
+\begin{proof}
+The lower bound and trial vector bound the spectral infimum in
+absolute value by $C'N$. Every vector within $\delta\le N$ of
+it satisfies $\sum_i\langle q_i\rangle\le C''N$. Consequently
+the energy of this same vector changes by at most $C'''N|s|$
+under radial displacement $s$. Use a near minimizer at each end
+as trial vector at the other, then send $\delta$ to zero. The
+result is a uniform Lipschitz bound without a gap or even an
+eigenvector assumption. Divide by $\ell V_3\V$ and include the
+bounded logarithmic derivative of the volume factors.
+Pointwise limits preserve the Lipschitz estimate.
+\end{proof}
+
+For instance bounded local spin and fermion interactions satisfy
+the test at fixed site dimension and bounded term norms and
+derivatives. For a boson example include at each site
+$p_i^2+x_i^4$ and nearest-neighbor interactions
+$\lambda_{ij}x_i^2x_j^2$ with nonnegative bounded couplings on
+a bounded-degree graph. Bounded quadratic and linear terms are
+absorbed by half the quartic plus a constant. The derivative of
+each cross term is bounded using
+$2x_i^2x_j^2\le x_i^4+x_j^4$ and bounded coupling derivatives.
+A product Gaussian supplies the trial vector. This remains true
+with bounded local fermion matrices multiplying the lower powers.
+These examples verify the hypotheses on interacting systems only.
+They do not give a regulator for M theory.
+
+\paragraph{What is now required of the short-distance action.}
+Use the interacting estimate in place of the long-mode determinant
+when the Hamiltonian description is available. It would double
+count to charge the same modes in both calculations. After
+subtracting the reference terms and any contributions bounded
+by $o(z^2)$ above, the remaining matched action must have radial
+force at least $(18-o(1))z^2$ for a stationary sequence. This is
+a signed derivative of the action on a common background. Locality
+by itself does not bound it. For example, adding a background
+scalar to the Hamiltonian leaves all normalized transition
+amplitudes at fixed background unchanged while shifting that
+force. In a gravitational theory this scalar is physical.
+Eliminating the remaining hypothesis requires matching it and
+the constraints, or a symmetry identity for their combined
+variation. The results do not exclude general collapse, a change
+of wall charge data, or an interacting correction of the required
+size.
+
+\section{The external constraint on the magnetic branch}\label{warpbranch}
+There is a way to test the constrained derivative without estimating
+the inverse of the warp operator. First keep an arbitrary external
+warp while carrying out the tension cancellation. Use the
+two-derivative action of \cite[Secs.~2--3 and App.~D]{DST} with
+smooth charge and tension in the same ratio, no electric field,
+flat unwarped transverse metric and two circle forms $e^i$ of fixed
+fibre lengths over it. Write
+\[
+ ds^2=u\,ds_4^2+K^{2/3}ds_5^2+K^{-1/3}\sum_i(e^i)^2,\quad
+ u=K^{-1/3}v,\quad G_4=-*dK+\sum_i e^i\wedge X_i .
+\]
+Take invariant fields, $de^i=F_i$, and the reflection conditions
+of Section~\ref{allmodes}, including $nK=0$ at the wall. Work in
+the reduced magnetic subsystem, with no two-fibre flux, using a
+simple horizontal wall field in the $x,u$ coordinate plane (here
+the coordinate $u$ is distinct from the warp). Use averages in the
+flat reference measure, with $\langle\cdot\rangle_w$ the normalized
+boundary average. The signed transverse charge density is
+$j=-\Delta K+S(F,X)$ by the Bianchi identity. Tension contributes
+$jv^2/(2K)$. Normalize $\langle K\rangle=\langle Kv\rangle=1$.
+
+\begin{theorem}[Warp functional before extremization]\label{warpexact}
+In local energy units the classical functional in this sector is
+\[
+ E[v]=\left\langle\frac{|P|^2}{4K}v^2\right\rangle+
+ H\langle K^{-1}v^2\rangle_w-\tfrac32\langle |dv|^2\rangle .
+\]
+On the branch $P=KQ$ its bulk potential is exactly proportional
+to the Planck measure. In particular at $H=0$, $v=1$ solves the
+external constraint for every such profile.
+\end{theorem}
+\begin{proof}
+Put $k=\log K$. The internal volume factor is $K^{4/3}$.
+The scalar curvature satisfies
+\[
+ K^{2/3}R_7=-2\Delta k-\tfrac56|dk|^2
+                  -\tfrac12 K^{-1}\sum_i|F_i|^2 .
+\]
+Indeed the conformal base contributes $-8\Delta k/3-4|dk|^2/3$.
+The two flat fibres of log radius $-k/6$ add
+$2(\Delta k+|dk|^2)/3-|dk|^2/6$ by the warped product
+formula, and the connection term uses the form norm.
+The external Einstein term fixes $\langle Kv\rangle$. Integration
+of the external Laplacian cancels the normal derivative in the
+Gibbons--Hawking--York term as in \cite[Eq.~(D.5)]{DST}.
+The internal boundary trace vanishes here by reflection of the
+internal metric. No Neumann condition on $v$ was imposed.
+The remaining gradient term is $-3|dv-v\,dk/3|^2/2$.
+Combining it with $-R_7/2$ with its volume and warp factors,
+and the transverse flux $v^2|dk|^2/4$, leaves, besides curvature
+of the connections and $-3|dv|^2/2$,
+\[
+ v^2(\Delta k+\tfrac12|dk|^2)+v\,dv\cdot dk
+ \quad\longrightarrow\quad \frac{v^2}{2K}\Delta K
+\]
+under integration. The Laplacian cancels against the tension
+pointwise after this integration. Its remaining $S/(2K)$ completes
+the squares with the connection and one-fibre flux. The induced
+ten-volume has factor $v^2 K^{1/3}$ and the horizontal magnetic
+norm squared has factor $K^{-4/3}$. This proves the wall weight
+and the result.
+\end{proof}
+
+\begin{theorem}[A sign independent of warp susceptibility]\label{warpsign}
+Along a differentiable branch of the preceding backgrounds with
+$P=KQ$, assume the radial variation of Section~\ref{onerad}
+scales $|Q|^2$ and $H$ with weight $-8$ (in particular take
+only the twist and compensating mean flux). Suppose
+$\epsilon=\|\mathcal D\log K\|_\infty<3$.
+At any positive constrained stationary warp $v$ with $E>0$,
+the Einstein-frame radial derivative in local units satisfies
+\[
+ R_{\rm cl}\le -(3-\epsilon)M-(15-2\epsilon)E,\qquad
+ M=\tfrac14|Q|^2\langle Kv^2\rangle+
+                 H\langle K^{-1}v^2\rangle_w .
+\]
+Thus the warp response alone cannot produce radial stationarity.
+This includes arbitrarily small positive energies and does not
+require the constrained extremum to be a maximum.
+\end{theorem}
+\begin{proof}
+Freeze $v$ and divide by $\langle Kv\rangle^2$ along the trial
+path. Its derivative agrees with the constrained derivative since
+the normalized warp is stationary. The logarithmic derivative of
+the normalization integral is at most $\epsilon$ in absolute value
+by positivity. The Weyl volume contributes weight $-10$.
+The two positive terms therefore contribute at most
+$(-18+\epsilon)M$ before the normalization derivative.
+The subtracted gradient $T=3\langle |dv|^2\rangle/2$ contributes
+at most $15T$ since the inverse base metric has weights $-5,-2$.
+Now use $T=M-E$. The proof also gives a tangent test at a
+stationary configuration without assuming a smooth family of
+stationary warps.
+\end{proof}
+
+On the array of Section~\ref{allmodes} with $XY\asymp r^5$ and
+$p,u=O(r^{-4})$ in that section's notation, the derivative estimate
+following \eqref{sourcebound} gives $\epsilon<1$ for a sufficiently
+large fixed smoothing radius and then sufficiently large $r$.
+The path varies the regulated distribution with the metric.
+Independent variation of the external warp is essential. Imposing
+$v=1$ before variation misses the wall drive. Conversely the
+internal metric held here has zero boundary trace and need not
+satisfy the other wall metric equations. The test applies only
+where this path is admissible. It does not impose the full
+boundary conditions by fiat.
+
+\section{What the wall can supply at short distances}\label{wallshort}
+Separate three questions. What fixes the quadratic magnetic cost?
+What is generated by a band of quantum wall modes? What can be
+lost by imposing the remaining wall equations?
+
+\subsection{Magnetic normalization and the normal equation}
+Use the anomaly-normalized gauge coupling of Ho\v rava and
+Witten \cite{HWboundary} in the interval conventions of
+\cite[Sec.~2]{DST}. The input is the local supersymmetric wall
+theory. In the anomaly argument the modified four-form boundary
+value is proportional in its gauge part to
+$\kappa_{11}^2\operatorname{tr}F^2/\lambda_b^2$ by local
+supersymmetry. Descent of the bulk Chern--Simons term therefore
+gives an inflow coefficient proportional to
+$\kappa_{11}^4/\lambda_b^6$ multiplying
+$(\operatorname{tr}F^2)^3$. It must cancel the fixed chiral
+anomaly. With these transformation laws a finite rescaling of
+the gauge kinetic term alone is impossible. We import this
+matching, including the trace convention, rather than determining
+an anomaly coefficient from a determinant cutoff.
+The resulting positive cost is $H$ for the reference field.
+For the OM5 monopole the corresponding input is the half charge
+and the flat BPS tension \cite{orbifold,DST}. Neither argument
+determines the finite tidal action of a plane.
+
+There is an independent check on a potentially much larger
+two-derivative wall scalar. Use the full ten-metric on the
+boundary, spacelike unit normal $n$, extrinsic tensor $B$,
+$N=\iota_nG_4$, $L=G_4|_{\partial}$, and form norms with factorials.
+Away from other sources the leading equations give
+\begin{equation}\label{normalcontact}
+ R_{\partial}+\tfrac12|N|^2
+ =\tfrac12|L|^2+\kappa_{11}^4
+       \left(\frac{(\operatorname{tr}T)^2}{9}
+                     -\operatorname{tr}(T^2)\right).
+\end{equation}
+Indeed twice the normal Einstein tensor is
+$(\operatorname{tr}B)^2-\operatorname{tr}(B^2)-R_\partial$
+by Gauss and $(|N|^2-|L|^2)/2$ by the bulk action.
+The junction equation \cite[Eq.~(D.2)]{DST} gives
+$B=\kappa_{11}^2(T-I\operatorname{tr}T/9)$ in mixed indices.
+For a single magnetic two-plane the mixed Yang--Mills stress
+has two eigenvalues $\rho_w$ and eight $-\rho_w$. Hence the last
+term is exactly $-6\kappa_{11}^4\rho_w^2$. In particular the
+normal flux squared cannot be counted on its own in this
+combination. The simple gauge field has $F\wedge F=0$, but the
+gravitational contribution to $L$ must still be retained.
+
+For a first-order on-shell insertion, if $|L|=O(\kappa_{11}^2\rho_w)$
+and the same estimate holds for its derivative, with
+$|\dot\rho_w|=O(\rho_w)$, the combination costs
+$O(Z^{-1}(\kappa_{11}^2\rho_w)^2)=o(H)$ for the weak reference
+field with bounded warp and bounded logarithmic measure variation.
+Here and below the force comparison includes the Weyl derivative.
+This uses a differentiable on-shell family for the identity being
+differentiated. Substituting \eqref{normalcontact} in an off-shell
+variation without the induced contacts is invalid. In particular
+the internal metric of Section~\ref{warpbranch} was not assumed
+to solve this equation.
+
+\subsection{A signed quantum contribution from the wall multiplet}
+Consider the real parity-even one-loop action on a flat Euclidean
+ten-dimensional patch with constant simple Cartan field of strength
+$f$. Use a proper-time band $\Lambda^{-2}\le t\le\mu^{-2}$
+with $0<\mu<\Lambda$ fixed inside the effective theory.
+Write $b_\alpha$ for the signed eigencharges times $f$, summing
+over all roots of $E_8$ including both signs. The neutral
+contribution cancels. The local contribution per proper ten-volume is
+\begin{equation}\label{bandwall}
+ -\frac{1}{2(4\pi)^5}\sum_\alpha
+ \int_{\Lambda^{-2}}^{\mu^{-2}}\frac{dt}{t^6}
+ \frac{x}{\sinh x}\,4(\cosh x-1)^2,\qquad x=t b_\alpha .
+\end{equation}
+To derive it, the scalar Landau levels $(2j+1)|b_\alpha|$ have
+density $|b_\alpha|/(2\pi)$ in the magnetic plane. Summing the
+geometric series and adjoining eight free directions gives
+$(4\pi t)^{-5}x/\sinh x$. Background gauge adds the vector
+spin shifts $\pm2b_\alpha$ and eight unshifted components.
+The complex ghost removes two. Squaring the chiral gaugino operator
+gives shifts $\pm b_\alpha$ with eight components each and relative
+weight $-1/2$ for the continued Majorana--Weyl Pfaffian compared
+with the real boson. Thus the multiplier is
+$6+2\cosh(2x)-8\cosh x$. This computation uses the minimal
+wall theory and does not continue a flat magnetic instability to
+infinite proper time.
+
+The integrand multiplier including $x/\sinh x$ is
+$x^4+O(x^8)$ since the sixth-order coefficient cancels.
+Consequently the first local density is
+\[
+ -\frac{\Lambda^2-\mu^2}{2(4\pi)^5}\sum_\alpha b_\alpha^4
+      +O_{\mu,\Lambda}(f^8).
+\]
+The remainder estimate holds after a logarithmic field derivative
+by analyticity. In the mean metric $f\propto(XU)^{-1}$ has weight
+$-7/2$. The quartic density times wall-to-volume ratio and Weyl
+factor has weight $-25$. Its radial force is positive, precisely
+the needed sign, but smaller than the magnetic force by
+$O(f^2)$. The coefficient depends on the band. It cannot be
+identified with the total Wilson coefficient after ultraviolet
+matching. In particular the quadratic cutoff dependence is no
+prediction of a Planck-scale threshold.
+
+\subsection{A comparison after the warp is allowed to move}
+The preceding power count can be made independent of the
+pointwise size of the external warp. Write
+$M_b=|Q|^2\langle Kv^2\rangle/4$ and
+$M_w=H\langle v^2/K\rangle_w$.
+Take rectangular transverse lengths as in the array estimate,
+$c\le K\le C$, $\epsilon\le1$, and assume a permissible
+normalized radial path as in Theorem~\ref{warpsign}. Allow any
+additional normalized potential $U$ in local units and denote
+its Einstein radial derivative in those units along this trial
+path by $R_U$. In particular this includes any change of the
+functional driving the warp. Write $E_{\rm tot}=M-T+U$.
+
+\begin{theorem}[Uniform comparison at positive energy]\label{warprobust}
+Suppose $XY\asymp r^5$, $X/r,Y/r\to\infty$ with the other
+five lengths comparable to $r$. At a stationary configuration
+with $v>0$, $E_{\rm tot}>0$, it is impossible to have
+\[
+ |U|+|R_U|\le o(1)(M+T)+O(r^{-11}).
+\]
+This includes the derivative-free density \eqref{bandwall}
+evaluated locally on the simple magnetic field and any fixed
+differentiable higher magnetic density $d(f)$ with
+$|d|+|f d'|=o(f^2)$ at zero.
+\end{theorem}
+\begin{proof}
+The trial derivative of the classical part is at most
+$-2M-15(M-T)+2|M-T|$ by the preceding proof, allowing either
+sign of $M-T$. Thus
+\[
+ 2M+13 E_{\rm tot}\le 17|U|+|R_U|,\qquad T\le M+|U|.
+\]
+Absorb the small multiples to get $M+T=O(r^{-11})$.
+For $L_*'$ the largest transverse length, ordinary Poincar\'e
+and $\langle Kv\rangle=1$ imply
+$\langle(v-1)^2\rangle\le C(L_*')^2 T$. Indeed the mean
+displacement from one is bounded by the norm of $K$ times the
+standard deviation of $v$. Integrating the fundamental theorem
+of calculus along the normal interval also gives
+\[
+ \langle(v-1)^2\rangle_w\le
+ C\big(\langle(v-1)^2\rangle+Z^2 T\big)=o(1)
+\]
+since $L_*'=o(r^4)$. Hence $M_w\ge c'H$. But
+$H\asymp r^{-11}(Y/r)^2$, a contradiction.
+Finally the local field strength acquires the factor $K^{-2/3}$
+and the density measure the common $v^2K^{1/3}$. The ratio to
+the kinetic integrand and its normalized trial derivative are
+uniformly small by the stated condition, even on regions of
+large $v$. This last assertion concerns the local density only.
+\end{proof}
+
+No smallness of the derivative of the stationary warp was used.
+Gradient couplings, changes to the Planck measure, boundary
+periods and deformations of the internal metric require a separate
+comparison. The two calculations of this section cannot simply be
+added on different backgrounds.
+
+\section{Releasing the internal metric at the wall}\label{normalmetric}
+The warp-only answer can even have the wrong sign for the change
+of energy. We compute the piece of the response sourced by the
+uniform wall stress, including its internal anisotropy. We then
+remove the small-response assumption for a radial test.
+
+Take a proper interval of length $d=Z/2$ with two identical ends
+before their final identification. Use $s\in[0,1]$. Write the
+ten tangential log scale changes as $A_i(s)$, with the four
+external entries equal to $A_e$. Choose zero means to separate
+the homogeneous moduli. Define
+\[
+ b=\sum_i A_i,\quad G=I-{\bf1}{\bf1}^t,\quad
+ m_i=\begin{cases}-1&\text{on the magnetic two-plane},\\
+                    1&\text{elsewhere},\end{cases}\qquad
+ D_A=\int_0^1 e^{b-2A_e}\,ds .
+\]
+Use Gaussian normal distance, allowing the total length as a
+separate modulus. The wall and normal derivative part of the
+potential in local units is
+\begin{equation}\label{normalfunctional}
+ \frac{1}{d^2 D_A^2}
+ \left[\frac12\int_0^1 e^b A'^t G A'\,ds
+           +\tau\sum_{j=0,1} e^{m^tA(j)}\right],\qquad
+ \tau=d\kappa_{11}^2\rho_0,\quad H=2\tau/d^2 ,
+\end{equation}
+where $\rho_0$ is the proper magnetic density at zero strain.
+Indeed the normal part of the scalar curvature times $d^2$ is
+$-2b''-(b')^2-\sum_i(A_i')^2$. Integrating the second derivative
+cancels the gravitational boundary term, leaving the indicated
+potential with the sign reversed from the action. Raising the two
+magnetic indices subtracts twice their strains from $b$.
+The external Einstein coefficient gives $D_A$. These computations
+use only the Einstein and Yang--Mills terms. Equation
+\eqref{normalfunctional} isolates the normal derivatives and wall
+source even when intrinsic slice curvature is present.
+
+\begin{theorem}[Normal response at fixed means]\label{normalweak}
+For sufficiently small $|\tau|$ the functional
+\eqref{normalfunctional} has a unique stationary profile near
+zero in the mean-zero $H^1$ space. It obeys the full diagonal
+magnetic junction equation at the ends. Its expansion is
+\[
+ A(s)=-\tau G^{-1}m(s^2-s+1/6)+O_{H^1}(\tau^2),\qquad
+ E_{\rm n}=H-\frac{H^2d^2}{4}+O(H^3d^4).
+\]
+The analogous restriction to the four equal external entries alone
+instead gives $H+2\tau^2/(9d^2)+O(\tau^3/d^2)$.
+\end{theorem}
+\begin{proof}
+The functional multiplied by $d^2$ is analytic near zero by
+one-dimensional Sobolev embedding and multiplication. At zero
+drive its Hessian is the mean-zero Neumann form with matrix $G$.
+The eigenvalues are $1,-9$ on the trace-free and trace spaces,
+also on the indicated symmetry restriction when present.
+Poincar\'e gives an isomorphism to the dual, so the analytic
+implicit function theorem applies. Interior variations give a
+smooth profile by the ordinary differential equation. Endpoint
+variations are free even with the means fixed, using an interior
+compensation. They give
+\[
+ G\partial_n A=-\kappa_{11}^2\rho_0 e^{m^tA-b}m ,
+\]
+where $\partial_n$ is outward proper differentiation. This is
+the diagonal junction equation, since the stress in mixed indices
+is $-\rho_0 e^{m^tA-b}m_i$. The trace and magnetic directions
+therefore both respond.
+
+For $p(s)=s^2-s+1/6$ we have $\int p=0$,
+$\int p'h'=h(0)+h(1)$ for mean-zero $h$, and
+$\int(p')^2=1/3$. The linearized equation gives the asserted
+profile. Its stationary quadratic contribution is
+$-\tau^2 m^t G^{-1}m/6$ inside the dimensionless energy, since
+$D_A=1+O(\|A\|^2)$ on this space. Now
+$G^{-1}=I-{\bf1}{\bf1}^t/9$ and $m^tG^{-1}m=10-36/9=6$.
+For the external scalar the corresponding ratio is
+$4^2/(4-4^2)=-4/3$. This gives both signs.
+\end{proof}
+
+The signed radial correction in local units is consequently
+$+24 H^2d^2/4+O(H^3d^4)$, by analyticity and the weights of
+$H,d,\V$. Its ratio to $18H$ tends to zero since
+$Hd^2=O(Z/(X^2U^2))$. This is an exchange contribution from the
+classical metric. Counting it a second time as an independent
+wall contact would change the answer.
+
+\begin{theorem}[Finite normal strains]\label{normalfinite}
+Keep the normal kinetic functional and both wall values, and allow
+additional nonnegative integrated potentials $V_j$ of Einstein
+radial weights $-p_j$, $p_j\ge18$, at fixed profiles. Denote the
+wall term by $V_w$ and allow a further signed energy $U$ of radial
+derivative $R_U$ in local units. At a stationary configuration
+of positive total local energy $E$,
+\[
+ R_U+12U=12E+6V_w+\sum_j(p_j-12)V_j .
+\]
+In particular bounded strains and $R_U+12U=O(r^{-11})$
+exclude such configurations for $XY\asymp r^5$, $Y/r\to\infty$
+and five comparable short lengths. With $U=0$ no strain bound
+is needed.
+\end{theorem}
+\begin{proof}
+Hold all dimensionless profiles fixed along the scale test.
+The normal term has weight $-12$ regardless of its sign.
+The wall term has weight $-18$.
+Eliminate the normal term from the energy and its derivative.
+Bounded strains give $V_w\ge cH$ and $H/r^{-11}\asymp(Y/r)^2$.
+\end{proof}
+
+For example, in the mean-charge model with diagonal strains the
+slice potential
+\[
+ \frac1{4D_A^2}\int_0^1 e^b
+ \left(a e^{A_t-A_x-A_y}-l e^{-A_u-A_v-A_t}\right)^2 ds
+\]
+has $p_j=18$. The normal length is in proper gauge and the flux
+has a normal leg. The product has precisely the four transverse
+tangential inverse lengths of the distributed tension.
+This example requires mean Bianchi balance pointwise. Replacing
+the array by its mean is not a solution of the localized problem.
+
+The distinction is important. Section~\ref{warpbranch} retains a
+regulated five-dimensional charge distribution with fixed internal
+metric ansatz. This section releases the tangential metric in
+the normal problem. A general localized solution has tangential
+derivatives of the strains and a nonuniform charge distribution.
+Their terms need not have either of the two weights used here.
+The two sign tests cannot be intersected to infer a theorem on
+the union of the variation spaces. What remains is to bound the
+combined tangential terms, microscopic action and period-preserving
+variations on a single such solution.
+
 \begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
 \bibitem{DST} G.~B. De Luca, E.~Silverstein and G.~Torroba,
 \emph{A Frontier de Sitter model in M theory},
@@ -5056,5 +5989,10 @@ Structures}, Cambridge University Press, 1998.
 \href{https://arxiv.org/abs/gr-qc/0604106}{gr-qc/0604106}.
 \bibitem{compact} P.~Petersen, \emph{Riemannian Geometry},
 third edition, Springer, 2016.
+\bibitem{HWboundary} P.~Ho\v rava and E.~Witten,
+\emph{Eleven-Dimensional Supergravity on a Manifold with Boundary},
+\href{https://arxiv.org/abs/hep-th/9603142}{hep-th/9603142}.
+\bibitem{orbifold} E.~Witten, \emph{Five-branes and M-Theory on an Orbifold},
+\href{https://arxiv.org/abs/hep-th/9512219}{hep-th/9512219}.
 \end{thebibliography}
 \end{document}
