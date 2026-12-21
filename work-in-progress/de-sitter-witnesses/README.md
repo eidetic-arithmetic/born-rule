@@ -2,7 +2,7 @@
 
 > **Working draft.** The results apply under the specified model or field hypotheses. Neither a controlled family with arbitrarily small positive cosmological constants nor a general impossibility theorem has been established in full M-theory. The analytic proofs have not been checked in Lean and are separate from the Born rule paper.
 
-[Manuscript, 57 pages](The-Arithmetic-of-de-Sitter-Witnesses.pdf) · [TeX](The-Arithmetic-of-de-Sitter-Witnesses.tex) · [De Luca, Silverstein and Torroba, v1](https://arxiv.org/abs/2612.30255v1)
+[Manuscript, 69 pages](The-Arithmetic-of-de-Sitter-Witnesses.pdf) · [TeX](The-Arithmetic-of-de-Sitter-Witnesses.tex) · [De Luca, Silverstein and Torroba, v1](https://arxiv.org/abs/2612.30255v1)
 
 Can the example in the December 2026 paper be turned into a sequence of controlled positive vacua accumulating at zero? The reference model on the fixed discrete grid has a gap with any positive length floor. The same obstruction applies to relaxed minima certified by a common Casimir band. We construct three routes to accumulation in enlarged potentials. None yet supplies a family of M-theory compactifications.
 
@@ -17,6 +17,22 @@ The central calculation is on [pages 3–5](The-Arithmetic-of-de-Sitter-Witnesse
 [Theorem 13.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L1832) derives the negative null curvature required along long optical geodesics on smooth closed spaces. A spectral gap forces enough growth to demand this curvature even if the topology changes. [Theorem 14.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L1955) explains why persistent winding energy on expanding products can have negligible force along the base. It applies to a specified class of heat traces.
 
 [Theorem 15.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L2086) combines the long-path bound with [finite-dimensional reduction at a limiting shape](The-Arithmetic-of-de-Sitter-Witnesses.tex#L2045). It gives a conditional obstruction with changing Hubble scale. The new sections below address the stress and label hypotheses in restricted classes. Matching in the complete theory remains open. A useful counterconstruction would have negative winding stress in the expanding directions themselves, with the spin-two spectrum and source response checked on the same family.
+
+## Wall and magnetic response, §§31–34
+
+[Theorem 34.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4915) excludes a positive stationary sequence without a fractional energy margin in the specified homogeneous quantum model. It assumes the reference charge grid, five comparable short lengths growing in microscopic units, two long lengths separating from them, bounded adapted shears and the operator and residual force bounds in [Theorem 33.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4783). [Lemma 34.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4866) uses a charged vector localized in a wall patch to bound magnetic curvature. The radial force then bounds the amplitude itself.
+
+[Theorem 31.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4447) bounds the stabilizing part of an isolated wall loop even at closing gaps, using the [second insertion estimate](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4401). The [wall application](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4483) and [reflected bulk calculation](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4695) distinguish the spin lifts of ordinary and half translations. [Theorem 32.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4566) computes the regular incident tide and its scale derivatives. [Corollary 32.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4672) applies both estimates at finite positive margin.
+
+**What remains open?** The [spectral identity](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4642) leaves a microscopic contact term. The [matching question](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4991) is whether the full coupled theory supplies the required force estimates or produces an extra leading term. No universal M-theory exclusion or accumulating family is claimed.
+
+## Charged sources and mixed stability, §§29–30
+
+[Theorem 29.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4124) allows a smooth magnetic Bianchi current with two horizontal legs on an invariant five-torus bundle of constant fibre shape over a surface. A primitive of the oscillating four-vertical component controls its energy without charging the norm of the current. The [integrated charge equation](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4179) leaves one free real component when the bundle charge is nonzero. Singular sources and relative periods still need matching.
+
+[Theorem 30.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4235) excludes stability at positive energy in the two-scale potential with an exact leading magnetic and curvature square. The [wall and shear inequality](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4290) applies directly to the eleven-variable reference model. [Corollary 30.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4335) gives a negative direction surviving small errors in the value, gradient and Hessian relative to the positive energy. These are logarithmic coordinates before kinetic normalization. [check_bulk.py](check_bulk.py) checks the Hessian, determinant and numerical inequalities by exact arithmetic.
+
+**Can the fully matched wall and source response supply the missing second variation on an escaping family?** The [correction formula](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4302) specifies the derivatives needed to answer this. A small error relative to the tension can dominate the residual well depth.
 
 ## Quantum stress and unbounded flux, §§16–28
 
@@ -64,7 +80,7 @@ pdflatex -halt-on-error The-Arithmetic-of-de-Sitter-Witnesses.tex
 pdflatex -halt-on-error The-Arithmetic-of-de-Sitter-Witnesses.tex
 ```
 
-[check_floor.py](check_floor.py) checks the numerical inequalities in the explicit floor. [check_weight.py](check_weight.py) uses [casimir.py](casimir.py) for outward enclosures of the five-dimensional sum, its gradient and its Hessian. [check_winding.py](check_winding.py) certifies finite moments in the diagonal limit. The [quadrature proof](The-Arithmetic-of-de-Sitter-Witnesses.tex#L609) and [diagonal tail argument](The-Arithmetic-of-de-Sitter-Witnesses.tex#L673) are part of the verification. [check_bulk.py](check_bulk.py) uses exact rational arithmetic and Laurent characters to verify the scale coefficients and complete polarization identity. It does not check the analytic estimates. These tests do not rerun the external authors’ EFT or Lean supplements.
+[check_floor.py](check_floor.py) checks the numerical inequalities in the explicit floor. [check_weight.py](check_weight.py) uses [casimir.py](casimir.py) for outward enclosures of the five-dimensional sum, its gradient and its Hessian. [check_winding.py](check_winding.py) certifies finite moments in the diagonal limit. The [quadrature proof](The-Arithmetic-of-de-Sitter-Witnesses.tex#L609) and [diagonal tail argument](The-Arithmetic-of-de-Sitter-Witnesses.tex#L673) are part of the verification. [check_bulk.py](check_bulk.py) uses exact rational arithmetic and Laurent characters to verify the scale coefficients and complete polarization identity. It also checks the regular tide numerically at two heat-kernel splits against the trace identity. It does not check the analytic estimates. These tests do not rerun the external authors’ EFT or Lean supplements.
 
 ## The next question
 
@@ -72,4 +88,4 @@ pdflatex -halt-on-error The-Arithmetic-of-de-Sitter-Witnesses.tex
 
 The second open problem is to calculate signed corrections across the adjacent sectors reported after equation (5.45). A successful calculation could certify individual values below a conservative band threshold. The required task is to control the signed forces along the entire candidate family, including the correlated change in tension, flux and geometry.
 
-For the distinction between replicating records and changing a coefficient in a physical action, see [Section 1.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L90).
+Related work includes [Native Arithmetic Stationarity](../native-stationarity/replication.tex), [Making Scale an Arithmetic Coordinate](../../tensor-galois/forced-operations/SCALES.md) and [Return and reuse](../continuation-selected-renormalization/Return-and-reuse.md). Section 1.1 distinguishes replication of records from changing the coefficient in an actual physical action.
