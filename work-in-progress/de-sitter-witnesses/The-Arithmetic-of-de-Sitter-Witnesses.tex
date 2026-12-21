@@ -1,0 +1,1592 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,xcolor,lmodern}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\V}{\mathcal V}
+\newcommand{\F}{\mathcal F}
+\title{The Arithmetic of de Sitter Witnesses\\[3pt]\large A critical-value gap and the cost of large radius}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra.}}
+\date{21 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At a fixed positive lower length cutoff the eleven-variable reference
+potential of De Luca, Silverstein and Torroba has only finitely many
+critical values on the discrete sectors considered here. The gap survives
+continuous corrections for wells certified by a common Casimir band.
+On the paper's grid with $W\ge1$, wells passing its 405 ppm test
+with errors at most 279 ppm have energy above $1.26\cdot10^{-60}$
+in four-dimensional Planck units. We derive a necessary cost of order $R^{3/2}$ in Casimir multiplicity
+at largest short radius $R$ for fixed phase. More generally,
+at fixed fractional energy margin with the second effective flux bounded
+away from zero, the energy is at least a constant times $m^{-13}d^{-31}$
+for Casimir weight $m$ and rational winding denominator $d$. We
+construct strict minima attaining both exponents in enlarged reference
+models and identify obstructions to their physical realization.
+An accumulating family in M theory remains open.
+\end{abstract}
+\setcounter{tocdepth}{1}
+\tableofcontents
+\clearpage
+\section{The question and the sector}
+The number $7.02\cdot10^{-35}$ in \cite[Eq.~(4.26)]{DST} belongs to
+one choice of integral data. Is zero an accumulation point? A physical witness
+must supply one allowed sector, a common stationary geometry and a
+test that the well survives the errors being allowed. We take the
+calculations of \cite{DST} under their stated hypotheses. No uniformity
+in the fluxes follows from their use at one point.
+
+Use eleven-dimensional Planck units, $q=(2\pi)^3$,
+$\kappa^2=(2\pi)^8/2$, $T=UVFWZ$, $\V=XYT/16$. The energy in
+four-dimensional Planck units is $\F=\kappa^2 E/\V$. This reinstates
+the Weyl factor even across sectors. The seven lengths are positive,
+$x,y,w,b$ denote $d_x,d_y,d_w,b$ of \cite[Eq.~(4.15)]{DST}, and
+compact angles flat in this potential are suppressed. Set
+\[
+ a=\frac{4F}{XY},\quad l=\frac{8q}{UVFZ},\quad
+ r_1=\frac{qn_1}{XVWZ},\quad r_2=\frac{qn_2}{YUWZ},\quad
+ r_3=\frac{q(G+16b^2)}{XYFZ}.
+\]
+Here $G=g_{\rm eff}$. Put $s_1=r_1-lwx$, $s_2=r_2+lwy$,
+$s_3=r_3-lxy$. Group the terms as follows:
+\begin{align}
+ H&=\frac{2q}{3ZX^2U^2},\qquad J=\frac{32qb^2}{Z(XY)^2},\qquad
+ S=\tfrac14(a-l)^2,\quad B=\tfrac14l^2w^2,\nonumber\\
+ A&=S+B+H,\quad P_i=\tfrac14(s_i^2+l^2 x_i^2)
+ \quad ((x_1,x_2)=(x,y)),\nonumber\\
+ P&=P_1+P_2+J,\qquad C=\tfrac14s_3^2,\qquad
+ E=A+P+C-D.\label{energy}
+\end{align}
+With $j\in(\Z+\tfrac12)^5$ define
+\begin{align}
+ v_j&=(Uj_u,Vj_v,F(j_t+\theta j_s)+wWj_s,Wj_s,Zj_z),\nonumber\\
+ D&=m D_0,\qquad D_0=
+ \frac{128\kappa^2\Gamma(11/2)}{\pi^{11/2}}
+ \sum_j |v_j|^{-11}.\label{wind}
+\end{align}
+The paper has $m=1,\theta=-5/6$. We allow a positive multiplier $m$
+as a mathematical parameter. The exact four-form mode has already
+been minimized by its square as in (4.12)--(4.14) of \cite{DST}.
+The source constraint $Nc_0=-32$ fixes $c_0=-8$ for twist four.
+Thus $al$ has the inverse-volume factors required by the tension
+term. This is the origin of the first square.
+
+\subsection{What has to be held fixed}
+Bousso and Polchinski \cite{BP} explain how many quantized fluxes
+can give a fine set of energies. Brown, Dahlen and Masoumi
+\cite[pp.~7--8]{BDM} distinguish the volume available to continuous
+fluxes from the number of lattice points in it for compactifications
+of a de Sitter parent. We ask the lattice question with a specified
+eleven-dimensional potential and a separate error test. The hyperbolic
+mechanism of \cite{hyperbolic} and the hyperbolic and rigid flat
+exclusions of \cite{swamp} concern different internal spaces.
+Here the nilmanifold, its charged sources and its wall all enter the
+proof. Removing the wall term $H$ destroys the immediate inference
+from \eqref{split}.
+
+There is a useful distinction in the arithmetic work \cite{native,scale,rg}.
+One may replicate records of a measurement, change a relative
+coefficient in a stationary action, or actually add fields. Only the
+last could by itself change the number of species in a loop. Here even
+the same geometry cannot be stationary at two different weights with
+all other labels fixed. Subtracting the two radial equations
+\eqref{radial} gives $7(m-m')D_0=0$. More generally suppose
+$H$ is multiplied by $h^2$ for a new $h>0$. The opposite scaling
+\eqref{split} first determines $h^2$ uniquely, and the radial equation
+then determines $m$. The proof of \eqref{price} charges
+$h|n_2|$ in place of $|n_2|$. Thus separate replication of a wall
+and a winding contribution is experimentally distinguishable by
+two variations of the same configuration. In the original model
+neither coefficient is free.
+
+The use of scale as an arithmetic coordinate in \cite{scale} has a
+particularly literal application here. In Section~\ref{sec:drifting-winding}
+one may insist that the denominator be $2^j$, for every sufficiently
+large $j$, and keep the same asymptotic cost. Counting newly introduced
+primes would assign zero cost to this change after the first step.
+The wall period still detects its growing depth. This uses the
+construction below directly and requires no conjecture about heights.
+
+\section{Which fluxes belong to one witness?}
+Consider the two simultaneous classes constructed in
+\cite[Appendix A.5, (A.38)--(A.44)]{DST}. In their period basis take
+\[
+ p_i=4(2a_i+h),\quad p'_i=4(2b_i+h),\quad
+ p'_3=4d/3,\quad d=6k-1,\qquad g=4(1-h)+8c
+\]
+with integer parameters and $h=0,1$. Define $n_i=p_i-p'_i p'_3/c_0$,
+$G=g+p'_1p'_2/c_0$. The adapted phase is $\theta=p'_3/c_0=1/6-k$.
+We study \eqref{energy} in these adapted coordinates. Already $k=1$
+and $h=1$ contain the displayed example and its $g$ scan.
+\begin{proposition}\label{lattice}
+For each $k,h$, the image consists exactly of
+\[
+ n_i=2z_i/3,\qquad z_i\equiv h\pmod 2,\qquad
+ G\equiv 4(1-h)-2z_1z_2\pmod 8 .
+\]
+The winding sum remembers at most the parity of $k$.
+\end{proposition}
+\begin{proof}
+$z_i=6(2a_i+h)+d(2b_i+h)$. Its image follows from
+$\gcd(6,d)=1$. Modulo four the product $z_1z_2$ equals
+$(2b_1+h)(2b_2+h)$ since $d^2\equiv1$ and the cross terms sum to
+a multiple of four. Varying $c$ finishes the lift. Adding two to
+$\theta$ reindexes $j_t$ by $2j_s\in\Z$.
+\end{proof}
+For example $z_1=z_2=1$ requires $G\equiv6\bmod8$.
+Thus independent rounding can fail. Conversely, unbounded raw
+representatives need not move the reference function at all.
+\section{A gap without a shape hypothesis}
+Write $R=\max(U,V,F,W,Z)$. We call these five lengths short to indicate
+their role in \eqref{wind}. No ordering relative to $X,Y$ is imposed.
+\begin{theorem}\label{gap}
+Let $\theta$ be rational with reduced denominator $d$. At every critical point of
+$\F$, of either sign, one has
+\[
+ 0<|n_2|\le K m d^{7/2}R^{-3/2}.
+\]
+Here $K$ depends only on the fixed coefficients.
+For $m$ fixed, $d$ bounded, lengths bounded below by $\delta>0$ and effective
+triples in a locally finite set with a gap at nonzero $n_2$,
+there are only finitely many critical values. In particular the positive
+ones are separated from zero. Both phases in Proposition~\ref{lattice}
+satisfy the hypothesis since $12(j_t+\theta j_s)$ is odd.
+\end{theorem}
+\begin{proof}
+In (4.18) of \cite{DST} scale $X,Y$ by $\rho^{5/2}$ and the other
+five lengths by $\rho$. Also scale $x,y$ by $\rho^{-3/2}$, keeping
+$w,b$ fixed. The three powers in $\F$ are now exact even at nonzero
+shear, with coefficients proportional to $A,P-D,C$ and exponents
+$-18,-21,-24$. Hence
+\begin{equation}\label{radial}
+ 6A+7P+8C=7D,\qquad 7E=A-C .
+\end{equation}
+Next scale $X,Y$ by $e^t$ and $x,y$ by $e^{-t}$. Differentiating
+the volume as well as the energy gives
+\begin{align}
+ a(l-a)&=2E+2H+2P+2J+4C\nonumber\\
+ &=\tfrac27(S+B)+\tfrac{16}7H+2P+2J+\tfrac{26}7 C.\label{joint}
+\end{align}
+Writing $u=a/l$ yields
+\[
+ 1/15\le u<1,\qquad w^2\le14u(1-u)-(1-u)^2\le49/15,
+ \qquad s_3^2/l^2\le7/26.
+\]
+Indeed the left side of \eqref{joint} is at most $l^2/4$.
+
+Now change $(X,Y,x,y)$ by factors $(e^t,e^{-t},e^{-t},e^t)$.
+The resulting equation and the independent $y$ equation give
+\begin{equation}\label{split}
+ P_2=H+P_1,\qquad ws_2+ly=s_3x,\qquad
+ 4(1+w^2)P_2=r_2^2+s_3^2 x^2.
+\end{equation}
+The last equality follows by adding the squares of $s_2-wly$ and
+$ws_2+ly$. Thus $r_2^2\ge4(1+w^2)H>0$.
+This is the obstruction to replacing the second flux by zero.
+Also $|r_2|\sqrt H\le 2\sqrt{1+w^2}\sqrt{P_2H}\ll D$
+by \eqref{radial}.
+
+The resonance $j_t+\theta j_s=0$ could let windings ignore an
+arbitrarily large $F$. The force detects precisely the part that cannot
+ignore it. Multiply $F,X,Y$ by $e^t$ with all other variables fixed.
+Then $a,l,r_1,r_2$ have weight $-1$, $r_3$ has weight $-3$ and
+the volume has weight $3$. Thus
+\begin{equation}\label{elastic}
+ -\partial_{\log F} D=5E+2D+s_3r_3+2J
+ \ge (2-2\sqrt{7/26})D .
+\end{equation}
+Indeed $s_3r_3=4C+ls_3xy$, $7E\ge-C$,
+$|ls_3xy|\le2\sqrt{7/26}P$ and $P\le D$.
+
+Put $L=\max(U,V,W,Z,F/d)$. Resonant images make zero contribution
+to this partial derivative. For every other image $|v_j|\gg L$ since
+the third component minus $w$ times the fourth has magnitude at least
+$F/(2d)$. Each differentiated summand is bounded in absolute value
+by $11(1+|w|)|v_j|^{-11}$. The count with $|v_j|\le t$, for $t\gg L$,
+is $O(dt^5/T)$ by counting $j_t$ last, with $O(1+t/F)$ choices.
+Summing shells in \eqref{elastic} gives $D\ll md/(TL^6)$. But
+$XY=UVF^2 Z/(2qu)$, so
+\begin{equation}\label{price}
+ |n_2|\ll D\,XY U^2 WZ^{3/2}
+ \ll md\, U^2 F Z^{3/2} L^{-6}\le md^2 L^{-3/2}
+ \le md^{7/2} R^{-3/2}.
+\end{equation}
+The floor and flux gap bound the five lengths above and below.
+The product formula bounds $XY$, so both remaining lengths are
+bounded as well. Equations \eqref{energy} and \eqref{radial} bound
+$x,y,w,b,s_i$, hence $n_1,n_2,G$. Only finitely many functions remain.
+Each is real analytic on a neighborhood of the resulting compact box.
+Indeed the complexified quadratic forms $v_j\cdot v_j$ have real
+part $\gg |j|^2$ on sufficiently small complex neighborhoods, uniformly
+in $j$. Normal convergence gives the assertion. The local analytic
+gradient inequality of \L ojasiewicz implies that every critical point
+has a neighborhood on which all critical points have the same value.
+Cover the compact critical set by finitely many such neighborhoods.
+\end{proof}
+
+\begin{theorem}[Cost of a positive margin]\label{trade}
+If $E\ge\eta D$ with $\eta>0$ at a critical point, then
+\begin{equation}\label{exponents}
+ \F\gg \frac{\eta |n_2|^{14}}{m^{13} d^{31}}.
+\end{equation}
+If $|n_2|\ge c>0$ and $\eta$ is fixed, attaining the order
+$O(m^{-13}d^{-31})$ forces, with $L_0=(md^2)^{2/3}$,
+\[
+ |n_2|\asymp1,\quad U,V,W,Z\asymp L_0,\quad
+ F\asymp dL_0,\quad X\asymp L_0^4/\sqrt m,\quad
+ Y\asymp d^2\sqrt m\,L_0 .
+\]
+If $d\to\infty$, then modulo two the phase is within distance
+$\asymp d^{-1}$ of one of finitely many ratios of odd integers.
+\end{theorem}
+\begin{proof}
+Use the first inequality of \eqref{price} in the denominator of the
+inverse energy, then the last two bounds on lengths:
+\[
+ \F\gg\frac{\eta|n_2|}{U^5 V^3 W^2 Z^{9/2} F^5}
+ \ge\frac{\eta|n_2|}{d^5 L^{39/2}}
+ \gg\frac{\eta|n_2|^{14}}{m^{13}d^{31}}.
+\]
+If the endpoints are comparable with $|n_2|$ bounded below, every
+positive factor in the middle denominator must be of maximal order.
+Thus $L\asymp L_0$, the five short lengths have the stated sizes and
+$D\asymp m L_0^{-11}$ by \eqref{price} and the shell bound. Moreover
+$|r_2|\sqrt H\asymp D$ and $H,r_2^2\ll D$ imply $H\asymp D$,
+giving $X$ and hence $Y$.
+
+The contribution to \eqref{elastic} above radius $M L_0$ is
+$O(M^{-6}m L_0^{-11})$. For fixed sufficiently large $M$ there must
+be a nonresonant image below it. Thus $|j_s|\ll1$ and
+$1/(2d)\le|j_t+\theta j_s|\ll1/d$. Reduce the phase modulo two
+before choosing the indices. Both indices are now bounded.
+\end{proof}
+A small positive vacuum can therefore be obtained at fixed fractional
+margin only by paying for the corresponding scale, or by changing the
+hypotheses. The distinction between a fixed margin and a value
+arbitrarily close to a sign change matters even on a finite scan.
+
+\begin{proposition}[Fixed irrational phases]\label{irr}
+The finiteness assertion extends to any fixed finite list of algebraic
+real phases, including irrational ones.
+\end{proposition}
+\begin{proof}
+For an irrational phase with $\|k\theta\|_{\R/\Z}\gg |k|^{-\tau}$
+for nonzero integers $k$, $1\le\tau<5/4$, put
+$L'=\max(U,V,W,Z,(FW^\tau)^{1/(1+\tau)})$.
+A winding of length at most $t$ requires $t\gg L'$ by applying the
+inequality to $2j_s$. For $|j_s|\le t/W$ the distinct numbers
+$j_t+\theta j_s$ are separated by $\gg(W/t)^\tau$ by subtraction.
+The interval of size $O(t/F)$ thus contains
+$O(t^{1+\tau}/(FW^\tau))$ pairs, absorbing the unit term.
+Counting the other indices gives $D\ll m/(T W^{\tau-1}(L')^{7-\tau})$.
+Consequently
+$|n_2|\ll m(L')^{2\tau-5/2}/W^{2\tau-1}$, which precludes escape
+with a length floor and flux gap. Roth's theorem supplies any
+$\tau>1$ for a fixed algebraic irrational. The constants in that
+case need not be effective.
+\end{proof}
+
+\subsection{An explicit floor for the paper's grid}\label{sec:floor}
+A qualitative analytic gap can be too small to answer a physical
+question. We now avoid the analytic step and put numbers on the
+margin-dependent bound.
+
+\begin{theorem}\label{floor}
+Take $m=1$, either phase of Proposition~\ref{lattice}, and $W\ge1$.
+At every reference critical point on that grid the shortest winding
+has length $\lambda<2600$ and
+\[
+ D_*:=\kappa^2D/\V>10^{-56}.
+\]
+In particular $E\ge\eta D$ implies $\F>10^{-56}\eta$ for $\eta>0$.
+\end{theorem}
+\begin{proof}
+Write $u=a/l$, $b_0=\sqrt{1+w^2}$, and choose $f\ge12b_0$.
+Each winding has $|j_t+\theta j_s|\ge1/12$. Thus at the shortest one
+\begin{equation}\label{ellipsoid}
+ U^2+V^2+Z^2+\max(W,2F/f)^2\le4\lambda^2 .
+\end{equation}
+Indeed the two fibre coordinates have norm at least $W/2$ and
+at least $F/(12b_0)$ by Cauchy--Schwarz.
+The radial equation gives $6H+7P_2\le7D$, hence
+$|r_2|\sqrt H\le b_0\sqrt{7/6}\,D$. Consequently
+\begin{equation}\label{number}
+ D\ge\frac{c|n_2|}{U^3 V W Z^{5/2} F^2},\qquad
+ c\le\frac{2q^2u\sqrt{2q/3}}{b_0\sqrt{7/6}} .
+\end{equation}
+
+For an upper estimate split $e^{-t|v_j|^2}$ into factors at rates
+$\alpha=3/5$ and $1-\alpha$. Bound the first by
+$e^{-\alpha t\lambda^2}$. At the second rate sum over $j_t$ first.
+For any shift the Gaussian sum of spacing $F$ is at most
+$1+\sqrt{\pi/((1-\alpha)t)}/F$ by integral comparison on each
+side of the peak (or Poisson summation at zero shift).
+For each of $U,V,W,Z$ the half-integer shift allows the unit term
+to be dropped by the alternating dual Gaussian series.
+Integrate against $128\kappa^2 t^{11/2}\,d\log t/\pi^{11/2}$.
+Since $F\le f\lambda$,
+\[
+ DT\lambda^6\le
+ \frac{128\kappa^2\pi^2}{\pi^{11/2}(1-\alpha)^2}
+ \left(\frac{f\Gamma(7/2)}{\alpha^{7/2}}
+ +\frac{2\sqrt{\pi/(1-\alpha)}}{\alpha^3}\right)<A_0 .
+\]
+The following outward choices suffice:
+\[
+\begin{array}{c|r|r|c|r}
+ f&A_0&c&\text{lower bound on }u&\text{range used}\\ \hline
+ 25&10^{10}&45000&1/15&\text{all}\\
+ 13&5.2\cdot10^9&850000&0.65&\lambda\ge1300
+\end{array}
+\]
+For the first row use \eqref{joint}. To justify the second,
+\eqref{ellipsoid} gives $UVFZ\le(f/2)\lambda^4$ by AM--GM. Therefore
+\[
+ D/l^2\le A_0 f/(128q^2 W\lambda^2)<0.019
+ \quad(\lambda\ge1300)
+\]
+using the first row. By \eqref{radial},
+$(1-u)^2+w^2\le(14/3)D/l^2<0.09$.
+
+For $\lambda\ge1300$, use the second row. Weighted AM--GM in
+\eqref{ellipsoid} gives $U^2 Z^{3/2}F\le 2.1(f/2)\lambda^{9/2}$.
+Combining the two energy estimates and $|n_2|\ge2/3$ gives
+\[
+ \lambda^{3/2}\le (3/2)(A_0/c)\,2.1(f/2)<2600^{3/2}.
+\]
+Finally, apply the same inequality to the four lengths
+in \eqref{ellipsoid} with weights $5,3,9/2,7$. This gives
+\[
+ U^5V^3W^2 Z^{9/2}F^5\le2(f/2)^5\lambda^{39/2}.
+\]
+Substitute \eqref{number} and the formula for $XY$ to obtain
+\[
+ D_*\ge\frac{16\kappa^2\cdot2quc\cdot(2/3)}
+ {2(f/2)^5\lambda^{39/2}}>10^{-56}.
+\]
+Use the first row with upper length $1300$ below the split and the
+second with $2600$ above it. The rational inequalities including
+both AM--GM constants are checked in \texttt{check\_floor.py}.
+\end{proof}
+
+\section{What survives relaxation?}
+\begin{corollary}\label{band}
+Fix the discrete setting of Theorem~\ref{gap}, and $\epsilon\ge0$.
+Put $D_*=\kappa^2D/\V$ and $\F_\pm=\F\pm\epsilon D_*$.
+For any compact well $K$ in the length range, possibly times compact
+angles, suppose
+\[
+ \min_K\F_->0,\qquad \forall z\in\partial K\quad \F_-(z)>\F_+(c_z)
+ \quad\text{for interior competitors }c_z .
+\]
+Every continuous relaxed energy in the band has an interior minimum
+on $K$ whose value is bounded below by a common positive constant.
+\end{corollary}
+\begin{proof}
+The lower envelope itself has an interior minimum. It is exactly
+the same reference problem with multiplier $(1+\epsilon)m$. Its
+positive critical-value gap bounds all the minima from below.
+\end{proof}
+The boundary includes every artificial cutoff face. Compact angle
+factors without boundary add none. If tolerances vary but the actual
+error is bounded by a fixed fraction $\lambda<1$ of the local tolerance,
+the same test gives the lower bound $(1-\lambda)\min_K\F$ and the
+unmodified reference gap applies. No derivative estimate on a correction
+has been used. The argument concerns the certification method of
+\cite[Sec.~5.3]{DST}. It does not exclude a well established by
+calculating a signed correction which the band failed to resolve.
+
+\begin{corollary}[Numerical consequence of uniform spare margin]\label{numeric}
+On the paper's grid with $m=1$ and $W\ge1$ throughout each well,
+impose (5.31) of \cite{DST} with the allowance $405\cdot10^{-6}D_*$
+and assume the actual relaxed energy differs from the reference
+by at most $279\cdot10^{-6}D_*$ throughout. Then its minimum exceeds
+$1.26\cdot10^{-60}$ in four-dimensional Planck units.
+\end{corollary}
+\begin{proof}
+The band comparisons force an interior reference minimum $p$.
+Pointwise the relaxed energy is at least $(1-279/405)\F$.
+Its minimum is therefore at least $(1-279/405)\F(p)$, strictly
+above $126\cdot10^{-6}D_*(p)$. Apply Theorem~\ref{floor}.
+\end{proof}
+In fact this argument gives the general floor
+$(\epsilon_{\rm test}-\epsilon_{\rm actual})10^{-56}$ for
+positive spare margin in these units. This is a bound on what this
+particular uniform test can certify.
+The source supplies estimates at one sector. It does not assert that
+all sectors pass the test. In particular a much more precise signed
+calculation close to a crossing poses a different question.
+
+\subsection{How much error in the forces is allowed?}
+Define a residual along a vector field $v$ by
+$\mathcal R_v=(\V/\kappa^2)v\F$ evaluated on the reference function
+at the candidate corrected configuration. It includes the derivative
+of the Weyl factor. Use the three simultaneous scalings of
+\eqref{radial}, \eqref{joint}, \eqref{elastic}, with logarithmic
+parameters, and call them $v_1,v_2,v_3$.
+\begin{proposition}\label{forces}
+If $|\mathcal R_v|\le10^{-3}D$ for these three tests, the upper
+bounds in \eqref{price} and the positive lower bound
+$-\partial_{\log F}D\ge0.8D$ still hold with absolute constants.
+In a bounded-denominator, fixed-weight family with a length floor,
+the possibility $n_2=0$ cannot give escape to infinite radius either
+if the same residual bound holds also for the opposite scaling of
+\eqref{split}, $\partial_y,\partial_w,b\partial_b$, and $E\ge-10^{-3}D$.
+\end{proposition}
+\begin{proof}
+Write $\epsilon=10^{-3}$. The first equation of \eqref{radial}
+has additive error $t$ with $|t|\le\epsilon D/3$ on its right,
+so $7E=A-C+t$ and
+$0.87D\le A+P+C\le1.17D$. The second line of \eqref{joint}
+has error at most $\epsilon D+2|t|/7$. The positive terms there
+dominate $(2/7)(A+P+C)$, so the error consumes less than one
+percent. Hence $a(l-a)\ge0.24D$, $a/l\ge1/16$, $|w|\le2$,
+$s_3^2/l^2\le0.28$. In \eqref{elastic} the error in the identity
+is at most $\epsilon D$. Use $P\le(1+\epsilon/21)D$ and
+$7E=A-C+t$ to get the asserted lower bound. The proof of the upper
+estimate for $|n_2|$ uses only $|r_2|\le2\sqrt{1+w^2}\sqrt{P_2}$
+and the shell estimate after this point.
+
+Suppose now $R\to\infty$ with $n_2=0$ and bounded denominator.
+The shell estimate gives $D/l^2\ll 1/(WR^2)=o(1)$.
+Thus $a/l\to1$ and \eqref{joint} with error yields $S=o(D)$.
+The $w$ equation gives $l^2 w=O(D)$ since
+$|\partial_w D|\le11D/2$ termwise and $lxs_1,lys_2=O(D)$.
+Hence $B=o(D)$. The $y$ equation is
+$l^2(1+w^2)y-ls_3 x=O(\epsilon D)$, so $l^2y^2=o(D)$
+and $P_2=o(D)$. The opposite scaling gives
+$H+P_1\le(\epsilon/2+o(1))D$. Finally
+$b\partial_b E=2J(1+s_3/a)$ implies $J\le(\epsilon/2+o(1))D$.
+Now $C=A+t-7E\le A+8\epsilon D$. This contradicts
+$A+P+C\ge0.87D$.
+\end{proof}
+Thus, for the fixed grid, these tests keep positive corrected critical
+points in a compact box if the energy correction is also at most
+$10^{-3}D$ in local units. If there is one real analytic relaxed
+function per effective label on a neighborhood of that box (including
+any compact angles), the same critical-value argument gives a gap.
+This last condition has content. Hidden data could give infinitely
+many different corrections at one label. A bound on function values
+alone also cannot be differentiated to obtain the force tests.
+
+\section{Sharpness at fixed phase}\label{sec:weight}
+The lower bound \eqref{exponents} suggests a precise inverse problem.
+Can the forces in \emph{all} directions be balanced on the scales forced
+by its equality case? We first keep even the simultaneous period grid
+of Proposition~\ref{lattice}. Only the weight of the negative term changes.
+
+\begin{theorem}\label{weight}
+At $\theta=-5/6$, for every sufficiently large integer $m$, there are
+simultaneous labels from Proposition~\ref{lattice} with $n_2=2/3$
+for which \eqref{energy} with $D=mD_0$ has a strict positive minimum
+locally in the eleven variables. There
+\[
+ R\asymp m^{2/3},\qquad \F\asymp m^{-13},\qquad
+ E/D>0.002 .
+\]
+A fixed positive perturbation tolerance suffices in the
+normalized coordinates below. The existence of the multiplier in
+a compactification is an additional physical question.
+\end{theorem}
+\begin{proof}
+Put $\rho=m^{2/3}$. Use rescaled lengths denoted by bars:
+\[
+ X=\rho^{13/4}\bar X,\quad Y=\rho^{7/4}\bar Y,\qquad
+ (U,V,F,W,Z)=\rho(\bar U,\bar V,\bar F,\bar W,\bar Z).
+\]
+Take $h=k=z_2=1$, $z_1$ a nearest odd integer to $m$, and $G$
+nearest to $79966m^{3/2}$ in the required class modulo eight.
+For instance $m=t^2$, $t\equiv1\bmod8$, gives these targets exactly.
+Write
+\[
+ \bar Y=\frac{\bar U\bar V\bar F^2\bar Z}{2q\bar X}
+           e^{-\rho^{-3/4}\xi},\qquad
+ (x,y,w)=\rho^{-3/4}\zeta,\qquad b=\rho^{3/4}\beta.
+\]
+In limiting expressions set $\xi=0$ in the barred lengths.
+The log displacements $r$ follow the order
+$(\bar X,\bar U,\bar V,\bar F,\bar W,\bar Z)$ and have the following center in length coordinates:
+\begin{align*}
+ &(1739928.167825896,\ 187.651414076579,\ 123.697372824537,\\
+ &\hspace{28mm}1253.39670101304,\ 94.7186688748974,\ 198.454008968510).
+\end{align*}
+Let $D_c$ be $D_0$ at this center with zero shear. Normalize $\F$
+by dividing by $\kappa^2\rho^{-19/2}D_c/\V_c$, where $\V_c$ is the
+physical volume at this center and zero transverse coordinates.
+The limit on compact coordinate balls, with two derivatives, is
+\begin{align}
+ f(r)+\frac{e^{-\sigma\cdot r}}{D_c}
+ \left[\frac{\bar l^2}{4}(\xi^2+|\zeta|^2)
+       +\frac{32q\beta^2}{\bar Z(\bar X\bar Y)^2}\right],\qquad
+ \sigma=(0,2,2,3,1,2),\label{limit}\\
+ f(r)=e^{-\sigma\cdot r}\left[
+ \sum_{i=1}^4 p_i e^{v_i\cdot r}-D_0(r,0)/D_c\right].\nonumber
+\end{align}
+Here $\bar l=8q/(\bar U\bar V\bar F\bar Z)$, $p$ is
+$(H,r_1^2/4,r_2^2/4,r_3^2/4)/D_c$ evaluated on the central bars
+with $(n_1,n_2,G)=(2/3,2/3,79966)$ and $b=0$, and the rows are
+\[
+ (v_i)=\begin{pmatrix}
+ -2&-2&0&0&0&-1\\
+ -2&0&-2&0&-2&-2\\
+ 2&-4&-2&-4&-2&-4\\
+ 0&-2&-2&-6&0&-4
+ \end{pmatrix}.
+\]
+Indeed $l=\rho^{-4}\bar l$ while the three unshifted amplitudes
+at $b=0$ have order $\rho^{-19/4}$. The shear products and the $b^2$
+shift are smaller than those amplitudes by $O(\rho^{-3/4})$.
+Expansion of $a/l=e^{\rho^{-3/4}\xi}$ gives the first transverse
+square. The winding norm on the bars is uniformly comparable with
+$|j|$, also bounding the first two derivatives of the vector from
+above. This justifies convergence with derivatives. Notice that
+a fixed interval in $b$ would lose its relative boundary margin.
+The growing range in $b$ is essential to this argument.
+
+The certificate below gives $0.00214<f(0)<0.00215$,
+$\|\nabla f(0)\|_2<4\,10^{-9}$ and $\nabla^2 f(0)\succ0.089 I$.
+On the ball of radius $10^{-6}$ the third derivative norm is below
+$10^4$. For a winding summand relative derivative bounds through
+order three are $11,165,3047$, by the chain rule applied to
+$(\sum a_i e^{2r_i})^{-11/2}$ with $a_i\ge0$. The inner sum has
+relative bounds $2,4,8$. Use $\|\sigma\|<5$, $\|v_i-\sigma\|<13$,
+$\sum p_i<1.003$ and multiply the center bounds by at most
+$e^{16\cdot10^{-6}}$. Thus the Hessian exceeds $0.079 I$ on the
+ball. Taylor's inequality places the minimum in its interior,
+with value above $0.00213$. The change in normalized Casimir
+magnitude is at most a factor $e^{16\cdot10^{-6}}$.
+
+At this point the transverse block in \eqref{limit} is positive
+definite with zero mixed derivatives. On a small fixed ball about
+the full point the limiting function therefore has a positive lower
+bound, positive Hessian and a positive gap from center to boundary.
+These persist for large $m$ and uniformly small $C^2$ perturbations.
+For small $C^0$ perturbations the energy and boundary tests suffice
+for an interior minimum, possibly degenerate. The volume has order
+$\rho^{10}$, proving the energy exponent.
+\end{proof}
+
+\subsection{A third price and a failure of parametric control}\label{sec:fine}
+The exponent fourteen on $|n_2|$ in \eqref{exponents} has content
+even with $m=1$ and $d=6$ fixed. Suppose the second effective flux
+alone can be refined to $n_2=2/(3j)$, $j$ an unbounded positive integer.
+Use the same center, put $r_0=j^{2/3}$, multiply the five short
+lengths by $r_0$, and now multiply $\bar X,\bar Y$ by $r_0^4,r_0$.
+Take $n_1$ near $2j/3$, $G$ near $79966j$ with bounded rounding
+errors. Multiply the log displacement from the square and the shears
+by $j^{-1}$ in place of $\rho^{-3/4}$, and set $b=\beta$.
+After division by $r_0^{-11}$ in the local energy the same limit
+\eqref{limit} follows. Indeed $l$ scales by $r_0^{-4}$, the three
+bare amplitudes by $r_0^{-11/2}$ up to rounding, and the nonlinear
+shifts are relatively $O(1/j)$ on compact sets. Thus
+$\F\asymp r_0^{-21}=j^{-14}$ at strict positive minima in this
+enlargement. This is forbidden by Proposition~\ref{lattice}.
+
+There is also a physical distinction between these two limits. The
+one-dimensional projection of the point-source Poisson equation in
+\cite[Sec.~3]{DST} has exact root mean square
+\[
+ \|h_x\|_{\rm rms}=\frac{32q}{\sqrt{11520}}\frac{X}{YUVZ}.
+\]
+Indeed the two equally weighted slices at $1/4,3/4$ have unit
+absolute Fourier coefficient on the even modes and zero on the odd
+ones. Square the inverse Laplacian multiplier and sum
+$2\sum_{k\ge1}(4\pi k)^{-4}=1/11520$. Normalized positive smoothing
+on a proper scale $o(X)$ gives the same asymptotic by dominated
+convergence. In the refined-flux limit this quantity stays away
+from zero. In Theorem~\ref{weight} it is $O(m^{-1})$.
+At joint saturation in Theorem~\ref{trade}, the same formula gives
+$\|h_x\|_{\rm rms}\asymp 1/(md^2)$.
+In particular a growing phase denominator improves this projected
+profile as well.
+
+\subsection{Reproducible enclosures for the five-dimensional sum}
+The two files \texttt{casimir.py} and \texttt{check\_weight.py}
+use integer and rational arithmetic. We detail the error estimates
+so that the numerical part of Theorem~\ref{weight} can be checked
+independently. For the five components set $x_i=t(v_j)_i^2$. The
+heat integral for $D_0$ is the sum of
+\[
+ 16384\pi^{5/2}\int_0^\infty t^{11/2}e^{-\sum x_i}\,d\log t .
+\]
+Insert $x_i$ or $x_i x_j$ to form positive moments $M_i,M_{ij}$.
+The derivatives are $-2M_i$ and $4(M_{ij}-\delta_{ij}M_i)$.
+Use $L_c=\min(U,V,F/6,W,Z)$ fixed at the center,
+$s=(17/16)^j$, $t=s^2/L_c^2$, mesh $h=2\log(17/16)$.
+For each monomial the log integrand is a constant times
+$\exp(\alpha u-B e^u)$ with $\alpha\le15/2$, $B>0$.
+Poisson summation and shifting the Fourier integral by
+$\pm i\pi/4$ bound the relative error of the infinite sum by
+$32/(\exp(\pi^2/(2h))-1)<10^{-15}$, since
+$(\cos(\pi/4))^{-\alpha}<16$. Positivity permits summing these
+errors before any derivative subtractions.
+
+For $2j_s\equiv d\bmod12$, $12j_t-10j_s\equiv d\bmod12$.
+The six odd classes separate the product into five one-dimensional
+sums each. After removing the common factor and mesh, the summands
+including moments are bounded in aggregate by $18\cdot5^5s^6$ for
+$s\le1$, and $18\cdot6^5s^{11}e^{-s^2/4}$ for $s\ge1$.
+Indeed a monomial times $e^{-\sum x_i/2}$ is at most three,
+$\sum x_i\ge5s^2/4$, and the one-dimensional Gaussian sums at
+half and quarter rate are at most $2+\sqrt{2\pi}/s$ and
+$2+2\sqrt{\pi}/s$ by integral comparison. Sum the two tails
+outside $-140\le j\le54$ geometrically (upper tail ratio below
+$1/2$). On each ray stop at $x\ge192$ and bound the rest by
+$3e^{-96}(1+2/\Delta x)$ using the first omitted increment.
+Repeated squaring brackets $e^{-x}$ by $(1-x/2^{96})^{2^{96}}$
+and $(1+x/2^{96})^{-2^{96}}$ for $0\le x<128$.
+Above that cutoff $2^{-112}$ is an upper bound. The code rounds
+outwards and uses alternating Machin series for $\pi$.
+
+The checker bounds each normalized input $p_i,D'_0/D_c,D''_0/D_c$
+within $10^{-11}$ of its rational lower approximation (the four
+positive terms are increasing in $\pi$ after eliminating $\bar Y$).
+For these approximations it checks the gradient entrywise below
+$10^{-9}$ in absolute value and positive pivots after subtracting
+$0.09 I$ from the Hessian. With $|v_{ij}-\sigma_j|\le9$ the
+entry errors are at most $37\cdot10^{-11}$ and $331\cdot10^{-11}$
+respectively. The Euclidean and operator estimates in the proof follow.
+
+\section{An accumulating family when the winding offset can move}
+\label{sec:drifting-winding}
+In this section the weight is initially one, $m$ is a new integer
+index, and $\theta$ denotes the \emph{negative} of the signed phase
+in \eqref{wind}. All length and energy symbols below are local.
+
+There is a converse experiment in which the obstruction can be defeated.
+In the reference potential (4.15)--(4.16) of the source paper, replace
+$5/6$ in its (2.43) by a rational $\theta$, keeping the other
+coefficients fixed. Retain the simultaneous grid of
+Proposition~\ref{lattice} for $(n_1,n_2,g_{\rm eff})$ while allowing
+the phase to vary independently. Call this the enlarged potential. This choice isolates a
+specific arithmetic question for a geometric construction. The three
+labels and the offset have not been shown to lift simultaneously to
+the required global data. In particular the following theorem gives no
+such lift for the original wall bundle.
+
+\begin{theorem}\label{drift}
+For all sufficiently large integers $m$ there are rational
+$\theta_m=1-c_m/m^3$, $c_m\to c>0$, and labels
+$n_1\asymp m^6$, $n_2=2/3$, $g_{\rm eff}\asymp m^{15}$ for which
+the enlarged potential has a positive strict local minimum in its
+eleven real variables. At this minimum the seven lengths have orders
+\[
+ (X,Y,U,V,F,W,Z)\asymp
+ (m^{16},m^{10},m^4,m^4,m^7,m^4,m^4),
+ \qquad \frac{V_{\rm ref}}{M_4^4}\asymp m^{-93}.
+\]
+Here and below the comparison of vectors is componentwise. The
+positive energy remains a fixed fraction, bounded away from zero,
+of the magnitude of the Casimir term. The well persists under any
+perturbation tending to zero in $C^2$ on a fixed neighborhood in the
+normalized coordinates and energy units given below. No uniform
+bound on physical corrections is assumed to have been established.
+
+\end{theorem}
+\begin{proof}
+Use lower case $(x,y,u,v,f,w,z)$ for the seven lengths after dividing
+out the indicated powers of $m$, and take $q=(2\pi)^3$ in the units of the
+source. First impose the vanishing of the large square, so that
+\[
+ x=uvf^2z/(2qy).
+\]
+At zero shears, the four positive terms following this cancellation
+have coefficients, after multiplication of the local energy density
+by $m^{44}$,
+\[
+ P_1=\left(\frac{q\nu}{2xvwz}\right)^2,\qquad
+ P_2=\left(\frac{q}{3yuwz}\right)^2,\qquad
+ P_3=\left(\frac{q\gamma}{2xyfz}\right)^2,\qquad
+ T=\frac{2q}{3zx^2u^2}.
+\]
+Here $\nu,\gamma$ are the limits of $n_1/m^6,g_{\rm eff}/m^{15}$.
+The winding sum in these units tends to
+\[
+ D_*=K\sum_{j\in(\mathbb Z+1/2)^4}
+ (u^2j_1^2+v^2j_2^2+z^2j_3^2+Q^2j_4^2)^{-11/2},
+ \quad Q^2=w^2+c^2f^2,
+\]
+with $K$ the positive prefactor from (4.16). Indeed the surviving
+terms have $j_t=j_s$. We bound the remaining tail later in the proof. The combination $Q$ permits two independent positive
+logarithmic derivatives of the magnitude of the winding energy
+with respect to the inverse lengths $f^{-1},w^{-1}$.
+
+Choose the following center, using exact decimals,
+\[
+ (u,v,z)=(0.78803006859,0.58904608826,0.86476633568),\;
+ h=\tfrac{2977}{3994},\; Q=1,\; w=\sqrt{1-h}.
+\]
+With $D_0$ the value of the four-dimensional sum including $K$
+at this center, prescribe
+\[
+ (P_1,P_2,P_3,T)/D_0=p=(129,379,243,250)/1000.
+\]
+These equations determine positive parameters without any
+compatibility condition. First use $P_2$ to determine $y$ and $T$
+to determine $x$. Next solve $f^2=2qxy/(uvz)$ and set
+$c=\sqrt h/f$. Finally use $P_1,P_3$ to determine $\nu,\gamma$.
+The equality $Q=1$ holds at the center only.
+
+Let $r$ denote log deviations in the order $(y,u,v,f,w,z)$ and
+always eliminate $x$ by the square equation. The limiting
+Einstein-frame potential in units of its central Casimir magnitude is
+\[
+ G(r)=e^{-s\cdot r}\left[\sum_{i=1}^4 p_i e^{v_i\cdot r}
+                       -D_*(r)/D_0\right],
+ \qquad s=(0,2,2,3,1,2),
+\]
+where the four rows $v_i$ are
+\[
+ \begin{pmatrix}
+  2&-2&-4&-4&-2&-4\\
+ -2&-2&0&0&-2&-2\\
+  0&-2&-2&-6&0&-4\\
+  2&-4&-2&-4&0&-3
+ \end{pmatrix}.
+\]
+In particular $G(0)=\delta=1/1000$.
+We give details of a rational certificate for a strict positive well
+within $\|r\|_2\le10^{-5}$.
+
+Use positive odd indices for the four winding coordinates, dropping
+common factors. For each index let $a$ be the vector of its four
+squared length contributions at the center and $t=\sum a_i$.
+The corresponding six fractions of squared length are
+\[
+ b=t^{-1}(0,a_1,a_2,h a_4,(1-h)a_4,a_3).
+\]
+The first two derivatives of $D_*/D_0$ at the origin are the
+averages of $-11 b$ and $143bb^{\mathsf T}-22\operatorname{diag}(b)$
+with weights $t^{-11/2}$. Write
+$J(r)=e^{s\cdot r}(G(r)-\delta)$.
+The accompanying \texttt{check\_winding.py} verifies by integer
+sums and rational elimination that
+\[
+ \|\nabla J(0)\|_2<10^{-8},\qquad
+ \nabla^2 J(0)\succ (6/25)I
+\]
+for the finite averages over odd indices through $47$, using weights
+$t^2 2^{-120}\lfloor 2^{120}t^{-15/2}\rfloor$ and renormalizing.
+The sum of the absolute rounding errors is at most
+$24^4\cdot10^8\cdot 2^{-120}$ since $t<10^4$.
+The central summand exceeds $0.004$. For odd maximum index
+$k\ge49$ the shell has at most $0.6k^3$ points and
+$\sqrt t\ge0.58k$. Thus the omitted mass relative to the central
+summand is at most
+\[
+ \frac{0.6\,(0.58)^{-11}}{0.004\cdot14\cdot47^7}<8.5\cdot10^{-9},
+\]
+by the integral comparison with step two.
+The derivative averages have integrands of norm at most $11$ and
+$165$, respectively. Renormalization costs at most twice the missing
+fraction times these bounds. Using $J(0)=0$ and $\|s\|_2<5$ gives
+\[
+ \|\nabla G(0)\|_2<3\cdot10^{-7},\qquad
+ \nabla^2G(0)\succ0.239 I.
+\]
+On the stated ball $\|\nabla^3G\|<9000$. Indeed each normalized
+winding summand has derivative bounds relative to its value
+$11,165,3047$ through order three by differentiating
+$(\sum a_i e^{2r_i})^{-11/2}$ with the split coordinates understood.
+The first three differentiated sums inside the power have norms
+bounded by $2,4,8$ times that sum. Including the outer exponential
+gives the upper bound
+\[
+ e^{16\cdot10^{-5}}(3047+15\cdot165+75\cdot11+125)
+ +1.001\cdot13^3 e^{13\cdot10^{-5}}<9000.
+\]
+Hence the Hessian exceeds $0.149 I$ throughout. Taylor's inequality
+makes the boundary values strictly higher than $G(0)$ and the
+minimum greater than $0.000999$. This verifies the limiting well.
+
+It remains to release the square and the four additional fields.
+Choose $d_m$ nearest to $m^3/c$ and $c_m=m^3/d_m$,
+so $\theta_m=1-1/d_m$ has exact denominator $d_m$.
+Set $z_2=1$ and round $m^6\nu$ to $2z_1/3$ with $z_1$ odd, then
+$m^{15}\gamma$ to the required class modulo eight. Use new coordinates $\xi,\eta,\beta$ with
+$\eta\in\mathbb R^3$,
+\[
+ x=\frac{uvf^2z}{2qy}e^{-m^{-3}\xi},\qquad
+ (d_x,d_y,d_w)=m^{-3}\eta,\qquad b_{\rm wall}=m^6\beta .
+\]
+Normalize the local energy by $m^{44}/D_0$ and multiply by the ratio
+of central to current seven-volume. On fixed compact coordinate
+neighborhoods the resulting potential converges in $C^2$ to
+\[
+ G(r)+\frac{e^{-s\cdot r}}{D_0}
+ \left[
+  \left(\frac{4q}{uvfz}\right)^2(\xi^2+\|\eta\|^2)
+       +\frac{32q}{zx^2y^2}\beta^2
+ \right],
+\]
+where $x$ in the limit obeys the square equation.
+In fact $\ell_B/2$ has order $m^{-19}$ and the three bare
+flux amplitudes order $m^{-22}$. The shear products in these
+amplitudes are smaller by $m^{-3}$, as is the relative correction
+$16b_{\rm wall}^2/g_{\rm eff}$ for bounded $\beta$.
+For the winding sum, after division of lengths by $m^4$, the norm
+of an image is uniformly comparable to
+\[
+ m^3|j_t-j_s|+|j_s|+|j_u|+|j_v|+|j_z|.
+\]
+This follows by a triangular change of variables with bounded
+coefficients and bounded inverse in the rescaled basis. Its first
+two coordinate derivatives as a vector are bounded by the same
+expression times a constant. Thus the sum and its first two
+derivatives from images with $j_t-j_s\ne0$ are
+$O(\sum_{k\ge1}(m^3k)^{-7})=O(m^{-21})$ by summing over the
+four remaining indices in shells. The diagonal images converge
+with two derivatives by the same summable bound. This proves the
+claimed convergence.
+
+The limiting minimum extends with $\xi=\eta=\beta=0$ and strictly
+positive transverse Hessian. On a sufficiently small closed ball
+the positive lower bound, the boundary gap and the Hessian lower
+bound therefore persist, including under the stated perturbations.
+Finally $V_{\rm ref}/M_4^4=\kappa_{11}^2 E_{\rm ref}/\mathrm{Vol}_7$
+and the physical volume has order $m^{49}$. This proves the assertion.
+\end{proof}
+
+The essential change is the short diagonal family $j_t=j_s$.
+Its windings retain nonzero sensitivity to the large fiber because
+$(1-\theta_m)F$ remains comparable to $W$. Replacing this offset by
+exact resonance would erase that derivative. A physical realization
+would require compatible wall and flux data for the drifting offset,
+and uniform control of the matched profiles and of every extra mode
+in this limit. The finite-dimensional certificate by itself provides
+neither.
+
+\subsection{Simultaneous sharpness}
+Restore an arbitrary multiplier $M\ge1$. In the preceding construction
+multiply the five short lengths by $M^{2/3}$, the two long lengths
+by $M^{13/6},M^{7/6}$ respectively, the two targets for $n_1,G$
+by $M,M^{3/2}$ before rounding, and the wall amplitude by $M^{1/2}$.
+Divide the three shear displacements and the logarithmic displacement
+from the large square by $M^{1/2}$. Keep $n_2$ and the phase unchanged.
+All four positive terms at zero transverse coordinates and the Casimir
+term pick up $M^{-19/3}$ before rounding. The stiff amplitude
+$\ell_B$ picks up $M^{-8/3}$, so its square with the new displacements
+has precisely the same weight. The volume picks up $M^{20/3}$.
+Both the shear product errors and the relative wall shift acquire
+another factor $M^{-1/2}$, and the relative rounding errors can only
+improve in the uniform upper bounds. The preceding convergence
+therefore holds uniformly for $M\ge1$ as $m\to\infty$.
+Equivalently we may take any large integer denominator $d$, choosing
+$m$ nearest to $(cd)^{1/3}$ and $c_m=m^3/d$. It follows that
+\[
+ R\asymp M^{2/3}d^{7/3},\qquad
+ \F\asymp M^{-13}d^{-31}.
+\]
+Thus neither exponent in Theorem~\ref{trade} can be improved, even
+with a uniform local margin and the simultaneous three-label grid.
+At unit weight the altered input is the freedom to choose the offset
+independently of those labels.
+\subsection{A cost of moving the offset on the same wall}
+There is a quantitative obstruction even if one tries to replace
+the flat connection on the generic torus by a slightly curved one.
+It is useful to state precisely which matching data are fixed.
+
+\paragraph{Torus estimate.}
+For a smooth $E_8$ connection $A$ on a fixed flat three-torus write
+$\operatorname{CS}(A)\in\mathbb R/\mathbb Z$ for its normalized
+Chern--Simons period. The set $S$ of flat periods is finite, and
+\[
+ \operatorname{dist}(\operatorname{CS}(A),S)
+       \le C\|F_A\|_{L^2}^{3/2}.
+\]
+The same constant up to a bounded factor works for metrics uniformly
+comparable to the fixed metric.
+
+\paragraph{Proof.}
+The compact real algebraic set of commuting triples in $E_8$ has
+finitely many semialgebraic path components. The period is constant
+on each by the first variation formula along piecewise smooth paths
+of flat connections. One can realize a path of representations by
+the associated flat bundles over the torus times the path interval,
+trivializing in the interval direction.
+
+If the bound failed there would be a sequence with curvature tending
+to zero in $L^2$. Uhlenbeck weak compactness for $2>3/2$
+(K.~Uhlenbeck, \emph{Connections with $L^p$ bounds on curvature},
+Comm. Math. Phys. 83 (1982), 31--42) gives after gauge and passage
+to a subsequence a flat limit $A_0$, weakly in $W^{1,2}$ and
+strongly in $L^4$. Put $d_0=d_{A_0}$. We may take the small
+difference $a=A-A_0$ coclosed. Indeed the gauge equation
+$d_0^*a=0$ in $W^{-1,4}$ has linearization $d_0^*d_0$ on
+$W^{1,4}$ gauge parameters perpendicular to parallel sections,
+an isomorphism onto the corresponding annihilator. The implicit
+function theorem applies since $W^{1,4}$ embeds in $C^0$. This
+gauge keeps $a$ small in $L^4$, and $d_0a=F_A-a\wedge a$
+then gives $W^{1,2}$ regularity by ellipticity. The gauge change
+preserves the period modulo integers by smooth approximation.
+
+Write $a=h+r$ with $h$ harmonic and $r$ orthogonal to harmonic
+one-forms. Since both metric and background are flat, $h$ and
+$h\wedge h$ are parallel. Projecting $F_A=d_0r+a\wedge a$
+orthogonally off harmonic two-forms and using the elliptic estimate
+and Sobolev embedding gives
+\[
+ \|r\|_{W^{1,2}}\le C_0\big(
+ \|F_A\|_2+(\|h\|_4+\|r\|_4)\|r\|_{W^{1,2}}\big).
+\]
+Absorb the last term. Thus both $d_0a$ and $a\wedge a$ are
+$O(\|F_A\|_2)$ in $L^2$. Write $B=\|F_A\|_2$.
+In transgression the quadratic term is $O(B^2)$ by orthogonality
+of $h$ to $*d_0r$. In the cubic term the linear term in $r$ vanishes
+since $*(h\wedge h)$ is harmonic. The terms with two or three copies
+of $r$ are $O(B^2)$ by the estimates above. It remains to control the
+purely harmonic term. We have $\|h\wedge h\|_2=O(B)$.
+
+Here is the elementary Lie algebra inequality needed even at singular
+flat connections. In a compact Lie algebra with invariant inner product,
+let $b$ be the largest norm of the three pairwise brackets of $X,Y,Z$.
+Then
+\[
+ |\langle X,[Y,Z]\rangle|\le C b^{3/2}.
+\]
+If $b>0$, put $X$ in a Cartan algebra and project orthogonally onto
+the common kernel of the roots with $|\alpha(X)|\le\sqrt b$,
+obtaining $X_0$. The projection error is $O(\sqrt b)$ by linear
+algebra, uniformly because only finitely many subsets occur.
+Pair the error with $[Y,Z]$. In the remaining pairing use
+$\langle[X_0,Y],Z\rangle$. Each surviving root plane has
+$|\alpha(X_0)|\ll|\alpha(X)|$, and both its $Y$ and $Z$ projections
+are bounded by $b/|\alpha(X)|$. Its contribution is $O(b^{3/2})$.
+The case $b=0$ is immediate. Apply this pointwise to the parallel
+coefficients of $h$. This proves the required $O(B^{3/2})$ bound,
+contradicting failure of the estimate. The exponent is sharp on the
+trivial bundle. Take a constant connection $\epsilon(X\,du+Y\,dv+
+Z\,ds)$ with nonzero invariant triple product. Its curvature is of
+order $\epsilon^2$ and its period of order $\epsilon^3$ near zero.
+\hfill$\square$
+
+\paragraph{Consequence for the drifting family.}
+Return to unit multiplier. Keep the generic torus with $t=s$ in the source's (2.39).
+Suppose that on a fraction bounded below of the wall, foliated by
+such torus slices with comparable product measure, the required
+gauge period is
+\[
+ (-8+8\theta_m)/4+o(m^{-3})
+   =-2c_m m^{-3}+o(m^{-3})\pmod1
+\]
+uniformly. This assumes in particular that no other contribution to
+the matching supplies the leading shift. The slice metric divided
+by $m^8$ is uniformly comparable to a fixed flat metric because
+$U,V,W,(1-\theta_m)F$ all have order $m^4$.
+Since $0\in S$ and $S$ is finite, the curvature norm on each
+rescaled slice is at least a constant times $m^{-2}$.
+The physical mean square of tangential curvature is therefore
+$\gtrsim m^{-16}m^{-4}=m^{-20}$. With area-to-volume factor
+of order $Z^{-1}$ the associated positive magnetic energy density
+is $\gtrsim m^{-24}$, exceeding the $m^{-44}$ scale by a factor
+of order at least $m^{20}$. Under these slicing and matching
+hypotheses, a small nonflat deformation on the same wall cannot
+supply the missing periods within this energy budget.
+
+\section{A wall obstruction independent of rationality}\label{sec:anywall}
+Return to the signed phase of \eqref{wind}. A winding that stabilizes
+the fibre must also pass a period test on the wall. This observation
+excludes much more than the diagonal example. We specify the matching
+assumption so that the result can also be used to identify which term
+a different construction must supply.
+
+\begin{theorem}\label{wall}
+Let $m$ be bounded above, all lengths at least $\delta>0$,
+$|n_2|\ge c>0$, and the first three force tests of
+Proposition~\ref{forces} hold. Permit \emph{arbitrary real} $\theta$.
+For every primitive pair of odd integers $(p,s)$ use the generic
+three-torus with circles $u,v$ and $(t,s_{\rm coord})=(p,s)\sigma$
+up to translation. Suppose some such slice for each pair carries
+an $E_8$ connection with
+\[
+ \operatorname{CS}\equiv-2(p+\theta s)\pmod1,\qquad
+ \big(\operatorname{mean}|F_A|^2\big)^{1/2}\le C\sqrt{ZD}.
+\]
+The mean uses the rectangular slice metric with lengths
+$U,V,B_{p,s}$, where
+$B_{p,s}^2=(F(p+\theta s)+wWs)^2+W^2s^2$.
+Then $R$ is bounded. The same conclusion holds if, for pairs with
+$0<|p+\theta s|\to0$, the period has an additional error
+$o(|p+\theta s|)$ uniformly, with the same curvature test.
+\end{theorem}
+
+The period is the boundary law for $c_0=-8,\ p'_3=c_0\theta$
+when the flux on the swept cylinder has the stated homogeneous
+period and other transgressions vanish. Both windings are odd so
+the half-shift preserves the circle. The curvature hypothesis follows
+by averaging if this law holds on a fixed positive fraction of
+parallel slices and the total magnetic energy per internal volume
+is $O(D)$, with the product measures of the mean metric. Indeed,
+Haar measure disintegrates over translates of each primitive subtorus,
+restriction decreases the curvature norm, and the wall carries the
+factor $1/Z$. A uniform comparison of measures and metrics only changes
+the constant. The theorem explicitly leaves open extra period
+contributions of leading order.
+
+\begin{proof}
+Let $\lambda=\min_j|v_j|$. Uniformly in the shape, images with
+$|v_j|>M\lambda$ contribute $O(M^{-6}D)$ to $D$ and in absolute
+value to its logarithmic $F$ derivative. To see this, cover a ball
+of radius $t\ge\lambda$ by $O((t/\lambda)^5)$ balls of radius
+$\lambda/2$. Subtract a chosen image in each occupied ball and
+add a shortest image. The translated points are still in the affine
+lattice, now of length at most $2\lambda$. Their count is bounded
+by $(2\lambda)^{11}D$ divided by the winding prefactor including
+$m$. Sum the shells and use $|w|\le2$ for the derivative.
+
+It follows from \eqref{elastic} with errors that an image exists with
+\begin{equation}\label{picked}
+ |v_j|\le M\lambda,\qquad F|j_t+\theta j_s|\ge c_1\lambda
+\end{equation}
+for fixed $M,c_1>0$. Otherwise the derivative on the inner ball
+would be at most $11c_1D$. Also
+$U,V,W,Z\le2\lambda$. Suppose $R$ escapes. Then $F/\lambda\to\infty$.
+Indeed if $F\ll\lambda$ along a subsequence, ordinary triangular
+counting above $\lambda$ gives $D\ll m/(T\lambda^6)$ and
+$|n_2|\ll m\lambda^{-3/2}$ by the first bound of \eqref{price},
+a contradiction.
+
+Write $g=\gcd(2j_t,2j_s)$ positive, $(p,s)=(2j_t,2j_s)/g$.
+The normalized period required on this primitive slice has distance
+$\asymp\lambda/(gF)$ from zero and tends to zero. Its third length is
+$O(\lambda/g)$. Pull the connection back to the unit coordinate torus.
+Its curvature norm is at most
+\[
+ C\big(UV+\max(U,V)\lambda/g\big)\sqrt{ZD}.
+\]
+To compare at the scale of the selected winding, pull back further by the degree $g$ map of the third circle.
+The period multiplies by $g$, hence has distance
+$\asymp\lambda/F$ from the finite set of flat periods for large
+indices. The new curvature norm is at most
+$C\max(U,V)\lambda\sqrt{ZD}$, using $UV\le2\lambda\max(U,V)$.
+Since $D\ll l^2$, this is at most
+\[
+ C'\frac{\lambda}{F\min(U,V)\sqrt Z}
+ \ll_\delta\lambda/F.
+\]
+The torus estimate in the preceding section gives
+$\lambda/F\ll_\delta(\lambda/F)^{3/2}$, impossible.
+\end{proof}
+
+\subsection{An averaged period suffices}\label{sec:averaged}
+One might object that a small Chern--Simons period on every slice
+presupposes a homogeneous bulk field. In fact neither the pointwise
+period nor pointwise small curvature is needed.
+
+\begin{theorem}\label{mean}
+Keep the first sentence of Theorem~\ref{wall}, permitting arbitrary real phases. On the covering
+coordinates with normalized Haar averages, suppose the tangential
+wall curvature has root mean square $O(\sqrt{ZD})$. Suppose the
+bulk four-form divided by $q$, restricted to the directions
+$u,v,t,s_{\rm coord},z$, has root mean square $O(l)$ in the mean
+metric and mean coefficients $-8,-8\theta$ on
+$du\,dv\,dt\,dz$ and $du\,dv\,ds_{\rm coord}\,dz$, respectively.
+Products here denote wedge products. Impose the cylinder period law
+(2.30) of \cite{DST} almost everywhere on translates of all primitive
+odd pairs, with zero gravitational term in the reference frame.
+Then $R$ is bounded.
+\end{theorem}
+\begin{proof}
+Use the same contradiction sequence, put $\tau=\lambda/F\to0$
+and take the possibly multiple winding $(2j_t,2j_s)$ selected by
+\eqref{picked}. Let $I$ be the \emph{real} bulk integral on the
+corresponding cylinder, with multiplicity, as the base and torus
+translate vary. The interval and exchange give the factor $1/4$.
+Fubini gives
+\[
+ |\mathbb E I|=|-2(2j_t+2\theta j_s)|\asymp\tau,\qquad
+ \|I\|_2\ll UV\lambda Z l\ll\tau.
+\]
+Indeed the integration Jacobian is at most a constant times
+$UV\lambda Z$, and Jensen's inequality followed by averaging
+translations bounds the second moment even for a multiple cover.
+Let $B$ be the curvature norm after pullback to the unit wall torus.
+As before
+$\mathbb E B^2\ll\max(U,V)^2\lambda^2 Z D\ll_\delta\tau^2$.
+The cylinder law and torus estimate give
+$\operatorname{dist}(I,S+\Z)\ll B^{3/2}$, with $S$ the finite
+set of flat periods. Since $0$ is isolated in $S+\Z$,
+$|I|\le\operatorname{dist}(I,S+\Z)+C I^2$ on the real line.
+Taking expectations gives
+$\tau\ll\tau^{3/2}+\tau^2$, a contradiction.
+\end{proof}
+
+This argument permits an additive period error of mean absolute value
+$o(\tau)$ on the selected covers. If a gravitational character is
+retained, a small-curvature estimate for it with the same averaged
+conclusion would also suffice, with the half-level and reference lift
+specified. The hypotheses concern the projection onto two fibre legs
+$u,v$ and one wrapped leg in addition to $z$. The singular purely
+transverse monopole term restricts to zero there. The theorem does
+not posit finite unregulated mean square of the full monopole.
+A new source or a transgression contributing at order $\tau$ is a
+concrete way this argument could fail.
+
+\section{The integral image of the six periods}\label{sec:period-lattice}
+
+In this section equation numbers beginning with a section number or the
+letter A refer to De Luca, Silverstein and Torroba, arXiv:2612.30255v1.
+Their Appendix A.5 constructs integral changes of flux. We prove a
+converse for the relative integral group, justifying the domain of Proposition~\ref{lattice}.
+
+\subsection{What is held fixed}
+
+Let $D$ be the exterior of the four planes at $N=4$, with orientation
+local system $\mathcal L$. Fix the boundary and link data, including
+trivializations for differences. Work in the reference frame used in
+Appendix A.5. Consider the affine family obtained from (A.44) by
+adding classes of $H^4(D,\partial D;\mathcal L)$. This choice makes the
+mathematical scope explicit. We take the existence of the initial
+shifted field and its boundary prescription from that paper. Any
+additional physical selection rule could reduce this family. Changing
+the boundary character can change its origin.
+
+Write $f=dt+4x\,dy$. Inside wedge products only, denote coordinate
+differentials by the corresponding lower-case letters. In the order
+$(p_1,p_2,p'_1,p'_2,p'_3,g)$ the six complementary tests are
+\[
+      yuf,\quad xvf,\quad yus,\quad xvs,\quad xyf,\quad uvs .
+\]
+Each is closed and invariant. By Poincar\'e--Lefschetz duality and the
+normalization of Appendix A.5, a relative change has coordinates equal
+to the periods of these tests on one integral three-cycle, multiplied
+by $16$ and with fixed coordinate signs. The signs are immaterial in the
+lattice below.
+
+\begin{theorem}\label{thm:relative-lattice}
+The image of the relative integral group in these coordinates is
+\[
+       8\mathbb Z^6+4\mathbb Z(1,1,1,1,0,1).
+\]
+\end{theorem}
+
+\begin{proof}
+We give the details of the converse because the half-translation in
+the fibre couples the parities of five different measurements.
+
+\smallskip\noindent\emph{The group and the tests.}
+Let $\Gamma$ be the group on the unwrapped interval cover generated
+by the deck translations, the glides $A,B$ and the endpoint exchange
+$\Omega$ of (2.17). Project to the glide group $\Delta$ on the
+$(x,y)$-plane. The squares of $A,B$ project to the unit translations
+in $y,x$ respectively. Thus $\Delta$ is generated by these two glides.
+Its translation subgroup has index four and the quotient plane has
+two order-two cone points and no mirrors. Indeed, on the base torus
+the two glides are free and their product has four fixed points paired
+by a glide. The kernel is the lattice
+\[
+ L=\mathbb Z^4+\mathbb Z d,\qquad d=(e_u+e_v+e_t+e_s)/2 .
+\]
+Here $d$ acts also by reflection of the interval. This description
+follows by first reducing a motion to a base translation times one of
+$1,A,B,AB$ and a possible $\Omega$. The residual integral fibre
+translations and $\Omega$ commute and $\Omega^2$ translates by $2d$.
+On the ordered fibre $u,v,t,s$ the two linear actions are
+\[
+ A=(-,+,-,-),\qquad B=(+,-,-,-).
+\]
+
+The lifted fixed planes have codimension five. By general position
+their complement in the contractible cover is three-connected.
+Deleting small open tubes instead gives the same homotopy type.
+The action there is free, so the classifying map induces
+$H_3(D;\mathbb Z)\simeq H_3(\Gamma;\mathbb Z)$. For the latter group
+we can use the homotopy quotient of the full cover. Contracting $z$
+equivariantly to $1/4$ and dividing by the free action of $L$ gives
+the torus bundle over the homotopy quotient of the base plane by
+$\Delta$, with fibre $\mathbb R^4/L$. The tests extend to this model
+as invariant forms. In particular calculations may use sweeps in the
+middle fibre even though actual cycles in $D$ must miss the planes.
+
+Use the homology spectral sequence of this bundle,
+\[
+ E^2_{p,q}=H_p(\Delta;\textstyle\bigwedge^q L)
+       \ \Longrightarrow\ H_{p+q}(\Gamma;\mathbb Z),
+\]
+and write $F_p$ for its increasing filtration in degree three.
+A model for the base is the surface with two cone disks removed,
+with each boundary circle attached to a copy of $BC_2$ by the map
+classifying its double cover. This follows by contracting each cone
+disk to its centre equivariantly. Mayer--Vietoris gives
+$H_4(\Delta;\mathbb Z)=0$ and shows that $H_3(\Delta;\mathbb Z)$
+is generated by the two cone groups. Each stabilizer has an order-two
+lift in $\Gamma$, the reflection fixing a lifted plane. The cone
+generators therefore lift to torsion classes. Subtracting them we
+may work in $F_2$, without changing any real period.
+
+\smallskip\noindent\emph{The two-dimensional base term.}
+There is no incoming differential at $(2,1)$ since
+$H_4(\Delta;\mathbb Z)=0$. Transfer the resulting class of
+$H_2(\Delta;L)$ to the translation subgroup, obtaining
+$w\in H_2(\mathbb Z^2;L)=L$ using the orientation $dx\wedge dy$.
+Deck invariance, including its orientation sign, puts $w$ in the
+span of $e_t,e_s$. Integration on the fourfold cover gives the
+periods $w_t/4,w_s/4$ of $xyf,xys$. Indeed, these forms have two base
+legs and evaluate on the fibre component over the oriented base
+fundamental class by $dt,ds$ respectively. Since
+$xys=d(f\wedge ds)/4$ in differential notation, $w_s=0$.
+
+There is one further parity constraint. Factor transfer through the
+index-two orientation-preserving subgroup, whose base is the
+homotopy quotient of the torus by a half-turn $C$. At a fixed point
+its oriented local degree-two homology with coefficients in $L$ is
+$H_0(C_2;L)$ by the equivariant Thom isomorphism. Transfer to the
+ordinary local homology $L$ is the norm $1+C$ (sum the two lifts
+of a local oriented disk). Restriction to this disk commutes with
+transfer. Thus $w$ belongs to $(1+C)L$, whose $t,s$ coordinates are
+integers of the same parity, since $C$ reverses $u,v$ and fixes $t,s$.
+It follows that $w_t$ is even. The $x,y,t$ half-cycle of Appendix A.5
+has $xyf$ period $1/2$ and all other periods zero. Subtracting a
+multiple kills $w$.
+
+For clarity, zero transfer leaves only cone contributions at this
+stage. In the Mayer--Vietoris description, the group
+$H_2$ of the punctured surface vanishes for any local system since
+it retracts to a graph. The connecting map on a two-class records
+the boundary of its local fundamental coefficient on each intervening
+annulus. These coefficients vanish when $w=0$, because restriction
+of the transfer to any one lift of a regular disk is the original
+local coefficient there. Thus the class comes from the two groups
+$H_2(C_2;L)$. Each such contribution has a torsion lift to $F_2$.
+Indeed a representative $\alpha\in\ker(1+C)$ defines a map
+$\mathbb Z_{\rm sign}\rtimes C_2\to\Gamma$ by sending the translation
+to $\alpha$ and the reflection to the chosen order-two lift.
+For the source the term $H_2(C_2;\mathbb Z_{\rm sign})=\mathbb Z/2$
+survives, with zero incoming $H_4(C_2;\mathbb Z)$ and zero outgoing
+target $\bigwedge^2\mathbb Z_{\rm sign}$. Its generator maps to
+$\alpha$ modulo $(C-1)L$ by the cyclic resolution. All third
+homology of this virtually cyclic source is torsion by transfer.
+Subtract these lifts to reach $F_1$.
+
+\smallskip\noindent\emph{The one-dimensional base term.}
+Represent an element at $(1,2)$ by a pair
+$\eta,\zeta\in\bigwedge^2 L$ on the generating loops $A,B$.
+The cycle condition is
+\[
+ (A-1)\eta+(B-1)\zeta=0 .
+\]
+Geometrically we sweep representing two-tori along the loops,
+then fill their total boundary by an integral chain in the starting
+fibre. The displayed condition is precisely the existence of that
+filling. The construction realizes the class modulo $F_0$, by the
+edge description over the one-skeleton. Classes in $F_0$ are images
+of fibre three-cycles. Only $uvs$ can see these, in multiples of
+$1/2$ by the definition of $L$.
+
+In coordinate bivectors the cycle condition reads
+\[
+ \eta_{vt}=\eta_{vs}=\zeta_{ut}=\zeta_{us}=0,\qquad
+ \eta_{uv}=-\zeta_{uv}.
+\]
+The coordinates of a bivector in $\bigwedge^2L$ modulo integers
+have the form $(\epsilon_i+\epsilon_j)/2$ for bits $\epsilon_i$,
+by expanding $d\wedge\mathbb Z^4$. Hence
+$\eta_{uv},\eta_{ut},\eta_{us},\zeta_{uv},\zeta_{vt},\zeta_{vs}$
+all have the same fractional part and both $ts$ entries are integral.
+If the common part is $1/2$, subtract the sweep
+$\eta=e_u\wedge d,\ \zeta=e_v\wedge d$ of (A.39)--(A.42). Its four
+mixed periods are $1/4$ up to sign, its $xyf$ period is zero,
+and the closing chain contributes $1/4$ modulo $1/2$ to $uvs$.
+For the last assertion project away $t$ and use
+$(u-s,v-s,2s)$ as unit coordinates. The two returned graphs have
+heights $1/2-r,-r$ at $r=2s$, with opposite orientations.
+The signed volume in $uvs$ units is
+$\frac12\int_0^1((1/2-r)-(-r))\,dr=1/4$ up to orientation.
+Any two fillings differ by a fibre cycle.
+
+What remains has integral bivector coordinates. The generators
+are $ut,us,ts$ on $A$, $vt,vs,ts$ on $B$, and opposite $uv$
+on the two loops. Sweep along the straight half-base paths from
+$(0,0)$, translating the coordinate tori to the glide images of
+their starting positions. The $s$ displacements are $1/2$ on $A$
+and zero on $B$; the $t$ displacements can be taken integral.
+After identification the boundaries cancel in homology within
+the coordinate two-tori, where the fillings have zero three-periods.
+All mixed tests give half-integers from the base displacements,
+$xyf$ vanishes, and $uvs$ sees only the $s$ displacement of the
+$uv$ sweep. Thus every remaining period is a half-integer.
+
+This proves the upper inclusion. The six half-cycles at the end of
+Appendix A.5 and the simultaneous quarter-period sweep just used
+give every generator of the claimed lattice.
+\end{proof}
+
+\subsection{Can invisible raw labels change the corrections?}\label{shears}
+There is an elementary test for this possibility in the reference
+bundle. On the covering coordinates use the diffeomorphism
+\[
+ u\mapsto u+A x,\qquad v\mapsto v+B y,\qquad t\mapsto t+C s,
+ \qquad A,B,C\in24\Z ,
+\]
+leaving the other coordinates fixed. Here $x,y$ are base coordinates,
+and $A,B$ in this display are integers, distinct from the two glides.
+\begin{proposition}\label{raw}
+These shears descend to the exterior, preserve the reference wall
+connection up to gauge at zero amplitude, and have finitely many
+orbits on the six raw labels for each fixed effective triple.
+For the two-parameter wall family they act by an invertible change of
+the Wilson angle at fixed amplitude.
+\end{proposition}
+\begin{proof}
+Intertwining the first glide gives extra translations of $v,t$ by
+$B/2,C/2$, the second one of $u$ by $A/2$, and the endpoint exchange
+one of $t$ by $C/2$. The unit translations give integral translations
+and the plane set is preserved. The inverse has opposite coefficients.
+One may transport the tubes or work on the complement of the planes.
+
+Use the transition table (A.12) of \cite{DST}. The $u,v,t$ translations
+have orders dividing $12,6,2$ respectively. All extra constant
+translations just listed act trivially. At the wall the new magnetic
+potential has the additional term $2\pi A x\,dx\,V_m$. Remove it
+by the diagonal frame change $\exp(-i\pi A x^2 V_m)$ in the convention
+of that table. It commutes with the magnetic transition matrices.
+On the first glide it is unchanged. On the second the extra factor
+$\exp(i\pi A x V_m)$ from evaluating the transition at $u+A x$
+cancels the linear term of the frame change. The remaining factor
+$\exp(-i\pi A V_m/4)$ is one, since
+$V_m=\operatorname{diag}(1,1,-2)/3$. The unit base translations
+are glide squares. The flat block has no continuous change. Finally
+$f_4\mapsto f_4+C\,ds$ replaces the Wilson angle by
+$\theta_s+Cb$.
+
+Expand (2.27) under pullback. With hats denoting new labels,
+\begin{align*}
+ \widehat p'_1&=p'_1+c_0 A,&
+ \widehat p'_2&=p'_2-c_0 B,&
+ \widehat p'_3&=p'_3+c_0 C,\\
+ \widehat p_1&=p_1+A p'_3+C\widehat p'_1,&
+ \widehat p_2&=p_2-B p'_3+C\widehat p'_2 .
+\end{align*}
+Also $\widehat g=g+Bp'_1-Ap'_2+c_0AB$.
+Purely transverse terms cannot contribute to these coefficients and
+the change of the exact mode is free. These formulas fix both $n_i$
+and $G$. Reduce each primed label modulo $24|c_0|$ independently.
+There are finitely many residues on the grid. The three remaining
+labels are determined by the effective triple and those representatives.
+\end{proof}
+
+If a finite choice of discrete lifts must also be preserved, passage
+to the stabilizer of that choice costs at most finite index. For example
+spin structures when defined form a torsor over a finite mod-two group,
+and torsion in the integral groups of a compact exterior is finite.
+The proposition removes one possible source of infinitely many
+different relaxed functions provided the prescription is covariant
+under these transformations and any remaining continuous data are
+included in the variable space. It does not prove analyticity of a
+relaxed potential or classify all boundary prescriptions.
+
+\subsection{A bound on varying the twist}\label{sec:bounded-twist}
+
+Retain (2.17)--(2.18), the tadpole $Nc_0=-32$, the flux ansatz
+(2.27) and the boundary rule (2.30) on both generic cylinders below.
+Allow the wall bundle to change, requiring its restriction to the
+generic $u,v,t,s$ torus to be flat in the reference configuration.
+Write $h_t,h_s$ for its $E_8$ Chern--Simons periods on the $uvt,uvs$
+tori in $\mathbb R/\mathbb Z$.
+
+\begin{theorem}\label{thm:twist-bound}
+Under these hypotheses $N$ divides $16m/\gcd(m,2)$ for some
+$m\in\{1,2,3,4,5,6\}$. In particular $N\le80$. If the four
+holonomies centralize a positive-dimensional torus then $N\le48$.
+If $h_t=0$, as for the reference holonomies in (A.12), then $N$
+divides $16$.
+\end{theorem}
+
+\begin{proof}
+At generic $x,y$, sweep the $u,v$ circles together with
+$t=\sigma,\ s=\pm\sigma$. The half-translation preserves both
+subtori. As in (2.28)--(2.30) the interval and the exchange each
+supply a factor $1/2$, and the gravitational term vanishes because
+the restricted frame connection has only a $d\sigma$ component
+and the translations preserve the frame. Flatness on the four-torus
+makes the gauge character additive on three-homology. Hence
+\[
+ (c_0\pm p'_3)/4\equiv h_t\pm h_s\pmod1,\qquad
+ -16/N\equiv 2h_t\pmod1.
+\]
+For any integers $a,b$, pulling back by $t=a\sigma,s=b\sigma$
+realizes $ah_t+bh_s$ as the period of a flat $E_8$ triple.
+By Borel--Friedman--Morgan, \emph{Almost commuting elements in
+compact Lie groups}, arXiv:math/9907007, Theorems 1.5.1 and 1.8.1,
+such an order divides an extended coroot label, and the rank of the
+centralizer is one less than the number of labels divisible by the
+order. The labels are $1,2,2,3,3,4,4,5,6$ (see also Atiyah--Witten,
+arXiv:hep-th/0107177, (6.27)--(6.28)). Thus the finite cyclic group
+generated by $h_t,h_s$ has order $m\le6$, by applying the result
+to a generator. A common centralizing torus rules out orders five
+and six. Multiplication by $m/\gcd(m,2)$ kills $2h_t$, proving
+the divisibility assertion. In (A.12) the magnetic holonomies on
+$uvt$ are diagonal and the flat $E_6$ block has trivial $t$
+holonomy, giving $h_t=0$.
+\end{proof}
+
+These are necessary period conditions. For example $N=24$ would
+require a different $h_t$ from the displayed $N=4$ bundle in this
+ansatz. The argument does not constrain a change of tadpole,
+a nonflat restriction on the fibre, or a different quotient.
+
+\section{What a flux scan can certify}\label{sec:scan}
+In \cite[Sec.~5.5, following (5.45)]{DST} the two adjacent values
+$g=79856,79864$ have reference minima $-1.15\cdot10^{-36}$ and
+$4.42\cdot10^{-36}$ in four-dimensional Planck units. Their difference
+is $5.57\cdot10^{-36}$. The $279$ ppm estimate in (C.32) and the
+$405$ ppm test in (5.31) concern $g=79968$. The unit in these tests
+is the local Casimir magnitude. Neither the estimate nor a sign at
+a neighboring sector can be inferred from the spacing. Yet computing
+the absolute energy more precisely than the spacing is sometimes
+unnecessary.
+
+\begin{proposition}\label{chain}
+On a common compact set $K$ let $H_i+R_i$, $0\le i\le N$, be continuous
+relaxed energies with minima in the interior. If the initial minimum
+is nonpositive, the final one positive, and throughout the chain
+\[
+ \sup_K(H_{i+1}-H_i)\le a,\qquad
+ \sup_K(R_{i+1}-R_i)\le b ,
+\]
+then some minimum lies in $(0,a+b]$.
+\end{proposition}
+\begin{proof}
+Test the first positive sector at a minimizer in the previous sector.
+\end{proof}
+A parametrization identifying the successive wells suffices. There
+is no monotonicity hypothesis. A common unknown additive shift drops
+out of the step bound. If that shift ranges over $[-e,e]$,
+no \emph{single} sector can guarantee a value in $(0,2e)$
+for every shift. The proposition asks for a possibly different
+sector for each realization of the correction.
+
+\subsection{Exact selection under correlated uncertainty}
+Here is a converse test for that order of quantifiers. It allows
+different shapes of the wells. Take a finite disjoint union of
+nonempty compact metric spaces $K_i$ and one isolated anchor $o$.
+Write $H$ for the continuous reference energy on the wells.
+Let $d$ be a nonnegative continuous function on ordered pairs,
+zero on the diagonal and satisfying the triangle inequality.
+Admit exactly the corrections
+\[
+ R(o)=0,\qquad R(y)-R(x)\le d(x,y).
+\]
+Distances to and from the anchor bound the two signs of absolute
+error. Continuity follows automatically. Distances within and across
+wells bound spatial and inter-sector changes.
+
+\begin{theorem}\label{selection}
+For $\Delta>0$ the following iteration decides, using compact
+extrema, whether every allowed correction gives some sector with
+minimum in $(0,\Delta)$. Start with $S=\varnothing$. Form
+\[
+ L_S(x)=\max\left\{-d(x,o),\
+ \max_{i\in S,\ z\in K_i}(\Delta-H(z)-d(x,z))\right\},
+\]
+omitting the empty maximum. If $L_S(o)>0$, the answer is yes.
+Otherwise add all indices outside $S$ with
+$\min_{K_i}(H+L_S)>0$. Repeat if any were added. If none were
+added the answer is no and $L_S$ exhibits failure.
+\end{theorem}
+\begin{proof}
+A correction avoiding the open interval must have each minimum
+either at most zero or at least $\Delta$. If $S$ is forced into
+the latter class, the difference bounds force $R\ge L_S$.
+The triangle inequality implies each function in the maximum
+satisfies the same difference bounds, hence so does $L_S$.
+At the anchor feasibility requires $L_S(o)=0$. In this case
+$L_S$ is admissible and enforces the high constraints by taking
+$z=x$ on those wells. Each new forced index is therefore necessary.
+At termination without contradiction every remaining index is low
+for $L_S$ itself. There are at most as many additions as sectors.
+\end{proof}
+To require all boundary points to be excluded for every correction,
+the exact separate test at $y\in\partial K_i$ is
+\[
+ \min_{x\in K_i}\{H(x)-H(y)+d(y,x)\}<0.
+\]
+Sufficiency follows by comparison. Necessity follows by taking
+$R(x)=d(y,x)-d(y,o)$ globally. These tests require exact extrema
+or rigorous bounds with slack. No general computability of the
+extrema for arbitrary continuous inputs is asserted.
+
+\section{The physical question left by the bounds}\label{sec:physical}
+In the fixed-phase growing-weight family the Hubble scale in local
+units is of order $\rho^{-19/4}$, whereas $2\pi/X$ is of order
+$\rho^{-13/4}$. Their ratio tends to zero. The curvature scale
+$a^2$ divided by $(2\pi/X)^2$ is $O(\rho^{-3/2})$. Nevertheless
+$l^2/D$ grows like $\rho^{3/2}$. An unmatched change of the
+tension contribution by a relative amount $\epsilon$ would therefore
+cost order $\epsilon\rho^{3/2}$ in Casimir units. A fixed fractional
+error on the uncancelled terms is inadequate. The source relation
+must survive with increasing precision or be protected exactly.
+A copied list of supergravity polarizations provides no physical
+construction of the additional negative energy.
+
+For clarity, a sufficient lifting statement for either strict family
+is the following. Assume simultaneous global data, and after imposing
+the gravitational constraint assume a continuous family of interior
+profile minima at each mean field on the compact ball used in the
+proof, uniformly in any extra compact angles. Suppose their energies
+differ from the normalized reference by at most $\epsilon$, with
+$\epsilon$ smaller than the reference lower bound and $2\epsilon$
+smaller than the center-to-boundary gap, uniformly for large indices.
+Assume the profile minimization neighborhoods form an open tube
+around the graph and the constrained kinetic form is positive.
+Then minimization on the graph, including the angles, gives a
+positive local minimum in the tube. Its energy has the same order,
+by the two bounds, if their slack in normalized units is uniform.
+This assertion follows by first comparing any point in the tube
+with its profile minimum and then applying the boundary comparison.
+It makes no lifetime estimate.
+
+The fiducial matched fields of \cite[Sec.~3]{DST} implement the
+local Bianchi identity. The warp variable is eliminated by a
+constraint, with the wall term of Appendix D, before physical
+minimization. Section 5.1 treats coupled modes through
+$0.12/\ell_{11}$, while Sections 5.2--5.5 and Appendices B--C
+estimate the shift upon relaxation. The kinetic and charged sectors
+in Appendix C, the core response discussed in Appendix E and the
+individual higher-operator tests of Section 5.6 would all have to
+be controlled along a new family. Appendix F formalizes specified
+period calculations, leaving global physical matching as input.
+These distinctions explain why no estimate at one sector has been
+transferred to a changing theory.
+
+The open construction problem is to increase the normalized negative
+winding energy at fixed charge and wall data, or to change those data
+with a new cancellation that meets the same quantitative tests.
+Theorems~\ref{wall} and \ref{mean} rule out supplying the offset by
+a low-energy wall alone under the stated matching laws. The
+fixed-grid result leaves open corrections outside the certified
+bands and force hypotheses, and compactifications with other source
+content. Neither a general gap in quantum gravity nor an accumulating
+family in M theory follows.
+
+\begin{thebibliography}{99}
+\bibitem{DST} G.~B. De Luca, E.~Silverstein and G.~Torroba,
+\emph{A Frontier de Sitter model in M theory},
+\href{https://arxiv.org/abs/2612.30255}{arXiv:2612.30255v1} (2026).
+\bibitem{BP} R.~Bousso and J.~Polchinski,
+\emph{Quantization of Four-form Fluxes and Dynamical Neutralization of
+the Cosmological Constant}, \href{https://arxiv.org/abs/hep-th/0004134}{hep-th/0004134}.
+\bibitem{BDM} A.~R. Brown, A.~Dahlen and A.~Masoumi,
+\emph{Compactifying de Sitter Naturally Selects a Small Cosmological
+Constant}, \href{https://arxiv.org/abs/1311.2586}{arXiv:1311.2586}.
+\bibitem{hyperbolic} G.~B. De Luca, E.~Silverstein and G.~Torroba,
+\emph{Hyperbolic compactification of M-theory and de Sitter quantum
+gravity}, \href{https://arxiv.org/abs/2104.13380}{arXiv:2104.13380}.
+\bibitem{swamp} R.~\'Alvarez-Garc\'ia, I.~Basile, S.~Chen and C.~Vafa,
+\emph{Scale-separated quasi-dS and the Swampland},
+\href{https://arxiv.org/abs/2611.10116}{arXiv:2611.10116}.
+\bibitem{native} J.~Gray, \emph{Native Arithmetic Stationarity},
+\href{https://github.com/Jason1649/Math/blob/9ca89607f9162f13b2c5403fffba1cef138a88be/research/arithmetic-to-physics/native-stationarity/replication.tex}{common stationary sector under replication}.
+\bibitem{scale} J.~Gray, \emph{Making Scale an Arithmetic Coordinate},
+\href{https://github.com/Jason1649/Math/blob/9ca89607f9162f13b2c5403fffba1cef138a88be/research/tensor-galois/forced-operations/Arithmetic-Scales.tex}{Sections 1--4, 40--52}.
+\bibitem{rg} J.~Gray, \emph{What a second use can reveal},
+\href{https://github.com/Jason1649/Math/blob/9ca89607f9162f13b2c5403fffba1cef138a88be/research/arithmetic-to-physics/continuation-selected-renormalization/Return-and-reuse.md}{continuation-selected renormalization, return and reuse}.
+
+\end{thebibliography}
+\end{document}

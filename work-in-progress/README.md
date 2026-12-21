@@ -13,5 +13,6 @@ Jason Gray.
 | [undecidable-quantum-dynamics](undecidable-quantum-dynamics/) | Positive matrix dynamics versus finite quantum dynamics |
 | [ppt-entanglement-notes](ppt-entanglement-notes/) | Notes on how long and how wide PPT entanglement can be, including [singular rank strata and the matching proofs](ppt-entanglement-notes/notes/ppt-singular-continuation.md) |
 | [quantum-gravity-from-finite-capacity](quantum-gravity-from-finite-capacity/) | Paper 23 of the Math repository, with its Lean |
+| [de-sitter-witnesses](de-sitter-witnesses/) | **Draft:** The Arithmetic of de Sitter Witnesses; model bounds and conditional constructions, not an M-theory realization. |
 
 `SHA256SUMS` in this folder lists every file here.
