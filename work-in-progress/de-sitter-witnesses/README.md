@@ -1,12 +1,42 @@
 # The Arithmetic of de Sitter Witnesses
 
-> **Working draft.** The constructions apply to the stated mathematical models. A family realizing arbitrarily small controlled positive cosmological constants in full M-theory remains open. The numerical checks are not a Lean formalization and are separate from the Born rule paper.
+> **Working draft.** The results apply under the specified model or field hypotheses. Neither a controlled family with arbitrarily small positive cosmological constants nor a general impossibility theorem has been established in full M-theory. The analytic proofs have not been checked in Lean and are separate from the Born rule paper.
 
-[Manuscript, 22 pages](The-Arithmetic-of-de-Sitter-Witnesses.pdf) · [TeX](The-Arithmetic-of-de-Sitter-Witnesses.tex) · [De Luca, Silverstein and Torroba, v1](https://arxiv.org/abs/2612.30255v1)
+[Manuscript, 57 pages](The-Arithmetic-of-de-Sitter-Witnesses.pdf) · [TeX](The-Arithmetic-of-de-Sitter-Witnesses.tex) · [De Luca, Silverstein and Torroba, v1](https://arxiv.org/abs/2612.30255v1)
 
 Can the example in the December 2026 paper be turned into a sequence of controlled positive vacua accumulating at zero? The reference model on the fixed discrete grid has a gap with any positive length floor. The same obstruction applies to relaxed minima certified by a common Casimir band. We construct three routes to accumulation in enlarged potentials. None yet supplies a family of M-theory compactifications.
 
 The central calculation is on [pages 3–5](The-Arithmetic-of-de-Sitter-Witnesses.pdf#page=3). Stationarity makes the second flux nonzero. The fibre force removes exactly resonant windings from the estimate. At fixed fractional margin the lower bound for energy in four-dimensional Planck units is proportional to the fourteenth power of the second flux magnitude divided by the thirteenth power of Casimir weight and the thirty-first power of winding denominator. Sections 5 and 6 attain these exponents. The wall can test the very same winding that carries the force.
+
+## Extension through §15
+
+[Section 11](The-Arithmetic-of-de-Sitter-Witnesses.tex#L1568) audits the original argument. All three numerical checks passed again. An independent rationality argument suffices for qualitative finiteness even without the precise period lattice. This is an internal audit. The analytic estimates and proofs have not been formally verified.
+
+[Section 12](The-Arithmetic-of-de-Sitter-Witnesses.tex#L1628) tests a different construction. Covering the whole internal region N times would divide the Planck-normalized cosmological constant by N at fixed external curvature if all fields could be pulled back. [Theorem 12.3](The-Arithmetic-of-de-Sitter-Witnesses.tex#L1702) bounds spin-two eigenvalues on all connected covers of the nil exterior with uniformly comparable regularized geometry. [The amenability argument](The-Arithmetic-of-de-Sitter-Witnesses.tex#L1767) excludes fixed-Hubble towers more generally under the spin-two assumptions.
+
+[Theorem 13.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L1832) derives the negative null curvature required along long optical geodesics on smooth closed spaces. A spectral gap forces enough growth to demand this curvature even if the topology changes. [Theorem 14.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L1955) explains why persistent winding energy on expanding products can have negligible force along the base. It applies to a specified class of heat traces.
+
+[Theorem 15.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L2086) combines the long-path bound with [finite-dimensional reduction at a limiting shape](The-Arithmetic-of-de-Sitter-Witnesses.tex#L2045). It gives a conditional obstruction with changing Hubble scale. The new sections below address the stress and label hypotheses in restricted classes. Matching in the complete theory remains open. A useful counterconstruction would have negative winding stress in the expanding directions themselves, with the spin-two spectrum and source response checked on the same family.
+
+## Quantum stress and unbounded flux, §§16–28
+
+The [scope statement](The-Arithmetic-of-de-Sitter-Witnesses.tex#L4069) separates the results from the open M-theory problem. A general argument based only on a lower bound for the stress of quantum matter fails already for a curvature-coupled scalar. In several sectors the Einstein equation supplies a stronger test. None of the results below proves control of a sequence with localized magnetic sources.
+
+### What the long geodesic can measure
+
+[Section 16](The-Arithmetic-of-de-Sitter-Witnesses.tex#L2158) derives an eleven-dimensional timelike inequality. [Lemma 17.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L2405) excludes causal shortcuts out of a boosted sampling region. [Theorem 17.3](The-Arithmetic-of-de-Sitter-Witnesses.tex#L2486) bounds negative directional stress at order 1/(L²r⁹) for the specified free bosons, sharp on a [flat circle](The-Arithmetic-of-de-Sitter-Witnesses.tex#L2693). The measurement travels order L along the ray with proper duration of order r.
+
+[Theorem 18.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L2601) also uses ordinary energy bounds for free spinors. [Corollary 18.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L2648) bounds diameter in tensor-wavelength units when both that wavelength and the injectivity radius grow relative to the species length, under the geometric and residual stress hypotheses. The ratio of the two geometric lengths may diverge. [Theorem 19.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L2727) gives a pointwise scalar vacuum estimate from short returns. [Theorem 26.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L3858) tests the effective Einstein coefficient when the stress contains second derivatives of a Wick square.
+
+### What can still vary at large radius
+
+[Theorem 20.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L2971) permits unbounded discrete charges on a definable real stationary set. Its [logarithmic angle threshold](The-Arithmetic-of-de-Sitter-Witnesses.tex#L3031) is sharp even for strict minima. In a homogeneous closed bulk model [Lemma 21.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L3114) extinguishes both harmonic and exact magnetic flux. [Theorem 21.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L3146) handles unrestricted electric charge under analytic reduction.
+
+[Theorem 22.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L3266) instead uses integrability of the limiting Ricci-flat metric and a bounded first Casimir force. A positive escaping branch would have vanishing flux and second logarithmic radius derivative equal to −162 times its energy at fixed shape. [The determinant calculation](The-Arithmetic-of-de-Sitter-Witnesses.tex#L3301) supplies the force for nonnegative Laplace-type towers. [Theorem 23.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L3380) allows a leading local curvature correction and derives necessary simultaneous cancellations.
+
+### What survives collapse
+
+[Theorem 24.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L3506) uses a two-scale variation and fibre quantization on principal torus bundles. [Section 24.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L3608) identifies the exact horizontal force for a matched source and specializes it to the reference OM5 term. [Section 24.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L3656) quantifies allowable Maxwell error. [Proposition 25.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L3711) derives the leading energy and force from a local flat product limit. [Proposition 27.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L3970) computes the free flat-space supergravity image weight as a character square and estimates the contribution from the first uncancelled return. It includes the physical graviton and gravitino at this order.
 
 ## Proofs by question
 
@@ -29,16 +59,17 @@ Run from this directory with Python 3 and assertions enabled. No third-party Pyt
 python3 check_floor.py
 python3 check_weight.py
 python3 check_winding.py
+python3 check_bulk.py
 pdflatex -halt-on-error The-Arithmetic-of-de-Sitter-Witnesses.tex
 pdflatex -halt-on-error The-Arithmetic-of-de-Sitter-Witnesses.tex
 ```
 
-[check_floor.py](check_floor.py) checks the numerical inequalities in the explicit floor. [check_weight.py](check_weight.py) uses [casimir.py](casimir.py) for outward enclosures of the five-dimensional sum, its gradient and its Hessian. [check_winding.py](check_winding.py) certifies finite moments in the diagonal limit. The [quadrature proof](The-Arithmetic-of-de-Sitter-Witnesses.tex#L609) and [diagonal tail argument](The-Arithmetic-of-de-Sitter-Witnesses.tex#L673) are part of the verification. These tests do not rerun the external authors’ EFT or Lean supplements.
+[check_floor.py](check_floor.py) checks the numerical inequalities in the explicit floor. [check_weight.py](check_weight.py) uses [casimir.py](casimir.py) for outward enclosures of the five-dimensional sum, its gradient and its Hessian. [check_winding.py](check_winding.py) certifies finite moments in the diagonal limit. The [quadrature proof](The-Arithmetic-of-de-Sitter-Witnesses.tex#L609) and [diagonal tail argument](The-Arithmetic-of-de-Sitter-Witnesses.tex#L673) are part of the verification. [check_bulk.py](check_bulk.py) uses exact rational arithmetic and Laurent characters to verify the scale coefficients and complete polarization identity. It does not check the analytic estimates. These tests do not rerun the external authors’ EFT or Lean supplements.
 
 ## The next question
 
 **Can the negative winding contribution grow while the charge, tension, species scale and light spectrum remain compatible?** This is the main open problem. [Section 10](The-Arithmetic-of-de-Sitter-Witnesses.tex#L1515) states a sufficient lifting test. At large weight the projected long warp mode shrinks, yet the allowed relative mismatch in the leading source cancellation shrinks too. A new construction must track both. For changing wall data, identify any leading transgression on the selected multiple cover in [Section 7.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L1077). Without a new contribution the averaged period argument applies.
 
-The second open problem is to calculate signed corrections across the adjacent sectors reported after equation (5.45). A successful calculation could certify individual values below a conservative band threshold. A sequence approaching zero would still have to evade the compactness and finite-label assumptions.
+The second open problem is to calculate signed corrections across the adjacent sectors reported after equation (5.45). A successful calculation could certify individual values below a conservative band threshold. The required task is to control the signed forces along the entire candidate family, including the correlated change in tension, flux and geometry.
 
 For the distinction between replicating records and changing a coefficient in a physical action, see [Section 1.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L90).

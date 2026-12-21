@@ -14,25 +14,25 @@
 \author{Jason Gray\thanks{Assisted by OpenAI Astra.}}
 \date{21 December 2026}
 \begin{document}
-\maketitle
+\maketitle\vspace{-1.3em}
 \begin{abstract}
-At a fixed positive lower length cutoff the eleven-variable reference
-potential of De Luca, Silverstein and Torroba has only finitely many
-critical values on the discrete sectors considered here. The gap survives
-continuous corrections for wells certified by a common Casimir band.
-On the paper's grid with $W\ge1$, wells passing its 405 ppm test
-with errors at most 279 ppm have energy above $1.26\cdot10^{-60}$
-in four-dimensional Planck units. We derive a necessary cost of order $R^{3/2}$ in Casimir multiplicity
-at largest short radius $R$ for fixed phase. More generally,
-at fixed fractional energy margin with the second effective flux bounded
-away from zero, the energy is at least a constant times $m^{-13}d^{-31}$
-for Casimir weight $m$ and rational winding denominator $d$. We
-construct strict minima attaining both exponents in enlarged reference
-models and identify obstructions to their physical realization.
-An accumulating family in M theory remains open.
+At any fixed positive length floor the reference potential of
+De Luca, Silverstein and Torroba has finitely many critical values
+on the discrete sectors studied here. On their grid with $W\ge1$,
+wells passing the 405 ppm test with errors at most 279 ppm have
+energy above $1.26\cdot10^{-60}$ in four-dimensional Planck units.
+We give sharp power laws for enlarged winding data and examine
+their physical realization. Beyond the reference model a spin-two
+gap requires negative null curvature along long minimizing paths.
+A boosted timelike measurement bounds the relevant free-field
+stress in eleven dimensions at order $L^{-2}r^{-9}$, sharp even
+in a vacuum. We use charge variation, the classical metric equations
+and fibre quantization to obstruct large-radius families in several
+closed bulk models, including collapsing torus bundles. Localized
+sources and the complete quantum theory remain open.
 \end{abstract}
 \setcounter{tocdepth}{1}
-\tableofcontents
+\begingroup\footnotesize\setlength{\baselineskip}{8.8pt}\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}\makeatother\tableofcontents\endgroup
 \clearpage
 \section{The question and the sector}
 The number $7.02\cdot10^{-35}$ in \cite[Eq.~(4.26)]{DST} belongs to
@@ -1565,7 +1565,2538 @@ bands and force hypotheses, and compactifications with other source
 content. Neither a general gap in quantum gravity nor an accumulating
 family in M theory follows.
 
-\begin{thebibliography}{99}
+\section{Audit of the first argument}\label{audit}
+The audit uses the text at commit \texttt{49c8ac7}. The following
+checks separate the dependencies of the results.
+
+\paragraph{A second derivation of the obstruction.}
+At fixed $w$, complete the $y$ square in $4(P_2+C)$.
+Its minimum in $y$ is
+\[
+ r_2^2+r_3^2-\frac{(wr_2-xr_3)^2}{1+w^2+x^2}
+ =\frac{r_2^2+(xr_2+wr_3)^2+r_3^2}{1+w^2+x^2}.
+\]
+For $r_2=0$ this decreases with $x^2$, so one must rule out the
+possibility that this decrease supports a stationary point.
+The opposite length variation requires $P_2\ge H+l^2x^2/4$,
+whereas at the minimizing $y$ one gets
+$4P_2=x^2s_3^2/(1+w^2)$. The bound $s_3^2\le7l^2/26$
+excludes it, including at $x=0$. Dropping the wall or the shear
+equation here would invalidate the inference.
+
+For an independent check of the force algebra, substitute
+$D=(6A+7P+8C)/7$ into the fibre identity. The right hand side becomes
+$17A/7+2P+39C/7+2J+ls_3xy$.
+The last term costs at most $2\sqrt{7/26}P$. The sign survives even
+for negative $E$. The bound on $D$ in the proof uses the derivative
+only on nonresonant images. A direct bound on the whole sum by
+counting only those images would have been false.
+
+\paragraph{Numerical and topological scope.}
+The three rational checks were rerun. In the five-dimensional
+calculation the two signs paired in each residue class restore six
+classes, since $12j_t-10j_s\equiv2j_s\bmod12$. The differentiated
+moments are enclosed before the diagonal subtraction. In the other
+limit the finite sum uses positive odd coordinates, so the common
+sign multiplicity cancels only in the normalized ratios. The programs
+test limiting jets and constants. The tails, the local minimum and
+the passage to finite parameters require the written estimates.
+The simultaneous grid used in the constructions requires only the
+lower inclusion in Theorem~\ref{thm:relative-lattice}. For an upper
+bound on the reference spectrum one can even dispense with the
+converse calculation of the exact parity lattice. On the finite
+translation cover, $f_4$ is a circle connection of Euler number four.
+The rationality of the mixed classes follows by the circle Gysin
+sequence on the three-dimensional nilmanifold: $dx\wedge f_4$ and
+$dy\wedge f_4$ integrate along the fibre to the integral basis on
+the base, and pullback of the base area vanishes over the rationals.
+The top class integrates to one. Products with the remaining circles
+and finite transfer therefore put all six periods in a fixed rational
+grid. The denominators in (4.9) remain bounded at fixed $c_0$.
+This argument suffices for finiteness. The numerical constant uses
+the specific grid of Proposition~\ref{lattice}.
+
+\paragraph{Logical scope.}
+A critical-value gap is for a fixed list of functions. In particular
+a continuum of weights in a bounded interval is not covered by that
+argument. The quantitative estimate with positive spare margin is
+different. Nor does a bound on energies imply the directional
+estimates of Proposition~\ref{forces}. These restrictions remain
+in force in what follows.
+
+
+\section{Dilution by connected covers}\label{covers}
+There is a different construction which does not require any of the
+three prices in Theorem~\ref{trade} to change. Keep a local Hubble
+scale $H_0>0$ fixed and try to increase the four-dimensional gravitational
+coefficient by copying an entire internal region. One needs a connected
+space. A disjoint sum would have a separate massless graviton on each
+component. More subtly, even connected copies can have many forbidden
+massive gravitons.
+
+Use $ds^2=e^{2A}ds_4^2+g$ and the spin-two quadratic form
+\[
+ d\mu=e^{2A}dV_g,\quad
+ {\cal E}(f)=\int e^{4A}|df|_g^2dV_g,\qquad
+ M_4^2=\kappa^{-2}\mu(Y).
+\]
+We assume the physical spin-two form after matching and the physical
+norm are uniformly comparable to these, with constant zero mode.
+This is the usual weighted Laplacian description in the conformally
+related internal metric $e^{-2A}g$ \cite{spin}. Assume also the
+four-dimensional Higuchi condition $m_j^2\ge2H^2$ on each massive
+spin-two field \cite{higuchi}. We do not infer it for a theory with a
+different kinetic law. Let $\lambda_0=0$ and list masses squared
+with multiplicity. Use the external metric in the displayed ansatz
+throughout. Changing its normalization separately at each degree would
+obscure the argument.
+
+\begin{proposition}[The proposed lift]\label{pull}
+For a connected degree $N$ cover pulling back an exact background
+of local covariant equations, with pulled-back source, spin and flux
+data satisfying all global constraints, the local equations still hold,
+and at two derivatives
+\[
+ \frac{\Lambda_N}{M_{4,N}^2}
+ =\frac{3H_0^2\kappa^2}{N\mu(Y)}.
+\]
+\end{proposition}
+\begin{proof}
+Pullback by local isometries commutes with every local operation in
+the equations, including a local boundary condition. Integrate the
+pulled-back Planck density over the sheets.
+\end{proof}
+Even before testing nonlocal terms this calculation leaves the new
+spectrum uncontrolled. We now give obstructions independent of the
+reference potential, the wall periods and the flux labels.
+
+\subsection{A general obstruction from volume growth}
+Call $r$ the distance in the optical metric $e^{-2A}g$.
+We require Lipschitz cutoffs in the form domain with energy bounded
+by $C\int|\nabla f|_{\rm opt}^2d\mu$ and norm bounded below by
+$c\int f^2d\mu$. For a quotient singularity one can use invariant
+cutoffs. For an excised boundary the assumption allows Neumann tests.
+
+\begin{theorem}\label{doubling}
+On connected compact spaces with uniform measure doubling
+$\mu B(x,2r)\le K\mu B(x,r)$ and upper volume growth
+$\mu B(x,r)\le B r^Q$ for $r\ge1$, write $V=\mu(Y)$.
+For $1\le j$ with $j+1\le V/(4^Q B)$,
+\[
+ \lambda_j\le C_1\big((j+1)/V\big)^{2/Q}.
+\]
+Consequently a fixed positive $H$ bounds $V$. For growing $V$ one
+must have $H=O(V^{-1/Q})$ and
+$\Lambda/M_4^2=O(V^{-1-2/Q})$ with fixed gravitational normalization.
+\end{theorem}
+\begin{proof}
+Put $r=(V/(B(j+1)))^{1/Q}/4$. A maximal $4r$-separated set
+has at least $j+1$ members by the covering inequality. Use cutoff
+cones equal to one on each $r$-ball, zero outside $2r$ and linear
+between. Their Rayleigh quotients are at most $CK/(cr^2)$.
+Disjoint interiors give the same bound on their span, including
+the dimension spent on the zero mode. Apply min--max, then Higuchi
+to $j=1$.
+\end{proof}
+
+\begin{theorem}[All connected covers of the fixed nil geometry]\label{nil}
+Take the exterior of Section~\ref{sec:period-lattice} with a fixed
+regularized geometry, or any compact connected smooth cell with
+fundamental group virtually the product of the integral Heisenberg
+group with $\Z^3$. On \emph{every} connected finite cover allow
+uniformly comparable metric, warp weights and forms as above.
+Then for $j+1\le c_0' N$,
+\[
+ \lambda_j\ll((j+1)/N)^{2/7},\qquad H\ll N^{-1/7}
+ \quad\text{for large }N .
+\]
+In particular even the local lift cannot give a unitary sequence
+at fixed $H_0$. Normality and a nested tower are unnecessary.
+\end{theorem}
+\begin{proof}
+In the exterior, removing the planes leaves the universal cover
+simply connected by codimension five. The translation subgroup before
+the finite glides and interval exchange has generators for the six
+circles and the only nontrivial basic commutator is
+$[X,Y]=T^{-4}$. Passing to the subgroup generated by $X,Y,T^4$
+and the remaining three translations gives the asserted finite-index
+model.
+
+For completeness a word ball of radius $r\ge1$ in that group has
+size comparable to $r^7$. Five coordinates have size $O(r)$ and
+the central coordinate has size $O(r^2)$ by collecting a word.
+Conversely all central powers through $r^2$ cost $O(r)$ letters by
+writing the exponent as $ar+b$ and using two commutators, for integer
+$r$. The estimates survive a finite-index extension by coset rewriting.
+
+In any transitive action on sheets write $B_r$ for a group word
+ball and $B_r v$ for its image. The group ball $B_{2r}$ is covered
+by boundedly many translates $B_r g_i$ by packing, but different
+centers in the action need not have comparable ball sizes. Instead
+count multiplicities. For the stabilizer $L$ of $v$ every fibre in
+$B_r$ has at most $|B_{2r}\cap L|$ elements. Every image in
+$B_{2r}v$ has at least $|B_{2r}\cap L|$ representatives in $B_{4r}$
+by right multiplication. Hence
+\[
+ \frac{|B_{2r}v|}{|B_r v|}\le\frac{|B_{4r}|}{|B_r|}.
+\]
+This proves uniform doubling even for nonnormal subgroups.
+A bounded fundamental cell with finitely many neighbors compares
+sheet distance and geometric distance up to fixed multiplicative
+and additive constants. Indeed each generator has a path of bounded
+length, and subdividing a path into unit pieces meets only boundedly
+many neighbor steps per piece by compactness and properness on the
+universal cover. Cell volumes are uniformly comparable. This transfers
+growth and doubling at large scales. Bounded scales use the fixed
+local charts, including boundary charts. Apply Theorem~\ref{doubling}.
+\end{proof}
+
+The exponent for the spectral estimate is optimal on this class.
+On the nilmanifold times three circles use the subgroup with horizontal
+and three ordinary steps $k$ and central step $k^2$. Its index is
+$k^7$. The central Fourier modes of nonzero frequency have horizontal
+energy at least a constant times $k^{-2}$: for skew-adjoint horizontal
+unit fields $P,Q$ integrate the commutator and use
+$|\langle[P,Q]f,f\rangle|\le\|Pf\|^2+\|Qf\|^2$.
+The commutator is a fixed nonzero multiple of the central derivative.
+Central frequency zero reduces to the ordinary torus of side $k$,
+giving both the lower bound and a matching test. Use a fixed
+left-invariant metric with the standard frame orthonormal.
+This example establishes spectral sharpness only.
+
+\subsection{Without polynomial growth}
+The Poincar\'e inequality alone gives a local test. If $B(x,2r)$
+has at most half the mass, subtract the mean of the cutoff used above.
+By Cauchy--Schwarz at least half its squared norm remains in the
+reference measure. Equivalence of norms applies also to the infimum
+over constant shifts. Thus
+\[
+ \mu B(x,2r)\ge (c/C) H^2r^2\mu B(x,r).
+\]
+Taking a cutoff with transition width $a=2\sqrt{C/c}/H$ instead
+gives $\mu B(x,r+a)\ge4\mu B(x,r)$ until the larger ball exceeds
+half the mass. This is a necessary exponential growth law on Hubble
+scales in any internal geometry satisfying the spin-two assumptions.
+
+For covers of a fixed compact smooth base there is an additional
+obstruction. Their finite graphs of sheets for a fixed symmetric
+generating set must be expanders if $H$ is bounded below. To see
+this, assign a real number to each lifted cell and interpolate by a
+smooth partition on the universal cover translated from one bump,
+then descend. Choose the bump equal to one near a cell center, with
+no other translates meeting a smaller central ball, and positive on
+the closed cell, then normalize the sum. A Dirichlet cell about a
+free interior orbit allows this choice. The variance on those central
+balls dominates a fixed multiple of the sheet variance. On each cell
+the derivative is bounded by a constant times the sum of absolute
+differences from the finitely many overlapping translates, since
+the partition derivatives sum to zero. Each such difference telescopes
+along a bounded word, so summing the energy gives at most a fixed
+multiple of graph energy. Min--max proves the assertion.
+
+In particular \emph{no finitely generated amenable group} works,
+even one of exponential growth. For a right F{\o}lner set $F$ assign
+to sheet $v$ the vector $\xi_v$ obtained by taking coordinatewise
+square roots of the probability distribution of $g v$ for uniform
+$g\in F$. Its squared norm is one and
+$\|\xi_v-\xi_{sv}\|^2\le |F\triangle Fs|/|F|$ for each generator
+$s$. The mean vector has squared norm at most $|F|/N$ by
+Cauchy--Schwarz on each support and double stochasticity of the
+average of permutations. Apply the uniform graph Poincar\'e
+inequality coordinatewise, first taking $F$ sufficiently invariant,
+then $N$ large. The variance tends to one while the energy can be
+made arbitrarily small.
+
+\section{A geometric obstruction beyond covers}\label{geodesic}
+An expander can defeat the small eigenvalue argument. There is a
+second price independent of the lattice, topology and field content.
+Here the internal space is smooth and closed. A resolved source is
+included only if the estimates hold on its resolution. Boundary or
+distributional terms cannot be discarded.
+
+Write the full metric as $u^{-2}(ds^2_{\rm dS_4}+h)$,
+$u=e^{-A}$, so $d\mu=u^{-9}dV_h$. Let $\lambda$ be the first
+positive eigenvalue of $\int|df|_h^2d\mu$ in $L^2(\mu)$.
+Along a unit minimizing $h$-geodesic let $v$ be its velocity
+and $T$ an external unit timelike vector in the unwarped metric.
+Define the signed quantity
+\[
+ {\cal N}(v)=-{\rm Ric}_{11}(T+v,T+v).
+\]
+In Einstein normalization it measures negative null stress, including
+corrections moved to the right hand side. A pure cosmological term
+contributes zero. The classical four-form contributes nonpositively
+to $\mathcal N$ since its null contraction gives a nonnegative
+transverse squared norm in the Einstein equation.
+
+\begin{theorem}[Null curvature required by a spin-two gap]\label{null}
+Consider connected closed seven-manifolds with
+$0<a\le u\le b$, $\mathrm{Ric}_h\ge-6K h$ for fixed $K\ge0$
+and $\mu(Y)\to\infty$. Assume fixed positive $H$ and
+$\lambda\ge\lambda_*>0$. There are minimizing geodesics of lengths
+$L\to\infty$ along which
+\[
+ \liminf \frac1L\int_0^L u^2{\cal N}(v)\,ds
+ \ \ge\ a^2\left(3H^2+\frac23\lambda_*\right).
+\]
+For the two-derivative spin-two law Higuchi therefore requires
+at least $13a^2H^2/3$. Form upper factor $C$ and norm-squared
+lower factor $c$ allow $\lambda_*=2cH^2/C$ instead.
+\end{theorem}
+\begin{proof}
+The conformal Ricci formula contracted on the null vector gives
+$\mathcal N=3H^2-\mathrm{Ric}_h(v,v)-9u''/u$.
+Before the cut point let $J$ be the radial Jacobian,
+$p=(\log J)'$, $q=u'/u$ and $z=u^2(p-9q)$. The trace Riccati
+inequality $p'\le-p^2/6-\mathrm{Ric}_h(v,v)$ gives
+\begin{equation}\label{opt}
+ z'\le u^2\left[{\cal N}-3H^2-\frac{(p-6q)^2}{6}-3q^2\right].
+\end{equation}
+
+Fix $0<\alpha<\sqrt{\lambda_*}$ and a center. For a ball of radius
+$r$ with mass at most $\epsilon\mu(Y)$, test with
+$f=(e^{-\alpha\,{\rm dist}}-e^{-\alpha r})_+$.
+The variance is at least $(1-\epsilon)\|f\|_2^2$.
+For small fixed $\epsilon$ the gap and triangle inequality give
+\[
+ (\sqrt{(1-\epsilon)\lambda_*}-\alpha)\|f\|_2
+ \le\alpha e^{-\alpha r}\sqrt{\mu B(r)}.
+\]
+Thus $\mu B(r)\ge c_\alpha e^{2\alpha r}\mu B(1)$ for $r\ge2$.
+Bishop comparison and bounded weights give a uniform upper bound
+for every fixed-radius ball. Choose $r$ tending to infinity slowly
+enough that each such $r$-ball has the required small fraction.
+Polar integration gives a direction and $t\in[1,r]$ before cut with
+\[
+ J(t)/J(1)\ge c'_\alpha e^{2\alpha r}/r.
+\]
+Indeed the integral of $J(1)$ over surviving directions is bounded
+by a constant times $\mu B(1)$ by radial comparison on $[1/2,1]$.
+Radial comparison also forces $t\to\infty$.
+
+Take $\chi$ equal to one on $[2,t-1]$, zero at $1,t$, with unit ramps.
+Multiply \eqref{opt} by $\chi^2$ and integrate. Since
+$p-9q=(p-6q)-3q$, the term $2\chi\chi'z$ costs at most a fraction
+$\delta$ of the integrated quadratic form and $O(b^2/\delta)$.
+Moreover
+\[
+ \int_1^t\chi(p-6q)\,ds\ge \log(J(t)/J(1))-O(1).
+\]
+Here $p$ is bounded above on the end intervals by Ricci comparison
+and integration by parts bounds $\int\chi q$ by the oscillation of
+$\log u$. Cauchy--Schwarz bounds $\int\chi^2(p-6q)^2$ below by
+the square of this positive lower bound divided by $t-1$.
+As $t\le r$, the estimate follows for the average weighted by
+$\chi^2$, with $2\alpha^2(1-\delta)/3$ in place of $2\lambda_*/3$
+up to vanishing errors.
+
+Finally $\chi^2$ is an average of indicators of intervals containing
+$[2,t-1]$, by its superlevel sets. One segment has at least the
+weighted average per unit length. Restrict to it and take a diagonal
+sequence with $\alpha\uparrow\sqrt{\lambda_*}$ and
+$\delta\downarrow0$.
+\end{proof}
+
+If the integrated positive part of $u^2{\cal N}$ on every minimizing
+segment is at most $B+\epsilon L$ with
+$\epsilon<a^2(3H^2+2\lambda_*/3)$ uniformly, volumes are bounded.
+This excludes dilution even with varying topology. If smooth negative
+stress supplies at most $s$ per unit length and each source visit
+contributes at most $P$ extra, some long paths need asymptotic visit
+density at least $(a^2(3H^2+2\lambda_*/3)-s)/P$ when positive.
+A bounded number of bounded-diameter regions each with bounded
+pointwise excess cannot do this. First and last visit to one region
+on a minimizing geodesic are separated by at most its diameter.
+A spatial average cannot simply replace these directional bounds.
+
+\section{Testing the construction on expanders}\label{exp}
+An attempt that passes two of the preceding tests uses a closed
+hyperbolic surface $\Sigma$ and five ordinary circles. Choose a
+sequence of connected covers $\Sigma_N$ of unbounded degree with
+a uniform scalar gap. Such sequences exist by the random cover
+theorem of Magee, Naud and Puder \cite{random}. Give the surfaces
+a common curvature radius $R$ and the flat factor common length $L$.
+The first tensor eigenvalue in the unwarped product is bounded below
+by $\min(c_\Sigma/R^2,4\pi^2/L^2)$ by separation of variables.
+Choose $H>0$ with $2H^2$ below this bound. Antiperiodic winding
+can still occur in the flat directions independently of the degree.
+The Planck coefficient grows linearly. These are genuine geometric
+data for the construction in Proposition~\ref{pull}. We next show
+why they do not supply its field equations in an extensive class
+of models. In this section $R$ denotes a base scale.
+
+\subsection{Energy surviving a cover need not exert the required force}
+Take any closed $d$-manifold $B$ with $2\le d\le6$, its arbitrary
+finite covers $B_N$, and a flat factor of dimension $f=7-d$.
+Use the product metric $R^2 g_{B_N}+g_{\rm flat}$. Let
+\[
+ K_N(s)=\frac{\operatorname{Tr} e^{-sP_N}}{\operatorname{Vol}(B_N)}
+\]
+for a fixed nonnegative Laplace-type operator lifted to the covers,
+assuming nonnegativity there as well. The volume here uses the
+unscaled base. Take a translated winding lattice $\mathcal W$
+in the flat factor, with point separation and distance from zero at
+least $L$. We can also omit zero from an ordinary lattice.
+Consider local energy densities which are finite sums of terms
+\begin{equation}\label{heat}
+ D_N=A\sum_{\omega\in\mathcal W} c_\omega
+ \int_0^\infty t^{-(11-d)/2}e^{-|\omega|^2/(4t)}
+ R^{-d} K_N(t/R^2)\,\frac{dt}{t},\qquad |c_\omega|\le1 .
+\end{equation}
+The coefficients and the flat geometry are held fixed in the base
+variation. This is the product heat trace for four noncompact flat
+directions and $f$ flat compact ones after the winding transform,
+with local zero-winding terms separated. It includes scalar
+Scherk--Schwarz differences and finite signed sums of the specified
+product operators. Curved external kernels, background-dependent
+masses, nonproduct twists and zero-winding renormalized terms require
+their own estimates.
+
+\begin{theorem}\label{pressure}
+Uniformly in the cover and in the shape of the flat lattice,
+\[
+ |\partial_{\log R}D_N|
+ \le C |A| R^{-2}
+ \left(L^{-9}+R^{2-d}L^{-(11-d)}\right).
+\]
+If the integrated mean scalar curvature of the unit base divided
+by volume is strictly negative, write its positive energy contribution
+as $a/R^2$, $a>0$. Suppose all other terms except \eqref{heat}
+have combined logarithmic derivative at most $\epsilon/R^2$
+in the local density, $\epsilon<2a$. For bounded total coefficients
+and sufficiently large $R,L$, no positive stationary point exists,
+at any degree. More generally the required total absolute coefficient
+is at least a constant times
+$(2a-\epsilon)/(L^{-9}+R^{2-d}L^{-(11-d)})$.
+\end{theorem}
+\begin{proof}
+The normalized heat trace satisfies
+\[
+ |(d+2s\partial_s)K_N(s)|\le C(s^{1-d/2}+1).
+\]
+For $s\le1$ this is the first local heat expansion with one
+differentiated remainder. The leading $s^{-d/2}$ term cancels.
+To recall why the constants are uniform, use normal balls smaller
+than the injectivity radius downstairs, the lifted local parametrix
+and a cutoff supported inside each ball. Equivalently periodize the
+universal heat kernel: nonidentity translates have displacement
+bounded below uniformly, their count within distance $r$ is at
+most exponential by packing, and the Gaussian bounds for the kernel
+and its first time derivative make their short-time contribution
+$O(e^{-c/s})$ after decreasing $c$. Local coefficients are lifted.
+For $s\ge1$, use $(1+x)e^{-x}\le C e^{-x/2}$ for $x\ge0$
+and the bound at $s=1/2$. These standard heat kernel facts are
+used only for fixed smooth compact base data \cite{heatref}.
+
+After differentiation the bounds are proportional
+to $R^{-2}t^{-9/2}$ and $R^{-d}t^{-(11-d)/2}$ before the exponential
+and $dt/t$. Integration produces powers $|\omega|^{-9}$ and
+$|\omega|^{-(11-d)}$. Both exponents exceed $f$, so packing in
+dyadic annuli proves the bound and justifies differentiation.
+Write the full local density as $E$. The Einstein-frame function
+is proportional to $R^{-d}E$ at fixed flat factor, so stationarity
+at positive energy demands $\partial_{\log R}E=dE>0$.
+Curvature contributes $-2a/R^2$. The stated inequality follows.
+\end{proof}
+
+Positive magnetic squares on fixed product forms with $k$ base
+legs have derivative $-2k$ times their density. Positive wrapped
+tensions have nonpositive derivative as well. A negative source
+localized transversely in the base can pay the missing force.
+The theorem specifies the amount that must be checked before using
+such a source. In the surface experiment even a strictly positive
+scalar heat sum from the shortest flat windings survives per unit
+volume: for $R\gg L$ use a winding of length comparable to $L$,
+$t\in[L^2,2L^2]$ and the leading heat coefficient to obtain a lower
+bound of order $L^{-11}$ for unit positive weights. Its base force
+is nevertheless $O(R^{-2}L^{-9})$. Making $R$ enormous to match
+the energy magnitudes does not solve the force equation.
+
+\subsection{What the two attempts leave}
+The cover construction fails for two independent reasons.
+The nil geometry loses its tensor gap even if all local equations
+lift. Expansion can preserve that gap, yet the negative winding term
+in the product experiment cannot balance the base variation.
+Theorem~\ref{null} applies to backgrounds outside both classes
+when the optical hypotheses hold. Under a common rescaling by
+$\sqrt{\lambda}$ of all lengths, its argument also applies with
+unit spectral gap and $H/\sqrt{\lambda}$ tending to zero, provided
+the rescaled Ricci lower bound is uniform and
+$\mu(Y)\lambda^{7/2}\to\infty$. In those units the required mean
+negative null curvature is still at least $2a^2/3$ in the notation
+of that theorem. The proof simply drops the nonnegative $3H^2$
+term. This excludes a large class of attempts at scale separation
+with uniformly negligible negative null stress.
+
+The remaining cases include an internal space of bounded volume
+in gap units with $H\to0$, nonproduct winding stress acting in the
+expanding directions, source networks with extensive negative null
+stress, and limits with unbounded warp contrast or singular matching.
+We have neither constructed a full M-theory family nor shown that all
+these alternatives violate its equations.
+
+\section{A compactness alternative when the Hubble scale moves}\label{alternative}
+There are two distinct infinities. The space can become large compared
+with its first tensor wavelength, or that wavelength itself can diverge
+in microscopic units. The second case need not have a small number
+of modes below a fixed microscopic cutoff. The next result uses
+reduction at the limiting shape instead of truncation at that cutoff.
+
+\begin{lemma}[A stationary branch cannot descend through infinitely
+many energies]\label{analytic}
+Let $s\ge0$ be a free scale coordinate. Near a limiting configuration
+$(0,\phi_0)$ suppose the potential in Planck units for $s>0$ is
+$s^p A(s,\phi)$, with $p$ real and $A$ real analytic across $s=0$
+on a Hilbert chart. Suppose the shape Hessian of $A$ at the limit
+is Fredholm. Then all sufficiently nearby critical points with $s>0$
+have values in a finite set. The conclusion also holds at a finite
+interior scale with the same regularity.
+\end{lemma}
+\begin{proof}
+A sequence of such points approaching the limit forces the limiting
+shape gradient to vanish. Split off its finite-dimensional Hessian
+kernel. On the orthogonal complement the self-adjoint Fredholm
+Hessian is invertible. The projected gradient equation solves for
+this complement analytically in $s$ and the kernel coordinate $z$.
+Write $a(s,z)$ for the restricted $A$. By the chain rule the remaining
+equations are exactly
+\[
+ \partial_z a=0,\qquad p a+s\partial_s a=0,\qquad s>0.
+\]
+In a small relatively compact coordinate box these equations define
+a globally subanalytic set, since the analytic functions extend past
+its closure. It has finitely many connected components, each joined
+by piecewise differentiable paths \cite{tame}. Along each path
+$s^p a$ has zero derivative. This argument does not require
+invertibility in the scale direction or a nondegenerate vacuum.
+\end{proof}
+
+In particular the scale equation must be imposed. At a prescribed
+external scale the function $s^p(1+\|\phi\|^2)$ has minima tending
+to zero for $p>0$, but none is stationary in $s$. Infinite flux
+labels can have the same effect as an external scale. One cannot
+turn a changing integer into a field and then differentiate it.
+A finite number of auxiliary parameters satisfying additional
+definable constraints is harmless only if the energy is constant
+along each resulting solution component. For a finite-dimensional
+reduction the lemma also works with logarithms and exponentials when
+the reduced functions and derivatives are definable in a single
+o-minimal structure, by the same path argument.
+
+\begin{theorem}[A general conditional obstruction]\label{alternativeThm}
+Consider smooth closed warped compactifications with the optical
+spin-two form above. Measure lengths in units of the first tensor
+wavelength, so $\widehat h=\lambda h$ and
+$\widehat V=\lambda^{7/2}\mu(Y)$. Assume bounded positive warp
+contrast in a fixed normalization, a uniform upper bound on $\lambda$,
+bounded sectional curvature and uniformly positive injectivity
+radius for $\widehat h$. Assume the following two conditions.
+
+\smallskip
+\noindent (i) Along every minimizing segment in these units,
+\[
+ \int u^2\widehat{\cal N}\,d\widehat s
+ \le B+\epsilon\,{\rm length},\qquad \epsilon<2a^2/3,
+\]
+with $B$ fixed, $a=\inf u>0$ a common lower bound, and
+$\widehat{\cal N}=\mathcal N/\lambda$ evaluated in the corresponding
+directions.
+
+\smallskip
+\noindent (ii) On bounded $\widehat V$ families the remaining
+fields and metrics have uniform smooth bounds in rescaled charts,
+modulo gauge, and discrete data are finite up to equivalence.
+At any smooth limit the potential has the regularity and Fredholm
+property of Lemma~\ref{analytic} in a gauge slice, with the free
+overall scale separated and the same function for the converging
+subsequence. A positive power of inverse length may serve as $s$.
+
+\smallskip
+Then positive stationary energies in Planck units cannot accumulate
+at zero. No fixed value of $H$ or fixed topology is assumed.
+\end{theorem}
+\begin{proof}
+If $\widehat V$ is unbounded apply the proof of Theorem~\ref{null}
+in the rescaled metric with first eigenvalue one. Discard $3H^2/\lambda$
+pointwise. The resulting long segment contradicts (i). Otherwise
+bounded volume and the lower bound on volumes of small balls give
+bounded diameter by packing along a diameter geodesic. Smooth
+compactness up to diffeomorphism follows from the bounded geometry
+and derivative bounds \cite{compact}. Choose a subsequence with the
+same discrete data and converging fields. To avoid using an eigenvalue
+of varying multiplicity as a chart, separate scale by physical
+volume to the power $-1/7$. This is comparable to $\sqrt\lambda$
+since rescaled volumes are bounded above and below. It has a finite
+subsequential limit. Lemma~\ref{analytic} excludes distinct critical
+values tending to zero there.
+\end{proof}
+
+Here are concrete tests for (ii). In a fixed integral basis on a
+smoothly compact family of unit-volume shapes, an $L^2$ bound on
+a closed quantized form in those units bounds its periods by the
+harmonic norm and equivalence of norms in finite dimension. Torsion
+is finite. For a four-form on a seven-manifold rescaled by an
+inverse length $s$, the squared norm in the scaled metric is
+$s^{-1}$ times the physical integrated squared norm. Thus a physical
+integrated bound $O(s)$ suffices, whereas bounded pointwise strength
+alone does not. Shifts and prescribed source representatives must be
+removed before this test. For a fixed finite sum of homogeneous
+terms with integer powers of $s$, factor out the lowest power.
+The analytic condition then reduces to analyticity of the coefficients.
+The limiting Hessian must still be tested: if the leading term
+forgets infinitely many modes it can fail to be Fredholm.
+
+The two hypotheses identify different ways to evade the result.
+With controlled geometry, unbounded volume in wavelength units
+requires negative null curvature on long paths. With bounded volume
+in those units an accumulating family needs loss of compactness in
+the other data or a singular limit of the stationary equations.
+Neither requirement has been ruled out by the microscopic theory.
+The theorem concerns a class of effective descriptions and cannot
+be applied to unresolved orientifold cores without a matching theorem.
+
+\section{A timelike test for the stress on the internal path}\label{timelikeQ}
+A minimizing optical segment lifts to an achronal null segment by
+following an external timelike de Sitter geodesic at equal unwarped
+speed. Indeed the external geodesic maximizes proper time between
+its endpoints and a timelike shortcut would project to an internal
+path shorter than the internal distance. If $s$ is optical length,
+the affine differential is $d\eta=u^{-2}ds$ and the tangent is
+$u^2(T+v)$. Thus the weighted integral in Theorem~\ref{null}
+is exactly minus an affine null Ricci integral. This resemblance
+to an averaged null energy condition can mislead. Every member of
+the sequence has compact internal space. Extending the segment far
+enough loses achronality. A complete-line theorem does not estimate
+these finite pieces. Nor can one simply posit a null worldline
+quantum inequality for unrestricted states: see Fewster and Roman,
+\href{https://arxiv.org/abs/gr-qc/0209036}{gr-qc/0209036},
+Sections II and III, and the hypotheses in Fliss and Freivogel,
+\href{https://arxiv.org/abs/2108.06068}{arXiv:2108.06068}.
+
+We first sample the null contraction in an independent timelike
+direction. The cost of this substitution is paid by the external
+symmetry of the stress. The advantage is that no long null tube,
+infinite boost or exchange of large-volume and state limits enters.
+
+\subsection{An absolute bound from the commutator}
+Consider a canonically normalized free minimally coupled real
+scalar in a Hadamard state on a smooth eleven-dimensional background.
+At an internal point $y$, fix a unit optical direction $v$. Lift a
+unit external timelike geodesic at fixed $y$, parametrizing this
+worldline by physical proper time $t$. It is an orbit of an external
+isometry, even when accelerated by the warp. Carry
+$k=u(T+v)$ along the orbit by the same isometries. For a scalar
+the null stress is the Wick square of $B=k\cdot\nabla\phi$.
+Work with the Hadamard finite part and keep other local gravitational
+terms separately. For a sum of fields we need only their summed
+renormalized null contraction to be constant along the orbit.
+This holds for de Sitter invariant stress, even if individual
+two-point functions are not invariant.
+
+Write $W(t,t')=\langle B(t)B(t')\rangle$. Use an interval within
+a causally convex normal neighborhood and let $z=t-t'$. Its local
+singularity is
+\[
+ S(z)=\sum_{q=1,3,5,7,9,11} c_q [i(z-i0)]^{-q},
+ \qquad R(t,t')=W(t,t')-S(z).
+\]
+Here $R$ is at least $C^1$, the coefficients $c_q$ are real and
+geometric, and $R(t,t)$ gives the null finite part in this prescription.
+Indeed in odd dimension the Hadamard powers of the squared distance
+start at $-9/2$, increasing by integers, without logarithms
+(D\'ecanini and Folacci,
+\href{https://arxiv.org/abs/gr-qc/0512118}{gr-qc/0512118}).
+Two derivatives raise the maximal inverse proper-time power to
+eleven. Along the timelike orbit the squared interval is $-z^2$
+times a smooth even nonzero factor, up to the conventional factor
+of two. After differentiation at the two separate points the real
+geometric coefficients are even by exchange and simultaneous
+translation. Taylor expansion gives the displayed odd powers with
+the Wightman boundary value. The next geometric term is proportional
+to $iz$ and contributes zero at coincidence. Arbitrary finite local
+counterterms are not included in this subtraction.
+
+Let $g$ be real, compactly supported and smooth in this interval,
+$\int g^2=1$, $\widehat g(p)=\int e^{-ipt}g(t)dt$. Put
+$J(z)=\operatorname{Im}R(t,t')$.
+This is a state-independent function since the antisymmetric part
+of $W$ is a differentiated causal propagator. It is odd. We claim
+\begin{align}
+ \int g(t)^2R(t,t)dt\ \ge{}&
+ -\sum_q\frac{c_q}{\pi q!}\int_0^\infty p^q|\widehat g(p)|^2dp
+ \nonumber\\
+ &-\frac1\pi\int g(t)g(t')\frac{J(t-t')}{t-t'}dt\,dt'.
+ \label{timelikeQbound}
+\end{align}
+To prove this, positivity of the two-point function gives
+$\int W(t,t')g(t)g(t')e^{-i\omega(t-t')}dt\,dt'\ge0$.
+The timelike pullback exists by the Hadamard wavefront condition
+and retains positivity by smooth approximation. Integrate over
+$\omega>0$ with measure $e^{-\epsilon\omega}d\omega/\pi$.
+Each singular term uses
+$[i(z-i0)]^{-q}=\int_0^\infty p^{q-1}e^{-ipz}dp/(q-1)!$
+in the boundary-value sense. Integrating the resulting
+$|\widehat g(p+\omega)|^2$ gives the first sum at $\epsilon=0$.
+The remaining kernel tends to $\delta(z)-i\,\mathrm{pv}(1/z)/\pi$.
+The real symmetric remainder contributes its diagonal, while the
+imaginary part gives exactly the last integral. This proves the
+claim. It is a local version of the timelike positivity method of
+Fewster and Roman and of Fewster and Smith,
+\href{https://arxiv.org/abs/gr-qc/0702056}{gr-qc/0702056}.
+The eleven-dimensional finite-part calculation above is included
+because the four-dimensional absolute inequality alone does not
+supply it.
+
+\subsection{The geometric cost of a negative long-path average}
+Take a proper length $r(y)>0$ such that after rescaling by this
+length the sampled orbit, its normal neighborhood and a larger
+causally convex hyperbolic chart have uniform smooth geometry:
+the coefficients and inverse metric range over a smoothly precompact
+family with uniform spacelike time slices and a common interior
+normal diamond. Assume a massless field, or bounded rescaled mass.
+Then uniformly on a fixed smaller interval
+\[
+ |c_q|\le C r^{q-11},\qquad |J(z)|\le C r^{-12}|z|.
+\]
+Here only the commutator remainder needs a uniform estimate.
+In the rescaled chart take a finite retarded and advanced Riesz
+parametrix far enough that the residual after applying the wave
+operator has uniformly bounded derivatives up to order twenty.
+The coefficients obey transport equations on the larger normal
+chart and hence have uniform bounds to every required order.
+Solve away the residual with zero past or future data. On the
+smaller diamond, hyperbolic energy estimates, also differentiated
+in the source point, and Sobolev embedding give uniform $C^3$
+bounds on this correction before the two field derivatives.
+Cutoffs outside the relevant causal diamond do not affect the answer.
+The differentiated finite sum after removing the singular powers has
+bounded first derivatives on the timelike orbit by ordinary Taylor
+remainder estimates. This proves the asserted bounds by restoring
+units. For the local parametrix see B\"ar, Ginoux and Pf\"affle,
+\href{https://arxiv.org/abs/0806.1036}{arXiv:0806.1036}, Chapter 2.
+
+Taking $g(t)=r^{-1/2}g_0(t/r)$ gives a lower bound $-C r^{-11}$
+for each smeared square. The argument also applies to a free Abelian
+three-form with standard kinetic action, on a patch where the
+gauge-invariant field strength has the differentiated Lorenz-gauge
+Hodge wave commutator and Hadamard singularity. In an orthonormal
+nine-dimensional screen the null projection is a sum of squares of
+$F(k,e_i,e_j,e_l)$ over $i<j<l$, with the screen transported by
+the isometry. Positivity is needed only for physical components.
+The bundle-valued wave parametrix gives the same powers. The coupled metric, Chern--Simons and gravitino system remains outside this calculation.
+
+Suppose the remaining null stress is nonnegative, or account for
+its negative contribution $P(y,v)$ in units of $u^2\mathcal N$.
+For $n$ such free species with uniformly bounded normalizations
+and de Sitter invariant summed stress, the Einstein equation gives
+\[
+ u^2\mathcal N(v)\le C\kappa^2 n r(y)^{-11}+P(y,v).
+\]
+There is no further warp power since $k=u(T+v)$.
+Along the segments of Theorem~\ref{null} the average of the right
+side must reach $a^2(3H^2+2\lambda_*/3)$ in the lower limit.
+In particular, if $P=0$ and $r$ is uniformly comparable to the
+first tensor wavelength $\lambda^{-1/2}$, bounded species cannot
+support $\lambda\to0$ with divergent volume in wavelength units
+under the rescaled geometric assumptions there:
+$\kappa^2 n\lambda^{9/2}\gtrsim1$ would be necessary.
+More generally for fixed microscopic $\kappa^2 n$, some local
+sampling radii must be no greater than order
+$(\kappa^2 n/\lambda)^{1/11}$. Short loops, rapidly varying warp
+and source neighborhoods therefore need independent treatment.
+The estimate does not convert a negative localized tension into a
+free-field Wick square.
+
+
+\section{A boosted measurement with two independent lengths}\label{boost}
+The fixed-point estimate loses its force for a short transverse
+circle. We now take a timelike observer almost parallel to the
+optical ray. Its sampling length along the ray and the proper
+duration of the experiment can differ by an arbitrarily large
+factor. This requires a causal localization argument.
+
+\subsection{Flat normalization and the local input}
+For a real massless scalar in eleven-dimensional Minkowski space
+let $k$ be null, $U$ a constant future unit observer, and $g$ a
+real smooth sampler of compact support in proper time. In a Hadamard
+state with vacuum subtraction,
+\begin{equation}\label{flatq}
+ \int g^2\langle:T_{kk}:\rangle\,d\tau
+ \ge-\frac{|S^9|\,(-k\cdot U)^2}{20\pi(2\pi)^{10}}
+ \int_0^\infty p^{11}|\widehat g(p)|^2\,dp .
+\end{equation}
+In the observer frame the vacuum two-point function of $k\partial\phi$
+has radial density
+\[|S^9|(-k\cdot U)^2(11/10)\omega^{10}/(2(2\pi)^{10}),\]
+since the spherical mean of $(1-\cos\vartheta)^2$ is $11/10$.
+Integrate against $|\widehat g(\alpha+\omega)|^2d\alpha/\pi$
+for $\alpha\ge0$ as above. Integration from $\omega=0$ to $p$
+gives \eqref{flatq}.
+
+Take internal displacement $L$ per parameter unit, external time
+$\sqrt{L^2+r^2}$ and proper time $r$. For
+$k=\partial_t+\partial_s$ the Doppler factor is
+$r/(\sqrt{L^2+r^2}+L)$. With $g=r^{-1/2}f(\tau/r)$ the cost is
+therefore at most a constant depending on $f$ times
+\begin{equation}\label{twoprice}
+                  \frac{1}{L^2 r^9}.
+\end{equation}
+At rest the cost was of order $r^{-11}$.
+
+\begin{lemma}[Uniform local estimate]\label{qeilocal}
+For the linear bosonic fields of Section~\ref{timelikeQ}, take
+a small timelike curve in a normal chart with smoothly precompact
+metric data, uniformly Lorentzian with a common time covector.
+Assume its causal hull lies in that chart with room for a uniform
+local hyperbolic problem. Take uniformly timelike smooth trajectories,
+smooth null vectors and screens along them, and real compact smooth
+samplers in the curve parameter, all in smoothly bounded families.
+Then the smeared renormalized null component is bounded below by
+$-C$, uniformly in the state. Use local homogeneous Hadamard subtraction.
+\end{lemma}
+\begin{proof}
+Write $W$ for one differentiated two-point function pulled back to
+the trajectory. For a form use the sum of squares
+$F(K,e_{i_1},\ldots,e_{i_p})$ over increasing screen indices, since
+contractions involving the other null leg pair with a repeated $K$
+and vanish. Use a finite positive-frequency Hadamard parametrix $P$
+differentiated and pulled back in the same way. Take sufficiently
+many terms for $W-P$ to be $C^4$. Give $P$ the exact antisymmetric
+part of $W$, fixed by the commutator, by adding the antisymmetric
+remainder. Denote the result by $P_c$. For a kernel $B$ set
+\[
+ I_B(\alpha)=\int g(t)g(t')e^{-i\alpha(t-t')}B(t,t')\,dt\,dt'.
+\]
+Fourier inversion of the symmetric difference gives
+\[
+ \int g^2(W-P_c)(t,t)\,dt
+ =\int_0^\infty (I_W-I_{P_c})(\alpha)\,\frac{d\alpha}{\pi}
+ \ge-\int_0^\infty |I_{P_c}(\alpha)|\,\frac{d\alpha}{\pi}.
+\]
+Positivity holds also for a real varying polarization.
+
+On a sufficiently small timelike curve the negative of the squared
+interval divided by $(t-t')^2$ is smooth and uniformly positive.
+Thus after differentiation each singular term is a smooth coefficient
+times a boundary power $(t-t'-i0)^{-k}$, $1\le k\le11$.
+Each first derivative of the interval vanishes to first order on
+the diagonal. The Fourier transforms in the difference variable
+before multiplication are supported on the nonpositive half-line
+and grow polynomially. Convolution with the Fourier transform of
+the compact smooth coefficient gives uniform rapid decay on the
+positive half-line. The commutator correction has two bounded
+derivatives by the Riesz construction in Section~\ref{timelikeQ}
+(take thirty residual derivatives). It contributes $O((1+\alpha)^{-2})$.
+No uniform bound on the state-dependent smooth part has been used.
+\end{proof}
+
+\subsection{Why the experiment cannot see around the back}
+Use the optical metric $h$ of Section~\ref{geodesic}. Assume
+$0<a\le u\le b$, $HL\le B$, and, with fixed constants,
+\begin{equation}\label{optbounds}
+ |\nabla^j{\rm Rm}(h)|\le B_j L^{-2-j},\qquad
+ |\nabla^j u|\le B_j L^{-j}.
+\end{equation}
+Let $c$ be a unit-speed minimizing geodesic on $[-2L,2L]$.
+The injectivity radius along it is at least $r$, $0<r\le L$.
+Take complete smooth boundaryless optical space. The estimates
+may be restricted to a tube with room for the local variations below.
+
+\begin{lemma}[Localization at large boost]\label{tube}
+For some fixed $\epsilon>0$, the worldline
+\[
+ s=Lx,\quad t=\sqrt{L^2+r^2}\,x,\quad y=c(s),\quad
+ |x|\le\epsilon
+\]
+at a fixed external comoving spatial point admits the charts of
+Lemma~\ref{qeilocal} for the spacetime metric divided by $r^2$.
+The constants are independent of $L/r$.
+\end{lemma}
+\begin{proof}
+Use Fermi coordinates $(s,Y)$ about $c$ with parallel normal frame.
+For $|s|<L$, $|Y|<c_0r$ this is an embedded tube for small uniform
+$c_0$. Indeed two feet of one point are at distance at most $2c_0r$
+along $c$ by minimality. On that short segment squared distance
+to the point is strictly convex by the injectivity and curvature
+bounds, so there cannot be two normal feet. The differential is
+nonsingular by Jacobi estimates. In these coordinates
+\[
+ h=ds^2+|dY|^2+O(|Y|^2/L^2)(ds^2+|dY|^2)
+\]
+as quadratic form bounds. In the variables $s/L,Y/L$ the dimensionless
+coefficients have bounded derivatives of every fixed order, by the
+Jacobi equation and its differentiated equations along the normal
+rays. The error vanishes to second order transversely, also after
+longitudinal differentiations. These local estimates require no
+normal coordinate ball of radius $L$.
+
+Let $Z$ denote normal spatial coordinates on the external round
+three-sphere at time zero. Its scale factor is $\cosh(Ht)$.
+Set
+\[
+ x=s/L,\qquad z=L(t-s)/r^2,\qquad Y=r y,\qquad Z=r w .
+\]
+In the rescaled metric the longitudinal flat part before multiplication
+by $u^{-2}$ is $-2\,dx\,dz-(r/L)^2dz^2$.
+The error in the $dx^2$ coefficient is $O(|y|^2)$ with uniform
+derivatives by Taylor's formula. Cross and transverse coefficients
+likewise stay bounded. The external spatial block is uniformly
+smooth on a fixed small box since $HL$ is bounded. The inverse
+is uniformly bounded there, and $dx+dz$ is uniformly timelike.
+The trajectory has $z=x/(1+\sqrt{1+(r/L)^2})$ and squared speed
+$-u^{-2}$ in the rescaled metric. Uniform local normal neighborhoods
+therefore exist. We must still exclude causal paths leaving the box.
+
+Consider a causal curve between the two extreme sample points,
+parametrized by external time. Its duration is
+$2\epsilon L+\delta$ with $0\le\delta\le\epsilon r^2/L$.
+Its optical internal speed is at most one. The integrated squared
+external spatial speed in the time-zero sphere metric is at most
+$2\delta$, by subtracting the internal length from the duration.
+Consequently the external excursion is $O(\epsilon r)$.
+Until first exit from the internal tube, $|s|\le C\epsilon L$.
+For any intermediate point $(s,Y)$ there, the remaining duration is
+at least
+\[
+ \epsilon L-s-C|Y|^2/L.
+\]
+Indeed the distance from $c(-L)$ to this point is at most
+$L+s+C|Y|^2/L$ by ramping the normal vector linearly from zero
+in the Fermi tube. The triangle inequality and minimality from
+$c(-L)$ to $c(\epsilon L)$ give the assertion. The same argument
+from $c(L)$ bounds the elapsed duration below by
+$s+\epsilon L-C|Y|^2/L$.
+
+Write $M$ for the maximum of $|Y|$ up to any chosen time in this
+part of the curve. From the speed estimate,
+$\dot s\le1-\tfrac12|\dot Y|^2+C M^2/L^2$.
+Using the lower bound for the remaining duration yields
+\[
+ \int |\dot Y|^2dt\le C(\delta+M^2/L),\qquad
+ M^2\le C\epsilon L(\delta+M^2/L).
+\]
+For small $\epsilon$ this forces $M\le C'\epsilon r$ and prevents
+first exit. The elapsed and remaining estimates also give
+$|t-s|\le C\epsilon r^2/L$. Hence the entire causal hull lies in
+an arbitrarily small uniform coordinate box by decreasing $\epsilon$.
+The same inclusion holds for smaller samples and a small surrounding
+diamond. This supplies the causal locality needed for the commutator.
+\end{proof}
+
+\begin{theorem}[Directional quantum cost]\label{boosted}
+Under the hypotheses of Lemma~\ref{tube} let $n$ free massless
+minimally coupled scalars or free Abelian forms in the above sense
+supply the quantum stress. For a uniformly smooth family of real
+samplers $f$ supported inside $(-\epsilon,\epsilon)$,
+\begin{equation}\label{costq}
+ \int f(x)^2 u(c(Lx))^2
+ \langle T_{kk}\rangle_{\rm ren}(t(x),c(Lx))\,dx
+ \ \ge -\frac{Cn}{L^2r^9},\qquad k=\partial_t+c'.
+\end{equation}
+This is state independent. When inserted into the Einstein equation
+one may use symmetry of the total stress instead of symmetry of
+each state.
+\end{theorem}
+\begin{proof}
+In the rescaled coordinates $Lk=\partial_x$ on the curve, with
+$z$ held fixed. The vector is null and uniformly smooth. The
+normal and external spatial directions supply a uniformly smooth
+screen there. Apply Lemma~\ref{qeilocal} with sampler $fu$.
+For a constant change $g\mapsto r^{-2}g$ the canonical scalar field
+rescales by $r^{9/2}$, and a covariant $p$-form potential by
+$r^{9/2-p}$ from its kinetic action. Each screen vector contributes
+a factor $r$ on returning to the original coordinates. Thus the
+squared contraction with $Lk$ in the scaled theory is $r^9L^2$
+times the contraction with $k$ in the original one. This scaling
+also follows from the commutator normalization. In odd dimension
+the massless Hadamard subtraction has no logarithmic term. Other
+finite local tensors are charged separately as in
+Section~\ref{timelikeQ}. This proves \eqref{costq}.
+\end{proof}
+
+This theorem keeps an actual timelike measurement throughout.
+As $r$ goes to zero at fixed $L$ the bound diverges. In particular
+no null worldline inequality for arbitrary states has been deduced.
+
+\section{From an energy bound to a diameter obstruction}\label{diamq}
+The use of a null Wick square looks restrictive. In a self-consistent
+geometry one needs only a timelike energy inequality. The ordinary
+energy density that contaminates a finite boost can be estimated
+from the same geometry. This permits free spinors and also isolates
+a weaker input to ask of an interacting theory.
+
+\subsection{The spinor calculation}
+On the chart of Lemma~\ref{qeilocal}, take a free massless Dirac field with
+the canonical symmetric stress and a uniformly smooth unit timelike
+observer $U$ following the sampling curve. Use a Fermi--Walker
+spin frame with time leg $U$, and proper time $\tau$ in the scaled
+metric. We spell out the frequency split, following the timelike
+method of Dawson and Fewster \cite{df}. Normalizations here give
+a positive energy for a positive-frequency classical solution.
+Set
+\[
+ W_-(t,t')=\sum_a\langle\psi_a^\dagger(t)\psi_a(t')\rangle,\quad
+ W_+(t,t')=\sum_a\langle\psi_a(t)\psi_a^\dagger(t')\rangle ,
+\]
+where $t,t'$ now denote this proper time. Both kernels are of
+positive type. The canonical anticommutation relations fix
+$W_-+W_+^T$. Use the two local Hadamard subtractions $P_\pm$ with
+this sum imposed exactly, distributing the smooth-enough geometric
+remainder between them. Here the transpose exchanges the two
+parameters. Write $D_\pm=W_\pm-P_\pm$, so $D_-=-D_+^T$.
+In this frame the coincidence expression for the energy is
+$i(\partial_{t'}-\partial_t)D_-/2$. Indeed the frame connection
+along the curve contains only boosts, whose spin generators are
+Hermitian in the positive component inner product. They cancel
+between the two derivatives. Finite geometric terms from the choice
+of subtraction are bounded on the scaled chart, or can be retained
+separately. In particular the derivative at coincidence of the
+geometric correction enforcing the anticommutator is included.
+
+With $I$ as in Lemma~\ref{qeilocal} and a real proper-time sampler,
+Fourier inversion and the anticommutation identity give
+\[
+ \int g^2\langle T_{UU}\rangle_{\rm sub}
+ =\frac1{2\pi}\int_0^\infty
+       \alpha(I_{D_-}(\alpha)+I_{D_+}(\alpha))\,d\alpha
+ \ge -\frac1{2\pi}\int_0^\infty
+       \alpha(|I_{P_-}|+|I_{P_+}|)\,d\alpha .
+\]
+The derivatives of the two samplers cancel at coincidence. Both
+orderings have the positive-frequency singularity with the order
+of arguments written here. Squaring the Dirac operator gives a
+normally hyperbolic spinor operator, so one field derivative of
+its local parametrix suffices. Use three integrations by parts
+for the smooth commutator-type remainder, increasing the truncation
+order if needed. The same boundary-power estimate as before bounds
+the right side uniformly. This proof uses the physical Dirac
+anticommutator and does not apply to a gauge potential with an
+indefinite component metric. A Majorana field uses the corresponding
+real normalization, equivalently a second independent copy and
+the complex field. No spin-$3/2$ or graviton conclusion follows
+from this calculation.
+
+For a minimally coupled free massless scalar and free Abelian forms
+the energy in an orthonormal frame is a positive sum of electric and
+spatial squares, so the proof of Lemma~\ref{qeilocal} applies directly.
+On undoing the scaling the ordinary energy bound is $-Cn r^{-11}$
+for unit-normalized averages over the boosted trajectory. Changing
+from scaled proper time to $x$ only replaces the sampler by a uniformly
+smooth one, since $d\tau/dx=u^{-1}$ in the scaled metric.
+
+\subsection{The Einstein equation removes the finite-boost error}
+Use the geometric Einstein tensor $G$ and put
+$e_0=u\partial_t$, $e_1=uc'$, $N_0=e_0+e_1$ on the observer's
+worldline. The warped ansatz gives $G(e_0,e_1)=0$. With proper
+velocity $U$ in physical units this implies the exact equality
+\begin{equation}\label{boostid}
+ G(U,U)=G(e_0,e_0)+(L/r)^2 G(N_0,N_0)
+       =G(e_0,e_0)-(L/r)^2 u^2{\cal N}(c').
+\end{equation}
+Under \eqref{optbounds} and $HL\le B$, $|G(e_0,e_0)|\le C/L^2$.
+In particular the first term cannot be adjusted independently of
+the second by putting arbitrarily large positive energy into the
+external frame while keeping the same geometry.
+
+\begin{theorem}[Cost of an expanding internal path]\label{costtheorem}
+Suppose the stress in the eleven-dimensional Einstein equation
+consists of the free massless sectors just treated, with $n$ counting
+fields of bounded type, further sources of nonnegative timelike
+energy, and a remainder $T^{\rm rem}$. Use the homogeneous
+subtractions above, with all other terms assigned to the remainder.
+On each test of Lemma~\ref{tube} suppose
+\[
+ -\kappa^2 r^2\int f^2 T^{\rm rem}(U,U)\,dx\le \delta_f.
+\]
+Then
+\begin{equation}\label{masterq}
+ L^2\int f^2 u^2{\cal N}(c')\,dx
+ \le C_f\left(\frac{\kappa^2 n}{r^9}+\frac{r^2}{L^2}\right)
+       +\delta_f .
+\end{equation}
+If the diameter divided by $L$ diverges, $\lambda L^2\ge c>0$,
+and the smooth bounds hold uniformly in $L$ units with bounded warp
+and $HL$, the right side cannot tend uniformly to zero for all
+fixed smooth interior tests. This includes sequences with arbitrarily
+small volume in wavelength units.
+\end{theorem}
+\begin{proof}
+Multiply \eqref{boostid} by $r^2 f^2$ and use the ordinary energy
+bound. No separate symmetry assumption on the field states occurs.
+
+For the second assertion work in units $L=1$. We give the
+noncollapse-free version of the argument of Theorem~\ref{null}.
+Choose two endpoints of a diameter $D$. One of the disjoint balls
+of radius $D/3$ about them has at most half the mass. Use its center
+and $r_0=D/3$ in the exponential test there, now with
+$0<\alpha<\sqrt{c/2}$. The ratio of its mass to its unit ball mass
+is at least $c_\alpha e^{2\alpha r_0}$. The radial argument, which
+uses only this ratio, yields segments of length tending to infinity
+with mean $u^2{\cal N}$ bounded below by a positive constant.
+Indeed the lower bound can approach $2a^2\alpha^2/3$ even after
+dropping $3H^2$. Discard fixed lengths at both ends if necessary,
+since the rescaled curvature is bounded.
+
+Choose a single nonzero $f$ from \eqref{masterq}. Translate its
+center along each remaining segment at all distances at least three
+from the original ends. Integrate in the center and divide by the
+length. By Fubini the left side is the mean just obtained times
+$\int f^2$, up to an error tending to zero. The right side tends
+to zero by hypothesis. This is a contradiction.
+\end{proof}
+
+\begin{corollary}\label{nocollapse}
+Let $L=\lambda^{-1/2}$ and keep the rescaled smooth bounds and
+bounded warp. Assume $HL$ bounded, put
+$\ell_{\rm sp}=(\kappa^2 n)^{1/9}$ for $n\ge1$, and suppose
+\[
+ \min(L,\operatorname{inj}_h Y)/\ell_{\rm sp}\longrightarrow\infty .
+\]
+In the absence of the remainder, the diameter in wavelength units
+is bounded. The same holds if $\delta_f=o(1)$ uniformly at the
+width chosen below.
+\end{corollary}
+\begin{proof}
+Take $r=\sqrt{\ell_{\rm sp}\min(L,\operatorname{inj}_h Y)}$.
+Both terms in \eqref{masterq} vanish. Apply Theorem~\ref{costtheorem}.
+\end{proof}
+Here $\ell_{\rm sp}$ is simply the dimensionally defined length in
+the inequality. No conjecture about a species cutoff was used.
+For example, with fixed species one may let the injectivity radius
+grow only logarithmically in $L$ in microscopic units. The
+unboosted test alone would require $r^{11}\gg L^2$ in those units.
+Bounded diameter implies bounded volume in wavelength units by
+Bishop comparison. It does not supply a lower bound for that volume.
+Thus we have removed the long-path stress assumption in this sector
+without assuming that all cycles remain comparable in size.
+
+\subsection{How often must a source evade the measurement?}
+Choose $\int f^2=1$ and a sequence with just the geometric hypotheses in the second assertion of
+Theorem~\ref{costtheorem}. Set $m_0=a^2c/3$, and let $M$ bound
+$L^2u^2|{\cal N}|$ by the rescaled geometry. For any $0<d<m_0$
+there are long minimizing segments on which the lower limiting
+fraction of translated centers where the test cannot be certified
+with right side at most $d$ is at least
+\[
+                       \frac{m_0-d}{M-d}.
+\]
+Here one may vary $r$ with the center. Indeed take the diagonal
+choice $\alpha\uparrow\sqrt{c/2}$ in the preceding proof. Split the
+average of the translated left sides over the good and bad centers,
+using $M$ on the latter. The result follows even if on bad tests
+there is no estimate for individual stresses. In particular a
+failure confined to a sublinear number of bounded intervals in
+wavelength units cannot account for the obstruction. This statement
+uses the geometric bound also across those intervals. It gives no
+license to smooth a singular source at zero cost.
+
+\subsection{A vacuum that attains the power}
+Compactify one spatial direction of flat eleven-dimensional spacetime
+on a circle of circumference $b$. The zero-image-subtracted energy
+density of a periodic massless real scalar is
+\[
+ \rho=-\frac12\int_0^\infty
+      \frac{dt}{t(4\pi t)^{11/2}}\sum_{j\ne0}e^{-j^2 b^2/(4t)}
+      =-\frac{\Gamma(11/2)\zeta(11)}{\pi^{11/2} b^{11}} .
+\]
+The first equality follows by inserting the image heat kernel in
+the Euclidean logarithmic determinant per volume, with time length
+sent to infinity. The second follows by $t\mapsto j^2 b^2/(4t)$.
+The circle pressure is $-\partial_b(b\rho)=10\rho$. All other
+pressures equal $-\rho$ by unbroken Lorentz invariance. Thus
+$T_{kk}=11\rho\,v_b^2$ for $k=\partial_t+v$ and unit spatial $v$
+with circle component $v_b$. A lifted straight geodesic on
+$[-2L,2L]$ minimizes exactly when $4L|v_b|\le b/2$. Take
+$v_b=b/(10L)$ and the rest of the velocity along a long internal
+direction. With $r=b/2\ll L$ this constant negative contraction
+has absolute value a fixed positive multiple of $1/(L^2r^9)$.
+Thus even a vacuum prevents a little-oh improvement of
+\eqref{costq} in general. The example tests the quantum inequality
+on a fixed background. It does not solve the Einstein equation.
+
+\section{A directional quantum bound from short return paths}\label{sec:heat-length}
+
+A large negative Casimir density need not have a large null contraction
+in the direction in which a geodesic is making progress. This can be
+proved without a lattice of translations, a product decomposition of
+the internal space or a lower bound on the scalar spectral gap.
+Two different local lengths enter the answer. The curvature radius
+is denoted by $R$ and the lower bound on the internal injectivity
+radius by $\ell\le R$. Both are optical lengths.
+
+\begin{theorem}[Free scalar in a warped compactification]\label{thm:shortreturn}
+Use the smooth closed geometry of Section~\ref{geodesic}.
+Suppose $HR\le C_0$, $a\le u\le b$ with $a>0$, and, in units
+$R=1$, the curvature tensor of $h$ and $\log u$ have uniform bounds
+with their covariant derivatives of all fixed orders.
+Assume $\operatorname{inj}_h\ge\ell$ in the original units.
+Take a real minimally coupled free scalar with $0<mR\le C_0$
+in the Euclidean vacuum, allowing an orthogonal flat bundle of rank
+$n$ on the internal space. Use the finite part specified below,
+accounting separately for finite local counterterms.
+If $v$ is the tangent at distance $s$ along a unit minimizing
+internal segment of length $L$, and $k=T+v$ as in Theorem~\ref{null},
+then
+\[
+ |\langle T_{kk}\rangle|\le C n\ell^{-9}
+ \left(R^{-2}+(\ell+\min(s,L-s))^{-2}\right).
+\]
+The estimate is uniform as $m\downarrow0$ for the differentiated
+covariance. In particular
+\[
+ \int_0^L u^2|\langle T_{kk}\rangle|\,ds
+ \le C' n\left(\frac{L}{R^2\ell^9}+\frac1{\ell^{10}}\right).
+\]
+The constants need no upper diameter or volume bound.
+\end{theorem}
+
+The suppression by two extra powers of the short length divided
+by the macroscopic length concerns the directional contraction.
+No such improvement for the energy density is used.
+
+\begin{lemma}[Turning a short loop]\label{lem:turning}
+In curvature units, let $D$ be the lesser of a sufficiently small
+fixed radius and the distance to either endpoint of a minimizing
+geodesic at $x$. For any unit speed geodesic arc of length $r$
+from $x$ back to $x$, denote its initial and final tangents by
+$e_0,e_1$ and its parallel transport by $P$. For $0<r\le c D$,
+\[
+ |\langle v,e_0\rangle|+|\langle v,e_1\rangle|
+       +|Pv-v|\le C r/D .
+\]
+\end{lemma}
+\begin{proof}
+Move the meeting point of the two adjacent geodesic stems of length
+$D$ by a displacement $Z$ using $\exp_x$. There are trial curves
+from the past and future stem endpoints to $\exp_x Z$ of lengths
+at most $D\pm\langle v,Z\rangle+C|Z|^2/D$, respectively.
+Indeed, along each stem exponentiate the parallel translate of $Z$
+multiplied by the linear ramp from zero to one. For this variation
+the Jacobi equation on each transverse exponential gives, in the
+parallel frame, longitudinal velocity equal to the original tangent
+plus the ramp derivative times the translated $Z$, up to
+$O(|Z|^2(1+|Z|/D))$. Integrate its norm. This upper comparison
+needs no unique shortest path to the varied endpoint.
+Taking $Z=r e_0$ or $-r e_1$ gives the two projection bounds
+by minimality.
+
+For a unit vector $Y$ at $x$, the point $\exp_x(rY)$ has a second
+description by the local inverse of $\exp_x$ based at $r e_0$.
+The displacement there is
+$Z=r e_0+rP^{-1}Y+O(r^2)$.
+Indeed the differential at $r e_0$ is $P(I+O(r^2))$ by Jacobi
+comparison. Lift the short path $\exp_x(tY)$ starting at $r e_0$.
+The inverse differential is uniformly bounded on a fixed small
+tangent ball, so continuation to $t=r$ holds. The pulled-back
+normal metric has bounded Christoffel symbols there and the lift
+is geodesic. These normal-coordinate estimates are on the tangent
+ball, where the exponential is a local isometry for its pullback
+metric even in the presence of many sheets.
+Use $Z$ on the past stem and $rY$ on the future stem. Their total
+length cannot drop below $2D$, so
+$r\langle Pv-v,Y\rangle\ge-Cr^2/D$. Vary $Y$ to conclude.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:shortreturn}]
+Work in curvature units, taking $R=1$ for now. Euclideanize on
+$S^4_{1/H}\times Y$ with product optical metric $g_0$ and write
+$\sigma=u^{-9/2}$. On putting $\psi=\sigma\phi$, the Euclidean
+quadratic action is half the squared norm in $g_0$ of
+\[
+ B\psi=(D\psi,V\psi),\qquad
+ D=\sigma d\sigma^{-1},\qquad V=m/u.
+\]
+Here $d$ uses the flat connection and $A=B^*B$ is of scalar
+Laplace type. Thus the physical Green kernel is
+$\sigma^{-1}(z)\sigma^{-1}(z')A^{-1}(z,z')$.
+In the null stress all metric multiples vanish. The required
+contraction is the internal $v,v'$ mixed derivative minus the
+external $e,e'$ mixed derivative for a unit sphere direction $e$.
+This sign follows by continuation of the rotationally invariant
+external tensor, and mixed external-internal terms vanish by symmetry.
+For $\psi$ these derivatives use $D$ at both ends, with the scalar
+prefactor $\sigma^{-2}$ at coincidence. We take the finite part
+of the integrated heat kernel from time $\epsilon$ to infinity
+after subtracting negative powers of $\epsilon$ at coincidence.
+The optical prescription is explicit, with no logarithmic divergence
+in odd dimension. The estimate does not assign any adjustable local
+gravitational term to the vacuum.
+
+\smallskip\noindent\emph{Local expansion with multiplicities.}
+We describe uniformity since the quotient can collapse in curvature
+units. In a fixed small tangent ball, sum the usual heat parametrix
+of \cite{heatref} over \emph{all} geodesic branches of length below
+the cutoff. The exponential has no conjugate points at these lengths.
+Use a smooth radial cutoff equal to one on half the ball, vanishing
+near its edge. The local term on a branch from $z$ to $z'$ is
+\[
+ (4\pi t)^{-11/2}e^{-r^2/(4t)}
+ \sum_{i=0}^{10} t^i a_i(z,z').
+\]
+Include the cutoff in the sum. The transport equations on each
+tangent ball give uniform bounds on the coefficients through three
+derivatives by the stated geometry bounds. In parallel flat frames
+$a_0=I+O(r^2)$, $\nabla a_0=O(r)$, $\nabla^2a_0=O(1)$,
+with flat parallel transport included. Distinct branches to one
+endpoint of length at most $b_0$ have initial vectors separated by
+$c\ell$, for $b_0$ below the fixed cutoff. Indeed a very short
+straight line between them maps to a loop inside the injectivity
+ball at the endpoint. Its radial contraction there has uniformly
+short paths and lifts by continuation in a slightly larger tangent
+ball, whose inverse differential is bounded. Uniqueness of path
+lifting forces equal initial vectors. The sphere has a unique local
+branch. Thus the count is $O((1+b_0/\ell)^7)$ by packing in the
+seven internal tangent coordinates. At coincidence every nonconstant
+branch has $r\ge\ell$.
+
+To bound the remainder, the sum is locally smooth for
+$t>0$ by branch continuation through the cutoff. Its initial
+distribution is the identity by integrating over the tangent ball
+with the exponential Jacobian. Applying $\partial_t+A$ leaves
+a residual $O(\ell^{-7} t^{10-11/2})$ and one source derivative
+costs at most $C t^{-1/2}$, by Gaussian absorption. Cutoff-shell
+terms decay exponentially at zero. Duhamel's formula gives an
+integrable mixed-derivative error of integral $O(\ell^{-7})$
+through time one: on $0<t\le1$ the heat operator has bounded
+supremum norm and its gradient costs $O(t^{-1/2})$ in that norm.
+The first assertion follows from the maximum principle with bounded
+potential, and the second from interior parabolic estimates lifted
+to tangent balls of radius proportional to $\sqrt t$, with a fixed
+small proportionality constant. Neither step counts sheets a
+second time. This argument applies in operator norm to the flat
+bundle, with a factor $n$ for the trace. The zero branch at
+coincidence gives a bounded finite part, since its differentiated
+powers have half-integral exponents and bounded coefficients.
+
+\smallskip\noindent\emph{The cancellation.}
+On a nonconstant return branch put $S=r^2/2$. First variation
+gives $S_v=-r\langle e_0,v\rangle$,
+$S_{v'}=r\langle e_1,v\rangle$, and $S_e=S_{e'}=0$.
+The inverse exponential differential gives
+$S_{vv'}=-\langle Pv,v\rangle+O(r^2)$ and $S_{ee'}=-1$.
+Thus for $r\le cD_0$, with $D_0$ denoting the stem length of
+Lemma~\ref{lem:turning}, the difference of mixed derivatives of
+$S$ is $O(r^2/D_0^2)$, using
+$1-\langle Pv,v\rangle=|Pv-v|^2/2$. Each internal first derivative
+is $O(r^2/D_0)$. The first and second derivatives of the amplitudes
+including warp factors are bounded. Consequently the absolute null
+combination through time one on this branch is bounded by a constant
+times
+\[
+ n\int_0^1 t^{-11/2}e^{-r^2/(4t)}
+ \left(1+\frac{r^2}{tD_0^2}+\frac{r^4}{t^2D_0^2}\right)dt
+ \le C n r^{-9}/D_0^2.
+\]
+For $r>cD_0$ the crude $C n r^{-11}$ suffices. Summing in dyadic
+shells from $\ell$ with the preceding count gives
+$C n\ell^{-9}(1+(\ell+\min(s,L-s))^{-2})$. The bound also
+holds at the endpoints by using only the crude estimate.
+
+\smallskip\noindent\emph{The infrared tail.}
+A spectral gap for the scalar would be unnecessarily restrictive.
+On a pair $(\alpha,f)$ of a one-form and a function put
+\[
+ C_1(\alpha,f)=(D\alpha,Df-V\alpha-(d\log V) f),\qquad
+ A_1=BB^*+C_1^*C_1.
+\]
+Since $D^2=0$ and $D(V\psi)=V D\psi+(dV)\psi$,
+$C_1B=0$. The operator $A_1$ is of Laplace type by its principal
+symbol, with uniformly bounded coefficients in local frames
+since $d\log V=-d\log u$. On the image of $B$ it intertwines
+with $A$. By spectral decomposition
+\[
+ 0\le \int_1^\infty B e^{-tA} B^*\,dt
+       = e^{-A_1}\Pi_{\overline{\operatorname{im} B}}
+       \le e^{-A_1}.
+\]
+These operators have smooth kernels and the diagonal inequality
+follows by testing against approximations to point masses. The same
+local parametrix with its residual, now without differentiation,
+bounds the diagonal on the right by $C\ell^{-7}$.
+The differentiated tail therefore costs $O(n\ell^{-7})$ even for
+arbitrarily small positive mass. This proves the estimate in curvature
+units. Restoring lengths multiplies the two-derivative covariance
+by $R^{-11}$. Integration over the segment proves the second estimate.
+\end{proof}
+
+\paragraph{Implication for the required stress.}
+In the Einstein equation the scalar contribution to
+$\int u^2\mathcal N$ is bounded above by
+$C n\kappa^2(LR^{-2}\ell^{-9}+\ell^{-10})$.
+Hence in Theorem~\ref{null} the pressure required per unit length
+cannot be supplied by these fields alone when
+$C n\kappa^2 R^{-2}\ell^{-9}<a^2(3H^2+2\lambda_*/3)$
+with the constants fixed along the family. In particular if
+$R^2\lambda_*$ is bounded below and $\ell$ grows in microscopic
+units, a fixed number of these free fields loses the ability to pay
+that cost. The same conclusion for growing $R$ uses segments long
+enough to make the endpoint term negligible, or the interior
+truncation below.
+
+\paragraph{Eliminating the endpoint cost.}
+In the proof of Theorem~\ref{null} take the long selected segments
+in units $R=1$ and apply the argument only on their middle portion.
+More precisely discard fixed lengths $D$ at each end of the radial
+segment before inserting the Riccati cutoff, with $D$ the fixed
+small comparison radius from Lemma~\ref{lem:turning}. The upper
+bound for $p$ beyond radius one shows that the logarithmic Jacobian
+increase loses only $O(1)$, and the integral of $q$ on the removed
+pieces is bounded by warp contrast. Every point retained is then
+interior to the original minimizing geodesic by at least $D$.
+Consequently the pointwise $C n\ell^{-9}R^{-2}$ suffices throughout
+the selected subsegment. This works in varying units whenever the
+rescaled hypotheses for the long-segment proof hold.
+
+The argument concerns free minimally coupled scalar fields in the
+specified state. It does not control interacting supergravity,
+fermionic or constrained tensor stresses, distributional sources,
+or independently chosen finite local operators.
+
+
+\section{Unbounded flux and the angle of the charge derivative}\label{angle}
+The discreteness assumption of Theorem~\ref{alternativeThm}(ii)
+can be weakened considerably. Consider a finite number of charge
+blocks $q_i\in\R^{d_i}$ and the true continuous variables $x$, including
+scale. The quantized charges belong to fixed locally finite subsets
+(finitely many translates of lattices will do). Suppose there is a
+real continuation of the potential $V(x,q)$ and write $P_i=\partial_{q_i}V$.
+It is $\partial_x V$ that vanishes. Along a differentiable family
+of these solutions one has the identity
+\begin{equation}\label{work}
+                    dV=\sum_i P_i\cdot dq_i .
+\end{equation}
+One must continue the same equations off the lattice. Arbitrary
+interpolation of stationary values has no such justification.
+
+\begin{theorem}[Charge variation]\label{chargethm}
+Suppose the candidates belong to a finite-dimensional definable set
+of real stationary solutions, with definable $V,q_i,P_i$ satisfying
+\eqref{work} on its piecewise smooth paths. Definability throughout
+is in one o-minimal expansion of the real field. A finite union of
+such descriptions is allowed. For each block assume that throughout
+this set at positive energy and sufficiently large $r_i=|q_i|$,
+either $P_i=0$ or
+\begin{equation}\label{anglecond}
+ \frac{P_i\cdot q_i}{|P_i|r_i}\ \ge h_i(r_i)>0,
+       \qquad \int^\infty h_i(r)\frac{dr}{r}=\infty ,
+\end{equation}
+where $h_i$ is measurable. Then positive stationary values at
+quantized charges do not accumulate at zero. The same applies locally
+about a putative limit whenever the sequence has such a description.
+No bound on the relative growth rates or on the number of occupied
+lattice points is required.
+\end{theorem}
+\begin{proof}
+Along a putative sequence, pass to a subsequence on which each
+block is constant or tends to infinity in norm. Fix the constant
+blocks by definable equations. Apply definable curve selection at
+the origin to the image consisting of $V>0$ together with the
+reciprocals of the escaping norms, and lift by definable choice.
+Equivalently compactify the other coordinates by
+$t\mapsto t/\sqrt{1+t^2}$ and take a limit point of the graph.
+By one-variable monotonicity we obtain a smooth-enough arc on
+a tail approaching the limit, with $V$ strictly decreasing to zero
+and each escaping $r_i$ strictly increasing to infinity. We use
+only $C^1$ regularity, restricting to a shorter arc whenever needed
+\cite{tame}. The charges on the arc need not be quantized.
+
+Parametrize each escaping block separately by its increasing radius
+$r$. The unit vector $e(r)=q_i/r$ has finite total variation on a
+tail since each coordinate is bounded and eventually monotone. If
+$P_i\cdot dq_i/dr$ were negative arbitrarily late, it would be
+negative on a tail by definability. On that tail,
+\[
+   0>P_i\cdot(e+r e')\ \ge |P_i|(h_i(r)-r|e'|).
+\]
+This contradicts finite variation. All blocks therefore contribute
+nonnegative work eventually, contrary to \eqref{work}. With no
+escaping block the right hand side vanishes identically.
+\end{proof}
+
+In particular a scalar charge with an eventually outward derivative
+has no angular condition to check. For a positive quadratic block
+$a(x)(q+b(x))^TM(x)(q+b(x))$ with bounded shift, take the other
+terms independent of this charge. No lower bound on $a>0$ is needed.
+For eigenvalues in $[\mu,\nu]$, $0<\mu\le\nu$, and $z=q+b$,
+\[
+ \frac{z^TMz}{|z|\,|Mz|}\ge\frac{2\sqrt{\mu\nu}}{\mu+\nu}.
+\]
+Indeed $|Mz|^2+\mu\nu|z|^2\le(\mu+\nu)z^TMz$ by diagonalization.
+Replacing $z/|z|$ by $q/r$ costs $O(1/r)$. Thus even condition
+numbers $O((\log r)^2)$ are permitted. An additional charge derivative
+of norm $o(|2aMz|/\log r)$ is harmless. Distinct blocks may have
+very different energy scales. For coupled blocks the test must be
+made on the full derivative, including any charge-dependent shifts.
+
+\subsection{Why the logarithm matters}
+The divergence requirement is sharp among uniform logarithmic powers,
+even at strict local minima with one shape variable. Fix $p>0$ and
+$0<t<t_*$ small. Write $w=t^{-1/p}$, $h=t^{1+1/p}$,
+$\varepsilon=p/8$, and take integer charges $(X,Y)$ in the potential
+\begin{equation}\label{anglesharp}
+ V=e^{-4w}\big((tX-Y)^2+\varepsilon^2h^2 X^2\big)-e^{-3w}.
+\end{equation}
+This is definable in the real exponential field. The matrix in
+parentheses has determinant $\varepsilon^2h^2$ and bounded trace.
+Positive energy implies $C r^2>e^w$, $r=|(X,Y)|$. Hence the cosine
+in \eqref{anglecond} is bounded below by $c h\ge
+c'(\log r)^{-1-p}$ on the positive locus at large radius.
+
+Set $X=N$, $t_0=(\log N)^{-p}$, $Y$ a nearest integer to $Nt_0$,
+$h_0=t_0^{1+1/p}$ and $t=t_0+h_0 z$. On every bounded $z$-interval
+\[
+ \frac{V}{N^{-2}h_0^2}\ \longrightarrow\
+               e^{4z/p}(z^2+\varepsilon^2)
+                   \quad\text{in }C^2 .
+\]
+Indeed $w=\log N-z/p+O(1/\log N)$ with the same differentiated
+control, $h/h_0\to1$, and the negative term costs $O(1/(Nh_0^2))$.
+The limiting derivative has the sign of
+$(4/p)(z^2+\varepsilon^2)+2z$, which has two distinct real roots.
+The larger gives a nondegenerate positive minimum. Thus strict
+positive minima tend to zero for every $p>0$. This example is a
+potential, without an asserted compactification.
+
+Even a polynomial can exhibit the failure at faster angular
+degeneration. The function $(tX-Y)^2+t^6 X^2$ on $t>0$ at charges
+$(N^2,N)$ is strictly convex with negative derivative at zero.
+Its positive minimum is less than its value $N^{-2}$ at $t=1/N$.
+A sign for the radial derivative alone, however strict, cannot
+replace \eqref{anglecond}.
+
+\section{Removing the flux cutoff in a closed bulk model}\label{closedbulk}
+We apply the two arguments to a source-free approximation with
+the classical four-form equation and a homogeneous, flux-independent
+Casimir functional. The walls and five-planes of \cite{DST} are
+absent. One cannot apply the result there by excising small balls.
+
+Use the physical metric $e^{2A}ds_4^2+R^2 g$ with
+$\int dV_g=\int e^{2A}dV_g=1$ by the scale and external frame choices.
+Here $A$ denotes the warp exponent. Put
+$F_4=f\,\mathrm{vol}_4+G$, where $\mathrm{vol}_4$ is unwarped
+and $f$ constant. The internal four-form is closed and obeys
+\begin{equation}\label{mag}
+ d(e^{4A}*_{R^2g}G)=-fG .
+\end{equation}
+The sign uses a choice of orientation. This follows by inserting the
+ansatz in $d*F_4+F_4\wedge F_4/2=0$. Compare
+\cite[Eq.~(2.27)]{gmps} in conformal conventions. The derivation
+uses no sign of external curvature.
+
+Take the four-dimensional Einstein-frame potential, up to a fixed
+positive factor, to be
+\begin{equation}\label{bulkp}
+ V=R^{-9}K+R^{-15}B-R^{-18}C+R^{-21}D .
+\end{equation}
+Here $K$ is the gravitational functional, $B$ a positive constant
+times $\int e^{4A}|G|_g^2dV_g$, and $C$ a bounded signed function
+of the shape. For the electric part write
+\[
+ I=\int e^{-4A}dV_g,\quad f=\frac{Q}{R^7 I},
+ \qquad D=c_e Q^2/I,\quad c_e>0 .
+\]
+$Q$ is the Page label less its topological and potential-dependent
+shift, in fixed units. We assume $Q$ fixed in the radius variation
+at fixed internal potentials. At $G=0$ assume $Q$ constant under
+shape variations and drawn from a locally finite set. This specifies
+the charge law in the model. Global quantization with boundaries
+or varying torsion requires its own derivation.
+
+The Einstein rescaling contributes $R^{-14}$, the
+internal integral $R^7$, the curvature $R^{-2}$, the magnetic
+density $R^{-8}$ and the massless Casimir density $R^{-11}$.
+Elimination of the external four-form at fixed conjugate charge
+gives a positive square proportional to $Q^2/(R^7 I)$ before
+the Einstein rescaling, by Legendre transformation of
+the quadratic electric term. Holding $f$ fixed in the radius
+equation would give a different test.
+
+\begin{lemma}[Extinction of the magnetic field]\label{extinct}
+Suppose $R\to\infty$ with $(g,A)$ smoothly precompact up to
+diffeomorphism, with nondegenerate limits on connected closed manifolds.
+Use a fixed shifted integral magnetic lattice after passage to a
+subsequence. At positive radius-stationary solutions of
+\eqref{bulkp} satisfying \eqref{mag}, eventually $G=0$, and
+$D=O(R^3)$ even if the original Page labels were unrestricted.
+\end{lemma}
+\begin{proof}
+At such a point
+\begin{equation}\label{vir}
+ 9V+6R^{-15}B+12R^{-21}D=9R^{-18}C .
+\end{equation}
+In particular $B=O(R^{-3})$, $D=O(R^3)$. The harmonic norm in the
+normalized metric is uniformly equivalent to a fixed norm on
+cohomology. Harmonic projection minimizes the norm, so the shifted
+lattice forces the real class to vanish. If zero is not allowed
+the sequence already stops here.
+
+For $G=d\beta$ choose a primitive with
+$\|\beta\|_{2,R^2g}\le cR\|G\|_{2,R^2g}$. This follows by the
+coexact inverse on the limiting metric, norm comparison at unit
+scale and restoration of the one degree of length. Pair
+\eqref{mag} with $\beta$ and integrate by parts. In physical norms,
+\[
+ c_1\|G\|_2^2\le\int e^{4A}G\wedge *_{R^2g}G
+        \le c_2 R|f|\|G\|_2^2 .
+\]
+But $|f|^2=O(R^{-14}D)=O(R^{-11})$. This kills even the exact
+part, which no period test detects.
+\end{proof}
+
+\begin{theorem}[No accumulation in the analytic closed model]\label{bulkthm}
+In the setting of Lemma~\ref{extinct} suppose the continuous shape
+equations at $G=0$ include all variations of $K,C,I$ in a common
+chart. Assume these three functionals have the analytic reduction
+of Lemma~\ref{analytic}, with Fredholm leading shape Hessian for
+$K$ at the limiting shape. Other discrete choices of the functionals
+are finite. Then no sequence of positive stationary points reaches
+$R=\infty$. There is no finiteness assumption on either flux.
+\end{theorem}
+\begin{proof}
+After extinction set $s=R^{-1/2}$, $w=s^3 Q$. By \eqref{vir} this
+last quantity stays bounded. Write
+\[
+ V=s^{18}F,\qquad F=K+s^{18}(-C+c_e w^2/I).
+\]
+At fixed $s,w$ solve the complementary shape equation as in
+Lemma~\ref{analytic}, retaining $s,w$ as parameters near a
+subsequential limit. With $z$ the kernel coordinates and $F$ now
+restricted to that graph, the equations are
+\[
+ F_z=0,\qquad 18F+sF_s+3wF_w=0,\qquad s>0 .
+\]
+The last term enforces fixed $Q$ in the scale equation. These
+equations give a definable set in a small box. Along it
+$dV=2c_e s^{42}Q\,dQ/I$ by the chain rule, even though the
+shape depends on $s,w,z$. Theorem~\ref{chargethm} applies with
+one scalar charge, while \eqref{vir} forces $V\to0$. This is a
+contradiction. Additional field equations can only restrict the
+solutions tested by this argument.
+\end{proof}
+
+In particular combine Corollary~\ref{nocollapse} with this theorem
+when the normalized injectivity radius stays positive and the
+other smooth bounds hold, with fixed species and
+$\lambda^{-1/2}\to\infty$. The diameter bound and smooth compactness
+give the shape subsequence, and $R$ is comparable to the wavelength.
+Both the stress and the potential hypotheses must hold in the
+same description. A de Sitter vacuum functional with arbitrary
+dependence on $HR$ need not have the homogeneous form \eqref{bulkp}.
+
+\section{A bulk obstruction using only the first quantum force}\label{forceonly}
+There is a second way to treat the bounded-shape case. It dispenses
+with analyticity of the quantum functional and with a Fredholm
+assumption on its Hessian. It also tolerates a Casimir coefficient
+tending to zero. We need the metric and warp equations themselves.
+
+\subsection{The classical zero set}
+In the normalization of Section~\ref{closedbulk}, absorb a positive
+constant into $V$ so that
+\[
+ K=-\int e^{4A}\big(\mathrm{Scal}_g+12|dA|_g^2\big)dV_g
+   =-\int\mathrm{Scal}_{\tilde g}\,dV_{\tilde g}
+          +\frac{36}{5}\int |dA|_{\tilde g}^2dV_{\tilde g},
+ \qquad \tilde g=e^{8A/5}g .
+\]
+Indeed the warped scalar curvature contributes
+$-8\Delta A-20|dA|^2$ in the internal bracket before integration
+by parts, with $\Delta=\operatorname{div}\nabla$. The conformal
+scalar curvature identity gives the second equality.
+A normalized critical point of zero value is critical without the
+two normalizations. Constant metric dilation and constant warp
+translation span the missing variations and differentiate $K$ into
+multiples of itself. The free $A$ equation in the new variables
+then makes $A$ constant. The metric is Ricci flat and normalization
+gives $A=0$.
+
+Use a local slice modulo diffeomorphisms, in Sobolev order $k$
+sufficiently large, say $k\ge 8$. Measure first variations by
+the $H^{k-2}$ norm of their $L^2$ gradient in fixed slice coordinates,
+using the limiting smooth background. Call a Ricci-flat limit
+integrable if every infinitesimal Ricci-flat deformation in the
+unit-volume slice is tangent to the smooth local manifold of such
+metrics. This holds, in particular, for compact spin limits whose
+universal cover admits a parallel spinor by
+\cite[Corollary~4]{akww}. A spinor need not descend in the chosen
+spin structure.
+
+\begin{lemma}[Transverse estimate]\label{transverse}
+Near such a limit let $\mathcal Z$ denote the Ricci-flat,
+constant-warp locus in the normalized slice. There is a local
+projection $x\mapsto z\in\mathcal Z$ such that
+\[
+ \|x-z\|_{H^k}\le c\|\nabla K(x)\|_{H^{k-2}},
+ \qquad |K(x)|\le c\|\nabla K(x)\|_{H^{k-2}}^2 .
+\]
+\end{lemma}
+\begin{proof}
+At the zero set the two constant modes are removed by the
+normalizations. They are in the kernel of the unrestricted Hessian
+by the scaling identities. In the new variables the Hessian splits
+into the scalar Laplacian on mean-zero warps and the linearized
+Einstein tensor on metric variations modulo Lie derivatives.
+For detail take the divergence-free slice at the limit. The
+linearized Einstein tensor is divergence-free by the contracted
+Bianchi identity there, and its integrated trace vanishes by the
+first variation at Ricci flatness. Its principal symbol on tensors
+annihilating a unit covector is, up to a nonzero factor,
+$h\mapsto h-(\mathrm{tr}\,h)g_\perp$ on the six-dimensional
+orthogonal space. This is invertible. Equivalently adjoining the
+gauge equation $\operatorname{div}h=0$ gives an injectively elliptic
+system with the divergence taken at order one. Elliptic estimates
+give an $H^k$ estimate by the $H^{k-2}$ image plus an $L^2$ term.
+The latter is removed on the kernel complement by compactness.
+Vanishing of the linearized Einstein tensor is equivalent by trace
+to vanishing of the linearized Ricci tensor. Thus the kernel is
+precisely the tangent space asserted in the integrability hypothesis.
+
+Graph $\mathcal Z$ over this finite-dimensional kernel and take
+the point $z$ with the same kernel coordinate as $x$. In this
+chart the gradient of $K$ is a smooth map $H^k\to H^{k-2}$.
+Indeed the scalar curvature variation has at most two derivatives,
+the slice projection is of order zero by the elliptic splitting
+into divergenceless and Lie derivative parts, and the two integral
+normalizations add smooth finite-rank terms. The derivative stays
+close in operator norm to the limiting Hessian. Apply the estimate
+on its fixed complement to $x-z$, absorbing the small difference
+by integrating the gradient derivative along the straight chord.
+Taylor's formula at $z$ now gives the value estimate.
+\end{proof}
+
+\begin{theorem}[No stable radius escape with bounded first force]\label{forcedbulk}
+Keep the closed model and shape compactness of Lemma~\ref{extinct}.
+Impose all metric and warp equations. Suppose $C$ and its first
+metric and warp gradient in the preceding norms stay bounded, and
+that any limiting Ricci-flat metric is integrable. No positive
+stationary point at sufficiently large radius in this family can
+have nonnegative second variation in $\log R$ at fixed shape and
+charge. In fact any positive stationary sequence at $R\to\infty$
+has eventually zero effective electric and magnetic flux, with
+\[
+             \partial_{\log R}^2V=-162 V .
+\]
+\end{theorem}
+\begin{proof}
+After Lemma~\ref{extinct} write $X=CR^{-9}$ and $Y=DR^{-12}$.
+Both are $O(R^{-9})$, and at a positive stationary point
+\[
+ K=2X-\tfrac73Y,\qquad R^9V=X-\tfrac43Y>0,\qquad K>Y/3 .
+\]
+The shape equation gives $\|\nabla K\|_{H^{k-2}}=O(R^{-9})$
+because $\nabla D=-D\nabla\log I$. Thus the limit has $K=0$ and
+is critical. The preceding calculation and Lemma~\ref{transverse}
+give $K=O(R^{-18})$. It follows that $D=O(R^{-6})$.
+Local finiteness of the effective charges and bounded $I$ now
+give $Q=0$. The two remaining powers have $K=2X$ and yield
+the displayed strictly negative second derivative.
+\end{proof}
+
+This conclusion needs only the indicated radius direction to be
+admissible for the stability test. If constraint elimination changes
+that test, the identity still holds for the stated potential.
+There is no use of a lower bound on $|C|$. In particular, suppression
+of the leading Casimir amplitude by boson--fermion cancellation
+does not restore stability in this model.
+
+\subsection{Obtaining the first force from a determinant}
+Here is a QFT class where the first-force hypothesis follows without
+a mass gap for the lightest matter mode. Use the potential, namely
+the zero external derivative term evaluated on flat four-space.
+For finitely many towers with normalized internal operators $P_j$
+of nonnegative self-adjoint Laplace type, the signed coefficient is
+a linear combination of
+\begin{equation}\label{forceheat}
+  \mathrm{FP}\int_0^\infty t^{-3}\operatorname{Tr}(e^{-tP_j})\,dt .
+\end{equation}
+Indeed Gaussian integration in four external momenta contributes
+$(4\pi t)^{-2}$ to the logarithmic determinant. Eigenvalues scaling
+as $R^{-2}$ give $R^{-4}$ per external volume, hence $R^{-18}$
+after the Weyl factor. Use the finite part subtracting small-time
+powers. The seven-dimensional expansion has no logarithmic
+subtraction here. For example the minimally coupled massless scalar
+gives the internal $D^*D$ of Section~\ref{sec:heat-length} on
+$e^{-2A}g$, by the same optical conjugation. Any separate local
+measure terms must be counted in the action.
+
+Assume fixed bundles, smooth local coefficient dependence on
+finitely many jets of the shapes and uniform ellipticity in the
+smoothly precompact charts, with nonnegativity on the variations
+used. Identify the varying $L^2$ spaces by density and fibre
+isometries. For a variation $\dot P$ the derivative of the heat
+trace is $-t\operatorname{Tr}(\dot P e^{-tP})$ by Duhamel's
+formula and cyclicity. Moving derivatives off the variation by
+parts expresses its density in terms of finitely many diagonal
+derivatives of the kernel. For $t\le1$ these have uniform asymptotic
+expansions with differentiable remainders in every required spatial
+order. This follows by differentiating the local parametrix and
+taking sufficiently many transport terms before estimating the
+residual, as in Section~\ref{sec:heat-length}. The construction
+also differentiates once in a smooth parameter by the same transport
+equations and Duhamel formula. Thus finite part and variation
+commute. For $t\ge1$ write the heat operator as
+\[
+ e^{-P/2}\,e^{-(t-1)P}\,e^{-P/2}.
+\]
+The middle factor is a contraction and the outside factors have
+uniformly smooth kernels. This bounds every fixed diagonal derivative
+even at a zero eigenvalue. The variation now costs only an integrable
+$t^{-2}$ at infinity, giving the asserted $H^{k-2}$ bound.
+A second variation would lose another power of $t$. This explains
+the usefulness of the first-force argument. The proof does not
+identify an off-shell supergravity determinant with a sum of
+nonnegative towers.
+
+\section{What a local correction would have to cancel}\label{localcorr}
+The relative order $R^{-6}$ of an eight-derivative curvature term
+is larger than $R^{-9}$ of the one-loop potential. Dropping it
+on grounds of small curvature alone is unjustified. We allow an
+arbitrary coefficient of this order, including a nonzero value
+on the Ricci-flat locus, and release the exact magnetic modes
+from the classical Maxwell equation.
+
+Put $t=R^{-3}$, let $x$ denote normalized metric and warp, and use
+\begin{equation}\label{newbulk}
+ V=t^3\{K(x)+t^2[B(x,G)+P(x)]-t^3 C+t^4D+E\}.
+\end{equation}
+Use the magnetic square, shifted lattice and smooth shape compactness
+of Section~\ref{closedbulk}, with $G$ closed. The coefficients
+$B,P,C,D$ have no explicit $t$ dependence at fixed fields and
+charges. $P$ is a smooth local correction, bounded with its first
+force. $D\ge0$ may involve unrestricted charges. At candidate points
+assume $C$ and its first forces are bounded, the metric and warp
+force of $D$ is $O(1+D)$, and its force on exact magnetic variations
+is $O(1+\sqrt D)$. This last bound holds for a square with bounded
+shift derivative and uniformly positive bounded kinetic coefficient
+independent of the exact mode. Suppose
+\[
+       |E|+|t\partial_t E|+\|\nabla E\|=O(t^4).
+\]
+Metric and warp forces use the preceding norms, magnetic forces
+the dual of the normalized $L^2$ norm on exact variations. For
+this statement also take $G$ smoothly bounded in normalized charts,
+or use the magnetic square gradient bound specified
+below. All forces are before minimizing over metric or warp.
+
+\begin{theorem}[Necessary simultaneous cancellation]\label{cancel}
+Assume integrability of the limiting Ricci-flat metrics as in
+Theorem~\ref{forcedbulk}. Let $B_0(x)$ be the least magnetic square
+in each fixed real class. Suppose $Z=B_0+P$ restricted to the
+finite-dimensional classical zero set $\mathcal Z$ is real analytic
+for the finitely many classes encountered below. For each class use
+the same analytic restriction in common coordinates across the sequence,
+or finitely many fixed choices. Along any positive stationary
+sequence for \eqref{newbulk} with $t\downarrow0$,
+\[
+ C\longrightarrow0,\qquad t D\longrightarrow0,\qquad
+ Z(z)=o(t),\qquad V=o(t^6),
+\]
+where $z$ is the projection of Lemma~\ref{transverse}.
+If $Z$ vanishes identically on the nearby classical zero set for
+the selected class, one has $C=O(t)$, $D=O(1)$ and $V=O(t^7)$.
+In particular a nonvanishing limiting Casimir coefficient excludes
+even positive saddles. Neither the sign of $P$ nor the classical
+equation \eqref{mag} is assumed.
+\end{theorem}
+\begin{proof}
+Write $Y=t^2D\ge0$, $W=tC$. Subtract $3V$ from $t\partial_t V=0$
+and divide by $t^5$. Then
+\[
+             3V/t^5+2(B+P)+4Y=3W+O(t^2).
+\]
+Consequently $B,Y,V/t^5$ are bounded, and only finitely many real
+magnetic classes occur by the harmonic norm argument. Fix one.
+The value equation gives $K=O(t^2)$ and the shape equations give
+$\nabla K=O(t^2)$. The limit is therefore in $\mathcal Z$ and
+Lemma~\ref{transverse} gives $x-z=O(t^2)$, $K=O(t^4)$.
+For a local $P$ of high differential order choose $k$ high enough
+for its value and tangential derivatives on smooth finite-dimensional
+directions to be locally Lipschitz in $H^k$.
+
+Let $G_0(x)$ be the weighted harmonic minimizer. Orthogonality
+splits off $B-B_0$ as the positive square of $G-G_0$.
+Stationarity on exact variations gives
+\[
+       \|G-G_0(x)\|_2\le c(t+t^2(1+\sqrt D)+t^2)=O(t).
+\]
+Thus $B-B_0=O(t^2)$. On fixed smooth tangent variations of
+metric and warp the difference between the force of $B$ at fixed
+$G$ and $dB_0$ is $O(t)$ by Cauchy--Schwarz in the weighted
+square. The implicit change of $G_0$ is exact and has zero pairing
+with the minimizing field. Smooth dependence of $G_0$ also follows
+directly by solving weighted orthogonality on the fixed closed
+subspace of exact forms using the uniformly positive multiplication
+form there. These estimates on tangent directions require only
+the $L^2$ bound on $G$. For the earlier estimate of $\nabla K$
+it suffices in place of smooth bounds on $G$ that the metric and
+warp gradient of $B$ be uniformly bounded in $H^{k-2}$.
+
+The value and radius equations now read
+\[
+ V/t^5=Z(z)-W+Y+O(t^2)>0,\qquad
+           5Z(z)-6W+7Y=O(t^2).
+\]
+Elimination gives $2Y\le W+O(t^2)$, so $Y=O(t)$ and $Z(z)=O(t)$.
+Test the shape equation on tangent vectors at $z$ extended by
+constant coordinates to $x$. The first variation of $K$ here is
+$O(t^4)$ since the Hessian at $z$ kills the tangent directions.
+Dividing by $t^2$ and using the preceding estimates gives
+$|d_{\mathcal Z}Z(z)|=O(t)$.
+
+In fact $Z(z)=o(t)$. Otherwise select a definable arc with
+$|Z|\ge c t$, $|Z|\le c' t$ and $|d_{\mathcal Z}Z|\le c't$,
+using restricted analyticity in the coordinate chart and ordinary
+coordinate norms. Parametrize by $t$ near zero. Its bounded coordinates
+have finite total variation, so integration from zero gives
+$|Z(z(t))|\le c't\int_0^t |z'(s)|ds=o(t)$, a contradiction.
+The radius equation then forces $7Y=6W+o(t)$. Together with
+$2Y\le W+O(t^2)$ and $Y\ge0$ this gives $W,Y=o(t)$.
+If $Z$ is identically zero the same argument has errors $O(t^2)$
+throughout the final elimination. The value equation finishes both
+claims.
+\end{proof}
+
+The last case displays the significance of order $R^{-21}$.
+Even when a local curvature functional vanishes on the classical
+zero set its first variation can move a transverse mode by $R^{-6}$.
+The resulting quadratic change in $K$, multiplied by $R^{-9}$,
+has precisely order $R^{-21}$, the order of a fixed electric charge.
+A calculation through order $R^{-18}$ cannot settle the case of
+simultaneous cancellation.
+
+\section{A two-scale obstruction on collapsing torus bundles}\label{fibrebulk}
+A family may have bounded diameter and vanishing injectivity radius
+in first-wavelength units while every physical cycle grows. The
+compactness argument then fails. We give a different obstruction.
+It uses a particular difference of two forces, quantization on a
+single fibre, and a short primitive for every field component
+that changes under translation along the fibre.
+
+Let $Y$ be a principal $k$-torus bundle over a closed connected
+$(7-k)$-manifold, $1\le k\le6$, with invariant physical metric
+\[
+  g_Y=g_B+b^2 M_{ij}(y)\theta^i\theta^j .
+\]
+The connection one-forms $\theta^i$ use unit periods. The eigenvalues
+of $M$ are bounded above and below in one integral basis. Warp $A$
+is pulled back from the base and uniformly bounded. The bundle,
+connection, base and shape can vary with the member. Take $b\to\infty$
+in microscopic units. Write $\mathcal U=\int e^{2A}dV_Y$ and set
+$S=b^{-11}/\mathcal U$. All terms in what follows are actual
+four-dimensional Einstein-frame contributions including the
+factor $\mathcal U^{-2}$ on internal integrals. Write $\mathcal L$
+for uniform logarithmic dilation of $g_Y$ in length, and
+$\mathcal B$ for logarithmic dilation of the fibres alone at fixed
+connection. Both hold the warp, differential-form representatives
+and Page data fixed. Neither differentiates the sequence.
+
+Split the potential into the classical gravitational contribution,
+the magnetic squares $B_j\ge0$ with $j$ vertical legs, the electric
+square $D\ge0$, the signed vacuum contribution $-C$, and $E$.
+Assume the two scale derivatives vanish, $V>0$, and
+\begin{equation}\label{shortass}
+ c S\le C\le c' S,\qquad
+ (\mathcal L+18)C,\ (\mathcal B+k+11)C,\ 
+ E,\ \mathcal L E,\ \mathcal B E=o(S)
+\end{equation}
+for fixed $c,c'>0$. The next section derives the determinant
+conditions for a free-field class. Independent local terms are
+part of $E$. In particular small curvature in Planck units alone
+does not justify the error bound.
+
+\begin{theorem}[Fibre obstruction]\label{fibrenogo}
+There is no such sequence with the classical equation
+$d(e^{4A}*_{g_Y}G)=-fG$, $dG=0$ and fixed positive spacing of the
+quantized magnetic periods on the fibre four-tori (zero allowed).
+Here a nonzero period must have a uniform lower bound in modulus.
+We need no bound on the total flux, base volume, degree of the
+bundle or number of its topological types. The magnetic field need
+not be assumed translation invariant.
+\end{theorem}
+\begin{proof}
+Uniform dilation gives
+\begin{equation}\label{fibvir}
+       9V+6\sum_j B_j+12D=9C+o(S).
+\end{equation}
+In particular $D=O(S)$, so $|f|^2=O(b^{-11})$ by the bounded warp
+and the electric charge formula in physical volume units.
+
+Let $\Pi$ average over torus translations. The field
+$G_\perp=(1-\Pi)G$ obeys the same linear equation at this fixed $f$.
+It has a primitive $\beta$ satisfying
+$\|\beta\|_2\le c_1 b\|G_\perp\|_2$. Indeed for a circle action
+$\Phi_s$ of period one generated by $X$, Cartan's formula on a
+closed form $\omega$ gives
+\[
+    (\Pi_X-1)\omega=d\int_0^1(1-s)\Phi_s^*(\iota_X\omega)\,ds .
+\]
+Telescope the $k$ commuting averages and use isometry and
+$|X|\le c_2 b$. Pairing with the primitive as in
+Lemma~\ref{extinct} forces $G_\perp=0$ since $b|f|\to0$.
+
+The purely vertical part of the invariant $G$ has constant
+coefficients in the $\theta$ basis. Indeed its periods on fibre
+four-tori are constant by closedness and transport over base paths.
+Any nonzero coefficient gives $B_4\ge c_3 b^{-8}/\mathcal U$ by
+the uniform shape bound, contradicting \eqref{fibvir}. Therefore
+$B_4=0$. The same conclusion holds automatically for $k<4$.
+For a shift proportional to the first Pontryagin class, the
+restriction of $TY$ to a fibre is trivial by the horizontal and
+vertical splitting, so this shift gives no fibre period.
+
+Let $T\ge0$ be the gravitational contribution of connection
+curvature. Apart from $T$ the gravitational term scales as $b^{-k}$,
+and $T$ as $b^{2-k}$. To see the sign, in a horizontal orthonormal
+frame the vertical part of a horizontal bracket is minus the
+connection curvature $\Omega$. The Koszul formula gives vertical
+part $-\Omega/2$ for the horizontal covariant derivative, and the
+opposite adjoint for its mixed term. In scalar curvature the horizontal
+sectional contributions are $-3|\Omega_{ij}|^2/4$ for each $i<j$
+and the mixed ones sum to $\sum_{i<j}|\Omega_{ij}|^2/2$ before
+doubling. Thus the scalar term is
+$-\tfrac14\sum_{i,j}|\Omega_{ij}|^2$, with the vertical norm
+containing $b^2$. The remaining fibre variation terms use
+$M^{-1}\partial M$ and its base derivatives, independent of $b$.
+Equivalently the curvature terms from the horizontal bracket are
+skew in the horizontal indices and do not cross the symmetric
+second fundamental form of the fibres in the scalar trace.
+Intrinsic fibre curvature is zero. The Einstein potential reverses
+the scalar sign and the warp derivatives are horizontal.
+
+Apply the operation
+$\mathcal P=(\mathcal B+k)-\tfrac{11}{9}(\mathcal L+9)$.
+It kills both the leading vacuum term up to $o(S)$ and the
+gravitational term other than $T$. A magnetic square has fibre
+power $-k-2j$, the electric square $-3k$. We obtain
+\begin{equation}\label{fibreprice}
+ (k-11)V=2T+\sum_{j\le3}(22/3-2j)B_j+(44/3-2k)D+o(S).
+\end{equation}
+Moving the left side to the right gives a positive multiple of
+$V+\sum B_j+D$ as a lower bound up to $o(S)$. By \eqref{fibvir}
+that sum is at least a fixed positive multiple of $S$.
+This is impossible.
+\end{proof}
+
+The only magnetic coefficient with the wrong sign in
+\eqref{fibreprice} would be $-2/3$ for four short legs. Such a
+flux could defeat this argument with continuously adjustable
+periods of order $b^{-3/2}$. Quantization excludes precisely that
+possibility. If the two homogeneities of $C$ hold exactly and
+$E=0$, no uniform lower bound on $C/S$ is needed, only positivity
+and the upper bound. With errors the same proof works with $o(C)$
+in place of $o(S)$ for positive $C=O(S)$.
+
+\paragraph{A signed test for localized energy.}
+For a space-filling tension wrapping $m$ internal directions,
+$j$ vertical and $m-j$ horizontal, let $U$ be its signed potential
+at fixed embedding and warp, with no extra scale dependence. Then
+\[
+  (\mathcal L+9)U=(m-5)U,\qquad
+  \mathcal P U=\big[j-k+\tfrac{11}{9}(5-m)\big]U .
+\]
+For $m=2$ the second coefficient is $11/3-(k-j)$.
+Its sign changes between three and four transverse short directions.
+Thus even the orientation of a localized tension matters.
+If the bulk calculation
+remains valid, the sum of negative contributions to $\mathcal P V$
+from additional terms must pay at least
+$(11-k)V+2T+\sum_{j\le3}(22/3-2j)B_j+(44/3-2k)D$
+up to the stated errors. For a plane with magnetic charge,
+$dG=0$ can also fail, so the primitive and period arguments require
+a separate relative version. The sign calculation alone does not
+justify inserting such a plane into the theorem.
+
+\subsection{A horizontal identity even for a charged source}\label{horizontal}
+Let $\mathcal H=\mathcal L-\mathcal B$ dilate only the horizontal
+lengths. Use the same decomposition, putting all extra source and
+matching terms in $E$. Allow $B_4$ to be nonzero, use no Bianchi
+or Maxwell equation and make no smallness assumption on $E$. Put
+\[
+ \mathcal R=(\mathcal H+9-k)E-(\mathcal H+7-k)C .
+\]
+For any stationary horizontal variation with the stated bulk powers
+\begin{equation}\label{horizontalid}
+ 2B_4+\mathcal R=2C+(9-k)V+2T+(12-2k)D
+        +\sum_{j=0}^3(6-2j)B_j .
+\end{equation}
+Indeed apply $\mathcal H+9-k$ to the potential. It annihilates
+horizontal curvature, including horizontal warp gradients. For
+a tension $U$ as above its contribution to $\mathcal R$ is simply
+$(2-c_H)U$, where $c_H=7-k-(m-j)$ counts the horizontal normal
+directions. This follows by counting the wrapped volume and the
+two inverse volume factors. Thus a source transverse to exactly
+two horizontal directions drops out, regardless of sign or magnitude.
+With $V,C>0$, arbitrary such tensions still require
+$B_4>C-\mathcal R/2$. For $k\le3$ one needs $\mathcal R>2C$.
+The horizontal derivative of the complete matched source is required.
+A change of flux representative forced by a boundary prescription
+belongs in $\mathcal R$ unless it pairs to zero by stationarity.
+
+For the reference potential the two long directions are $X,Y$.
+The OM5 planes wrap $t,s$ \cite[Fig.~1]{DST}, so the bare tension
+is precisely of this exceptional type. Return temporarily to the
+notation of \eqref{energy}. Scale $X,Y$ together, $x,y$ inversely,
+with the other coordinates fixed. Divide out the common positive
+$\kappa^2/\V$ \emph{after} varying. Then \eqref{horizontalid}
+specializes to
+\[
+             \frac{l^2}{4}+B
+             =\frac{a^2}{4}+D+2E+C+J .
+\]
+One can check it directly by applying the local logarithmic
+derivative plus two to \eqref{energy} and using stationarity.
+The $al$ cross term, $H$ and $P_1,P_2$ disappear.
+This is another form of \eqref{joint}.
+It locates the failure of the closed-bundle proof in this model.
+The short four-leg square is present and can be large. The negative
+plane term allows that square to evade the total dilation bound,
+although the plane makes no direct contribution to the horizontal
+identity. Removing its energy but retaining the flux it supports
+would change the problem.
+
+\subsection{How accurate must the Maxwell equation be?}
+The exact Maxwell equation in Theorem~\ref{fibrenogo} can be
+weakened. Keep $dG=0$ and write
+$\mathfrak j=d(e^{4A}*G)+fG$ for the four-form residual.
+It suffices that
+\[
+ b\,\|(1-\Pi)\mathfrak j\|_2
+        =o\big(\mathcal U^{1/2} b^{-11/2}\big).
+\]
+In fact the proof by the short primitive gives, after absorbing
+$O(b|f|)$,
+$\|G_\perp\|_2\le c b\|(1-\Pi)\mathfrak j\|_2$.
+The invariant part still has the same fibre periods by closedness
+and translation isotopy, and its norm is bounded by projection.
+Thus its four-leg part vanishes exactly, and that of $G_\perp$
+has energy $o(S)$. Equation~\eqref{horizontalid} contradicts
+\eqref{shortass}. The invariant part of the Maxwell residual is
+unrestricted. A nonzero magnetic Bianchi current is a different
+issue.
+
+\section{The quantum force on a shrinking relative scale}\label{shortqft}
+We prove \eqref{shortass} for the vacuum term in a class where
+the base need not have a global limit. In particular the result is
+uniform in its volume. Use a finite signed sum of massless tower
+determinants as in \eqref{forceheat}, over flat external momentum.
+After conjugation their internal operators are nonnegative
+self-adjoint Laplace-type operators in the optical metric, homogeneous
+of degree $-2$ under overall scaling. Use the heat finite part with
+zero local scale-free flat contribution. Include the external
+Einstein factor $\mathcal U^{-2}$. Signs are chosen so a periodic
+real scalar contributes positively to $C$ and negatively to $V$.
+
+Use the following local hypotheses in units $b=1$, for fibre
+dilations $e^\xi$ in a fixed small interval about the test metric.
+Assume bounded smooth geometry, including a positive injectivity
+radius in these units, and uniformly bounded coefficients in local
+frames with all required derivatives, also after one $\xi$ derivative.
+About every sequence of points there is a subsequence converging
+smoothly on each fixed ball, including the first dilation jets, to
+\[
+ \R^{7-k}\times(\R^k/\Z^k,e^{2\xi}M_*),\qquad A=A_* ,
+\]
+in physical rescaled metrics. The marked $M_*$ and $A_*$
+are the limits of the values at the points. On this product
+the operators limit to the flat optical Laplacians with fixed
+fibre characters. The characters and signed multiplicities are common
+to the marked limits and unchanged to first order in $\xi$.
+For example these conditions hold for the
+scalar optical operator on products with base lengths growing
+relative to $b$ and shape and warp varying smoothly on the base
+scale, with a flat line bundle where the prescribed character
+extends. On a nontrivial bundle one must check the extension.
+Convergence on balls concerns the actual quotient, including the
+torus, and not just its universal cover.
+
+\begin{proposition}[Local determination of the two forces]\label{shortdet}
+Let $\sigma_m$ be the real signed winding weight from the limiting
+characters, with determinant multiplicities included. For one periodic
+scalar take $\sigma_m=1$. With canonical real-scalar normalization,
+\begin{align}
+ C={}&\frac{\Gamma(11/2)}{2\pi^{11/2}}\,
+ \frac{b^{-11}}{\mathcal U^2}\int_Y e^{4A}
+     \sum_{0\ne m\in\Z^k}\frac{\sigma_m}{(m^TMm)^{11/2}}\,dV_Y
+       +o(S),\label{locallead}\\
+ &(\mathcal B+k+11)C=o(S),\qquad (\mathcal L+18)C=0 .\nonumber
+\end{align}
+Consequently a nonnegative winding weight positive on a fixed
+nonzero winding suffices for the vacuum hypotheses in
+Theorem~\ref{fibrenogo}. This includes equal opposite determinant
+weights with relative sign twist, giving a positive multiple of
+$1-(-1)^{\alpha\cdot m}$ for a nonzero binary character $\alpha$.
+\end{proposition}
+\begin{proof}
+Freeze $b$ at the test metric as a unit of length also during the
+$\xi$ variation. Before the Weyl factor each real bosonic tower
+contributes to $C$
+\[
+ \frac{b^{-4}}{2(4\pi)^2}\,\mathrm{FP}
+       \int_0^\infty \tau^{-3}\operatorname{Tr}
+                       e^{-\tau b^2P(\xi)}\,d\tau .
+\]
+Use the fixed rescaled physical volume element at $\xi=0$ for
+diagonal densities, identifying Hilbert spaces by the density
+isometries. The integrated derivative is given by the diagonal
+of $-\tau b^2\dot P\,e^{-\tau b^2P}$ in this identification.
+Only its integral is asserted to be the derivative of the trace.
+
+Here are details of passage to the product, for both of these
+densities. Below time one subtract sufficiently many local
+parametrix terms to have a uniformly integrable remainder after
+the $\tau^{-3}$ factor. This applies also with the second-order
+insertion, compensated by $\tau$. Add back the explicit finite
+parts of the subtracted powers. All coefficients are local and
+converge. Above time one the two fixed smoothing factors used in
+Section~\ref{forceonly} bound the absolute integrands by
+$c(\tau^{-3}+\tau^{-2})$ pointwise, uniformly in the global volume.
+For a fixed intermediate time, convergence of the diagonal and
+its derivatives follows from locality of the wave equation. Indeed
+write $e^{-\tau P'}$ for $P'=b^2P$ by the Gaussian cosine integral
+of $\cos(s\sqrt{P'})$. Cut the Gaussian off smoothly for $|s|>2J$,
+retaining $|s|\le J$. The discarded multiplier tends to zero
+uniformly after multiplication by any fixed power of $1+P'$, by
+integration by parts in $s$. Local elliptic estimates and Sobolev
+embedding therefore bound the discarded kernel and its first two
+derivatives by a quantity tending uniformly to zero, by factoring
+off sufficiently many inverse powers on each side. For the retained
+multiplier finite propagation restricts the computation to a fixed
+ball. Smooth convergence of the coefficients gives convergence on
+smooth test data by the wave energy estimate for the difference
+equation. The same uniform smoothing bounds of arbitrarily high
+order upgrade distributional convergence to local smooth kernel
+convergence. This also treats the insertion by convergence of its
+coefficients. The argument is uniform over the chosen points by
+subsequence contradiction.
+
+On the flat product the trace density relative to the test volume
+for a character $\chi$ is
+\[
+ (4\pi\tau)^{-7/2}e^{-7A_*+k\xi}
+ \sum_{m\in\Z^k}\mathrm{Re}\,\chi(m)
+ \exp\left(-\frac{e^{2\xi-2A_*}m^TM_*m}{4\tau}\right).
+\]
+The inserted trace density is its derivative, by translation
+invariance or the ordinary Fourier expansion on this product.
+The zero image has zero finite part over $(0,\infty)$.
+Integrating the other images gives the factor
+$e^{4A_*+(k-11)\xi}$ and the sum in \eqref{locallead}.
+Absolute summability also holds after one dilation derivative.
+The error per rescaled volume is uniformly $o(1)$, so multiplying
+by $b^{-4} b^{-7}\mathrm{Vol}(Y)/\mathcal U^2$ costs $o(S)$
+by bounded warp. The Weyl factor contributes $e^{-2k\xi}$, giving
+the first derivative identity. Overall scaling is exact as in
+Section~\ref{forceonly}.
+\end{proof}
+
+This calculation treats the leading vacuum potential, including
+the change of its spectrum under the two variations. It requires
+neither a lattice of long directions nor a positive lower bound
+on a matter eigenvalue. It does require the indicated local field
+limit and a noncancelling winding weight for the lower bound.
+An arbitrary twist of the frame bundle need not act as a scalar
+character on a constrained field. Interactions, the external
+curvature dependence of the effective action, and localized
+degrees of freedom are separate tests.
+
+\section{A failed quantum inequality and its gravitational replacement}\label{improved}
+A general statement about the renormalized stress of even a free
+quantum field is false. For a scalar with curvature coupling $\xi$
+the null stress contains
+\[
+ (\nabla_k\phi)^2+\xi\{G_{kk}\phi^2-\nabla^2\phi^2(k,k)\}.
+\]
+In Minkowski space take $k=\partial_t+\partial_s$ and a coherent
+excitation with classical solution $A(1+\beta(t+s)^2)$ on the
+measurement region. It solves the massless wave equation and can
+be localized by cutting off Cauchy data outside the required domain
+of dependence. At $t+s=0$ the change in stress is $-16\xi\beta A^2$.
+Choose $\xi\beta>0$ and a sufficiently small fixed interval about
+zero. Every nonzero sampler supported there gives arbitrarily
+negative energy as $A$ grows. Compare the state-dependent bounds
+in \cite{fo}. This example has no claim to gravitational
+self-consistency.
+
+In the Einstein equation the two improvement terms are related.
+Let $F$ denote the effective coefficient of the Einstein tensor in
+units of the original one, for example
+\[
+                F=1-\kappa^2\sum_i\xi_i\langle\phi_i^2\rangle_{\rm ren}.
+\]
+Suppose it depends on the internal point alone. In the null equation
+write
+\begin{equation}\label{improvedlaw}
+ F\,{\rm Ric}_{11}(k,k)=\nabla^2F(k,k)+\kappa^2 T^0_{kk}.
+\end{equation}
+Here $k=\partial_t+c'$ and $T^0$ includes the canonical squares,
+with any extra finite local terms assigned to the remainder.
+In particular, a coupling multiplying scalar curvature can produce
+an arbitrarily large improvement without providing an independent
+negative source. We will need no upper or derivative bounds on $F$.
+
+Work in the geometric setting of the second assertion of
+Theorem~\ref{costtheorem}, writing $x=s/L$, $a_0=u^2$,
+$W=L^2u^2\mathcal N$, and primes for $x$ derivatives.
+The optical null lift has acceleration $-2(d\log u/ds)k$.
+Thus along a minimizing arc \eqref{improvedlaw} gives
+\begin{equation}\label{scalarjac}
+       \mathcal J F=(a_0 F')'+WF
+               =-\kappa^2 L^2u^2 T^0_{kk}.
+\end{equation}
+The left hand side is internal. Consequently the right hand side
+may be measured on the boosted trajectories at those internal
+points, although the Hessian in \eqref{improvedlaw} is evaluated
+on the null vector. We require on each fixed bounded interval
+interior to a sufficiently long ray
+\begin{equation}\label{testjac}
+              \int f^2\mathcal J F\,dx\le o(1)
+\end{equation}
+uniformly for bounded smooth families of compactly supported tests.
+Intervals longer than a single measurement can be covered by
+finitely many interior windows with a smooth partition of unity
+by squares.
+
+\begin{theorem}[Testing the effective gravitational coefficient]\label{improve}
+Assume \eqref{testjac} and either $F\ge c_0>0$ or the weaker
+averaged condition
+\begin{equation}\label{weakF}
+          \int f^2F\,dx\ge c_0\int f^2dx-o(1)
+\end{equation}
+on the same tests. Then $\operatorname{diam}_h Y/L$ is bounded.
+In particular no pointwise estimate on the improvement stress is
+required.
+\end{theorem}
+\begin{proof}
+Otherwise the radial proof in Theorem~\ref{costtheorem} gives
+arbitrarily long segments with mean $W$ bounded below by a fixed
+positive number. Since $|W|$ is bounded, after discarding fixed end
+buffers we can find intervals of any sufficiently large fixed
+length $D$ with mean at least half that number, by partitioning.
+The largest Dirichlet eigenvalue $\lambda_0$ of $\mathcal J$ on
+such an interval is bounded below by $\lambda_*>0$ independent of
+the member. Indeed a trial function equal to one except for two
+unit ramps has quadratic numerator $\int W-O(1)$. It is also
+bounded above by $\sup W$.
+
+Let $w$ be the positive Dirichlet eigenfunction, $\max w=1$.
+The coefficients have uniform smooth bounds on this interval,
+$a_0$ is bounded away from zero and the length is fixed. The
+ordinary differential equation gives smooth precompactness
+(start at a maximum with derivative zero). Moreover $|w'|\ge c$
+where $w$ is sufficiently small, by compactness and uniqueness of
+the zero Cauchy problem. We need a test with a smooth square root,
+including at the boundary, whose image also has one.
+
+Put $\eta=w e^{-\epsilon/w}$ inside, zero outside. For fixed
+small $\epsilon>0$,
+\[
+ \frac{\mathcal J\eta}{\eta}
+ =\lambda_0+(\lambda_0-W)\frac{\epsilon}{w}
+       +a_0(w')^2\frac{\epsilon^2}{w^4}
+ \ \ge\ \lambda_*/2 .
+\]
+On the small-$w$ region the last two terms together are at least
+$-Cw^2$ by completing the square in $\epsilon$. Elsewhere take
+$\epsilon$ sufficiently small. Both $\sqrt\eta$ and
+$\sqrt{\mathcal J\eta}$ extend smoothly by zero with uniform
+derivative bounds. Indeed the quotient and its derivatives cost
+only inverse powers of $w$, its positive lower bound controls the
+root, and the exponential absorbs all powers. Also $\int\eta$
+is uniformly positive by the derivative bound on $w$.
+Self-adjointness and the two tests now give
+\[
+ o(1)\ge\int\eta\mathcal J F
+     =\int F\mathcal J\eta
+     \ge c_0\int\mathcal J\eta-o(1)
+     \ge c_0(\lambda_*/2)\int\eta-o(1),
+\]
+a contradiction. The argument applies even to distributional $F$
+for which the two testing inequalities hold.
+\end{proof}
+
+\paragraph{What follows for free fields.}
+Take massless scalars with bounded curvature couplings and the
+width choice of Corollary~\ref{nocollapse}. Assume the homogeneous
+Wick prescriptions in \eqref{improvedlaw}, allowing any residual
+terms whose adverse contribution in \eqref{testjac} is $o(1)$.
+The canonical squares give \eqref{testjac} by the boosted proof.
+Indeed the potential $\xi\,\mathrm{Scal}_{11}$ in the wave operator
+becomes the bounded smooth curvature potential of the rescaled
+chart. Its presence changes only the transport coefficients.
+For $\xi_i\le0$ for every field, even \eqref{weakF} follows from
+the field theory. Apply Lemma~\ref{qeilocal}'s positivity proof to
+the undifferentiated field, with maximal boundary power nine.
+It bounds a smeared Wick square below by $-C_f r^{-9}$ in physical
+units. The sum in $F$ therefore costs at most
+$C_f\kappa^2 n/r^9=o(1)$ on the adverse side. No invariance of the
+individual states is needed when their weighted combination defining
+$F$ is internal. For couplings of the other sign the corresponding
+upper bound on a Wick square is unavailable. A uniform positive
+effective Einstein coefficient suffices in that case. This gives
+a gravitational obstruction even where the proposed matter-only
+bound fails.
+
+\section{The full flat multiplet and the first uncancelled return}\label{spinsquare}
+We can include the physical graviton and gravitino in one calculation
+without assuming positivity of their gauge potentials. It concerns
+the free one-loop vacuum energy on flat quotients. For the image
+formula and an explicit four-dimensional saddle see
+\cite[Sections 2 and 3.2]{abm}. For parametric obstructions using
+successive minima and logarithmic forces see
+\cite[Section 6.2 and Appendix D.3]{swamp}. We study the signed
+image coefficient itself and the distance at which it first
+contributes. The cylinder sign twist is a special case.
+
+Let $Y=\R^7/\Gamma$ be a closed oriented flat spin manifold, with
+a spin lift $s:\Gamma\to\mathrm{Spin}(7)$ of the linear part.
+Let $v$ and $p$ denote the characters of the vector and real spin
+representations of dimensions seven and eight, evaluated on $s(\gamma)$.
+Use flat external space, constant warp and the flux-free kinetic
+operators. The signed physical multiplicity for a return is
+\begin{equation}\label{super}
+  \sigma(\gamma)=\chi_{44}+\chi_{84}-\chi_{128}=(1+v-p)^2 .
+\end{equation}
+Indeed the transverse nine-vector restricts to $7+2\cdot1$, and
+the sixteen-spinor to two copies of the eight-spinor. The graviton
+is the symmetric traceless square, the potential the third exterior
+power and the gravitino the vector-spinor less its gamma trace.
+If $a_j$ denotes the character of $\Lambda^j 7$, the bosonic sum is
+$v^2+3v+2+a_2+a_3$. Clifford multiplication gives
+$p^2=1+v+a_2+a_3$ since the endomorphisms of the eight-spinor
+are the even Clifford algebra, with degrees four and six dual to
+three and one. The fermionic trace is $2(1+v)p$. This proves
+\eqref{super}, including either lift of a rotation. For example a
+negative spin lift of a pure translation contributes $256$.
+
+\begin{proposition}[The first uncancelled return]\label{firstreturn}
+At $x\in\R^7$ put $d_\gamma=|\gamma x-x|$ and
+\[
+ U(x)=\sum_{\gamma\ne1}\sigma(\gamma)d_\gamma^{-11},\qquad
+ N_x(r)=\#\{\gamma:d_\gamma\le r\}.
+\]
+The negative of the one-loop energy per internal volume before
+the Einstein rescaling is the spatial average of
+$\Gamma(11/2)U(x)/(2\pi^{11/2})$. It vanishes precisely when the
+chosen spin structure admits a parallel spinor. Otherwise, uniformly
+in the flat metric, spin structure, topology and point,
+\[
+ U(x)\asymp N_x(r_*)\,r_*^{-11},\qquad
+ r_*=\min_{\sigma(\gamma)>0} d_\gamma .
+\]
+Moreover let $r_s$ be the least radius for which the spin lifts of
+the returns within that radius have no common fixed spinor. Then
+$r_s\le r_*\le C r_s$ and $r_*\le C'\operatorname{diam}Y$.
+\end{proposition}
+\begin{proof}
+The flat heat kernel and Gaussian integral are the same as in
+\eqref{locallead}, now with the action on physical polarizations
+inserted for each image. The omitted identity has zero signed
+weight. On a subgroup $H$ of spin lifts fixing a unit spinor
+$\psi$, the map $(c,X)\mapsto c\psi+X\cdot\psi$ is an equivariant
+isometry $1\oplus7\to8$, so every weight vanishes. Conversely
+the mean of $1+v-p$ over the finite subgroup is
+$1+\dim(\R^7)^H-\dim(\R^8)^H$, using superscripts for fixed vectors.
+If no spinor is fixed this is at least one. Apply this to the
+group generated by any set of returns. In particular an element
+with nonzero weight occurs as a product of at most $|H|$ generators
+and inverses. Displacement at $x$ is subadditive for such products.
+
+For uniformity recall the Bieberbach translation lattice
+$\Lambda\cong\Z^7$. Linear holonomy preserves it, so has order at
+most $|\mathrm{GL}_7(\mathbb F_3)|$. Indeed reduction modulo three
+is injective on a finite integral subgroup. A nonidentity torsion
+element in the kernel would give one of prime order $q$, written
+$I+3^j A$ with $j\ge1$ maximal. In the $q$-th power the first
+nonconstant term has strictly smaller three-adic order than all
+later terms, including when $q=3$. This is impossible. The spin
+image has at most twice this order, say at most $h$. Its character
+values range over finite sets by the bounded orders of the elements.
+Thus positive $\sigma$ have a common positive lower bound. Returns
+of length at most $3\operatorname{diam}Y$ generate the group by
+subdividing a based loop and joining subdivision points back to
+the base by shortest paths. This proves all claims about the radii.
+
+The kernel of $s$ consists of translations, a lattice of index
+at most $h$ in $\Gamma$. In each coset the orbit points are
+a translate of this lattice. Among the returns of length at most
+$r_*$ some coset contains at least $N_x(r_*)/h$ of them. Their
+differences from one point give as many distinct kernel translations
+of length at most $2r_*$. Compose them with a minimizing positive
+return to get that many positive returns of length at most $3r_*$.
+This gives the lower bound. For $R\ge r_*$ cover a ball of radius
+$R$ by $O((R/r_*)^7)$ balls of radius $r_*/2$. Within each ball
+taking relative group elements from a single orbit point bounds
+the count by $N_x(r_*)$. Now sum over dyadic annuli using exponent
+eleven. This proves convergence and the upper bound.
+\end{proof}
+
+Consequently in Theorem~\ref{cancel}, if the limiting metric is
+flat and the continuous limiting $C$ is this full multiplet
+coefficient in a fixed spin structure, a positive escaping
+sequence requires a parallel spinor on the quotient itself.
+A spinor only on its universal cover is insufficient.
+The counting factor matters when many shorter returns separately
+cancel.
+
+\subsection{A directional test including all physical polarizations}
+Let $e$ be a parallel unit internal direction. Vary its length
+at fixed orthogonal metric. This respects holonomy and keeps
+\eqref{super} fixed. Write $\rho$ for the averaged one-loop
+vacuum density in eleven-dimensional units and $p_e$ for the
+averaged pressure defined by variation of total energy in this
+direction. Then $\rho+p_e=-\partial_{\log b_e}\rho$, where $b_e$
+is the dilation factor. In a fixed fundamental region normalized
+volume measure is unchanged. The differentiated sum is therefore
+a negative constant times the average of
+\[
+       \sum_{\gamma\ne1}
+       \sigma(\gamma)\langle e,\gamma x-x\rangle^2 d_\gamma^{-13}.
+\]
+If one geodesic parallel to $e$ minimizes for length $L$, and the
+shortest nontrivial displacement anywhere is $\ell$, then
+\[
+                0\le-(\rho+p_e)\le C L^{-2}\ell^{-9}.
+\]
+Indeed $\gamma^q$ is a translation for $q\le h$ and its translation
+vector $w$ satisfies $|w|\le q d_\gamma$ and
+$\langle e,w\rangle=q\langle e,\gamma x-x\rangle$ for every $x$.
+Minimality tested against the translations $\pm w$ gives
+$2L|\langle e,w\rangle|\le |w|^2$. Insert this and use ordinary
+orbit packing with separation $\ell$ to sum $d_\gamma^{-9}$.
+This is a spatially averaged metric response. It is not a local
+stress inequality for gravitational fluctuations in a curved
+interacting background.
+
+\section{The scope of the obstruction}\label{limits}
+There are now three distinct tests of a proposed family.
+Expansion in tensor-wavelength units requires an adverse stress
+on a positive fraction of translated measurements, even when
+the transverse radius in those units collapses. In a smooth
+bounded-shape limit the closed classical bulk with homogeneous
+Casimir energy loses both fluxes and has a negative radius direction
+under the assumptions of Theorem~\ref{forcedbulk}. With the local
+correction of Section~\ref{localcorr}, even a saddle requires
+simultaneous cancellations. Collapse by an invariant torus of
+comparable short directions instead tests the sign of
+\eqref{fibreprice} and the period spacing in precisely four
+vertical directions. None of these tests assumes that a numerical
+smallness estimate in one sector holds at its neighbours.
+
+The missing implication is from microscopic control to these
+tests on the same solution. In particular a magnetically charged
+fixed plane changes the closedness equation used in the short
+primitive argument. The tension and the induced four-form must
+then be varied together, including boundary terms. A distribution
+of planes need not leave any long interval with the smooth geometry
+of Lemma~\ref{tube}. Even without sources, general collapse need
+not supply a principal torus action with the variation of
+Section~\ref{fibrebulk}. And a one-loop identity for physical flat
+polarizations gives no bound on interacting gravitational stress
+or on the first surviving term after a cancellation. These are
+specific gaps in a universal conclusion. We have neither a general
+no-go theorem in M theory nor an accumulating family of controlled
+M-theory vacua.
+
+\begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
 \bibitem{DST} G.~B. De Luca, E.~Silverstein and G.~Torroba,
 \emph{A Frontier de Sitter model in M theory},
 \href{https://arxiv.org/abs/2612.30255}{arXiv:2612.30255v1} (2026).
@@ -1588,5 +4119,36 @@ gravity}, \href{https://arxiv.org/abs/2104.13380}{arXiv:2104.13380}.
 \bibitem{rg} J.~Gray, \emph{What a second use can reveal},
 \href{https://github.com/Jason1649/Math/blob/9ca89607f9162f13b2c5403fffba1cef138a88be/research/arithmetic-to-physics/continuation-selected-renormalization/Return-and-reuse.md}{continuation-selected renormalization, return and reuse}.
 
+\bibitem{spin} G.~B. De Luca, N.~De Ponti, A.~Mondino and
+A.~Tomasiello, \emph{Cheeger bounds on spin-two fields},
+\href{https://arxiv.org/abs/2109.11560}{arXiv:2109.11560}.
+\bibitem{higuchi} A.~Higuchi, \emph{Forbidden mass range for spin-2
+field theory in de Sitter spacetime}, Nuclear Physics B 282
+(1987), 397--436.
+\bibitem{random} M.~Magee, F.~Naud and D.~Puder,
+\emph{A random cover of a compact hyperbolic surface has relative
+spectral gap $3/16-\varepsilon$},
+\href{https://arxiv.org/abs/2003.10911}{arXiv:2003.10911}.
+\bibitem{heatref} N.~Berline, E.~Getzler and M.~Vergne,
+\emph{Heat Kernels and Dirac Operators}, Springer, 1992.
+\bibitem{tame} L.~van den Dries, \emph{Tame Topology and o-minimal
+Structures}, Cambridge University Press, 1998.
+\bibitem{akww} B.~Ammann, K.~Kr\"oncke, H.~Weiss and F.~Witt,
+\emph{Holonomy rigidity for Ricci-flat metrics},
+\href{https://arxiv.org/abs/1512.07390}{arXiv:1512.07390}.
+\bibitem{gmps} M.~Gabella, D.~Martelli, A.~Passias and J.~Sparks,
+\emph{$\mathcal N=2$ supersymmetric $\mathrm{AdS}_4$ solutions of M-theory},
+\href{https://arxiv.org/abs/1207.3082}{arXiv:1207.3082}.
+\bibitem{abm} M.~Aparici, B.~V. Bento and M.~Montero,
+\emph{A $dS_4$ maximum in M-theory from Casimir energies on Riemann-flat manifolds},
+\href{https://arxiv.org/abs/2609.16169}{arXiv:2609.16169}.
+\bibitem{fo} C.~J. Fewster and L.~W. Osterbrink,
+\emph{Quantum energy inequalities for the non-minimally coupled scalar field},
+\href{https://arxiv.org/abs/0708.2450}{arXiv:0708.2450}.
+\bibitem{df} S.~P. Dawson and C.~J. Fewster,
+\emph{An explicit quantum weak energy inequality for Dirac fields in curved spacetimes},
+\href{https://arxiv.org/abs/gr-qc/0604106}{gr-qc/0604106}.
+\bibitem{compact} P.~Petersen, \emph{Riemannian Geometry},
+third edition, Springer, 2016.
 \end{thebibliography}
 \end{document}
