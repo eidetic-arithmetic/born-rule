@@ -1,4 +1,4 @@
-"""Finite checks for the bulk calculations in sections 21-50.
+"""Finite checks for the bulk calculations in sections 21-59.
 
 The Fourier variables record half-angles on a maximal torus of Spin(7).
 This is a test of the representation identity and the scale coefficients.
@@ -306,9 +306,88 @@ def reflected_heat():
     print("PASS: six mixed Ricci-flat curvature tensors in the reflected heat trace")
 
 
+def exterior_pressures():
+    axes = "xyuvtsz"
+    weights = dict(zip(axes, (-1,1,1,1,0,0,-2)))
+    assert sum(weights.values()) == 0
+    for legs in combinations(axes, 4):
+        # Einstein tensor in mixed indices, unit internal four-form.
+        t = {i: Q(i in legs,2)-Q(1,4) for i in axes}
+        tr4 = -1
+        tr = tr4 + sum(t.values())
+        assert t['x'] + tr/3 - Q(tr4,2) == Q('x' in legs,2)
+        if 'z' in legs:
+            assert t['v']-t['z'] <= 0
+            value = sum(t[i]*weights[i] for i in axes)
+            assert (value > 0) == (set(legs) == set("yuvz"))
+            if all(sum(i in legs for i in flip)%2 == 0
+                   for flip in ("xuts","yvts")):
+                assert value <= 0
+    for legs in combinations(axes[:-1], 2):
+        # Unit gauge energy and zero normal stress.
+        t = {i: 2*(i in legs)-1 for i in axes}
+        t['z'] = 0
+        tr4 = -4
+        tr = tr4 + sum(t.values())
+        assert tr == -6
+        ric = {i: t[i]-Q(tr,9) for i in axes}
+        assert ric['v']-ric['z'] == (1 if 'v' in legs else -1)
+        if set(legs) in (set("xu"),set("xv"),set("xy")):
+            assert sum(weights[i]*ric[i] for i in axes) == -2
+        assert t['x'] + Q(tr,3) - Q(tr4,2) == t['x']
+    for tension in range(-8,9):
+        assert Q(-6*tension,3) == Q(-4*tension,2)
+    # Power identities, with each short length set to r.
+    for r in (2,3,5,8,13):
+        eps = Q(1,r**3)
+        for m in (2,5,13):
+            ell = 1/(eps*m)
+            assert eps/ell**2 == eps**3*m**2
+            assert Q(1,r**5)/ell**2 == Q(m*m,r**11)
+            assert (m*m <= eps*ell**2) == (eps*m**4 <= 1)
+    print("PASS: 35 magnetic four-planes, 15 wall two-planes and exterior powers")
+
+
+def balanced_wall():
+    # Glide phases in turns. Check the affine cocycle modulo an integer
+    # for all sign pairs and samples of the half-translation lattice.
+    motions = list(product((-1,1),(-1,1),[Q(i,2) for i in range(-2,3)],(-1,0,1)))
+    for n in (-8,4,12):
+        v = Q(2,17)
+        for (x,z,a,_),(y,w,b,c) in product(motions, repeat=2):
+            added = n*z*a*(w*v+c) + x*z*n*w*b*v
+            combined = n*z*w*(x*b+a)*v
+            assert (added-combined).denominator == 1
+        assert (Q(n,4)).denominator == 1
+        # Simultaneous pressure balance on the entire u,v plane.
+        for a,d in product(range(-6,7),repeat=2):
+            if not (a or d):
+                continue
+            slopes = [a*Q(p,3)+n*d*t for p,t in zip((1,1,-2),(1,-1,0))]
+            square = sum(s*s for s in slopes)
+            assert square == Q(2,3)*(a*a+3*n*n*d*d)
+            assert all((3*s).denominator == 1 for s in slopes)
+    # Third colour. Translation by x sends j to j-2 in the Fourier
+    # exponent and S^j to S^(j+4). Inversion preserves both oscillator copies.
+    for j in range(-150,151):
+        assert (j-2)%3 == (j+4)%3
+        assert Q(j+2,2) == 1+Q(j,2)
+        assert (-j)%2 == j%2
+        for p in range(-6,7):
+            for level in range(4):
+                allowed = (p+level+1)%2 == 0
+                if allowed:
+                    assert 2*level+1-2 >= 1 or p*p >= 1
+    # Determinant of transpose and of the exchange on two 9-spaces.
+    assert (-1)**3 * (-1)**9 == 1
+    print("PASS: lifted wall phases, pressure balance and oscillator parity")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O so the assertions execute.")
+    exterior_pressures()
+    balanced_wall()
     localized_traces()
     reflected_heat()
     wall_and_normal()

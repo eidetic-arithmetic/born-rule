@@ -29,10 +29,10 @@ stress in eleven dimensions at order $L^{-2}r^{-9}$, sharp even
 in a vacuum. We use charge variation, the classical metric equations
 and fibre quantization to obstruct large-radius families in several
 closed bulk models, including collapsing torus bundles. For wrapped
-sources we derive a localized stress obstruction under explicit matching hypotheses.
+sources we prove an exterior pressure obstruction and test its limits.
 \end{abstract}
-\medskip\section*{Can the localized sources support an escaping family?}Consider five lengths comparable to $r$ and two longer directions $X,Y$, with both long ratios diverging. Theorem~\ref{sixsquare} combines the Einstein equation along the six directions wrapped by the magnetic planes with the horizontal Bianchi identity. The signed tension disappears into squares. A second trace and a flux measurement give $XY\le Cr^5$ in the sector of Theorem~\ref{jointlocalized}. With the reference magnetic price the required positive residual stress in local units is at least \[ c\,r^{-11}(Y/r)^2 . \] This holds at arbitrarily small positive curvature. Section~\ref{foltrace} gives the cost of losing fibre symmetry. Section~\ref{reflectheat} computes a gravitational one-loop coefficient for a reflected plane.\par Theorem~\ref{monopole} puts the missing physics on a surface of radius $r^{1/4}$ around each charge. Under its exterior estimates the net departure from the BPS mass--charge relation must be at least of order $Y/X$. Even convergence without a rate excludes bounded long aspect ratio under Corollary~\ref{anisotropy}. The interacting charged core and unrestricted compactifications remain open.\clearpage\setcounter{tocdepth}{1}
-\begingroup\small\setlength{\baselineskip}{10.7pt}\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}\makeatother\tableofcontents\endgroup
+\medskip\section*{Can the charged cores rescue the sequence?}Take five lengths comparable to $r\to\infty$ and two long lengths $X,Y$ with $X/r,Y/r\to\infty$. Compare two directions transverse to every magnetic plane. One lies in the wall, the other is normal to it. On the doubled geometry the wall contributes with a strict sign. A use of the contracted Bianchi identity makes it possible to test the exterior without computing a single core tension.\par For the reference field and its specified commuting relaxations, Theorem~\ref{eftouter} gives incompatible bounds on the same wall energy per internal volume, \[ c\,r^{-11}(Y/r)^2\ \le\ P_{\rm wall}\ \le\ C\,r^{-11} . \] The proof needs the exterior estimates of Section~\ref{shortmoment}, even at arbitrarily small positive curvature. Theorem~\ref{haartest} gives a necessary distribution of nonabelian holonomy. Theorem~\ref{balanced} constructs a different wall on the same bundle with the same gauge periods that balances every short direction. Theorems~\ref{hierarchy} and \ref{ymthreshold} leave a sharply anisotropic regime where the minimal gauge Hessian is nonnegative. A coupled solution there and the unrestricted M-theory question remain open.\clearpage\setcounter{tocdepth}{1}
+\begingroup\small\setlength{\baselineskip}{10.0pt}\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}\makeatother\tableofcontents\endgroup
 \clearpage
 \section{The question and the sector}
 The number $7.02\cdot10^{-35}$ in \cite[Eq.~(4.26)]{DST} belongs to
@@ -7247,6 +7247,1717 @@ change of its exterior must be controlled in the same theory.
 The reflected curvature threshold determines one coefficient in
 a different, flux-free calculation. It supplies neither this
 uniform comparison nor a family violating it.
+
+\section{The pressure that cannot see a change of tension}\label{blind}
+There is a way past the monopole problem in Section~\ref{matchingradius}.
+The wall distinguishes $x$ from $y$. Use this fact before asking
+what the magnitude of the plane tension is.
+
+Give the length $X$ weight four and every other length weight
+one. Give the shear $x$ of \eqref{energy} weight $-3$, keeping
+$y,w,b$ fixed. Here the shear and the base coordinate named $x$
+are distinct. Write $\mathcal L_x$ for this derivative on the
+Einstein potential. For any extra term $U_*$ of
+Einstein weight $-18$, we have
+\begin{equation}\label{blindhom}
+ (\mathcal L_x+18)(\F+U_*)
+ =\frac{3\kappa^2}{\V}(D-H-2P_1-J-2C).
+\end{equation}
+Indeed the volume has weight ten. The local powers of $a,l,s_2$
+are $-4$, those of $s_1,s_3$ are $-7$, and $D,H,J$ have
+weight $-11$ by the explicit wall and winding formulas.
+The coefficient of a plane tension can be arbitrary because
+$FW/\V^2$ has weight $-18$. At nonnegative stationary energy
+one needs $H\le D$, irrespective of the sign or magnitude of
+that coefficient. This already rules out the anisotropic escape of
+Section~\ref{matchingradius} in this homogeneous model.
+A coefficient varying along the test would still have a derivative.
+We next dispense with that variation and use the actual stress.
+
+\subsection{A directional Einstein equation}
+In a warped product as before, take a circle-valued submersion
+$x$ of the internal manifold. Let $n=dx/|dx|$ denote the unit
+conormal, identified with its dual vector, and let $R_s$ be the
+intrinsic scalar curvature of the \emph{ten}-dimensional level
+including spacetime. Use $d\mu=e^{4A}dV_7$.
+For a mixed tensor $T$ define
+\[
+ \mathfrak p(T)=T_{nn}+\tfrac13\operatorname{tr}_{11}T
+                         -\tfrac12\operatorname{tr}_4 T .
+\]
+With $\mathsf E$ the eleven-dimensional Einstein tensor,
+\[
+ \mathfrak p(\mathsf E)=\operatorname{Ric}_{nn}-R_{11}
+                         -\tfrac12\operatorname{Ric}_4 ,
+\]
+where the last Ricci denotes an external trace. In the bulk the
+four-form contribution in gravitational units is exactly
+\begin{equation}\label{onepressure}
+ \mathfrak p(\mathsf E_G)=\tfrac12|\iota_nG|^2+f^2 .
+\end{equation}
+This follows from the four-form stress
+$\langle\iota_M G_4,\iota_N G_4\rangle/2-g_{MN}|G_4|^2/4$
+with magnetic part $G$ and physical electric coefficient $f$.
+On a magnetic wall tangent to $n$ the Yang--Mills contribution is
+$g_b(|\iota_n\mathcal F|^2-|\mathcal F|^2/2)$ per unit wall area,
+since one third of the wall trace cancels half the external trace.
+For the reference field proportional to $dx\wedge du$ this is
+positive and equal to $g_b|\mathcal F|^2/2$.
+
+A source filling spacetime and wrapping two internal directions
+orthogonal to $n$ has $\mathfrak p=0$ for \emph{every} scalar
+tension. There is no assumption of equality between that tension
+and a magnetic charge. More generally, if $T$ is externally
+Lorentz invariant, decompose the trace into the transverse five,
+the wrapped two and the external four. Then
+\begin{equation}\label{nullpressure}
+ \mathfrak p(T)=T_{nn}+\tfrac13\operatorname{tr}_5 T
+ +\tfrac13\sum_{i=1}^2(T_{\hat0\hat0}+T_{\hat i\hat i}).
+\end{equation}
+Here $\hat i$ runs over orthonormal wrapped directions. The last
+summands are null contractions for vanishing mixed time components.
+A mass measurement and this pressure measurement ask different
+questions of the core.
+
+\begin{theorem}[Exact slice identity]\label{sliceidentity}
+On a compact double without holes one has
+\begin{equation}\label{sliceint}
+ \int\mathfrak p(\mathsf E)\,d\mu+
+ \tfrac32 R_4\int e^{-2A}d\mu
+ =-\int(R_s-e^{-2A}R_4)\,d\mu .
+\end{equation}
+The formula includes the distributional stress at a reflected wall
+for a continuous piecewise smooth metric with bounded first
+derivatives, using the covering normalization on both sides.
+\end{theorem}
+\begin{proof}
+Let $B$ be the second fundamental tensor of the levels,
+$k=\operatorname{tr} B$, $a=\nabla_n n$.
+Gauss and the normal Ricci equation give
+\[
+ R_s=R_{11}-2\operatorname{Ric}_{nn}+k^2-|B|^2,\qquad
+ \operatorname{Ric}_{nn}=-n(k)-|B|^2+\operatorname{div}a .
+\]
+Consequently $\operatorname{Ric}_{nn}-R_{11}
+=-R_s+\operatorname{div}(kn-a)$. Also
+$\operatorname{Ric}_4=e^{-2A}R_4-e^{-4A}\Delta_7 e^{4A}$.
+Both divergences integrate out. Equivalently the calculation
+holds weakly by smoothing in product charts, since second
+derivatives occur in divergences with continuous metric
+coefficients and the first derivatives converge in $L^2$.
+\end{proof}
+
+In the reference coframe, if the metric coefficients and warp
+depend only on $x$, each level is internally flat with constant
+warp and the right side vanishes. Even a large gradient along
+$x$ can disappear. The identity still tests the parallel
+anisotropic stress in \eqref{nullpressure}. We now change the
+test once more to eliminate that stress too.
+
+\section{Two transverse circles and an exterior obstruction}\label{twocircles}
+The preceding pressure still sees a difference between the two
+wrapped directions and spacetime. Instead take two directions
+\emph{both transverse} to every plane. They must agree in the
+right respects and differ in just one. The wall gauge curvature
+$dx\wedge du$ uses neither $v$ nor $z$. But $v$ is tangent
+to the wall and $z$ is normal to it. Also $z$ is reversed by the
+wall reflection and $G$ is odd. This turns the same distinction
+into a sign in the bulk.
+
+One can see the choice already in \eqref{energy}. Dilate $Z$,
+contract $V$ and contract the shear $y$ at unit logarithmic
+speed, fixing the remaining variables. Volume, twist, plane
+energy and $\ell_B=l$ are fixed. The derivative of the local
+potential is
+\[
+             -H-J-2P_2-2C-\dot D .
+\]
+The four-form components moving under this change can only lose
+energy. We will implement this sign using equations on the
+exterior of the planes. There will be no bound on any derivative
+of the on-shell core action.
+
+\subsection{Units and precise scope}
+Use the nil cover doubled across the wall, with $t,s$ the
+wrapped coordinates. Work in units of $r$ for \emph{all} lengths
+in the rest of the argument. Set
+\[
+ L=X/r,\qquad M=Y/r,\qquad \epsilon=r^{-3},\qquad
+ \lambda=(LM)^{-1}.
+\]
+The symbol $M$ here denotes a number. Assume $L,M\to\infty$ and
+initially $\lambda\asymp\epsilon$ (removed below).
+The five other lengths in these units are bounded above and
+below. Norms and averages use the rescaled reference coframe of
+Section~\ref{twotraces} and its Haar measure. The frame derivatives
+$D$ have constant brackets of size $O(\lambda)$, supported on
+the $xy$ pair, and commute with $v,z$ translations. Metric and
+warp data are $u=(g,A)$ with $g$ the internal metric. Use uniform
+comparison to the reference metric and $e^A\asymp1$. All stresses
+are in Einstein units multiplied by $r^2$, so a physical
+$O(r^{-11})$ density costs $O(\epsilon^3)$. Use the rescaled
+four-form (physical orthonormal components times $r$), with magnetic part $G$ and electric coefficient $|f|\le C\epsilon$.
+Write $d\mu=e^{4A}dV_g$ and $N$ for reference volume,
+$N\asymp LM$. All $L^p$ norms below divide integrals by $N$,
+including wall norms, unless otherwise specified.
+
+Remove a fixed number of tubes with disjoint enlarged collars
+away from the walls. Each tube is a transverse reference ball of
+fixed small radius times the wrapped two-torus, in a centered
+bundle chart. Require the same reflected set. Its volume and
+boundary area are $O(1)$ before normalization. We use the
+following hypotheses only outside these holes.
+\begin{enumerate}
+\item The metric and warp are Lipschitz, smooth up to the two
+sides of each wall, with $|Du|\le C\epsilon$. On the regular
+exterior $|\operatorname{Ric}_{11}|+|R_4|\le C\epsilon^2$,
+where the external metric is maximally symmetric. On the
+tube collars assume $|D^2u|\le C\epsilon$.
+Reflection in $z$ preserves the metric and warp.
+\item The internal field is odd under this reflection,
+$|G|\le C\epsilon$. In the smooth exterior
+$|dG|+|d_g^*G|\le C\epsilon^2$. At the walls allow jumps of
+$G$ with normalized $L^1$ norm $O(\epsilon^2)$. These bounds
+allow warp and electric couplings of order $\epsilon^2$ in
+the form equations.
+\item Use the physical trace-reversed Einstein equation in the
+exterior, distributionally across the walls. Include the classical
+four-form, an internal magnetic Yang--Mills wall stress and an
+additional tensor of normalized total variation $O(\epsilon^3)$.
+A weaker signed test is given below. Write $\rho$ for the
+nonnegative gauge energy per rescaled wall area including the
+gravitational coupling and cover factors. Take its normalized
+integral to be $O(\epsilon^2)$. Suppose
+$\iota_{\partial_v}\mathcal F=0$ and
+\begin{equation}\label{chargedprice}
+ \frac1N\int_w \rho\,e^{4A}dS_g\ge c\,\epsilon/L^2 .
+\end{equation}
+\end{enumerate}
+For the fixed simple field this lower bound is just
+$r^2/(ZX^2 U^2)\asymp\epsilon/L^2$ in the original lengths.
+More generally the bound follows by Cauchy--Schwarz on $xu$
+tori for a fixed nonzero projected flux with the stated
+comparisons. The upper bound is automatic for the simple field
+in the last anisotropic regime of Corollary~\ref{anisotropy}.
+Neither the $t,s$ translations nor the $v,z$ translations are
+assumed to be isometries of the physical solution.
+
+\begin{theorem}[Exterior pressure obstruction]\label{exteriorpressure}
+There is no such sequence. In fact the exterior equations and
+upper estimates alone, with no lower bound \eqref{chargedprice},
+imply
+\[
+                  \frac1N\int_w\rho\,e^{4A}dS_g
+                         \le C\epsilon^3 .
+\]
+This excludes even a saddle, for either sign of the small
+external curvature. It leaves the interior of each removed
+tube completely unspecified. In particular the charged mass
+monopole, its convergence rate and its derivatives are absent
+from the hypotheses.
+\end{theorem}
+
+The lower and upper estimates differ by at least a constant
+times $M^2\to\infty$. In physical terms, if the field equations
+hold with the indicated exterior control, a wall supporting a
+sequence must change its pressure or the exterior must leave
+this regime. The conclusion does not follow from curvature in
+Planck units tending to zero. We first give the geometric signs,
+then justify the two replacements used in the proof.
+
+\subsection{The signs after averaging}
+On the filled double let a bar denote the Haar average of frame
+components over translations in $v,z$. Set
+$u_0=(g_0,A_0)=\bar u$ and define
+\[
+ e_v=\partial_v/|\partial_v|_{g_0},\qquad
+ e_z=\partial_z/|\partial_z|_{g_0},\qquad
+ T=e_v\otimes e_v-e_z\otimes e_z,\qquad
+ d\mu_0=e^{4A_0}dV_{g_0}.
+\]
+Here $g_0$ is the arithmetic average, not a solution of any
+field equation. Reflection makes $\partial_z$ orthogonal to
+the other coordinate directions. Denote the internal components
+of eleven-dimensional Ricci by $\mathcal R(u)$.
+
+\begin{lemma}[Opposite bulk signs]\label{bulksigns}
+For reflection-compatible filled data,
+\[
+ \int T:\mathcal R(u_0)\,d\mu_0\ge0,\qquad
+ |\iota_{e_v}\bar G|_{g_0}^2-|\iota_{e_z}\bar G|_{g_0}^2\le0 .
+\]
+\end{lemma}
+\begin{proof}
+For an isometric circle of length $b$ with connection curvature
+$\Omega$ its unit Ricci component is
+$-\operatorname{div}_{\mu_0}\nabla\log b+
+ b^2|\Omega|^2/2$. This follows from the vertical Ricci calculation
+in Theorem~\ref{sixsquare} with a single fibre and the warp
+included in the divergence. The $z$ connection vanishes.
+Integrate the difference. The formula extends to Lipschitz
+invariant metrics in the integrated sense by invariant smoothing.
+The only surviving components of the odd form after $z$ averaging
+contain $dz$. Thus contraction with $e_z$ retains the entire
+norm whereas contraction with $e_v$ retains at most that norm.
+\end{proof}
+
+At the wall the physical $\partial_z$ is normal by reflection.
+The trace-reversed magnetic stress has component $-\rho/3$
+on the physical unit $v$ vector and $2\rho/3$ on the unit
+normal, since its ten-trace is $-6\rho$. Thus its contraction
+with $T$ is at most $-c\rho$ even with the normalization by
+the averaged metric. It is the \emph{difference} of transverse
+pressures which makes this term strict. Reflection alone would
+not decide the sign for a gauge field with substantial $v$ legs.
+
+\subsection{An artificial fill and the contracted Bianchi identity}
+Move each cut slightly into its exterior collar. In the newly
+available annulus interpolate the metric and warp to their
+constant value in a centered coordinate frame at one point
+of the annulus. Use that constant data in the remaining ball.
+The nil coframe varies by $O(\lambda)$ over this chart after
+centering $t$. The chart includes the entire wrapped torus,
+so $|Du|\le C\epsilon$ gives $O(\epsilon)$ oscillation even
+without symmetry. Smooth cutoffs of bounded derivatives preserve
+the $O(\epsilon)$ first and second derivative estimates there.
+Use reflected copies. Cut $G$ to zero in the same collars.
+All integrals over the artificial regions below include the
+transition annuli. Their outer boundaries still see the physical
+equations. This procedure assigns no magnetic extensions or
+admissible metric to the actual source.
+
+\begin{lemma}[The signed filling error]\label{fillcancel}
+On the artificial regions $K$ one has
+\[
+ \left|\frac1N\int_K T:\mathcal R(u)\,d\mu_0\right|
+ \le C\epsilon^3 .
+\]
+The same bound holds for the integrated absolute magnetic stress
+there.
+\end{lemma}
+\begin{proof}
+The fraction occupied is $O(\lambda)=O(\epsilon)$.
+The magnetic assertion follows, but absolute Ricci of order
+$\epsilon$ would cost a power too much. Since $|u-u_0|\le C\epsilon$
+by the two short periods, $T$ has physical trace $O(\epsilon)$.
+Thus replacing Ricci by the full Einstein tensor and $d\mu_0$
+by $d\mu$ costs $O(\epsilon^2)$ per unit filled volume. Work
+in one centered chart with transverse coordinates $z^a$ measured
+from the center, using bounded physical coordinate units. Freeze
+$T$ and the metric at a point there, denoting their values by
+$T_*,g_*$. The error is again $O(\epsilon^2)$ in the integrand.
+
+Both contravariant indices of $T_*$ are transverse coordinate
+indices. Consequently the internal vector
+\[
+ V^J=\sum_{a,I} z^a T_*^{aI}(g_*)_{IJ}
+\]
+is globally defined on the product of the ball and the wrapped
+torus, with no nonperiodic fibre coordinates. Its norm is bounded.
+The contraction $\mathsf E^I{}_J\nabla_I V^J$ equals
+$T_*:\mathsf E+O(\epsilon^2)$, since the connection errors are
+$O(\epsilon)$ and $\mathsf E=O(\epsilon)$ throughout the fill.
+This includes the external warp connection. The contracted
+Bianchi identity makes the integral a boundary flux. There
+$\mathsf E=O(\epsilon^2)$ by the exterior assumption.
+The boundary area and interior volume are both of constant order.
+Divide by $N$. The argument would fail for a test requiring
+a vector linear in a wrapped angular coordinate.
+\end{proof}
+
+\subsection{The oscillating magnetic field}
+Write $\Pi$ for the same $v,z$ projection, $G'=G-\bar G$.
+Use the dual of the reference $H^1$ norm for $H^{-1}$, with
+the same normalizations. Then
+\begin{equation}\label{formweak}
+ \|G'\|_2^2\le C\epsilon^3 .
+\end{equation}
+Here is a proof that does not differentiate a discontinuity as
+an ordinary function. On the regular part the two first-order
+form residuals have $L^2$ size $O(\epsilon^2)$ outside the fill
+and $O(\epsilon^{3/2})$ including the fill. On the walls the
+jumps have $L^2$ size $O(\epsilon^{3/2})$ by interpolation
+between $O(\epsilon)$ supremum and $O(\epsilon^2)$ integrated
+size. Their surface distributions obey the same $H^{-1}$ bound
+by the trace inequality along the unit-scale $z$ circle.
+Changing $d_g^*$ to $d_{g_0}^*$ costs $O(\epsilon^2)$ in
+$H^{-1}$ by integration by parts, since
+$\|g-g_0\|_{W^{1,\infty}}+\|G\|_\infty=O(\epsilon)$.
+The averaged operators commute with $\Pi$. Hence
+\[
+ \|dG'\|_{H^{-1}}+\|d_{g_0}^*G'\|_{H^{-1}}
+                  \le C\epsilon^{3/2}.
+\]
+
+For the reverse estimate one may replace $g_0$ by a smooth
+invariant comparison $g_*$ differing by $O(\epsilon)$ in
+$W^{1,\infty}$ and having frame derivatives of every fixed
+positive order $O(\epsilon)$. Smooth the frame components on
+unit charts using a bounded-overlap partition and then average.
+Derivative estimates follow by subtracting one local constant
+before differentiating the partition. The nil coframe and all
+chart changes on centered balls have uniform bounds. The cost
+in the two residuals is $O(\epsilon)\|G'\|_2$.
+On zero-average forms the Hodge Laplacian of $g_*$ has a
+uniform inverse from $L^2$ to $H^2$. Indeed its energy controls
+$\|D\cdot\|_2^2$ by the Weitzenb\"ock identity, curvature
+$O(\epsilon)$, and the gap of the two short circles on frame
+components. Local elliptic estimates on bounded-overlap charts
+give the second derivatives. Pair $G'$ against
+$\Delta_{\rm Hodge}\Delta_{\rm Hodge}^{-1}G'$ and use the two
+dual norms. Absorb the small comparison cost to prove
+\eqref{formweak}. The resulting averaged magnetic stress can
+therefore be used in the integrated $T$ test at cost
+$O(\epsilon^3)$ per unit volume. Indeed the linear term in $G'$
+averages to zero, and the change in metric contractions is at
+most $O(\epsilon)|G|^2$. The electric stress in internal
+directions is proportional to the metric and has the same
+error if $|f|\le C\epsilon$, as we take for the full four-form.
+
+\subsection{Averaging Ricci without fixing the physical gauge}
+A naive estimate of the metric error loses a power.
+The fast part of a metric can be a coordinate effect, so
+a bound on every component by an elliptic argument in the given
+coordinates would not be justified. We need only a bound on
+its integrated contribution. In what follows $\mathcal R$ is
+internal Ricci of the full metric and we adjoin the external
+scalar component $\mathcal R_e=\operatorname{Ric}_4/4$ when
+using the linearized system. Both are natural under internal
+diffeomorphisms.
+
+\begin{lemma}[Quadratic averaging in the Einstein test]\label{ricavg}
+For the filled fields just constructed,
+\[
+ \left|\frac1N\int T:(\mathcal R(u)-\mathcal R(u_0))\,d\mu_0\right|
+                         \le C\epsilon^3 .
+\]
+\end{lemma}
+\begin{proof}
+Use smooth invariant $u_*=(g_*,A_*)$ as in the magnetic argument.
+Write $h=u-u_0$, $k=u_0-u_*$. Both have $W^{1,\infty}$ norm
+$O(\epsilon)$ and $\Pi h=0$. Denote the first two derivatives
+of the Ricci system at $u_*$ by $P,Q$. The system has divergence
+form $D(a(u)Du)$ plus terms quadratic in $Du$ and the frame
+brackets, and an algebraic external curvature term. This follows
+by inserting the Christoffel formula, putting every second
+derivative into a divergence and differentiating its coefficient.
+Thus in pairings with bounded $W^{1,\infty}$ tests its Taylor
+error after degree two is $O(\epsilon^3)$, and the error after
+degree one is a divergence of $O(\epsilon^2)$ plus
+$O(\epsilon^2)$. These estimates hold weakly across the walls.
+The linear term in $h$ and the cross term $Q(k,h)$ vanish
+against invariant tests by averaging. In the quadratic pairing
+we may moreover replace $T\,d\mu_0$ by the corresponding smooth
+density $T_*\,d\mu_*$ at $u_*$ at cost $O(\epsilon^3)$ since
+the change is $O(\epsilon)$ in $W^{1,\infty}$.
+
+The filled Ricci system has normalized total variation
+$O(\epsilon^2)$ and $H^{-1}$ norm $O(\epsilon^{3/2})$.
+In the fill use its size and volume fraction. In the exterior
+use the regular bound, and on the wall interpolate its integrated
+bound with the $O(\epsilon)$ jump bound from first derivatives
+and apply the trace inequality. Since $P$ commutes with $\Pi$,
+\begin{equation}\label{gaugeweak}
+ Ph=(1-\Pi)\mathcal R_{\rm sys}(u)
+           +D\,O(\epsilon^2)+O(\epsilon^2)
+\end{equation}
+where $\mathcal R_{\rm sys}$ includes the external component.
+In particular $\|Ph\|_{H^{-1}}\le C\epsilon^{3/2}$.
+
+We give details of the auxiliary linear gauge argument.
+In this proof use $\nabla$ of $g_*$, and for a perturbation
+$(b,\alpha)$ of metric and warp set
+\[
+ B(b,\alpha)_i=\nabla^j b_{ij}
+          -\tfrac12\nabla_i\operatorname{tr} b-4\nabla_i\alpha .
+\]
+The coordinate Ricci formula applied to
+$\operatorname{Ric}(g)-4\nabla^2 A-4dA\otimes dA$ gives principal
+part $-\Delta b/2+\operatorname{sym}\nabla B$.
+The external component has principal part $-\Delta\alpha$.
+The omitted first and zeroth order coefficients are $O(\epsilon)$
+in covariant notation. Here and below $\operatorname{sym}$ takes
+the average. On the complement of $\Pi$ solve
+\[
+ B(\mathcal L_V u_*)=Bh .
+\]
+The operator on the left is the rough Laplacian on the dual
+one-form plus $\operatorname{Ric}(g_*)V$ and $-4d(VA_*)$.
+It commutes with $\Pi$. Fibre Poincar\'e and integration by parts
+give coercivity of its negative for small $\epsilon$, hence a
+unique zero-average solution and
+$\|V\|_{H^2}\le C\epsilon$ by the local elliptic estimates.
+
+We also need $\|V\|_{C^1}\le C\epsilon$. To see uniformity,
+if $\|V\|_\infty/\epsilon$ were unbounded, divide by the supremum
+and center the charts at points of maximum norm. The normalized
+right sides tend uniformly to zero. Local $W^{2,p}$ estimates
+for $p>7$ give a subsequential $C^1_{\rm loc}$ limit on centered
+lifts. The brackets tend to zero and the coefficients of $u_*$
+become constant on each fixed ball. The lifted limit is a bounded
+solution of the constant metric Laplace equation on Euclidean
+space and hence constant by Liouville. Its average over the
+two bounded periodic directions is zero and its norm at the
+origin is one, a contradiction. A final local estimate gives
+the asserted first derivative bound. This proof uses the
+universal cover only for the local limit, retaining the two
+periods in the limit.
+
+Write $q=\mathcal L_Vu_*$ and $b_0=h-q$. Naturality gives
+$Pq=\mathcal L_V\mathcal R_{\rm sys}(u_*)=O(\epsilon^2)$.
+Now $Bb_0=0$ and $\Pi b_0=0$, so the principal parts above
+and \eqref{gaugeweak}, tested against $b_0$, give
+$\|b_0\|_{H^1}\le C\epsilon^{3/2}$. Consequently the integrated
+quadratic term $Q(b_0,b_0)$ costs $O(\epsilon^3)$ after one
+integration by parts.
+
+For the other terms differentiate diffeomorphism covariance:
+\[
+ Q(q,j)=\mathcal L_V(Pj)-P(\mathcal L_V j),
+                  \qquad j=h,\ q .
+\]
+For the last term transfer $P$ to the smooth tensor density test.
+Its formal adjoint there is $O(\epsilon)$ since the test has
+first and second derivatives $O(\epsilon)$, and
+$\|\mathcal L_V j\|_1\le C\epsilon^2$. For the first term
+transfer the Lie derivative to the test. Its new supremum and
+$H^1$ norm are $O(\epsilon)$ by the two bounds on $V$.
+For $j=h$ use the total variation and divergence decomposition
+\eqref{gaugeweak}, and for $j=q$ use the bound on $Pq$.
+All terms cost $O(\epsilon^3)$. The identities extend by weak
+approximation. Take $V$ strongly in $W^{2,p}$, $p>7$, and $j$ strongly
+in $H^1$. Then $Pj$ converges in $H^{-1}$ and the transferred tests converge in $H^1$ and uniformly.
+Since $Q(h,h)=Q(b_0,b_0)+2Q(q,h)-Q(q,q)$, this proves the
+claim without imposing a nonlinear gauge condition on $u$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{exteriorpressure}]
+Test the physical internal Ricci equation outside the cuts with
+$T\,d\mu_0$. By Lemmas~\ref{fillcancel} and \ref{ricavg} its
+left side divided by $N$ is bounded below by $-C\epsilon^3$.
+By \eqref{formweak} and Lemma~\ref{bulksigns} the classical
+bulk stress on the right is bounded above by $C\epsilon^3$.
+For a surface stress the change of density from $d\mu$ to
+$d\mu_0$ multiplies its contraction by a positive comparable
+factor. The wall sign therefore gives
+\[
+ -C\epsilon^3\le C'\epsilon^3-
+               \frac{c}N\int_w \rho\,e^{4A}dS_g .
+\]
+This proves the estimate. Since
+$\epsilon/L^2\asymp \epsilon^3 M^2$ it contradicts
+\eqref{chargedprice}.
+\end{proof}
+
+The estimate only needs an upper bound $O(\epsilon^3)$ on
+the additional stress in this single test if the regular Ricci
+and total wall jump bounds are imposed directly. More generally
+the wall lower bound may be replaced by the same lower bound on
+the negative integrated trace-reversed contraction, allowing
+magnetic components in both directions. In particular no energy
+condition on an OM5 is being used.
+
+\section{Deriving the scales and testing a relaxed wall}\label{derivepressure}
+We remove two restrictions from Theorem~\ref{exteriorpressure}.
+The first concerns the aspect ratio, the second the direction
+of the wall stress. All estimates use the units of that theorem.
+
+\begin{theorem}[Exterior determination of the product]\label{newscale}
+Assume the setup and upper hypotheses of
+Section~\ref{twocircles}, except that $\lambda\asymp\epsilon$,
+the wall energy upper bound and any wall pressure orientation
+are omitted. Suppose $R_4\ge0$. Assume on the cut double the
+reference moment satisfies
+\[
+ \left|\int_{\rm ext}G\wedge dx\wedge dy\wedge ds\right|\ge c\epsilon .
+\]
+Here $dx,dy,ds$ still have unit periods. The two reflected copies
+contribute equally since $G$ is odd and reflection reverses
+orientation. Then $\lambda\asymp\epsilon$
+and the normalized wall energy is $O(\epsilon^2)$.
+\end{theorem}
+\begin{proof}
+The conversion factor for the four-form as a differential form is
+$r^{-3}$, so the moment is the nonzero bound of
+Section~\ref{twotraces} in these units. The exterior volume is
+comparable to $LM$ and $|dx\wedge dy\wedge ds|\le C\lambda$.
+Thus the mean magnetic square is at least $c'\epsilon^2$.
+The external trace of Section~\ref{twotraces} integrated on the
+cut double gives
+\[
+ c'\epsilon^2+\frac{c''}N\int_w\rho\,e^{4A}dS_g
+      \le C(\epsilon\lambda+\epsilon^3).
+\]
+Indeed there is no interior plane in this domain. The flux of
+the external warp derivative is $O(\epsilon)$ per link before
+division by $N$, and positive external curvature helps. This
+proves $\lambda\ge c_1\epsilon$.
+
+For the other direction fill as before, this time cutting the
+\emph{frame components} to constants so $|Du|\le C\epsilon$
+even if $\lambda/\epsilon$ is large. This is possible since the
+diameter of each annulus is bounded, all components are scalar
+functions in that frame and their oscillations are $O(\epsilon)$.
+Inside the fill the full scalar is
+$O(\epsilon+\lambda^2)$, including the transition annulus,
+by the second derivative bound. Thus on the whole double
+\begin{equation}\label{smallscalar}
+ \left|\frac1N\int R_{11}\,d\mu\right|
+     \le C(\epsilon^2+\epsilon\lambda+\lambda^3).
+\end{equation}
+Here the $\epsilon\lambda$ includes both the wall contribution
+and the fill fraction times $\epsilon$.
+
+Compute the same scalar in the nil frame. All terms with two
+frame derivatives, other than external curvature, cost
+$O(\epsilon^2)$ after integrating by parts, since the frame
+has zero Haar divergence and the coefficients are functions of
+$u$. Terms with a derivative and a bracket cost
+$O(\epsilon\lambda)$. The pure bracket term is the scalar
+curvature at constant frame components. For a two-step nil algebra
+with one central bracket it is $-\frac12|[E_1,E_2]|^2$ in an
+orthonormal pair perpendicular to the center. Indeed the three
+nonzero sectional contributions are $-3b^2/4,b^2/4,b^2/4$
+for bracket length $b$ by Koszul. Uniform comparison gives
+$b\asymp\lambda$ pointwise. Hence the left side before taking
+absolute values is at most
+$-c\lambda^2+C(\epsilon^2+\epsilon\lambda)$.
+Compare with \eqref{smallscalar} and absorb $\lambda^3$ since
+$\lambda\to0$. This gives $\lambda\le C'\epsilon$, and the
+external trace gives the remaining assertion. This upper bound
+on $\lambda$ does not use the moment since the first positive
+term of the external estimate can simply be dropped.
+\end{proof}
+
+\paragraph{Checking the moment from the holes.}
+Suppose $dG=0$ away from the walls and holes and the sum
+of linking magnetic charges is fixed and nonzero in the original
+units. In coordinates centered on a tube,
+$\eta=dt_{\rm loc}+O(\lambda)$ in norm. Integrating $G$ over
+the four-sphere at fixed wrapped coordinates gives the same
+charge for each point of that torus by closedness. The error
+in replacing $\eta$ by $dt_{\rm loc}$ on the link costs
+$O(\epsilon\lambda)$ by the field bound. Now use the Stokes
+formula for $\mathcal P$ in Section~\ref{twotraces}. It suffices
+that the net additional wall contribution be $o(\epsilon)$
+before normalization.
+
+For the simple magnetic field the gauge Pontryagin form vanishes.
+For the internal gravitational characteristic form assume also
+$|D^2u|\le C\epsilon$ tangentially on the wall. We already have
+$\lambda\le C\epsilon$ without the moment. In an orthonormalized
+global nil coframe on the cover the internal Levi--Civita
+coefficients and their first derivatives are $O(\epsilon)$.
+The gravitational three-form is therefore $O(\epsilon^2)$.
+Its derivative in the boundary condition is multiplied by
+$O(\epsilon)$ from the conversion of $G$. Integrate by parts
+against $\eta\wedge ds$ to gain $\lambda$ on a wall of volume
+$O(1/\lambda)$. The resulting unnormalized moment error is
+$O(\epsilon^3)$. This is a Gauss-law measurement with no
+one-sided convergence to a mass--charge relation.
+
+\subsection{A uniform primitive on the wall}
+Consider a commuting gauge sector on the wall cover, with
+constant transition actions on the abelian Lie algebra, trivial
+there after passing to a fixed cover if necessary. Fix the
+reference magnetic class $c_m dx\wedge du$, $c_m\ne0$.
+Use the geometric wall gauge two-form $B$ with its original
+periods but measured in rescaled lengths. Its contribution to
+$\rho$ is a fixed positive multiple of $\epsilon |B|^2$.
+The wall has coframe $dx,dy,du,dv,\eta,ds$. Write $B_0$ for
+the mean of its components in this coframe and $B'=B-B_0$.
+Averaging commutes with $d$ because the brackets are constant
+and the frame has zero Haar divergence. Thus for an exact change
+of representative
+\[
+ B_0=c_m dx\wedge du+c_b dx\wedge dy
+\]
+for some constant $c_b$, possibly different on each member.
+In particular it has no $v$ leg. The second term, though exact,
+is retained. Its primitive can be as expensive as the inverse
+twist.
+
+\begin{lemma}[Removing the exceptional primitive]\label{wallprimitive}
+There is a one-form $\alpha$ with $d\alpha=B'$ and
+$\|\alpha\|_{2,w}\le C\max(L,M)\|B'\|_{2,w}$.
+\end{lemma}
+\begin{proof}
+Use the reference wall metric. The zero-mean frame subspace is
+preserved by $d$, star and the Hodge Laplacian. Scalar Poincar\'e
+there has length constant $C\max(L,M)$. Indeed average first
+over the short central circles, using their fixed length
+bounds, then use rectangular Poincar\'e on the quotient.
+This applies componentwise. The connection coefficients are
+$O(\lambda)$ and the curvature is $O(\lambda^2)$.
+Weitzenb\"ock gives an energy gap of order
+$\max(L,M)^{-2}$ on that subspace since
+$\lambda\max(L,M)=1/\min(L,M)\to0$. Take
+$\alpha=d^*\Delta_{\rm Hodge}^{-1}B'$ there. Closedness and
+the gap give the assertion. Compatible finite quotient actions
+can be imposed by averaging the primitive.
+\end{proof}
+
+\begin{theorem}[A wall allowed to redistribute its field]\label{wallmove}
+Replace the wall orientation and lower bound in
+Theorem~\ref{exteriorpressure} by the commuting sector above
+and its field equation. Specifically, in units dividing out
+the common kinetic coefficient, suppose for the preceding test
+one has
+\begin{equation}\label{wallforcebound}
+ \left|\frac1N\int_w \langle B,d\alpha\rangle_g e^{4A}dS_g\right|
+ \le C\epsilon\|\alpha\|_{2,w}\|B\|_{2,w}
+           +o(1)\|B'\|_{2,w}\|B\|_{2,w}.
+\end{equation}
+Then the same exclusion holds, including with the product
+deduced by Theorem~\ref{newscale}.
+\end{theorem}
+\begin{proof}
+On each connected wall the frame components of $u$ differ from
+constants by $O(\epsilon\max(L,M))=o(1)$. The reference diameter
+bound follows by lifting base paths and then moving on short
+fibres. The inner product with constant coefficients and measure
+makes $B_0$ orthogonal to $B'$. Hence the left side controls
+$c\|B'\|_{2,w}^2-o(1)\|B\|_{2,w}\|B'\|_{2,w}$.
+The primitive estimate gives $\|B'\|_{2,w}=o(\|B\|_{2,w})$.
+For distinct walls the argument uses the sum of estimates
+or the equivariant test on the pair.
+
+The mean has squared norm at least $c/L^2$ in a reference
+orthogonal coframe. Its trace-reversed wall contraction with $T$
+is at most $-c\epsilon |B_0|^2$ by the same pointwise sign as
+in Section~\ref{twocircles}. The change in that integrated
+contraction is bounded by
+$C\epsilon\|B'\|_{2,w}\|B\|_{2,w}$, hence is absorbed.
+This gives the required pressure lower bound.
+\end{proof}
+
+For the ordinary source-free abelian Yang--Mills equation
+the left side vanishes. A magnetic bulk coupling giving a
+boundary insertion of the form
+$\langle\iota_\nu G,\operatorname{tr}(\alpha\wedge B)\rangle$
+with bounded coefficient meets the first bound by Cauchy--Schwarz.
+Such an insertion comes from transgressing the boundary potential
+by a multiple of $\operatorname{tr}(\alpha\wedge B)$ modulo
+exact terms and using the bulk field equation before varying
+the boundary. The test requires the corresponding coupled
+variation in the chosen sector. It does not cover an unconstrained
+change of gauge reduction, a new wall source or an arbitrary
+nonlocal current.
+
+For this more general wall the gauge moment must also be checked.
+For example the constant square vanishes and the cross term
+integrates to zero against $\eta\wedge ds$ by averaging.
+The remaining term is bounded by
+$C\epsilon\max(L,M)\|B'\|_{2,w}^2$ by the primitive estimate
+and integration by parts. Thus it suffices even before knowing
+the product that $\max(L,M)\|B'\|_{2,w}^2=o(1)$. One cannot
+use an estimate which already assumes $\lambda\asymp\epsilon$
+to prove that product.
+
+\section{No convergence rate away from the matching collars}\label{weaker}
+In Theorem~\ref{exteriorpressure} the physical metric need not
+be in harmonic gauge. There is a useful trade if such a gauge
+is available. One can then discard the prescribed rates for
+gradients and fluxes on the long part of the exterior. The reason
+is that the oscillating metric and the oscillating flux have to
+be estimated \emph{together}. In particular the absolute
+wall stress may enter the forcing of the oscillating metric.
+Its contribution to the wrong sign is quadratic.
+
+Use the units, cover and cuts of Section~\ref{twocircles}.
+Keep uniform metric comparisons, reflection parities,
+$L,M\to\infty$, and the nonzero moment of Theorem~\ref{newscale}.
+Do not assume the product estimate. Let the following hold:
+\begin{enumerate}
+\item On the physical exterior use the relative harmonic
+gauge of Section~\ref{automatic} weakly on the double.
+In the reference frame, for some constant components $u_c$,
+\[
+ \|u-u_c\|_\infty+\|Du\|_\infty+
+              \|G\|_\infty+|f_0|+\|\rho\|_{\infty,w}=o(1).
+\]
+Here $f_0$ is the constant external coordinate flux and
+$f=e^{-4A}f_0$. Take $0\le R_4=O(\epsilon^2)$.
+On the cut collars only, keep $|Du|+|D^2u|+|G|\le C\epsilon$
+and $|\operatorname{Ric}_{11}|\le C\epsilon^2$.
+\item Use the trace-reversed Einstein equations with the bulk
+flux and magnetic wall, allowing additional sources of normalized
+total variation $O(\epsilon^3)$. No pointwise size is required
+of these sources off the collars. The wall stress has the
+direction and lower bound of \eqref{chargedprice} with
+$\iota_{\partial_v}\mathcal F=0$, or the integrated favorable
+sign and price of the last paragraph of
+Section~\ref{twocircles}, controlling a fixed positive multiple
+of its total energy.
+\item On the exterior use
+$dG=J$ and $d(e^{4A}*_gG)+f_0G=J'$.
+After cutoff to zero inside the collars require the source
+terms $J,J'$ to have $H^{-1}$ norms $O(\epsilon^{3/2})$.
+These include any jumps at the walls. The derivatives of
+the cutoffs themselves are estimated below, not included
+in this requirement.
+\end{enumerate}
+
+\begin{theorem}[Small exterior fields]\label{weakexclusion}
+Under these hypotheses there is no sequence. The smallness
+conditions in the first display can instead be replaced by a
+sufficiently small fixed bound depending on the uniform comparison
+constants. In particular one need not assume that the correction
+to the frame coefficients is small compared with $Y/X$.
+\end{theorem}
+\begin{proof}
+Write $\delta$ for an upper bound on that display and
+$P=N^{-1}\int_w\rho\,e^{4A}dS_g$. Constants multiplying
+$\delta$ are uniform. The external trace and moment still give
+\begin{equation}\label{energyweak}
+ c\epsilon^2+P\le C(\epsilon\lambda+\epsilon^3),\qquad
+ \|G\|_2^2+|f_0|^2+R_4\le C(\epsilon\lambda+\epsilon^3)
+\end{equation}
+with the flux norm on the exterior. Fill the frame components
+as in Theorem~\ref{newscale}. The reduced gauge equation for
+the filled metric now has residual of size $O(\epsilon+\lambda^2)$
+in the filled regions. Indeed in the reference frame the
+contracted connection difference uses $Du$ and one bracket,
+so its differentiated gauge term costs $O(\epsilon+\lambda^2)$
+there. The gauge condition need not hold there.
+
+Test the reduced metric equation by $u-u_c$ componentwise
+as in Section~\ref{automatic}, using the positive internal
+principal form. Terms nonlinear in the gradients or brackets
+cost at most $C\delta(\|Du\|_2^2+\lambda^2)$. The total
+variation of the other terms, including gauge error in the fill,
+is bounded by $C(\epsilon\lambda+\epsilon^3+\lambda^3)$
+by \eqref{energyweak}. Absorbing gives
+\[
+ \|Du\|_2^2\le C\delta(\lambda^2+\epsilon\lambda+\epsilon^3).
+\]
+The scalar argument of Theorem~\ref{newscale} now works with
+$C(\|Du\|_2^2+\lambda\|Du\|_2)$ in place of the earlier
+derivative error. Specifically
+\[
+ c\lambda^2\le C(\epsilon\lambda+\epsilon^3+\lambda^3)
+            +C(\|Du\|_2^2+\lambda\|Du\|_2).
+\]
+Use Young's inequality, then take $\delta$ sufficiently small.
+This proves $\lambda\asymp\epsilon$ and $P=O(\epsilon^2)$.
+
+For the rest of the proof use the filled fields. Set
+$h=u-u_0$, $G'=G-\bar G$ as in Section~\ref{twocircles} and put
+$B=\|Dh\|_2$, $C_0=\|G'\|_2$. The fast projection has
+$\|h\|_2+\|h\|_{2,w}\le C B$ by the short circle gap and
+the one-dimensional trace bound. The cutoff of the form adds
+$O(\epsilon)$ on a fraction $O(\epsilon)$, hence
+$O(\epsilon^{3/2})$ in $H^{-1}$. Use the two exterior derivative
+equations and the \emph{constant frame} Hodge operator
+$S_c=e^{4A_c}*_{g_c}$. The projected algebraic error is bounded by
+\[
+ \|(1-\Pi)((e^{4A}*_g-S_c)G)\|_2\le C\delta(C_0+B).
+\]
+In fact separate the $G'$ term, then subtract the invariant
+coefficient at $u_0$ on $\bar G$. Applying $d$ costs only
+one negative Sobolev order. The proof of \eqref{formweak}
+with $g_c$ and the projected electric coupling therefore gives
+\begin{equation}\label{coupledweak}
+ C_0\le C\epsilon^{3/2}+C\delta(B+C_0).
+\end{equation}
+
+Test the reduced metric equation with $h$. Its invariant
+counterpart, meaning the same differential expression evaluated
+on $u_0,\bar G$, pairs to zero. For the divergence principal
+term, the difference of coefficients times $Du_0$ costs
+$C\delta B^2$ by Poincar\'e. The lower derivative, bracket and
+flux terms cost at most $C(\delta+\lambda)(B^2+B C_0)$.
+This follows by taking one difference in each quadratic product,
+using the uniform bounds on the other factors. The local filling
+residual costs $C\epsilon^{3/2}B$. Additional measure errors
+cost $C\epsilon^3$ by boundedness of $h$. The magnetic wall costs
+at most $C\sqrt{\delta P}\,B$, since
+$\|\rho\|_{2,w}^2\le C\delta P$. Thus after absorption and
+\eqref{coupledweak},
+\begin{equation}\label{fastprice}
+                       B^2+C_0^2\le C(\epsilon^3+\delta P).
+\end{equation}
+
+We check the averaging errors at this precision. With the
+invariant tensor density $T\,d\mu_0$ the first variations of
+both the Ricci and the bulk stress expressions about the
+averages pair to zero. The remaining error costs
+$C(B^2+C_0^2)$ by Taylor expansion, using one integration
+by parts on Ricci and bounded first derivatives of the test.
+In the fill replace the averaged test tensor and density
+by their physical versions before freezing them. This costs
+$C\epsilon^{3/2}B$ because filled curvature there has that
+$L^2$ bound. The physical test here uses unit multiples of
+$\partial_v,\partial_z$ for the filled metric and is traceless
+even if these vectors are not orthogonal. Its variation over
+one tube is $O(\epsilon)$ and the rest of
+Lemma~\ref{fillcancel} applies verbatim. The integrated error
+is at most $C(\epsilon^3+\delta P)$. The opposite signs of
+Lemma~\ref{bulksigns} now give $cP\le C(\epsilon^3+\delta P)$.
+Choose $\delta$ small and use $P\ge c'\epsilon/L^2$ to
+finish.
+\end{proof}
+
+No elliptic estimate was used through a physical core. The
+regularity in the weak metric tests can equivalently be imposed
+by taking continuous piecewise smooth data as in
+Section~\ref{twocircles}. The gauge hypothesis concerns a chart
+preserving the circle and wall description. The theorem does not
+assert such charts on arbitrary degenerations.
+
+\section{Short fibres determine the charge test}\label{shortmoment}
+The primitive in Section~\ref{derivepressure} costs the longer
+diameter. For measuring charge we can replace it by a primitive
+on a different space. The cost is then bounded even before
+either long length has been estimated.
+
+\begin{lemma}[The commuting wall moment]\label{abelmoment}
+In the commuting sector of Theorem~\ref{wallmove}, with the
+invariant gauge pairing understood, one has
+\[
+ \left|\int_w B\wedge B\wedge\eta\wedge ds\right|
+              \le C\|B\|_{2,w}^2 .
+\]
+The left side is \emph{unnormalized}. No equation of motion
+or bound on $\epsilon LM$ is required.
+\end{lemma}
+\begin{proof}
+Work on the fixed cover. Put $B_m=c_m dx\wedge du$ and take
+any global $a$ with $da=B-B_m$. Since $B_m^2=0$, integration
+by parts replaces the integrand up to sign by
+\[
+             a\wedge(B+B_m)\wedge 4dx\wedge dy\wedge ds .
+\]
+At fixed $x,y,s$ only the short $u,v,t$ three-torus is seen.
+There $B_m$ vanishes and the other factor is $da$.
+Adding any closed form to the restricted $a$ does not change
+the integral by Stokes. Replace it separately on each torus by
+the coexact primitive of its differential. Its $L^2$ norm is
+at most a uniform constant times that of the restricted $B$,
+by ordinary Fourier series. Integrate the resulting squared
+bound over the three unit coordinate periods. This is at most
+$C\lambda N\|B\|_{2,w}^2$, as claimed.
+\end{proof}
+
+\subsection{An exterior sector with local action corrections}
+Use the cover, comparisons, collars, parities and regularity of
+Section~\ref{twocircles} with $L,M\to\infty$. Neither the product
+nor any bounds inside the cuts are prescribed.
+\begin{enumerate}
+\item Take $0\le R_4\le C r^{-8}$ in physical units. In the
+rescaled reference frame $|Du|+|D^2u|\le C\epsilon$ up to
+each side of the walls. Assume the physical curvature and flux
+estimates \eqref{exteriorfall} with $\rho$ replaced by $r$ through
+the orders used, including intrinsic curvature and its first two
+derivatives on the walls. Include the electric component.
+\item Use the ordinary smooth bulk Einstein and form equations
+with closed magnetic field and fixed nonzero total linking
+charge. Allow in the bulk Einstein equation the finite local
+terms counted in Section~\ref{matchingradius} with constant
+bounded coefficients. Allow physical errors $O(r^{-11})$ in
+the regular Einstein equation and $O(r^{-8})$ in the bulk
+codifferential equation. Keep the magnetic Bianchi identity
+exact in the smooth region.
+\item At the walls use the Yang--Mills stress with fixed positive
+coefficient and the tangential magnetic jump given by the gauge
+and intrinsic gravitational characteristic four-forms with fixed
+coefficients. Allow extra junction stress of physical size
+$O(r^{-10})$ and intrinsic double divergences of tensors linear
+in intrinsic curvature with bounded constant coefficients and
+metric contractions. These include the terms from varying
+intrinsic curvature squares. All extra distributions are
+ordinary surface stresses without normal derivatives.
+\item Use either the reference simple field or the commuting
+class with \eqref{wallforcebound}. Fix the group and cover.
+\end{enumerate}
+
+\begin{theorem}[Exclusion without a core stress law]\label{eftouter}
+There is no sequence satisfying these inputs. The mass of
+an interacting plane relative to its charge need not be
+estimated, even in the limit $Y/X\to0$.
+\end{theorem}
+\begin{proof}
+In rescaled Einstein units the regular local corrections cost
+$O(r^2 r^{-17})$ by the factor count of
+Section~\ref{matchingradius}. Regular Ricci is $O(\epsilon^2)$
+by the equation. The smooth form residuals are $O(\epsilon^2)$,
+including warp and electric products. A physical surface
+coefficient is multiplied by $r$, since the normal delta
+function contributes one inverse length. Thus the algebraic
+junction error is $O(\epsilon^3)$ and the differentiated
+curvature error at worst $O(r\,r^{-7})=O(\epsilon^2)$ pointwise.
+
+First use only this absolute estimate. Write $P$ for the
+normalized integrated gauge energy as in Section~\ref{weaker}.
+Dropping the positive bulk term in the external equation gives
+$P\le C(\epsilon\lambda+\epsilon^2)$. The scalar comparison in
+Theorem~\ref{newscale} is therefore unchanged, giving
+$\lambda\le C\epsilon$. Consequently $\|B\|_{2,w}^2\le C\epsilon$
+and the normalized integrated jump of $G$ is $O(\epsilon^2)$,
+since its gauge part is $O(\epsilon |B|^2)$ and reflection
+leaves the normal part continuous. The gravitational part is
+$O(\epsilon^3)$. For the unnormalized moment the gauge
+contribution is $O(\epsilon^2)$ by Lemma~\ref{abelmoment}, and
+the gravitational one is $O(\epsilon^3)$ by the frame
+transgression of Section~\ref{derivepressure}. Stokes on the
+physical exterior gives the nonzero moment from the links.
+
+We now need the \emph{signed} estimate on the differentiated
+junction term. In the external trace and the test by
+$T\,d\mu_0$ the intrinsic testing tensors have first and second
+covariant derivatives $O(r^{-4})$ and $O(r^{-5})$ in physical
+units. Indeed after removing constant scale factors they are
+smooth algebraic functions of the frame metrics, projections,
+density ratios and warp factors. The first two frame derivatives
+are $O(\epsilon)$ in rescaled units, also for the averages.
+The fill has the same bounds and averaging in $z$ removes
+the normal jumps. Other derivatives are tangential to the
+walls and commute with averaging. Frame brackets are now
+$O(\epsilon)$, and external covariant derivatives of invariant
+projections use only the warp connection in addition to parallel
+tensors. Pull back the test tangentially after trace reversal.
+Two integrations by parts therefore replace $r^{-7}$ by
+$r^{-5}r^{-5}$ in each integrated test, giving $O(\epsilon^3)$
+after rescaling. The whole wall is disjoint from every cut.
+
+The external inequality with the moment now gives
+$\lambda\ge c\epsilon$. The regular Ricci and total wall bounds
+used in the averaging argument already hold, and the signed test
+suffices for the remaining error. Apply
+Theorem~\ref{exteriorpressure} or Theorem~\ref{wallmove}.
+\end{proof}
+
+Thus a physical wall energy per internal volume bounded above
+by $C r^{-11}$ would simultaneously have to be at least
+\[
+       \frac{c}{ZX^2U^2}\ \ge\ c' r^{-11}(Y/r)^2 .
+\]
+Quantum effects transmitted out of the holes can still change
+the exterior fields or violate these estimates. The local
+operator count does not bound a nonlocal stress or establish
+the assumed falloff for a microscopic solution.
+
+
+\section{A necessary distribution of nonabelian holonomy}\label{haarlaw}
+For a nonabelian wall there are two independent dangers. A
+characteristic form can cancel the linking charge in Stokes'
+formula. Curvature with a $v$ leg can also reverse the
+pressure sign. A single gap in the spectrum of a short
+Wilson loop will suffice to prevent both. When there is no
+gap the field equation gives a distribution law.
+
+Keep items 1--3 of Section~\ref{shortmoment}. Use a fixed unitary
+representation in which the curvature pairing is the positive
+trace pairing up to a fixed normalization, also used for the
+gauge characteristic form. Take an honest bundle on a fixed
+cover with the $u,v$ torus a product factor. For a compact simple
+group one can use the adjoint representation. Denote the wall
+connection by $\mathcal A$ and its curvature, measured as in
+Section~\ref{derivepressure}, by $B$. Assume
+\begin{equation}\label{ymcurrent}
+ \|B\|_{\infty,w}=o(1),\qquad
+ \|e^{-4A}d_{\mathcal A}^*(e^{4A} B)\|_{2,w}
+                          \le C\epsilon\, b,\qquad
+ b=\|B\|_{2,w}.
+\end{equation}
+Here and below use the induced internal wall metric and the
+weighted measure $d\sigma=e^{4A}dS_g/N$ for the $L^2$ norm.
+The last estimate is an equation with a small current, for
+instance a bounded contraction of the rescaled bulk flux with
+$B$. It is stronger than a single projected first variation.
+Assume that when $\lambda\asymp\epsilon$ the wall has
+\begin{equation}\label{ymprice}
+                        b/\epsilon\longrightarrow\infty .
+\end{equation}
+This is a weak energy threshold. Theorem~\ref{smallphase}
+proves it for its magnetic reduction and separated exceptional
+period since $b^2\ge c r^4 p_c\gg r^{-6}$. The distribution
+argument itself uses no reduction to a magnetic line.
+
+Let $V=a\partial_u+d\partial_v$ for any fixed relatively
+prime pair $(a,d)$, and let $H$ be the based holonomy of
+$\mathcal A$ along $V$ for one period with convention
+$\dot U=-\mathcal A(V)U$. In a physical orthonormal frame
+$E_i$ on the rescaled internal wall write $X_i=B(E_i,V)$.
+Define a positive measure $\nu_V$ on the unit circle by
+\begin{equation}\label{spectralmeasure}
+ \int f\,d\nu_V=
+ \frac1{b^2}\int_w |V|^{-2}\sum_i
+          \operatorname{tr}\big(f(H)X_iX_i^\dagger\big)\,d\sigma .
+\end{equation}
+The total mass $m_V$ lies between zero and one with the same
+trace convention for $b$. The measure is independent of the
+frame. It counts directions according to the curvature that
+actually enters the stress.
+
+\begin{theorem}[Holonomy alternative]\label{haartest}
+Under the preceding hypotheses no fixed primitive direction
+can have its holonomy spectra on the walls omit a common open
+arc along a subsequence. More precisely, along any subsequence
+on which the nonzero moment of Theorem~\ref{newscale} holds,
+for each fixed $V$ one has
+\[
+ \liminf m_V\ge\tfrac12,\qquad
+       \nu_V-m_V\,\frac{d\theta}{2\pi}
+                  \ \longrightarrow\ 0\quad\text{weakly}.
+\]
+If the moment divided by $\epsilon$ tends to zero, a wall
+characteristic integral of order at least one in absolute value
+is necessary, and every fixed direction still has to lose its
+spectral gap. In the last assertion the integral is taken before
+normalization against $\eta\wedge ds$.
+\end{theorem}
+
+\subsection{Trivializing one circle for the charge measurement}
+Suppose first there is a common omitted arc. A fixed integral
+basis change makes $V=\partial_v$ without changing any comparison
+except by a constant. Set $\delta=\|B\|_{\infty,w}$. Choose a
+branch on the complementary arc with cut strictly inside the
+gap. Its skew-Hermitian logarithm $\Phi=\log H$ is a global
+endomorphism with $D^{\mathcal A}_V\Phi=0$,
+$|\Phi|\le C$ and $|D^{\mathcal A}\Phi|\le C\delta$.
+Indeed differentiating the transport equation with respect to
+the base point inserts the curvature along the path, with
+endpoint terms incorporated by covariant differentiation.
+The matrix logarithm on this set has bounded derivative by
+the contour formula, even at repeated eigenvalues.
+
+The auxiliary unitary connection $\mathcal A'=\mathcal A+\Phi\,dv$
+has trivial $v$ holonomy, since $\Phi$ is parallel along that
+circle and $H\exp(-\Phi)=1$. Its curvature is $O(\delta)$.
+Use its transport to identify the bundle with the pullback from
+$v=0$. If $C$ is the pullback of the slice connection then
+$\mathcal A'-C=O(\delta)$, by integrating the mixed curvature
+in this temporal gauge. In particular $D=\mathcal A-C$
+is $-\Phi\,dv+O(\delta)$ and $D\wedge D=O(\delta)$.
+The entire affine segment has curvature
+\[
+ F_{C+tD}=(1-t)F_C+tB-t(1-t)D\wedge D=O(\delta).
+\]
+No auxiliary connection has to be a physical gauge variation.
+Transgression gives
+\[
+ \operatorname{tr}(B\wedge B-F_C\wedge F_C)=dQ,\qquad
+ Q=2\int_0^1\operatorname{tr}(D\wedge F_{C+tD})\,dt=O(\delta).
+\]
+The pullback square wedged with $\eta\wedge ds$ vanishes
+by dimension on the five-dimensional quotient. Consequently
+\begin{equation}\label{gapmoment}
+ \left|\int_w\operatorname{tr}(B\wedge B)\wedge\eta\wedge ds\right|
+           \le C\delta \lambda N=o(1).
+\end{equation}
+This controls the real integral including any integer ambiguity
+of a local Chern--Simons calculation.
+
+The first part of the proof of Theorem~\ref{eftouter} through
+$\lambda\le C\epsilon$ and $b^2=O(\epsilon)$ applies without
+commutativity. The jump bound follows as there. With a gap,
+\eqref{gapmoment} gives the nonzero moment, so
+$\lambda\asymp\epsilon$. Conversely if the moment is
+$o(\epsilon)$ the fixed nonzero charge and the small gravitational
+term require a gauge integral of magnitude bounded below by
+a positive constant on at least one wall. This proves the
+charge assertions used below.
+
+
+\subsection{The wall equation as a Fourier test}
+Assume the moment bound from now on, whether inferred or
+given. Then $\lambda\asymp\epsilon$ and \eqref{ymprice} holds.
+First,
+\[
+             \|\nabla^{\mathcal A} B\|_{2,w}=o(b).
+\]
+In fact use $d_{\mathcal A} B=0$ and remove the weight in
+\eqref{ymcurrent} at cost $O(\epsilon)b$ by the gradient bound.
+The integrated Weitzenb\"ock formula for the covariant exterior
+derivative bounds the squared norm by
+$C(\epsilon^2+\epsilon+\delta)b^2$. The curvature terms are
+contractions of the rescaled intrinsic curvature, of size
+$O(\epsilon)$, and the commutator with $B$, of size $O(\delta)$
+as an endomorphism. The unweighted and weighted norms are
+uniformly equivalent.
+
+For clarity take the derivative of $H$ first in a reference
+frame direction $Y$ commuting with $V$. Put $X=B(Y,V)$.
+In the convention above
+\[
+ D_Y^{\mathcal A} H
+   =-H\int_0^1 U_t^{-1}X(q+tV)U_t\,dt .
+\]
+Here $U_t$ transports from $q$. The integrand differs from
+$X(q)$ by $o(b)$ in $L^2$, uniformly in $t$. Indeed its time
+derivative is bounded in $L^2$ by
+$C(\|\nabla^{\mathcal A} B\|_{2,w}+\epsilon b)$ since the
+reference frame has physical connection coefficients
+$O(\epsilon)$ and translations preserve Haar measure.
+At $t=1$ this also gives $\|[H,X]\|_{2,w}=o(b)$.
+By the product rule, for every fixed integer $k\ne0$,
+\[
+              D_Y^{\mathcal A} H^k=-k H^k X+o_{L^2}(b).
+\]
+This extends pointwise in the direction index by bounded linear
+combination to the orthonormal frame, with the same norm estimate.
+
+Test the weighted equation by $H^k\vartheta$ where
+$\vartheta=V^\flat/|V|^2$. The endomorphism equation can be
+paired by the complex bilinear trace with any endomorphism
+test, since the represented curvature and current take values
+in the gauge algebra. Equivalently project onto the complexified
+algebra using the parallel trace projection. The current and the
+term from $d\vartheta=O(\epsilon)$ cost $O(\epsilon b)=o(b^2)$.
+Using $X_i^\dagger=-X_i$, the other term gives, up to overall
+sign,
+\[
+          k\int_w |V|^{-2}\sum_i
+             \operatorname{tr}(H^k X_i X_i^\dagger)\,d\sigma
+                 =o(b^2).
+\]
+This proves the distribution assertion by uniform approximation
+by trigonometric polynomials. In particular no differentiable
+choice of eigenvectors, including at a crossing, is needed.
+
+\subsection{Why the measure cannot lose its mass}
+Repeat Section~\ref{twocircles} with $V$ in place of
+$\partial_v$. The change of integral basis is fixed and the
+directions are still transverse to the planes. On the wall the
+difference of the two unit Ricci sources in physical normalization
+is precisely a fixed positive coefficient times
+\[
+        \epsilon\left(|\iota_V B|^2/|V|^2-|B|^2/2\right).
+\]
+Indeed the trace corrections cancel, the normal has zero
+unreversed stress and the tangential contraction has the
+displayed Yang--Mills stress. Passing to the averaged
+normalizations and density costs $O(\epsilon^2 b^2)$ by the
+short periods. Thus the same integrated pressure proof, with
+the signed junction estimate of Section~\ref{shortmoment},
+gives
+\[
+                 \tfrac12-m_V\le C\epsilon+
+                                       C\epsilon^2/b^2 .
+\]
+This proves the mass assertion. A nonnegative continuous
+function supported inside any omitted open arc and positive
+somewhere contradicts the distribution law. Since the gap
+would itself imply the moment, this also proves the first
+assertion of Theorem~\ref{haartest}. A gap of fixed width
+with moving center has a subsequence containing a fixed arc.
+
+\paragraph{Two tests of the limitations.}
+On the covering wall in the rectangular reference metric take
+a line bundle with curvature $2\pi i\,m\,dx\wedge dv$ for
+a fixed nonzero integer $m$. This satisfies the source-free
+Yang--Mills equation since its Hodge dual contains $dy$ and
+$d\eta=4dx\wedge dy$. Its $v$ holonomy winds $m$ times up to
+sign and the measure for $v$ is exactly Haar. Its $u$ mass is
+zero. A different example takes a line and its inverse pulled
+back from the four-torus, with the line's first Chern class
+represented by $m(dx\wedge du+dy\wedge dv)$. The diagonal
+curvature tends uniformly to zero but the real integral in
+\eqref{gapmoment} is a fixed nonzero multiple of $m^2$. Thus
+small curvature alone would be an invalid substitute for the
+common cut. These are checks on the cover only. They establish
+neither the exceptional quotient data nor a solution of the
+coupled Einstein and form equations.
+
+
+\section{A wall that balances every short direction}\label{balancewall}
+Can the distribution alternative actually occur on the specified
+wall bundle? It can, even without changing the degree-four gauge
+character. This matters because an argument which tries to recover
+the pressure sign solely from that character would rule out the
+following explicit gauge field.
+
+Use the Hermitian convention of \cite[App.~A.2]{DST}, so a
+transport has the sign $+i$ in its exponent. Write
+\[
+ P=\tfrac13\operatorname{diag}(1,1,-2),\qquad
+ D=\operatorname{diag}(1,-1,0).
+\]
+Use the same flat $E_6$ data. In the magnetic factor replace
+the potential by
+\begin{equation}\label{balancedfield}
+             \mathcal A_n=2\pi x(P\,du+nD\,dv),
+                 \qquad n\in4\Z,\quad n\ne0 .
+\end{equation}
+We distinguish the length $V$ from a circle generator below.
+
+\begin{theorem}[Simultaneous saturation on the wall]\label{balanced}
+There are transitions for \eqref{balancedfield} on the original
+smooth bundle. Its gauge characteristic four-form and all
+degree-four gauge Chern--Simons periods agree with the original
+ones. It solves the source-free Yang--Mills equation on the
+rectangular nil wall with constant warp. At
+\[
+                         V=\sqrt3\,|n|\,U
+\]
+every transverse short direction in the $u,v$ plane has zero
+pressure difference with the wall normal. In the adjoint
+representation the measures \eqref{spectralmeasure} for every
+primitive direction equal one half of normalized Haar measure.
+\end{theorem}
+
+\begin{proof}
+Write a wall motion as
+$x\mapsto s_x x+c_x$, $v\mapsto s_v v+c_v$, where
+$s_x,s_v=\pm1$, $2c_x\in\Z$, $c_v\in\Z$.
+For the old magnetic transition $g_\gamma$ in
+\cite[(A.4)--(A.15)]{DST} one has
+$\operatorname{Ad}_{g_\gamma}D=s_xs_vD$.
+Indeed both glides interchange the first two lines and the
+translations commute with $D$. The new transition is
+\[
+        \widetilde g_\gamma(q)
+          =\exp(2\pi i n s_v c_x vD)\,g_\gamma(q).
+\]
+Pulling back the added potential gives the conjugated one plus
+$2\pi n s_v c_xD\,dv$, exactly the derivative of this transition
+phase in the Hermitian convention. Multiplying two phases with
+the indicated conjugation gives the phase for the composite.
+The discarded constant has exponent $2\pi i$ times $D$ times
+$n s_{v,\gamma}c_{x,\gamma}c_{v,\delta}\in\Z$.
+Thus the old central cocycle, canceled by the flat factor,
+is unchanged.
+
+Here is an explicit bundle isomorphism. Use the slab
+$0\le x\le1/4$ for the dihedral action on the $x$ line.
+We seek $f(\gamma q)=\widetilde g_\gamma(q) f(q)g_\gamma(q)^{-1}$.
+Near zero take $f=1$, and near $1/4$ take
+$f=\exp(2\pi i n vD/4)$. This is a loop since $4\mid n$.
+For the first endpoint the stabilizing reflection is the
+glide $A$. At the other endpoint $BA$ reverses $v$, its old
+magnetic matrix commutes with $D$ and the added phase is
+$\exp(-\pi i n vD)$. The endpoint choices therefore satisfy
+the reflection laws on collars. The kernel on the $x$ line
+is generated by the other translations $Y,U,V,T,W$ of
+\cite[(A.4)]{DST}. Indeed modulo these translations the two
+involutions generate the faithful infinite dihedral action.
+Their kernel translations act by conjugation on the upper
+$SU(2)$ block trivially except for the $u$ translation, which
+acts by $k=\operatorname{diag}(i,-i,1)$.
+
+Contract the endpoint loop to the identity in that $SU(2)$,
+using simple connectivity, to obtain a smooth homotopy $h(x,v)$
+constant in $x$ on the endpoint collars. Set
+$f=k^u h(x,v)k^{-u}$ with
+$k^u=\exp(\pi i uD/2)$. It obeys the kernel laws and has the
+prescribed endpoint values. Extend by equivariance. The
+collar identities ensure smoothness. The flat factor need
+never move. On the other end of the interval transport this
+construction by the exchange.
+
+The two curvature squares vanish because every magnetic term
+contains $dx$. To check the secondary class identify the
+bundles by $f$ and use affine transgression between the two
+connections in one gauge. Its three-form is global and closed.
+On the covering coordinates it involves only $x,u,v$ and their
+differentials, since the extension of $f$ uses only these
+variables. It descends first to the ordinary $x,u,v$ three-torus.
+The second glide acts on this torus by
+$(x,u,v)\mapsto(x+1/2,u,-v)$ and preserves the form while
+reversing orientation. Hence its integral is zero. It is exact
+on the torus and remains exact on the wall by averaging a
+pulled-back primitive over the finite deck group. The difference
+of the gauge characters is thus zero, including on the small
+cycle. This calculation uses the isomorphism of the bundles
+as well as equality of the curvature squares.
+
+Both magnetic terms solve Yang--Mills since they commute and
+their duals contain $dy$, annihilating the only coframe
+differential $d\eta$. The two Lie algebra elements are orthogonal
+with squared fundamental traces $2/3$ and $2$. At the stated
+ratio their physical contributions are equal. Their contraction
+square on any unit vector in the $u,v$ plane is exactly half
+the total curvature square. This gives the pressure equality.
+
+For a primitive $(a,d)$ the circle holonomy is a product of
+constant commuting translation matrices and
+$\exp(2\pi i x(aP+dnD))$. They commute also with the curvature
+in the combined representation. The translation matrices on
+$u,v$ commute in the full group. Each joint eigenline of slope
+$\sigma$ contributes with weight proportional to $\sigma^2$.
+One may integrate on the triple $x$ cover so that all the slopes
+are integral in units of its reciprocal period. The zero slopes
+carry no weight and each other phase winds uniformly. The total
+mass is $1/2$ by the preceding contraction. This proves the
+claim.
+\end{proof}
+
+\begin{proposition}[Which wall modes are changed?]\label{unchanged}
+On the rectangular wall of Theorem~\ref{balanced} with fixed
+$n$ and the separated lengths, the minimal background-gauge
+Yang--Mills Hessian is nonnegative in the magnetic adjoint
+for all sufficiently large $r$. In the full $E_8$ adjoint
+the original and modified backgrounds have identical negative
+spectra, with multiplicities, for this operator at the same
+metric and constant warp.
+\end{proposition}
+\begin{proof}
+Decompose by the absolute charge for $D$. This descends
+because transitions preserve $D$ up to sign. On the zero
+charge subspace the added potential, extra curvature operator
+and transition phases act trivially. In the magnetic adjoint
+this subspace is the diagonal algebra with a flat connection,
+so its operator is a nonnegative Hodge Laplacian.
+
+On the translation cover the root joining the first
+two lines has antiperiodic coefficients along $u$, since
+$\operatorname{Ad}_k$ acts there by $-1$ and $P$ has equal
+first two entries. On the roots joining those lines to the
+third, the short $t$ translation acts by $-1$ and the
+potential has no $t$ component. The same $t$ gap holds on
+the first two lines in $(\mathbf3,\mathbf{27})$ and their
+conjugates because the flat factor has trivial $t$ transition.
+These exhaust the nonzero charges by the branching in
+\cite[App.~A.2]{DST}. The rough kinetic form therefore has
+a lower bound $c r^{-2}$ on those charges for either background,
+by circle Poincar\'e in the nil frame. The frame connection
+costs $O(r/(XY))=o(1/r)$ at first order. The Ricci and
+magnetic endomorphisms of Lemma~\ref{magwindow} have size at
+most $C((r/(XY))^2+1/(Xr))=o(r^{-2})$. This proves strict
+positivity on the changed subspace, also after imposing
+the glides. No assertion of positivity on the remaining
+$E_8$ modes or of stability under coupled perturbations is
+needed for the spectral comparison.
+\end{proof}
+
+The old commuting class in Section~\ref{derivepressure} has
+changed. The isomorphism of the full bundles uses a nonabelian
+homotopy. There is no contradiction with the fixed-class
+estimate. Nor is this a stationary compactification. On the
+rectangular branch the new positive magnetic energy has the
+same $X^{-2}$ dependence as $H$ and the same weight in
+\eqref{blindhom}. The long-direction test still sees it.
+We next give a version of that test with exterior fields.
+
+
+\section{Testing the long directions together with the short ones}\label{longtest}
+The wall of Theorem~\ref{balanced} distributes its pressure
+evenly in $u,v$ but uses $x$ in both magnetic components. The
+test that detects this is
+\begin{equation}\label{fivepressure}
+             R_u+R_v-2R_z+R_y-R_x .
+\end{equation}
+Here $R_i$ denotes a unit Ricci component. The nil bracket
+makes the same negative contribution in the two long directions.
+One dangerous four-form component would have indices $yuvz$.
+It is precisely a component forbidden in the mean by a glide.
+
+Use items 1--3 of Section~\ref{shortmoment} with the reference
+glides on the double and with equivariant fields and holes.
+Assume relative harmonic gauge as in Section~\ref{weaker}.
+Use the curvature of \eqref{balancedfield} with fixed $n$, up
+to gauge, with no restriction on $V/U$. Only the stress and
+characteristic forms are required of this ansatz. In particular
+the exclusion does not require solving its corrected wall
+equation. Use rescaled units again. Set
+\[
+ D_0=\max(L,M),\quad m=\min(L,M),\qquad
+ K^2=D_0^2+LM\log(2+m).
+\]
+
+\begin{theorem}[A necessary long hierarchy]\label{hierarchy}
+Any such family with $R_4\ge0$ must have
+\[
+  P\le C(\epsilon^3+\epsilon^4K^2),\qquad
+  M\le C\epsilon^{-1/4},\qquad L\ge c\epsilon^{-3/4}.
+\]
+Here $P$ is again the normalized wall energy. In physical
+units $Y\le C r^{7/4}$ and $X\ge c r^{13/4}$. In particular
+no family with comparable long directions can use this wall
+to evade the obstruction.
+\end{theorem}
+
+\subsection{A derivative estimate including the holes}
+As the gauge square vanishes, Section~\ref{shortmoment}
+through the determination of the product applies verbatim.
+In particular
+$\lambda\asymp\epsilon$, $\epsilon D_0=o(1)$,
+$P\asymp\epsilon/L^2=O(\epsilon^2)$ and the wall stress is
+pointwise $O(\epsilon^2)$, including the differentiated junction
+term. Fill by cutting frame components as in
+Theorem~\ref{newscale} and cut the flux to zero.
+Use equivariant fills, for example averaging over the finite
+symmetries before taking the metric as physical on the fill.
+Such averaging leaves the exterior unchanged. Denote the
+full reference means of frame components by $u_c,G_c$,
+and put $h=u-u_c$, $F=G-G_c$. Thus
+$\|h\|_\infty\le C\epsilon D_0$ by diameter. We claim
+\begin{equation}\label{longestimate}
+               \|Dh\|_2+\|F\|_2\le C\epsilon^2 K .
+\end{equation}
+
+We give details of the loss $K$. For mean-zero frame components
+$\phi$ with normalized norms one has
+\[
+ \|\phi\|_2+\|\phi\|_{2,w}\le CD_0\|D\phi\|_2,\qquad
+       \int_{\rm fill}|\phi|\,dV_{\rm ref}
+                                      \le CK\|D\phi\|_2 .
+\]
+The last integral is unnormalized. For the first statement
+average over the central five-torus and then use base
+Poincar\'e and the short normal trace estimate. For the
+second, the part with zero fibre average costs $C\sqrt{LM}$
+by Cauchy--Schwarz on the bounded region and fibre Poincar\'e.
+The mean part is a mean-zero function on a rectangle of
+periods $L,M$. Its modes above unit frequency cost the same
+by Parseval. For the modes of frequency at most one, point
+evaluation after Cauchy--Schwarz costs the square root of
+the sum of inverse squared nonzero frequencies. The axes
+cost $O(D_0^2)$ and the other dyadic shells cost $O(LM)$
+each, starting at order $1/m$, as in
+Theorem~\ref{smallphase}. This proves both assertions.
+
+Test the gauge-reduced system against $h$ in frame components
+using reference measure. The principal divergence term controls
+$\|Dh\|_2^2$. Outside the fill the remaining regular terms
+are $O(\epsilon^2)$ by the equations and gradient bounds.
+Use the $O(\epsilon^2)$ Ricci surface coefficient and
+the weak gauge condition. Inside the fill the reduced residual
+is $O(\epsilon)$ as in Section~\ref{weaker}. The preceding
+estimates give
+\[
+ \|Dh\|_2^2\le C(\epsilon^2D_0+\epsilon K/N)\|Dh\|_2 ,
+\]
+which is the first bound of \eqref{longestimate}.
+
+For the form estimate use the dual norm on zero-mean tests
+with $\|D\phi\|_2\le1$. The two distributions $dG,d(*_g G)$
+have norm $O(\epsilon^2K)$ by exactly the three bounds above
+on regular, wall and fill terms. Replace the star by the star
+of $g_c$. The cost after integration by parts is at most
+$C\epsilon\|h\|_2(1+\lambda D_0)$ and is absorbed in this
+bound. Subtracting the mean contributes only constant frame
+components. The same dual bounds therefore hold for $dF$
+and $d^*_{g_c}F$.
+
+For completeness these dual bounds control $\|F\|_2$ uniformly.
+On the mean-zero subspace, the Hodge energy for constant frame
+metric $g_c$ controls the squared derivative norm by
+Weitzenb\"ock and $\lambda D_0=o(1)$. The connection is
+$O(\lambda)$ and curvature $O(\lambda^2)$.
+Solve $\Delta_{\rm Hodge}\omega=F$ there, so that
+$\|D\omega\|_2\le C D_0\|F\|_2$. Also
+\[
+ \|D^2\omega\|_2
+ \le C(\|F\|_2+\lambda\|D\omega\|_2+\lambda^2\|\omega\|_2).
+\]
+Indeed in an orthonormal constant frame the principal part
+is $-\sum_i D_i^2$. In its squared norm integrate by parts
+twice to recover $\sum_{ij}\|D_iD_j\omega\|_2^2$ with
+commutator errors at most
+$C\lambda\|D\omega\|_2\|D^2\omega\|_2$, since each commutator
+is a constant linear combination of first derivatives.
+The lower order terms have the displayed sizes. Hence
+$d\omega,d^*_{g_c}\omega$ have derivative norm at most
+$C\|F\|_2$ and zero frame mean. Test the two dual bounds with
+them to obtain \eqref{longestimate}.
+
+
+\subsection{A signed test in five directions}
+\begin{proof}[Proof of Theorem~\ref{hierarchy}]
+The mean metric splits into the blocks
+$(x,u),(y,v),(t,s),z$ by the two glides and reflection.
+Choose constant frame vectors orthonormal for $g_c$, taking
+$e_u,e_v,e_z$ along the indicated coordinate circles and
+$e_x,e_y$ orthogonal to them in the first two blocks.
+For the physical test normalize each of these same vectors
+separately by its physical length. Sum their tensor squares
+with weights as in \eqref{fivepressure}, calling the result
+$T_g$. It is physically trace free. Pair with physical
+$d\mu$, dividing integrals by $N$.
+
+On the full fill the integrated Ricci test differs from its
+value at $u_c$ by at most $C\epsilon^4K^2$. Indeed after
+integration by parts the integrand is a sum of smooth
+coefficient functions times products of two gradients, one
+bracket and a gradient, or two brackets. There is no purely
+external curvature in internal Ricci. Constant coefficients
+pair to zero with one gradient, and the linear term of a
+coefficient about the mean integrates to zero in the pure
+bracket term. The error is bounded by
+\[
+ C(\|Dh\|_2^2+\lambda\|h\|_2\|Dh\|_2+
+                                    \lambda^2\|h\|_2^2).
+\]
+At constant coefficients the only bracket is $[e_x,e_y]$
+in the central $(t,s)$ space. The two horizontal Ricci values
+are equal, and the three other tested values vanish by Koszul.
+The integral on the artificial regions costs $O(\epsilon^3)$
+by Lemma~\ref{fillcancel}. Indeed even the long frame vectors
+are transverse at the center in the centered chart. The
+wrapped component of the horizontal lift of $e_y$ is
+$O(\lambda)$ throughout that ball. Freezing at the center
+therefore uses only linear transverse coordinates in the
+Bianchi test.
+
+The integrated classical flux test also differs from its
+constant value by $O(\epsilon^4K^2)$. Its first variations
+integrate to zero and the error is at most
+$C(\|F\|_2^2+\epsilon^2\|h\|_2^2)$. The electric term is
+pure trace. Removing the fill costs $O(\epsilon^3)$.
+In $G_c$ every surviving basis term contains $z$ by oddness.
+Its coefficient in the pressure, up to a common positive
+factor, is
+\[
+              1_u+1_v-2+1_y-1_x ,
+\]
+with indicators of index membership. The only positive
+possibility is $yuvz$, odd under the first glide. The mean
+bulk contribution is therefore nonpositive.
+
+At $g_c$ the wall curvature is a sum of terms with index
+pairs $xu,xv,xy$, since $dx$ is proportional to the dual
+of $e_x$. The unit normal has zero
+unreversed wall stress. The tangential weights sum to two,
+so the term $-|B|^2/2$ contributes $-|B|^2$. For each of
+the three pairs the sum of the two signed leg weights is
+zero. The net coefficient is therefore $-1$ for
+every pair. This strict sign persists at the physical metric
+by $\|h\|_\infty=o(1)$, with uniform comparisons. The
+differentiated junction error integrates to $O(\epsilon^3)$
+as in Theorem~\ref{eftouter} since the test is algebraic in
+$g$ with two controlled tangential derivatives. The equation
+now yields $cP\le C(\epsilon^3+\epsilon^4K^2)$.
+
+Since $\epsilon/L^2\asymp\epsilon^3 M^2$, this implies
+\[
+              M^2\le C(1+\epsilon D_0^2+\log(2+m)).
+\]
+Absorb the logarithm using $m\le M\to\infty$. The case
+$D_0=M$ is impossible. Thus $M^2\le C\epsilon L^2$,
+which with $LM\asymp1/\epsilon$ proves the result.
+\end{proof}
+
+The same proof works for any wall with the same strictly
+negative integrated contraction relative to its energy and
+the other bounds used here, including the moment. The
+estimate deliberately retains the price of the lowest long
+modes. A bound uniform in arbitrary aspect ratio would have
+to improve their contribution or exploit its sign. Neither
+a balanced Yang--Mills solution on its own nor a possible
+long hierarchy establishes a four-dimensional vacuum.
+
+
+\section{The charged vector on the surviving hierarchy}\label{orbitboundary}
+The hierarchy in Theorem~\ref{hierarchy} forces
+$Y^2/(XU)\to0$. One might hope that precisely there the wall
+would have a magnetic instability. In the minimal fixed-metric
+problem the instability occurs on the opposite side. The
+inversion parity noted in \cite[Sec.~5.4]{DST} has a simple
+derivation from the determinant of an involution. Here we also
+keep the momentum that can compensate the parity.
+
+\begin{theorem}[A threshold for the rectangular wall]\label{ymthreshold}
+Use the wall metrics and fields of Proposition~\ref{unchanged},
+including either $n=0$ or fixed $n\in4\Z$. Consider the
+background-gauge Hessian for the internal components of the
+ordinary Yang--Mills connection, at fixed metric with constant
+warp. For every fixed $0<\delta<1$ and sufficiently large
+separated lengths it is nonnegative on the entire $E_8$
+adjoint if
+\[
+                 Y^2\le (1-\delta)\,3\pi XU .
+\]
+If $Y^2\ge (1+\delta)\,3\pi XU$ it has a negative mode.
+In particular the first conclusion applies to the sequence
+of reference metrics permitted by the length inequalities
+of Theorem~\ref{hierarchy}.
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{unchanged} we need only the unchanged
+sectors. The flat adjoint block contributes a nonnegative
+Hodge Laplacian. In the remaining mixed block use the third
+magnetic colour of $(\mathbf3,\mathbf{27})$ and then complex
+conjugate. In physical units the magnetic magnitude and the
+nil structure coefficient are
+\[
+            h=\frac{4\pi}{3XU},\qquad a=\frac{4F}{XY},
+                  \qquad a^2=o(h).
+\]
+This colour sees no $v$ field. The three translations $v,t,s$
+commute and their holonomies have bounded finite order.
+Decompose on the translation cover. Any nonzero covariant
+frequency there costs at least $c/r^2\gg h$, by the same
+rough derivative bound as in Proposition~\ref{unchanged}.
+The zero frequency sector and its orthogonal complement are
+preserved by the quotient. In the zero sector the $t$ shear
+drops out of scalar derivatives and $y$ has ordinary unit
+period by the $Y$ translation in \cite[(A.14)]{DST}.
+
+For clarity we identify the remaining internal states using
+\cite[(A.8)--(A.14)]{DST}. The $s$ transition keeps just
+$(1,3,\bar3)$ in the $\mathbf{27}$, represented by matrices
+$Z$ with action $g_2 Zg_3^{-1}$. The involution $\tau$ on this
+summand acts by transpose. Indeed transpose intertwines the
+given conjugation and exchange of factors. Schur's lemma and
+$\tau^2=1$ leave a sign. On the other two nine-dimensional
+summands $\tau$ exchanges the spaces and has determinant
+$(-1)^9$. The full determinant is one since $E_6$ has no
+nontrivial continuous characters. Ordinary transpose has
+determinant $(-1)^3$ on the nine matrices, fixing the plus sign.
+
+Let $S$ be the cyclic shift matrix in \cite[(A.10)]{DST}.
+Invariance under the $v$ transition means commuting with $S$.
+The $u$ clock matrix acts on $S^j$ by $\exp(2\pi i j/3)$.
+For each $y$ frequency a scalar coefficient thus has expansion
+\[
+       \sum_{j\in\Z} f_j(x)\exp(2\pi i j u/3) S^j,
+                         \qquad f_j(x+1)=f_{j+2}(x).
+\]
+Indeed the $X$ translation contributes $\exp(-4\pi i u/3)$
+and multiplies $S^j$ on both sides by $S^2$. The scalar
+$x,u$ kinetic energy on this coefficient has operator
+\[
+       -X^{-2}\partial_x^2+
+                     \left(\frac{4\pi}{3U}\right)^2(x+j/2)^2 .
+\]
+Unfold separately on each parity of $j$. The variable $x+j/2$
+runs once over the line in each case, so the oscillator energies
+are $(2l+1)h$, $l\ge0$. Under the first glide the transpose
+takes $S^j$ to $S^{-j}$ and $x,u$ reverse. Both ground orbitals
+are even. The $x,u$ vector polarizations are odd. A $y$ mode
+of integer index $p$ contributes $(-1)^p$ under the same glide.
+Consequently the ground orbital with spin energy $-2h$ can
+occur only at odd $p$.
+
+In the nil coframe first omit the Levi--Civita connection on
+the vector index and its Ricci term. The spin operator on the
+$x,u$ pair has eigenvalues $\pm 2h$ and vanishes on the other
+components. With $p$ even the lowest possible energy of the
+negative polarization is at least $3h-2h=h$. For odd $p$ it
+is at least $(2\pi/Y)^2-h$. Below the stated threshold this
+is positive by a fixed multiple of $h$. The omitted connection
+changes the kinetic form by at most $\eta$ times the scalar
+kinetic form plus $C_\eta a^2$ times the squared norm for any
+fixed $\eta>0$, and the Ricci error is $O(a^2)$. Take $\eta$
+small relative to the margin to preserve positivity.
+
+For the converse start with $p=1$, either ground orbital and
+the lowering spin polarization. It satisfies the first glide.
+On the translation-invariant bundle sections the glide actions
+are commuting involutions, by (A.5) of \cite{DST}. The second
+glide exchanges $p=1$ and $p=-1$ and preserves the polarization
+and the ground space. Adding the second image therefore gives
+a nonzero quotient section with the same trial energy. Above
+the threshold this energy is negative by a fixed multiple of
+$h$, and the same connection estimate preserves that sign.
+Pairing with the conjugate gives a real variation. As the
+connection is Yang--Mills, gauge variations are null for the
+unfixed Hessian and the added gauge-fixing term is nonnegative.
+The negative direction is thus genuine for the wall functional.
+\end{proof}
+
+The conclusion concerns a rectangular wall in isolation.
+The coupled background, metric response, additional boundary
+operators and quantum fluctuations could all change the
+stability test. In particular the nonnegative side is not
+a metastability proof. The two limitations now meet in the
+same regime. A deformation preserving the gauge character
+can evade all the short-circle pressure tests and the minimal
+wall instability, while the long-direction estimate still
+leaves $Y/r\to\infty$ possible below its upper bound.
+
 
 \begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
 \bibitem{DST} G.~B. De Luca, E.~Silverstein and G.~Torroba,

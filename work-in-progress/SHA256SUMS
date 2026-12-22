@@ -1,9 +1,9 @@
 807905c1259f7ae2655bf855ee0bfabcd6daa31091a43bcd74e58abdc93643ff  ./README.md
-440999caacad8fca96b26e8250f67939977ee7796f0994e88df00a92d703c452  ./de-sitter-witnesses/README.md
-4911f093d7763e5ed039e8fd3ec89a1401e4bfbebc71ff80dc6af1746fba5614  ./de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.pdf
-4325ab3201c20a20e18bbacdf4903595807261b3eedaff958c525ad3073facc0  ./de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex
+818bad2a90c4aadd8e14fe5329efee0805d2ee0ceeb0b8b60acc26c57b42cbd7  ./de-sitter-witnesses/README.md
+6ddee8db699d0eb24ee51da205e2fca612dc53831cc74d419ba1290a5fa0f1d7  ./de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.pdf
+76aa5ae8e209e5982e612700e0c915c2f3889aab1bd5410b978e37becc8c13e1  ./de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex
 3aff609fc512dcda905e4f6cd831d49d7ecaf8797eac542eefe3765b2a3e743a  ./de-sitter-witnesses/casimir.py
-c7dabab74a6cd125ca07c59743fd597b50c5bbd773031f71499211e572fe2cae  ./de-sitter-witnesses/check_bulk.py
+c7b0930297dfaadfdf5910923b224364ee14d1e201c8bb2d972cf99fef343044  ./de-sitter-witnesses/check_bulk.py
 3ef21a43c65b6023c0358f7732dd1ee91738d3f9cd1f744ea8580fb53ccd5394  ./de-sitter-witnesses/check_floor.py
 7326470ed65fb7119a512457af2d50f63c32a70715bfc6918ea47cf9dd2f756a  ./de-sitter-witnesses/check_weight.py
 c948afde8d7cd20834df03591b9a95f4ac7d79c9610179350271484dbdbbbcac  ./de-sitter-witnesses/check_winding.py
