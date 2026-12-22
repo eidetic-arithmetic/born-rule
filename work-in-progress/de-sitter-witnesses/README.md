@@ -2,11 +2,25 @@
 
 > **Working draft.** The results apply under the specified model or field hypotheses. Neither a controlled family with arbitrarily small positive cosmological constants nor a general impossibility theorem has been established in full M-theory. The analytic proofs have not been checked in Lean and are separate from the Born rule paper.
 
-[Manuscript, 82 pages](The-Arithmetic-of-de-Sitter-Witnesses.pdf) · [TeX](The-Arithmetic-of-de-Sitter-Witnesses.tex) · [De Luca, Silverstein and Torroba, v1](https://arxiv.org/abs/2612.30255v1)
+[Manuscript, 99 pages](The-Arithmetic-of-de-Sitter-Witnesses.pdf) · [TeX](The-Arithmetic-of-de-Sitter-Witnesses.tex) · [De Luca, Silverstein and Torroba, v1](https://arxiv.org/abs/2612.30255v1)
 
 Can the example in the December 2026 paper be turned into a sequence of controlled positive vacua accumulating at zero? The reference model on the fixed discrete grid has a gap with any positive length floor. The same obstruction applies to relaxed minima certified by a common Casimir band. We construct three routes to accumulation in enlarged potentials. None yet supplies a family of M-theory compactifications.
 
 The central calculation is on [pages 4–6](The-Arithmetic-of-de-Sitter-Witnesses.pdf#page=4). Stationarity makes the second flux nonzero. The fibre force removes exactly resonant windings from the estimate. At fixed fractional margin the lower bound for energy in four-dimensional Planck units is proportional to the fourteenth power of the second flux magnitude divided by the thirteenth power of Casimir weight and the thirty-first power of winding denominator. Sections 5 and 6 attain these exponents. The wall can test the very same winding that carries the force.
+
+## The localized obstruction, §§43–50
+
+Start with [Theorem 43.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L5984). The Einstein trace over spacetime and the two wrapped directions absorbs the signed magnetic charge by the Bianchi equation. The result is a sum of squares on the same varying transverse geometry, with a signed boundary term. No Maxwell primitive, fixed shape, or minimization over profiles enters. A vertical gauge curvature or an unmatched physical link can oppose the resulting sign.
+
+[Theorem 44.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L6162) uses an independent external trace and a reference flux moment to prove XY ≤ C r⁵. For the reference magnetic cost, the required stress exceeds the ordinary winding scale by a factor at least of order (Y/r)². This applies even at zero four-dimensional curvature under the hypotheses. [Theorem 45.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L6250) obtains a different lower bound on total nonabelian gauge energy from the exceptional Chern–Simons phase and glide commutator. It assumes the magnetic reduction and a fixed flat E₆ factor. Control of vertical gauge components is needed to turn this cost into the trace bound.
+
+[Theorem 46.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L6405) gives the exact correction when the two-torus fibres have no Killing fields. Three squares can supply a positive contribution. [Theorem 47.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L6568) controls them by translating the field equations in a fixed gauge under small multiplier and response bounds on the double.
+
+[Section 48](The-Arithmetic-of-de-Sitter-Witnesses.tex#L6693) proves relative exactness of the adjusted flux and bounds the internal spin transgression for the regulated trial path. [Theorem 49.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L6847) computes the reflected one-loop curvature coefficient, with a finite wrapped-circle normalization check. The calculation uses a smooth Ricci-flat flux-free cover. A separate argument for BPS tidal insertions assumes homogeneous supersymmetry Ward identities after subtraction.
+
+[Theorem 50.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L7085) places the exterior test at radius r^(1/4). In the fibre-invariant sector with the stated moment, wall and exterior bounds, the summed link mismatch must be at least c Y/X. A link bound of order r⁻³ cannot supply it. [Corollary 50.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L7179) assumes only convergence of the signed link test in successive limits, with uniform exterior estimates. A surviving sequence must have XY comparable to r⁵ and Y/X tending to zero.
+
+**What is still open?** For the charged plane, determine the change of the mass–charge monopole in the nonsupersymmetric environment with enough precision to test that last anisotropic regime. The last subsection states a comparison with an isolated *quantum-corrected* exterior. A general M-theory result would also have to handle other sectors and control the wall, quantum stress, geometry and periods together. The hypotheses of the individual estimates have not all been derived for one microscopic compactification.
 
 ## Constrained geometry and the quantum wall, §§40–42
 
@@ -16,7 +30,7 @@ The central calculation is on [pages 4–6](The-Arithmetic-of-de-Sitter-Witnesse
 
 [Theorem 42.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L5843) solves the diagonal normal metric response at fixed means. Releasing the internal strains reverses the sign of the energy correction compared with the external warp alone. [Theorem 42.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L5892) eliminates the normal derivative energy at finite strain.
 
-The localized magnetic branch and the interval problem impose different restrictions. The remaining calculation must keep the tangential metric gradients, the physical wall and plane matching terms, and the flux periods on one common background. The results do not give a general M-theory obstruction.
+The localized magnetic branch and the interval problem impose different restrictions. Sections 43–50 instead use the equations on a common background, with an explicit residual for incomplete source matching. The results do not give a general M-theory obstruction.
 
 ## Extension through §15
 
@@ -100,7 +114,7 @@ pdflatex -halt-on-error The-Arithmetic-of-de-Sitter-Witnesses.tex
 pdflatex -halt-on-error The-Arithmetic-of-de-Sitter-Witnesses.tex
 ```
 
-[check_floor.py](check_floor.py) checks the numerical inequalities in the explicit floor. [check_weight.py](check_weight.py) uses [casimir.py](casimir.py) for outward enclosures of the five-dimensional sum, its gradient and its Hessian. [check_winding.py](check_winding.py) certifies finite moments in the diagonal limit. The [quadrature proof](The-Arithmetic-of-de-Sitter-Witnesses.tex#L609) and [diagonal tail argument](The-Arithmetic-of-de-Sitter-Witnesses.tex#L673) are part of the verification. [check_bulk.py](check_bulk.py) uses exact rational arithmetic and Laurent characters to verify the scale coefficients and complete polarization identity. It checks the gauge spin series through degree six, the junction stress contraction, the normal exchange coefficients and the warp gradient coefficient. It also checks the regular tide numerically at two heat-kernel splits against the trace identity. It does not check the analytic estimates. These tests do not rerun the external authors’ EFT or Lean supplements.
+[check_floor.py](check_floor.py) checks the numerical inequalities in the explicit floor. [check_weight.py](check_weight.py) uses [casimir.py](casimir.py) for outward enclosures of the five-dimensional sum, its gradient and its Hessian. [check_winding.py](check_winding.py) certifies finite moments in the diagonal limit. The [quadrature proof](The-Arithmetic-of-de-Sitter-Witnesses.tex#L609) and [diagonal tail argument](The-Arithmetic-of-de-Sitter-Witnesses.tex#L673) are part of the verification. [check_bulk.py](check_bulk.py) uses exact rational arithmetic and Laurent characters to verify the scale coefficients and complete polarization identity. It checks the gauge spin series through degree six, the junction stress contraction, the normal exchange coefficients and the warp gradient coefficient. It also checks the regular tide numerically at two heat-kernel splits against the trace identity. It also tests the wrapped trace, 2,187 diagonal noninvariant metrics at the level of their derivative coefficients, and six mixed Ricci-flat curvature tensors by acting on the tensor representations independently of the character formula. It does not check the analytic estimates. These tests do not rerun the external authors’ EFT or Lean supplements.
 
 ## The next question
 

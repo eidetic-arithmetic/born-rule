@@ -1,4 +1,4 @@
-"""Finite checks for the bulk calculations in sections 21-42.
+"""Finite checks for the bulk calculations in sections 21-50.
 
 The Fourier variables record half-angles on a maximal torus of Spin(7).
 This is a test of the representation identity and the scale coefficients.
@@ -206,9 +206,111 @@ def wall_and_normal():
     print("PASS: wall band through degree six, junction, normal exchange and warp coefficients")
 
 
+def localized_traces():
+    # Independent diagonal warped product with all strains varying on one
+    # vertical circle. Integrate second derivatives with the second circle's
+    # measure; compare to the three squares of the foliation formula.
+    for a, b, *c in product((-2, 0, 3), repeat=7):
+        p, q = 4*a+b, sum(c)
+        direct = (b*(2*p+q) - 4*a*a-b*b-sum(u*u for u in c)
+                  - p*(p+q))
+        loss = sum((u-Q(q, 5))**2 for u in c)+Q((q+10*a)**2, 5)
+        assert direct == -loss
+    for y, h, p, f, x in product(range(-2, 3), repeat=5):
+        direct = y*y+(h-p)*y-h*p + Q(f*f+x*x, 2)+f*x
+        assert direct == ((y+Q(h-p,2))**2-Q((h+p)**2,4)+Q((f+x)**2,2))
+    assert Q(5-17, 4) == 4*Q(1,4)-4 == -3
+    print("PASS: wrapped trace, 2187 noninvariant diagonal tests, link balance")
+
+
+def reflected_heat():
+    # Evaluate E=-R_{IJ}J_I J_J on actual tensor representations, without
+    # using the character expansion. Curvatures are reflected sums of
+    # decomposable squares followed by integral Weyl projection in d=11.
+    from functools import lru_cache
+    from itertools import combinations_with_replacement
+    from random import Random
+    rng = Random(47113)
+    indices = range(11)
+    pairs = list(combinations(indices, 2))
+
+    @lru_cache(None)
+    def act(pair, word, alternating):
+        a, b = pair
+        ans = []
+        for k, i in enumerate(word):
+            if i not in pair:
+                continue
+            v = word[:k]+(a+b-i,)+word[k+1:]
+            sign = 1 if i == b else -1
+            if alternating:
+                if len(set(v)) != len(v):
+                    continue
+                sign *= (-1)**sum(x > y for j,x in enumerate(v) for y in v[j+1:])
+            ans.append((tuple(sorted(v)), sign))
+        return ans
+
+    def tensor_trace(R, degree, alternating):
+        basis = (combinations if alternating else combinations_with_replacement)(
+            indices, degree)
+        cols = {}
+        for w in basis:
+            col = Counter()
+            for p in pairs:
+                for v, s in act(p, w, alternating):
+                    for q, r in R[p].items():
+                        for u, t in act(q, v, alternating):
+                            col[u] -= s*t*r
+            cols[w] = col
+        return sum((-1)**sum(i >= 6 for i in w)*z*cols[u][w]
+                   for w,col in cols.items() for u,z in col.items())
+
+    for _ in range(6):
+        raw = {p: Counter() for p in pairs}
+        for _ in range(9):
+            x, y = [[rng.randint(-2,2) for i in indices] for _ in range(2)]
+            two = {(a,b): x[a]*y[b]-x[b]*y[a] for a,b in pairs}
+            for p,q in product(pairs, repeat=2):
+                if sum(i >= 6 for i in p+q) % 2 == 0:
+                    raw[p][q] += two[p]*two[q]
+
+        def val(R,i,j,k,l):
+            if i == j or k == l:
+                return 0
+            return ((1 if i<j else -1)*(1 if k<l else -1)
+                    *R[tuple(sorted((i,j)))][tuple(sorted((k,l)))])
+
+        def ric(R, axes):
+            return {(i,j):sum(val(R,i,a,j,a) for a in axes)
+                    for i,j in product(axes, repeat=2)}
+
+        r = ric(raw,indices)
+        sc = sum(r[i,i] for i in indices)
+        R = {p: Counter() for p in pairs}
+        for (a,b),(c,d) in product(pairs,repeat=2):
+            z = (180*raw[a,b][c,d] + 2*sc*((a,b)==(c,d))
+                 -20*((a==c)*r[b,d]-(a==d)*r[b,c]
+                      -(b==c)*r[a,d]+(b==d)*r[a,c]))
+            if z:
+                R[a,b][c,d] = z
+        assert not any(ric(R,indices).values())
+        T, N = range(6), range(6,11)
+        A2 = sum(val(R,*p)**2 for p in product(T,repeat=4))
+        C2 = sum(val(R,*p)**2 for p in product(T,T,N,N))
+        assert C2 > 0
+        inv = (A2-2*sum(v*v for v in ric(R,T).values())-C2
+               +2*sum(v*v for v in ric(R,N).values()))
+        tr = (tensor_trace(R,2,False)-tensor_trace(R,3,True)
+              +2*tensor_trace(R,2,True)-5*tensor_trace(R,1,True))
+        assert tr == 8*inv, (tr,8*inv)
+    print("PASS: six mixed Ricci-flat curvature tensors in the reflected heat trace")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O so the assertions execute.")
+    localized_traces()
+    reflected_heat()
     wall_and_normal()
     radial_and_projection()
     source_response()

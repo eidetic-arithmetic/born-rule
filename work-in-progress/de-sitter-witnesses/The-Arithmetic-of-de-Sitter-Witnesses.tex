@@ -28,11 +28,11 @@ A boosted timelike measurement bounds the relevant free-field
 stress in eleven dimensions at order $L^{-2}r^{-9}$, sharp even
 in a vacuum. We use charge variation, the classical metric equations
 and fibre quantization to obstruct large-radius families in several
-closed bulk models, including collapsing torus bundles. Localized
-sources and the complete quantum theory remain open.
+closed bulk models, including collapsing torus bundles. For wrapped
+sources we derive a localized stress obstruction under explicit matching hypotheses.
 \end{abstract}
-\medskip\section*{The source question}What would have to change in the quantum theory to support a family that escapes the reference model? Consider five comparable lengths of order $r$ and two longer directions $X,Y$. At fixed twist and wall data, a single scale variation requires an extra force in local units of order at least \[ r^{-11}\min\{(Y/r)^2,r^3\} \] when $Y/r$ tends to infinity. This lower bound in Section~\ref{onerad} uses the classical wall energy even if the large magnetic and curvature terms cancel almost perfectly.\par Under uniform spectral and propagation hypotheses, Sections~\ref{jointtrace} and \ref{switch} bound the irreducible Gaussian interaction between source regions separated by order $r$ by $O(r^{-11})$, including repeated propagation. Section~\ref{allmodes} solves the regulated magnetic square and its nonlinear Poisson feedback simultaneously on every transverse mode. Sections~\ref{warpbranch}--\ref{normalmetric} derive the constrained warp sign, a quantum wall contribution and the internal metric response in the normal direction. Their extension to a common localized background remains open. No universal exclusion in M theory follows from these estimates.\clearpage\setcounter{tocdepth}{1}
-\begingroup\small\setlength{\baselineskip}{12pt}\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}\makeatother\tableofcontents\endgroup
+\medskip\section*{Can the localized sources support an escaping family?}Consider five lengths comparable to $r$ and two longer directions $X,Y$, with both long ratios diverging. Theorem~\ref{sixsquare} combines the Einstein equation along the six directions wrapped by the magnetic planes with the horizontal Bianchi identity. The signed tension disappears into squares. A second trace and a flux measurement give $XY\le Cr^5$ in the sector of Theorem~\ref{jointlocalized}. With the reference magnetic price the required positive residual stress in local units is at least \[ c\,r^{-11}(Y/r)^2 . \] This holds at arbitrarily small positive curvature. Section~\ref{foltrace} gives the cost of losing fibre symmetry. Section~\ref{reflectheat} computes a gravitational one-loop coefficient for a reflected plane.\par Theorem~\ref{monopole} puts the missing physics on a surface of radius $r^{1/4}$ around each charge. Under its exterior estimates the net departure from the BPS mass--charge relation must be at least of order $Y/X$. Even convergence without a rate excludes bounded long aspect ratio under Corollary~\ref{anisotropy}. The interacting charged core and unrestricted compactifications remain open.\clearpage\setcounter{tocdepth}{1}
+\begingroup\small\setlength{\baselineskip}{10.7pt}\makeatletter\renewcommand*\l@section{\@dottedtocline{1}{0em}{2em}}\makeatother\tableofcontents\endgroup
 \clearpage
 \section{The question and the sector}
 The number $7.02\cdot10^{-35}$ in \cite[Eq.~(4.26)]{DST} belongs to
@@ -5857,7 +5857,7 @@ The functional multiplied by $d^2$ is analytic near zero by
 one-dimensional Sobolev embedding and multiplication. At zero
 drive its Hessian is the mean-zero Neumann form with matrix $G$.
 The eigenvalues are $1,-9$ on the trace-free and trace spaces,
-also on the indicated symmetry restriction when present.
+including when the four external entries are constrained to be equal and the internal entries remain free.
 Poincar\'e gives an isomorphism to the dual, so the analytic
 implicit function theorem applies. Interior variations give a
 smooth profile by the ordinary differential equation. Endpoint
@@ -5935,6 +5935,1319 @@ the union of the variation spaces. What remains is to bound the
 combined tangential terms, microscopic action and period-preserving
 variations on a single such solution.
 
+\section{One trace on the fully varying transverse geometry}\label{sixtrace}
+We can avoid interpolating between the two preceding ansatzes.
+Use the Einstein equation along precisely the six directions
+wrapped by the magnetic sources. This is related to the parallel
+Einstein equations and Bianchi identities used in type II
+no-go theorems \cite{ABparallel}. Here the fibre area varies,
+the boundary carries a gauge stress and no magnetic dual need
+have a global potential.
+
+Work on an oriented cover with a principal two-torus over a
+Riemannian five-manifold $B$, possibly with boundary. Allow
+\[
+ ds^2=e^{2A}ds_4^2+g_{ab}dx^a dx^b+
+ h_{ij}\theta^i\theta^j,\quad
+ \theta^i=dt^i+a^i,\qquad \Psi=e^{4A}\sqrt{\det h}.
+\]
+The metric data depend arbitrarily on all five base coordinates.
+Use unit coordinate periods. The parallel trace is over spacetime
+and the vertical tangent space. Write $F_i$ for $d\theta^i$ in
+orthonormal fibre components (apply a square root of $h$ to the
+curvature vector). Write the internal four-form as
+\[
+ G=Y+\sum e^i\wedge X_i+e^1\wedge e^2\wedge Z_2,\qquad
+ y=*_5Y,\qquad e^i=(h^{1/2})_{ij}\theta^j .
+\]
+Use $f$ for the electric coefficient in the physical external volume
+form. An overbar denotes fibre average. Even the flux need not
+be invariant. All norms on forms include factorials.
+Let $j$ be signed charge density per transverse proper volume
+of smooth regulated sources wrapping the fibres. Use the tension
+ratio in \cite[Eq.~(2.4)]{DST}. Define residuals by
+\begin{align}
+ *_5\overline{(dG)_{\rm hor}}&=\bar j+b,\nonumber\\
+ \overline{\operatorname{Ric}_{\parallel}}
+ &=-\overline{|y|^2+\tfrac12|X|^2+f^2}-\bar j+e_6 .
+ \label{traceres}
+\end{align}
+Here $\operatorname{Ric}_{\parallel}$ denotes a trace.
+By trace reversal in eleven dimensions a magnetic component with
+$k$ vertical legs contributes $(k/2-1)|G_k|^2$.
+In particular there is no $Z_2$ term.
+The electric contraction gives $-2f^2+f^2$.
+A source with parallel mixed stress $-\mu I_6$ contributes
+$\kappa_{11}^2(-6+36/9)\mu=-j$ in density notation.
+The residuals include any corrections to those laws.
+
+\begin{theorem}[Localized square identity]\label{sixsquare}
+With $W=d\Psi-\Psi y$, on the same metric and field configuration,
+\begin{equation}\label{6identity}
+ \operatorname{div}_B(\Psi\bar W)=
+ \overline{|W|^2}+\Psi^2\left[e^{-2A}R_4+
+ \overline{f^2+\tfrac12\sum_i|X_i+*_5 F_i|^2}-e_6-b\right].
+\end{equation}
+No condition on the periods, amplitude or sign of the wrapped
+charge is used. Neither the internal Maxwell equation nor a
+choice of the minimizing profiles enters.
+\end{theorem}
+\begin{proof}
+The geometric trace is
+\[
+ \operatorname{Ric}_{\parallel}=
+ e^{-2A}R_4-\Psi^{-1}\Delta_B\Psi+\tfrac12\sum_i|F_i|^2 .
+\]
+In fact the horizontal derivative of the parallel metric
+$\gamma=e^{2A}g_4\oplus h$ gives
+$M_a=\gamma^{-1}\partial_a\gamma/2$, with
+$\operatorname{tr}M=d\log\Psi$. In a horizontal frame normal on
+the base the derivative terms in the parallel Ricci tensor are
+$-\Delta\gamma/2-(\operatorname{tr}M)\cdot d\gamma/2+
+(d\gamma)\gamma^{-1}(d\gamma)/2$. Taking the trace cancels
+the matrix square and leaves $-\Delta\log\Psi-|d\log\Psi|^2$.
+For the bracket contribution the Koszul formula gives vertical part
+$-[d\theta(E_a,E_b)]^i\partial_{t^i}/2$ of
+$\nabla_{E_a}E_b$ and its negative adjoint for the horizontal
+part of $\nabla_{E_a}\partial_{t^i}$. The mixed sectional
+curvatures therefore add
+$h_{ij}(d\theta^i)_{ab}(d\theta^j)^{ab}/4$ to the trace.
+The intrinsic parallel scalar is $e^{-2A}R_4$.
+
+Averaging commutes with exterior differentiation. The purely
+horizontal Bianchi equation gives
+$\bar j+b=\operatorname{div}\bar y+\sum_i\langle *_5 F_i,\bar X_i\rangle$,
+since two vertical legs cannot both disappear under one
+differentiation. Substitute into \eqref{traceres}, multiply the
+Laplacian equation by $\Psi$ and subtract
+$\operatorname{div}(\Psi^2\bar y)$ from
+$\operatorname{div}(\Psi\,d\Psi)$. The cross terms are exactly
+those of the displayed squares.
+\end{proof}
+
+\subsection{Which sign does the physical wall give?}
+Suppose the boundary is saturated by fibres, with outward normal
+$n$. Use $\mathcal F_j$ for the internal gauge curvature with $j$
+vertical legs, positive trace norm, and $g_b=\kappa_{11}^2/\lambda_b^2$.
+Let $\sigma=\pm1$ incorporate the orientation in the tangential
+boundary condition, using $*_4$ on the four-dimensional boundary
+of the base. Define
+$\mathcal F_0^\sigma=(\mathcal F_0+\sigma *_4\mathcal F_0)/2$.
+In the conventions of \cite[Eqs.~(2.6)--(2.9) and (A.1)]{DST},
+\begin{align*}
+ n\log\Psi&=g_b\overline{|\mathcal F_2|^2-|\mathcal F_0|^2}+k_w,\\
+ \bar y_n&=\sigma g_b\overline{\langle\mathcal F_0,*_4\mathcal F_0\rangle}
+               +l_w .
+\end{align*}
+Indeed the parallel trace of the extrinsic curvature is
+$n\log\Psi$. The stress of a component of density
+$\rho_j=|\mathcal F_j|^2/(2\lambda_b^2)$ has parallel trace
+$(2j-6)\rho_j$ and wall trace $-6\rho_j$. The junction equation
+subtracts $6/9$ of the latter. The other equation is the
+horizontal pullback of $G$, including in $l_w$ the gravitational
+characteristic form. In particular we have not set the latter
+to zero using the gauge bundle. The junction correction is $k_w$.
+
+Integrating \eqref{6identity} now gives, with proper base measures,
+\begin{align}
+ &\int_B\left[\overline{|W|^2}+\Psi^2
+ \left(e^{-2A}R_4+\overline{f^2+\tfrac12|X+*_5F|^2}\right)\right]
+ +2g_b\int_{\partial B}\Psi^2\overline{|\mathcal F_0^\sigma|^2}
+ \nonumber\\
+ &\hspace{7mm}=\int_B\Psi^2(e_6+b)
+ +\int_{\partial B}\Psi^2
+   \left(k_w-l_w+g_b\overline{|\mathcal F_2|^2}\right).
+ \label{wallintegral}
+\end{align}
+On a compact base, vanishing right side rules out de Sitter.
+At zero external curvature it forces simultaneous vanishing of
+every square, in particular the selected duality component on
+the wall. This is an exact two-derivative obstruction with the
+indicated boundary data, allowing arbitrary transverse gradients.
+The adverse vertical gauge term is real. Dropping it for a general
+noncommuting wall connection would reverse the logic of the test.
+
+\paragraph{Excision.}
+On the exterior of physical links use $j=0$ away from the cores.
+An extra right side is then
+$\sum_{\rm links}\int\Psi^2(n\log\Psi-\bar y_n)$, with normals
+pointing into the excised regions. In the matched BPS exterior
+$\Psi$ is a constant times $K^{-1}$ and
+$y=*_{K^{2/3}g_0}(-*_{g_0}dK)=-d\log K$. Thus this term vanishes
+on every such link, independently of the magnitude of the field.
+This calculation identifies the exact departure from BPS matching
+required at a physical link. It does not extend the classical
+metric through the OM5 singularity.
+
+\section{A quantitative obstruction without a scale ansatz}\label{twotraces}
+The six-trace identity has no strictly positive lower bound coming
+from the cosmological constant. To obtain one from the wall we
+must prevent $X$ from growing too fast. A different trace does this.
+In particular we will not assume $XY\asymp r^5$, a radial family
+of solutions, or the existence of a radial variation preserving a
+prescribed boundary character.
+
+Use the fixed covering box of \cite[Sec.~2]{DST}, with the interval
+in the $z$ direction and
+\[
+ \eta=dt+4x\,dy,\quad \xi=ds,\quad
+ g_{\rm ref}=X^2dx^2+Y^2dy^2+U^2du^2+V^2dv^2+
+ Z^2dz^2+F^2\eta^2+W^2\xi^2 .
+\]
+Here $X,Y,F,W$ again denote lengths. Take $U,V,Z,F,W\asymp r$,
+$r\to\infty$, $X/r,Y/r\to\infty$,
+$g_7\asymp g_{\rm ref}$ as quadratic forms and $e^A\asymp1$.
+These comparisons allow bounded adapted tilts.
+The metric is fibre invariant as in Section~\ref{sixtrace}.
+Write $M$ for the internal cover, $B$ for the base,
+$\mathcal W=XYUVZ$, so $|M|\asymp r^2\mathcal W$.
+One may excise a fixed number of saturated tubes of transverse
+radius at most a small constant times $r$ away from the wall.
+Use the remaining domain throughout. Put
+\[
+ Q_s=\mathcal W^{-1},\qquad
+ P_w=Z^{-1}\operatorname{avg}_{w}|\mathcal F|^2,\qquad
+ \mathcal N=\int_B\Psi^2\asymp r^4\mathcal W .
+\]
+Wall averages use physical internal boundary area.
+
+\subsection{An external trace and a topological measurement}
+Write the external part of the Ricci equation and wall condition as
+\begin{align*}
+ e^{-2A}R_4-e^{-4A}\Delta_7 e^{4A}
+   &=-\tfrac23 |G|^2-\tfrac43 f^2-\tfrac23 j+e_4,\\
+ 4nA&=-\tfrac23 g_b|\mathcal F|^2+k_4 .
+\end{align*}
+The coefficients follow by tracing over four external indices.
+The external gauge stress trace is $-4\rho$ before subtracting
+$4/9$ of the wall trace $-6\rho$. With $R_4\ge0$, integration
+against $e^{4A}$ gives
+\begin{equation}\label{fourcost}
+ \operatorname{avg}_M |G|^2+P_w\le C(Q_s+\delta_4)
+\end{equation}
+under the signed upper bound
+\[
+ \frac1{|M|}\left[\int_M e^{4A}(e_4-\tfrac23 j)
+ +\int_w e^{4A}k_4+\int_{\rm links} n(e^{4A})\right]
+ \le C Q_s+\delta_4 .
+\]
+Here and below $\delta_i\ge0$. This budget allows order one
+absolute charge per source. For example a smooth regulator with
+bounded total variation per transverse box costs $O(Q_s)$, as
+does a bounded integrated monopole derivative on each link.
+Only the six-trace needs high accuracy in the charge cancellation.
+
+The moment that supplies the other inequality is
+\[
+ \mathcal P=\int_M G\wedge dx\wedge dy\wedge \xi
+   =\tfrac14\left(\int_{\partial M}G\wedge\eta\wedge\xi
+                         -\int_M dG\wedge\eta\wedge\xi\right).
+\]
+This is Stokes with the \emph{reference} connection, not the
+metric connection. In particular a fixed nonzero total horizontal
+charge with zero wall pullback gives $|\mathcal P|\ge c>0$
+on the full regulated cover. On an exterior the corresponding
+test is on the links and wall together. It is unchanged by a
+relative exact variation. For a nonzero lower bound,
+Cauchy--Schwarz gives
+\begin{equation}\label{momcost}
+ c\le C\frac{|M|}{XYW}
+             \left(\operatorname{avg}_M|G|^2\right)^{1/2}
+ \quad\Longrightarrow\quad
+ c' r^{-8}\le Q_s+\delta_4 .
+\end{equation}
+Thus even a two-fibre field or a noninvariant field cannot hide
+the cost of the measured flux.
+
+\begin{theorem}[Two traces on a single localized solution]\label{jointlocalized}
+Assume $|\mathcal P|\ge c>0$ and the bound of \eqref{fourcost}
+with $\delta_4=o(r^{-8})$. In \eqref{wallintegral} including links,
+suppose the right side divided by $\mathcal N$ is at most
+$\delta_6$ after absorbing at most a fixed fraction strictly
+less than one of the nonnegative left side. Then $R_4\ge0$
+forces
+\[
+ XY\le Cr^5,\qquad
+ \delta_6\ge c'\,Z^{-1}\operatorname{avg}_{w}
+                          |\mathcal F_0^\sigma|^2 .
+\]
+In particular if the horizontal wall field has
+$\operatorname{avg}_w|\mathcal F_0^\sigma|^2\ge c/(XU)^2$,
+then
+\begin{equation}\label{quantjoint}
+ \delta_6\ge c''r^{-11}(Y/r)^2 .
+\end{equation}
+There is no such sequence with $\delta_6=O(r^{-11})$.
+\end{theorem}
+\begin{proof}
+Equation \eqref{momcost} gives the first assertion since
+$Q_s\asymp1/(XYr^3)$. The weights in the boundary integral
+are comparable to $r^4$ on the base, and its base area is
+comparable to $\mathcal W/Z$. Apply \eqref{wallintegral} and
+substitute $X\le Cr^5/Y$.
+\end{proof}
+
+The price holds, for instance, for a horizontal magnetic projection
+in a parallel unit gauge direction represented on the covering
+base wall by $\beta=c_m dx\wedge du+da$ with $|c_m|\ge c>0$
+and $a$ periodic. Indeed $\int\beta\wedge\beta=0$. Each duality
+component carries half of its unweighted squared norm, and the
+flat comparison bounds the latter below by the squared mean in
+the reference metric. This survives an $o(1/(XU))$ root mean
+square perturbation by the triangle inequality. The simple
+reference field satisfies this criterion and has zero gauge
+Pontryagin form. A general $E_8$ connection need not preserve
+a magnetic line.
+
+\subsection{Why both lengths must participate}
+One also gets $XY\ge c r^5$ if $\delta_6=O(r^{-11})$,
+even before using the wall lower bound. Indeed
+$\operatorname{avg}_B |F_{\rm conn}|^2\le C(Q_s+\delta_4+\delta_6)$
+by the bulk square and \eqref{fourcost}, where $F_{\rm conn}$
+denotes the two orthonormal connection curvatures.
+On the unexcised box the $xy$ twist gives a lower bound
+$c r^2/(XY)^2$ on this average by integrating the first
+coordinate curvature over $xy$ tori. The same holds on the
+exterior if a fixed fraction of the tori miss all the tubes,
+as for sufficiently small tube radii in the above regime.
+By \eqref{momcost} the errors are then $o(Q_s)$.
+This proves comparability from the equations. The upper bound,
+which alone suffices for \eqref{quantjoint}, used no connection
+curvature estimate.
+
+\paragraph{Normalization of the quantum test.}
+For a homogeneous internal density $-D$ of length degree $-11$,
+the full stress trace vanishes by Euler's formula. The parallel
+trace is $6D+\partial_{\log{\rm fibre}}D$ under simultaneous
+dilation of the two wrapped directions at fixed connection.
+Each squared winding length is the sum of the two orthogonal
+projected squared lengths. Hence this trace lies in $[-5D,6D]$
+for the positive sum \eqref{wind} in an adapted metric, and the
+external trace is $4D$. This verifies the force scale for that
+prescription. For an inhomogeneous quantum theory the two tests
+are weighted stress insertions. A bound on the value of the
+vacuum energy alone would not justify either one.
+
+\section{The exceptional gauge period costs energy}\label{exceptionalprice}
+There is a second way to detect magnetic energy which does not
+project the connection onto a parallel line. It uses both the
+central commutator and the smaller cycle. The large three-torus
+period alone misses a factor of two essential to this argument.
+
+Use the wall reduction and transitions in \cite[App.~A.2--A.4]{DST},
+keeping the flat $E_6$ connection fixed and allowing an arbitrary
+smooth magnetic $SU(3)_m$ connection compatible with these gluing
+data. The two factors are understood modulo the common central
+subgroup. Use the gauge Chern--Simons period $h_{\rm small}$, before
+subtracting the gravitational term, at $x=y=1/4$. The reference
+value is $-1/6$ modulo one. In the notation of
+Section~\ref{twotraces} put $m_0=\min(X,Y)$ and
+\[
+ L_c=X^2+XY(1+\log(m_0/r)),\qquad p_c=(U^2 L_c)^{-1}.
+\]
+
+\begin{theorem}[Exceptional cycle and a two-dimensional energy bound]
+\label{smallphase}
+Suppose $r^2\|\mathcal F\|_\infty\to0$ and
+$\operatorname{dist}(3h_{\rm small},\Z)\ge c>0$.
+Then $\operatorname{avg}_w|\mathcal F|^2\ge c' p_c$.
+If $XY\le C r^5$ and both long ratios diverge, then
+$p_c/Z\gg r^{-11}$ in the sense of a divergent ratio.
+\end{theorem}
+\begin{proof}
+Use the magnetic lift of holonomy $U_q$ along the unit $u$ loop
+beginning at $u=0$, including the prescribed face identification.
+Let $\chi(q)=\operatorname{tr}_{\mathbf 3}U_q$. First
+$|\chi(q_*)|\ge c_1>0$ at the base point of the small cycle.
+Otherwise pass to a sequence with trace tending to zero.
+Three unit eigenvalues summing to zero form an equilateral
+triangle, and their product is one. Thus every limiting matrix
+has cube equal to the identity.
+
+Pull back the small mapping torus
+$(u,v,\sigma)\sim(-u,-v,\sigma+1/2)$ to the triple $u$ cover.
+The magnetic lift now defines an ordinary $SU(3)$ connection.
+Indeed the translation lifts commute, and the glide conjugates
+the two translations to their inverses up to central factors
+which for the $u$ generator disappear on cubing. For the $v$
+generator the lift is $c=\operatorname{diag}(-1,-1,1)$ commuting
+with the magnetic glide and equal to its inverse, by (A.12).
+The glide itself generates an infinite cyclic group. The fixed
+$E_6$ factor on this cover comes from the Klein bottle and has
+zero period as in Appendix A.4. In fixed coordinates the magnetic
+curvature on this three-manifold tends uniformly to zero, since
+the three generating directions have lengths $O(r)$.
+By Uhlenbeck compactness with any finite $p>3$ there is a flat
+limit modulo gauge after passage to a subsequence, weakly in
+$W^{1,p}$ and strongly in $C^0$. The holonomy and Chern--Simons
+period therefore converge, the latter by weak convergence of the
+single derivative and strong convergence of the other factors.
+The limit kills the triple $u$ generator, so factors through the
+Klein bottle by forgetting $u$. Its Chern--Simons character
+vanishes since a flat degree-four character there belongs to
+$H^3(\text{Klein bottle},\R/\Z)=0$. The two lifted factors add
+with the induced trace and hence $3h_{\rm small}\to0$ modulo one,
+a contradiction.
+
+Next average $\chi$ over $v,t,s$ with Haar measure to obtain
+$g(x,y)$. These translations have no magnetic central commutator
+with $u$. By the $B,U$ commutator (A.13),
+$g(x+1/2,-y)=\zeta^{\pm1}g(x,y)$, $\zeta=e^{2\pi i/3}$.
+In particular on the $3X$ by $Y$ rectangle there is no zero
+$x$ frequency, even at nonzero $y$ frequency. The $y$ period
+is unchanged by $A^2$ of (A.5). The shear in $t$ under the
+glide disappears on averaging.
+
+Differentiation of a traced holonomy inserts the curvature
+integrated along the path. This follows by differentiating the
+parallel transport equation, with endpoint commutators dropping
+out of the trace. Use the commuting-with-$u$ derivatives
+$X^{-1}\partial_x$ and $Y^{-1}(\partial_y-4x\partial_t)$.
+The last vertical derivative integrates to zero. Unitarity
+and Jensen give
+\[
+ \operatorname{avg}|dg|^2\le C U^2\operatorname{avg}_w|\mathcal F|^2 .
+\]
+Also every loop used in the average over a physical disk of
+radius $r$ about $(1/4,1/4)$ can be joined to the central one by
+moving its base a distance $O(r)$, first horizontally and then
+along the short directions, in one local lift. The change of
+trace is $O(rU\|\mathcal F\|_\infty)=o(1)$. Thus a smooth
+nonnegative average of $g$ over that disk has modulus at least
+$c_1/2$.
+
+For a fixed smooth unit-mass bump at scale $r$, Fourier
+Cauchy--Schwarz bounds the squared average by
+\[
+ C\operatorname{avg}|dg|^2
+ \sum_{k_x\ne0}\frac{(1+r|k|)^{-6}}{|k|^2}
+ \le C' L_c\operatorname{avg}|dg|^2 .
+\]
+Indeed $k_y=0$ costs $O(X^2)$. With both frequencies nonzero,
+each dyadic shell of radius $s$ contains at most $C XYs^2$
+points and starts at $s\ge c/m_0$. This proves the lower bound.
+Finally $X^2\le C r^{10}/Y^2=o(r^8)$ and
+$XY(1+\log(m_0/r))=O(r^5\log r)$, as required.
+\end{proof}
+
+\paragraph{When does the total cost enter the six-trace?}
+Let $a_j=\operatorname{avg}_w|\mathcal F_j|^2$ and
+$a_0^\sigma=\operatorname{avg}_w|\mathcal F_0^\sigma|^2$.
+For example, it suffices that
+$a_1+a_2=o(a_0)+o(p_c)$ and $a_0\le C a_0^\sigma+o(p_c)$.
+Then the adverse vertical term is absorbed in
+\eqref{wallintegral} and the required residual is at least
+$c p_c/Z$. The second condition holds for a horizontal curvature
+with zero integrated trace square on the base wall, by comparison
+of weights, and survives perturbations small in the indicated
+norm. A cost for the full curvature does not alone prove either
+condition.
+
+Here is a dynamical test for the first condition. Suppose the
+wall connection has an invariant description
+$\mathcal A=a+\phi_i\theta^i$ in compatible frames, with the
+vertical part a globally variable adjoint one-form. Use normalized
+wall measure with the weight $e^{4A}$ and denote its norms by
+$\|\cdot\|_2$. In the variation $\delta\mathcal A=\phi_i\theta^i$
+the three curvature derivatives are respectively
+$\phi_i d\theta^i$, $\mathcal F_1$, $2\mathcal F_2$.
+If the remaining first variation in Yang--Mills units is bounded
+in absolute value by $o(\sqrt{p_c})\|\mathcal F\|_2+o(p_c)$
+and $\|\phi_i d\theta^i\|_2=o(\sqrt{p_c})$, then stationarity gives
+\[
+ \|\mathcal F_1\|_2^2+2\|\mathcal F_2\|_2^2
+ \le o(\sqrt{p_c})\|\mathcal F\|_2+o(p_c).
+\]
+Young's inequality gives the stated condition. For example a
+boundary insertion proportional to
+$\langle\iota_n G,\operatorname{tr}(\delta\mathcal A\wedge
+\mathcal F)\rangle$ passes this test for bounded $\phi_i$ and
+$\|\iota_nG\|_2=O(r^{-4})$, since $r^{-5}=o(\sqrt{p_c})$.
+The same comparison works for coordinate curvatures of size
+$O(r^{-5})$. One must check other insertions and whether the
+variation is allowed in the chosen sector. In particular we have
+not shown preservation of the reduction or the small period
+under arbitrary $E_8$ relaxation.
+
+\section{Removing the isometry from the trace formula}\label{foltrace}
+We can give the exact cost of losing torus symmetry. Only a smooth
+fibration by two-tori is needed for the identity below. The metric,
+warp and flux may depend on all seven variables. Keep the walls
+and any excision boundaries saturated by fibres. Work per external
+coordinate volume and write $d\mu=e^{4A}dV_7$. Include the
+external directions in the vertical distribution $\mathcal V$.
+The horizontal distribution $\mathcal H$ is its metric orthogonal.
+Define the two mean curvatures and the horizontal symmetric form by
+\[
+ H=\operatorname{tr}_{\mathcal V}(\nabla_{\mathcal V}\mathcal V)_{\mathcal H},
+ \quad S(U,V)=\tfrac12(\nabla_U V+\nabla_V U)_{\mathcal V},
+ \quad K=\operatorname{tr}_{\mathcal H} S\quad(U,V\in\mathcal H).
+\]
+These are traces, without dimension factors. Put
+$F(U,V)=-[U,V]_{\mathcal V}$. Keep the pointwise decompositions
+of $G$ and the two residuals in \eqref{traceres}, now without bars.
+In particular $b$ uses the horizontal component of $dG$.
+Let $d\nu$ be any smooth base volume and write the five-dimensional
+horizontal volume as $D\,d\nu$ under horizontal lift. Use any
+positive base function $q_0$ and set
+\[
+ w=q_0 e^{-4A}/D,\qquad p=d_{\mathcal H}\log w .
+\]
+Write $\partial_v$ for differentiation inside the internal
+two-torus with its actual metric. Identify vectors and covectors
+by the metric. Define the nonnegative scalar
+\begin{equation}\label{verticalcost}
+ \mathcal J=\tfrac14|H+p|^2+
+   |S-\tfrac15g_{\mathcal H}K|^2+
+   \tfrac15|K-10\partial_v A|^2 .
+\end{equation}
+
+\begin{theorem}[Trace without Killing fields]\label{foliated}
+With $d\mu_\partial=e^{4A}dS_7$ denoting the induced boundary
+measure with the same warp weight, one has
+\begin{align}
+ &\int_M w\left[e^{-2A}R_4+f^2+
+ \tfrac12|X+*_{\mathcal H}F|^2+
+ \left|y+\tfrac12(H-p)\right|^2\right]d\mu\nonumber\\
+ &\qquad=\int_M w(e_6+b+\mathcal J)d\mu
+       -\int_{\partial M}w(H_n+y_n)d\mu_\partial .
+ \label{fulltrace}
+\end{align}
+On a physical wall $-H_n$ equals the parallel trace of the
+extrinsic tensor, so the same gauge duality square as in
+\eqref{wallintegral} moves to the left.
+\end{theorem}
+\begin{proof}
+Use the mixed scalar curvature identity of Walczak
+\cite{Walczak} together with the Gauss equation for the leaves.
+In the present signs these give
+\[
+ \operatorname{Ric}_{\parallel}
+ =R_{\rm leaf}+\operatorname{div}(H+K)+|K|^2-|S|^2
+                 +\tfrac12|F|^2 .
+\]
+Indeed the mixed sum over one direction in each distribution
+contains $\operatorname{div}(H+K)+|H|^2+|K|^2$ minus the squared
+norms of the two symmetric second fundamental forms, plus
+the squared tensor norm of the horizontal skew form $-F/2$.
+The vertical Gauss trace adds $R_{\rm leaf}-|H|^2$ plus the
+vertical symmetric norm. These contractions apply in Lorentz
+signature by signed orthonormal traces, or by doing the internal
+calculation with a Euclidean external metric, since external
+intrinsic curvature enters only through $e^{-2A}R_4$.
+Divergence is for $d\mu$ on internal vectors.
+
+The horizontal Bianchi term is now
+$\operatorname{div}y+H\cdot y+\langle *_{\mathcal H}F,X\rangle$.
+In fact the horizontal trace of $\nabla y$ omits the vertical
+trace $-H\cdot y$, and inserting the vertical bracket gives
+the final contraction. Integrating both divergences with weight
+$w$ gives the stated boundary sign since $K_n=0$.
+The horizontal terms complete by
+\[
+ |y|^2+(H-p)\cdot y-H\cdot p
+ =|y+(H-p)/2|^2-|H+p|^2/4 .
+\]
+
+In local bundle coordinates the horizontal lifts have base
+coordinate components independent of the fibre. Their brackets
+with vertical coordinate fields are vertical, so Koszul gives
+$K=-\partial_v\log D$. Consequently
+$\partial_v\log w=K-4\partial_v A$.
+The intrinsic leaf scalar is
+\[
+ R_{\rm leaf}=e^{-2A}R_4+R_{T^2}-8\Delta_v A-20|\partial_v A|^2 .
+\]
+The measure $w\,d\mu=q_0\,d\nu\,dV_{T^2}$ integrates the middle
+two terms to zero by Gauss--Bonnet and Stokes. The remaining
+vertical terms are
+$-|S|^2+4K\cdot\partial_v A-20|\partial_v A|^2$,
+the negatives of the last two squares of \eqref{verticalcost}.
+This proves \eqref{fulltrace}.
+\end{proof}
+
+In the invariant case take $d\nu=dV_B$ and
+$q_0=e^{8A}\sqrt{\det h}$. Then $w=\Psi$, $H=-d\log\Psi$
+and $\mathcal J=0$. More generally the price can vanish without
+any Killing field. For instance take a product with external warp
+pulled back from the base, fixed horizontal metric and an arbitrary
+fixed metric on the two-torus, possibly with no continuous
+symmetries. Its intrinsic scalar need not vanish pointwise.
+It drops out of the test.
+
+\begin{corollary}[Required departure from the invariant test]
+Keep the box and comparisons of Section~\ref{twotraces} with no
+metric symmetry. Use the reference base volume and choose
+$q_0\asymp r^2$. Keep the four-trace and moment hypotheses and the
+same wall price. If the weighted right side residuals other than
+$\mathcal J$ after the gauge rearrangement are $O(r^{-11})$
+per unit weighted volume, $R_4\ge0$ forces
+\[
+ \frac{\int w\mathcal J\,d\mu}{\int w\,d\mu}
+       \ge c r^{-11}(Y/r)^2
+\]
+for large $r$. The assertion holds for every such weight for which
+the residual bound holds.
+\end{corollary}
+\begin{proof}
+The four-trace uses $\Delta_7$ and the moment uses reference forms.
+Neither required invariance. Both measures in \eqref{fulltrace}
+are uniformly comparable to the reference measures times $r^2$.
+Use the wall lower bound and $XY\le Cr^5$ as before.
+\end{proof}
+
+The right side of \eqref{verticalcost} is a possible source for
+de Sitter curvature. A small-amplitude metric perturbation need
+not have sufficiently small derivatives. In particular this
+calculation does not justify discarding the positive $\mathcal J$
+on the strength of uniform metric comparison.
+
+\section{When the field equations enforce fibre symmetry}\label{automatic}
+A first-order energy estimate can remove $\mathcal J$ altogether.
+We give the argument in a fixed gauge. It allows a large source
+near a core and does not require small derivatives in supremum
+norm on the fibre scale. It does require control of the response
+of the equations to translation, which is a different test from
+the value of a quantum action.
+
+Use the doubled box and take the torus cover before the finite
+glide quotient. Suppose the four-trace bounds have given
+$XY\le Cr^5$, and take $r^2/(XY)=o(1)$ as above.
+Write $D$ for the reference frame derivatives, dual to the
+length-normalized coordinate coframe with $\eta,\xi$. They have
+zero divergence in reference measure and commute with fibre
+translations. The frame brackets are $O(\lambda)$ with
+$\lambda=4F/(XY)=o(1/r)$. All norms in this section use that
+measure and frame. For a function $m$ use the multiplier norm
+\[
+ [m]=\sup_{\Pi v=0,\ v\ne0}\frac{\|mv\|_2}{\|Dv\|_2},
+\]
+where $\Pi$ is fibre average. Fibre Poincar\'e gives
+$[m]\le Cr\|m\|_\infty$. Use components for tensor coefficients.
+
+Here are the precise equations to which the estimate applies.
+Let $u=(A,g_7)$ in reference components, uniformly bounded
+with metric and warp uniformly nondegenerate. Work in relative
+harmonic gauge for the full warped metric with the unwarped
+reference product as background, so the contracted difference
+of Christoffel symbols vanishes. Use the trace-reversed Einstein
+equations with fixed wrapped charge form, a fixed magnetic wall
+field, and an internal four-form $G$ with $dG$ invariant. On the
+double take
+\[
+ d(e^{4A}*_{7}G)+f_0G=\mathfrak j,
+\]
+with constant external coordinate flux $f_0$, allowing zero.
+Use smooth fields or continuous piecewise smooth metric with
+the equations valid weakly, including the metric jump source.
+The charge current and the wall field in this statement are
+translation invariant, but their metric stress varies.
+Write $J$ for a translation-invariant absolute bound on the
+coordinate density of the wrapped sources relative to reference
+transverse volume and $P$ for a uniform bound on the coefficient
+of the magnetic wall stress per reference boundary measure.
+Use constants in gravitational units.
+
+For a fibre translation $\tau$ put $v=\tau^*u-u$,
+$L=\tau^*G-G$. Allow further metric sources $\mathfrak e$
+in reduced equations, with density factors included.
+Require uniformly in $\tau$
+\begin{align}
+ |\langle\tau^*\mathfrak e-\mathfrak e,v\rangle|
+ &\le \epsilon(\|Dv\|_2^2+\|L\|_2^2),\nonumber\\
+ \left|\int\beta\wedge(\tau^*\mathfrak j-\mathfrak j)\right|
+ &\le \epsilon(\|Dv\|_2^2+\|L\|_2^2), \label{translationinput}
+\end{align}
+where $\beta$ is the primitive constructed below. The first
+pairing uses the Euclidean component test in the equations with
+principal part normalized to $-g^{ab}D_aD_b$ on each component.
+These bounds hold with zero left side for prescribed invariant
+additional sources in these variables. The Maxwell test includes
+possible distributional terms at the wall.
+
+\begin{theorem}[Translation rigidity]\label{translation}
+Suppose
+\[
+ [|Du|]+[|G|]+[\sqrt J]+r^2 |R_4|+
+ r|f_0|+rP+\epsilon
+\]
+is sufficiently small in terms of the uniform metric comparisons.
+Then $u$ and $G$ are fibre invariant. The conclusion also holds
+if the bounds in \eqref{translationinput} each have an additional
+summand $s^2|M|$, with invariance replaced by
+$\operatorname{avg}_M\mathcal J\le C s^2$ for a suitable weight
+in \eqref{fulltrace} on the interval.
+\end{theorem}
+\begin{proof}
+Denote by $\delta$ the displayed sum plus $r\lambda$.
+Since $dL=0$ and $\Pi L=0$, the circle homotopies of
+Section~\ref{fibrebulk} give $L=d\beta$,
+$\|\beta\|_2\le Cr\|L\|_2$. Explicitly, for each unit-period
+flow integrate its pullback of contraction with the generator
+against $-(1-t)dt$ and telescope the two averages.
+The generator lengths are $O(r)$. This works in distributions
+by smoothing in the fibre, or by the homotopy formula for currents.
+The weak Maxwell equation is tested with this primitive, with
+the pairing assumed defined by approximation in the weak case.
+Subtract the translates and integrate by parts. Uniform positivity
+of the Hodge quadratic form and the Lipschitz dependence of
+$e^{4A}*_{7}$ on $u$ give
+\[
+ c\|L\|_2^2\le C\|L\|_2\||G|v\|_2+
+ C r|f_0|\|L\|_2^2+
+ \epsilon(\|Dv\|_2^2+\|L\|_2^2)+s^2|M|.
+\]
+There is no smallness assumption on a derivative of $G$.
+
+For detail on the metric estimate, the reduced equations have
+the form
+\[
+ -D_a(g^{ab}D_b u)=
+ Q(u)(Du,Du)+O_u(\lambda Du+\lambda^2)
+ +B(u)(G,G)+O_u(|R_4|+f_0^2)+S(u)+\mathfrak e .
+\]
+The notation denotes separate smooth coefficients with bounded
+first derivatives on the comparison set. Indeed in coordinates
+the second derivatives in twice Ricci are
+$-g^{ab}\partial_{ab}g_{IJ}$ plus the symmetrized derivatives
+of the contracted connection with its index lowered, modulo
+quadratic first derivatives. The gauge replaces the contracted
+connection by the background contraction. Equivalently in
+reference covariant derivatives the added terms are background
+curvature, which is $O(\lambda^2)$ internally, and external
+Ricci. Replacing internal covariant derivatives by frame derivatives
+costs one bracket per lost derivative. Dividing the external
+equation by the derivative of $e^{2A}$ isolates the scalar
+principal part. Passing to divergence form changes only $Q$.
+The algebraic matter terms have the indicated dependence, with
+$S$ Lipschitz in $u$ with coefficient $C J$ in the bulk and
+$C P$ at the wall. For a fixed magnetic wall form the latter
+follows by varying its two inverse metric contractions and the
+induced measure. This argument requires the stated gauge across
+the double, not just harmonic coordinates chosen independently
+on each side.
+
+Test the difference with $v$. A change of principal coefficient
+costs at most $C\|Dv\|_2\||Du|v\|_2$.
+A quadratic derivative term costs at most
+$C\|Dv\|_2\|(|Du|+|\tau^*Du|)v\|_2+C\||Du|v\|_2^2$.
+Translations preserve the multiplier norm. The flux terms cost
+$C\|L\|_2\|(|G|+|\tau^*G|)v\|_2+C\||G|v\|_2^2$.
+Use $\Pi v=0$ and $\|v\|_2\le Cr\|Dv\|_2$ for the bracket
+and external terms. For the boundary use the one-dimensional
+trace estimate
+$\|v\|_{2,w}^2\le C(r^{-1}\|v\|_2^2+r\|Dv\|_2^2)$.
+Consequently
+\[
+ c'\|Dv\|_2^2\le C\delta(\|Dv\|_2^2+\|L\|_2^2)+s^2|M|.
+\]
+Add and absorb. When $s=0$ each difference vanishes.
+
+Otherwise average over $\tau$ and use Jensen to bound
+$\|D(u-\Pi u)\|_2^2$ by $C s^2|M|$. Choose $q_0$ so the
+weight for $\Pi u$ is its invariant $\Psi$, i.e.\
+$q_0=\Psi(\Pi u)e^{4\Pi A}D_{\rm vol}(\Pi u)$ where
+$D_{\rm vol}$ is the density $D$ of Section~\ref{foltrace}.
+The first-order expressions squared in \eqref{verticalcost}
+vanish for $\Pi u$. Their changes are bounded by a constant
+times
+\[
+ |D(u-\Pi u)|+(|D\Pi u|+\lambda)|u-\Pi u|.
+\]
+This follows by differentiating the metric projections and
+volume factors, with $|d\log q_0|\le C(|D\Pi u|+\lambda)$.
+The multiplier bound for $|D\Pi u|$ follows by averaging that
+for $|Du|$. This proves the assertion on the double, hence also
+on either interval of comparable volume.
+\end{proof}
+
+\paragraph{A localized regime for the multiplier hypothesis.}
+For a fixed number of points on the transverse reference box
+let $d_i$ denote distance to each and $1\le a\ll r$. Then
+\[
+ [(a+d_i)^{-\alpha}]\le C_\alpha a^{1-\alpha},
+ \qquad \alpha\ge1 .
+\]
+On a base ball of radius $cr$ the Hardy
+inequality with cutoff gives
+$\|v/d_i\|_{2,\rm inner}\le C(\|Dv\|_2+r^{-1}\|v\|_2)$.
+Apply the scalar inequality to the fibre $L^2$ norm, whose
+base gradient is bounded by the fibre norm of the horizontal
+gradient since the vertical transport preserves Haar measure.
+Outside the inner ball use fibre Poincar\'e. The remaining power
+costs at most $a^{1-\alpha}$. Thus a regulated monopole with
+$|G|+|Du|\le C\sum_i(a+d_i)^{-4}+o(r^{-1})$
+and $J\le C\sum_i(a+d_i)^{-5}$ meets these tests for sufficiently
+large fixed $a$. This estimate has no dependence on the long
+aspect ratio. It is a sufficient bound on fields, not an existence
+proof for that gauge or regulator.
+
+For $s^2=O(r^{-11})$ one can now use the corollary to
+Theorem~\ref{foliated} to exclude the indicated positive sequence.
+There is no inference that a microscopic source has the assumed
+translation response. In particular the deck maps need not commute
+with arbitrary translations. The proof compares solutions on
+the cover and requires the lifted corrections there to satisfy
+\eqref{translationinput}.
+
+\section{A relative lift of the nonlinear adjustment}\label{relativelift}
+A global issue in Section~\ref{allmodes} can be settled exactly.
+Even exact changes of $F_i,X_i$ on the base could have shifted
+a period of $G$ on the total space through their product. We work
+first on the smooth reflected cover with fixed regulator and
+fixed boundary character in a reference frame.
+
+\begin{theorem}[No induced real period]\label{liftall}
+Let $e_i^0$ be the original connection coframes,
+$e_i=e_i^0+\alpha_i$, $X_i=\bar X_i+d\beta_i$, where
+$\alpha_i,\beta_i$ are the zero-mean coexact Fourier primitives
+of Theorem~\ref{alladjust}. Set
+\[
+ G_0=-*dh_0+\sum_i e_i^0\wedge\bar X_i,\qquad
+ G=-*dh+\sum_i e_i\wedge X_i .
+\]
+Then $G-G_0$ is exact on the total space. Under the reflection
+parities of Section~\ref{allmodes} it has a primitive with zero
+tangential restriction to the walls. The construction descends
+with the compatible finite deck symmetries.
+\end{theorem}
+\begin{proof}
+One has
+\begin{align*}
+ G-G_0&=-d\sum_i e_i^0\wedge\beta_i+C,\\
+ C&=-*d(h-h_0)+\sum_i
+       (\bar F_i\wedge\beta_i+\alpha_i\wedge X_i).
+\end{align*}
+The common Bianchi equation gives $dC=0$. Only the product
+$\alpha_i\wedge d\beta_i$ could have nonzero mean. In the
+projection formulas the symbol producing $d\beta_i$ from $h$
+is real even, whereas that producing $\alpha_i$ is imaginary odd.
+In each opposite pair of frequencies the scalar factor is the
+same $|\widehat h(k)|^2$ and the signs are opposite. Thus $C$
+has zero harmonic part and $C=d\gamma$ by Fourier contraction.
+The primitive $\gamma-\sum e_i^0\wedge\beta_i$ is odd under
+normal reflection and has zero wall pullback. All operations
+commute with compatible isometries. Equivalently average the
+primitive with the prescribed character over the finite group.
+\end{proof}
+
+There is also a symmetry proof independent of the common scalar
+phase. For the signs in \cite[Eq.~(2.17)]{DST} an allowed
+constant horizontal four-form would contain $dz$ by normal
+oddness. The other three indices would include even numbers from
+both $\{x,u\}$ and $\{y,v\}$ by the two glides. This is impossible.
+Thus the same conclusion holds for equivariant adjustments of
+these one-fibre data whenever the common Bianchi equation holds.
+
+On a radial path freeze the regulated charge as a coordinate top
+form at the test point. If the reference connection times its
+flux has fixed coordinate representative and the mean wedge sum
+is fixed, the changes of $-*dh_0$ are closed and have zero
+coordinate mean. The same contraction handles them. Fixed
+coordinate smoothing is compatible with the first derivative
+bounds of Section~\ref{allmodes}, since differentiating the inverse
+Laplacian multiplier costs a bounded relative factor. The assertion
+concerns the real difference inside a fixed shifted sector. It
+does not choose a torsion lift, a flat character or independent
+link trivializations.
+
+\subsection{Moving the internal spin connection}
+Here is a bound on the price of a prescribed change in the
+gravitational Chern--Simons form, in the regulated branch only.
+Use the array regime after \eqref{sourcebound}, rectangular
+transverse lengths, fixed radial charge as above, $v$ the external
+warp variable of Section~\ref{warpbranch}. In a collar of width
+$cr$ disjoint from the charge centers, the following estimates
+hold also after one radial derivative. We use
+\[
+ |\nabla h_0|=O(r^{-4}),\quad |\nabla^2 h_0|=O(r^{-5}),
+ \quad \|\nabla^j(h-h_0)\|_{\rm A}\le
+ C r^{-8} L^{2-j}\quad(j=1,2),
+\]
+where $L=\max(X,Y)$. For the first two estimates differentiate
+the spatial heat kernel before integration. Below time $r^2$
+use $C t^{-(5+j)/2}\exp(-c'r^2/t)$ for the separated source
+(with the fixed smoothing time added to $t$). Above $r^2$
+use the bounds following \eqref{sourcebound} multiplied by
+$Ct^{-j/2}$ with a harmless change of heat time. In the
+one-dimensional range $m^2\le t\le L^2$, $m=\min(X,Y)$, the first derivative requires care. Nonconstant transverse modes gain $e^{-ct/m^2}$, costing $O(L/\mathcal W)$ after integration. For the transverse constant mode each long-circle image at distance $d$ costs, apart from $C L/\mathcal W$,
+\[ \int_0^{L^2}d\,t^{-3/2}e^{-d^2/(Ct)}\,dt\le C'e^{-d^2/(C'L^2)}. \]
+This is uniformly summable over the images. A radial derivative at fixed coordinates preserves the factor $d$ and merely changes Gaussian constants. Thus the bound is $O(L/\mathcal W)=O(1/(r^3m))=o(r^{-4})$, without a logarithm.
+The last estimates follow directly from the
+$O_{\rm A}(r^{-8})$ Poisson source. The same heat proof works
+with a fixed coordinate Gaussian when taking the derivative
+at the test point.
+
+The connection curvatures have size $O(r^{-4})$ with first
+spatial derivatives $O(r^{-4})$ by the Fourier formula and
+$\|\nabla h\|_{\rm A}=O(1)$ (the fixed smoothing cuts off high
+frequencies). Thus in the sign-adapted coframe the internal
+connection coefficients and their first derivatives on the
+wall are $O(r^{-4})$. For the internal restriction of the
+ten-dimensional spin connection the external mixed connection
+forms have external legs. The external block in the adapted
+orthonormal frame restricts trivially. Hence this internal
+calculation needs no derivative bound on $v$.
+
+Compare two internal connections satisfying these bounds in
+the same bundle identification. With the characteristic
+normalization included in $c_*$, the transgression is
+\[
+ T_3=2c_*\int_0^1\operatorname{tr}
+          ((\omega_1-\omega_0)\wedge R_{\omega_s})\,ds,\qquad
+ \omega_s=(1-s)\omega_0+s\omega_1 .
+\]
+Both $T_3$ and $dT_3$ are $O(r^{-8})$, the latter by the
+difference of the two characteristic forms. Add the potential
+$\chi T_3$ with the required boundary coefficient and endpoint
+sign, extended by product projection in each interval collar,
+$|d\chi|\le C/r$. This realizes the change of differential
+character by the connection homotopy formula with the same
+flat data. The interval prescription allows nonzero tangential
+flux at the wall. It is not a smooth odd extension of that
+flux through the wall.
+
+The projection has bounded norm since the connection changes
+relative to the reference coframe by $O(Lr^{-4})=o(1)$ and
+the metric weights are bounded. Hence the new four-form costs
+$O(r^{-8})$ pointwise in a region where $|G|=O(r^{-4})$.
+The change of the magnetic kinetic energy and its normalized
+trial derivative are bounded by
+\[
+ C r^{-12}\langle v^2\rangle
+ \le C' r^{-12}(1+L^2T)=O(r^{-12})+o(T)
+\]
+by the Poincar\'e estimate of Theorem~\ref{warprobust}.
+This settles the cost of that boundary adjustment for this trial
+path. Neither the induced higher derivative stress nor stationarity
+of the adjusted fields follows from a relative lift.
+
+\section{A quantum curvature coefficient at a reflected five-plane}\label{reflectheat}
+We now compute a short-distance coefficient, including its tensor
+structure. The calculation applies to the reflected part of the
+one-loop supergravity multiplet on a smooth Ricci-flat Euclidean
+cover with zero four-form. This is the pure gravitational test of
+the reflection prescription. A charged OM5 with nonzero normal
+flux requires more than this calculation.
+
+Let the isometry act as $+1$ in six tangent and $-1$ in five
+normal directions along a fixed component $P$. Give the three-form
+odd intrinsic parity, including its ghost complex. Use a compatible
+spin lift of reflection up to the overall sign. At $P$ write
+$A_{abcd}=R_{abcd}$, $B_{ijkl}=R_{ijkl}$,
+$C_{abij}=R_{abij}$ with Latin letters from the beginning of
+the alphabet tangent and $i,j,k,l$ normal. Use full tensor
+contractions, and use $\operatorname{Ric}A,\operatorname{Ric}B$
+for contractions within just the named subspace. Put
+\[
+ I=|A|^2-2|\operatorname{Ric}A|^2
+          -|C|^2+2|\operatorname{Ric}B|^2 .
+\]
+
+\begin{theorem}[Reflected heat coefficient]\label{reflectedfour}
+For the gauge-fixed multiplet of \cite[Eqs.~(3.2)--(3.3)]{HILW}
+the parity-even reflected heat trace, before multiplying by the
+orbifold projector factor $1/2$, has local expansion at $P$
+\[
+ (4\pi t)^{-3}\,2^{-5}
+ \int_P \left[4t^2 I+O(t^3)\right]dV_P .
+\]
+The four-derivative term in the Euclidean effective action from
+the band $\Lambda^{-2}<t<\mu^{-2}$ is therefore
+\begin{equation}\label{refband}
+ -\frac{\Lambda^2-\mu^2}{32(4\pi)^3}\int_P I\,dV_P .
+\end{equation}
+This is a coefficient of the local expansion. The remainder
+need not be small for bands reaching macroscopic propagation times.
+\end{theorem}
+\begin{proof}
+Denote the vector reflection by $R$ in character formulas only.
+The virtual boson representation, with the intrinsic sign already
+inserted, is
+\[
+ S^2 V-2V-\left(\Lambda^3 V-2\Lambda^2 V+3V-4\right).
+\]
+The first $-2V$ is the metric ghost. The spin representations
+are $-\tfrac12 V\otimes\Sigma+\tfrac32\Sigma$ up to the lift
+sign. For block diagonal skew $X$, write
+$v_j=\operatorname{tr}(Re^X)^j$, $T_j=\operatorname{tr}X_T^j$,
+$N_j=\operatorname{tr}X_N^j$. The twisted boson character is
+\[
+ \tfrac32 v_1^2-\tfrac12v_2-5v_1+4
+ -\tfrac16 v_1^3+\tfrac12 v_1v_2-\tfrac13 v_3 .
+\]
+Using $v_j=6+(-1)^j5+j^2(T_2+(-1)^jN_2)/2+
+j^4(T_4+(-1)^jN_4)/24+\cdots$ gives zero through degree
+three and quartic
+\begin{equation}\label{reflectioncharacter}
+ -T_4+N_4+\tfrac34 T_2^2-\tfrac12 T_2N_2-\tfrac14 N_2^2 .
+\end{equation}
+This determines the twisted trace of ordered products through
+degree four. At each degree commuting two generators costs a
+term of lower degree. Moving a tangent-normal generator around
+the trace then changes the sign, so terms containing one vanish,
+including those with additional mixed generators. Induction and
+polarization prove the assertion. For spinors the lift contains
+the product of five normal gamma matrices. Its trace with at
+most four gammas vanishes by the Clifford trace identities in
+eleven dimensions.
+
+We give the off-diagonal detail because a diagonal heat
+coefficient alone generally does not compute a fixed-plane term.
+In parallel frames from a fixed point along its normal geodesics
+the reflection is constant. The two image points at $\pm y$
+have distance $2|y|$ in the normal tube and parallel transport
+between them is the identity in these frames. The leading
+transport coefficient is scalar times transport, with vanishing
+twisted trace. The next transport equation integrates the Laplace
+operator on that coefficient along the segment. In a radial
+parallel frame based at the first endpoint the connection is
+Lie-algebra valued, so this integrand involves at most two
+generators, or the endomorphism $E$. Its twisted trace vanishes
+along the whole segment. On spinors the pure spin part of $E$
+is scalar by the Lichnerowicz formula, and for vector spinors
+the mixed part has only two gammas. Consequently neither the
+measure expansion nor normal derivatives of these first two
+transport coefficients contribute. In the diagonal coefficient
+of degree four only $\operatorname{tr}_R E^2/2$ survives.
+The connection curvature square has two generators, the linear
+terms and their covariant derivatives vanish in the twist, and
+the vector-spinor $E^2$ still contains at most four gammas.
+The normal Gaussian integral gives $(\pi t)^{5/2}$, hence the
+factor $2^{-5}$ in the six-dimensional convention.
+
+For explicit evaluation take $J_{ab}$ elementary skew matrices,
+one per unordered pair. In the conventions of \cite{HILW},
+$E=-\sum_{a<b,c<d}R_{abcd}J_{ab}J_{cd}$ with all eleven
+indices allowed. Contract the symmetric polarization of
+\eqref{reflectioncharacter} against two curvatures and multiply
+by $4!$. The substitutions in this contraction are
+\[
+ T_4\mapsto\frac{2|\operatorname{Ric}A|^2+|A|^2/2}{3},\quad
+ T_2^2\mapsto\frac{(\operatorname{scal}A)^2+2|A|^2}{3},\quad
+ T_2N_2\mapsto\frac{\operatorname{scal}A\operatorname{scal}B+2|C|^2}{3}
+\]
+and the normal analogues. Indeed two adjacent pairings of the
+four-matrix trace use $\sum A_{abcd}J_{ab}J_{cd}=-\operatorname{Ric}A$
+in the ordered-pair convention, and the alternating pairing gives
+$A_{abcd}A_{bcda}=|A|^2/2$ by the algebraic Bianchi identity.
+For products of traces use $\operatorname{tr}J_{ab}J_{cd}
+=-2\delta_{ac}\delta_{bd}$ for $a<b,c<d$.
+The partial scalars agree by full Ricci-flatness. Substitution
+gives $\operatorname{tr}_R E^2/2=4I$. Finally multiply by
+$-1/2$ for the proper-time logarithm and $1/2$ for the
+projector and integrate $t^{-2}$.
+\end{proof}
+
+\subsection{Finite matching check by wrapping}
+On a product with a periodic tangent circle of circumference
+$L$ take the curvature independent of that coordinate. The
+nonzero windings in this local coefficient give per residual
+five-volume the coefficient of $I$
+\[
+ -\frac{L}{32(4\pi)^3}\sum_{n\ne0}
+    \int_0^\infty t^{-2}e^{-n^2 L^2/(4t)}\,dt
+ =-\frac1{1536\pi L}
+ =-\frac1{3072\pi^2 R_{11}},\qquad L=2\pi R_{11}.
+\]
+Each integral is $4/(nL)^2$. This takes the low-derivative
+coefficient before removing the large-time cutoff. The tail of
+that coefficient beyond $T$ is $O(T^{-1/2})$ by Gaussian
+summation. The tensor is the totally geodesic constant-dilaton
+curvature combination of \cite[Eq.~(1)]{GarT}, since full Ricci
+flatness identifies the mixed normal contraction with
+$-\operatorname{Ric}B$. Its magnitude is one quarter of
+$\pi^2\alpha'^2 T_4/(48g_s)$ with
+$T_4=(2\pi)^{-4}\alpha'^{-5/2}$ and
+$R_{11}=g_s\sqrt{\alpha'}$, agreeing with the $2^{p-6}$ ratio
+at $p=4$ in \cite{GarO}. This finite term is independent of the
+unknown zero-winding subtraction proportional to $L$.
+
+There is also a finite answer for the two wrapped directions.
+For a flat periodic product two-torus of area $a$ and shape
+$\tau=x+iy$ the squared lengths are $a|m+n\tau|^2/y$.
+At fixed area the difference of the coefficients per four-volume
+between $\tau$ and $\tau_0$ is
+\[
+ \frac{1}{256\pi^2}
+ \log\frac{\sqrt y\,|\eta(\tau)|^2}
+               {\sqrt{\operatorname{Im}\tau_0}\,|\eta(\tau_0)|^2},
+\]
+where $\eta$ is the Dedekind eta function. Indeed the common
+large-time term cancels by Poisson summation, and the small-time
+difference decays exponentially. Insert $t^{-s-1}$ first for
+$\operatorname{Re}s>1$, integrate termwise over nonzero windings
+and take $s\to1$. The first Kronecker limit formula for
+$\sum' y^s/|m+n\tau|^{2s}$ gives the difference of finite parts
+as $-2\pi$ times this log. The prefactor is $-4/[32(4\pi)^3]$.
+This result concerns the periodic product and the curvature
+coefficient only. It does not replace the spin and glide sum
+on the compactification.
+
+\subsection{A Ward identity for the missing partners}
+The gravitational term alone can misidentify the response to an
+incident BPS field. Consider a separately invariant multilinear
+contact amplitude in the complexified linearized supergravity
+multiplet, regular at zero parallel momentum. Suppose it obeys
+the homogeneous Ward identity for every supercharge preserved by
+the flat plane, including at these complex momenta. Then it
+vanishes on incident parallel harmonic five-brane modes of the
+same BPS sign, with at least one nonconstant Fourier mode
+of nonzero null normal momentum.
+
+Indeed take $h=e^{ik\cdot y}$, $k^2=0$, $k\ne0$. The linearized
+mode $u(k)$ has parallel and transverse metric strains $-h/3$
+and $2h/3$ and magnetic field $-*dh$ in the chosen orientation.
+Differentiating the harmonic five-brane solution and its Killing
+spinor $(1+h)^{-1/12}\epsilon_0$ with a small amplitude inserted
+in $h$ \cite[Eqs.~(81)--(82)]{Mfive} shows $Q u(k)=0$ modulo
+gauge for the common sixteen charges. On the unprojected massless
+module choose such a $Q$ with nonzero pairing against some $Q'$
+in the momentum anticommutator. This is possible since the
+normal Clifford action of $k$ cannot vanish on the projected
+spinor space. Normal Clifford actions preserve that space and
+anticommuting with a normal slash of pairing one gives twice
+the identity. Nondegeneracy of charge conjugation then gives
+$\{Q,Q'\}=c\ne0$ on this leg. Thus $u(k)=Q(Q'u(k)/c)$.
+The same exactness holds after projecting the pair $k,-k$
+since the preserved charge commutes with reflection.
+Move $Q$ to the other legs by the Ward identity. Each vanishes.
+For the part bilinear in harmonic Hessians this includes every
+trace-free symmetric tide, since
+$(e_i\pm i e_j)^{\otimes2}$ span that space over the complex
+numbers. One isolates the Hessian degree on each leg by
+independent rescaling of the normal momenta.
+
+This last argument is conditional on the Ward identity for the
+subtracted amplitude itself. Inhomogeneous identities involving
+exchange graphs, massless poles and incident fields breaking
+the common supersymmetry need a separate treatment. The
+flux-free heat calculation cannot establish that hypothesis for
+the charged plane. In particular it would be incorrect to put
+the gravitational coefficient alone into the link term of
+Section~\ref{sixtrace}.
+
+\section{A matching radius and the required monopole shift}\label{matchingradius}
+The link test can be put at a radius growing in Planck units and
+shrinking relative to all five short lengths. The choice is
+constrained from both sides. In this section all estimates are on
+one exterior solution. They do not use a core regulator or an
+assumption on the size of the cosmological constant relative to
+the vacuum energy.
+
+Use the geometry of Theorem~\ref{jointlocalized} with a fixed
+number of transverse balls removed. Let $\rho$ be reference
+distance to the nearest center capped at $r$, and take their radii
+to be $a=r^{1/4}$. Use $P=\Psi/r^2$, so $P\asymp1$.
+Call
+\[
+ L_i(a)=\int_{\partial B_i(a)} P^2(n\log\Psi-\bar y_n)
+\]
+the signed link integral, with normal pointing into the ball.
+It is dimensionless in the fixed Planck convention up to the fixed
+monopole unit. We specify sufficient exterior estimates in detail.
+
+Assume the moment and wall lower bound of Theorem~\ref{jointlocalized}.
+Allow a bounded integrated external normal derivative per link
+after dividing out the reference fibre area. Outside the links
+take the Bianchi equation exact and no explicit plane stress.
+Consider a finite sum of local bulk corrections with bounded
+coefficients, each a complete contraction of at least four factors
+of the form $\nabla^k{\rm Rm}$ or $\nabla^k G_4$, of total derivative
+order at least eight, counting curvature twice and flux once.
+Use a bulk field convention in which the interior Einstein
+variations are Euler derivatives, and include all additional
+physical boundary contributions separately. Suppose through the
+required finite orders
+\begin{equation}\label{exteriorfall}
+ |\nabla^k{\rm Rm}|\le C_k\rho^{-5-k},\qquad
+ |\nabla^kG_4|\le C_k\rho^{-4-k}.
+\end{equation}
+Use frame component bounds including external components. On the
+wall allow an algebraic remainder of size $O(r^{-10})$ in the
+junction and horizontal characteristic equations, and intrinsic
+double divergences of curvature-size tensors, more precisely
+$\nabla_i\nabla_j B^{ij}$ in their contracted weighted tests with
+$|B|\le Cr^{-5}$. Require the corresponding testing tensors,
+including weights and projections after their constant volume
+factors are removed, to have bounded norm and intrinsic second
+covariant derivatives $O(r^{-5})$. Integration by parts is on
+the complete wall, per external volume for invariant densities.
+This covers the algebraic and twice differentiated curvature terms
+from intrinsic curvature squares under those estimates. In
+particular a gravitational Pontryagin density of intrinsic
+curvature $O(r^{-5})$ fits directly. Count any other terms,
+including nonlocal stress, separately with integrated upper bounds
+$O(r^{-11})$ in the normalized four- and six-traces. Include
+the adverse vertical gauge term in that budget or absorb a
+fixed fraction as in Theorem~\ref{jointlocalized}.
+
+\begin{theorem}[Exterior exclusion and its converse test]\label{monopole}
+Under these assumptions $R_4\ge0$ requires, for large $r$,
+\[
+ XY\le Cr^5,\qquad \sum_i L_i(r^{1/4})\ge c\,Y/X.
+\]
+In particular no such family exists if each link has
+$L_i(r^{1/4})\le Cr^{-3}$. A sufficient field estimate for the
+latter is
+\begin{equation}\label{incidentregular}
+ n\log\Psi-\bar y_n\le C(r^{-4}+a^{-16})
+ \quad\text{at }a=r^{1/4}.
+\end{equation}
+Only an upper bound on the weighted integral is needed and
+large angular multipoles with vanishing weighted mean are allowed.
+\end{theorem}
+\begin{proof}
+Each undifferentiated factor of derivative order $d_i$ in the
+count above costs $\rho^{-d_i-3}$ including its indicated
+derivatives. A metric variation can remove one curvature factor
+and transfer its derivatives to other factors. Varying a connection
+instead retains the underlying tensor and transfers derivatives
+of the variation. Algebraic metric variations remove no factor.
+Thus after integration by parts in the interior a monomial of
+order $d$ with $m$ factors contributes at most
+$C\rho^{-d-3(m-1)}\le C\rho^{-17}$. Equivalently, in the worst
+case of four curvatures two derivatives hit the other three
+curvatures. No commutation of covariant derivatives is required.
+The normalized cost of the exterior integral is therefore
+\[
+ C r^{-17}+C Q_s\int_a^r t^{4-17}\,dt
+ \le C(r^{-17}+Q_s a^{-12}).
+\]
+On the wall move the two tangential derivatives onto the test.
+The resulting $O(r^{-10})$ costs $O(r^{-11})$ per internal
+volume by the wall area ratio. This step would fail for unresolved
+normal derivative distributions.
+
+The four-trace now gives
+$c r^{-8}\le C(Q_s+Q_s a^{-12}+r^{-11})$ by \eqref{momcost}.
+Thus $XY\le Cr^5$. In the six-trace retain the links on the
+right and the wall on the left. Multiplying by $\mathcal N/r^4$
+gives
+\[
+ \sum_i L_i(a)\ge c\,\frac{\mathcal W}{ZX^2 U^2}
+                  -C(a^{-12}+\mathcal W r^{-11})
+       \ge c'Y/X-C'r^{-3}.
+\]
+Now $Y/X\ge cY^2/r^5\gg r^{-3}$ since $Y/r\to\infty$.
+Finally the link area is $O(a^4)$, so \eqref{incidentregular}
+costs $O(a^4r^{-4}+a^{-12})=O(r^{-3})$.
+\end{proof}
+
+For a power radius $a=r^\alpha$ the integrated bulk tail above
+costs $r^{-12\alpha}$ per charge, whereas a regular incident
+gradient of size $r^{-4}$ costs $r^{4\alpha-4}$. The unique
+balance is $\alpha=1/4$. This is why a regular change of the
+external field is inexpensive even when the gravitational and
+magnetic self-fields are separately much larger. A new monopole
+is different. A mismatch $c_i(r)a^{-4}$ in the normal derivative
+survives integration at order $c_i(r)$, independently of $a$.
+A coefficient tending to zero without a rate can exceed $Y/X$.
+The isolated BPS tension alone gives no quantitative bound on its
+change in the nonsupersymmetric compact background.
+
+\paragraph{A local check of the incident scale.}
+For the reflected rectangular array the regular image gradient
+on the ball of radius $r^{1/4}$ is $O(r^{-4})$. Indeed it
+vanishes at the center by reflection and the regular Hessian is
+$O(r^{-5})$ there and throughout this ball, by the heat proof
+of Section~\ref{core} with image distances reduced by at most
+$r^{1/4}$. A smooth applied field of size $O(r^{-4})$ and a
+bounded linear response to those gradients therefore meet the
+incident part of the test. A constant change of the harmonic
+function in the exact matched exterior costs zero by
+Section~\ref{sixtrace}. These checks do not prove
+\eqref{incidentregular} for the interacting core. Neither the
+exterior estimate nor the reflected determinant computes its
+scalar monopole shift. A general compactification also need not
+have a two-torus fibration, the indicated wall data, or a protected
+flux moment.
+
+\subsection{What mere convergence to an isolated plane forces}
+There is a consequence requiring no convergence rate on a growing
+link. Assume the exterior hypotheses of Theorem~\ref{monopole}
+hold uniformly for excision at every sufficiently large fixed
+radius $R$ as $r\to\infty$, with uniform constants for the
+moment, four-trace link bound and exterior estimates. Assume only
+\[
+ \limsup_{R\to\infty}\limsup_{r\to\infty}\sum_i L_i(R)\le0 .
+\]
+For example, convergence on each fixed annulus to an isolated
+solution of matched asymptotic tension and charge suffices if
+its weighted link integral tends to zero at infinity.
+
+\begin{corollary}[Forced anisotropy]\label{anisotropy}
+Under these hypotheses any nonnegative-curvature sequence must
+have $XY\asymp r^5$ and $Y/X\to0$. In particular no sequence
+with bounded long aspect ratio survives. One must have
+$Y=o(r^{5/2})$ and $X/r^{5/2}\to\infty$.
+\end{corollary}
+\begin{proof}
+Apply the proof with $a=R$ fixed. It gives $XY\le Cr^5$ and
+\[
+ c\,Y/X\le\sum_i L_i(R)+C R^{-12}+C r^{-3}.
+\]
+Take the limits in the stated order. To get the reverse product
+bound fix one large $R$ with bounded upper link sum for large
+$r$. The connection square in \eqref{wallintegral} now costs
+$O(Q_s+r^{-11})$ in normalized units, since the link cost is
+$O(Q_s)$. The twist argument in Section~\ref{twotraces} gives
+$XY\ge c' r^5$.
+\end{proof}
+
+For the nonabelian price of Theorem~\ref{smallphase}, assuming
+the subsequent comparison to the duality component, replace
+$Y/X$ on the left by
+$(X/Y+1+\log(m_0/r))^{-1}$. A logarithmic loss matters here.
+Mere convergence need no longer exclude comparable lengths by
+this argument.
+
+\subsection{Subtracting a corrected isolated solution}
+An isolated exterior can itself have a quantum tail even with
+exact BPS tension at infinity. Comparing it with a classical
+monopole at fixed radius would then leave a spurious constant.
+Here is a sufficient rate test that permits such a tail.
+
+Use disjoint annuli $R<\rho<a=r^{1/4}$ and the invariant
+identity. In transverse coordinates let $\mathcal E$ be the
+density $P^2(e_6+b)dV_B$ and let $\mathcal S$ denote the
+nonnegative bulk density on the left of \eqref{wallintegral}
+divided by $r^4$. Use the same definitions for an isolated
+comparison exterior (subscript zero), with matching normalizations.
+These are measures in common coordinates. For each link,
+\[
+ L_i(a)-L_{i,0}(a)=L_i(R)-L_{i,0}(R)
+    +\int_{R<\rho<a}(\mathcal E-\mathcal E_0)
+    +\int_{R<\rho<a}(\mathcal S_0-\mathcal S).
+\]
+The sign follows because the outer normal of the annulus is
+opposite to the normal of the excised domain there. Suppose
+$L_{i,0}(\infty)=0$ and the absolute integrated isolated error
+beyond radius $a$ is $O(a^{-12})$, while the integrated isolated
+square there is also $O(a^{-12})$. Then $|L_{i,0}(a)|=O(a^{-12})$.
+It suffices at one fixed $R$ that the following sum be $O(r^{-3})$:
+\[
+ (L_i(R)-L_{i,0}(R))_+
+ +\int_{R<\rho<a}|\mathcal E-\mathcal E_0|
+ +\int_{R<\rho<a}(\mathcal S_0-\mathcal S)_+ .
+\]
+This follows directly from the equality and Theorem~\ref{monopole}.
+For example write the square densities as $|s|^2,|s_0|^2$ times
+coordinate volume by inserting the metric square roots. If
+$|s_0|\le C\rho^{-16}$ and $|s-s_0|\le Cr^{-3}$ then the last
+integral is $O(r^{-3})$ because
+$(|s_0|^2-|s|^2)_+\le2|s_0||s-s_0|$ and $\rho^{-16}$ is
+integrable at infinity in five dimensions. This compares actual
+exteriors without requiring the coefficient of every isolated
+higher derivative operator to vanish.
+
+The unresolved estimate is now sharply located. The response
+of the charged source on a fixed annulus and the integrated
+change of its exterior must be controlled in the same theory.
+The reflected curvature threshold determines one coefficient in
+a different, flux-free calculation. It supplies neither this
+uniform comparison nor a family violating it.
+
 \begin{thebibliography}{99}\small\setlength{\itemsep}{2pt}
 \bibitem{DST} G.~B. De Luca, E.~Silverstein and G.~Torroba,
 \emph{A Frontier de Sitter model in M theory},
@@ -5994,5 +7307,17 @@ third edition, Springer, 2016.
 \href{https://arxiv.org/abs/hep-th/9603142}{hep-th/9603142}.
 \bibitem{orbifold} E.~Witten, \emph{Five-branes and M-Theory on an Orbifold},
 \href{https://arxiv.org/abs/hep-th/9512219}{hep-th/9512219}.
+\bibitem{ABparallel} D.~Andriot and J.~Bl{\aa}b{\"a}ck, \emph{Refining the boundaries of the classical de Sitter landscape}, \href{https://arxiv.org/abs/1609.00385}{arXiv:1609.00385}.
+\bibitem{Walczak} P.~Walczak, \emph{An integral formula for a Riemannian manifold with two orthogonal complementary distributions}, Colloq. Math. 58 (1990), 243--252.
+\bibitem{HILW} A.~Herderschee, V.~Ivo, H.~W.~Lin and Y.~Wang,
+\emph{Stringy Corrections from Gravity: Predictions for BFSS and ABJM},
+\href{https://arxiv.org/abs/2611.25022}{arXiv:2611.25022}.
+\bibitem{GarT} M.~R.~Garousi, \emph{T-duality of O-plane action at order $\alpha'^2$},
+\href{https://arxiv.org/abs/1412.8131}{arXiv:1412.8131}.
+\bibitem{GarO} M.~R.~Garousi, \emph{Superstring Scattering from O-planes},
+\href{https://arxiv.org/abs/hep-th/0611173}{hep-th/0611173}.
+\bibitem{Mfive} P.~de Medeiros and J.~Figueroa-O'Farrill,
+\emph{Supersymmetric Yang--Mills theory on conformal supergravity backgrounds in ten dimensions},
+\href{https://arxiv.org/abs/1512.08342}{arXiv:1512.08342}.
 \end{thebibliography}
 \end{document}
