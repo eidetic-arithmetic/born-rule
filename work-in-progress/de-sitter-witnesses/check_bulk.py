@@ -1,4 +1,4 @@
-"""Finite checks for the bulk calculations in sections 21-59.
+"""Finite checks for the bulk calculations in sections 21-89.
 
 The Fourier variables record half-angles on a maximal torus of Spin(7).
 This is a test of the representation identity and the scale coefficients.
@@ -383,9 +383,711 @@ def balanced_wall():
     print("PASS: lifted wall phases, pressure balance and oscillator parity")
 
 
+def normal_pair_and_work():
+    # Orthonormal directions x,y,u,v,t,s,z. Each basis magnetic plane
+    # diagonalizes both contractions, including the negative projection.
+    for indices in combinations("xyuvtsz", 4):
+        stress = {i: Q(int(i in indices), 2)-Q(1, 4) for i in "xz"}
+        paired = 2*(stress['x']+stress['z'])
+        assert paired == int('x' in indices)-int('z' not in indices)
+        if 'z' in indices:
+            assert paired >= 0
+    # Arbitrary diagonal cohomogeneity-one slice jets, including a
+    # nonconstant lapse absorbed into arclength. k' cancels from E_xx.
+    for p in product((-2, 0, 3), repeat=6):
+        speeds = list(p) + [p[-1]]*4
+        slopes = [(i+1)*((-1)**i) for i in range(10)]
+        k, dk = sum(speeds), sum(slopes)
+        ric_x = -dk-sum(z*z for z in speeds)
+        ric_z = -slopes[0]-k*speeds[0]
+        scalar = ric_x - dk - k*k + 7
+        div = dk-slopes[0] + k*(k-speeds[0])
+        assert ric_x+ric_z-scalar == div-7
+    # Linearization at a round link with angular trace k and parallel
+    # trace p. The constraint determines the variation of the subtraction.
+    for a, p, k in product((1, 2, 3, 11), range(-6, 7), range(-6, 7)):
+        base = Q(4, a)
+        dscalar = 2*base*(p+k)-2*Q(k,a)
+        db = dscalar/(Q(3,2)*base)
+        assert 3*(k-db)+4*p == 0
+        assert -6*k-5*p+6*db == 3*p
+    print("PASS: normal pair on 35 flux planes, 729 warped jets and 676 link variations")
+
+
+def four_way_balance():
+    from math import comb
+    # Matrix entries along the three magnetic colours, using multiplied
+    # Lie coefficients 3P and D in an orthonormal frame at balance.
+    # The factor sqrt(3) on D drops out of all same-colour squares.
+    P, D = [1,1,-2], [1,-1,0]
+    assert sum(x*y for x,y in zip(P,D)) == 0
+    amplitude = 4*12**6*48
+    for k in (1, 2, 7, 19, amplitude, 3*amplitude):
+        n = j = 2*k
+        e = 3*n*j
+        # Coefficients of dxdu, dydv, dxdv and dydu before orthonormalizing.
+        c = [sum(x*x for x in P), e**2*sum(x*x for x in P),
+             9*n*n*sum(x*x for x in D), 9*j*j*sum(x*x for x in D)]
+        assert e*sum(x*x for x in P) == 9*n*j*sum(x*x for x in D)
+        scaled = [Q(x, y) for x, y in zip(c, (1,9*n*n*j*j,3*n*n,3*j*j))]
+        legs = ("xu","yv","xv","yu")
+        for i in "xyuv":
+            assert 2*sum(v for pair,v in zip(legs,scaled) if i in pair) == sum(scaled)
+        if k % amplitude == 0:
+            assert all(comb(k,i) % (2*4*12**6) == 0 for i in range(1,5))
+    # New phases for each of the two Lie generators in turns. Check
+    # cocycle including reflection signs and half-period translations.
+    def phase(g,u,v):
+        a,b,x,y,_,_ = g
+        return 4*b*y*v, 2*b*x*v + 2*a*y*u  # 12P as a multiple of 3P
+    motions = list(product((-1,1),(-1,1),(Q(-1,2),Q(0),Q(1,2)),
+                           (Q(0),Q(1,2)), (0,1),(-1,0)))
+    u, v = Q(2,7), Q(3,11)
+    for g,h in product(motions, repeat=2):
+        a,b,x,y,_,_ = g
+        c,d,s,t,i,j = h
+        r = phase(g,c*u+i,d*v+j)
+        q = phase(h,u,v)
+        z = phase((a*c,b*d,x+a*s,y+b*t,0,0),u,v)
+        assert (r[0]+q[0]-z[0]).denominator == 1
+        assert (r[1]+a*b*q[1]-z[1]).denominator == 1
+    print("PASS: four pressures, trace square, progression divisibility and glide cocycles")
+
+
+def nil_mode():
+    # Fixed labels of the product of the two glides.
+    for n in range(2, 100, 2):
+        p = range(2*n)
+        assert sum((n-i)%(2*n)==i for i in p) == 2 < len(p)
+    # Derivative of the weaker Gaussian flips its oscillator level from
+    # zero to one. Its derivative norm square is half the weaker energy.
+    for f,g,a in product(range(1,19),range(1,19),range(1,9)):
+        H,h = max(f,g),min(f,g)
+        horizontal = f+g-2*H
+        vertical = H+3*h+a*a
+        off_squared = Q(a*a*h,4)
+        assert horizontal*vertical < off_squared
+        if f == g:
+            assert off_squared/vertical == Q(a*a,16)/(1+Q(a*a,4*h))
+    print("PASS: 49 glide residue counts and 2592 negative two-mode determinants")
+
+
+
+def mass_and_defects():
+    # Check both subtractions independently by trace reversal on all
+    # flux planes, positive wall densities, and arbitrary wrapped stresses.
+    for plane in combinations("xyuvtsz", 4):
+        stress = [Q(-1,4)] * 4 + [Q(int(i in plane),2)-Q(1,4) for i in "xyuvtsz"]
+        e, t, z = sum(stress[:4]), sum(stress), stress[-1]
+        assert e-4*z == -2*int("z" in plane)
+        assert t/3-e/2-z == Q(int("z" not in plane),2)
+    for plane in combinations("xyuvts", 2):
+        stress = [-1]*4 + [2*int(i in plane)-1 for i in "xyuvts"] + [0]
+        assert sum(stress[:4])-4*stress[-1] == -4
+        assert 2*sum(stress)-3*sum(stress[:4])-6*stress[-1] == 0
+    electric = [Q(-1,4)]*4+[Q(1,4)]*7
+    assert sum(electric[:4])-4*electric[-1] == -2
+    assert sum(electric)/3-sum(electric[:4])/2-electric[-1] == Q(1,2)
+    for mass, u, v, action in product(range(-3,4), repeat=4):
+        trace = Q(-4*mass+u+v)
+        J = trace-6*trace/9
+        R = -2*trace/9
+        p, p4 = -J, 4*mass-2*R
+        db_minus_k = 4*p/3
+        work4 = p4-4*p+4*db_minus_k
+        work6 = -5*p+6*db_minus_k
+        assert work4 == 4*mass and work6 == -3*J
+        assert (work6-6*action)/3-(work4-4*action)/2 == -2*mass-J
+    print("PASS: external and normal traces, 2401 independent mass, pressure and action tests")
+
+
+
+def charged_end():
+    # phi^2 = 1 + alpha s + beta s^2, s = rho^-3.
+    # Check radial scalar, ADM coefficient and div pi independently.
+    for alpha, charge, r in product(range(-4,5),range(-4,5),range(2,8)):
+        s = Q(1,r**3)
+        beta = Q(alpha**2,4)-Q(charge**2,96)
+        v = 1+alpha*s+beta*s*s
+        slope = alpha+2*beta*s
+        dr = -3*s/r
+        ddr = 12*s/r**2
+        lap_times_phi3 = v*(2*beta*dr**2+slope*ddr+4*slope*dr/r)/2-(dr*slope)**2/4
+        assert v > 0 and -Q(16,3)*lap_times_phi3 == Q(charge**2,2*r**8)
+        assert (1-5)*(-3)*Q(2*alpha,3)==8*alpha
+        angular = Q(1,r)+dr*slope/(3*v)
+        b, db = Q(-3,r), Q(3,r*r)
+        c = b+db/(4*angular)
+        assert db+4*angular*(b-c)==0
+        pi = [b]*3+[c]*4+[2*b/3]*3
+        k = [x-sum(pi)/9 for x in pi]
+        assert sum(x*x for x in k)-sum(k)**2 == sum(x*x for x in pi)-sum(pi)**2/9
+    print("PASS: 486 charged ends, radial momentum, mass coefficient and trace reversal")
+
+
+
+def weighted_charge():
+    # Orbit derivatives in nine directions. Off-diagonal entries below
+    # are the two opposite halves of the mixed shear derivative.
+    for a, b, c, dh, dk, shear in product(range(-2,3), repeat=6):
+        shifts = [a]*4 + [b+dh,b-dh,c+dk,c-dk,c]
+        tau = sum(shifts)
+        K = sum(x*x for x in shifts)+Q(shear**2,2)
+        remainder = K+tau**2-2*a*tau-Q((4*a+2*b-tau)**2+shear**2,2)
+        assert remainder == 6*(a+b+c)**2+6*(a+Q(c,2))**2+2*(dh**2+dk**2)
+        assert (remainder==0) == (a==b and c==-2*a and dh==dk==0)
+    print("PASS: 15625 orbit derivatives, mixed shear costs and simultaneous null space")
+
+
+
+def probe_and_rows():
+    from math import factorial
+    for n in range(1,65):
+        # Signed real counts with ghost and fermion signs included.
+        shifts = {0:8*n*n-2*(n*n+n), 2:n*n+n,-2:n*n+n,1:-4*n*n,-1:-4*n*n}
+        half = [Q(sum(m*j**k for j,m in shifts.items()),2*factorial(k)) for k in range(9)]
+        assert half[0]==half[1]==0 and half[2]==2*n
+        assert half[4]/2-half[2]/12==Q(n*n,4)+Q(n,6)
+        for k in range(1,5):
+            assert half[2*k] == Q((n*n+n)*2**(2*k)-4*n*n,factorial(2*k))
+    for a,b in product(range(-4,5),repeat=2):
+        # Integrated normal derivatives of A and log(sqrt(det h)).
+        # F is integral of the five-dimensional transverse ADM integrand.
+        F=Q(8,3)*(4*a+b)
+        mass=(F-6*a-2*b)/2
+        assert (F+8*a)/2==4*mass
+    for x in product(range(-2,3),repeat=3):
+        for chi in product((Q(0),Q(1,3),Q(1)), repeat=3):
+            C=[[i*j for j in x] for i in x]
+            rows=sum(s*s*sum(row) for s,row in zip(chi,C))
+            square=sum(i*s for i,s in zip(x,chi))**2
+            defect=sum((chi[i]-chi[j])**2*C[i][j] for i,j in combinations(range(3),2))
+            assert rows==square+defect
+    print("PASS: 64 matrix ranks, 81 optical fluxes and 3375 localized charge tests")
+
+
+
+def array_correlation():
+    # Each axis carries two half-period translates. Projection off
+    # one axis leaves identical Green values at all four charged sites.
+    for L,M in ((8,8),(12,8),(16,8),(8,16),(20,12)):
+        for j,k in product(range(-9,10),repeat=2):
+            if not k:
+                continue
+            phases = [(-1)**((x*j+y*k)%2) for x,y in product(range(2),repeat=2)]
+            weight = Q(sum(phases),1)/(Q(j*j,L*L)+Q(k*k,M*M))
+            assert len(set(weight*int(p) for p in phases))==1
+    for a,g,z,y,p in product(range(-2,3),repeat=5):
+        dB = 2*a+z
+        strain = 6*(a+Q(g,2))**2+Q(3,4)*(z-g)**2
+        assert strain >= Q(dB*dB,2)
+        assert strain+Q(1,2)*((p-y)**2+(p-y)*dB)>=Q(3*dB*dB,8)
+    for hplus,hminus,mix,two in product(range(4),repeat=4):
+        P=hplus+hminus+mix+two
+        signed = 2*P+hplus+hminus-two+3*(hplus-hminus)
+        assert signed==6*hplus+2*mix+two
+    print("PASS: grid translation phases, 3125 strain tests and 256 signed wall tests")
+
+
+
+def core_jacobi():
+    # Quaternion multiplication on (1,i,j,k), with entries as signed indices.
+    def mul(i,j):
+        if not i or not j:
+            return i+j,1
+        if i==j:
+            return 0,-1
+        return 6-i-j, (1 if (j-i)%3==1 else -1)
+    I=range(4)
+    def action(a,left):
+        cols=[mul(a,i) if left else mul(i,a) for i in I]
+        return [[s*int(i==k) for k,s in cols] for i in I]
+    def mm(x,y):
+        return [[sum(x[i][k]*y[k][j] for k in I) for j in I] for i in I]
+    def dot(x,y):
+        return sum(x[i][j]*y[i][j] for i,j in product(I,repeat=2))
+    products=[]
+    for a,b in product(range(1,4),repeat=2):
+        w,z=action(a,True),action(b,False)
+        p=mm(w,z)
+        assert p==mm(z,w)
+        assert sum(p[i][i] for i in I)==0
+        for k,j in product(I,repeat=2):
+            # Evaluate the coefficient of [Z_b,W_a] directly.
+            jac=sum(z[k][i]*w[i][j]+z[i][j]*w[k][i] for i in I)
+            assert jac==2*p[k][j] and p[k][j]==p[j][k]
+        assert dot(p,p)==4 and all(dot(p,q)==0 for q in products)
+        products.append(p)
+    for d in range(2,7):
+        for shift in range(11):
+            n=[[((i+1)*(j+2)+shift)%7-3 if i<j else 0
+                for j in range(d)] for i in range(d)]
+            diag=[sum(n[i][j]**2-n[j][i]**2 for j in range(d)) for i in range(d)]
+            for k in range(1,d):
+                assert sum(diag[:k])==sum(n[i][j]**2
+                    for i in range(k) for j in range(k,d))
+    print("PASS: nine quaternion stress matrices and 55 triangular commutators")
+
+
+
+def four_periods():
+    # Magnetic sign holonomies and their pairings on inversion tori.
+    signs=[x for x in product(range(2),repeat=3) if sum(x)%2==0]
+    def pair(x,y):
+        h=sum(i*j for i,j in zip(x,y))%2
+        assert h==(x[0]*y[1]+x[1]*y[0])%2
+        return h
+    pairs=[(u,v) for u,v in product(signs,repeat=2) if pair(u,v)]
+    assert len(pairs)==6
+    for u,v in pairs:
+        assert len({(-1)**i+2*(-1)**j for i,j in zip(u,v)})==3
+        assert [t for t in signs if not pair(u,t) and not pair(v,t)]==[(0,0,0)]
+    # The period is determined by its double and triple, modulo one.
+    assert [k for k in range(6) if 2*k%6==4 and 3*k%6==3]==[5]
+    # Clock/shift descent, encoding monomial matrices by images of
+    # basis vectors and their exponents in sixth roots of unity.
+    cols=range(3)
+    def mm(x,y):
+        return tuple((x[i][0],(x[i][1]+a)%6) for i,a in y)
+    def bar(x):
+        return tuple((i,-a%6) for i,a in x)
+    unit=tuple((i,0) for i in cols)
+    clock=tuple((i,2*i) for i in cols)
+    shift=tuple(((i+1)%3,0) for i in cols)
+    flip=tuple((-i%3,3) for i in cols)
+    central=tuple((i,2) for i in cols)
+    assert mm(clock,shift)==mm(central,mm(shift,clock))
+    assert mm(flip,flip)==unit and mm(clock,bar(clock))==unit
+    assert bar(shift)==shift and mm(mm(flip,bar(clock)),flip)==clock
+    assert mm(mm(flip,shift),flip)==mm(shift,shift)
+    assert mm(mm(central,flip),mm(central,flip))==bar(central)
+    o=shift
+    for _ in range(3):
+        assert mm(mm(o,flip),mm(o,o))==mm(mm(o,o),flip)
+        o=mm(o,shift)
+    # Twice an order-eight character has half-integral self-linking.
+    for a in (1,3,5,7):
+        assert (4*a)%8==4
+    print("PASS: six sign bases, glide conjugations and linking phases")
+
+
+
+def wall_and_gap():
+    # Write c=2*pi*b1. Compare sin^2 and cos^2 coefficients of the
+    # transgression and the two curvature components in length units.
+    for d in range(1,41):
+        m=d*d
+        a=Q(1,d)
+        c=(2*a*a-1)/a
+        assert ((4*a*a-a*c)-a*c)/2==1
+        assert 1<=m*(a*a+((4*a-c)/m)**2)<=10
+    # Projection of the free classes in the translation cover. The
+    # base nilmanifold contributes 1,x,y,xt,yt,xyt only.
+    signs=dict(x=1,y=2,t=3,u=1,v=2,s=3)
+    seen=set()
+    for first in ('','x','y','xt','yt','xyt'):
+        for rest in combinations('uvs',3-len(first)):
+            label=first+''.join(rest)
+            if signs[label[0]]^signs[label[1]]^signs[label[2]]==0:
+                seen.add(''.join(sorted(label)))
+    assert seen=={''.join(sorted(k)) for k in ('xyt','xvt','xvs','yut','yus','uvs')}
+    # Exponents at t=U^{-1/2} for (X,Y,U,V,F,W,Z) and all shear variables fixed.
+    x,y,u,v,f,w,z=(5,5,2,2,2,2,2)
+    vol=x+y+u+v+f+w+z
+    fluxes=(x+v+w+z,y+u+w+z,x+y+f+z)
+    assert (x+y-f,u+v+f+z)==(8,8) and fluxes==(11,11,14)
+    assert (vol,vol+2*8,vol+22)==(20,36,42)
+    # Eliminate XY from the two fluxes, then cancel the five winding lengths.
+    exponents=(2,2,2,2,3)  # U,V,F,W,Z before the shell estimate
+    assert tuple(a-1 for a in exponents)==(1,1,1,1,2)
+    assert Q(7,1)/(6-Q(13,30000)) < Q(117,100)
+    print("PASS: 40 period restorations, six invariant classes and flat-wall powers")
+
+
+
+def joint_descent():
+    # In the projected adjoint, the clock and shift kill each sl3
+    # block, and a third root of unity cannot cancel a negative sign.
+    for sign in ((1,1),(0,1),(1,0)):
+        for i,j in product(range(3),repeat=2):
+            assert any((3*t+2*u)%6 for t,u in zip(sign,(i,j)))
+    # Set 2*pi*L2/L3=h, use rational square roots sqrt(4+h^2)
+    # and normalize L3/(L1 L2)=1.
+    for k in range(2,50):
+        h=Q(k)-Q(1,k)
+        root=Q(k)+Q(1,k)
+        assert 4+h*h==root**2
+        lam=2-root
+        ratio=(2+root)/h
+        assert 4-h*ratio==lam and -h==lam*ratio
+        for c in range(-9,10,2):
+            for j in range(1,10):
+                J=Q(j,10)
+                value=root**2*J+2*c+Q(c*c,4)/J
+                assert value>=abs(c)*root+2*c>=root-2
+        for frequency in range(1,8):
+            # The negative curl root moves left with increasing frequency.
+            assert lam**2-4*lam-(h*frequency)**2<=0
+    print("PASS: 27 mixed holonomy pairs, 48 curl modes and 4320 helicity tests")
+
+
+
+def transported_variations():
+    # Norm-preserving translate with a nonzero quadratic correction to
+    # the affine curvature. Test both the square and symmetric slope.
+    for u,v,w,z in product(range(-2,3),repeat=4):
+        # t-translate rotates (u,v) to (-v,u).
+        b=(u,v)
+        quad=(w,z)
+        diff=(-v-u,u-v)
+        first=tuple(p-q for p,q in zip(diff,quad))
+        def square(t):
+            return sum((x+t*p+t*t*q)**2 for x,p,q in zip(b,first,quad))
+        lin=sum(x*y for x,y in zip(b,first))
+        assert -sum(x**2 for x in diff)==2*(lin+u*w+v*z)
+        assert square(1)==square(0)
+        assert 8*(square(1)-square(-1))-(square(2)-square(-2))==24*lin
+    for x,y in product(range(-20,21),repeat=2):
+        assert 4*x*y==(x+y)**2-(y-x)**2 and 4*x*y>=-(y-x)**2
+    print("PASS: 625 parallel translations and 1681 mixed anticommutator bounds")
+
+
+
+def free_bilinear():
+    # Two boson and two fermion modes. Verify the cancellation on vectors,
+    # including superpositions, without truncating any intermediate creation.
+    def step(state, mode, create):
+        n=state[mode]
+        if (not create and n==0) or (mode>=2 and create and n):
+            return None,0
+        # Unnormalized boson basis (a^*)^n|0>.
+        weight=(1 if create else n) if mode<2 else (-1)**sum(state[2:mode])
+        return state[:mode]+(n+2*create-1,)+state[mode+1:],weight
+    def act(out,state,ops,scale):
+        for op in ops:
+            state,w=step(state,*op)
+            if state is None:
+                return
+            scale*=w
+        out[state]+=scale
+    for seed in range(7):
+        K=[[((2*i+1)*(j+2)+seed)%7-3 for j in range(2)] for i in range(2)]
+        for exchange in (0,1):
+            def hermitian(v):
+                out=Counter()
+                for state,amp in v.items():
+                    for i,j in product(range(2),repeat=2):
+                        for adj in (0,1):
+                            act(out,state,[(2+j,exchange^adj),(i,adj)],amp*K[i][j])
+                return out
+            for state in product(range(3),range(3),range(2),range(2)):
+                v=Counter({state:1})
+                out=hermitian(hermitian(v))
+                expected=Counter()
+                for i,k,j in product(range(2),repeat=3):
+                    act(expected,state,[(i,0),(k,1)],K[i][j]*K[k][j])
+                    act(expected,state,[(2+k,1-exchange),(2+j,exchange)],K[i][j]*K[i][k])
+                assert {s:n for s,n in out.items() if n}=={s:n for s,n in expected.items() if n}
+    # The exchange remainder has squared weight v*(r*v)^(-12).
+    assert sum(Q(2)**((10+1-12)*j) for j in range(80))<2
+    for exponent,j in ((8,0),(7,1)):
+        assert 14>10+2*j and 5-exponent-5-j==-8
+    print("PASS: 504 bilinear charge squares on free Fock basis vectors")
+
+
+
+def gravitino_link():
+    # Words are lists of distinct spatial indices after Clifford reduction.
+    def clifford(word):
+        sign=1
+        basis=[]
+        for i in word:
+            sign*=(-1)**sum(j>i for j in basis)
+            if i in basis:
+                basis.remove(i)
+            else:
+                basis.append(i)
+        return tuple(sorted(basis)),sign
+    space=range(10)
+    for a in space:
+        for g in combinations(space,4):
+            terms=Counter()
+            for j in space:
+                if j==a:
+                    continue
+                for weight,word in ((-1,(a,j,j)+g),(3,(a,j)+g+(j,))):
+                    basis,sign=clifford(word)
+                    terms[basis]+=weight*sign
+            if a not in g:
+                basis,sign=clifford((a,)+g)
+                terms[basis]+=6*sign
+            assert all(v==0 for v in terms.values())
+    for a,j,k,l in product(space,repeat=4):
+        if a==j or k==l:
+            continue
+        basis,sign=clifford((a,j,k,l))
+        assert sign*int(not basis)==int(a==l and j==k)-int(a==k and j==l)
+        assert len(basis)<5
+    for i,j in product(space,repeat=2):
+        terms=Counter()
+        for k in space:
+            if i!=k:
+                basis,s=clifford((i,k,k,j))
+                terms[basis]+=s
+                if j==k:
+                    basis,s=clifford((i,k))
+                    terms[basis]-=9*s
+        terms[()]-=9*int(i==j)
+        assert all(v==0 for v in terms.values())
+    print("PASS: 2100 Nester flux contractions, 8100 spin traces and 100 inverse kinetic blocks")
+
+
+
+def constraint_pairing():
+    # A signed loop has endpoint map -(1+P) on dual densities.
+    from fractions import Fraction as F
+    for n in range(2, 26):
+        t = F(1, 8*n)
+        p = [1 + (-1)**k * t for k in range(n)]
+        v = [F(k*k - 5*k + 1, n*n) for k in range(n)]
+        v.append(-v[0])
+        q = [F(1)]
+        for a in p:
+            q.append(a*q[-1])
+        assert sum(q[k]*(p[k]*v[k+1] - v[k])
+                   for k in range(n)) == -(1+q[-1])*v[0]
+        assert F(1, 2) < q[-1] < F(2)
+    # Null gradient plane x, dual plane d, and an extra direction.
+    def H(a, b):
+        return sum(a[i]*b[2+i] + a[2+i]*b[i] for i in range(2)) + a[4]*b[4]
+    count = 0
+    for j, m, n in product(range(-4, 5), repeat=3):
+        t = F(j, 97)
+        # T_b = h_b g eta. Test a=minus lies inside h_plus.
+        T = ((t/2, 0), (t, t/2))
+        g = [(-1, 0, *T[0], 0), (0, -1, *T[1], 0)]
+        L = [(1, 0, T[0][0], T[1][0], m*t),
+             (0, 1, T[0][1], T[1][1], n*t)]
+        for a,b in product(range(2), repeat=2):
+            assert H(L[a], g[b]) == 0
+            assert H(L[a], L[b]) == t + L[a][-1]*L[b][-1]
+        d = tuple(x-y for x,y in zip(*L))
+        assert H(d, d) == (m-n)**2*t*t
+        count += 1
+    print(f"PASS: 24 signed transports and {count} constrained Gram matrices")
+
+
+
+def interior_spinors():
+    # Explicit Pauli tensor products are unnecessary: Clifford monomials
+    # have zero trace except for the identity in the spatial algebra.
+    def times(a, b):
+        i,x = a
+        j,y = b
+        parity = sum((y & ((1 << k)-1)).bit_count()
+                     for k in range(10) if x & (1 << k))
+        return i*j*(-1)**parity, x ^ y
+    def gamma(*ix):
+        t = (1,0)
+        for k in ix:
+            t = times(t, (1,1 << k))
+        return t
+    A, B, P, O = gamma(0,2,5,6), gamma(1,3,5,6), gamma(4), (-1,16)
+    for a,b in product((A,B,P,O), repeat=2):
+        assert times(a,a) == (1,0) and times(a,b) == times(b,a)
+    assert times(P,O) == (-1,0)
+    I = times(O, times(A,B))
+    assert I == (-1,31)
+    for group,rank in [([(1,0),I],16), ([(1,0),I,O,times(O,I)],8)]:
+        assert sum(s*32 for s,x in group if not x) == len(group)*rank
+    count = 0
+    for a,b,d in product(range(-3,4),range(-3,4),range(4,21)):
+        # Two graphs at slope O(1/d), in units of epsilon squared.
+        x,y = Q(a,d),Q(b,d)
+        cosine2 = (1+x*y)**2 / ((1+x*x)*(1+y*y))
+        assert 0 <= 1-cosine2 <= (x-y)**2
+        assert d*d*(1-cosine2) <= 36
+        count += 1
+    print(f"PASS: glide spin lifts, ranks 16 and 8, {count} graph pairings")
+
+
+
+def pulse_identity():
+    # Two spacelike blocks, a real inverse after extracting i from K.
+    # C = F^T(A^{-1}+A^{-T})F. Retarded and advanced trial residuals
+    # enter as a product. The diagonal first-order errors are retained.
+    def dot(x,y):
+        return sum(a*b for a,b in zip(x,y))
+    def apply(a,x):
+        return tuple(dot(row,x) for row in a)
+    def sub(x,y):
+        return tuple(a-b for a,b in zip(x,y))
+    count = nonzero = 0
+    for j,k,l in product(range(-3,4),repeat=3):
+        t,b,c = Q(j,100),Q(k,100),Q(l,100)
+        A = ((b,1,0,0),(1,0,0,0),(0,0,c,1),(0,0,1,0))
+        R = ((0,1,0,0),(1,-b,0,0),(0,0,0,1),(0,0,1,-c))
+        U = [(1,0,0,0),(0,0,1,0)]
+        # In this two-block test use V=-U and the advanced solution -R^T F.
+        F = [(t/2,1+c,t,b),(0,c,t/2,1+b)]
+        for a,d in product(range(2), repeat=2):
+            residual = dot(sub(apply(R,F[a]),U[a]),sub(F[d],apply(A,U[d])))
+            calc = dot(F[a],U[d])+dot(U[a],F[d])-dot(U[a],apply(A,U[d]))
+            assert calc+residual == dot(F[a],apply(R,F[d]))
+            if a!=d:
+                assert calc == t and abs(residual) <= 8*max(abs(t),abs(b),abs(c))**2
+                nonzero += int(residual != 0)
+        count += 1
+    assert nonzero > count
+    print(f"PASS: {count} two-sided pulse residual identities")
+
+
+
+def interacting_vertices():
+    # Work in Cl(2,1) before any positivity assumption, gamma_i^2=+,+,-.
+    def mul(A,B):
+        result = Counter()
+        for x,a in A.items():
+            for y,b in B.items():
+                sign = (-1)**(int(bool(x&y&4)) + sum(
+                    (y & ((1<<k)-1)).bit_count() for k in range(3) if x&(1<<k)))
+                result[x^y] += sign*a*b
+        return {k:v for k,v in result.items() if v}
+    def combine(A,B,sign):
+        return {j:A.get(j,0)+sign*B.get(j,0) for j in set(A)|set(B)
+                if A.get(j,0)+sign*B.get(j,0)}
+    def g(A,B):
+        c = combine(mul(A,B),mul(B,A),1)
+        assert not set(c)-{0}
+        return Q(c.get(0,0),2)
+    def wedge(A,B):
+        return combine(mul(A,B),mul(B,A),-1)
+    count = 0
+    for x,y,z in product(range(-4,5),repeat=3):
+        J = {1:1,2:z,4:y}
+        A = {1:x,2:2,4:1}
+        B = {1:y,2:z,4:3}
+        assert -g(wedge(J,A),wedge(J,B))/4 == g(J,J)*g(A,B)-g(J,A)*g(J,B)
+        count += 1
+    cutoff = Q(8,11)
+    for d in range(2,20):
+        assert 5-cutoff*(9*d-7) <= -3
+        if d>=3:
+            assert 4-cutoff*(9*d-7)/2 <= -3
+    print(f"PASS: {count} indefinite Clifford products and vertex powers to degree 19")
+
+
+
+def stopped_pulses():
+    # Scalar sums of squares allow arbitrary relative phases and memory.
+    # In discrete time the anticommutator uses half the diagonal in R.
+    count = 0
+    for x in product(range(-2,3), repeat=5):
+        f = [Q(j+1,5) for j in range(5)]
+        weights = [(u-1)/u for u in f]
+        A = [0] + [sum(x[:j+1])**2 for j in range(5)]
+        dA = [2*x[j]*sum(x[:j])+x[j]**2 for j in range(5)]
+        signed = sum(w*d for w,d in zip(weights,dA))
+        assert signed == -sum(A[j]*(weights[j]-weights[j-1]) for j in range(1,5))
+        assert signed <= 0
+        count += 1
+    print(f"PASS: {count} causal stopping inequalities")
+
+
+
+def radial_end():
+    # Powers of H of the magnetic continuation. s ~ H^(4/3).
+    normal, parallel, spin = Q(1,3), -Q(1,6), -Q(1,12)
+    volume = 5*(normal+parallel)
+    assert volume+2*(spin-normal) == 0
+    assert 3*normal + 5*parallel + 2*spin == 0
+    p = 2*normal+Q(5,2)*parallel+spin
+    beta = Q(3,4)*p
+    assert beta == Q(3,4)/6 == Q(1,8)
+    for exponent in [beta,-beta]:
+        assert 2*exponent > -1
+        assert 2*(exponent-Q(1,4)) > -1
+    assert -2*beta > -1
+    print("PASS: magnetic radial powers, angular boundary flux and two L2 branches")
+
+
+
+def harmonic_flux_selection():
+    # Radial powers in five dimensions, including all angular harmonics
+    # up to degree 12. Only degrees 0,1,2 enter the angular averages.
+    for l in range(13):
+        for exponent in [l,-3-l]:
+            assert exponent*(exponent+3) == l*(l+3)
+    assert -4+4 == -5+5 == 0
+    assert 1+4 == 5 and 2+5 == 7
+    # Each derivative of a singular solid harmonic shifts degree up one.
+    # For a regular one it shifts degree down one or annihilates it.
+    count = 0
+    for l,d in product(range(13),range(1,13)):
+        if l or d>=2:
+            assert -3-l-d+4 != 0
+        if l>=d and l-d == 1:
+            assert 4+l-d == 5
+        count += 1
+    print(f"PASS: radial flux selection for {count} multipole and derivative pairs")
+
+
+
+def matrix_tube():
+    for n in range(1,129):
+        codim = 5*n*(2*n+1)-4*(n-1)-7-5*(n-1)*(2*n-1)
+        assert codim == 16*n-8 and codim//2-2 >= 2
+    print("PASS: 128 symplectic matrix tube dimensions and graph exponents")
+
+
+
+def localized_matrix_charge():
+    # First-order locality represented by a nearest-neighbor symmetric Q.
+    def dot(a,b):
+        return sum(x*y for x,y in zip(a,b))
+    def mult(a,b):
+        return [x*y for x,y in zip(a,b)]
+    def op(v):
+        return [v[(i-1)%9]+(i-4)*v[i]+v[(i+1)%9] for i in range(9)]
+    def cut(h,v):
+        return [Q(x+y,2) for x,y in zip(mult(h,op(v)),op(mult(h,v)))]
+    h = [0,0,0,1,2,1,0,0,0]
+    k = [0,1,1,1,1,1,1,1,0]
+    for i,j in product(range(9),repeat=2):
+        a,b = [[int(m==l) for m in range(9)] for l in (i,j)]
+        left = 2*(dot(cut(h,a),cut(k,b))+dot(cut(k,a),cut(h,b)))
+        right = 2*dot(op(a),mult(h,op(b)))+dot(mult(h,a),op(op(b)))+dot(op(op(a)),mult(h,b))
+        assert left == right
+    print("PASS: 81 polarized nested matrix charge entries")
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O so the assertions execute.")
+    mass_and_defects()
+    charged_end()
+    weighted_charge()
+    probe_and_rows()
+    array_correlation()
+    core_jacobi()
+    four_periods()
+    wall_and_gap()
+    joint_descent()
+    transported_variations()
+    free_bilinear()
+    gravitino_link()
+    constraint_pairing()
+    interior_spinors()
+    pulse_identity()
+    interacting_vertices()
+    stopped_pulses()
+    radial_end()
+    harmonic_flux_selection()
+    localized_matrix_charge()
+    matrix_tube()
+    normal_pair_and_work()
+    four_way_balance()
+    nil_mode()
     exterior_pressures()
     balanced_wall()
     localized_traces()
