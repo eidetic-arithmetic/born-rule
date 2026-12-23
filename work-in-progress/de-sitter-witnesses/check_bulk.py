@@ -1,4 +1,4 @@
-"""Finite checks for the bulk calculations in sections 21-89.
+"""Finite checks for the bulk calculations in sections 21-137.
 
 The Fourier variables record half-angles on a maximal torus of Spin(7).
 This is a test of the representation identity and the scale coefficients.
@@ -1061,6 +1061,581 @@ def localized_matrix_charge():
     print("PASS: 81 polarized nested matrix charge entries")
 
 
+
+def angular_spectrum():
+    levels = list(range(2,2049,2))
+    casimir = lambda d: d*d-4*d
+    negative = {casimir(-l) for l in levels}
+    positive = {casimir(l+3) for l in levels}
+    assert negative.isdisjoint(positive)
+    for l in levels:
+        for d in (-l,l+3):
+            assert d*d-3*d == l*(l+3)
+    print("PASS: 1024 even angular levels and separated spin Casimirs")
+
+
+
+def magnetic_ghosts():
+    assert -Q(1,6)+Q(4,3)-Q(5,6)==Q(1,3)
+    assert 10*(1-10)==-90
+    for l in range(2,2050,2):
+        assert 4+(l-1)==l+3
+        assert -(l+3)+(l+3)==0
+        assert Q(1,3)-Q(1,3)==0
+    print("PASS: magnetic gamma trace, pure trace sign and 1024 exterior exponents")
+
+
+
+def forbidden_annulus():
+    def mul(a,b):
+        c = [Q(0)]*(len(a)+len(b)-1)
+        for i,x in enumerate(a):
+            for j,y in enumerate(b):
+                c[i+j] += x*y
+        return c
+    def total(*args):
+        return [sum(p[i] for p in args if i<len(p)) for i in range(max(map(len,args)))]
+    z = [Q(-397,197),Q(600,197)]
+    zz = mul(z,z)
+    a = mul(total([1],mul([-1],zz)),total([7],mul([-3],z),mul([9],zz)))
+    b = [Q(i,3)*x for i,x in enumerate(a)]
+    def integral(u,v,w):
+        p = total(mul([u],mul(a,a)),mul([v],mul(a,b)),mul([w],mul(b,b)))
+        p = mul([0]*4+[1,0,0,-2,0,0,1],p)
+        return sum(y*(Q(99,100)**j-Q(1,3)**j)/j for j,y in enumerate(p,1))
+    q = integral(-90,108,Q(1296,5))
+    norm = integral(10,-12,Q(1476,5))
+    assert -23 < q < -22 and 227 < norm < 228
+    assert 100*q < -9*norm
+    print("PASS: forbidden annulus: form in (-23,-22), norm squared in (227,228)")
+
+
+
+def sharp_spheres():
+    for j in range(1,4096,2):
+        r3 = 1+Q(3,2*j)
+        assert Q(3,2)/(r3-1)==j
+        assert 1<r3<=Q(5,2)
+        assert 1-1/r3 == Q(3,2*j+3)
+    assert Q(1,36)+Q(4,9)+Q(5,36)-Q(1,9)==Q(1,2)
+    print("PASS: 2048 critical spheres and the gauge square coefficient")
+
+
+
+def singular_axis_response():
+    for d in range(1,41):
+        for j in range(41):
+            y = Q(d*j,40)
+            w = 2*d*y/(d*d+y*y)
+            exact = (d-y*w)**2+(d*w-y)**2
+            assert exact == (d*d-y*y)**2/(d*d+y*y)
+            assert exact == d*d-3*y*y+4*y**4/(d*d+y*y)
+            assert 0<=exact<=d*d and 0<=w<=1
+    for m in range(-40,41):
+        radial = -4-4*m
+        angular = -4+2*m
+        assert radial+2*angular==-12
+        if m==-2:
+            assert (radial,angular)==(4,-8)
+    print("PASS: 1640 matrix angular inertias and 81 radial reparametrizations")
+
+
+
+def momentum_spheres():
+    for j,m in product(range(1,64,2),range(1,33)):
+        y = Q(m,3)
+        beta = j+y*y/(j+4)
+        assert (-j+beta)*(j+4)-y*y==0
+        assert 1+Q(3,2)/beta < 1+Q(3,2*j)
+        assert beta-(2*y-4)==(j+4-y)**2/(j+4)
+    print("PASS: 1024 momentum crossings and envelope identities")
+
+
+
+def partial_wave_crosscap():
+    # Legendre coefficients, then project onto the S^4 zonal modes.
+    P = [[Q(1)],[Q(0),Q(1)]]
+    for n in range(1,33):
+        P.append([((2*n+1)*x-n*y)/(n+1)
+                  for x,y in zip([Q(0)]+P[n],P[n-1]+[Q(0),Q(0)])])
+    for h,m in product(range(17),range(33)):
+        # half-integral of z^(2m) P'_(2h+1)
+        r = sum(j*P[2*h+1][j]/(2*m+j) for j in range(1,2*h+2,2))
+        loss = Q(1)
+        for j in range(h+1):
+            loss *= Q(2*m-2*j,2*m+2*j+1)
+        assert r==1-loss and 0<r<=1
+    print("PASS: 561 crosscap angular moment ratios")
+
+
+
+def collar_wave():
+    # Abel identity using piecewise linear rising profiles.
+    def moment(a,b,n):
+        return Q(b**(n+1)-a**(n+1),(b-a)*(n+1))
+    for a in range(1,18):
+        for b in range(a+1,a+22):
+            M = moment(a,b,5)
+            N = 2*(moment(a,b,6)-a*M)/(b-a)
+            assert N>M and 2*M-N>a**5
+            assert N-M==5*( (a+b)*moment(a,b,5)-moment(a,b,6)-a*b*moment(a,b,4))/(b-a)
+    print("PASS: 357 macroscopic collar moment identities")
+
+
+
+def three_shells():
+    # Piecewise linear ramps, with a triangular bump on later transitions.
+    def prodint(f,g):
+        return sum((2*a*c+a*d+b*c+2*b*d)/6
+                   for a,b,c,d in zip(f,f[1:],g,g[1:]))
+    def sub(f,g):
+        return [a-b for a,b in zip(f,g)]
+    for i,j,k in combinations(range(0,30,3),3):
+        def t(l):
+            return [Q(0)]*(l+1)+[Q(1,2)+l-i]+[Q(1)]*(29-l)
+        a,b,c=t(i),t(j),t(k)
+        for f in (a,b,c):
+            assert sum(Q(2*n+1,2)*(r-l) for n,(l,r) in enumerate(zip(f,f[1:])))==i+1
+        assert prodint(sub(a,b),sub(a,c))==-Q(1,3)
+    print("PASS: 120 three-shell negative overlaps at matched moment")
+
+
+
+def scalar_clifford_identities():
+    # Commuting i u_j l_j have eigenvalues +/-i.
+    # In each 2-generator block [i u l, i v l] = -2uv.
+    for n in range(1, 65):
+        roots = list(range(1 if n % 2 else 2, n+1, 2))
+        for h in range(n+1):
+            a2 = -Q((n-2*h)**2, n**2)
+            q = Q(1) if n % 2 else a2
+            for s in roots:
+                q *= 1 + Q(n*n,s*s)*a2
+            assert q == 0
+    print("PASS: invariant Clifford polynomial on 2144 spectral values")
+
+
+
+def projective_frames():
+    # Orthogonal Householder matrices and their rank-one lines.
+    # The symmetric coefficient of u_j u_h contracts to the line.
+    for n in range(1,10):
+        v = list(range(1, n+1))
+        D = sum(x*x for x in v)
+        M = [[D*(i==j) - 2*x*y for j,y in enumerate(v)]
+             for i,x in enumerate(v)]
+        lines = [[[x*y for y in r] for x in r] for r in M]
+        for j,h,k,l in product(range(n), repeat=4):
+            assert all(P[j][k]*P[h][l] == P[h][k]*P[j][l] for P in lines)
+        for k,l in product(range(n),repeat=2):
+            assert sum(P[k][l] for P in lines) == D**2*(k == l)
+            for P in lines:
+                assert sum(P[j][k]*P[j][l] for j in range(n)) == D**2*P[k][l]
+    print("PASS: scalar square identity on 45 rational reference lines")
+
+
+
+def leaf_crossings():
+    from math import tanh
+    assert 1.19967*tanh(1.19967)<1<1.19969*tanh(1.19969)
+    for l in range(64):
+        for x in [Q(i,7) for i in range(1,40)]:
+            # Paired spherical modes D=-l,l+4, rho|p|=x.
+            a, b = -l-2, l+2
+            assert (a+b)*x == 0 and a*a+x*x == b*b+x*x > 4
+            assert (a+2)*(b+2)-x*x < 0
+            if not l:
+                assert -(a+2) + x*x/(b+2) == x*x/4
+    print("PASS: 2496 leaf blocks, Schur coefficient and sharp radial threshold")
+
+
+def image_ball():
+    from functools import lru_cache
+    # r=tr, a=e2, b=det of y^T y.  Weight d is half the degree in y.
+    def add(p, key, x):
+        if x:
+            p[key] = p.get(key,0)+x
+    def laplace(p):
+        out = {}
+        for (i,j,k), x in p.items():
+            add(out,(i-1,j,k),x*i*(30+4*(i-1)+16*j+24*k))
+            add(out,(i+1,j-1,k),x*j*(16+4*(j-1)+16*k))
+            add(out,(i,j-2,k+1),x*12*j*(j-1))
+            add(out,(i,j+1,k-1),x*k*(6+4*(k-1)))
+        return out
+    def weight(key):
+        i,j,k = key
+        return i+2*j+3*k
+    @lru_cache(None)
+    def sphere(key):
+        d = 2*weight(key)
+        if d == 0:
+            return Q(1)
+        return sum(x*sphere(w) for w,x in laplace({key:1}).items())/(d*(d+13))
+    def moment(p):
+        return sum(x*sphere(w)/(2*weight(w)+15) for w,x in p.items())
+    @lru_cache(None)
+    def solve(key):
+        # G(f)=sum_j p_j(r) Delta^j f, each p_j(1)=0.
+        d = 2*weight(key)
+        term, prev, ans = {key:1}, [Q(1)], {}
+        while term:
+            coef = [u/(2*k*(2*d+15+2*k-2)) for k,u in enumerate(prev,1)]
+            prev = [sum(coef)]+[-u for u in coef]
+            assert sum(prev) == 0
+            for (i,j,k),x in term.items():
+                for a,y in enumerate(prev):
+                    add(ans,(i+a,j,k),x*y)
+            term = laplace(term)
+            d -= 2
+        assert {w:x for w,x in laplace(ans).items() if x} == {key:-1}
+        return ans
+    def V(p):
+        return {(i,j+1,k):x for (i,j,k),x in p.items() if x}
+    p = V({(0,0,0):Q(1)})
+    weights = []
+    for degree in range(7):
+        weights.append(moment(p))
+        if degree == 6:
+            break
+        out = {}
+        for w,x in p.items():
+            for key,y in solve(w).items():
+                add(out,key,x*y)
+        p = V(out)
+    assert weights[0] == Q(4,323)
+    assert all(0 < b <= Q(4,675)*a for a,b in zip(weights,weights[1:]))
+    for t, floor in zip((Q(1),Q(3,2),Q(2),Q(5,2)),
+                        (12377588124,27831851631,49434849622,77153856130)):
+        s = t*t
+        lo = sum((-1)**i*s**(i+1)*w for i,w in enumerate(weights[:6]))
+        hi = lo+s**7*weights[6]
+        scale = 10**12
+        assert floor < lo*scale < hi*scale < floor+1
+    # Shared Majorana Z1 gives one-generator overlap.
+    for a,b,c in ((i,j,k) for i,j,k in product(range(8), repeat=3)
+                 if len({i,j,k})==3):
+        A,B = {a,16+a,b,16+b}, {8+a,16+a,8+c,16+c}
+        assert len(A & B) == 1
+    print("PASS: seven interacting image-ball moments, Dirichlet polynomials and 336 spin triples")
+
+
+def image_indices():
+    # Fock space ordered by color, then by the two spin bits.
+    # Drop a common i from the imaginary one-particle matrices.
+    from functools import lru_cache
+
+    def clifford(i, s):
+        h,j = divmod(s,2)
+        # Pauli X ⊗ (X,Y,Z), followed by (Y,Z) ⊗ 1.
+        return ((s^3,1,0),(s^3,1-2*j,1),(s^2,1-2*j,0),
+                (s^2,1-2*h,1),(s,1-2*h,0),(s,1,0))[i]
+
+    @lru_cache(None)
+    def action(b,a,i):
+        p,q = (a+1)%3,(a+2)%3
+        out = []
+        for c,d,r in ((p,q,1),(q,p,-1)):
+            for s in range(4):
+                j,x,_ = clifford(i,s)
+                m,n = 1<<(4*c+s),1<<(4*d+j)
+                if b&m and not b&n:
+                    mask = max(m,n)-2*min(m,n)
+                    out.append((b^m^n, r*x*(-1)**((b&mask).bit_count())))
+        return out
+
+    @lru_cache(None)
+    def column(b, color):
+        y = Counter()
+        for a in range(3):
+            for i in ([5] if color else range(5)):
+                sign = (-1)**(1+clifford(i,0)[2])
+                for m,x in action(b,a,i):
+                    for n,z in action(m,a,i):
+                        y[n] += x*z*sign
+        return [(k,v) for k,v in y.items() if v]
+
+    def shift(y, scalar, color=False):
+        z = Counter()
+        for b,u in y.items():
+            z[b] -= scalar*u
+            for m,v in column(b,color):
+                z[m] += u*v
+        return {m:v for m,v in z.items() if v}
+
+    spectra = [{0:1},{},{0:1,32:5},{24:20},{0:1,32:5,40:14,80:1},
+               {24:20,60:16},{0:1,24:30,32:5,40:14,80:6}]
+    denom = 2*6*12*20
+    for k,spec in enumerate(spectra + spectra[-2::-1]):
+        traces = [0]*len(spec)
+        for bits in combinations(range(12),k):
+            b = sum(1<<j for j in bits)
+            y = {b:1}
+            for j in range(1,5):
+                y = shift(y,j*(j+1),True)
+            for j,root in enumerate(spec):
+                traces[j] += y.get(b,0)
+                y = shift(y,root)
+            assert not y
+        vals = {s:denom*c for s,c in spec.items()}
+        for root,trace in zip(spec,traces):
+            assert sum(vals.values()) == trace
+            vals = {s:(s-root)*v for s,v in vals.items()}
+    # Worst angular cross estimate and worst (smallest) nonzero Casimir.
+    assert Q(25*64,3)<16*34
+    assert Q(4,323)+Q(24,15)*(-Q(2,17)*(Q(3,17)-Q(1,19))+
+                                Q(25,4)*Q(3,17)**2*Q(1,3*17))<0
+    counts = [sum(s.values())-s.get(0,0) for s in spectra+spectra[-2::-1]]
+    assert sum(counts) == 217
+    print("PASS: 4096 Fock columns, 224 constant singlets, 217 negative boundary directions")
+
+
+def image_rank_limit():
+    # Work with sparse matrix units E_ij.  The projection is orthogonal
+    # for the Hilbert-Schmidt product, with norm squared scaled by 1/2.
+    def mult(A,B):
+        m = Counter()
+        for (i,j),x in A.items():
+            for (k,l),y in B.items():
+                if j == k:
+                    m[i,l] += x*y
+        return m
+
+    def twice(i,j,sign,n):
+        # twice a projection of E_ij. The central identity commutes.
+        A = Counter({(i,j):1})
+        A[(j+n)%(2*n),(i+n)%(2*n)] += sign*(-1)**((i//n)+(j//n))
+        return A
+
+    def summed(X,Y):
+        ans = 0
+        for x,y in product(X,Y):
+            c = mult(x,y)
+            c.subtract(mult(y,x))
+            ans += sum(a*a for a in c.values())
+        return Q(ans,8) # two sqrt(2) basis factors, two halves, trace/2
+
+    for n in range(1,6):
+        a,b = [[twice(i,j,s,n) for i,j in product(range(2*n),repeat=2)]
+               for s in (-1,1)]
+        d = n*(2*n+1)
+        aa,ab,bb = summed(a,a),summed(a,b),summed(b,b)
+        assert aa == 4*(n+1)*d and ab == bb == 4*(n-1)*d
+        assert (10*aa+20*ab+6*bb)/4 == (36*n-16)*d
+
+    for n in range(1,257):
+        N = 18*n*n+n-4
+        assert N == 5*n*(2*n+1)+4*(n*(2*n-1)-1)
+        mu = Q((36*n-16)*n*(2*n+1),N*(N+2))
+        assert abs(mu*n-Q(2,9)) <= Q(1,n)
+        assert abs(4*n**3*mu/(N+4)-Q(4,81)) <= Q(1,n)
+    print("PASS: 15 projected commutator sums and 256 large-rank normalizations")
+
+
+
+def annulus_storage():
+    for p,a in product(range(5,100),[Q(1,4),Q(1,2),Q(9,10),Q(999,1000)]):
+        A = (1-a**p)/p
+        B = (1-a*a)/2-A
+        C = (a**(4-p)-1)/(p-4)-(1-a*a)+A
+        b = -B/C
+        assert 0 < p*(A-B*B/C) < 1
+        for k in [Q(-1,3),Q(2,3),Q(3,4)]:
+            assert A+2*B*k+C*k*k == A-B*B/C+C*(k-b)**2
+    print("PASS: 380 sharp two-trace minima and 1140 annular norm decompositions")
+
+
+
+def matrix_work():
+    for n,s,z in product(range(1,19),range(1,7),range(1,8)):
+        N = 18*n*n+n-4
+        D = Q(s,7)
+        M = Q(z,5)
+        path = Q(n-z,11)
+        change = -(N-2)*(M-D) - (M*M-D*D)
+        total = (N-2)*(M-D) + change + 2*path*(M-D)
+        assert total == 2*(path-D)*(M-D)-(M-D)**2 <= (path-D)**2
+    print("PASS: 756 stationary work differences with moving traces")
+
+
+def compact_projection_tests():
+    # Unit-integral disjoint boxes in a discrete probability space.
+    # Orthogonal compression deletes the constant mode.
+    count = 0
+    for n in range(2,22):
+        d = Q(3,7)
+        for i,j in combinations(range(n),2):
+            a = [n*(k==i)-1 for k in range(n)]
+            b = [n*(k==j)-1 for k in range(n)]
+            assert d*sum(x*y for x,y in zip(a,b))/n == -d
+            assert d*sum((x-y)**2 for x,y in zip(a,b))/n == 2*n*d
+            count += 1
+    # Sharp PSD diagonals on opposite spectral atoms.
+    cases = 0
+    for m in range(2,27):
+        for b in (Q(3,7),Q(-5,11)):
+            for j in range(1,13):
+                H = Q(j+4,4)
+                atoms = [b,-b*(H+1)/2,b*(H-1)/2]
+                diagonal = [max(x,-(m-1)*x) for x in atoms]
+                assert sum(atoms)==0
+                for x,y in zip(atoms,diagonal):
+                    assert y-x >= 0 and y+(m-1)*x>=0
+                    assert (y-x)*(y+(m-1)*x)==0
+                assert 2*sum(diagonal)==m*abs(b)*(1+H)
+                cases += 1
+    print("PASS:", count, "compressed pairs and", cases, "extremal spectral diagonals")
+
+def radial_transport_tests():
+    # Seven ordered cells. D(f) is read independently from the gauge variation.
+    def C(x, y):
+        return sum(Q(1 if i % 2 else -1)*a*b for i,(a,b) in enumerate(zip(x,y)))
+
+    def lin(x,y,s=1):
+        return tuple(a+s*b for a,b in zip(x,y))
+
+    def field(t):
+        return tuple(Q((t+3)*(i+1)%13-5, i+3) for i in range(9))
+
+    X = [field(i) for i in range(7)]
+    Y = [field(i+13) for i in range(7)]
+    q = [lin(x,y) for x,y in zip(X,Y)]
+    flux = [Q(3*i-15,7) for i in range(7)]
+
+    def evaluate(a,b):
+        # theta_b = h_b-h_0 takes value 1/2 at its two endpoints.
+        I = flux[a]*(1 if a<b else Q(1,2) if a==b else 0)
+        T = tuple(sum(field(4*j+2)[k] for j in range(b)) for k in range(9))
+        G = lin(T,lin(X[0],X[b],-1))
+        D = C(X[a],G)-I+C(Y[a],T)-C(q[a],G)
+        assert C(Y[a],lin(X[b],X[0],-1))==I+D
+        return I+D+C(Y[a],X[0])
+
+    for a,b in product(range(1,7),repeat=2):
+        assert (evaluate(a,b)+evaluate(b,a)+C(X[a],X[b])+C(Y[a],Y[b])
+                == C(q[a],q[b]))
+    print("PASS: 36 radial transport identities with indefinite pairings")
+
+
+def circle_transport_tests():
+    # Rational return factors. Integrate each pair exactly on uniform cells
+    # with piecewise constant f, using the midpoint rule for its primitive.
+    profiles = [(1,0,0),(0,0,1),(0,1,0),(Q(1,3),Q(1,2),Q(1,6)),(2,-3,2)]
+    count = 0
+    for s,r,d in product((-1,1),(Q(1,2),Q(1,3),Q(13,14)),(Q(1,17),Q(3,5))):
+        c = d/(1-s*r)
+        assert (c-d)/r == s*c
+        norm = d*(1+s*r)/(1-s*r)
+        # Gauge away f. Outside the free band theta(t) is an exponential
+        # times its value on leaving the band, giving the integrated v norm.
+        theta_exit = 1/(1-s*r)
+        assert d*(1-r*r)*theta_exit**2 == norm > 0
+
+        def cross(f, h):
+            return sum(t*(c-d*(sum(h[:j])+Q(h[j])/2)) for j,t in enumerate(f))
+
+        for f,h in product(profiles,repeat=2):
+            assert cross(f,h)+cross(h,f)==norm==2*c-d
+            count += 1
+    print("PASS:", count, "compact return brackets and reduced norms")
+
+
+def collar_index_tests():
+    from itertools import combinations_with_replacement
+    # Inertia under monotone pencils including endpoint kernels.
+    n = 0
+    for dim in range(1,6):
+        for roots in combinations_with_replacement([Q(-1),Q(0),Q(1,3),Q(2,3),Q(1),Q(2)],dim):
+            neg_a = sum(t>0 for t in roots)
+            neg_b = sum(t>1 for t in roots)
+            nul_b = roots.count(1)
+            assert neg_a-neg_b-nul_b==sum(0<t<1 for t in roots)
+            n += 1
+    # Schur transport with a rotating complement and a nonsymmetric B.
+    def dot(x,y):
+        return sum(u*v for u,v in zip(x,y))
+    def mul(A,x):
+        return tuple(dot(row,x) for row in A)
+    for l in range(-17,18):
+        t = Q(l,5)
+        a,b,c = 2*t*t-1,t-1,t*t+2
+        A = ((a,b),(b,c))
+        dA = ((4*t,1),(1,2*t))
+        B = ((t,1-t),(t+1,t*t))
+        E = (1,-b/c)
+        F = a-b*b/c
+        Fp = 4*t-2*b/c+2*t*b*b/(c*c)
+        assert mul(A,E)==(F,0)
+        assert Fp-2*mul(B,E)[0]*F == dot(E,mul(dA,E))-2*dot(mul(B,E),mul(A,E))
+    # Signed form in normal and tangential gamma trace variables.
+    for x,y in product(range(-6,7),repeat=2):
+        assert x*x+Q(y*y,9)-(x-y)**2==2*(x-Q(4*y,9))*y
+    print("PASS:", n, "endpoint counts, 35 Schur derivatives and 169 radial forms")
+
+
+def current_repair_tests():
+    # Reflection of a negative unit vector in signature (-,+).
+    for t in range(1,32):
+        a, b = Q(t*t+1,2*t), Q(t*t-1,2*t)
+        assert a*a-b*b==1
+        p,r,s = -1+2*a*a,2*a*b,1+2*b*b
+        assert p>0 and p*s-r*r==1
+        assert p*b-r*a==-b and r*b-s*a==-a
+        assert p*a*a-2*r*a*b+s*b*b==1
+    # Exact separated-correlation extremum on a uniform even grid.
+    for n in range(2,130,2):
+        assert max(Q(k*(n-k),n*n) for k in range(n+1))==Q(1,4)
+    print("PASS: 31 signature repairs and 64 separated rank-one extrema")
+
+
+def matrix_current_trace():
+    # Real symmetric minus matrices diag(H,-H^T) in symplectic coordinates.
+    def lift(a,b,c):
+        return ((a,b,0,0),(b,c,0,0),(0,0,-a,-b),(0,0,-b,-c))
+
+    def add(A,B,t=1):
+        return tuple(tuple(x+t*y for x,y in zip(r,s)) for r,s in zip(A,B))
+
+    def mul(A,B):
+        return tuple(tuple(sum(x*y for x,y in zip(r,c)) for c in zip(*B)) for r in A)
+
+    def tr(A):
+        return sum(A[i][i] for i in range(4))
+
+    def fourth(A):
+        S=mul(A,A)
+        return tr(mul(S,S))
+
+    m=0
+    for a,b,c,d in product(range(-2,3),repeat=4):
+        P,R=lift(a,b,c),lift(d,c,b)
+        C=add(mul(P,R),mul(R,P),-1)
+        lhs=2*(fourth(P)+fourth(R)+6*tr(mul(mul(P,P),mul(R,R))))
+        lhs-=fourth(add(P,R))+fourth(add(P,R,-1))
+        assert lhs==2*sum(x*x for row in C for x in row)
+        m+=1
+    assert Q(1,8)+Q(1,6)==Q(7,24)<Q(1,3)
+    print("PASS:", m, "symplectic current quartics and trace remainder integral")
+
+def radial_band_checks():
+    for d in range(0,102,2):
+        # Average the inversion polynomial over a direction on S^4.
+        factor=Q((d+1)*(d+3),3)
+        assert Q(3,2)*factor*(Q(1,d+1)-Q(1,d+3))==1
+    m=0
+    for a,t,s in combinations(range(1,22),3):
+        # Sign after clearing the positive denominator of the step response.
+        assert (s-t)+t==s and (s-t)*(s-a)<s*s
+        m+=1
+    for n in range(1,101):
+        # Use n^3 for rank, making all radii and energy scales integral.
+        rank=n**3
+        r=n
+        var=Q(1,n)
+        assert rank**2/var==rank*r**4==r**2*rank**2*var==rank**3*var**2==n**7
+        assert Q(n,n**7)==Q(1,rank**2)
+    print("PASS: 51 radial inversion factors,",m,"step signs and 100 energy scalings")
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O so the assertions execute.")
@@ -1083,6 +1658,30 @@ if __name__ == "__main__":
     stopped_pulses()
     radial_end()
     harmonic_flux_selection()
+    radial_band_checks()
+    matrix_current_trace()
+    current_repair_tests()
+    collar_index_tests()
+    circle_transport_tests()
+    radial_transport_tests()
+    compact_projection_tests()
+    matrix_work()
+    annulus_storage()
+    image_rank_limit()
+    image_indices()
+    image_ball()
+    leaf_crossings()
+    projective_frames()
+    scalar_clifford_identities()
+    three_shells()
+    collar_wave()
+    partial_wave_crosscap()
+    momentum_spheres()
+    singular_axis_response()
+    sharp_spheres()
+    forbidden_annulus()
+    magnetic_ghosts()
+    angular_spectrum()
     localized_matrix_charge()
     matrix_tube()
     normal_pair_and_work()

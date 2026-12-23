@@ -2,11 +2,155 @@
 
 > **Working draft.** The results apply under the specified model or field hypotheses. Neither a controlled family with arbitrarily small positive cosmological constants nor a general impossibility theorem has been established in full M-theory. The analytic proofs have not been checked in Lean and are separate from the Born rule paper.
 
-[Manuscript, 209 pages](The-Arithmetic-of-de-Sitter-Witnesses.pdf) · [TeX](The-Arithmetic-of-de-Sitter-Witnesses.tex) · [De Luca, Silverstein and Torroba, v1](https://arxiv.org/abs/2612.30255v1)
+[Manuscript, 321 pages](The-Arithmetic-of-de-Sitter-Witnesses.pdf) · [TeX](The-Arithmetic-of-de-Sitter-Witnesses.tex) · [De Luca, Silverstein and Torroba, v1](https://arxiv.org/abs/2612.30255v1)
 
 Can the example in the December 2026 paper be turned into a sequence of controlled positive vacua accumulating at zero? The reference model on the fixed discrete grid has a gap with any positive length floor. The same obstruction applies to relaxed minima certified by a common Casimir band. We construct three routes to accumulation in enlarged potentials. None yet supplies a family of M-theory compactifications.
 
 The central calculation is on [pages 5–7](The-Arithmetic-of-de-Sitter-Witnesses.pdf#page=5). Stationarity makes the second flux nonzero. The fibre force removes exactly resonant windings from the estimate. At fixed fractional margin the lower bound for energy in four-dimensional Planck units is proportional to the fourteenth power of the second flux magnitude divided by the thirteenth power of Casimir weight and the thirty-first power of winding denominator. Sections 5 and 6 attain these exponents. The wall can test the very same winding that carries the force.
+
+## Opposite signs at closely matched total energy, §137
+
+[Theorem 137.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L25918) places the two preparations in one total energy interval of relative width O(n^(-2)). Energy matching uses different momenta on an unmeasured free parallel axis. The interacting packets have narrow spectral support before that matching.
+
+## The same nested probes give both signs, §136
+
+[Theorem 136.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L25775) constructs interacting singlet states with opposite spin-diagonal mixed signs in a common spectral band. The parallel momentum is n^(-1/3) and the radii are n^(1/3) times fixed radii. The product is a supersymmetry variation of a position probe.
+
+## No radial splitting at arbitrary finite rank, §135
+
+[Theorem 135.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L25572) prohibits a decomposition of the full dynamical supercharge or Hamiltonian into two pieces each commuting with the opposite radial measurements. Analyticity links the bands on a full open set of all matrix coordinates.
+
+## The product of two dynamical supersymmetry variations, §134
+
+[Theorem 134.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L25464) isolates the normal trace kernel by varying two parallel moments. [The double commutator](The-Arithmetic-of-de-Sitter-Witnesses.tex#L25513) determines a component of any mixed split product. It does not determine its scalar part.
+
+## Three radial measurements in either band suffice, §133
+
+[Theorem 133.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L25320) removes the angular measurements from the dynamical obstruction. Each band independently determines the three squared singular lengths locally. The exact supercharge cannot be split into pieces commuting with the opposite radial measurements.
+
+## No local split of the dynamical charge, §132
+
+[Theorem 132.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L25173) rules out every two-sided local decomposition of the exact one-image supercharge or Hamiltonian against the position traces. Measurements in either of two separated bands recover all twelve local configuration coordinates. The result permits arbitrary distribution kernels for the proposed pieces.
+
+## The low energy signal at large rank, §131
+
+[Theorem 131.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L25019) bounds the mean commutator potential from below by a constant times n^(7/3) at low energy. For finite mean potential the nine-direction trace product has a small momentum locality defect coefficient at least of order n^(4/3), taking momentum to zero before rank to infinity.
+
+## Reading normal commutator energy from a current, §130
+
+[Theorem 130.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L24864) extracts the mean normal commutator potential at any finite rank from the small momentum failure of locality. The trace bound needs no fourth moment of the matrix radius.
+
+## A current that detects noncommuting support, §129
+
+[Theorem 129.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L24714) computes the kinematical Fourier trace product in the interacting one-image model. It is spatially local exactly for probabilities carried by commuting matrices. Every normal state violates locality, with no position moment assumption.
+
+## Locality on closed currents rules out every compact correction, §128
+
+[Theorem 128.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L24458) proves that a local bounded current product is determined by paired oscillatory tests. A positive local repair must change the canonical answer even at arbitrarily high internal frequencies. The rank-sixteen repair in §127 necessarily couples separated closed currents. [The quantitative bound](The-Arithmetic-of-de-Sitter-Witnesses.tex#L24556) applies even without exact locality.
+
+## Changing the product at fixed gauge variation, §127
+
+[Theorem 127.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L24369) constructs an invertible change of the current product on the eleven-dimensional collar. It restores positivity on the closed tests and preserves every gauge variation. The minimum correction rank is sixteen per selected complex momentum.
+
+## Smooth currents after gauge reduction, §126
+
+[Theorem 126.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L24253) recovers the negative directions on smooth compact currents satisfying the exact constraint. It also identifies when the gauge boundary form follows from interior nullity. The section number is distinct from equation (126) in §78.
+
+## Strong mixing and the sixteen directions, §125
+
+[Theorem 125.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L24153) proves that arbitrarily large bounded cross terms cannot remove the sixteen negative directions in the Hilbert reduction when the gauge boundary form is preserved and the shifts act on undifferentiated parameters.
+
+## Exactly how many negative directions the exterior carries, §124
+
+[Theorem 124.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L23829) computes the full negative index of the spatial gravitino form on compactly supported closed tests at fixed nonzero momentum. Positive gauge residual anywhere gives infinite index. For nonpositive residual the two endpoint matrices give the exact count. [The resolved deficit](The-Arithmetic-of-de-Sitter-Witnesses.tex#L24023) gives sixteen complex directions in the crossing interval, even with arbitrary positive orthogonal additions and isotropic gauge shifts. The result concerns the two-derivative exterior.
+
+## What the rest of the compact space can change, §123
+
+[Theorem 123.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L23726) computes a positive compact gauge quotient with the same negative bare variation on the entire measurement interval. The return through the complement gives mixed values d/3 and d/2 with identical local data and zero difference square. This disproves an inference from local variations alone. It does not model the M-theory source.
+
+## The common inner pairing in (126), §122
+
+[Proposition 122.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L23617) separates the exact mixed defect into a single gauge variation for each charge, the inner pairings and the two unmixed products. Moving the cut measures a difference and leaves an integration constant. A single charge with dressing supported between two empty bands already requires a variation defect of the full flux there.
+
+## The cost of projecting the two factors separately, §121
+
+[The compact counterexample](The-Arithmetic-of-de-Sitter-Witnesses.tex#L23315) shows that unbounded generators can create a negative mixed product for every pair of disjoint profiles. [Theorem 121.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L23429) gives the sharp cost under a finite propagation test. [The many-shell version](The-Arithmetic-of-de-Sitter-Witnesses.tex#L23517) is attained for either sign of the mixed entry.
+
+## Which compact constraints can give (126), §120
+
+[Theorem 120.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L23129) computes the exact change in the mixed product when one projects each charge separately. [Theorem 120.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L23192) proves that bounded local constraints with right closure on the overlap cannot supply that change. [Proposition 120.3](The-Arithmetic-of-de-Sitter-Witnesses.tex#L23240) constructs a proper spin rotation that changes the sign at just one of the two cuts. This rules out the bare two-surface prescription and leaves the physical dressing to be determined.
+
+## Stationary work and the remaining compact observable, §119
+
+[The exact work formula](The-Arithmetic-of-de-Sitter-Witnesses.tex#L22890) cancels the derivative of the stationary solution, retains the derivative of the incident state and computes the difference between fillings. [All fixed orders of the radius derivative](The-Arithmetic-of-de-Sitter-Witnesses.tex#L22961) are controlled on the constant compression. [The missing compact variation](The-Arithmetic-of-de-Sitter-Witnesses.tex#L23003) is the physical source insertion in [equation (126)](The-Arithmetic-of-de-Sitter-Witnesses.tex#L13249). The matrix radius and the parallel metric are distinct variations.
+
+## The unrestricted quantum state at large rank, §118
+
+[Theorem 118.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L22690) shows that states in the full low-energy spectral band have exponentially small probability in the ball corresponding to fixed classical separation of identical images. The proof uses no outer wall or spectral gap. [The time comparison](The-Arithmetic-of-de-Sitter-Witnesses.tex#L22811) bounds the change of the actual evolution under arbitrary self-adjoint changes inside a smaller ball. This limits a literal interpretation of the matrix radius as a spacetime distance.
+
+## All small blocks and a finite-time obstruction, §117
+
+[Theorem 117.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L22496) extends the large-rank comparison to changes of arbitrary shape. The changed set can contain every configuration with at least one small joint normal column, for arbitrary spectator matrices within the trial ball. The [finite-time bound](The-Arithmetic-of-de-Sitter-Witnesses.tex#L22614) holds even at zero modes and in continuous spectrum, for fixed exterior matrix dynamics and separated preparation and measurement.
+
+## Eliminating an arbitrary core and the exponential cost of a static shift, §§115–116
+
+[Theorem 115.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L22138) minimizes over the unknown inner trace. [Theorem 116.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L22230) proves an exponential lower bound on the probability cost of a static change in the large-rank matrix annulus. A [free Robin example](The-Arithmetic-of-de-Sitter-Witnesses.tex#L22346) attains the exponent. [The resolvent formula](The-Arithmetic-of-de-Sitter-Witnesses.tex#L22402) identifies the required spectral overlap.
+
+## All image ranks and a uniform dynamical law, §§113–114
+
+[Theorem 114.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L21732) takes the rank to infinity in the projected USp matrix action with all interacting coordinates active. It gives the boundary operator in angular energy norm and the constant compression limit. [The annular measurement](The-Arithmetic-of-de-Sitter-Witnesses.tex#L21983) gives relative error of order 1/n in stored probability uniformly over incident traces. This is an isolated matrix calculation. The separate [five-field comparison](The-Arithmetic-of-de-Sitter-Witnesses.tex#L21499) isolates the magnetic normalization in the off-shell gauge algebra near a compact cut.
+
+## Full static index and stored probability in the image system, §112
+
+[Theorem 112.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L21106) finds exactly 217 negative static directions and no zero mode for the full interacting matrix boundary operator through the forbidden radii. The negative energy derivative is strictly positive on all channels. [The commuting valley](The-Arithmetic-of-de-Sitter-Witnesses.tex#L21320) uses four occupied negative modes, and all sufficiently narrow finite-width traces have positive static form. The new finite proof checks all 4,096 Fock columns in integer arithmetic.
+
+## An unregulated microscopic boundary response, §§110–111
+
+[Theorem 111.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L20751) eliminates the full ball of image matrices with its quartic and Yukawa interactions. It bounds the constant singlet response above and below at every radius. The [polynomial algorithm](The-Arithmetic-of-de-Sitter-Witnesses.tex#L20866) computes the complete zero-energy boundary operator. [Rational enclosures](The-Arithmetic-of-de-Sitter-Witnesses.tex#L21030) evaluate one fermion channel at the formal zero, inside the forbidden annulus and at its outer edge. This computes the one-image response, leaving open its relation to the compact source. [Theorem 110.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L20475) independently constrains the leading magnetic coefficient in a universal local gauge law.
+
+## The sharp derivative cost and a moving zero mode, §§108–109
+
+[Proposition 108.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L20058) characterizes all compatible distributional forms. A second-order radial correction to a positive ordinary response has a [sharp minimum length](The-Arithmetic-of-de-Sitter-Witnesses.tex#L20131) of macroscopic size. [Theorem 109.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L20283) finds a zero of the tangential gauge operator on a tunable sphere. [Theorem 109.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L20222) turns a single such zero into a negative direction without any assumption on the core boundary condition.
+
+## The cost of a surviving response and a scalar measurement, §§105–107
+
+[Theorem 105.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L19343) forces at least quadratic growth on some oscillating profiles for every surviving continuous distributional response. [Proposition 106.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L19575) tests the sign on residual gauge scalars. [Theorem 107.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L19761) recovers all the ordered spin sums from even invariant products without imposing a Clifford relation on the measured charges. The [reference frame](The-Arithmetic-of-de-Sitter-Witnesses.tex#L19839) uses ordinary gravitational waves at the level of the constrained tangent theory.
+
+## What survives at one momentum, §§102–104
+
+[Theorem 102.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L18893) classifies the bounded forms allowed by all spherical shells at one momentum. [Theorem 103.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L19082) proves only zero survives when a shell can move in angle. Independently, [Theorem 104.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L19208) derives cancellation of first-order kinetic errors from isotropy of the gauge directions, allowing an unknown positive sector and an order-one wavefunction normalization.
+
+## Compact wave packets and a zero-momentum measurement, §§100–101
+
+[Section 100](The-Arithmetic-of-de-Sitter-Witnesses.tex#L18420) fits the negative mixed overlap inside the external curvature radius. [Lemma 101.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L18713) computes a mixed entry from the response to two bounded conserved probes in a regular box. It requires causal realizations and a qualitative local flat limit. The [polarization argument](The-Arithmetic-of-de-Sitter-Witnesses.tex#L18823) makes the remaining gradient compact.
+
+## Three separated shells and a common radiation norm, §99
+
+[Theorem 99.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L18190) rules out every nonzero bounded common limiting response compatible with the two families of orthogonal shell representatives. For the usual flat limit, [one triple](The-Arithmetic-of-de-Sitter-Witnesses.tex#L18364) gives an explicit lower bound on the combined errors in locality, the constraint and the radiative pairing. The missing interacting input is spelled out in [Corollary 99.3](The-Arithmetic-of-de-Sitter-Witnesses.tex#L18372).
+
+## Testing the measured deficit within a single weak collar, §98
+
+[Theorem 98.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L17965) chooses an external wave number from the measured mass and charge. All sixteen spin polarizations have the predicted reduced bracket to second order, using tests entirely at macroscopic radius. The [compact half-translation calculation](The-Arithmetic-of-de-Sitter-Witnesses.tex#L17870) also evaluates the isolated crosscap term in a flat toroidal quotient.
+
+## What a wrapped plane scatters, §§96–97
+
+[Theorem 96.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L17217) detects the classical obstruction on every inner subannulus with compact wave packets. [Theorem 97.3](The-Arithmetic-of-de-Sitter-Witnesses.tex#L17612) reconstructs the energy-dependent radial profile measured by the flat type IIA orientifold amplitude at first crosscap order. [Corollary 97.4](The-Arithmetic-of-de-Sitter-Witnesses.tex#L17721) excludes a causal single-channel radial potential in the specified analytic class. The weak-circle calculation retains the string tower at this topology. Its coupling limit is different from the large-radius compact problem.
+
+## Rotating the full matrix probe, §95
+
+[Theorem 95.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L17085) computes a constrained angular susceptibility in the interacting one-image system. The mean inertia is at least half the bare value at every positive singular radius. The [weak-field calculation](The-Arithmetic-of-de-Sitter-Witnesses.tex#L17122) recovers the signed long-distance pole after including radial motion. This measures the probe, not the compact source.
+
+## The sharp obstruction and a finite-time test, §§93–94
+
+[Theorem 93.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L16725) locates the outermost critical sphere at H = 3/5. Every neighborhood of this sphere supports negative data. Outside it all compact constrained data at zero parallel momentum have nonnegative square. [Theorem 94.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L16876) turns the 320 directions of §92 into smooth conserved pulses before any signal can reach the singularity. Changing the inner boundary prescription cannot restore positivity. At unit charge the critical radius stays microscopic, and (126) for the full compact state remains open.
+
+## A forbidden annulus, §92
+
+[Theorem 92.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L16604) gives 320 independent smooth constrained directions supported strictly away from the singularity, with kinetic square below −9% of their ordinary squared norm. This rules out every filling that leaves this annulus and its ordinary two-derivative constrained kinetics intact. For one physical plane the annulus remains at the Planck scale. This does not exclude a quantum modification throughout it.
+
+## The singular continuation has negative directions, §§90–91
+
+[Theorem 90.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L16287) rules out local angular trace conditions. [Theorem 90.2](The-Arithmetic-of-de-Sitter-Witnesses.tex#L16372) fixes the cost of a rotation-invariant completion. A flat auxiliary ball realizes that cost in the calibrated sector. [Theorem 91.1](The-Arithmetic-of-de-Sitter-Witnesses.tex#L16473) exhibits infinitely many negative directions in the other sector, even when arbitrary additional direct-sum kinetic fields are available.
 
 ## Arbitrary additional quantum sectors, §89
 
@@ -248,7 +392,7 @@ pdflatex -halt-on-error The-Arithmetic-of-de-Sitter-Witnesses.tex
 pdflatex -halt-on-error The-Arithmetic-of-de-Sitter-Witnesses.tex
 ```
 
-[check_floor.py](check_floor.py) checks the numerical inequalities in the explicit floor. [check_weight.py](check_weight.py) uses [casimir.py](casimir.py) for outward enclosures of the five-dimensional sum, its gradient and its Hessian. [check_winding.py](check_winding.py) certifies finite moments in the diagonal limit. The [quadrature proof](The-Arithmetic-of-de-Sitter-Witnesses.tex#L609) and [diagonal tail argument](The-Arithmetic-of-de-Sitter-Witnesses.tex#L673) are part of the verification. [check_bulk.py](check_bulk.py) uses exact rational arithmetic and Laurent characters to verify the scale coefficients and complete polarization identity. It checks the gauge spin series through degree six, the junction stress contraction, the normal exchange coefficients and the warp gradient coefficient. It also checks the regular tide numerically at two heat-kernel splits against the trace identity. It also tests the wrapped trace, 2,187 diagonal noninvariant metrics at the level of their derivative coefficients, and six mixed Ricci-flat curvature tensors by acting on the tensor representations independently of the character formula. Further tests cover all 35 magnetic four-planes, the 15 tangential wall two-planes, glide phases, pressure balance and oscillator parity. For §§60–65 the script tests 729 warped metric jets, 676 link variations, progression divisibility, glide cocycles, 49 glide residue counts and 2,592 two-mode determinants. For §66 it checks the stress traces and 2,401 combinations of energy, wrapped pressures and action. For §67 it tests the scalar and momentum constraints and mass coefficient on 486 radial ends. For §68 it checks 15,625 orbit derivatives and the null space of the strain squares. For §§69–70 it checks the oscillator traces through degree eight for 64 ranks, 81 optical fluxes and 3,375 supercharge identities. For §71 it checks the grid phases, 3,125 strain inequalities and 256 wall signs. In §73 it checks all nine quaternion products in the stability test and 55 triangular commutators. In §74 it checks the sign pairings, clock and shift identities, and linking normalizations. Additional tests cover 40 amplitude choices, six real invariant classes and the compactification powers of §75. In §76 the script tests the mixed holonomy signs, curl matrix and 4,320 helicity inequalities. For §§77–78 it checks 625 translated curvatures and 1,681 mixed anticommutator bounds. It also checks 504 bilinear charge squares on free Fock basis vectors. For §79 it checks 2,100 flux contractions, 8,100 spin traces and 100 blocks of the inverse gravitino kinetic form. For §80 it checks 24 signed transports and 729 constrained Gram matrices. For §81 it checks the spin lifts, both invariant ranks and 833 graph pairings. For §82 it checks 343 retarded and advanced residual identities. For §83 it checks 729 indefinite Clifford products and the scaling exponents through degree 19. For §84 it checks 3,125 causal stopping inequalities. For §86 it checks the powers in the radial norm and angular boundary form. For §87 it checks the radial exponents of 156 multipole and derivative pairs. The script does not check analytic estimates or microscopic inputs. These tests do not rerun the external authors’ EFT or Lean supplements.
+[check_floor.py](check_floor.py) checks the numerical inequalities in the explicit floor. [check_weight.py](check_weight.py) uses [casimir.py](casimir.py) for outward enclosures of the five-dimensional sum, its gradient and its Hessian. [check_winding.py](check_winding.py) certifies finite moments in the diagonal limit. The [quadrature proof](The-Arithmetic-of-de-Sitter-Witnesses.tex#L609) and [diagonal tail argument](The-Arithmetic-of-de-Sitter-Witnesses.tex#L673) are part of the verification. [check_bulk.py](check_bulk.py) uses exact rational arithmetic and Laurent characters to verify the scale coefficients and complete polarization identity. It checks the gauge spin series through degree six, the junction stress contraction, the normal exchange coefficients and the warp gradient coefficient. It also checks the regular tide numerically at two heat-kernel splits against the trace identity. It also tests the wrapped trace, 2,187 diagonal noninvariant metrics at the level of their derivative coefficients, and six mixed Ricci-flat curvature tensors by acting on the tensor representations independently of the character formula. Further tests cover all 35 magnetic four-planes, the 15 tangential wall two-planes, glide phases, pressure balance and oscillator parity. For §§60–65 the script tests 729 warped metric jets, 676 link variations, progression divisibility, glide cocycles, 49 glide residue counts and 2,592 two-mode determinants. For §66 it checks the stress traces and 2,401 combinations of energy, wrapped pressures and action. For §67 it tests the scalar and momentum constraints and mass coefficient on 486 radial ends. For §68 it checks 15,625 orbit derivatives and the null space of the strain squares. For §§69–70 it checks the oscillator traces through degree eight for 64 ranks, 81 optical fluxes and 3,375 supercharge identities. For §71 it checks the grid phases, 3,125 strain inequalities and 256 wall signs. In §73 it checks all nine quaternion products in the stability test and 55 triangular commutators. In §74 it checks the sign pairings, clock and shift identities, and linking normalizations. Additional tests cover 40 amplitude choices, six real invariant classes and the compactification powers of §75. In §76 the script tests the mixed holonomy signs, curl matrix and 4,320 helicity inequalities. For §§77–78 it checks 625 translated curvatures and 1,681 mixed anticommutator bounds. It also checks 504 bilinear charge squares on free Fock basis vectors. For §79 it checks 2,100 flux contractions, 8,100 spin traces and 100 blocks of the inverse gravitino kinetic form. For §80 it checks 24 signed transports and 729 constrained Gram matrices. For §81 it checks the spin lifts, both invariant ranks and 833 graph pairings. For §82 it checks 343 retarded and advanced residual identities. For §83 it checks 729 indefinite Clifford products and the scaling exponents through degree 19. For §84 it checks 3,125 causal stopping inequalities. For §86 it checks the powers in the radial norm and angular boundary form. For §87 it checks the radial exponents of 156 multipole and derivative pairs. For §§88–93 it checks 128 matrix dimensions, 81 mixed operator entries, the angular branches through degree 2048, the exact rational annular margin and 2,048 critical spheres. For §§95–114 it checks matrix inertias and probe coordinates, the momentum threshold, crosscap moments, the shell and packet coefficients, scalar Clifford polynomials, rank-one frames, and 2,496 tangential blocks. It certifies the interacting matrix response by seven rational moments, every column of the singlet spectrum calculation, and projected matrix commutator sums through rank five. For §§115–119 it checks 380 annular minima, 1,140 norm decompositions and 756 moving-trace work differences. The script does not check analytic estimates or microscopic inputs. These tests do not rerun the external authors’ EFT or Lean supplements.
 
 ## Open problems
 
