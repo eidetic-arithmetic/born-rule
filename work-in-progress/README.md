@@ -15,5 +15,6 @@ Jason Gray.
 | [quantum-gravity-from-finite-capacity](quantum-gravity-from-finite-capacity/) | Paper 23 of the Math repository, with its Lean |
 | [de-sitter-witnesses](de-sitter-witnesses/) | **Draft:** The Arithmetic of de Sitter Witnesses; model bounds and conditional constructions, not an M-theory realization. |
 | [spectral-faithfulness](spectral-faithfulness/) | **Draft:** Spectral Faithfulness under Arithmetic Refinement; all-frequency reciprocal-mesh gap argument for the original SU(3) walk, with uniform arbitrary-spacing question still open. |
+| [spectral-transfer](spectral-transfer/) | **Drafts:** Four spectral-comparison manuscripts, pinned dependency, earlier context and independent reciprocal-mesh audit. |
 
 `SHA256SUMS` in this folder lists every file here.

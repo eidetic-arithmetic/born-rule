@@ -61,7 +61,7 @@ latexmk -pdf -halt-on-error Born-Rule-from-Cubic-Arithmetic.tex
 
 ## Physics work in progress
 
-The folder [work-in-progress](work-in-progress/) holds unfinished physics drafts: random Ising systems, PPT entanglement, quantum dynamics, paper 23 of the Math repository, de Sitter witnesses, and [Spectral Faithfulness under Arithmetic Refinement](work-in-progress/spectral-faithfulness/). They are separate from this paper, are not part of its Lean, and have not been verified.
+The folder [work-in-progress](work-in-progress/) holds unfinished physics drafts: random Ising systems, PPT entanglement, quantum dynamics, paper 23 of the Math repository, de Sitter witnesses, and [Spectral Faithfulness under Arithmetic Refinement](work-in-progress/spectral-faithfulness/) and its [Spectral Transfer companion manuscripts and audit](work-in-progress/spectral-transfer/). They are separate from this paper, are not part of its Lean, and have not been verified.
 
 ## License
 

@@ -1,0 +1,25 @@
+% Excerpt: Jason Gray, Cubic Arithmetic and Physical Law, lines 1186–1209, source snapshot 289f91140f30d773b2b92467f032e138224ddec8. Not a standalone TeX document.
+\paragraph{An explicitly native regulator for a non-Abelian continuum.}
+In two Euclidean dimensions the heat-kernel construction gives continuum Yang--Mills holonomies. Its continuum content is classical; see \href{https://arxiv.org/abs/math/0101239}{L\'evy, Yang--Mills measure on compact surfaces}. Here one can reach it using only rationally weighted draws among exact special unitary matrices over the same quadratic field. The construction makes its physical inputs explicit.
+
+Use $\langle X,Y\rangle=-\operatorname{tr}(XY)$ on $\mathfrak{su}(3)$. For $1\le i<j\le3$ take
+\[
+ A_{ij}=E_{ij}-E_{ji},\qquad B_{ij}=s(E_{ij}+E_{ji}),\qquad
+ H_{ij}=s(E_{ii}-E_{jj}).
+\]
+For each particular pair give these directions respective probabilities $3/14,1/14,1/21$, then choose either sign with probability one half. All nine directions have opposite nonzero eigenvalues and a zero, hence every $C_\epsilon(\pm X)$ is special unitary and native. The six off-diagonal directions are orthogonal, with squared norms two or six; the three diagonal roots of squared norm six form a tight frame with frame operator nine on their real two-plane. Thus the second moment of the step direction is $(3/7)I_8$.
+
+For a planar graph in a disc with unconstrained outer boundary, choose a basepoint and a tree gauge so that each bounded face has an elementary lasso. For a face of area $a$, assign an independent product of $\lfloor a/\epsilon^2\rfloor$ signed steps to its lasso. In an irreducible unitary representation $\rho$ the one-step mean is
+\[
+ I+\frac{3\epsilon^2}{14}\sum_{j=1}^8 d\rho(T_j)^2+O_\rho(\epsilon^4)
+ = I-\frac{3\epsilon^2}{14}c_\rho I+O_\rho(\epsilon^4)
+\]
+for an orthonormal Lie basis $T_j$. Indeed the inverse sign gives the inverse matrix, cancels odd Taylor coefficients and $C_\epsilon(X)=I+\epsilon X+\epsilon^2X^2/2+O(\epsilon^3)$. Taking the indicated power at bounded fixed area yields $e^{-(3/14)c_\rho a}I+O_{\rho,a}(\epsilon^2)$, including the integer rounding. Peter--Weyl density and compactness give weak convergence to the heat kernel, jointly on each finite graph by independence. Its central convolution law makes the limiting lasso assignments invariant under tree changes and consistent under face subdivision: splitting a face multiplies two independent heat increments, with any conjugation induced by a change of paths leaving the appropriate independent increment central. Equivalently these are the free-boundary planar Yang--Mills graph marginals. At finite regulator the microscopic directions use the specified common frame. Gauge-invariant functions of loops have the asserted gauge-independent continuum limit.
+
+There is an observable that detects the noncommutativity even with no direction reference. For two independent lasso holonomies $V,W$ of areas $a,b$, respectively, the continuum trace of their commutator is
+\[
+ \frac{1}{3}\mathbb E\operatorname{tr}(VWV^{-1}W^{-1})
+ =1-\frac89(1-e^{-9a/7})(1-e^{-9b/7}).
+\]
+Indeed conjugation on $3\otimes\bar3$ is trivial on scalars and adjoint on traceless matrices, with $c_{\rm ad}=6$ in the stated normalization. The conditional average over $V$ acts on the latter part by $p=e^{-9a/7}$. Also $\mathbb E|\operatorname{tr}W|^2=1+8e^{-9b/7}$ by the same decomposition, giving the formula. A commuting transport would give one for all areas. The displayed diffusion constant $3/14$ is per assigned area unit. Giving rational probability $1-r$ to an idle step scales the constant by $r$ and preserves the native field and group closure for $0<r\le1$. Thus an independent loop measurement sets an area scale. This regulator does not prove convergence of the preceding scalar-frame action to four-dimensional quantum Yang--Mills. In dimension four face holonomies satisfy additional cube compatibility relations and cannot be chosen by independent planar increments. Constructing a nontrivial four-dimensional quantum field with a mass gap remains the separate \href{https://www.claymath.org/millennium/yang-mills-the-maths-gap/}{Yang--Mills existence and mass-gap problem}.
+

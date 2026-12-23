@@ -1,0 +1,446 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\emergencystretch}{2em}
+\title{AUDIT\\[4pt]\large The reciprocal mesh gap in Spectral Faithfulness\\
+Sections 52--54 and their product comparisons}
+\author{Independent proof review}
+\date{23 December 2026}
+\begin{document}
+\maketitle
+
+\paragraph{Verdict.}
+I find the proof sound for the top spectral gap of the stated symmetric
+walk. In particular the infimum over \emph{all} nonconstant Haar modes
+at $t=1/N$ is eventually attained precisely on the two fundamental
+isotypic spaces. My independent calculation gives
+\[
+ g=\frac{3t^2}{14(1+t^2/4)}+\frac{5t^2}{14(1+3t^2/4)}
+ =\frac47t^2-\frac9{28}t^4+O(t^6).
+\]
+The rational lower bound and both sufficient asymptotic conditions
+also pass. I found a broken source link and a normalization detail
+worth making explicit. Neither changes the estimates. This is a
+mathematical audit using the two external theorems specified below.
+It gives no effective first $N$, no unconditional all-real conclusion,
+and no assertion about a four-dimensional Hamiltonian.
+
+\paragraph{Version control.}
+SF denotes \emph{Spectral Faithfulness under Arithmetic Refinement},
+source blob \texttt{3d8dc9ec7075a67e58da996154ca43eeba067ecb}.
+ED denotes \emph{Escape and Diffusion}, sections 1--4, source blob
+\texttt{17ea5bf8605c6e4d9c0b2aeac5223b47157bb01a}.
+The final link in SF has an extra terminal \texttt{e} in its commit
+identifier. The \href{https://github.com/Jason1649/Math/blob/47cee0cb27741a133487805fbac0121daffaa9a4/research/arithmetic-to-physics/spectral-transfer/Escape-and-Diffusion.tex}{corrected commit}
+returns exactly that blob. The later ED all-frequency section is
+unnecessary. Below I reconstruct the argument to isolate where each
+uniformity assertion enters.
+
+\section{What the test must preserve}
+
+Work with any symmetric spin average $T$, its positive semidefinite
+Laplacian $I-T$, and the ED collision hypothesis at every time $n\ge1$,
+\[
+ \Pr(\min_\pm|ku\pm k'u|\le e^{-Hn})\le e^{-c_*n}
+\]
+for every fixed unit $u$ and independent words of length $n$.
+Use $H\ge2$, $X=\log j$, $d=1/j$ and normalized measures.
+The coherent map $D$ of SF is isometric by Schur averaging.
+For any unit $v$ set $a=D^*\operatorname{phase}(Dv)$, with zero
+phase at zeros. Then $\|a\|\le1$, $|\langle v,a\rangle|=\|Dv\|_1$
+and
+\[
+ \|DD^*\|_{\infty\to\infty}\le (2j+1)\int_0^1s^j\,ds<2 .
+\]
+Indeed $s$ is the squared spin-half overlap, uniform under Haar, and
+the coherent vector is its $2j$-fold symmetric tensor at the amplitude
+level. Left translations intertwine $D$ with the spin action, so for
+$b=T^Na$ both $\|Db\|_\infty\le2$ and $\|b\|\le1$ hold.
+
+The essential extra property is that for every $0\le n\le N$ and
+\emph{every} $w$, even one chosen from the returns of $b$,
+\[
+ |\langle w,b\rangle|=|\langle T^nw,T^{N-n}a\rangle|
+ \le\|T^nw\|.
+\]
+No inverse of $T$ is taken. There is no need to control $\|b\|$ from
+below. Normalizing $b$ could destroy the uniform coherent bound.
+The next two sections check that these properties exhaust the inputs.
+
+\section{Local counting without normalization}
+
+Let $Z(l)=\{g:|\langle b,\pi_j(g)b\rangle|\ge e^{-l}\}$ and use
+$B_\alpha(l)$ for log maximal $d$-packing in an arbitrary ball of
+radius $j^{-\alpha}$ intersected with $Z(l)$, maximizing over centers.
+Use $B_*$ globally and replace zero cardinalities by one before logs.
+We work in $\SO(3)$ with rotation angle distance. For half-integral
+spin choose a lift per list entry. Changing lifts preserves all absolute
+values, and translated phased sums can use the product lifts.
+
+Align the orbit vectors of a list in $Z(l)$ against $b$. Their mean
+has norm at least $e^{-l}$. The average real pair correlation is
+therefore at least $e^{-2l}$, and at least $e^{-2l}/2$ of pairs have
+absolute correlation at least $e^{-2l}/2$. This works on every sublist.
+A good row gives a separated list of relative products.
+
+Here is a direct substitute for ED's moment estimate. Subdivide a
+$\sqrt d$ ball into $O(e^{6l})$ balls of radius $c e^{-2l}\sqrt d$,
+then take a good row in a largest piece. In log coordinates multiplied
+by $j+1$ the relative products give points $z$ with constant minimum
+separation. Write $P=|Db|^2$ on the sphere. The Fourier tests
+$\int e^{iz\cdot x}P(x)\,d\sigma(x)$ have modulus at least
+$\tau=e^{-2l}/4$. Indeed along the test axis the azimuthal integration
+kills cross terms and at weight $m$ the variable $(1+x_3)/2$ has
+beta parameters $j+m+1,j-m+1$ by the binomial expansion.
+Thus $x_3$ has mean $m/(j+1)$ and variance at most $1/(2j+3)$.
+The error is at most $\|b\|^2|z|/\sqrt{2j+3}$ by Lipschitz continuity,
+small enough for fixed small $c$, up to the choice of sign convention.
+
+For $s$ points mutually $R$-separated, average the exponentials
+with aligned phases. The squared norm of the average is at most
+$1/s+1/R$ by the spherical sinc integral. Since $\|P\|_2\le2$,
+\[
+ \tau^2\le4(1/s+1/R).
+\]
+Take $R=16/\tau^2$. A maximal such list covers the points by
+$O(R)$ balls, each holding $O(R^3)$ points. Restoring subdivision
+and row losses gives $B_{1/2}(l)\ll l$ for $l\ge1$.
+This avoids substituting a potentially tiny moment into the logarithm
+in ED's unit-vector statement.
+
+\section{The two product comparisons}
+
+Put $0<\alpha\le1/4$, $r=j^{-\alpha}$, $B=B_\alpha(l)$ and
+\[
+ U=B_\alpha(12l)-B+B_{2\alpha}(12l)+Hl .
+\]
+We verify $B\ll U$ whenever $N\ge\lceil C_5l\rceil$.
+If $\alpha X\le C_1Hl$, subdivision into $r^2$ balls suffices.
+Otherwise suppose $B$ exceeds a sufficiently large constant times
+$U$. All constants below can be fixed before this last multiplier.
+
+A good row of a maximizing list gives $S\subset Z(3l)$ within
+$2r$ of identity, of size $\ge e^{B-O(l)}$. Repeating the argument
+gives density at least $e^{-7l}$ of pairs with $x^{-1}y\in Z(7l)$.
+These products lie in a $4r$ ball and cost at most $O(e^{B_\alpha(12l)})$
+balls of radius $d$.
+
+\paragraph{Orientation and entropy.}
+Apply \href{https://arxiv.org/pdf/math/0601431}{Tao, Product set estimates for non-commutative groups, v3, Theorem 6.10(ii) to (iv)}
+to the inverse first list and unchanged second. Compact $\SO(3)$
+has bi-invariant metric and doubling volume. In both applications
+the separated lists have sizes $e^{B+O(U)}$, graph density
+$\ge e^{-O(U)}$, and product covering number $\le e^{B+O(U)}$.
+Separation and doubling compare entropy (covering number here)
+to cardinality also in the product metric. Thus $K=e^{C U}$ works
+in the theorem with fixed ambient compact set and radius bound.
+It places large parts in $xQ$ and $Qy$ respectively. Undoing inversion
+gives $Qx^{-1}$ and $Qy$. Hence within-list differences $ab^{-1}$
+on either side lie in the \emph{same} $Q^2$. The polynomial loss
+and approximate group property yield $N_d(Q^i)\le e^{B+O_i(U)}$
+for fixed $i$. No cross difference membership is assumed.
+
+\paragraph{Localizing the powers.}
+Any surviving sublist of $S$ or its left translate has at most
+$e^{O(U)}$ points per fixed multiple of an $r^2$ ball, by translating
+back and using $B_{2\alpha}(12l)$. Thus $e^{B-O(U)}$ centers can
+be chosen separated by $4(C_3+1)r^2$. Right multiply
+$Q^8\cap B(1,C_3r^2)$ by these centers. The copies lie in one
+right translate of $Q^9$ and have mutual distance $>2d$ since
+$r^2\ge\sqrt d$. Comparing covers gives local cost $e^{O(U)}$.
+Also balls of radius $M\sqrt d$, $M=e^{C_4Hl}$, contain at most
+$e^{O(U)}$ list points by subdivision. This supplies differences
+of angle at least $M\sqrt d$ whenever needed.
+
+\paragraph{First comparison.}
+Fix such a difference $h$ with axis $u$ in a surviving list and
+take $g_x=xx_*^{-1}$ there. The commutators $[g_x,h]$ lie in
+the localized power by the bilinear commutator bound at identity.
+On a sublist $S''$ of size $e^{B-O(U)}$ they lie in one $d$ ball.
+Right multiplication by $h$ and the Lipschitz logarithm give
+$|g_xu-g_yu|\ll d/\angle(h)\le\sqrt d/M$.
+Since $xy^{-1}=g_xg_y^{-1}$, it moves $g_yu$ by this amount.
+The chord formula therefore places every difference of angle
+$\ge M\sqrt d$ within $O(M^{-2}+r)$ in unoriented axis distance
+of $u$. The $r$ term accounts for changing $g_yu$ back to $u$.
+
+\paragraph{The critical change.}
+Align the mean $w$ on $S''$ against $b$. It has overlap at least
+$e^{-3l}$. With $n=\lceil C_5l\rceil\le N$,
+\[
+ \E\operatorname{Re}\langle\pi_j(k)w,\pi_j(k')w\rangle
+ =\|T^nw\|^2\ge e^{-6l}.
+\]
+Choose $C_5$ to make bad probability $\le e^{-7l}/4$, then $C_4$
+and $C_1$ to make the axis errors below $e^{-Hn}/10$.
+A good translate pair has real correlation at least $e^{-6l}/2$.
+Expanding it gives at least $e^{-10l}$ density of cross products
+in $Z(10l)$, since each term has modulus at most one. These lie
+within $4r$ of $k^{-1}k'$. The axis was fixed before the independent
+draw. Neither translated list needs individual membership in $Z$.
+
+\paragraph{Second comparison.}
+Use a fresh $Q$ for this graph. Large differences $h_1,h_2$ in
+the survivors have axes $u_1,u_2$ with sine separation
+$\gtrsim e^{-Hn}$ by conjugation. For $g_x$ from the first side
+both commutators belong to the localized power. There are only
+$e^{O(U)}$ pairs of covering balls. Within one pair the log estimate
+bounds both $|g_xu_i-g_yu_i|$ by $O(\sqrt d/M)$. At least one
+axis makes sine $\gtrsim e^{-Hn}$ with the axis of $g_y^{-1}g_x$
+by the triangle inequality on unoriented lines. Hence each fiber
+has diameter $O(e^{Hn}\sqrt d/M)=O(\sqrt d)$, and contains
+$e^{O(U)}$ points. This contradicts surviving size and proves
+the recurrence. In particular the proof pays for a fresh walk
+only through the inequality $n\le N$.
+
+\section{Can one smoothing time cover every threshold?}
+
+Write $F_i(l)=B_{2^{-i-1}}(l)$, $0\le i\le m$, with $m$ least
+such that $3\cdot2^{-m-1}\le\eta/(2H)$. Rearranging the recurrence
+gives $F_i(l)\le qF_i(12l)+CF_{i-1}(12l)+CHl$ for $i>0$
+with fixed $q<1$. For $W$ fixed large and $\rho=q+C/W<1$,
+$R=\max_i W^{-i}F_i$ satisfies $R(l)\le\rho R(12l)+CHl$
+by the local bound. Thus
+\[
+ B_*(L)\le \eta X/(2H)+O(1)+
+ W^m\left[\rho^s(3X+O(1))+CHL\sum_{i<s}(12\rho)^i\right].
+\]
+The first term covers the group at the outer radius.
+Since $m=O_\eta(\log(2H))$, choose $s=O_{\eta,c_*}(\log(2H))$
+so the terminal term costs $\le\eta X/(2H)$ for $X\ge1$.
+Both $W^m$ and $12^s$ are polynomial in $H$. In particular one
+can choose $C,P$ independent of $X,L,N$ such that
+\[
+ B_*(L)\le\eta X/H+CH^PL\quad\text{for }N\ge CH^PL.
+\]
+The requirement covers the largest ceiling $\lceil C_5 12^{s-1}L\rceil$.
+Every use concerns the same $b$.
+
+Take $n_0$ largest even $\le X/(2H)$. Two samples in one $d$ ball
+move a fixed axis within $2d\le e^{-Hn_0}$, giving ball probability
+$\le e^{-c_2X/H}$ for $X/H$ large. Fix $\eta=c_2/4$, then
+$L=\delta X/H^{P+1}$ and $N=\lceil CH^PL\rceil$ with
+$\max(C,1)\delta<c_2/4$. Require $L\ge10$.
+In fact take $v$ any unit vector in the spectral subspace
+$I-T\le\lambda$, $\lambda\le c_3H^{-P}\le1/2$. Projection of
+$a$ there has norm at least $\|Dv\|_1$. Evenness gives
+\[
+ \langle a,T^{n_0+2N}a\rangle
+ \ge (1-\lambda)^{n_0+2N}\|Dv\|_1^2 .
+\]
+The rest of the spectrum contributes nonnegatively even if $T$
+has eigenvalue $-1$. Since $n_0+2N=O(X/H)$, choose $c_3$
+so $2\lambda(n_0+2N)\le L/4$. If $\|Dv\|_1\ge e^{-L/8}$,
+the expectation is at least $e^{-L/2}$. Thus $Z(L)$ carries
+at least $e^{-L/2}/2$ probability. Its maximal packing covers it,
+forcing $B_*(L)\ge c_2X/H-L/2-\log2$, a contradiction.
+This proves SF's test even for the whole indicated slow subspace.
+Increasing the common exponent to $B\ge P+1$ covers all cutoffs.
+
+\section{Descent and the order of the limits}
+
+Return to a bottom eigenvector $v$. The modulus $|Dv|$ has norm one,
+is right torus invariant and has left walk energy at most $\lambda_j$
+by the reverse triangle inequality. For right multiplication derivatives
+normalized to spin Casimir, the vertical derivative of $Dv$ has squared
+norm $j^2$, leaving $j$ horizontally. Applying the smooth modulus
+$\sqrt{|Dv|^2+\epsilon^2}$ and weak lower semicontinuity bounds the
+spherical Dirichlet integral by $j$. The lost squared mass is at most
+\[
+ \Delta(X)=(J+1)^2e^{-2X/(CH^B)}+e^{-3X/4}.
+\]
+Indeed the low projection kernel has diagonal $(J+1)^2$ and the high
+Casimir is at least $j^{7/4}$. Orthogonality for the walk gives an
+integer $J<l\le j^{7/8}$ with $\lambda_l\le\lambda_j/(1-\Delta)$.
+
+Stop when $X\le C_JH^{B_1}$ or $\lambda_j\ge c_JH^{-B_1}$,
+$B_1\ge B$. Going backwards over the steps actually taken gives
+$X_i\ge C_JH^{B_1}(8/7)^i$. Since $(8/7)^i\ge1+i/7$, both
+loss series are dominated by geometric sums made arbitrarily small
+by $C_J$ for each fixed $J$. The product is at least $1-\sum\Delta
+\ge1/2$. This includes immediate stopping and proves
+\[
+ \lambda_j\ge\tfrac12\min\left(c_J H^{-B_1},
+ \min_{J<l\le\exp(C_JH^{B_1})}\lambda_l\right).
+\]
+The floor $J$ is fixed before the mesh limit. No bound uniform in
+$J$ on $C_J$ or $c_J$ is needed.
+
+\section{Arithmetic and the initial range}
+
+For $t=a/b$ small and reduced set $\phi=2\arctan(t/2)$,
+$\theta=2\arctan(\sqrt3 t/2)$. The signed uniform triple uses
+eigenangles $\theta,\phi,\theta$. In $\SO(3)$ the angles double.
+Two perpendicular rotations of angle $2\theta$ have order greater
+than five or infinite. Finite rotation group classification excludes
+finite closure since in cyclic and dihedral groups all such rotations
+share an axis. A proper positive-dimensional closed subgroup preserves
+a line by the cross-product Lie bracket. Hence closure is full,
+precluding virtual solvability by taking the closure of a finite-index
+solvable subgroup.
+
+Apply \href{https://arxiv.org/pdf/0804.1395}{Breuillard, A strong Tits alternative, Theorem 1.1}
+in dimension three with identity adjoined. The resulting free pair
+has bounded length independent of $t$. In its action on unoriented
+axes each stabilizer is cyclic or trivial. Reversal requires torsion,
+and rotations fixing a directed axis commute. For cyclic stabilizer,
+lift finite-support coset functions on representatives times a
+length-$m$ interval of stabilizer powers, normalized by $m^{-1/2}$.
+Fixed edge shifts lose $O(1/m)$ in each pairing. Thus the free
+average has norm at most $\sqrt3/2$ by the free tree bound
+(orient toward an end and sum parent-child products by Cauchy--Schwarz).
+Telescoping words gives an absolute top gap on every discrete axis
+orbit for the triple. Entrywise positivity bounds absolute Rayleigh
+quotients by those on absolute values.
+
+For relative words of length $2n$ use
+$D_0=((4b^2+a^2)(4b^2+3a^2))^2$ as single-step denominator
+over $\mathbb Z[\sqrt3]$ by double angles. Stack rows of $g\mp I$
+for all returns to a given line within $e^{-Hn}$, choosing signs
+separately. A minor times $D_0^{6n}$ is integral and its conjugate
+is $O(D_0^{6n})$ since conjugate rotations remain orthogonal.
+Thus any nonzero minor is $\gtrsim D_0^{-12n}$. Testing on the
+line gives $O(e^{-Hn})$ for each minor. For $H=C\log(2b)$ the
+stack has rank below three. One common exact line contains the
+entire event in its stabilizer. This line may depend on $n$ and
+the initial axis, but the orbit norm bound is uniform. Symmetry gives
+the $2n$-step law and the collision hypothesis.
+
+\paragraph{Short words.}
+For $lt\le\eta_0$ small, the chord bound and spin Casimir give
+$\lambda_l\gtrsim t^2l(l+1)$. Otherwise some axis rotation of
+eigenangle $c/l$ moves the tested vector by a fixed amount since
+one angular momentum has norm on it at least $l/\sqrt3$.
+It suffices to approximate to $\epsilon/l$ with fixed small $\epsilon$.
+For completeness, on a ball of radius $B't^{3/4}$ round three
+Pauli coordinates to powers, leaving error $Bt$ since the product
+error is $O_{B'}(t^{3/2})$. Correct each residual coordinate $z$
+by a signed commutator with complementary angles rounded from
+$\sqrt{|z|/2}$. The bracket constant is two, so rounding and cubic
+errors cost $O_B(t^{3/2})$ in length $O_B(t^{-1/2})$ letters.
+Here $B$ can be fixed before $B'$ by shrinking $t$.
+An error $d'$ is a bracket to first order with factors of size
+$O(\sqrt{d'})$ by the cross product. Approximate both factors by the
+current net. Commutator derivatives cost $O(\sqrt{d'})$ since the
+commutator is constant on either identity axis. Thus error becomes
+$C(d')^{3/2}$ at fivefold length. Choose $B'$ to contain the first
+factors, then all subsequent ones fit. Iterating on $C^2d'$ gives
+\[
+ m\ll t^{-1/2}(1+\log l/\log(1/t))^\gamma,\qquad
+ \gamma=\log5/\log(3/2)<4,\qquad \lambda_l\gtrsim m^{-2}.
+\]
+The last inequality telescopes fixed-probability letters.
+Through $\log l\le t^{-1/9}$ this is $o(t^{-1})$ in length.
+For $t(\log(2b))^A\to0$, $A>10(B_1+1)$, the entire comparison
+window fits eventually for each $J$ and the threshold divided by
+$t^2$ diverges. Thus along any escaping spins the rescaled liminf
+is at least $c(J+1)^2$, allowing a factor four for half spins.
+Sending $J$ to infinity proves divergence.
+
+\section{Two checks of the denominator bound}
+
+\paragraph{Independent route.}
+For $lt>\eta_0$ and $\log l\le t^{-1/9}$ we already have
+$\lambda_l/t^2\to\infty$ uniformly. In the remaining comparison
+window $t^{-1/9}<\log l\le C_J H^{B_1}$, one has
+$t\ge (C_JH^{B_1})^{-9}$. The same word estimate gives
+$\lambda_l\gtrsim_J H^{-(9+2\gamma)B_1}$. Hence $17B_1$ suffices
+as an existential exponent, without the earlier inverse-log proof.
+
+\paragraph{The exponent actually used in SF.}
+Write $u=\log(1/t)$, $L=e^{10u^2}$. To check $B_1+2$ we need the
+stronger bound $c/(u^2\log j)$ above $e^{140u^2}$.
+Here are the details of the two ingredients of SF 13 and 16.
+
+For $L<j\le L^{12}$ choose a balanced binary commutator tree
+with $k=\lceil\log(j/b_0)/(u-\log4)\rceil$ leaves, fixed small
+$b_0>0$. Complementary axes at each node realize any desired
+root axis. Before leaf powers the leading length
+$A=2^{k-1}\prod\alpha_i$ satisfies $A\le b_0/(2j)$ and
+$4^kA\ge(7.6t)^k/2>b_0/j$. Indeed $(4t)^k\ge4tb_0/j$
+and $1.9^k t\to\infty$ since $k\ge10u$. Powers $1,2,4$ realize
+every dyadic multiplier through $4^k$. Select a root length between
+$b_0/(2j)$ and $b_0/j$. For a subtree with $s$ leaves its ideal
+length is at most $(16t)^s/2$. The commutator remainder is bounded
+by $C|X||Y|(|X|+|Y|)$, and ideal brackets attain maximal norm.
+Induction bounds one plus relative vector error by $(1+Ct)^{s-1}$,
+since child norms stay $O(t)$ and $k=O(u)$. Root error after
+representation is $O(b_0kt)$, negligible against the chord movement
+on a Casimir-selected axis. Length is $\le4k2^{\lceil\log_2 k\rceil}$,
+giving $\lambda_j\gtrsim u^{-4}$.
+
+For $j>L^{12}$ put $x=\log j$, $l$ rounded down to a half-integer
+from $j/(L^2x^4)$, $k=j-l$. Embed a unit minimizer as a matrix $A$
+in maximal spin of $V_k\otimes V_l$. The Hilbert--Schmidt unit
+$W=\sqrt{AA^*}$ has conjugation energy $\le2\lambda_j$.
+Indeed absolute value contracts Hilbert--Schmidt distance on
+self-adjoint matrices by expanding in two eigenbases. Apply this
+to the off-diagonal dilations, dropping the other diagonal block.
+Rotating the factors at speeds $1,-k/l$ gives the same first
+density action, hence Casimir form $\le2kj/l$ by differentiating,
+since the mixed angular dot product is $kl$ on maximal spin.
+
+For an orthonormal matrix basis $B_i$ through conjugation degree
+$L$, $\sum B_i^*B_i$ is scalar by invariance, of trace
+$\le(L+1)^2$. Cauchy--Schwarz on rank-one projectors followed by
+the positive spectral decomposition of $W$ bounds low mass by
+$(L+1)^2(2l+1)/(2k+1)$ since $(\tr W)^2\le2l+1$.
+This and the mass above $\sqrt j L x^4$ are $O(x^{-4})$.
+Thus one can continue at energy factor $2(1+O(x^{-4}))$ and
+$x'\le x/2+\log L+4\log x\le3x/4$. In reverse, preterminal
+$x$ grow at least geometrically from $12\log L$, so
+$\sum(\log L+4\log x)/x=O(1)$ by monotonicity. Consequently
+$x_i\le C2^{-i}x_0$ and the last preterminal index bounds the
+total multiplier by $Cx_0/\log L$. This proves the required
+$c/(u^2\log j)$ with the same triple normalization throughout.
+
+Below $140u^2$ in log spin the short words suffice outside the
+chord range. Above it, $u\le H$ and $\log j\le C_JH^{B_1}$
+give $c_JH^{-B_1-2}$. Taking $J=0$ proves the positive spin
+lower bound. If $t^2(\log(2b))^{B_1+2}\to0$, the fixed-$J$
+argument again gives divergence on escaping spins.
+
+\section{Returning to the nine directions}
+
+Use $-\tr(XY)$ and height $h=p+q$. The pair angular momenta
+span the algebra, so the sum of pair Casimirs dominates a fixed
+multiple of $c_{p,q}I$, where
+$c_{p,q}=2(p^2+pq+q^2+3p+3q)/3$ by the $A_2$ weight pairing.
+Each pair Casimir is also bounded above by $C h^2$ for $h\ge1$.
+On some pair its expectation is at least $a h^2$, hence mass
+at least $a/(2C)$ lies at eigenvalues $\ge a h^2/2$.
+The original form dominates $1/7$ times that pair's uniform
+triple form since the smallest direction weight is $1/21$.
+This proves the rational bound and transfers divergent rescaled
+energy to every sequence $h\to\infty$ under either sufficient
+condition. The choice of pair may vary with the vector.
+
+The weighted frame is $3/7$ times identity. Off diagonal the
+products are $2(3/14)=6(1/14)$, and diagonally the three differences
+give three times the identity on the trace-zero plane before the
+extra factor $3/21$. Signed Taylor expansion therefore gives
+$(3/14)c_{p,q}t^2I+O_h(t^4)$. The minimum nonzero Casimir $8/3$
+occurs only at $(1,0),(0,1)$, with next value $6$ at $(1,1)$.
+On the defining type each signed pair average acts by cosine
+on its plane and identity off it. Each coordinate is active twice,
+giving $2[(3/14)(1-\cos\phi)+(1/14+1/21)(1-\cos\theta)]$,
+and conjugation preserves that scalar. This yields the opening
+formula. Left and right walks are unitarily equivalent by inversion.
+
+In fact after deleting constants and both fundamental spaces,
+the rescaled bottom tends to $9/7$ by the same subsequence argument
+and the adjoint upper bound. An approximate competitor either has
+a constant-type subsequence or escapes in height. The latter is
+excluded uniformly, even when the infimum is approached only by a
+sequence. Thus the minimizing eigenspace has complex dimension
+$3^2+3^2=18$ by Peter--Weyl. This separation also explains why
+the factor two in the height comparison cannot alter the exact
+leading constant. It is paid only to exclude escaping types.
+\end{document}
+

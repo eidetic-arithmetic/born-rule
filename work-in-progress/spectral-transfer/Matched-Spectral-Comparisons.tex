@@ -1,0 +1,495 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\id}{\mathbf1}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\arcosh}{\operatorname{arcosh}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\setlength{\emergencystretch}{2em}
+\title{Matched Spectral Comparisons\\[3pt]\large Free groups, shrinking rotations and sharp mixing bounds from conductance}
+\author{Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask how much concentration can survive a spectral comparison. For symmetric chains with prescribed conductance we find a single stochastic kernel whose endpoint law majorizes all competing laws at every time. This gives the sharp polynomial correction to the Cheeger return bound, and the sharp worst-case Gaussian mixing profile for finite chains with a uniform absolute gap. The extremizers are explicit weighted chains.
+
+How much spectral mass can a vector hide above the tree spectrum if all its short nontrivial translates have small overlap with it?
+For the free group we determine the optimum up to constants uniformly in the radius, the error and the spectral threshold, with an asymptotic equivalent at the moving tree edge. In the infinite-radius problem the examples obey the error bound on every nonidentity element. The proof compares the signal and the collisions of the \emph{same} polynomial filter. A quadrature rule constructs the reverse examples.
+We also obtain two-sided local spectral estimates for coherent states of suitable bounded words in two small real rotations. They hold uniformly across the highest weight orbits of $\SU(3)$, including the walls, at a resolution controlled by the height and independent of the arithmetic denominator. The key geometric observation is that a cyclic orbit leaves an unused branch at every vertex of its convex hull in a free tree.
+\end{abstract}
+
+\section{What the comparison preserves}
+Let $A=\int \pi(g)\,d\nu(g)$ for a unitary representation and a probability law, and let $b$ be a unit vector. Write $f(g)=\langle b,\pi(g)b\rangle$. With $X,Y$ independent of law $\nu$,
+\begin{equation}\label{eq:gram}
+ \|Ab\|^2=\E f(X^{-1}Y).
+\end{equation}
+There is a choice here beyond squaring a norm. Once one chooses the filter $A$ that detects a spectral subspace, its \emph{own} collision law must control the exceptional pairs. In particular the useful filter can differ substantially from ordinary walk time.
+
+Here are our main conclusions. For the uniform signed generator average on a free group of rank $d/2\ge2$, put $B=d-1$, $a=\log\sqrt B$ and $\rho=2\sqrt B/d$. If $|f|\le\varepsilon$ on every nonidentity element, then the greatest possible spectral mass on $[q,1]$, for fixed $\rho<q\le1$, is of order
+\[
+     \varepsilon^{\arcosh(q/\rho)/a}.
+\]
+At $q=\rho$ it is of order $(\log(1/\varepsilon))^{-3}$. Theorem~\ref{thm:sharp} gives the transition and finite-radius versions. The comparison is sharp even with sign cancellations among different spectral components. A different phenomenon appears when correlations concentrate on a cyclic subgroup. On the radial polynomial space the entire quadratic form remains comparable in both directions with that of the regular representation (Theorem~\ref{thm:cyclic}). Theorem~\ref{thm:rot} applies this to spectral windows as narrow as $C/\log h$ at a tree edge for all sufficiently small real parameters and large enough representation heights $h$.
+
+The second part, Sections~\ref{sec:cheeger}--\ref{sec:mix}, can be read independently. It arose from asking whether the polynomial improvement at a tree edge could survive arbitrary intervening random steps. For a fixed conductance lower bound $\delta\in(0,1/2)$ write $v=\delta\log((1+\delta)/(1-\delta))$. The sharp leading mixing time on $N$ states in Theorem~\ref{thm:mix} is $(\log N)/v$, and we determine the entire worst-case transition on its $\sqrt{\log N}$ scale. The same comparison yields a continuous-time theorem with arbitrary stationary weights and a trace-distance bound for quantum channels.
+
+\subsection{Signals, collisions and angular separation}
+Let $D$ be a bad set of pairs of endpoints. Suppose a real kernel $K(x,y)=\langle z_x,z_y\rangle$ majorizes $\id_D$ everywhere. Put $C=\|\E z_X\|^2$. For $S=\|Ab\|^2>C$,
+\[
+ \Pr\{(X,Y)\notin D,\ \Re f(X^{-1}Y)\ge(S-C)/2\}\ge (S-C)/2.
+\]
+Indeed the bad contribution is at most $C$, and all terms are bounded above by one. More generally $b$ may be a mean of phased unit vectors. In this case the probability includes the two independent indices of the mean, and the conclusion is about their phased cross coefficient. This follows by expanding the mean before removing the bad pairs. For countable labels and $D$ equality of labels one can take the coordinate vectors. Then $C=\sum p_i^2$ is the exponential of minus the collision entropy. For a finite reversible chain with stationary probabilities $m_i$, using $z_i=e_i/\sqrt{m_i}$ gives $\|\E z_X\|^2=\sum p_i^2/m_i$ with constant contribution one. Multiplying this kernel by $\max_i m_i$ preserves majorization and makes the constant contribution $\max_i m_i$.
+
+The principle applies to arbitrary joint endpoint labels and vectors $(z_X,u_X)$ with $\|u_X\|\le1$ by using $\|\E u_X\|^2$ for the signal. Thus Markov paths, including inhomogeneous paths, need no group structure. In the operator formulation the precise positive operator is $A^*A$. If $\Pi=\id_{[s,\infty)}(|A|)$, then $S\ge s^2\|\Pi b\|^2$. More precisely for a unit test $v$,
+\[
+ S\ge\frac{|\langle v,b\rangle|^2}{\||A|^{-1}v\|^2}
+\]
+on the domain of the inverse orthogonal to its kernel, by Cauchy--Schwarz. The coefficient is best possible for unrestricted $b$ by truncating the inverse at positive singular values bounded away from zero. For $A=T^n$ the singular values are those of the whole product. For example, in the planar representation of the dihedral group take $T=R(I+J)/2$, where $J$ reflects in the horizontal axis and $R$ rotates through a right angle. Then $\|T\|=1$ and $T^2=0$.
+
+For a self-adjoint contraction $T$, spectral theorem gives $S\ge s^{2n}\|\id_{\{|T|\ge s\}}b\|^2$. If $v$ is unit and $\|(T-q)v\|\le e$, its spectral mass outside $[q-u,q+u]$ is at most $e^2/u^2$. For $q>u>0$ we may use
+\[
+ S\ge (q-u)^{2n} (|\langle v,b\rangle|-e/u)_+^2.
+\]
+In continuous time with a nonnegative self-adjoint generator the corresponding multiplier on $[0,\lambda]$ is $e^{-2t\lambda}$. If the comparison kernel has constant part $c$ and remainder at most $D e^{-2t\mu}$, $\mu>\lambda>0$, and the spectral mass is $p$, the favorable margin is at least
+\[
+ p e^{-2t\lambda}-D e^{-2t\mu}-c .
+\]
+For $D\mu\ge p\lambda>0$ its maximum occurs at $2t=\log(D\mu/(p\lambda))/(\mu-\lambda)$. This calculation explains the distinction between a positive margin and a useful size of the margin when $\mu/\lambda\downarrow1$. In the self-adjoint convolution case the two walks can be replaced exactly by one walk of length $2n$ because $\check\nu*\nu$ for $\nu=\mu_0^{*n}$ equals $\mu_0^{*2n}$ for symmetric $\mu_0$. The loss occurs if a one-sided amplitude is squared while the collision estimate is left at the earlier time.
+
+\paragraph{More copies.}
+For $k$ independent pairs the tensor coefficient has mean $S^k$. Simultaneous collisions in all pairs have probability at most $C^k$, so tensoring this test cannot reverse $S\le C$. For collisions in \emph{any} pair the cost is at most $k C$. If all copies must share one label, the scalar probability is $\sum p_i^k$, which cannot in general be replaced by $(\sum p_i^2)^{k-1}$ as an upper bound. Jensen gives the opposite inequality for $k\ge2$. Independent copies of a pure quantum state behave similarly. Their squared fidelity is the corresponding power of the one-copy squared fidelity. A common random unitary acting on many copies instead has filter $\int\pi(g)^{\otimes k}d\nu(g)$, and may introduce invariants, as the alternating tensor of two defining $\SU(2)$ factors shows.
+
+\section{The optimal filter on a free group}
+Use the notation of Section 1. Let $P$ denote the uniform average, $N_0=1$ and $N_k=d B^{k-1}$ for $k\ge1$. The uniform average on the sphere of radius $k$ is $\phi_k(P)$, since cancellation gives
+\[
+ \phi_0=1,\quad \phi_1=x,\qquad d x\phi_k=B\phi_{k+1}+\phi_{k-1}\quad(k\ge1).
+\]
+The root spectral measure of $P$ on the tree will be denoted $\sigma$. It is the Kesten measure
+\[
+ d\sigma(x)=\frac{\sqrt{4B-d^2x^2}}{2\pi(1-x^2)}
+              \id_{[-\rho,\rho]}(x)\,dx .
+\]
+For example, for the unnormalized adjacency the resolvent of a forward branch solves $u=1/(z-Bu)$ with $u\sim1/z$ at infinity, and that at the root is $1/(z-du)$. Substitution and Stieltjes inversion give the formula, with no poles outside the band. The functions $\sqrt{N_k}\phi_k$ are orthonormal by disjoint spheres. Put
+\[
+ K_n(x,q)=\sum_{k=0}^n N_k\phi_k(x)\phi_k(q).
+\]
+This reproduces all polynomials through degree $n$ in $L^2(\sigma)$.
+
+\begin{theorem}[Noisy overlap extremum]\label{thm:sharp}
+Take an integer $R\ge1$ or $R=\infty$, and $0\le\varepsilon\le1$. Let
+\[
+ n=\min\{\lfloor R/2\rfloor,\lfloor\log_B(1/\varepsilon)\rfloor\},
+ \qquad q=\rho\cosh\eta,\quad 0\le\eta\le a ,
+\]
+with the natural infinite conventions. Over all unitary representations and unit vectors satisfying
+$|f(g)|\le\varepsilon$ for $1\le |g|\le R$, let $M$ be the supremum of the spectral mass of $P$ on $[q,1]$. For finite $n$,
+\[
+ M\asymp_d K_n(q,q)^{-1}
+ \asymp_d \frac{e^{-2n\eta}}{(1+\min(n,\eta^{-1}))^3}.
+\]
+If $n\to\infty$ and $\eta\to0$ then $M K_n(q,q)\to1$. In particular, for $n\eta\to v<\infty$,
+\[
+ n^3 M\longrightarrow
+ \frac{dB}{(d-2)^2}\left(\int_0^1 \left(\frac{\sinh(vt)}v\right)^2dt\right)^{-1},
+\]
+with integrand $t^2$ at zero. For $R=2n$ and zero error the exact answer is $K_n(q,q)^{-1}$. For $n=\infty$ the answer is zero.
+\end{theorem}
+
+\begin{proof}
+Writing $c=(B-1)/(B+1)$, the recurrence gives
+\begin{equation}\label{eq:sph}
+ B^{k/2}\phi_k(\rho\cosh\eta)
+   =\cosh(k\eta)+c\coth\eta\,\sinh(k\eta).
+\end{equation}
+All terms are increasing in $\eta\ge0$, as $\sinh(k\eta)/\sinh\eta$ is a symmetric sum of exponentials. The expression is comparable to $e^{k\eta}(1+\min(k,\eta^{-1}))$ by splitting at $k\eta=1$. Summing squares proves the second comparison: the last $1+\lfloor\min(n/2,1/\eta)\rfloor$ terms give the lower bound up to constants, and a geometric sum gives the upper bound. Riemann summation gives the displayed limit for $n^3/K_n(q,q)$.
+
+For the upper bound, any polynomial $F$ of degree $\le n$ acting on the group has coefficients supported on the ball of radius $n$. Their squared sum is $\|F\|_{L^2(\sigma)}^2$. Its squared action on $b$ thus satisfies
+\begin{equation}\label{eq:ball}
+ \|F(P)b\|^2\le(1+C_d\varepsilon B^n)\|F\|_{L^2(\sigma)}^2
+\end{equation}
+by expanding all pairs and applying Cauchy--Schwarz to the off-diagonal terms. It suffices even to bound the absolute value of each spherical \emph{mean} of $f$, since the coefficients of $F^*F$ are radial. For $F=K_n(\cdot,q)$ the rightmost norm squared is $K_n(q,q)$ and $F\ge K_n(q,q)$ on $[q,1]$. Its coefficients are nonnegative, so this really is a matched endpoint comparison after normalization. Among degree-$n$ polynomials with $F(q)=1$, the normalized kernel uniquely minimizes the diagonal cost by reproduction and Cauchy--Schwarz. Taking arbitrarily large degrees handles $n=\infty$.
+
+\paragraph{Constructing the reverse examples.}
+Every probability $\nu$ on $[-1,1]$ occurs as the spectral measure of a vector with radial coefficients $f(g)=\int\phi_{|g|}(x)d\nu(x)$. To see this for $\delta_x$, take the character sending every positive generator to $\exp(i\arccos x)$. Average its Gram matrices on the vertices of the tree over automorphisms fixing the root. Two vertices at distance $k$ yield a uniform reduced difference word of length $k$. Indeed the two suffixes beyond their common prefix start in a uniformly chosen ordered pair of distinct directions after averaging the incoming direction, and subsequent choices are uniform without immediate reversals. With only one suffix its first direction is uniform for the same reason. Thus the averaged matrix has entries $\phi_k(x)$ by the recurrence. Integrate and take the Hilbert space of the resulting positive kernel, with the group acting by left translation. Moments determine the spectral measure on this compact interval.
+
+Fix an integer $m\ge1$. Use the $m$-node Gaussian quadrature for $(q-x)d\sigma(x)$ with nodes $x_i\in(-\rho,\rho)$ and weights $w_i>0$. For completeness the degree-$m$ monic orthogonal polynomial has $m$ distinct interior roots, since otherwise multiplication by the factors at its interior sign changes contradicts orthogonality. Division by it gives exactness through degree $2m-1$ for interpolation at its roots, and the squared cardinal polynomials give positivity. Set
+\[
+ \nu_m=p\delta_q+\sum_i \frac{w_i}{q-x_i}\delta_{x_i},
+ \qquad p=1-\sum_i\frac{w_i}{q-x_i}.
+\]
+Subtracting the value at $q$ shows exactness for $\sigma$ through degree $2m$. The squared cardinal polynomial for $q$ now proves $p>0$. In fact $p=K_m(q,q)^{-1}$ because the minimum integrated square at prescribed value one at $q$ equals $p$ by this quadrature and cardinal polynomial. Thus the first $2m$ nonconstant coefficients vanish. Taking $m=n$ gives equality for the even radius with zero error (for $n=0$ use $\delta_q$).
+
+We need uniform control even beyond the last matched moment. We claim
+\[
+ \sum_i \frac{w_i}{q-x_i}(\rho^2-x_i^2)^{-1/2}\le C_d .
+\]
+On the right half it suffices to integrate $(q-x)^{-1}(\rho-x)^{-1/2}$ by the Gaussian rule, and on the left half to integrate $C_d(\rho+x)^{-1/2}$. In each case include all nodes. These functions have nonnegative $2m$th derivative in the open interval. The interpolant matching values and first derivatives at the $m$ nodes lies below the function by the Hermite remainder formula. Hence the quadrature sum is bounded by the integral against $(q-x)d\sigma$, uniformly finite even at $q=\rho$.
+By \eqref{eq:sph} with imaginary argument, the interior nodes therefore contribute $O_d(e^{-ak})$ to the $k$th coefficient. For $k\ge2m$, the exterior atom contributes at most
+\[
+ C_d e^{-2ma}
+ e^{-(a-\eta)(k-2m)}
+ \frac{1+\min(k,1/\eta)}{(1+\min(m,1/\eta))^3}
+ \le C'_d B^{-m}.
+\]
+For the last inequality use $\eta\ge a/2$ or absorb the linear growth in $k-2m$ by the exponential. Consequently all coefficients after radius $2m$ are $O_d(B^{-m})$.
+
+If the radius limits $n$, choose $m=\max(1,\lceil R/2\rceil)$, and otherwise take $m=n+C_d$ for a sufficiently large fixed integer. These choices give the lower bound. To obtain the equivalent for $\eta\to0$, the bounded increase in degree changes $K_n(q,q)$ by a factor tending to one. In \eqref{eq:ball} decrease the upper-bound degree by an integer tending to infinity but $o(\min(n,1/\eta))$. Then the error tends to zero and the removed terms are a vanishing fraction by \eqref{eq:sph}. This proves all assertions.
+\end{proof}
+
+\paragraph{Graphs and sharpness.}
+For the simple walk on any $d$-regular graph, apply the same proof to normalized nonbacktracking averages. The recurrence is identical, and their products have the same coefficients by lifting paths to the tree. If the nonbacktracking return probabilities at a vertex through $2n$ are bounded by $\varepsilon$, the local spectral mass on $[q,1]$ is at most $(1+C_d\varepsilon B^n)/K_n(q,q)$. Averaging the return hypothesis instead gives the same bound on the fraction of eigenvalues, with multiplicity. In particular a tree ball of radius $n$ suffices for the zero-error upper estimate. For the negative edge replace $P$ by $-P$ and use absolute values. This is a local finite-error form of the moment method behind graph density estimates. The extremizers above are unitary states. No graph realization is asserted. Also an infinite-radius bound with $\varepsilon<1$ cannot hold in finite dimension for a free group, by compactness of the unitary image closure.
+
+\section{What a cyclic exceptional set costs}
+We next allow correlations of modulus one on an entire cyclic subgroup. All comparisons in this section are uniform over the subgroup, including conjugates, and over its character.
+
+\begin{theorem}\label{thm:cyclic}
+Let $H$ be cyclic or trivial in the free group of rank $d/2\ge2$. Suppose $|f(g)|\le\varepsilon$ for $|g|\le2n$, $g\notin H$. Then every polynomial $F$ of degree at most $n$ satisfies
+\[
+ (c_d-C_d\varepsilon B^n)\|F\|_{L^2(\sigma)}^2
+ \le \|F(P)b\|^2
+ \le (C_d+C_d\varepsilon B^n)\|F\|_{L^2(\sigma)}^2 ,
+ \qquad c_d>0 .
+\]
+For a coefficient supported exactly inside $H$ with no length cutoff the vector spectral measure has density between $c_d$ and $C_d$ relative to $\sigma$.
+\end{theorem}
+
+\begin{proof}
+First consider the tree, writing $A$ for unnormalized adjacency. For $x\in(-\rho,\rho)$ and vertices $v,w$, the density of the matrix spectral measure of $A/d$ relative to $\sigma$ is
+$\phi_{\operatorname{dist}(v,w)}(x)$. Indeed root-preserving symmetries make all entries at a given distance equal, and averaging over that sphere gives the polynomial $\phi_k$.
+
+We need a lower bound for this matrix compressed to any finite part of $H$. Its finite convex hull $S$ has degree at most three. To see this write a generator as $l u l^{-1}$ with $u$ cyclically reduced and no cancellation. Its powers lie on a translation axis or on mutually disjoint segments attached to that axis at the distinct points $l u^k$. The case of a trivial subgroup is immediate. Since $d\ge4$, every vertex of $S$ has at least one neighbor in an unused branch. For $z$ in the upper half-plane the compression of $(z-A)^{-1}$ to $S$ equals the inverse of
+\[
+ M=z I-A_S-u(z)\operatorname{diag}(d-\deg_S v),
+ \qquad u(z)=\frac{z-\sqrt{z^2-4B}}{2B},
+\]
+by eliminating the exterior branches, with the root chosen so $u(z)\sim1/z$. At $z=dx+i0$ the imaginary part of $M$ dominates $\sqrt{4B-d^2x^2}\,I/(2B)$ and $\|M\|\le C_d$. Thus $-\Im M^{-1}=M^{-*}(\Im M)M^{-1}$ dominates $c_d\sqrt{4B-d^2x^2}\,I$. Stieltjes inversion, with the fixed rescaling by $d$, gives the desired lower bound relative to $\sigma$. For the upper bound, \eqref{eq:sph} gives $|\phi_k(x)|\le (1+k)B^{-k/2}$. Along the cyclic orbit the distance to the $i$th neighbor in either direction is at least $i$, so the absolute row sums are bounded by $C_d$ (use the exponentially decreasing envelope of this bound).
+
+For $H=\langle h\rangle$ infinite cyclic and any $\zeta$ on the unit circle this implies
+\[
+ c_d\le 1+2\Re\sum_{k\ge1}\zeta^k\phi_{|h^k|}(x)\le C_d .
+\]
+Indeed compress to the first $m$ powers, use the normalized vector with entries $\zeta^j/\sqrt m$ and let $m\to\infty$. Absolute convergence justifies the limit. Integrate over the spectral measure of $\pi(h)$ in $b$ to replace $\zeta^k$ by $f(h^k)$. For trivial $H$ take the function one. The resulting density $D$ satisfies
+\[
+ \int |F|^2D\,d\sigma=\sum_{g\in H} a_g f(g),
+\]
+where $a_g$ is the coefficient of $g$ in $F(P)^*F(P)$ on the formal group. This follows from the tree matrix entries and the support of $F(P)^*F(P)$ in radius $2n$. The remaining sum has absolute value at most $C_d\varepsilon B^n\|F\|_{L^2(\sigma)}^2$ as in \eqref{eq:ball}. The all-degree statement follows by approximation, or by equality of all moments.
+\end{proof}
+
+\begin{corollary}[A local spectral law]\label{cor:local}
+Suppose a probability $\nu$ on $[-1,1]$ satisfies
+\[
+ c\int|F|^2d\sigma\le\int|F|^2d\nu\le C\int|F|^2d\sigma
+ \qquad(\deg F\le n).
+\]
+For $n$ large enough and $0\le\theta\le\pi$, put $x_0=\rho\cos\theta$, $w=(\sin\theta+n^{-1})/n$. Then for a fixed sufficiently large $D$,
+\[
+ \nu([x_0-Dw,x_0+Dw])\asymp_{c,C,d,D} \frac{(\sin\theta+n^{-1})^2}{n}.
+\]
+Moreover $\nu([q,1])\le C/K_n(q,q)$ for $q\ge\rho$ up to one, and likewise at the negative edge.
+\end{corollary}
+
+\begin{proof}
+The last assertion follows from the reproducing polynomial. We detail the localization since $\nu$ can put mass outside the tree band. Let
+\[
+ J_m(t)=\left(\frac{\sin(mt/2)}{m\sin(t/2)}\right)^2,
+ \qquad F_m(\rho\cos r)=(J_m(r-\theta)+J_m(r+\theta))^3 .
+\]
+The even trigonometric polynomial defines an ordinary polynomial of degree $\le3(m-1)$. For $r\in[0,\pi]$ it is bounded by $C(1+m|r-\theta|)^{-6}$ and bounded below by a positive constant for $|r-\theta|\le1/m$. The measure $\sigma$ in $r$ is comparable to $\sin^2r\,dr$. Write $A_m=(\sin\theta+m^{-1})^2/m$, $w_m=(\sin\theta+m^{-1})/m$. Then
+\[
+ \int|F_m|^2d\sigma\asymp A_m,\qquad
+ \int (x-x_0)^2 |F_m|^2d\sigma\lesssim w_m^2 A_m .
+\]
+Indeed on the region $m|r-\theta|\le L$, $L\ge1$, the mass is $O(L^3 A_m)$ and $|x-x_0|\le C L^2w_m$ by Taylor expansion. Sum dyadically, and integrate over the central interval for the lower bound (at an endpoint use its half farther from the endpoint).
+
+Take $m=\lfloor n/4\rfloor$. The hypothesis applies to both $F_m$ and $(x-x_0)F_m$, so a fixed large $D$ leaves at least $c' A_m$ of the weighted $\nu$ mass within $Dw$. There $|F_m|\le C_D$, including beyond the tree band. Indeed a window crossing an edge has $\min(\theta,\pi-\theta)\le C_D/n$, hence the complex angle representing its exterior portion has imaginary part $O_D(1/n)$. The Fourier coefficients of $J_m$ are nonnegative of sum one, giving the asserted bound. This proves the lower estimate.
+
+For the upper estimate inside the band, $|\cos r-\cos\theta|\gtrsim |r-\theta|(\sin\theta+|r-\theta|)$ on $[0,\pi]$ by the product formula for the difference of cosines. Thus the window lies within $C_D/n$ in angle. Use $F_{m'}$ with $m'$ a sufficiently small fixed multiple of $n$ rounded down so it is bounded below there. The upper polynomial estimate gives $O_D(A_n)$. Outside the band the already proved edge bounds give $O(n^{-3})$.
+\end{proof}
+
+\paragraph{An improvement in scale.}
+Even when the walk and the exceptional event have exactly the same exponential rate, information survives in the polynomial factor. At the tree edge the single-sphere test costs order $n^{-2}$ on the diagonal after normalization, from $\phi_n(\rho)$. The reproducing filter gains another factor $n$ by retaining the independent radial coordinates. This is a gain in a critical comparison where adjusting ordinary exponential decay alone is ineffective.
+
+\section{A uniform application to shrinking rotations}
+Consider
+\[
+ R_i(t)=(I-tX_i/2)^{-1}(I+tX_i/2),\qquad
+ X_i=E_{1i}-E_{i1},\quad i=2,3.
+\]
+These are two real letters of the nine-direction regulator. Use any irreducible representation of $\SU(3)$ of highest weight $(p_1,p_2)$ and height $h=p_1+p_2$. A coherent vector means a unit highest weight vector or any of its group translates.
+
+\begin{theorem}[One pair for every coherent state]\label{thm:rot}
+There are absolute constants $L,C,t_0>0$ with the following property. Let $0<t<t_0$ be real and let $n$ be a sufficiently large integer with $n\ge\log(1/t)$. One can choose two words of length at most $L$ in the signed $R_i(t)$ so that their uniform signed average $P$ satisfies, simultaneously for every $\log h\ge C n^2$, every coherent vector $b$, and every polynomial of degree at most $n$,
+\[
+        \|F(P)b\|^2\asymp\int |F|^2d\sigma_{4}.
+\]
+Here $\sigma_4$ is the degree-four Kesten measure. If $t/2=r/s$ in lowest terms, the two original letters themselves work for $\log h\ge C n\log(r^2+s^2)$ without the lower restriction $n\ge\log(1/t)$. In both cases Corollary~\ref{cor:local} holds for each such vector spectral measure and for the normalized eigenvalue counting measure. In particular at either tree edge $\pm\sqrt3/2$ the mass in a window of radius $D/n^2$ is comparable to $n^{-3}$ for sufficiently large fixed $D$.
+\end{theorem}
+
+The arithmetic input is the specialization argument of \cite[\S39]{SF}. Its use here requires choosing a single specialization before choosing a line, a height or even the pair of words.
+
+\begin{lemma}\label{lem:spec}
+Fix $A>0$. Every finite list of integer polynomials of degree $\le An$ and coefficient norm $\|\cdot\|_1\le e^{An}$, all of absolute value $\le e^{-C_A n^2}$ at the same $0<t<1/2$, vanishes at one real $\tau$ within $e^{-2n}$ of $t$, for $C_A$ sufficiently large and $n$ sufficiently large.
+\end{lemma}
+\begin{proof}
+If needed choose a nonzero member. Factor it into primitive irreducibles and a nonzero integer. For $W(Q)=\deg Q+\log\|Q\|_1$ the sum of weights of nonconstant factors with multiplicity is $O_A(n)$, since Mahler measure is multiplicative, at least one and at most the coefficient norm, and expanding roots costs at most $2^{\deg Q}$ times the Mahler measure. (The upper bound follows by averaging $\log|Q|$ on the unit circle.) Thus for any sufficiently large fixed $D$ one factor $Q$ has $|Q(t)|\le e^{-Dn W(Q)}$, taking $C_A$ large enough. If a nonzero list member $U$ were coprime to $Q$, its nonzero integer resultant would equal $VQ+ZU$ with $|V(t)|,|Z(t)|\le e^{C'_A nW(Q)}$. Indeed a row or column of the adjugate of the Sylvester matrix expresses the constant resultant, and each minor uses at most $\deg U$ shifted rows of $Q$ and $\deg Q$ of $U$. Hadamard's bound gives the estimate including the polynomial number of terms evaluated at $t$. The bound applies also to $U=Q'$ and to constants. Choosing $D$ and then $C_A$ large rules out the coprime member and gives $|Q'(t)|\ge e^{-C''_A n W(Q)}$. Unless already zero, $Q$ changes sign between $t$ and $t-2Q(t)/Q'(t)$, by Taylor with $\sup_{[-1,1]}|Q''|\le(An)^2\|Q\|_1$. The step is at most $e^{-2n}$. All list members vanish at this root.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rot}]
+Choose $L$ as in the uniform Tits alternative \cite{Breuillard} in dimension three. For any sufficiently small positive parameter the two rotations generate a dense subgroup of $\SO(3)$. Indeed their distinct axes and orders exceeding five exclude a finite group by the finite rotation group classification. An infinite proper closed subgroup preserves a line since its Lie algebra is one-dimensional by the cross product bracket. Neither rotation of small nonzero angle can preserve a second real line. Density excludes virtual solvability by taking closures and using connectedness. Thus the alternative gives a free pair among the words of length $\le L$ with identity padding.
+
+Consider all signed word strings of length $\le2Ln$ in the original letters with variable parameter $z$. For each such $g$ take the rows of $Y\mapsto gYg^{-1}-Y$ on traceless complex $3$ by $3$ matrices in the off-diagonal unit and successive diagonal difference basis. Clear denominators by $(4+z^2)^{4Ln}$. Every eight-row minor formed from this entire collection is an integer polynomial of degree $O_L(n)$ and norm $\le e^{O_L(n)}$ by direct multiplication. Apply Lemma~\ref{lem:spec} at once to \emph{all} such minors below its threshold at $t$. At the resulting $\tau$, still small and positive since $t\ge e^{-n}$, choose the free pair. Use the same strings at $t$ in the walk.
+
+For any complex line $x$ with orthogonal projection $Q_x$, collect all words in the formal free pair of length at most $2n$ satisfying, at $t$,
+\[
+             \|g Q_x g^*-Q_x\|_{\rm HS}\le e^{-C_1 n^2}.
+\]
+Each corresponding row applied to $Q_x-I/3$ has this small size before clearing, up to a constant. The coordinate norm of $Q_x-I/3$ is bounded below independently of $x$. Taking its unit direction as the first column of a unitary change of basis and bounding the other columns shows all eight-row minors of these rows are $\le e^{O_L(n)-C_1 n^2}$ in modulus after clearing. For sufficiently large $C_1$ they vanish at $\tau$. Thus the words have a common nonzero traceless commutant element there. After multiplying by $i$ if necessary, its Hermitian part is nonzero, traceless and has a simple eigenvalue in dimension three. Its line is fixed by all these words.
+
+A subgroup of real rotations preserving a complex line preserves the real span of the real and imaginary parts of a representative, hence an unoriented real axis. Those reversing it have order two, impossible in the free group. The rest commute, so the collected formal words belong to one cyclic subgroup or are all trivial. Indeed a nontrivial element translates along its tree axis, and its centralizer acts faithfully by translations on that axis.
+
+For rational $t/2=r/s$ use $D_0=r^2+s^2$. The same determinants, cleared by powers of $D_0$, vanish already at $t$ at displacement threshold $D_0^{-C_1n}$. The original pair is free. To see this choose an odd prime dividing $D_0$, which exists by coprimality and $0<r<s$. Reduce each signed rotation multiplied by $D_0$ modulo this prime. The active block becomes
+$2s^2\left(\begin{smallmatrix}1&\pm r/s\\\mp r/s&1\end{smallmatrix}\right)$,
+of rank one, and the inactive entry vanishes. In reduced products consecutive rank-one factors have nonzero row-column pairing. Different planes share exactly the first coordinate and repeating the same signed letter gives normalized pairing two. Thus a nonempty reduced product survives, whereas the scaled identity vanishes.
+
+Finally the highest weight vector is the tensor of $p_1$ copies of $e_1$ and $p_2$ copies of $e_3^*$ in the usual highest weight summand. Choose the line $x$ of a factor of larger multiplicity, using the metric on the dual and translating the line with the vector. Since for unit $u$ spanning $x$ one has $\|gQ_xg^*-Q_x\|_{\rm HS}^2=2(1-|\langle u,gu\rangle|^2)$,
+\[
+ |f(g)|\le \exp(-h\|gQ_xg^*-Q_x\|_{\rm HS}^2/8).
+\]
+Outside the cyclic subgroup this is $\le e^{-\sqrt h/8}$ at the stated heights after increasing $C$. Theorem~\ref{thm:cyclic} applies since $3^n e^{-\sqrt h/8}=o(1)$. Haar averaging the coherent vectors gives the normalized counting assertion by Schur's lemma.
+\end{proof}
+
+\paragraph{An asymptotically exact trace at the same resolution.}
+In the real specialization collect also every sufficiently small entry of $g-I$ after clearing, over the same strings. A nontrivial formal reduced word through $2n$ cannot have all entries that small, since it would be the identity at $\tau$. Thus $\|g-I\|\ge e^{-C_2 n^2}$ for nontrivial short words, with $D_0^{-C_2n}$ in the rational case by direct clearing. For real rotations one eigenvalue is one, so the largest eigenvalue chord $r_g$ is at least $\|g-I\|$. Uniformly in the weight the normalized character is $O(1/(h r_g))$. Indeed by duality take $p_1\ge p_2$. For eigenvalues $z_i$, the Weyl numerator has rows $(z_i^{h+2},z_i^{p_2+1},1)$. Subtract one of a closest pair from the other two rows. If the smallest chord is $b_g$, the numerator is bounded by $2(h+2)(p_2+1)b_g r_g$ and the denominator is at least $b_g r_g^2/2$. Divide by $(p_1+1)(p_2+1)(h+2)/2$ and use continuity. At the stated heights with $C$ increased, each nontrivial short word therefore has normalized trace $O(h^{-1/2})$. The two-sided error version of \eqref{eq:ball} gives, uniformly over the entire degree-$n$ polynomial space,
+\[
+ \left|\frac{\Tr |F(P)|^2}{\dim\pi}-\int |F|^2d\sigma_4\right|
+ \le C\,3^n h^{-1/2}\int |F|^2 d\sigma_4 .
+\]
+The coherent-state comparison need not have relative error tending to zero. For the rational pair a vector in the defining symmetric power along the axis of the first rotation is fixed by it, and the other rotation has coefficient tending to zero as $h\to\infty$ with $t$ fixed.
+
+\paragraph{Why no global gap follows.}
+The chosen pair lies in $\SO(3)$ and may vary with $n$. Its restriction to the symmetric square of the defining three-dimensional representation fixes the metric tensor. Even for arbitrarily high even symmetric powers there is such an invariant. Thus exceptional spectral mass can be small on every coherent state while exceptional eigenvalues persist. The tree-edge law for this pair does not pass to the nine-letter average by an energy comparison.
+
+\section{An exact comparison for inhomogeneous walks}\label{sec:cheeger}
+The comparison on a tree suggests a separate extremal problem. How concentrated can a walk be if every step has prescribed edge expansion? Here there is one extremizer simultaneously for all times and set sizes. It gives an improvement by a factor of order $n^{3/2}$ over using the sharp Cheeger spectral radius bound alone.
+
+For a symmetric stochastic kernel $T$ on a countably infinite set write $T(A,B)=\sum_{i\in A,j\in B}T(i,j)$ and suppose
+\begin{equation}\label{eq:exp}
+ T(A,A)\le (1-\delta)|A|\quad\text{for all finite }A,\qquad 0<\delta<1.
+\end{equation}
+Put $b=(1+\delta)/(1-\delta)>1$, $r=2\sqrt b/(b+1)=\sqrt{1-\delta^2}$. On $[0,\infty)$ with Lebesgue measure form
+\[
+ Kf(x)=\frac{b f(bx)+f(x/b)}{b+1}.
+\]
+Compress $K$ to functions constant on the unit cells $[i,i+1)$, $i=0,1,\ldots$, by averaging on each cell. Call the resulting stochastic matrix $Q_\delta$. For probability vectors $p,q$ write $p\prec q$ if for every $k$ the sum of the $k$ largest entries of $p$ is at most the corresponding sum for $q$.
+
+\begin{theorem}[The most concentrated walk]\label{thm:cheeger}
+Start at a point. At step $i$ apply any symmetric kernel satisfying \eqref{eq:exp} with $\delta_i$. One may insert arbitrary doubly stochastic kernels before, after or between the steps. The final distribution is majorized by
+\[
+        Q_{\delta_n}\cdots Q_{\delta_1} e_0 .
+\]
+Each comparison matrix itself satisfies \eqref{eq:exp} with equality on every initial segment. In particular for constant $\delta$, the exact maximal endpoint probability after $n$ steps equals
+\[
+       Q_\delta^n(0,0)\asymp_{\delta} (1+n)^{-3/2}(1-\delta^2)^{n/2}.
+\]
+The upper bound still holds for nonsymmetric doubly stochastic steps if $T(A,B)\le (1-\delta)(|A|+|B|)/2$ for every finite pair.
+\end{theorem}
+\begin{proof}
+Symmetry gives $2T(A,B)\le T(A\cup B,A\cup B)+T(A\cap B,A\cap B)$. Indeed the difference consists of the two diagonal terms on $A\setminus B$ and $B\setminus A$. With stochasticity,
+\[
+ T(A,B)\le\min\{|A|,|B|,(|A|+|B|)/(b+1)\}.
+\]
+On initial intervals of lengths $s,t$ the continuous comparison kernel gives exactly this minimum, since its integral is
+$(\min(s b,t)+\min(s,bt))/(b+1)$. It is self-adjoint by substitution, and preserves decreasing functions. These facts persist for the unit-cell compression at integer lengths. For arbitrary sets the bound for $K$ by $(s+t)/(b+1)$ follows simply by bounding the first integral after substitution by $t$ and the second by $s$ before substitution. This proves admissibility and equality on initial segments.
+
+Write $p^\downarrow$ for the decreasing rearrangement. By integrating the two-set bound over the level sets of $p$, the mass of $Tp$ on any $k$ vertices is at most the mass of $Q_\delta p^\downarrow$ on its first $k$. If $p\prec q$, this in turn is bounded by the first $k$ mass of $Q_\delta q^\downarrow$, since $Q_\delta\id_{[0,k)}$ decreases. Doubly stochastic matrices preserve the upper majorization bound by the same level set argument with $\min(s,t)$. This proves the exact extremum.
+
+\paragraph{Upper estimate.}
+Relax the unit-cell compression, retaining just the first cell $[0,1)$ and permitting arbitrary variation on $[1,\infty)$. Write $\widetilde K=E K E$ with $E$ averaging that first cell. Iterating this relaxed kernel from $\id_{[0,1)}$ dominates the unit-cell walk in cumulative integrals over all initial intervals. Indeed $\widetilde K$ is self-adjoint and preserves decreasing functions, so respects that order by testing against its images of initial indicators. Averaging a decreasing output over the other unit cells can only decrease its cumulative integrals. Thus $Q_\delta^n(0,0)\le\langle\id_{[0,1)},\widetilde K^n\id_{[0,1)}\rangle$.
+
+On the invariant partition $[0,1)$, $[b^{j-1},b^j)$ for $j\ge1$, the operator $(b+1)\widetilde K$ in the normalized indicator basis has diagonal $(2,0,\ldots)$ and successive off-diagonals $\sqrt{b-1},\sqrt b,\sqrt b,\ldots$. Its first resolvent entry is
+\[
+       (z-2-(b-1)u(z))^{-1},\qquad
+       u(z)=\frac{z-\sqrt{z^2-4b}}{2b}.
+\]
+At the upper edge the denominator is $(\sqrt b-1)^2/\sqrt b>0$, and at the lower edge it is negative. It increases on the two exterior real intervals and does not vanish in the interior of the band by the imaginary part. Thus the first spectral density on this scale is comparable, with constants depending on $b$, to $\sqrt{4b-x^2}$ throughout the band. Integrating the absolute $n$th power and rescaling gives the upper estimate by the elementary beta integral.
+
+\paragraph{Sharpness for every real $b>1$.}
+For integer $b$ the relaxed evolution is already constant on the unit cells. For general $b$ we give a separate construction on counting measure. Use levels of sizes $N_0=1$, $N_{j+1}=\lceil bN_j\rceil$. A point on level $j$ sends mass $\alpha=b/(b+1)$ uniformly to the next level and mass $\beta_j=\alpha N_{j-1}/N_j$ uniformly to the previous level ($\beta_0=0$), holding the remainder. The walk is symmetric, with $\beta_j\le\beta=1/(b+1)$. Charging each internal inter-level transition in both directions to its higher endpoint gives diagonal set mass at most $\sum_{x\in A}(2\beta_{j(x)}+\beta-\beta_{j(x)})\le2\beta|A|$ as required.
+
+Every nonnegative simple up-down path of length $2m$ returning to zero contributes
+\[
+  (\alpha\beta)^m\prod_{j\ge1}(\beta_j/\beta)^{D_j}
+\]
+to the return, where $D_j$ counts downward steps from $j$. Under the uniform distribution on these Catalan paths, $\E D_j\le C(j+1)^2$. Indeed the number of nonnegative prefixes of length $k$ ending at $j$ is at most $C(j+1)2^k/(k+1)^{3/2}$ by reflection and the central binomial bound. Multiply by the analogous reversed suffix count and sum over $k$, using
+$\sum_{k=0}^{2m}((k+1)(2m-k+1))^{-3/2}\lesssim(m+1)^{-3/2}$.
+Divide by the Catalan number $\asymp 4^m/(m+1)^{3/2}$. Since $\log(\beta/\beta_j)\le b^{-j}$ by rounding, Jensen gives a uniform positive lower bound depending on $b$ for the average product. Hence the return is $\gtrsim_b (1+m)^{-3/2}r^{2m}$. A holding step at the root gives the odd times. The already proved extremality transfers this lower bound to $Q_\delta$.
+\end{proof}
+
+\paragraph{Collision entropy and a sharp lazy variant.}
+For constant $\delta$, apply the theorem to the product followed by its transpose. Two independent endpoint labels collide with probability at most $C_\delta(1+n)^{-3/2}r^{2n}$, attained up to constants by $Q_\delta$. Thus the least collision entropy is $2n\log(1/r)+\frac32\log(1+n)+O_\delta(1)$. If each step is $pT+(1-p)U$ where $T$ obeys \eqref{eq:exp} and $U$ is doubly stochastic, the exact majorizer uses $pQ_\delta+(1-p)I$. This follows by the same cumulative inequalities. For fixed $0<p\le1$ the largest atom is then comparable to
+\[
+       (1+n)^{-3/2}(1-p+pr)^n .
+\]
+Indeed expand the binomial and tilt by $r^k$. The remaining expectation of $(1+k)^{-3/2}$ under a binomial with parameter $pr/(1-p+pr)$ is comparable to $(1+n)^{-3/2}$ by the elementary binomial tail estimate. The same expansion with Poisson weights gives $(1+t)^{-3/2}e^{-(1-r)t}$ in continuous time for the generator $T-I$.
+
+\paragraph{Full nine-letter application.}
+Let $\mu_t$ choose the Cayley transforms of both signs of $E_{ij}-E_{ji}$, $\sqrt{-3}(E_{ij}+E_{ji})$, $\sqrt{-3}(E_{ii}-E_{jj})$ with total weights per direction $3/14,1/14,1/21$ for each $i<j$, splitting equally between signs. Write $P_t$ for this average. For rational $t$ and $\log h\ge C n\log D_0$ in Theorem~\ref{thm:rot}, put
+\[
+               R=1-\tfrac37(1-\sqrt3/2).
+\]
+Then for every coherent vector,
+\begin{equation}\label{eq:full}
+ \langle b,\id_{\{|P_t|\ge q\}}b\rangle
+       \le C(1+n)^{-3/2}(R/q)^{2n},\qquad 0<q\le1 .
+\end{equation}
+Indeed, all $2n$-step strings fixing the relevant line within $D_0^{-C_1n}$ fix a common line exactly. The same commutant argument applies after clearing the additional denominator $4s^2+12r^2$ up to fixed factors, since entries are over $\Z[\sqrt{-3}]$ after clearing and every nonzero such integer has modulus at least one. On the discrete orbit of the new line, the two real generators have weight $p=3/7$. Their graph on each of their suborbits is a degree-four tree or its quotient by a cyclic group by the stabilizer argument above. In the latter case it consists of a cycle with trees attached (quotient the translation axis and its branches), allowing a loop or a double edge. Each finite induced subgraph has at most as many edges as vertices, giving \eqref{eq:exp} with $\delta=1/2$. The lazy variant bounds the return of the full law by $C(1+n)^{-3/2}R^{2n}$. The remaining coherent coefficients contribute at most $e^{-\sqrt h/8}$, absorbed by enlarging the height constant. Apply the spectral theorem to $P_t^{2n}$.
+
+For small real $t$, $n\ge\log(1/t)$ and $\log h\ge C n^2$ the same bound holds with an absolute $R<1$ possibly closer to one. Indeed specialize the full rows as before, separating real and $\sqrt{-3}$ coefficients of each minor. At the resulting parameter take a bounded free pair in the real rotations. Their squares also freely generate and have even word lengths. In a fixed even block length $2L$ pad these squares and inverses by inverse pairs. Thus each block contains their symmetric law with a fixed positive weight $p_0$, and the other terms give a doubly stochastic kernel. Apply the lazy variant to $\lfloor n/L\rfloor$ blocks, with leftover steps contractions on the maximum atom, and take $R=(1-p_0+p_0\sqrt3/2)^{1/(2L)}$. This proves \eqref{eq:full}, also for normalized spectral multiplicity after averaging. The gain over ordinary orbit norm comparison is visible even at $q=R$, where the norm estimate alone gives one.
+
+\section{A sharp Gaussian mixing bound from conductance}\label{sec:mix}
+The same comparison determines a worst-case mixing profile for finite symmetric chains. All logarithms are natural. Keep $b,r$ as above and put
+\[
+ v=\delta\log b,\qquad s=\sqrt{1-\delta^2}\log b.
+\]
+Use $\Phi$ for the standard normal distribution function.
+
+\begin{lemma}[The comparison chain in logarithmic coordinates]\label{lem:log}
+For $I_n$ of law $Q_\delta^n e_0$,
+\[
+  \frac{\log(1+I_n)-vn}{s\sqrt n}\ \Longrightarrow\ N(0,1).
+\]
+The maximum of $\log(1+I_j)$ over $j\le n$ has the same limit with this centering and scaling. The least possible endpoint Shannon entropy in Theorem~\ref{thm:cheeger} for constant $\delta$ is
+\[
+                        vn+\tfrac12\log(1+n)+O_\delta(1).
+\]
+\end{lemma}
+\begin{proof}
+From cell $i$ sample $x$ uniformly in $[i,i+1)$, multiply it by $b$ or $1/b$ with probabilities $\alpha=b/(b+1)$ and $\beta=1/(b+1)$, then round down. Thus $Y_n=\log(1+I_n)$ differs from a sum of independent signed $\log b$ increments by an error bounded by $C_b\sum_{j<n}(1+I_j)^{-1}$, by comparing the logarithms before and after the cell choices. This sum has bounded second moment uniformly in time. Indeed
+$\E (1+I_j)^{-2}\le C\max_i Q_\delta^j(i,0)\le C_b r^j$
+by Theorem~\ref{thm:cheeger}, and the triangle inequality applies in $L^2$. This proves the central limit assertion. For the maximum, the maximal drawdown from the final sum, read in reverse order, has the law of the maximum through $n$ of a walk of negative drift, tight by the strong law. The uniform error is tight as well.
+
+Majorization minimizes Shannon entropy at the comparison chain by concavity. For clarity, on a countable set one can use $-u\log u=\int_0^1(\min(u,t)-ut)\,dt/t$ for $0\le u\le1$ and the inequalities for the largest entries. The variable $J=\lfloor Y_n\rfloor$ has maximal atom $O_b((1+n)^{-1/2})$. In fact on the last half of the walk the accumulated log error exceeds one with probability exponentially small, by the same summable estimate. Conditional on the first half, the independent remaining signed sum hits any interval of length three with probability $O_b((1+n)^{-1/2})$ by the central binomial bound. On the other hand $\operatorname{Var} J=O_b(1+n)$, giving entropy at most $\frac12\log(1+n)+O_b(1)$ by adding independent uniform noise on $[0,1]$ and using the Gaussian entropy bound. Since the number of cells in a $J$-bin is at most $e^{J+1}$, conditioning gives the desired upper bound using $\E Y_n=vn+O_b(1)$. For the lower bound the cell probabilities $p_i$ decrease, so $p_i\le C_b/((1+i)\sqrt{1+n})$ by summing over indices between $\lfloor i/2\rfloor$ and $i$, in at most a constant number of bins. Average $-\log p_i$ to finish.
+\end{proof}
+
+\begin{lemma}[Finite sets]\label{lem:finite}
+For symmetric stochastic steps on $N$ points obeying \eqref{eq:exp} for $|A|\le M\le N$, let $F_n(k)$ be the largest mass on $k$ points at time $n$. Then
+\[
+             F_n(k)\le \Pr\{I_n<k\}+(b+1)k/M .
+\]
+The bound allows any starting law and inserted doubly stochastic steps.
+\end{lemma}
+\begin{proof}
+Interpolate cumulative probabilities linearly. For integer $k\le M/(b+1)$ the two-set bound used above holds for sets of sizes $k,t$ with $t\le bk$ since their union has size at most $M$. For $t\ge bk$ the desired minimum is $k$, automatic. Integrating that bound gives
+\[
+       F_{n+1}(k)\le\alpha F_n(k/b)+\beta F_n(bk).
+\]
+This follows also by integrating $K$ over the first $k$ cells. Equality holds for the comparison chain by monotonicity. The error term $k/M$ is harmonic for this recursion because $\alpha/b+\beta b=1$. Above the cutoff the claimed bound is automatic, and at time zero it is immediate. Induct and interpolate at noninteger arguments. Doubly stochastic insertions can only decrease the cumulative probabilities.
+\end{proof}
+
+\begin{theorem}[Gaussian upper envelope and extremizers]\label{thm:mix}
+Fix $0<\delta<1/2$. Consider any sequence of symmetric stochastic matrices on $N\to\infty$ points with conductance at least $\delta$ for all sets of size at most $N/2$ and a uniform absolute gap, meaning that the operator norm on mean-zero functions is at most $1-\kappa$ for some fixed $\kappa>0$. Put
+\[
+ t_N(z)=\left\lfloor \frac{\log N}{v}
+             + z \frac{s}{v^{3/2}}\sqrt{\log N}\right\rfloor.
+\]
+For each fixed real $z$ the worst starting total variation distance from uniform at time $t_N(z)$ has limsup at most $\Phi(-z)$. This holds also for time-dependent choices with the same bounds. For each such $\delta$ there are time-homogeneous examples with a uniform absolute gap depending only on $\delta$ attaining the limit $\Phi(-z)$ for every fixed $z$ with one sequence of starting points.
+\end{theorem}
+\begin{proof}
+Let $a_N=(\log N)^{1/4}$ and $k=\lfloor N e^{-a_N}\rfloor$. At time $t_N(z)-\lceil 2a_N/\kappa\rceil$ the largest $k$ entries have mass at most $\Phi(-z)+o(1)$ by Lemmas~\ref{lem:finite} and \ref{lem:log}. Discard these entries. The remaining subprobability has maximum at most $1/k$, hence after subtracting its own uniform part it has Euclidean norm at most $1/\sqrt k$. After the remaining steps its $\ell^1$ distance to that uniform part is at most $\sqrt{N/k}\exp(-2a_N)=o(1)$. The discarded mass contributes at most its own mass to total variation. This proves the upper bound. More generally it suffices that the absolute contraction hold on this last interval.
+
+For sharpness keep the first $m=\lfloor c N\rfloor$ cells of $Q_\delta$, with $c>0$ a sufficiently small fixed constant. Put $W=N-m$. From each retained cell $i$ distribute its missing row sum $d_i$ uniformly to the $W$ added states, with transpose entries for the reverse transitions. Fill the remaining block with the constant $(1-\sum d_i/W)/W$. This is symmetric stochastic. A set with $u$ retained cells and $w$ added states and $u+w\le N/2$ has internal mass at most
+\[
+       (1-\delta)u+2uw/W+w^2/W\le (1-\delta)(u+w)
+\]
+for $c$ sufficiently small, since $\delta<1/2$. The norm of the retained block is at most $r$ by the dilation formula for $K$ (each scaled dilation contributes $\sqrt b/(b+1)$). The rectangular block has norm at most $\sqrt{m/W}$. On a mean-zero unit vector the absolute quadratic contribution of the constant block is at most $m/W$ by Cauchy--Schwarz and the zero sum. Hence the absolute gap is bounded below by $1-r-2\sqrt{m/W}-m/W>0$ after decreasing $c$.
+
+Start at zero and couple to $I_j$ until first leaving the retained cells. The event $\max_{j\le t_N(z)} I_j<k$ has probability $\Phi(-z)+o(1)$ by Lemma~\ref{lem:log}, and on that event the finite chain lies among the first $k$ states. Their uniform mass tends to zero, proving sharpness.
+\end{proof}
+
+The restriction on negative eigenvalues rules out periodicity. The theorem determines a sharp upper envelope over this class, without asserting cutoff of individual expanding graphs. The examples are weighted chains. Asking for simple regular graphs changes the extremal problem.
+
+\subsection{Continuous time, general stationary weights and quantum channels}
+In continuous time one can drop the absolute gap and allow arbitrary stationary weights. Let $T$ be reversible with stationary law $\pi$, smallest mass $m>0$, and suppose
+\[
+ \sum_{i,j\in A}\pi_i T(i,j)\le(1-\delta)\pi(A)
+                    \qquad(\pi(A)\le1/2).
+\]
+For fixed $0<\delta<1/2$ and $m\to0$ the worst distance at
+\[
+ u_m(z)=\frac{\log(1/m)}v+
+         z\frac{\log b}{v^{3/2}}\sqrt{\log(1/m)}
+\]
+under $e^{t(T-I)}$ has limsup at most $\Phi(-z)$. The examples in Theorem~\ref{thm:mix} again attain the limit.
+
+Indeed, measure sizes in units of $m$ and use decreasing densities with cells of lengths $\pi_i/m\ge1$. The cumulative mass is the maximum over sets at its breakpoints and linear in between, since one allows fractional parts of atoms. For an output breakpoint $k\le1/(2m(b+1))$ the same two-set estimate applies with sizes measured this way. Integrating against the input density gives the recursion of Lemma~\ref{lem:finite}. Compare directly with the concave cumulative integrals $G_n$ of $\widetilde K^n\id_{[0,1)}$ from Theorem~\ref{thm:cheeger}. They satisfy the recursion with equality for all real $k\ge1$, since compression of the first cell leaves those integrals unchanged. Hence the weighted cumulative functions are bounded by $G_n(k)+2m(b+1)k$, interpolating by concavity. The initial bound follows from the minimum cell size. For $x$ of density $\widetilde K^n\id_{[0,1)}$, $\log(1+x)$ obeys the same limit as in Lemma~\ref{lem:log}. In fact the interval index in that proof's relaxed comparison, with intervals $[0,1), [b^{j-1},b^j)$, changes by independent signs of probabilities $\alpha,\beta$ away from zero. The expected total number of visits to zero is finite by the relaxed return bound. Coupling to independent signs gives an almost surely bounded error in the sum, after scaling by $\log b$. The logarithm differs from that scaled index by a bounded amount.
+
+Poissonize the cumulative bound. At Poisson time with mean $t$ the comparison logarithm has asymptotic mean rate $v$ and central limit variance rate $(\log b)^2$, by the compound Poisson central limit theorem. Run the earlier truncation argument at $t=u_m(z)-C_\delta(\log(1/m))^{1/4}$ with cumulative cutoff $k=m^{-1}\exp(-(\log(1/m))^{1/4})$. Beyond this cutoff the density relative to $\pi$ is at most $1/(km)$, also if one splits an atom. The standard Cheeger inequality \cite{LP} gives mean-zero $L^2(\pi)$ contraction by $\exp(-\delta^2 t'/2)$ in the remaining time $t'$, which suffices for $C_\delta$ large. For sharpness, run the finite coupling in Theorem~\ref{thm:mix} for a Poisson number of steps. The bounded-error approximation by a signed sum and tightness of the reverse drawdown persist by independence of the Poisson count. This gives the same Gaussian lower bound.
+
+\paragraph{A matrix version.}
+Let $\mathcal T$ be a positive trace-preserving unital linear map on $N$ by $N$ matrices and assume for projections $E,F$ of rank sum at most $N/2$ that
+\[
+ \Tr(E\mathcal T(F))\le (1-\delta)(\operatorname{rank} E+\operatorname{rank} F)/2.
+\]
+The other two rectangular bounds, by each rank, are automatic. The sum of the $k$ largest eigenvalues of a state is its largest trace against a rank-$k$ projection. Integrating the displayed inequality over the spectral projections of the previous state therefore gives exactly Lemma~\ref{lem:finite} for eigenvalue lists with $M=\lfloor N/2\rfloor$. If the maps contract the Hilbert--Schmidt norm on traceless Hermitian matrices by $1-\kappa$, the upper bound of Theorem~\ref{thm:mix} follows in trace distance to $I/N$, by the same truncation in a spectral basis and $\|X\|_1\le\sqrt N\|X\|_{\rm HS}$. For self-adjoint maps positive semidefinite as Hilbert--Schmidt operators, the rectangular hypothesis follows by Cauchy--Schwarz from its diagonal version for projections of rank at most $N/2$. For general maps the rectangular condition is explicit. Sharpness holds in the class of completely positive maps with that condition: measure in a fixed basis, apply the classical extremal stochastic matrix and output the resulting diagonal state. The diagonal entries of any projection are in $[0,1]$ and sum to its rank, hence are convex combinations of indicators of that same size (the vertices of the sliced cube). Thus the classical two-set estimate suffices. This addresses trace distance for states acted on directly, without an auxiliary entangled system.
+
+\section{Checking the original comparison}\label{sec:audit}
+The motivating application was the conditional conclusion of \cite[\S43]{SF}. Here is our audit, including the scope of the selection and geometric steps. It is independent of the unconditional theorems above.
+
+\paragraph{Selection.}
+A hypothetical failure of the nine-letter estimate gives integral spin witnesses for the three rotations in one coordinate pair. Indeed bounded generation by the three coordinate subgroups (three two-row eliminations and two diagonal factors) and averaging force distance at least $1/10$ from the invariants of one pair. Project away those invariants and take an irreducible summand by the weighted sum of squared displacements. To remove half-integral spins one may simply use $v\otimes\bar v$, remove the scalar of squared norm $1/(2j+1)$ and again take one summand. On every fixed positive spin the derivative Casimir bound excludes energy $o(t^2)$. This verifies the initialization of \cite[\S\S7,9]{SF} without the extra finite symmetry. One may take rational $t$ by continuity of each witness. For small rational $t$ the angle $\theta=2\arctan(\sqrt3 t/2)$ is a rational-cosine angle with $2\cos\theta$ strictly between one and two and hence is never a rational multiple of $\pi$ (otherwise the doubled cosine is an algebraic integer). The two axes with this angle generate dense circles, so all selected minima are positive.
+
+Write $X=\log j$, $y=\log X$, $\gamma=y^{-2}$, and $\lambda_j$ for the smallest eigenvalue of the three-letter sum of squared displacements. At integral spins with $\lambda_j=o(t^2)$ one can select a sequence with smaller positive spins through $j^{7/8}$ of energy at least $(1+\gamma)\lambda_j$ and coherent density $P_v$ satisfying $\int P_v^{1+1/y}\le y^2$ for minimizing $v$. For clarity, the powered descent of \cite[\S21]{SF} needs only its scalar instance. For the normalized coherent amplitude $f$, the horizontal derivative energy of $|f|$ on the sphere is at most $j(j+1)-j^2=j$ by dropping the vertical derivative and using modulus contraction. Since $\|f\|_\infty\le\sqrt{2j+1}$, the derivative energy of $|f|^p$ is $O(j^p)$ for $p=1+1/y\le17/16$. The walk energy divided by squared norm is at most $p^2\lambda_j/(2p-1)$ by integrating the derivative of the scalar power, Cauchy--Schwarz, phase alignment and the eigenvector equation. The constant squared mass is at most one by $p\le2$. Dividing by the total mass $>y^2$ if the test fails, and discarding frequencies above $j^{7/8}$ costing fraction $O(j^{p-7/4})$, permits descent at ratio $1+O(y^{-2})$. Failure of the strict comparison permits the same ratio directly. The sum of $y^{-2}$ is uniformly bounded down to a fixed large cutoff since $y$ falls by at least $\log(8/7)$. Thus a putative failure sequence cannot reach that cutoff. This gives selection, without claiming the comparison at every spin.
+
+\paragraph{Angle scale.}
+Call $L\ge1$ admissible if $L=o(X/y^A)$ for every fixed $A>0$. Put $g=\lambda_j/12$, $q=1-g$ and $s=e^{-L}$. In the lazy walk of \cite[\S24]{SF} an aligned mean $w$ with $|\langle v,w\rangle|\ge s$ gives signal at least $q^{2n}s^2$. For an axis $u$ the cap kernel
+\[
+       ((1+x\cdot z)/2)^M+((1-x\cdot z)/2)^M
+\]
+is nonnegative and positive definite (only even powers survive), has constant term $2/(M+1)$ in spherical harmonics and diagonal one. It is bounded below by an absolute positive constant on $\min_\pm |x\pm z|\le M^{-1/2}$. It only uses integral spins through $M$. Thus the bad probability for two independent $n$-step images of $u$ is
+$O(M^{-1}+(1-(1+\gamma)g)^{2n})$ by applying the positive lazy operator to both evaluation vectors. For $n=\lceil C(L+y)/(\gamma g)\rceil$ and $M=\lceil\exp(10(L+ng+y))\rceil$, $\log M$ remains admissible, hence $M<j^{7/8}$ eventually. The ratio to the signal tends to zero by $q\ge e^{-2g}$ and $(1-(1+\gamma)g)/q\le e^{-\gamma g}$. There is no bound on $n$ required by this computation. The coefficient with two translates may be written with one relative word of length $2n$ as explained in Section 1. A stronger gap assumption would be needed for the mismatched estimate using a length-$n$ collision cost against a squared length-$n$ signal.
+
+\paragraph{From this margin to the covering assertion.}
+We record the geometric checks since the new threshold is itself shrinking. Write $d_0=1/j$. In a ball of radius $\sqrt{d_0}$ subdivide at radius $c s^2\sqrt{d_0}$, align phases and take a good row of pair differences. This costs $O(s^{-8})$ overall and gives self-overlaps $\ge s^2/2$ near the identity. At rotation vector $z/(j+1)$ coherent compression differs from the Fourier test on $P_v$ by at most $|z|/\sqrt{2j+3}$. Indeed the diagonal test at weight $m$ integrates against a rescaled beta variable of parameters $j+m+1,j-m+1$ by the binomial formula. The mean is $m/(j+1)$ on $[-1,1]$ and the variance at most $1/(2j+3)$. For $N$ frequency points separated by $R$ the phased exponential average has squared spherical norm at most $1/N+1/R$ by the sinc integral. H\"older gives
+$s^2/4\le(y^2)^{y/(y+1)}(1/N+1/R)^{1/(y+1)}$.
+Thus $N<R$ for $\log R=C y(L+\log y)$, and subdivision costs $O(R^4)=j^{o(1)}$. This proves the initial count uniformly through radii $j^{-1/2+o(1)}$.
+
+For radius $r=j^{-a}$, $0<a<1/2$, write $\beta$ for the supremum of the limsup counting exponent at mesh $d_0$ over all admissible threshold sequences and centers. The induction assumes zero exponent at $j^{-\min(2a,1/2)}$. Assume $\beta>0$ and work within $\zeta$ of it on a subsequence. Every newly chosen admissible sequence on that subsequence extends by $L=1$ elsewhere, so eventually has count $\le j^{\beta+\zeta}$ in balls of any fixed multiple of $r$, with a harmless change of $\zeta$. No exchange of supremum and limit is required. Aligning phases, squaring and choosing a row gives a separated list in the identity ball of radius $2r$ at a new admissible threshold with size $j^{\beta+O(\zeta)}$. Repeating the phase average yields a graph of relative products of density $j^{-o(1)}$ and covering number $\le j^{\beta+O(\zeta)}$.
+
+In both product steps one applies \cite[Theorem 6.10(ii),(iv)]{Tao} to the inverse first list and the second list. The compact group with smooth volume and bi-invariant metric meets local reasonableness, graph entropy is comparable with cardinality on separated lists, and the theorem gives polynomial losses. Invert the first intersection to obtain right translates of the same symmetric approximate group $H$, surviving sizes $j^{\beta+O(\zeta)}$ and $N_{d_0}(H^l)\le j^{\beta+O_l(\zeta)}$ for each fixed $l$. The induction hypothesis selects $j^{\beta+O(\zeta)}$ points of a surviving list separated by a large multiple of $r^2$. Right translation by these points makes disjoint, $2d_0$-separated copies of $H^8\cap B(1,C r^2)$ inside a translate of $H^9$. Its covering number is therefore $j^{O(\zeta)}$.
+
+Choose a difference $h$ of angle at least $M^2\sqrt{d_0}$ by the initial count, choosing the parameter $M$ from the threshold on the list. All commutators $[x x_*^{-1},h]$ with fixed surviving $x_*$ lie in the localized set, so on a large sublist they lie in a single $d_0$-ball. Right multiplication by $h$ and the Lipschitz logarithm show that the images of its unit axis differ by $O(\sqrt{d_0}/M^2)$. The chord formula now confines axes of differences above that cutoff to $O(M^{-4}+r)=o(M^{-1/2})$ from one line. The matched margin gives two left translates with axes separated by $\gtrsim M^{-1/2}$ and cross products at a new admissible threshold of density $j^{-o(1)}$. The products can be centered far from the identity, which is why the count used all centers. The internal counts are unchanged by translation. Apply the second product step, choose one large difference in each surviving list and use both commutators. Their joint preimages have diameter $O(\sqrt{M}\sqrt{d_0})$ by the same chord formula since one of the two axes is transverse at that scale to any rotation axis. This forces surviving size $\le j^{O(\zeta)+o(1)}$, impossible for sufficiently small $\zeta$.
+
+Each fixed $a$ needs only finitely many inductions. Global covering costs $O(j^{3a})$ and then one lets $a$ decrease. The moment assertion uses $L=\max(1,2X/m)$ for $\log m/\log y\to\infty$, $\log m=o(X)$, and the identity ball of radius $c/(j\sqrt m)$ for the lower bound. The argument thus verifies the asserted quantifiers. For a whole slow spectral interval the signal bound uses its spectral projection as in Section 1, with a proportionately reduced excess. Fixed orders require a different estimate: at $L\asymp X$ even the prescribed cap degree can exceed the comparison range. The spectral identity gives no license to pass to that scale.
+
+\section{Precedents and scope}
+The norm square, reversibilization and positive-definite-kernel argument are elementary. The radial calculus is classical \cite{HK}. The zero-error extremum is a Christoffel-function moment bound. Local tree moments and graph density analogues appear in \cite{Geis,GK}. The finite-error reverse construction, its uniform crossover and the two-sided cyclic comparison address more specific questions. Our transfer to real rotations combines that comparison with \cite[\S\S37,39]{SF} and the uniform Tits alternative.
+
+The conductance argument belongs to the tradition of cumulative probability curves \cite{LS}, isoperimetric spectral bounds \cite{LP} and rearrangement. In particular Angel, Richey, Spinka and Yehudayoff \cite{ARSY} compare permuted walks on a fixed regular tree with its own walk using a tree-specific ordering. Our extremizer instead ranges over every symmetric kernel obeying one expansion bound, with a real parameter and no prescribed graph. The Shannon leading term agrees with the sharp asymptotic group inequality of Gou\"ezel, Math\'eus and Maucourant \cite{GMM} upon inserting the Cheeger spectral radius bound. The finite-time logarithmic correction, exact extremal kernel and sharp finite Gaussian envelope here use a different comparison. The OpenAI overview \cite{OAI}, entry 227 on high-temperature Sherrington--Kirkpatrick cutoff, concerns model-specific Glauber dynamics. Its hypotheses and the uniform counting-measure comparison here are different. This literature check is not a claim of priority. A further question is the optimal finite profile within simple bounded-degree graphs or within quantum channels with a prescribed number of unitary summands.
+
+\begin{thebibliography}{Breuillard}
+\raggedright
+\bibitem{ARSY} O. Angel, J. Richey, Y. Spinka and A. Yehudayoff, \emph{Random walks on regular trees can not be slowed down}, \href{https://arxiv.org/abs/2302.00760}{arXiv:2302.00760}.
+\bibitem{Breuillard} E. Breuillard, \emph{A strong Tits alternative}, \href{https://arxiv.org/abs/0804.1395}{arXiv:0804.1395}.
+\bibitem{Geis} L. Geisinger, \emph{Convergence of the density of states and delocalization of eigenvectors on random regular graphs}, \href{https://arxiv.org/abs/1305.1039}{arXiv:1305.1039}.
+\bibitem{GK} K. Golubev and A. Kamber, \emph{On Sarnak's density conjecture and its applications}, \href{https://arxiv.org/abs/2004.00373}{arXiv:2004.00373}.
+\bibitem{GMM} S. Gou\"ezel, F. Math\'eus and F. Maucourant, \emph{Sharp lower bounds for the asymptotic entropy of symmetric random walks}, \href{https://arxiv.org/abs/1209.3378}{arXiv:1209.3378}.
+\bibitem{SF} J. Gray, \emph{Spectral Faithfulness under Arithmetic Refinement}, private manuscript, December 2026, \S\S7--9, 18, 21, 23--24, 37, 39 and 41--46.
+\bibitem{HK} U. Haagerup and S. Knudby, \emph{A L\'evy--Khinchin formula for free groups}, \href{https://arxiv.org/abs/1304.5763}{arXiv:1304.5763}.
+\bibitem{LS} L. Lov\'asz and M. Simonovits, \emph{Random walks in a convex body and an improved volume algorithm}, Random Structures Algorithms 4 (1993), 359--412.
+\bibitem{LP} R. Lyons and Y. Peres, \emph{Probability on Trees and Networks}, Cambridge University Press, 2016, Chapter 6.
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/blob/main/overview.tex}{\emph{Mathematics research overview}}, entry 227, December 2026.
+\bibitem{Tao} T. Tao, \emph{Product set estimates for non-commutative groups}, \href{https://arxiv.org/abs/math/0601431v3}{arXiv:math/0601431v3}.
+\end{thebibliography}
+\end{document}

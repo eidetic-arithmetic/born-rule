@@ -1,0 +1,973 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Res}{Res}
+\setlength\emergencystretch{2em}
+\title{Simultaneous Arithmetic Specialization\\[3pt]
+\large Concentration of random polynomials and exact relations in families}
+\author{Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For independent uniform digits in an alphabet of size at least $e^d$,
+we determine the negative logarithm of the concentration function of a
+random degree-at-most-$d$ polynomial up to absolute factors, at every
+real argument in $[-1,1]$ and every small scale. The answer is an
+optimization over nearby real algebraic numbers, with multiplicity.
+The inverse statement identifies an exact common divisor of every
+small relation. We prove it by increasing the degree window, using
+the count of relations at each stage to pay for the next resultant.
+Near a fixed algebraic number we resolve the successive transitions in
+concentration to logarithmic additive error.
+We also give an anisotropic, list-independent real specialization theorem
+in several variables, with matching worst-case powers, and apply it to
+random walks with independently varying angles. We characterize dense
+generation for symmetric rotation laws by exponential escape on the
+projective plane at radius $\exp(-C n^4)$ at time $n$.
+\end{abstract}
+
+\section{A finite-scale inverse theorem}
+Use natural logarithms. Write $H(P)$ for the largest absolute coefficient,
+$\|P\|_1$ for their absolute sum and $M(P)$ for Mahler measure, with
+the leading coefficient included. For a primitive irreducible
+$F\in\Z[X]$ of positive degree $g$ put
+\[
+ W_j(F)=g h+j\log M(F),\qquad h=\log(H+1).
+\]
+Throughout Sections 1--3, $d,H$ are positive integers,
+$h\ge d$, $|t|\le1$, $E\ge 2$ and $\delta=e^{-E}$.
+All comparison constants in these sections are absolute.
+
+\begin{theorem}[Concentration at every resolution]\label{thm:entropy}
+Let $U_0,\ldots,U_d$ be independent and uniform on $\{0,\ldots,H\}$,
+and put
+\[
+ K=-\log\sup_{y\in\R}\Pr\left(\left|\sum_{i=0}^d U_i t^i-y\right|\le\delta\right).
+\]
+Then
+\[
+ \boxed{\displaystyle
+ K\asymp\min\left\{ (d+1)h,\ h+E,\
+ \inf_{\substack{F(\alpha)=0,\ \alpha\in\R,\ r\in\Z_{\ge1}\\
+                    |t-\alpha|^r\le\delta}}
+   r W_d(F)\right\}.}
+\]
+The infimum uses the primitive irreducibles above. It includes degrees
+and multiplicities with $rg>d$, which can simply be ignored since
+they cost at least $(d+1)h$.
+\end{theorem}
+
+The result distinguishes the cost of an algebraic constraint ($gh$),
+the growth along its conjugates and denominators ($d\log M$), and
+the order of contact ($r$). It applies to an individual transcendental
+$t$ without a genericity condition. It gives no such assertion for
+binary digits in unbounded degree.
+
+\begin{theorem}[All relations in a crowded interval]\label{thm:all}
+Let $S$ be any nonempty subset of the coefficient box
+$\{0,\ldots,H\}^{d+1}$ whose values at $t$ lie in an interval of length
+$2\delta$. Put $K=(d+1)h-\log |S|$.
+There are absolute $c>0$ small and $C>0$ large such that if
+\[
+                K<c d h,\qquad E>C K ,
+\]
+then there are $F,\alpha$ as above and a positive integer $r$ such that
+\[
+ \begin{gathered}
+ F^r\mid R\quad\text{for \emph{every} }R\in\Z[X],\
+ \deg R\le d,\ H(R)\le H,\ |R(t)|\le 2\delta,\\
+ r W_d(F)\ll K,\qquad |t-\alpha|^r\le e^{-E/2}.
+ \end{gathered}
+\]
+In particular all members of $S$ take one value at $\alpha$ and
+have identical derivatives there up to order $r-1$.
+\end{theorem}
+
+The model for moving the parameter once for a whole collection is
+Breuillard and Varj\'u \cite[Propositions 20, 22 and 25]{BV}, who obtain
+a common nearby complex zero for digit polynomials at scales of order
+$\exp(-C d\log d)$ and use it for entropy. The elementary real argument
+in \cite[\S39]{SF} allows exponentially tall coefficients at a quadratic
+logarithmic scale. Neither the common-root idea nor the use of a
+B\'ezout identity to implement it originates here. The point of
+Theorem~\ref{thm:all} is to substitute the \emph{observed loss of
+cardinality} for the full degree times logarithmic height. Our proof
+also gives a converse for concentration. This is distinct from the
+asymptotic entropy bounds of \cite{BVentropy} for algebraic parameters,
+and from the small-alphabet transcendental problem treated in \cite{Varju}.
+
+\begin{lemma}[Direct estimates]\label{lem:dir}
+The upper bound in Theorem~\ref{thm:entropy} holds.
+\end{lemma}
+\begin{proof}
+The largest atom has mass at least $(H+1)^{-d-1}$. Covering the range
+$[-(d+1)H,(d+1)H]$ gives $K\ll h+E$. For the remaining estimate take
+an admissible triple $(F,\alpha,r)$ and write $A=rW_d(F)$.
+If $A\ge c_0dh$ for a fixed small absolute $c_0$, use the atom bound.
+If $E\le C_0 h$, use the range bound and $A\ge h$. Otherwise put
+$G=F^{2r}$, $a=\deg G\le 2c_0 d$.
+We may assume $\|G\|_1\le H/4$ since
+$\log\|G\|_1\le a\log 2+2r\log M(F)\le 4c_0 h$,
+and the case $A<c_0dh$ implies $h\ge d>1/c_0$.
+Take all $Q$ of degree at most $d-a$ with integer coefficients in
+$[0,\lfloor H/(4\|G\|_1)\rfloor]$. Translate $GQ$ by the polynomial
+with every coefficient $\lfloor H/2\rfloor$ to stay in the digit box.
+These are distinct. For $|t| \le 1$, $|\alpha|\le2$, differentiation
+and $\|F\|_1\le 2^g M(F)$ give
+\[
+ |G(t)Q(t)|\le e^{-2E}\exp\{O(rg+r\log M(F)+h)\}\le\delta
+\]
+for $C_0$ large. The deficit of this set is at most
+$a h+O((d+1)(1+\log\|G\|_1))\ll A$, using $d\le h$.
+\end{proof}
+
+\section{Growing the degree window}
+
+For $1\le j\le d$ write
+\[
+ {\cal T}_j=\{R\in\Z[X]:\deg R\le j,\ H(R)\le H,\ |R(t)|\le2\delta\}.
+\]
+In the situation of Theorem~\ref{thm:all}, fixing all coefficients
+above $j$ in a largest fiber of $S$ and subtracting one member gives
+\begin{equation}\label{eq:fiber}
+          |{\cal T}_j|\ge \exp((j+1)h-K).
+\end{equation}
+Also $K\ge h$ since two choices of the constant digit cannot coexist
+with all other digits fixed. We use the following elementary estimates.
+For nonzero integer polynomials $P$ of degree at most $j$,
+\[
+ 1\le M(P)\le \|P\|_1\le 2^j M(P).
+\]
+The middle bound follows by integrating $\log|P|$ on the circle,
+and the last by expanding the product of linear factors.
+Mahler measure is multiplicative.
+
+\begin{lemma}[Starting the induction]\label{lem:start}
+Suppose $\mathcal T_b$ contains a nonzero polynomial and $E\ge C b h$
+for a sufficiently large absolute $C$. There is a primitive
+irreducible $F$ dividing every member, with a real root $\alpha$.
+Writing $r$ for its minimum multiplicity on nonzero members, one has
+\[
+              r W_b(F)\ll b h,\qquad |t-\alpha|^r\le e^{-E/2}.
+\]
+\end{lemma}
+\begin{proof}
+Factor one nonzero member over $\Z$. It cannot be constant. The
+weights $W_b$ of its irreducible factors, with multiplicity, sum to
+at most $b h+b\log((b+1)H)\ll b h$. Some $F$ therefore satisfies
+\[
+         |F(t)|\le\exp\{-c_1 E W_b(F)/(b h)\}
+\]
+for an absolute $c_1>0$, including the case of a zero value.
+For any $Q$ of degree at most $b$, $\log\|Q\|_1=O(h)$, coprime
+to $F$, the Sylvester determinant gives
+\[
+  1\le|\Res(F,Q)|\le e^{C_1W_b(F)}(|F(t)|+|Q(t)|).
+\]
+Indeed the adjugate expresses the determinant as $UF+VQ$, with
+each minor bounded by $\|F\|_1^{\deg Q}\|Q\|_1^g$ by Hadamard.
+Evaluation at $|t|\le1$ costs at most $2b$. The term $b g$ from
+$\|F\|_1$ is absorbed by $g h$. Constant $Q$ are allowed.
+This excludes a coprime member and applied to $F'$ yields
+$|F'(t)|\ge e^{-C_2W_b(F)}$. Since $F''$ on $[-2,2]$ is bounded by
+$e^{O(h)}$, the step $-2F(t)/F'(t)$ crosses a real zero $\alpha$
+unless $t$ already is one. Its length is at most $e^{-C_3W_b(F)}$
+for any prescribed absolute $C_3$ by increasing $C$.
+
+Choose $P=F^rQ$ attaining the minimum. Then
+$rW_b(F)\ll b h$ by multiplicativity, $\log\|Q\|_1=O(h)$,
+and $|Q(t)|\ge e^{-O(W_b(F))}$ by the same resultant.
+On the step interval the derivative has constant sign and modulus
+at least $e^{-O(W_b(F))}$. Hence
+$|t-\alpha|^r\le 2e^{-E+O(r W_b(F))}\le e^{-E/2}$.
+\end{proof}
+
+\begin{lemma}[Counting multiples]\label{lem:count}
+Suppose $G\in\Z[X]$ is primitive, of degree $a\le j/2$,
+$\|G\|_1\le H$, and divides every member of $\mathcal T_j$. Then
+\[
+                   a h+j\log M(G)\ll K .
+\]
+\end{lemma}
+\begin{proof}
+In $\R^{j+1}$ the $s=j+1-a$ shifts $X^iG$, $0\le i<s$,
+generate the lattice of all integral multiples in this degree range,
+by Gauss's lemma. Its covolume in its span is at least $M(G)^s$.
+Indeed each Gram--Schmidt distance is the coefficient Euclidean norm
+of a product of $G$ with a monic polynomial.
+This norm dominates the product's Mahler measure by Jensen and
+Parseval, and the monic factor has measure at least one.
+Translating the half-open fundamental parallelepiped by the members
+of $\mathcal T_j$ gives disjoint sets in the coordinate box $[-2H,2H]^{j+1}$,
+since in each coordinate the shifts contribute at most $\|G\|_1$.
+Some projection onto $s$ coordinates has Jacobian at least
+$\binom{j+1}{s}^{-1/2}$ on the span, by Cauchy--Binet. Thus
+\[
+ |\mathcal T_j| M(G)^s \le 2^{(j+1)/2}(4H)^s .
+\]
+Use \eqref{eq:fiber}, $s\ge j/2$ and $j\le h\le K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+Take $b=\lceil 16K/h\rceil$, so $b\le d/16$ for $c$ sufficiently small.
+In addition to \eqref{eq:fiber} we need one short member. In the
+largest fiber used there at $b$, partition each free coordinate into
+intervals of $\lfloor H^{1/4}\rfloor$ consecutive integers. The number
+of cells is at most $(4e^{3h/4})^{b+1}<e^{(b+1)h-K}$ since
+$h\ge d>1/c$. Two polynomials in one cell give a nonzero
+$P_0\in\mathcal T_b$ with $H(P_0)\le H^{1/4}$. Thus
+\[
+        \|G\|_1\le 2^b(b+1)H^{1/4}\le H
+       \quad\text{for every nonzero integral divisor $G$ of $P_0$.}
+\]
+
+Apply Lemma~\ref{lem:start} at $b$, allowed since $b h\le17K$.
+For $j=b,\min(2b,d),\ldots$ (double until reaching $d$), let
+$r_j$ be the minimum multiplicity of this same $F$ on
+$\mathcal T_j\setminus\{0\}$. We prove
+\[
+             r_j\ge1,\qquad r_j W_j(F)\le C_4K,\qquad
+             |t-\alpha|^{r_j}\le e^{-E/2}.
+\]
+Take $C_4$ larger than the constants from the initial bound and
+Lemma~\ref{lem:count}. Given this assertion, while $j<d$, put $k=\min(2j,d)>j$.
+Then $W_k(F)\le 2C_4K/r_j$. The old distance bound implies
+$|F(t)|\le e^{O(h)-E/(2r_j)}$, as $\log\|F\|_1\ll h$.
+Since $h\le W_k(F)$ this is at most $e^{-C_5 W_k(F)}$ for arbitrarily
+large fixed $C_5$ by the original lower bound on $E/K$.
+The Sylvester estimate in Lemma~\ref{lem:start} with $k$ in place
+of $b$ excludes any coprime member. Thus $1\le r_k\le r_j$.
+Choose $P=F^{r_k} Q$ realizing $r_k$. Again $\log\|Q\|_1=O(h)$
+by $k\le h$ and $M(Q)\le M(P)$, so the same estimate gives
+$|Q(t)|\ge e^{-O(W_k(F))}$. The initial derivative bound along
+the segment to $\alpha$ gives
+\[
+ |t-\alpha|^{r_k}\le 2\exp\{-E+O(r_k W_k(F))\}\le e^{-E/2}.
+\]
+Crucially this uses the original residual of $P$. Finally $F^{r_k}$
+divides $P_0$, has degree at most $b\le k/2$, and satisfies the norm
+bound above. Lemma~\ref{lem:count} restores $C_4K$ with no accumulated
+doubling factor. This closes the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:entropy}]
+Only the lower bound remains. Use a maximizing interval for $S$.
+If $K\ge c d h$ or $E\le C K$, use the first or second candidate,
+respectively, recalling $h\le K$. Otherwise Theorem~\ref{thm:all}
+gives the third candidate with multiplicity $2r$ and cost $O(K)$.
+\end{proof}
+
+\section{Consequences and sharpness}
+For $h\asymp d$, $E/d\to\infty$, and $K\le A d$, Theorem~\ref{thm:all} gives bounded
+degree, bounded Mahler measure and bounded multiplicity. Only finitely
+many $\alpha$ can occur, uniformly in $d$, by the coefficient bound.
+Thus for a fixed transcendental $t$ and any $E_d/d\to\infty$,
+$K_d/d\to\infty$. For a fixed real algebraic $t\in[-1,1]$ the ratio
+stays bounded, by choosing $F$ its minimal polynomial. This dichotomy
+also holds for the negative logarithm of the probability that two
+independent values lie within $\delta$ of each other. This probability
+is at most $e^{-K}$ by conditioning and at least $e^{-2K}/4$ by
+halving a maximizing interval. The same random polynomial is the
+position after $d+1$ steps from zero of $x\mapsto tx+U$ with fresh
+uniform digits. Thus it gives a finite-time statement for random
+affine dynamics.
+
+For the scale obstruction take $d$ large and let $h\ge 4d$, $2\le q\le H^{1/2}$ an integer,
+$t=(q+1)/(3q)$, $L=q(3X-1)-1$, $B=(3X-1)^d$. At $t$ the polynomials
+\[
+               LQ,\qquad B+LQ,\qquad
+      \deg Q<d,\quad H(Q)\le \lfloor H/(16q)\rfloor
+\]
+take values $0,q^{-d}$ and have height at most $H$.
+They have no common complex zero. The first family spans the multiples
+of $L$ in this degree range for $d$ large, and adding $B$ gives full
+rank. Translating the coefficient box to digits $0,\ldots,2H$ yields
+a collection of deficit at most $\log H+d\log q+O(d)$.
+In particular $h\asymp d$, $q\asymp e^d$ forces a quadratic worst-case
+scale even for full rank, whereas bounded $q$ already forces a linear
+scale for deficit $O(d)$. More generally $1\lesssim\log q\lesssim d$
+interpolates between them when $h\asymp d$. The concentration
+theorem bounds the deficit of any such collection from below up to
+constants here as well: more directly, Theorem~\ref{thm:all} applied
+to the translated collection would force all differences to share a
+root if both $K\ll dh$ and $K\ll d\log q$ with sufficiently small
+constants. The differences include $L$ and $B$.
+
+A separate obstruction concerns the requested movement.
+For $P=X^r$ and $t=e^{-E/r}$ the only root has distance exactly
+$e^{-E/r}$. The multiplicity in the distance bound cannot in general
+be discarded. Pairwise intersection is also an inadequate algebraic
+certificate: with three distinct roots, take the three products of two
+of their linear factors. The proof uses a common divisor throughout.
+
+
+\subsection{Resolving the transitions at a fixed algebraic argument}
+We can sharpen the absolute-factor classification to logarithmic
+additive error in a neighborhood of each fixed real algebraic number.
+Write $[x]_0^A=\min(A,\max(0,x))$.
+\begin{theorem}[Concentration at successive orders of contact]\label{thm:profile}
+Fix a real algebraic $\alpha\in[-1,1]$ of degree $g$ with primitive
+minimal polynomial $F$, and put $A=g h+d\log M(F)$.
+At $t=\alpha$ and $E\ge A$ one has $K=A+O_\alpha(\log(2d))$.
+For $t\ne\alpha$, put $\Delta=-\log |t-\alpha|$.
+If $\Delta\ge 3A$ and $E\le B\Delta$ for any fixed $B>0$, then
+\[
+       K=\sum_{j\ge0}[h+E-j\Delta]_0^A
+                        +O_{\alpha,B}(\log(2d)).
+\]
+Here $K$ is as in Theorem~\ref{thm:entropy}, $h\ge d$ and $d$ is
+sufficiently large in terms of $\alpha,B$. No upper bound on $h$ is
+needed. Thus the cost of a further exact derivative is $A$ to first
+order, with a linear transition of slope one in the logarithmic
+resolution between successive plateaus.
+\end{theorem}
+
+\begin{proof}
+We first count the largest fiber of the first $a$ divided derivatives
+at $\alpha$ (orders $0,\ldots,a-1$), for any fixed integer $a\ge0$.
+The logarithmic deficit of this fiber is
+\begin{equation}\label{eq:jets}
+                     a A+O_{\alpha,a}(\log(2d)).
+\end{equation}
+Indeed $a=0$ is trivial. Otherwise set $G=F^a$, $b=ag$, $N=d+1$,
+$s=N-b$ and let $\Lambda$ be the lattice of degree-at-most-$d$
+integral multiples of $G$. Its covolume in its span satisfies
+\[
+ M(G)^s\le\det\Lambda\le N^{O(b^2)} M(G)^s.
+\]
+The lower bound is the Gram--Schmidt estimate above. For the upper
+bound factor the multiplication map over $\C$ into multiplication
+by linear factors $X-z$ and the leading coefficient. Each linear
+factor matrix is bidiagonal, so any $s$-rowed square minor has at
+most one nonzero permutation term (the bipartite incidence graph
+is a path), of modulus at most $\max(1,|z|)^s$.
+The operator norm on the $s$th exterior power is bounded by the
+Hilbert--Schmidt norm, introducing at most $N^b$ since each dimension
+is between $s$ and $N$. Multiply over the factors.
+
+The jet fibers are lattice cosets since $F$ is separable.
+For the upper bound on a fiber size, use the parallelepiped argument
+of Lemma~\ref{lem:count} without doubling the box. Its enlarged
+side is at most $H+2\|G\|_1$, and the projection loss is at most
+$\binom{N}{b}^{1/2}$. Thus each fiber has at most
+$N^{O_{\alpha,a}(1)}(H+1)^s/\det\Lambda$ points, since $H+1\ge e^d$.
+For the reverse bound project orthogonally to the $b$-dimensional
+complement. The image of $\Z^N$ is a lattice of covolume
+$1/\det\Lambda$: the shift basis of $\Lambda$ extends to a unimodular
+basis by primitivity (the quotient is torsion free), and orthogonal
+projection gives the complementary volume. Its covering radius is at
+most $\sqrt N$ by coordinate rounding. Hence the projections of the
+digit box number at most $(C\sqrt N(H+1))^b\det\Lambda$, by enclosing
+the corresponding disjoint Voronoi cells in a ball. Pigeonhole gives
+\eqref{eq:jets}, using $s\log M(G)=a d\log M(F)+O_{\alpha,a}(1)$.
+
+Distinct values of a fixed divided derivative of order $j$ in the
+digit box differ by at least
+\begin{equation}\label{eq:sep}
+                    e^{h-A}(2d)^{-O_{\alpha,j}(1)} .
+\end{equation}
+Indeed for their difference polynomial $Q$ after divided
+differentiation, its coefficient norm is at most $(d+1)^{j+1}H$.
+In the nonzero integer resultant $\Res(F,Q)$ bound the evaluations
+at all other roots $\beta$ by $\|Q\|_1\max(1,|\beta|)^d$ and retain
+the one at $\alpha$. This proves \eqref{eq:sep}. At $t=\alpha$
+it and \eqref{eq:jets} give the assertion with $a=1$.
+
+For $t\ne\alpha$ let $m$ be the first nonnegative index with
+$h+E-m\Delta<A$, so $m\le B+1$. Only the term at $m$ can lie
+strictly between zero and $A$. A largest fiber of order $m$ has
+values at $t$ in an interval of length
+$e^{h-m\Delta}(2d)^{O_m(1)}$ by Taylor's theorem on $[-1,1]$.
+Covering it by intervals of length $2\delta$ gives
+\[
+             K\le m A+\max(0,h+E-m\Delta)+O_{\alpha,B}(\log(2d)).
+\]
+Conversely, in a maximizing interval, once orders below $j$ agree,
+the possible divided derivatives of order $j$ at $\alpha$ have diameter
+at most
+\[
+          2e^{j\Delta-E}+e^{h-\Delta}(2d)^{O_j(1)}
+\]
+by the next Taylor remainder. For $j<m$, \eqref{eq:sep} bounds
+the branching by a polynomial in $d$. Thus the interval meets
+polynomially many fibers of order $m$, giving $K\ge mA-O_{\alpha,B}
+(\log(2d))$. If $h+E-m\Delta>0$, apply the diameter estimate once
+more at $m$: the number of fibers of order $m+1$ met is at most
+$(2d)^{O_{\alpha,B}(1)}e^{A-h-E+m\Delta}$.
+Now \eqref{eq:jets} gives the remaining term.
+\end{proof}
+
+\section{Several real parameters}\label{sec:multi}
+We now drop the height restriction. Let $m$ be fixed, let
+$d_i\ge1$ be integral caps on individual degrees, and put
+$D=\prod_i d_i$, $d_*=\max_i d_i$. Work over a number field
+$k\subset\R$ of degree $\ell$, at the indicated embedding. For a
+polynomial with coefficients in $\mathcal O_k$ bound its coefficient
+$\ell^1$ norm by $e^u$ at every complex embedding, with $u\ge1$.
+The same bound after clearing a common denominator separately for
+each polynomial is allowed provided the following smallness test
+is also made after clearing.
+
+\begin{theorem}[Simultaneous real specialization]\label{thm:real}
+For $x\in[-1,1]^m$, $L_i\ge1$, suppose any list of such polynomials,
+with the degree caps above, satisfies
+\[
+ \sup_P |P(x)|\le\exp\{-C_m\ell D
+       (u+\log(2d_*)+\max_i L_i)\}.
+\]
+Then there is $y\in\R^m$ with $|y_i-x_i|\le e^{-L_i}$ and
+$P(y)=0$ for every $P$. In particular $x$ need not be algebraic.
+\end{theorem}
+
+This is an application of critical-value elimination, in the tradition
+of explicit lower bounds for positive minima on simplices and
+semialgebraic sets \cite{JP,JPT}. We give the determinant because
+substituting a rational box in all coordinates at once can waste
+an entire degree factor in the precision. An exponential dependence
+on $m$ or worse is allowed throughout this section.
+
+\begin{proof}
+Choose a basis from the list over $k$, with $s\le\prod_i(1+d_i)$
+members, and take their sum of squares $f$. Empty lists and the
+zero space require no proof. For each coordinate choose a closed
+dyadic interval in $[-1,1]$ containing $x_i$, of length at most
+$e^{-L_i}$ and greater than $e^{-L_i}/2$. Let $B$ be the resulting
+box. If $\min_B f=0$, all the equations follow by reality and linearity.
+
+Otherwise perturb $f$ to $f_\epsilon=f+\epsilon\sum_i X_i^{b_i}$,
+$b_i=(2m+1)d_i$, with $\epsilon>0$ decreasing to zero. The minima
+tend to $\min_B f$ by uniform convergence. Pass to a subsequence
+on which a minimizer lies in the relative interior of one fixed
+face, possibly the entire box. Let $I$ be the free coordinates and $J$
+the fixed ones. Clear all denominators on this face by one positive
+integer $A$ obtained by multiplying the corresponding dyadic
+denominators to powers $b_j$, $j\in J$. Write $F_\epsilon$ for the
+resulting restriction of $Af_\epsilon$. At every embedding, its
+coefficient norm including the perturbation variable, and those of
+its Euler derivatives $X_i\partial_i F_\epsilon$, are bounded by
+$\exp(C_m U)$, where
+\[
+ U=u+\log(2d_*)+\sum_{j\in J}d_j L_j,\qquad
+ \log A\le C_m U.
+\]
+Here one uses $s\le(2d_*)^m$ and the fixed coordinates have modulus
+at most one. At the minimizer all free derivatives vanish.
+
+For clarity, construct a nonzero polynomial vanishing at the scaled
+minimum $Y=A\min_B f_\epsilon$ along the subsequence. Use as column
+labels the monomials $X^\nu$ in the free variables with
+$\sum_{i\in I}\nu_i/b_i\le |I|+1$. Their number is
+$N\le C_m\prod_{i\in I} d_i$. For each label with some $\nu_i\ge b_i$
+choose one such $i$ and use the coefficient row of
+\[
+              X^{\nu-b_i e_i} X_i\partial_i F_\epsilon .
+\]
+For all remaining labels use $X^\nu(F_\epsilon-Y)$.
+All rows fit since $F_\epsilon$ has weighted degree at most one.
+Evaluation kills the rows and the monomial column contains $1$, so
+the determinant vanishes there. It is nonzero as a polynomial:
+the coefficient of the maximal possible power of $Y$ takes all the
+$-Y$ terms, then the top power of $\epsilon$ in the other rows
+uses just $A b_i\epsilon X^\nu$ on their diagonals. This includes
+the vertex case, with one label.
+
+Divide out the lowest power of $\epsilon$ and set it equal to zero.
+The resulting nonzero polynomial in $Y$ vanishes at $A\min_B f$
+by continuity and has coefficient norm $\le\exp(C_m N U)$ at all
+embeddings, by the determinant expansion and $\log N\ll_m U$.
+Remove any power of $Y$. The remaining constant term is a nonzero
+algebraic integer of modulus at least $\exp(-C_m\ell NU)$ by the
+field norm. Comparing with the sum of the other terms, and dividing
+by $A$, gives $\min_B f\ge\exp(-C_m'\ell N U)$. Finally
+\[
+ N U\ll_m D\,(u+\log(2d_*)+\max_i L_i)
+\]
+because each eliminated coordinate pays for its own denominator
+with its missing degree factor. This contradicts the initial
+bound on $f(x)$ for sufficiently large $C_m$.
+\end{proof}
+
+\paragraph{Optimal powers.}
+For integral $q\ge2$, use $qX_1-1$, then
+$X_{i+1}-X_i^{d_i}$ for $1\le i<m$, and $X_m^{d_m}$. At
+$x_1=1/q$, $x_{i+1}=x_i^{d_i}$ the final residual is $q^{-D}$
+and all others vanish, with no common complex zero. Dropping the
+first equation leaves only the origin as a common zero. For
+$L_1=\log(2q)$ the movement is impossible, now with bounded
+coefficients. Permuting the coordinates makes any chosen $L_i$
+play this role. Thus both $D u$ and $D\max_i L_i$ have the right
+worst-case orders. This does not settle the logarithmic term for
+bounded coefficients and fixed precision. The same examples can be
+realized as rank-zero tests, or as rank losses in diagonal matrices
+with all but one diagonal entry equal to one.
+
+\paragraph{Further constraints.}
+At a complex embedding one can separate real and imaginary parts,
+passing to the fixed real number field generated by the components
+and clearing fixed denominators when the input coefficients range
+in a fixed integral basis. Equivalently, for coefficients in
+$\mathcal O_k$ take $P+\bar P$ and $(P-\bar P)/i$, both integral
+over $\Z$ in a fixed extension. Real and imaginary coordinates of
+the parameters can also be separated, increasing the variable count.
+For any fixed matrix sizes, small minors of rational matrices with
+controlled denominators thus specialize simultaneously to rank
+upper bounds. For a rectangular stack with a unit approximate
+kernel vector, each full column minor costs one residual times the
+remaining row norm bounds by rotating the vector to the first
+coordinate and applying Hadamard. For unitary representations the
+same argument on the traceless conjugation representation gives a
+nontrivial common reducing subspace from one approximately commuting
+traceless unit matrix: take a nonzero Hermitian part, then a proper
+eigenspace. Here the rank and subspace conclusions are at the moved
+parameter. Even their dimensions need not be stable under moving back.
+
+\section{Local fields and mixed observations}\label{sec:local}
+For one variable we give a separate version which also allows
+nonintegral coefficients. Fix a number field $k$. Use absolute values
+extending the usual ones on $\Q$, with local weights $n_v$ normalized
+so the product formula is $\sum_v n_v\log |a|_v=0$ and the infinite
+weights sum to one. For nonzero $P\in k[X]$ write $M_v(P)$ for ordinary
+Mahler measure at an infinite place and maximum coefficient norm at
+a finite place. Both are multiplicative, the latter by the Gauss norm
+identity. Write $m(P)=\sum_v n_v\log M_v(P)\ge0$ by comparison to
+the leading coefficient. Define
+\[
+ b_v(P)=\log^+\frac{M_v(P)}{|P(t_v)|_v},\qquad |t_v|_v\le1 .
+\]
+Take $b_v(P)=+\infty$ at a zero. Omit identically zero polynomials.
+
+\begin{theorem}\label{thm:local}
+Let a nonempty finite list have degrees at most $d\ge1$ and $m(P)\le u$,
+$u\ge 1$. For a finite nonempty set $V$ of places and $L\ge1$, put
+$E_v=\min_P b_v(P)$.
+\begin{enumerate}
+\item If $\sum_{v\in V} n_v E_v>C d(u+d)$ for an absolute $C$,
+the polynomials have a common positive-degree factor over $k$.
+\item At each place with $n_v E_v>C d(u+d+L)$ there is a common
+root in $k_v$ within $e^{-L}$ of $t_v$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For coprime $F,Q$ of degrees $g,j$ with $g\ge1$ the product formula
+for the resultant gives
+\[
+ \sum_{v\in V} n_v\min(b_v(F),b_v(Q))
+          \le j m(F)+g m(Q)+O(gj+g+j).
+\]
+Indeed, normalize the local determinant by $M_v(F)^j M_v(Q)^g$.
+The adjugate estimate gives at a finite place an upper bound
+$\exp(-\min(b_v(F),b_v(Q)))$ by the ultrametric inequality.
+At an infinite place the additional factor is at most
+$2^{2gj+g+j}(2+g+j)$ by coefficient expansion and evaluation.
+Outside $V$ use the same estimates without a saving, via Hadamard.
+This proves the assertion also for constant $Q$.
+
+Factor one member over $k$. Since $b_v$ is subadditive under products
+and zero on nonzero constants, the sum of the weighted savings
+$\sum_v n_v\min(b_v(F),E_v)$ over its irreducible factors with
+multiplicities (places restricted to $V$) is at least
+$\sum_{v\in V} n_v E_v$. The weights
+$g(u+d)+d m(F)$ sum to at most $d(u+d)+du$. Thus one irreducible
+factor has savings exceeding any prescribed constant times its weight
+if $C$ is large enough. The resultant estimate excludes every coprime
+member. For exact zero values one may truncate all $E_v$ at a
+sufficiently large finite number before this argument.
+
+For the second assertion take just the indicated place and include
+$L$ in the weight, now $W=g(u+d+L)+d m(F)$. Normalize $F$ locally to
+measure one. The same adjugate argument for $F,F'$ gives
+\[
+      |F'(t_v)|_v\ge e^{-O(W/n_v)}.
+\]
+In detail, divide the resultant by $M_w(F)^{2g-1}$ at every place $w$
+before summing logarithms. At finite places coefficients of the
+normalized derivative have norm at most one and at infinite places
+at most $g2^g$. The total cost is $(2g-1)m(F)+O(g^2)$.
+At the selected place the normalized value of $F$ is smaller than
+$e^{-C'W/n_v}$ for $C'$ as large as needed, forcing the derivative
+bound. At a finite place the normalized polynomial is integral.
+Hensel's lemma under $|F(t_v)|_v<|F'(t_v)|_v^2$ gives a root at
+distance at most $|F(t_v)/F'(t_v)|_v$. At an infinite place put
+$\rho=2|F(t_v)/F'(t_v)|_v$, omitting the trivial exact case.
+On $|z-t_v|=\rho$ the linear term dominates the constant and higher
+terms since $\sup_{|z|\le2}|F''(z)|\le e^{O(g)}$.
+Rouch\'e gives one zero in the disk, real by conjugation at a real place.
+All distances are at most $e^{-L}$.
+\end{proof}
+
+The aggregate conclusion alone does not prescribe a root at each
+place. Already $X(X-1)$ at $t_\infty=0$, $t_p=1$ requires distinct
+rational factors for the two specializations. For a linear-in-$d$
+regime over $\Z$, if one relation is a fixed nonzero polynomial,
+$|t|\le1$, all heights are at most $e^{Ad}$ and all values at most
+$e^{-Bd}$, then all vanish at one real root within $e^{-d}$ for $B$
+large depending on the fixed polynomial and $A$. Factor the fixed
+relation. Some fixed irreducible has value $\le e^{-cB d}$, with
+$c>0$ fixed, and the Sylvester estimate against each list member
+costs only $e^{O(d)}$. Its derivative test has bounded cost.
+This hypothesis is stronger than the presence of a short nonzero
+relation whose coefficients themselves may grow exponentially.
+
+\section{Escape for arbitrary rotation laws}\label{sec:rotations}
+
+Write $M=\mathbb{RP}^2$ with chordal metric
+$d([x],[y])=\min_\pm|x\pm y|$ on unit representatives.
+In this section $\mu$ is any symmetric Borel probability on
+$\mathrm{SO}(3)$ and $k_n$ has law $\mu^{*n}$.
+\begin{theorem}\label{thm:escape}
+The support of $\mu$ generates a dense subgroup if and only if
+there exist $c>0$ and $n_0$ such that
+\[
+            \sup_{x,y\in M}\Pr\{d(k_n x,y)\le e^{-C n^4}\}
+                \le e^{-c n}\qquad(n\ge n_0),
+\]
+where $C$ is an absolute constant. On any weakly compact family
+of such dense laws, $c,n_0$ may be taken uniformly. The same
+statement holds for laws on $\mathrm{SU}(2)$ acting by the double cover.
+\end{theorem}
+
+Breuillard's weak equidistribution theorem
+\cite[Corollaries 1.9--1.10 and \S7]{B} already uses effective
+algebraic elimination and the strong Tits alternative for approximate
+identity relations. Here the target is a pair of axes, the test allows
+arbitrary support, and the explicit power four uses three parameters
+after conjugacy. Our transfer uses the positive normalized bump idea
+in Peng \cite[\S4.1]{Peng}, with a change of law to a pair.
+Peng's exponential-resolution criterion for an actual gap is much
+stronger in its hypothesis. The power four here is an upper bound on
+the requisite precision, with no claim that it is optimal.
+
+\begin{lemma}[Two rotations]\label{lem:two}
+For a pair of rotations through angles in a fixed small compact
+subinterval of $(0,2\pi/5)$ with axes making angle in
+$[\pi/3,2\pi/3]$, take $\nu$ uniform on the signed pair.
+Then for sufficiently large $n$, uniformly in the pair,
+\[
+ \sup_{x,y\in M}\nu^{*n}\{g:d(gx,y)\le e^{-C n^4}\}\le e^{-c_1 n}.
+\]
+Here $c_1>0$ is absolute. We fix the angle interval henceforth,
+say $[1/4,1/2]$ radians.
+\end{lemma}
+\begin{proof}
+After conjugacy the axes are $(1,0,0)$ and
+$((1-z^2)/(1+z^2),2z/(1+z^2),0)$ up to sign of the second,
+with $0\le z\le1$, by reversing its angle if necessary (the
+signed law is unchanged). The two half-angle tangents, with the
+corresponding signs, and $z$ are three parameters in $[-1,1]$.
+Rodrigues' formula makes the entries rational functions with fixed
+integer coefficients and denominators products of $1+s^2$.
+All sufficiently small perturbations preserve nonparallel axes and
+absolute angles in $(0,2\pi/5)$. Such a pair generates densely.
+Indeed the classical classification of finite rotation groups
+leaves only cyclic or dihedral groups for elements of orders above
+five, and those elements would have the same axis. A proper infinite
+closed subgroup preserves an unoriented axis, since its Lie algebra
+is one-dimensional by the cross product bracket. This too is
+impossible. A dense subgroup cannot be virtually solvable, since
+the closure of a solvable group is solvable and a closed finite-index
+subgroup in a connected group is the entire group.
+
+We record the resulting discrete orbit estimate also for complex
+lines in $\C^3$. By the strong Tits alternative
+\cite[Theorem 1.1]{B}, applied with dimension three over $\R$ to the
+symmetric pair with identity adjoined, two words of bounded absolute
+length freely generate. Every stabilizer of a complex line in the free
+subgroup is cyclic or trivial. Preserving a complex line preserves
+the real span of the real and imaginary parts of a representative
+and hence an unoriented real axis. Axis reversals are half-turns
+and the remaining elements commute. An abelian subgroup of a free
+group is cyclic by its action along the tree axis of a nontrivial
+element. On any such orbit the signed free average has norm at most
+$\sqrt3/2$: lift a finitely supported function on cosets to normalized
+indicators of long intervals along the cyclic stabilizer, one per
+coset, with the function values as coefficients. Every contributing
+edge pairing tends to the coset pairing since each shift is fixed.
+On the tree, orient edges toward an end and apply Cauchy--Schwarz
+to the parent-child sum to get adjacency norm at most $2\sqrt3$.
+Telescoping the bounded words transfers a positive absolute energy
+gap to the signed pair. Its nonnegative kernel gives the same bound
+in absolute value by taking moduli of functions. Thus the discrete
+orbit norm is at most $1-c_2$ with $c_2>0$ absolute.
+
+Two independent hits of the ball in the lemma imply a relative word
+of length $2n$ returning $x$ within $2e^{-Cn^4}$. Stack all such
+word equations $(g-s_g I)v=0$, choosing $s_g\in\{1,-1\}$ for
+the smaller residual at a representative of $x$. Clear denominators
+for each row. All three-row minors have individual degrees $O(n)$,
+integer coefficient norms $e^{O(n)}$ or less and values bounded by
+$\exp(O(n)-C n^4)$, by testing the unit direction first.
+Theorem~\ref{thm:real} with fixed sufficiently large $L_i$ makes
+every minor zero at one nearby parameter. The strings and weights
+remain unchanged. At the new pair the stack has a common nonzero
+real kernel, so all the strings return a single axis exactly.
+The discrete estimate bounds their total probability by
+$(1-c_2)^{2n}$. Take the square root.
+\end{proof}
+
+\begin{lemma}[Changing the law]\label{lem:change}
+Let a compact group act transitively and isometrically on a compact
+metric space with invariant probability $\sigma$. Let $r_n>0$ satisfy
+$\sigma(B_{2r_n})\le D_0\sigma(B_{r_n})$ for all $n$, with closed
+balls of any center. Suppose there are fixed positive integers $l_1,l_2$
+and measurable sets $V_i$ with $\mu^{*2l_i}(V_i)\ge p>0$ for a symmetric
+law $\mu$. Assume every signed pair law $\nu$ from $V_1\times V_2$
+satisfies
+\[
+          \sup_{x,y}\nu^{*2n}\{g:d(gx,y)\le 4r_n\}\le e^{-c_1 n}
+\]
+for $n\ge n_1$. Then
+$\sup_{x,y}\mu^{*n}\{g:d(gx,y)\le r_n\}\le e^{-c n}$ for large $n$,
+with constants depending only on $D_0,p,l_i,c_1,n_1$.
+\end{lemma}
+\begin{proof}
+Use the unitary action $U$ on $L^2(\sigma)$ and write $T=U(\mu)$.
+If the conclusion fails at $n$ with candidate rate $\gamma$,
+let $b$ be the normalized indicator of $B_{2r_n}(x)$. Its translate
+on a hit contains $B_{r_n}(y)$, so $a=\|T^n b\|\ge
+D_0^{-1/2}e^{-\gamma n}$. For $f=T^n b/a$, log-convexity of
+$\|T^j b\|^2$ by the spectral theorem gives
+\[
+        \langle T^2 f,f\rangle\ge a^{2/n}.
+\]
+Hence $\langle (I-T^{2l_i})f,f\rangle\le l_i(2\gamma+n^{-1}\log D_0)$.
+By averaging squared displacements choose $g_i\in V_i$ so that
+$\|U(g_i)f-f\|^2\ll l_i(\gamma+n^{-1}\log D_0)/p$.
+For their signed average $S=U(\nu)$ this gives, by Jensen,
+\[
+ \langle S^{2n} f,f\rangle\ge
+        (1-C'(\gamma+n^{-1}\log D_0))^{2n}
+\]
+for small $\gamma$ and large $n$. But $f$ is a positive mixture of
+translates of $b$ with mass $a^{-1}$. Two normalized bumps have
+pairing at most one, zero when centers are more than $4r_n$ apart.
+Thus the same pairing is at most $a^{-2}e^{-c_1 n}$.
+Choose $\gamma$ sufficiently small and then $n$ sufficiently large
+for a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:escape}]
+Choose open neighborhoods of two rotations about orthogonal axes
+through angle $3/8$ such that every pair satisfies Lemma~\ref{lem:two}.
+Even words from the support generate densely: the even subgroup has
+index at most two before closure and the ambient group is connected.
+Thus both open sets have positive mass at some fixed even lengths,
+possibly different. In a weak neighborhood of $\mu$ the same lower
+bounds hold after halving, by continuity of convolution and lower
+semicontinuity on open sets. Apply Lemma~\ref{lem:change} with
+$r_n=e^{-C n^4}$, taking $C$ large enough for time $2n$ and the factor
+four, and use the uniform doubling of projective area. Take a finite
+subcover for the compact-family assertion. Conversely any proper
+closed subgroup is finite or preserves an axis, hence has a finite
+orbit, excluding the bound. For the double cover the projected
+support generates densely exactly when the original one does:
+a closed subgroup projecting onto $\mathrm{SO}(3)$ has index at most
+two in the connected cover.
+\end{proof}
+
+In particular, adding arbitrary symmetric noise of weight at most
+$1-p$ to a fixed good pair preserves its resolution exponent, with
+constants depending on $p>0$. For the precise statement at finer
+scales one can also use the pair itself in the proof when it is
+atomic: $T^2$ sees both squares and relative products. For a pair
+of small rotations with two distinct axes, its squares are again a
+suitable pair provided the doubled angles meet the hypotheses of
+the corresponding pair estimate. The averaging proof uses measurable
+sets of positive mass just as well for this assertion.
+
+\begin{corollary}[Spin averages]\label{cor:spin}
+Under the density assumption of Theorem~\ref{thm:escape}, there are
+$c,\eta>0$ such that the spectral projector of the spin-$j$ average
+onto $[1-\eta,1]$ has normalized rank at most
+$\exp(-c(\log j)^{1/4})$ for large integral $j$. The same holds in
+half-integral spins for a symmetric lift.
+\end{corollary}
+\begin{proof}
+For a unit coherent vector above $u\in S^2$ the absolute matrix
+coefficient at $g$ is $((1+\langle u,gu\rangle)/2)^j$, by the
+symmetric-power realization. At even time $2n$ this gives expectation
+bounded by $e^{-2cn}+\exp(-j e^{-2C(2n)^4}/4)$ by
+Theorem~\ref{thm:escape}. Take $n=\lfloor c'(\log j)^{1/4}\rfloor$
+with $c'$ sufficiently small. The even power dominates the projector
+times $(1-\eta)^{2n}$, so choose $\eta$ small, average over $u$
+and use Schur orthogonality.
+\end{proof}
+
+\section{A uniform family and the audit of the original estimate}
+Let $s=i\sqrt3$. For $1\le i<j\le3$ take
+\[
+ A_{ij}=E_{ij}-E_{ji},\qquad B_{ij}=s(E_{ij}+E_{ji}),\qquad
+ D_{ij}=s(E_{ii}-E_{jj}).
+\]
+Assign each of these nine directions $X$ a coordinate
+$a(X)\in\{1,\ldots,m\}$ and form the two signed Cayley steps
+$(I\mp t_{a(X)}X/2)^{-1}(I\pm t_{a(X)}X/2)$ with equal conditional
+weights. Let $\mu$ give each direction mass at least $p>0$,
+fixed during specialization. Write $P_x$ for orthogonal projection
+onto a complex line.
+\begin{theorem}\label{thm:multiwalk}
+For all sufficiently small positive $t_i$, and integers
+$n\ge 1+\max_i\log(1/t_i)$,
+\[
+ \sup_x\mu^{*2n}\{g:\|gP_xg^*-P_x\|_{\rm HS}
+              \le e^{-C n^{m+1}}\}\le e^{-c n}.
+\]
+For an irreducible of highest weight $(a,b)$, $h'=a+b$ with
+$\log h'\ge C'(1+\max_i\log(1/t_i))^{m+1}$, the spectral projector
+$\Pi$ of the average onto $[1-\eta,1]$ satisfies
+\[
+ \sup_{w}\|\Pi w\|^2,\quad \frac{\operatorname{rank}\Pi}{\dim\pi}
+           \ \le\ \exp(-c'(\log h')^{1/(m+1)})
+\]
+where $w$ ranges over unit highest weight translates. Constants
+depend only on $m,p$.
+\end{theorem}
+\begin{proof}
+Keep every signed string in the event. Stack the operators
+$Z\mapsto g Zg^{-1}-Z$ on the eight-dimensional traceless space.
+In a fixed basis of six off-diagonal units and two successive
+diagonal differences, entries clear over $\Z[s]$. Indeed the real
+steps have denominator $4+t_i^2$ and the other steps $4+3t_i^2$,
+with fixed polynomial numerators. For
+$D=\prod_i(4+t_i^2)(4+3t_i^2)$ one may clear each row by $D^{4n}$,
+including the inverse word. Products of fixed-degree numerators
+and sums over matrix indices give degrees $O_m(n)$, coefficient
+norms $e^{O_m(n)}$ and the same bounds for all eight-row minors.
+At the original argument the test $P_x-I/3$ has norm bounded below
+in this basis and residual bounded by the event radius before
+clearing. Completing its unit direction to a unitary basis shows
+that each minor is bounded by $e^{O_m(n)-Cn^{m+1}}$. Since the
+arguments are real, the two integer coefficient polynomials of a
+minor $R+sS$ both obey this bound. Apply Theorem~\ref{thm:real}
+with $L_i=2n$ to all these polynomials. The new parameters are
+positive and still small. If there are fewer than eight rows the
+same rank conclusion holds without motion.
+
+Now all the strings commute with some nonzero traceless matrix,
+hence with a nonzero traceless Hermitian one by taking Hermitian
+parts (the matrices are unitary). In dimension three this has
+a simple eigenvalue, hence the strings fix a single line.
+The two real directions $12,13$ have perpendicular axes and
+nonzero angles below $2\pi/5$. The discrete orbit proof in
+Lemma~\ref{lem:two} uses only these order and axis conditions
+and gives an absolute gap. On any discrete orbit of the entire
+specialized group decompose under the real pair and use the norm
+bound on each piece. The average contains their uniform signed
+law with weight at least $2p$. The remaining part is a contraction,
+so the full norm is at most $1-2pc_2$. The selected strings keep
+their original probabilities and the bound follows.
+
+For completeness the highest weight orbit is realized in the tensor
+product of $a$ standard and $b$ dual factors starting at
+$e_1^{\otimes a}\otimes(e_3^*)^{\otimes b}$. For a line $x$ belonging
+to the more numerous factors, identify the dual by the metric and use
+$|\langle x,gx\rangle|^2=1-\|gP_xg^*-P_x\|_{\rm HS}^2/2$
+with a unit representative. The coefficient is bounded by
+$\exp(-h'\|gP_xg^*-P_x\|_{\rm HS}^2/8)$.
+Take $n=\lfloor(\log h'/(4C))^{1/(m+1)}\rfloor$.
+The even moment is at most $e^{-cn}+\exp(-\sqrt{h'}/8)$ and dominates
+$(1-\eta)^{2n}\|\Pi w\|^2$. Choose $\eta$ small, enlarge the
+threshold for rounding and average over the orbit for the rank.
+\end{proof}
+
+\begin{corollary}[Only two real atoms are needed]\label{cor:twoatoms}
+In Theorem~\ref{thm:multiwalk} the exponent $m+1$ may be replaced
+everywhere by $b+1$, where $b\in\{1,2\}$ counts just the distinct
+parameters used by $A_{12}$ and $A_{13}$. The lower threshold on
+$n$ and $\log h'$ need only use these parameters. Indeed one may
+replace the entire remaining law by arbitrary symmetric noise on
+$\mathrm{SU}(3)$, even singular continuous noise, provided each
+of these two positive Cayley steps still has mass at least $p/2$.
+The exponent $b+1$ concerns escape and the corresponding projector
+bound, with no assertion of a Haar spectral gap for such noise.
+\end{corollary}
+\begin{proof}
+Write $a_1,a_2$ for the two positive real steps. Use their squares
+to form a signed pair law $\nu$. The proof just given for the
+projective event applies verbatim to this law: the rows now involve
+only $b$ parameters, word lengths before clearing are doubled, and
+the two angles after doubling still lie in $(0,2\pi/5)$.
+Consequently for every complex line $x$ the $\nu^{*4n}$ return
+to radius $\exp(-C n^{b+1})$ has probability at most $\exp(-cn)$
+above the stated threshold. Two independent hits of any target
+by $\nu^{*2n}$ force such a return if the target radius is halved.
+
+Apply Lemma~\ref{lem:change} to $\mathbb{CP}^2$ with the
+Hilbert--Schmidt projector metric and invariant probability.
+The comparison uses $l_i=1$ and the singleton sets $\{a_i^2\}$,
+each of $\mu^{*2}$ mass at least $p^2/4$. Projective balls
+have uniform doubling (their small-radius volume is proportional
+to radius to the fourth power by the uniform complex coordinate
+law). Increase the radius exponent constant to absorb the factors
+of two and four. The lower bound on $n$ can be made large enough
+for the lemma by decreasing the allowed upper bound on the two
+parameters. This gives the uniform return estimate for the original
+law and the identical even-moment argument gives the projector bound.
+\end{proof}
+
+\paragraph{Audit and limits.}
+For $m=1$, masses $3/14,1/14,1/21$ per pair, this recovers
+\cite[\S39]{SF}. Its original specialization proof is also valid:
+the sum of the factor weights counts multiplicity, $P'$ is nonzero
+and coprime by characteristic zero, and the derivative bound gives
+a real zero by a sign change. The lower endpoint $e^{-n}$ there
+is needed only to retain positive angles. The explicit prime argument
+for rational angles in \cite[\S37]{SF} is unnecessary at the moved
+parameter. Breuillard's words can depend on that parameter. Only
+their length and the discrete norm bound must be uniform.
+The specialized line need not resemble the old one. Demanding its
+proximity, or holding probabilities fixed only on group elements
+after merging coincident strings, would change the argument.
+
+The large-alphabet theorem does not turn this into escape at
+$e^{-Cn}$. A list of minors indexed by a bounded number of length
+$O(n)$ words has at most $e^{O(n)}$ distinct entries. In the ambient
+coefficient box of degree and log height comparable to $n$ there
+are $e^{\Theta(n^2)}$ possibilities. Neither the number of entries
+nor full rational span supplies the required small deficit. One
+would need a much smaller effective family of coefficient coordinates
+or another source of separation. Likewise a vanishing fraction of
+slow eigenvalues leaves room for an exceptional eigenvector.
+It remains open here whether either obstacle can be removed for
+the original nine directions.
+
+\begin{thebibliography}{9}
+\bibitem{BV} E. Breuillard and P. P. Varj\'u,
+\emph{On the dimension of Bernoulli convolutions},
+\href{https://arxiv.org/abs/1610.09154}{arXiv:1610.09154}.
+\bibitem{BVentropy} E. Breuillard and P. P. Varj\'u,
+\emph{Entropy of Bernoulli convolutions and uniform exponential
+growth for linear groups},
+\href{https://arxiv.org/abs/1510.04043}{arXiv:1510.04043}.
+\bibitem{Varju} P. P. Varj\'u,
+\emph{On the dimension of Bernoulli convolutions for all transcendental
+parameters}, \href{https://arxiv.org/abs/1810.08905}{arXiv:1810.08905}.
+\bibitem{B} E. Breuillard, \emph{A strong Tits alternative},
+\href{https://arxiv.org/abs/0804.1395}{arXiv:0804.1395}.
+\bibitem{JP} G. Jeronimo and D. Perrucci,
+\emph{On the minimum of a positive polynomial over the standard simplex},
+\href{https://arxiv.org/abs/0906.4377}{arXiv:0906.4377}.
+\bibitem{JPT} G. Jeronimo, D. Perrucci and E. Tsigaridas,
+\emph{On the minimum of a polynomial function on a basic closed
+semialgebraic set and applications},
+\href{https://arxiv.org/abs/1112.0544}{arXiv:1112.0544}.
+\bibitem{Peng} X. Peng, \emph{Exponential separation, local spectral
+gap and the Stuck--Zimmer conjecture},
+\href{https://hexagonmath.org/2612.03170v1}{Hexagon 2612.03170v1},
+December 2026.
+\bibitem{SF} J. Gray, \emph{Spectral Faithfulness under Arithmetic
+Refinement}, research manuscript, December 2026, \S\S1, 37, 39.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,621 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\title{Escape and Diffusion\\ \large A doubly exponential frequency range for arithmetic rotations}
+\author{Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An angular collision estimate at resolution $\exp(-Hn)$ at time $n$
+yields a comparison from arbitrary spins to spins below $\exp(C H^A)$,
+at cost polynomial in $H$ and square root log log in the starting spin.
+For nine Cayley directions on $\SU(3)$ at spacing $1/N$, the sharp
+diffusive asymptotic holds through heights $\exp\exp(N^{4-\epsilon})$
+for each $0<\epsilon<4$. We compare the separated returns forced by
+the walk to an upper bound from two applications of the metric product
+theorem. A weighted iteration keeps the number of threshold changes
+logarithmic in $H$. Perturbing one direction at the reciprocal
+of this height, even on a sufficiently large constant times $N^{-2}$
+of its uses, yields the sharp asymptotic at all frequencies under
+a power bound on interval masses. The unrestricted uniform gap for
+the original walk remains open.
+\end{abstract}
+
+\section{The comparison}
+Let $\mu$ be any symmetric probability on $\SU(2)$ and let $\lambda_j$
+be the least eigenvalue of $I-T_j$, $T_j=\int\pi_j(g)d\mu(g)$ in
+spin $j\in\frac12\mathbb Z_{>0}$. Distances below refer to $\SO(3)$
+with the rotation angle metric via the double cover. Absolute values
+of coefficients and conjugations are independent of the lift.
+For independent $n$-step products $k,k'$ assume, for fixed $c_*>0$
+and $H\ge2$, that for all unit axes $u$,
+\begin{equation}\label{esc}
+ \Pr\{\min_\pm |ku\pm k'u|\le e^{-Hn}\}\le e^{-c_*n}
+ \qquad(n\ge1).
+\end{equation}
+The action on axes is by ordinary rotations.
+\begin{theorem}\label{main}
+There is $A>0$ depending only on $c_*$. For each fixed integer $J\ge0$
+there are $C_J,c_J>0$ such that for $j_0>J$, writing
+$Y=2+\log\log(e^e+j_0)$,
+\[
+ \lambda_{j_0}\ge \tfrac12\min\left\{
+ \min_{J<l\le \exp(C_J H^A)}\lambda_l,\
+ \frac{c_J}{H^A\sqrt Y}\right\}.
+\]
+One can use just integral spins in the minimum if $j_0$ is integral.
+\end{theorem}
+For a fixed algebraic generating tuple the all-frequency theorem of
+Bourgain and Gamburd \cite{BG} is stronger at infinity. Our concern
+is the joint dependence on the alphabet and the cutoff. We quantify
+the method of \cite[\S\S 7,21,23,39,42--43]{SF}. The collision
+estimate will be used both to turn a list of approximate returns
+and to supply the list itself.
+
+\section{A counting inequality with a finite budget}
+Fix a large spin $j$, set $X=\log j$, $d=1/j$, and take a unit eigenvector
+$v$ for $\lambda=\lambda_j\le c_0$, with $c_0$ small depending only on $c_*$.
+Set $f(g)=\langle v,\pi_j(g)v\rangle$, $Z(L)=\{g:|f(g)|\ge e^{-L}\}$.
+For $0<a\le1/2$ let $B_a(L)$ be the logarithm of the largest size of
+a $d$-separated subset of $Z(L)$ in any ball of radius $e^{-aX}$.
+Here $L\ge1$. This number is between zero and $3X+O(1)$.
+Enlarging the ball by a fixed factor adds at most a constant by
+volume comparison. Write $B_*(L)$ for the analogous global count.
+
+\begin{lemma}[Two product comparisons]\label{step}
+There are constants $D,C>1$ depending only on $c_*$ such that
+for $0<a\le1/4$, $b=2a$,
+\[
+ B_a(L)\le C\big\{B_a(DL)-B_a(L)+B_b(DL)+HL\big\}.
+\]
+\end{lemma}
+\begin{proof}
+Set $r=e^{-aX}$, $B=B_a(L)$ and
+$U=B_a(DL)-B+B_b(DL)+HL$. Constants in $O(U)$ below
+are independent of $a,H,L,X$. We may assume $aX>C_1HL$ with $C_1$
+as large as needed. Otherwise $B\le B_b(DL)+3aX+O(1)$ by subdivision.
+Assume $B$ exceeds a sufficiently large constant times $U$.
+We derive a contradiction with $D=12$.
+
+Start with a maximizing list. After multiplying each orbit vector by
+a phase its mean has norm at least $e^{-L}$. Taking real parts gives
+a fraction at least $e^{-2L}/2$ of pairs with relative product in
+$Z(3L)$. Fix a good row and translate the corresponding sublist
+on the left by the inverse of that row element. This gives a list
+$S$ of size $\ge\exp(B-O(L))$ in $Z(3L)\cap B(1,2r)$.
+Use the same mean argument on $S$ for a graph of density at least
+$e^{-7L}$ whose relative products lie in $Z(7L)\cap B(1,4r)$.
+
+Here is the product estimate used twice. For two separated
+lists of sizes $\exp(B+O(U))$, a graph of density at least $\exp(-O(U))$
+whose relative products admit $\exp(B+O(U))$ or fewer $d$-balls
+gives surviving lists of sizes $\exp(B+O(U))$ in right translates
+of the same symmetric set $Q$, with
+\[
+ N_d(Q^i)\le\exp(B+O_i(U)),\qquad 1\le i\le 10 .
+\]
+Here $N_d$ denotes covering number. This is Theorem 6.10(ii),(iv)
+of Tao \cite{Tao} applied after inverting the first list, then
+inverting its surviving intersection. Graph entropy is comparable
+to cardinality for separated lists, the metric is bi-invariant
+with doubling volume, and the approximate group constant is
+$\exp(O(U))$, giving the bounds on powers. In each use the product
+count follows from $B_a(DL)$ and a bounded number of balls of radius $r$.
+
+If one surviving list has at most $\exp(O(U))$ points in each
+ball of radius $C_2r^2$ for any needed fixed $C_2$, then
+\begin{equation}\label{loc}
+ N_d(Q^8\cap B(1,C_3r^2))\le\exp(O(U))
+\end{equation}
+for fixed $C_3$. Choose $\exp(B-O(U))$ points of that list separated
+by $4(C_3+1)r^2$. Right multiply the indicated intersection by
+each point. These copies are mutually separated by more than $2d$
+and lie in a single right translate of $Q^9$. This proves \eqref{loc}.
+The small ball hypothesis holds for sublists of $S$ and their
+translates by $B_b(DL)$.
+
+Apply the argument first to the graph on $S$. Denote a surviving
+list by $S'$. Choose $M=\exp(C_4HL)$ for a constant fixed below.
+Any ball of radius $M\sqrt d$ in $S$ contains at most
+$\exp(O(U))$ points, by subdivision into balls of radius $\sqrt d$
+and $\sqrt d\le r^2$. Thus $S'S'^{-1}$ contains $h$ of angle
+at least $M\sqrt d$. For fixed $x_*\in S'$ put $g_x=xx_*^{-1}$.
+Both $h,g_x\in Q^2$ have angles $O(r)$. Hence
+$[g_x,h]\in Q^8\cap B(1,C_3r^2)$ by the local commutator bound
+(from smoothness and constancy on either identity axis).
+On a further list $S''$ of size at least $\exp(B-O(U))$ these
+commutators lie in a single $d$-ball. For the axis $u$ of $h$,
+\[
+ |g_xu-g_yu|\le C\sqrt d/M .
+\]
+Indeed right multiply the commutators by $h$ and take logarithms
+in a fixed identity chart. The log vectors are the angle of $h$
+times the respective rotated axes. For a rotation of angle $\theta$
+about $w$, the movement of $z$ is $2\sin(\theta/2)|w\times z|$.
+Thus every $xy^{-1}$ from $S''$ of angle at least $M\sqrt d$ has
+unoriented axis within $O(M^{-2}+r)$ of $u$, since $g_yu$ is within
+$O(r)$ of $u$.
+
+Let $w$ be the phased mean over $S''$, aligned against $v$.
+For $n=\lceil C_5 L\rceil$,
+\[
+ \E\langle\pi_j(k)w,\pi_j(k')w\rangle
+ =\|T_j^n w\|^2\ge (1-\lambda)^{2n} e^{-6L}.
+\]
+First choose $C_5$ large in terms of $c_*$, then $c_0$ small,
+so the right side is at least $e^{-7L}$ and the bad pair probability
+in \eqref{esc} is at most $e^{-7L}/4$. Choose $C_4,C_1$ sufficiently
+large in that order so the preceding axis errors are at most
+$e^{-Hn}/10$. Some pair of translates $k S'', k'S''$ therefore has
+preferred axes separated up to sign by at least $e^{-Hn}$ and a
+fraction $\ge e^{-10L}$ of cross pairs with relative product
+in $Z(10L)$. This follows by removing bad pairs, expanding the mean
+and taking real parts. Products lie within $4r$ of $k^{-1}k'$.
+Individual translated overlaps are immaterial.
+
+Apply the product estimate again. In the two surviving lists find
+differences $h_1,h_2$ of angles at least $M\sqrt d$ as before.
+Their axes have sine of separation $\gtrsim e^{-Hn}$ by conjugation
+of the original differences. Form $g_x$ in the first list.
+By \eqref{loc} the pairs $([g_x,h_1],[g_x,h_2])$ occupy at most
+$\exp(O(U))$ product balls of radius $d$. Each preimage has diameter
+$O(e^{Hn}\sqrt d/M)$ by the two log estimates and the chord formula
+(at least one of the two axes makes sine $\gtrsim e^{-Hn}$ with any
+rotation axis). Each such ball contains $\exp(O(U))$ points by the
+internal count. This contradicts the surviving size.
+\end{proof}
+
+\begin{lemma}[Polynomial cost]\label{iterate}
+For every fixed $\eta>0$ there are $C,P$ depending only on $\eta,c_*$
+such that
+\[
+ B_*(L)\le \eta X/H+C H^P\{L+B_{1/2}(C H^P L)\}.
+\]
+\end{lemma}
+\begin{proof}
+Take $m$ minimal with $3\cdot 2^{-m-1}\le\eta/(2H)$ and
+write $F_i=B_{2^{-i-1}}$ for $0\le i\le m$.
+Rearranging Lemma~\ref{step} gives for $i>0$
+\[
+ F_i(L)\le q F_i(DL)+C F_{i-1}(DL)+CHL,\qquad q<1 .
+\]
+Choose $W>1$ with $\rho=q+C/W<1$. The maximum $R(L)$ of
+$W^{-i}F_i(L)$ over $0\le i\le m$ satisfies
+$R(L)\le \rho R(DL)+F_0(L)+CHL$. Iterate $s$ times with
+$s=O_{\eta,c_*}(\log(2H))$ chosen so
+$W^m\rho^s(3X+O(1))\le\eta X/(2H)$ for large $X$.
+All remaining costs are bounded by
+$C W^m (F_0(D^s L)+HD^s L)$ by monotonicity and geometric summation.
+Covering the group at the outer radius adds $3\cdot2^{-m-1}X+O(1)$.
+Both $W^m$ and $D^s$ are polynomial in $H$. Treating every spatial
+scale by a separate iteration to the final accuracy would lose this
+polynomial dependence.
+\end{proof}
+
+\begin{lemma}[Returns required by the signal]\label{lower}
+For $X\ge C H$ and $\lambda\le c_0$ sufficiently small,
+\[
+ B_*(1+2\lambda X/H)\ge c_1 X/H
+\]
+for $c_1>0$ depending only on $c_*$.
+\end{lemma}
+\begin{proof}
+Take $n=\lfloor X/(2H)\rfloor$. Since
+$\E f(k)=(1-\lambda)^n\ge e^{-2\lambda n}$, mass at least
+$e^{-2\lambda n}/2$ lies in the displayed threshold set. A maximal
+separated list covers it by $d$-balls. Two independent samples in
+one such ball move any given axis to within $2d\le e^{-Hn}$. Each
+ball therefore has mass at most $e^{-c_* n/2}$. Divide the two bounds.
+\end{proof}
+
+\section{The local estimate and the cost of resetting the spin}
+Realize spin $j$ as the symmetric power of $2j$ qubits. Write $|x\rangle$
+for the unit highest weight vector about $x\in S^2$ up to phase,
+$\sigma$ for uniform probability, $P_v(x)=(2j+1)|\langle x|v\rangle|^2$
+and $M_p=\int P_v^p d\sigma$. Schur averaging gives $M_1=1$.
+
+\begin{lemma}\label{local}
+For $0<\epsilon\le1/16$,
+\[
+ B_{1/2}(L)\le C\epsilon^{-1}(L+\log(2M_{1+\epsilon})).
+\]
+\end{lemma}
+\begin{proof}
+For a rotation of vector $z/(j+1)$, its coefficient differs up to
+lift sign from $\int e^{iz\cdot x}P_v(x)d\sigma$ by at most
+$|z|/\sqrt{2j+3}$ (choose the sign of the vector by convention).
+Indeed azimuthal averaging diagonalizes the latter test in the weight
+basis along $z$. At weight $a$ the coordinate $(1+x\cdot z/|z|)/2$
+has density proportional to $s^{j+a}(1-s)^{j-a}$ by the binomial
+formula. The corresponding signed coordinate has mean $a/(j+1)$
+and variance at most $1/(2j+3)$. Use the Lipschitz bound for the
+exponential.
+
+Subdivide a ball of radius $\sqrt d$ into $O(e^{6L})$ balls of
+radius $c e^{-2L}\sqrt d$. On a largest sublist apply the first
+good row argument of Lemma~\ref{step}, retaining a fraction
+$\ge e^{-2L}/2$ and relative overlaps at least $e^{-2L}/2$.
+In $z$ coordinates the points are separated by a positive constant
+and their Fourier integrals have modulus $\ge e^{-2L}/4$ for small $c$.
+For a sublist of $N$ points separated by $R\ge1$, align the phases
+of the exponentials and take their mean. Its supremum is at most
+one and its squared $L^2$ norm is at most $1/N+1/R$ by the spherical
+integral $\sin |z|/|z|$. H\"older gives
+\[
+ e^{-2L}/4\le M_{1+\epsilon}^{1/(1+\epsilon)}
+             (1/N+1/R)^{\epsilon/(1+\epsilon)} .
+\]
+Take $\log R=C\epsilon^{-1}(L+\log(2M_{1+\epsilon}))$ to force
+$N<R$. A maximal sublist covers all the points at cost $O(R^4)$
+in the original count after the row selection. This proves the bound.
+\end{proof}
+
+\begin{lemma}[Descent above a prescribed floor]\label{pow}
+Fix an integer $J\ge0$ and $p=1+\epsilon$, $0<\epsilon\le1/16$.
+If $j$ is sufficiently large and $M_p\ge C(J+1)^2$, then some
+integral $J<l\le j^{7/8}$ satisfies
+\[
+ \lambda_l\le\lambda_j\left(1+C\left(\epsilon^2+
+        (J+1)^2/M_p+j^{-3/16}\right)\right).
+\]
+\end{lemma}
+\begin{proof}
+Let $F(g)=\sqrt{2j+1}\langle v,\pi_j(g)w_0\rangle$
+denote the coherent coefficient on $\SU(2)$, with the last entry
+the north pole vector $w_0$. It has norm one in Haar $L^2$, and the left
+walk Laplacian acts on it by $\lambda_j$. For complex $a,b$,
+\[
+ (|a|^p-|b|^p)^2\le\frac{p^2}{2p-1}
+ \operatorname{Re}((a-b)\overline{(a|a|^{2p-2}-b|b|^{2p-2})}).
+\]
+Aligning phases minimizes the right side and the aligned case follows
+by Cauchy--Schwarz on the integrated derivative. Integrate on edges,
+using symmetry and the eigenvector equation. The Rayleigh quotient
+of $|F|^p$ is at most $(1+\epsilon^2)\lambda_j$.
+
+This function descends to the sphere. Its squared norm is $M_p$.
+The projection onto harmonics through $J$ has squared norm at most
+$(J+1)^2\|\,|F|^p\|_1^2\le(J+1)^2$ by the constant diagonal of
+the projection kernel and $p\le2$. For the derivative estimate,
+take the three orthonormal right rotation derivatives before removing
+phase, normalized to Casimir $j(j+1)$. The vertical one has squared
+norm $j^2$ and vanishes after taking modulus. The two others have
+total squared norm $j$ and modulus cannot increase either derivative
+(use smooth regularization at zeros). Thus the Casimir form of
+$|F|^p$ is at most $p^2(2j+1)^\epsilon j$. The mass above $j^{7/8}$
+is $O(j^{-3/16})$. Divide the energy by the surviving mass and take
+one spherical harmonic degree by orthogonality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At current spin $j$ put $y=\log X$, and as long as $X>C_J H^A$ take
+\[
+ \epsilon=\delta\left(Y^{-1/2}+(1+y)^{-1}\right).
+\]
+Here $\delta>0$ is a small absolute constant. If
+$M_{1+\epsilon}>(J+1)^2/\epsilon^2$ apply Lemma~\ref{pow} and reset
+to a minimizer in the new spin. The new $y$ is at most the old $y$
+minus $\log(8/7)$ if still above the stopping range. The sum of
+$\epsilon^2$ is $O(\delta^2)$ since there are $O(Y)$ steps and the
+inverse squares are summable. The sum of $j^{-3/16}$ can be made
+arbitrarily small by the cutoff. Choose $\delta$ small and the cutoff
+large so the total energy factor is at most two. If the cutoff is
+reached we are done.
+
+Otherwise $M_{1+\epsilon}\le (J+1)^2/\epsilon^2$ at a spin still
+above the cutoff. We may assume $\lambda\le c_0$, since otherwise
+the conclusion already holds by the factor two. Apply
+Lemmas~\ref{iterate}, \ref{lower}, \ref{local} with $\eta=c_1/2$
+and $L=1+2\lambda X/H$. For some fixed $P'$ depending only on $c_*$
+we get
+\[
+ c_1X/(2H)\le C'_J H^{P'}\epsilon^{-1}
+       (1+\log(1/\epsilon)+\lambda X/H).
+\]
+Since $\epsilon^{-1}\le (1+\log X)/\delta$, the terms independent of
+$\lambda$ are at most $c_1X/(4H)$ for $X>C_J H^A$ with $A$ sufficiently
+large and then $C_J$ sufficiently large. The remaining inequality gives
+$\lambda\ge c'_J H^{-P'}\epsilon\ge c_J H^{-A}/\sqrt Y$, as asserted.
+\end{proof}
+
+\section{Arithmetic axes}
+In the defining representation of $\SU(2)$ take the three rotations
+on the Pauli axes with eigenangles
+$\theta=2\arctan(\sqrt3 t/2)$ on $x,z$ and
+$\phi=2\arctan(t/2)$ on $y$, with both signs uniformly. Throughout
+$0<t<t_0$ with $t_0$ a sufficiently small absolute constant.
+
+\begin{lemma}\label{arith}
+For $t=a/b$ rational in lowest terms, \eqref{esc} holds with absolute
+$c_*$ and $H=C\log(2b)$.
+\end{lemma}
+\begin{proof}
+The physical rotations have angles twice the indicated angles. Their
+closure is $\SO(3)$. Indeed the two perpendicular rotations of angle
+$2\theta$ have order greater than five or infinite. By the classification
+of finite rotation groups, only cyclic or dihedral groups could contain
+such finite orders and would require a common axis. A proper infinite
+closed subgroup has one-dimensional Lie algebra by the cross product
+and must preserve an unoriented axis, also impossible. The dense
+subgroup cannot be virtually solvable by taking closures and using
+connectedness. Breuillard's strong Tits alternative \cite{B} gives
+two words of bounded absolute length generating a free subgroup.
+
+On the discrete orbit of any unoriented axis the symmetric average has
+norm $\le1-c$ with $c$ absolute. Indeed in the free pair every
+stabilizer is cyclic or trivial. An axis reversal would be a half-turn,
+and elements fixing its orientation commute, hence lie in one cyclic
+subgroup by the free tree action. The free pair average has norm at
+most $\sqrt3/2$ on each orbit. To see this, lift a finitely supported
+function on cosets along long intervals of the cyclic stabilizer with
+normalization by the square root of their length. Edge pairings converge
+since the finitely many shifts are fixed. On the free tree orient toward
+an end and use Cauchy--Schwarz on parent and child entries to bound
+the adjacency norm by $2\sqrt3$. Telescoping the bounded words gives
+a positive uniform gap for the three rotations. Taking absolute values
+of functions bounds the negative spectrum as the kernel is nonnegative.
+
+For a fixed $u$ collect all length-$2n$ strings moving its unoriented
+axis by at most $e^{-Hn}$. For each rotation $g$ in this list choose
+a sign $s$ with $|(g-sI)u|\le e^{-Hn}$. Stack the three-column
+systems $g-sI$. Entries of all rotations have a common denominator
+dividing $D^{2n}$ over $\mathbb Z[\sqrt3]$ where
+$D=((4b^2+a^2)(4b^2+3a^2))^2$, by the double angle formulas.
+The Galois conjugates are again rotations. Thus any nonzero three-row
+minor has modulus at least $c D^{-12n}$ by the field norm and the
+absolute bound for its conjugate. All minors are $O(e^{-Hn})$ by
+taking $u$ as first basis vector. Choose $C$ large. The common
+kernel contains a real unit vector, so the entire list returns a
+single unoriented axis exactly. Its probability is at most
+$(1-c)^{2n}$ by the orbit estimate. The relative walk $k^{-1}k'$
+has this length-$2n$ law, proving the lemma.
+\end{proof}
+
+\begin{theorem}[Nine original directions]\label{diff}
+In $\SU(3)$ use, on each coordinate pair $i<k$,
+\[
+ E_{ik}-E_{ki},\quad i_{\rm c}\sqrt3(E_{ik}+E_{ki}),\quad
+ i_{\rm c}\sqrt3(E_{ii}-E_{kk}),\qquad i_{\rm c}^2=-1,
+\]
+with respective probabilities $3/14,1/14,1/21$ per pair and signed
+Cayley steps $(I\mp tX/2)^{-1}(I\pm tX/2)$ equally likely.
+For $t=a/b\downarrow0$ rational, put $H=C\log(2b)$ as in
+Lemma~\ref{arith}. There is an absolute $A$ such that if
+\[
+ t^2 H^A \sqrt{2+\log\log(e^e+h_{\max})}\longrightarrow0,
+\]
+the gap through highest weights $1\le p+q\le h_{\max}$, $h_{\max}\ge1$,
+is $(4/7+o(1))t^2$. In fact the rescaled bottom tends to infinity
+along any sequence of heights tending to infinity in this range.
+In particular $t=1/N$ permits $h_{\max}=\exp\exp(N^{4-\epsilon})$
+for each fixed $0<\epsilon<4$.
+\end{theorem}
+
+\begin{proof}
+We recall the elementary short-word input to specify the size of the
+initial window. In the rank-one triple, for $jt\le\eta$ with $\eta$
+small, the chord formula and $\sum J_i^2=j(j+1)I$ give
+$\lambda_j\ge c t^2 j(j+1)$. For $jt>\eta$ and
+$\log j\le t^{-1/9}$ one has $\lambda_j/t^2\to\infty$ uniformly.
+Here are details. A rotation within $Bt$ of identity is approximated
+to $O_B(t^{3/2})$ by three commutators of powers on complementary
+axes of lengths $O_B(t^{-1/2})$. For a log coordinate $z=O_B(t)$
+take powers rounding $\sqrt{|z|/2}$ divided by each eigenangle,
+choosing the sign for the desired bracket. Pauli brackets have norm
+two and the cubic remainder is $O_B(t^{3/2})$.
+On the larger ball $B't^{3/4}$ first round the three coordinates
+directly, costing $O_{B'}(t^{-1/4})$ steps. The error is at most
+$Bt$ with $B$ independent of fixed $B'$ for small enough $t$, since
+the product remainder is $O_{B'}(t^{3/2})$. Correct as above.
+An error $d'$ can now be reduced to $C(d')^{3/2}$ at five times
+the length by adjoining a commutator approximating its logarithm.
+The factors have size $O(\sqrt{d'})$ by the cross product formula,
+and approximating them to $d'$ costs $O((d')^{3/2})$ in the
+commutator by the derivative bound near identity. Take $B'$ large
+enough for the first factors. Iteration to error $c/j$ costs
+\[
+ O\left(t^{-1/2}(1+\log j/\log(1/t))^{\log5/\log(3/2)}\right)
+ =o(t^{-1}).
+\]
+Some axis rotation of eigenangle $c'/j$ moves the given unit vector
+by a fixed amount by the Casimir and chord formula. It lies in the
+starting ball, and $c$ can be chosen to retain half the displacement
+since spin $j$ has derivative norm $O(j)$. Telescope to conclude.
+
+Now increase the exponent $A$ in the hypothesis to at least twenty
+times the exponent of Theorem~\ref{main}. Then for each fixed $J$,
+$C_J H^{A_{\rm main}}\le t^{-1/9}$ eventually, where $A_{\rm main}$
+denotes that theorem's exponent. The second alternative in the
+comparison divided by $t^2$ tends to infinity for spins up to any
+fixed multiple of $h_{\max}$. The first gives a rescaled lower
+limit at least $c(J+1)^2$ for spins tending to infinity, with
+$c$ independent of $J$ by the preceding estimates. Let $J$ tend
+to infinity.
+
+For the full group the sum of the three pair Casimirs dominates
+a positive multiple of the full Casimir by the spanning frame.
+The full Casimir for $-\mathrm{tr}(XY)$ is
+$2(p^2+pq+q^2+3p+3q)/3$. Each restricted spin is $O(h)$,
+$h=p+q$, by the same norm comparison. Hence on some pair a fixed
+positive fraction of any unit vector lies in spins at least $c h$,
+by their squared angular momenta. Orthogonal decomposition and the
+positive fixed probabilities give the divergent bound for $h\to\infty$.
+On bounded types the frame is $(3/7)I$ (the off-diagonal squared
+lengths are two and six and the three diagonal vectors have frame
+operator nine on their plane). The signed Taylor expansion gives
+$3t^2/14$ times the Casimir up to $O_h(t^4)$. Its smallest nonzero
+value is $8/3$ before scaling, giving the result.
+\end{proof}
+
+\section{Variations and an all-frequency consequence}
+
+\begin{corollary}[Arbitrary algebraic gate sets]\label{gate}
+Let $s$ rotations generate a dense subgroup of $\SO(3)$ with their
+matrix entries in a number field of degree $D$, each of absolute
+logarithmic Weil height at most $B$. Use arbitrary lifts to $\SU(2)$
+and the uniform symmetric law. Let $\Delta^2$ be the minimum mean
+squared distance of the rotations from a common proper closed
+subgroup of $\SO(3)$. For $R\ge2$,
+\[
+ \min_{0<j\le R}\lambda_j
+ \ \ge\ c_s[D(1+B)]^{-A_s}\min\left\{\Delta^2,\
+            (2+\log\log(e^e+R))^{-1/2}\right\}.
+\]
+\end{corollary}
+\begin{proof}
+In Lemma~\ref{arith} the same free pair argument gives $c_*$ depending
+only on $s$. For the determinant bound, at each place take the maximum
+of one and the local absolute values of all generator entries. The
+weighted sum of its logarithms is at most $9sB$. Each signed generator
+uses the same bound by transposition. By multiplying matrices,
+every three-row minor has absolute logarithmic height
+$O_s(n(1+B))$ (at infinite places allow the factor three per product
+and the bounded determinant expansion). The product formula gives
+\eqref{esc} with $H=C_sD(1+B)$. Apply Theorem~\ref{main} with $J=0$.
+By the inverse-log estimate of \cite[\S5]{Prop} the finite minimum
+is at least $c\Delta^2/(1+C_0 H^A)$, since every proper closed
+subgroup upstairs projects to a proper one by connectedness and the
+finite kernel, and the projection is Lipschitz. Increase the exponent
+and adjust the constant.
+\end{proof}
+
+For example if $\Delta$ stays bounded below this gives a bound
+polynomial in the field and height parameters and the square root
+of the double logarithm of the frequency cutoff.
+It does not estimate the fixed-tuple infinite-frequency constant.
+
+\begin{corollary}[One randomly perturbed direction]\label{noise}
+Fix $0<\epsilon<4$ and let $t=1/N$. In the nine-direction law choose
+just one direction $X$. With conditional probability $p_N$ on that
+direction replace $t$ by
+\[
+ t+r_N Z,\qquad r_N=\exp(-\exp(N^{4-\epsilon})),
+ \qquad p_N\ge C_*t^2 .
+\]
+Keep the random sign. Here $|Z|\le1$ and the probability of every
+interval of length $a$ is at most $K a^s$ with fixed $s,K>0$.
+If $C_*$ is sufficiently large depending only on $s,K$ and the
+fixed geometry, the gap on the entire mean-zero Haar space is
+$(4/7+o(1))t^2$. This allows singular continuous noise, including
+a rescaled middle-thirds Cantor law. The parameter is drawn afresh
+on each relevant step.
+\end{corollary}
+\begin{proof}
+On every bounded type the Taylor estimate is unchanged to leading
+order. We show that no sequence of unit vectors of energy at most $t^2$
+can occur in types of unbounded height tending to infinity.
+
+First consider $h\le r_N^{-P}$ for any fixed $P$, using $\epsilon/2$
+in Theorem~\ref{diff}. Two of the three coordinate pairs retain their original
+triples. Let $v_N$ be the trial vectors and $Q_{i,J}$ the orthogonal projection to
+spins $>J$ for intact pair $i$. The rank-one estimates in the
+proof of Theorem~\ref{diff} imply
+\[
+ \limsup_{N\to\infty}\|Q_{i,J}v_N\|^2\le C/(J+1)^2
+\]
+for each fixed $J$, by positivity and the uniform lower bound on
+these spins through $O(r_N^{-P})$. Each subgroup element at distance
+$a$ from identity thus moves $v_N$ by at most $C_J a+2\|Q_{i,J}v_N\|$.
+
+For each sufficiently small $a>0$ there is an identity neighborhood
+$U_a$ each of whose elements is a product of at most 24 factors of
+size at most $a$ from the two subgroups. Indeed,
+the span of the two Lie algebras and their conjugates by elements
+within any small open identity neighborhood of the first subgroup is
+the full Lie algebra. Differentiating supplies their mixed brackets,
+which include the missing off-diagonal directions. Choose eight
+independent such directions. Their exponential product is a local
+chart and uses at most 24 small factors. First take $J$ large, then
+take $a$ small. Thus the orbit maps are equicontinuous, contradicting
+the Casimir chord bound at distance $O(1/h)$ for $h\to\infty$.
+Here and below that bound follows by choosing a Lie basis direction
+of derivative norm on the vector at least $\sqrt{c_\pi/8}$, where
+$c_\pi$ is the Casimir. The derivative operator norm is at most
+$\sqrt{c_\pi}$, so rotation for time $1/\sqrt{c_\pi}$ gives
+displacement at least $2/(\pi\sqrt8)$.
+
+
+It remains to exclude $h>r_N^{-P}$. Use the product theorem of
+He and de Saxc\'e \cite[Theorem 3.1]{HdS} in the form of
+\cite[\S6]{Prop}. We give the details of the needed change from a
+vanishing rescaled energy to a bounded one. For a unit vector of
+energy at most $t^2$ take the symmetric set $A$ of elements moving
+it by at most $\alpha$ for a sufficiently small fixed $\alpha>0$.
+The perturbed positive arc has weight at least $c p_N$, so at least
+half its conditional measure lies in $A$ by Markov for large $C_*$.
+Its measure on balls of radius $u$ is $O_K((u/r_N)^s)$ by the
+nonzero derivative of the Cayley parameter. Hence
+$N_u(A)\ge c_K r_N^s u^{-s}$. Inside the fixed neighborhood $U$
+of the product theorem, take $B=A^2\cap U'$ for a smaller symmetric
+open identity neighborhood $U'$. A fixed finite covering by patches
+whose internal differences lie in $U'$ gives the same bound up to
+constants for $B$ by translating each occupied patch by the inverse
+of one member of $A$ in it. Projection to the simple adjoint quotient
+costs at most a fixed covering factor by the finite center.
+
+Each of the nine directions has a signed step at spacing $t+O(r_N)$
+moving the vector by at most $C t$, by its total fixed weight.
+Powers of these nine choices approximate rotations through any
+sufficiently small fixed time on each axis with error $O(t)$,
+and displacement at most $\alpha$ if the time is sufficiently small.
+Choose a common nonzero time small enough for these rotations to
+lie in $U'$ and generate densely (avoid the countable exceptional
+times on each periodic circle). This fixed tuple is separated from
+all proper subgroups by the finite subgroup list in \cite[\S2]{Prop}.
+The approximations therefore supply the subgroup escape hypothesis
+for $B$ once $N$ is large.
+
+At scale $\delta=c/h$, the inequality
+$N_u(B)\ge\delta^\sigma u^{-s}$ for every $u\ge\delta$ follows
+for the fixed product theorem exponent $\sigma>0$ by choosing
+$P>s/\sigma+1$. The theorem gives
+$B_G(1,\sqrt\delta)\subset B^L B_G(1,\delta)$ for fixed $L$
+depending only on $s,G$. But a rotation of size $O(1/h)$ moves
+the vector by an absolute positive amount by the Casimir chord
+bound, while the right side moves it by at most $2L\alpha+O(c)$.
+Choose $\alpha,c$ sufficiently small before fixing $C_*$.
+This contradiction excludes the remaining heights. The defining
+type supplies the matching upper bound.
+\end{proof}
+
+\section{Scope}
+For comparison the inverse-logarithmic estimate in \cite[\S40]{SF}
+works for every real parameter and gives the sharp range
+$t^2\log^{0.274934}(1/t)\log h_{\max}\to0$. The gain here uses
+additional arithmetic information. In particular, an arbitrary
+rational approximation to a real parameter need not have a denominator
+within our budget at the accuracy required by the moving representation.
+In Lemma~\ref{arith} a common real specialization at precision
+$\exp(-Cn^2)$ would give a scale parameter of order $n$. That is too
+large in Lemma~\ref{iterate}. At fixed spacing the comparison itself
+also loses $\sqrt Y$. Removing it would require new control on the
+accumulated costs of the near-linear powers or another source of
+the local Fourier estimate. No inference about a four-dimensional
+mass gap is intended.
+
+\begin{thebibliography}{9}
+\bibitem{B} E. Breuillard, \emph{A strong Tits alternative},
+\href{https://arxiv.org/abs/0804.1395}{arXiv:0804.1395}.
+\bibitem{BG} J. Bourgain and A. Gamburd,
+\emph{On the spectral gap for finitely-generated subgroups of $\SU(2)$},
+Invent. Math. 171 (2008), 83--121.
+\bibitem{Prop} J. Gray, \emph{Propagation of Spectral Failure},
+companion manuscript, December 2026, sections 2, 5 and 6.
+\bibitem{HdS} W. He and N. de Saxc\'e, \emph{Sum-product for real Lie groups},
+\href{https://arxiv.org/abs/1806.06375}{arXiv:1806.06375}.
+\bibitem{SF} J. Gray, \emph{Spectral Faithfulness under Arithmetic Refinement},
+research manuscript, December 2026, sections 1--2, 7, 21, 23, 37--43.
+\bibitem{Tao} T. Tao, \emph{Product set estimates for non-commutative groups},
+\href{https://arxiv.org/abs/math/0601431v3}{arXiv:math/0601431v3},
+Theorem 6.10.
+\end{thebibliography}
+\end{document}
