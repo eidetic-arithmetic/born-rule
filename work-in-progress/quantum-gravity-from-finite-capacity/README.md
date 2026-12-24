@@ -4,6 +4,8 @@
 
 Jason Gray.
 
+**Correction:** [Theorem 5.4(iv) correction notice](THEOREM-5-4-NOTICE.md). The horizon-mass inequality gives the opposite bounds from the printed seesaw conclusion. The original draft is retained pending revision.
+
 ## What the drafts claim
 
 Paper 23 of the Math repository, copied unchanged with its Lean.

@@ -2,6 +2,8 @@
 
 This directory contains a standalone paper and companion Lean 4.36.0 / Mathlib v4.36.0 formalization of four interconnected discrete-to-continuum models motivated by recurrent finite-capacity local arithmetic (**Axiom A**).
 
+**Scope and correction:** [Theorem 5.4(iv) correction notice](../THEOREM-5-4-NOTICE.md). The mass-to-seesaw inference is withdrawn; the archived Lean comparison assumes the printed pair rather than deriving it from the mass inequality. The public-only verifier does not currently have the private MathOS dependency.
+
 ## Contents
 
 - **Manuscript (PDF):** [Quantum-Gravity-from-Finite-Capacity-Local-Arithmetic.pdf](Quantum-Gravity-from-Finite-Capacity-Local-Arithmetic.pdf) (24 pages, 3-pass `pdflatex`, 0 warnings, 0 overfull hboxes)
@@ -52,7 +54,7 @@ pdflatex -interaction=nonstopmode -halt-on-error Quantum-Gravity-from-Finite-Cap
 | Theorem 5.1 | `simplex15j_unitary_y_basis_change_and_partial_trace` | Exact `U_y^⊗5` bridge from `simplex15jNum` to `simplex15jVolProb72`, `rho2Mat`, `ρ₁`, and `R` |
 | Theorem 5.2 | `continuous_4d_efthedron_n4_n5_n6_real_bound` | Real-variable 4D EFThedron `[-26/5, 3/2]` under `N₄ = N₅ = N₆ = 0` |
 | Theorem 5.3 | `walk_wall_cayley_and_efthedron_matching` | Walk–Wall Cayley duality, FTC antiderivatives, `3/4` and `-31/12` |
-| Theorem 5.4 | `vacuum_decoupling_and_exponential_cosmological_hierarchy` | Null decoupling, `Λ > 0`, QCD bound, CKN equivalence, seesaw bracket |
+| Theorem 5.4 | `vacuum_decoupling_and_exponential_cosmological_hierarchy` | Null decoupling, `Λ > 0`, QCD bound; the CKN printed-pair comparison does not derive the mass inequality (see correction). |
 
 Section 6 of the manuscript explicitly catalogues the boundary between the 20 machine-checked mathematical theorems above and the remaining prose proofs, numerical evaluations, and physical-modeling postulates outside Lean.
 
