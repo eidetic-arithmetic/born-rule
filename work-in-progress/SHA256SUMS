@@ -1,4 +1,4 @@
-177efe6817ed68f05e8b157098427af7814733a4ff5463ba418913a23a25691d  ./README.md
+7f8be2c9991df255f762d32124df062618fb599d424a566196043902d3bec02f  ./README.md
 974bb1969549d85e6fcfc957e1c4d332703fc8f53b965e9f3db105c71ed83000  ./bfss-scattering/BFSS-All-Size-Amplitude.md
 7d71956d1375f09b0af39849e9c4666821f67ba09734530d3224cd15a9819a6d  ./bfss-scattering/BFSS-Binary-Collisions.md
 2a27387e04a964de80296d877c3aa1ed32c1c6cbafcb61d202f1bb4ab983824e  ./bfss-scattering/BFSS-Binary-Tails.md
@@ -236,3 +236,9 @@ b5a0fd08f4ca6038943e4b8aa792fffafe7d7b76d133bfd4c7e4ca1ecbd01967  ./spectral-tra
 86f15a8f6821564c496862d711a3a7989385e8c51e187c10426f8e396c7bccc1  ./undecidable-quantum-dynamics/README.md
 b9e7d340b98ff3c30949332af29656b4c52f14560bfce7cc3cc964ed5dcd9821  ./undecidable-quantum-dynamics/drafts/static.pdf
 094bc1a99ba8997f640965929f7f1fe7b8fc55e513c1241a42e303e056688e47  ./undecidable-quantum-dynamics/drafts/static.tex
+296631a0d8535766804c8cc6d031f7597e961ff6cd7ab0afa7041f1b7c78da11  ./warped-cylinders/README.md
+446213db993c43854de366783b5107bacfaa9542e1ba8b3a18044007790d86e3  ./warped-cylinders/SHA256SUMS
+32374ccfa2956a001e73c6e9f516d0e3d543cdf8c1587c7284c993a943b6ffd2  ./warped-cylinders/SOURCE-AND-CHECKS.md
+0e8ff11c3a50b67b42d8bf3b501f48bbeb52059b85ee8d3a8a96fd798e9a3998  ./warped-cylinders/a-circle-at-every-area.pdf
+a97831fcf51e041e683c618e7d998221f008e5267b87923185257dd25e176898  ./warped-cylinders/a-circle-at-every-area.tex
+f63d1dd8ecefad43c5f337afcf3506644dbb2b4e0bcffbbc466cdad2c3f2bb65  ./warped-cylinders/circle_check.py

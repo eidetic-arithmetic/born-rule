@@ -1,0 +1,670 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\dif}{\mathop{}\!d}
+\newcommand{\CC}{C_\sigma}
+\newcommand{\SSs}{S_\sigma}
+\newcommand{\arcsinh}{\operatorname{arsinh}}
+\definecolor{sea}{RGB}{0,99,100}
+\definecolor{ink}{RGB}{35,52,90}
+\definecolor{rust}{RGB}{180,70,26}
+\setlength{\emergencystretch}{2em}
+\title{A circle at every area\\[4pt]
+\large Local stability, global isoperimetry and the price of crossing a cylinder}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+When does a horizontal circle minimize length at every prescribed
+area on a warped Riemannian cylinder? For the metric
+$(d\theta^2+ds^2)/h(s)^2$ with angular period $2\pi$ the exact
+condition is $h''\le h$. This holds for all simple rectifiable loops
+separating the ends, including overhangs. With the minus sign the
+circle maximizes length among weakly spacelike graphs exactly when
+$h''\ge-h$. Both criteria hold for continuous positive $h$, using
+distributional derivatives. We classify equality and give sharp
+deficit bounds under strict pinching. The proof prices the two
+crossings of every intermediate height. Even when the criterion
+fails, optimizing just two real coefficients gives the exact answer
+at fixed area and height range. We compute the full profile of a
+sphere with two equal cone angles exceeding $2\pi$.
+\end{abstract}
+
+\section{The two questions}
+
+On an open interval $I$ take $h:I\to(0,\infty)$ continuous.
+Put $\theta\in\RR/(2\pi\mathbb Z)$ and consider the metrics
+\[
+           g_\sigma=\frac{d\theta^2+\sigma\,ds^2}{h(s)^2},
+                         \qquad \sigma=+1,-1 .
+\]
+Use the area coordinate $w=W(s)$ defined up to a constant by
+$W'=h^{-2}$. Write $f(W(s))=1/h(s)$. For the plus sign take a
+simple closed rectifiable curve separating the two ends, oriented
+with angular degree one. For the minus sign take the graph of a
+periodic $1$-Lipschitz function $s(\theta)$, allowing null pieces.
+With any Lipschitz parametrization respecting the orientation set
+\begin{equation}\label{data}
+   m=\frac1{2\pi}\oint W(s)\dd\theta,\qquad
+   L_\sigma=\int f(W(s))\sqrt{\dot\theta^2+\sigma\dot s^2}\dd t .
+\end{equation}
+The area relative to a slice at height $s_0$ is
+$2\pi(m-W(s_0))$. The circle with the same area has length
+$2\pi f(m)$.
+
+\begin{theorem}\label{main}
+The following are equivalent for either sign.
+\begin{enumerate}
+\item For every permitted curve,
+$\sigma(L_\sigma-2\pi f(m))\ge0$.
+\item The same holds for all sufficiently small cosine perturbations
+$w(\theta)=m+\epsilon\cos\theta$ of each slice, with the size
+allowed to depend on the slice.
+\item In the sense of distributions on $I$,
+\begin{equation}\label{criterion}
+                         \sigma h''\le h.
+\end{equation}
+\end{enumerate}
+Besides slices, the equality curves are precisely the following
+graphs and their angular translates. On their entire height range
+$[a-d,a+d]\subset I$ one has $h''=\sigma h$. With $d>0$,
+\begin{alignat*}{3}
+   \sinh(s-a)&=\sinh d\cos\theta &&\qquad(\sigma=+1),\\
+   \sin(s-a)&=\sin d\cos\theta &&\qquad(\sigma=-1,\ d<\pi/2).
+\end{alignat*}
+In the second line use $|s-a|\le d$.
+\end{theorem}
+
+For a smooth metric $\phi(r)^2 d\theta^2+\sigma\,dr^2$ take
+$ds=dr/\phi$ and $h=1/\phi$. Then
+\begin{equation}\label{proper}
+             \frac{h''(s)}{h(s)}
+                   =\phi'(r)^2-\phi(r)\phi''(r).
+\end{equation}
+In the Riemannian case Cant \cite[Theorem 1.2]{Cant} proves the
+isoperimetric inequality and determines equality for piecewise
+$C^1$ Lipschitz radial graphs under the two bounds
+$0\le\phi'^2-\phi\phi''\le1$.
+Theorem~\ref{main} removes the lower bound and the graph
+restriction. For example $h^2=1+\frac12\cos s$ has $h''/h$
+of both signs and absolute value less than one.
+The theorem concerns essential loops. Questions about arbitrary
+regions, possibly disconnected and with no prescribed topology,
+are different. See for example Morgan, Hutchings and Howards
+\cite{MHH} for surfaces of revolution with decreasing curvature.
+
+In the Lorentzian case the comparison for generalized
+Robertson--Walker spaces of Lambert and Scheuer
+\cite[Theorem 1.1]{LS} assumes hypersurface dimension at least two.
+Here it is one. For the de Sitter cylinder $h(s)=\cos s$ on
+$(-\pi/2,\pi/2)$, $W(s)=\tan s$ gives at once
+\begin{equation}\label{ds}
+                   L_-^2\le 4\pi^2+A^2,\qquad
+                        A=\oint \tan s\dd\theta .
+\end{equation}
+No convexity or choice of a single side of the equator is required.
+The period is important. On a circle of period $P$ the condition
+is $\sigma h''\le(2\pi/P)^2 h$ by rescaling both coordinates.
+
+\section{A line and two crossings}\label{crosssec}
+
+A first idea is to put an affine function under $f$ and then
+integrate it. This suffices in the Riemannian case if $f$ is
+convex. A nonconvex portion leaves a gap between the line and
+the desired length. The curve must pay something to traverse
+that same portion. We compute what each level of the gap costs.
+
+\subsection{The affine bound, including overhangs}\label{affine}
+
+Write $[u,v]$ for the full range of $s$ and $J=[W(u),W(v)]$.
+For a nonconstant curve $m$ belongs to the interior of $J$.
+For graphs this follows by taking the angular mean. More generally,
+for a positively oriented simple essential loop, if $G$ is
+monotone and Lipschitz on the height range, then
+\begin{equation}\label{stokes}
+       \min G\ \le\ \frac1{2\pi}\oint G(s)\dd\theta\ \le\ \max G .
+\end{equation}
+Indeed on the lower side of the loop, closed off below by a slice,
+Green's formula integrates $G'(s)$ against the angular length of
+each horizontal section, a number in $[0,2\pi]$. Equivalently,
+after subtracting $2\pi G(u)$ the integral is
+$\int_u^v G'(s)b(s)\dd s$ with $0\le b(s)\le2\pi$.
+The formula for rectifiable Jordan boundaries follows by the
+planar Green theorem in annular coordinates, first for smooth
+$G$ and then by approximation in $W^{1,1}$.
+Both sides of the loop meet every intermediate level in open
+arcs, by connectedness of the two complementary domains and
+the extreme heights. This gives strict bounds for $G=W$.
+
+Take an affine function $H$ on $J$ with $\sigma(f-H)\ge0$.
+Write $D=H_+=\max(0,H)$ in the plus case, $D=H$ in the minus
+case, and set
+\[
+                  g(s)=\sqrt{\sigma(f^2-D^2)}\big|_{w=W(s)}.
+\]
+Then
+\begin{equation}\label{bound}
+          \sigma\big(L_\sigma-2\pi H(m)\big)
+                         \ge 2\int_u^v g(s)\dd s .
+\end{equation}
+For the plus sign use the inner product of
+$(\dot\theta,|\dot s|)$ with $(D,g)$, which has norm $f$.
+Here $D-H=(-H)_+$ is nonnegative and monotone, so
+\eqref{stokes} allows the clipping even if some angular increments
+are negative. For the minus sign use
+\[
+     f\sqrt{\dot\theta^2-\dot s^2}+g|\dot s|
+                            \le H\dot\theta
+\]
+by Cauchy--Schwarz. In both cases the last step is
+$\int g(s)|\dot s|\dd t\ge2\int_u^v g(s)\dd s$, since the curve
+goes from minimum to maximum and back.
+
+\subsection{Every missing level costs at least a half-turn}
+\label{levels}
+
+For the plus sign take the highest affine minorant at $m$,
+and for the minus sign the lowest affine majorant there.
+More precisely take a supporting line of the lower or upper
+boundary of the convex hull of the graph of $f$ on $J$.
+There are contact points on both sides of $m$, allowing contact
+at $m$ itself. Put $\Delta=\sigma(f(m)-H(m))$. It remains to show
+\begin{equation}\label{target}
+                       \int_u^v g(s)\dd s\ \ge\ \pi\Delta.
+\end{equation}
+
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=1.4cm,>=stealth,font=\small]
+\draw[->,ink] (-2.12,0)--(2.34,0) node[right] {$w$};
+\draw[ink,very thick,domain=-2:2,samples=100] plot (\x,{.38+1.22*(1-\x*\x/4)}) node[right] {$f$};
+\draw[sea,thick] (-2,.38)--(2,.38) node[right] {$H$};
+\draw[sea,dashed] (-2,.98)--(2,.98) node[right] {$H+t$};
+\draw[rust,line width=2pt] (-1.426,.98)--(1.426,.98);
+\draw[densely dotted] (.43,0) node[below] {$m$}--(.43,.38);
+\draw[<->,rust] (.43,.38)--(.43,1.544) node[midway,right] {$\Delta$};
+\fill[ink] (-2,.38) circle (1.3pt) (2,.38) circle (1.3pt);
+\fill[rust] (-1.426,.98) circle (1.4pt) (1.426,.98) circle (1.4pt);
+\end{tikzpicture}
+
+\small In the plus case raise the line. Only the component
+containing $m$ is needed at each level.
+\end{center}
+
+Assume $\Delta>0$. For $0<t<\Delta$ put $H_t=H+\sigma t$ and
+take the component about $W^{-1}(m)$ where
+$\sigma(f-H_t)>0$, in the $s$ coordinate. This is an interval
+$(a-d,a+d)$, with the line meeting the graph at both ends,
+since the original contacts bracket $m$. Throughout this interval
+$H_t$ is positive, by affinity in $w$ and positivity at the
+endpoints. For the minus sign $2d<\pi$ since a $1$-Lipschitz
+graph has oscillation at most $\pi$ and both original contacts
+are outside the new closed interval.
+
+Use $(\CC,\SSs)=(\cosh,\sinh)$ for the plus sign and
+$(\cos,\sin)$ for the minus sign. Set $Y=H_t(W(s))h(s)$.
+Two identities give the whole comparison:
+\begin{align}
+ Y''&=H_t(W(s))h''(s),\label{cancel}\\
+ \sigma Y''&\le Y,\quad Y(a\pm d)=1,\qquad
+ \sigma\left(Y(s)-\frac{\CC(s-a)}{\CC(d)}\right)\ge0.
+                                                        \label{compare}
+\end{align}
+The cross derivatives in \eqref{cancel} cancel since $W'h^2=1$.
+For the last inequality use the Dirichlet maximum principle,
+for $-\partial_s^2+1$ in the plus case and
+$-\partial_s^2-1$ in the minus case. The latter has positive
+first eigenvalue on an interval of length less than $\pi$.
+These arguments apply under \eqref{criterion} in distributions.
+Indeed $h''$ is locally a measure, so $h$ is locally Lipschitz
+with derivative locally of bounded variation. The product rule
+gives \eqref{cancel} as a measure identity. Testing with the
+negative part proves the stated maximum principle.
+
+The derivative in absolute value of
+$\sqrt{\sigma(f^2-H_t^2)}$ with respect to the level is
+$Y/\sqrt{\sigma(1-Y^2)}$. This increases with $Y$ in the plus
+case and decreases in the minus case. Consequently
+\begin{equation}\label{turn}
+ \int_{a-d}^{a+d}\frac{Y\dd s}{\sqrt{\sigma(1-Y^2)}}
+ \ \ge\ \int_{-d}^{d}
+        \frac{\CC(x)\dd x}{\sqrt{\SSs(d)^2-\SSs(x)^2}}
+ \ =\ \pi.
+\end{equation}
+Substitute $\SSs(x)$ in the last integral.
+At each fixed height in these components the line runs toward
+$f$ from the positive side of zero. Integrating the displayed
+nonnegative derivative over the selected levels costs at most
+$g(s)$, even if $H$ was originally negative there. Tonelli's
+theorem now gives \eqref{target}. This proves sufficiency.
+
+\subsection{The converse, with continuous coefficients}\label{necessary}
+
+With $w=m+\epsilon\cos\theta$ the length integrand is
+$\sqrt{f(w)^2+\sigma w_\theta^2/f(w)^2}$. For smooth $f$,
+integrating its expansion gives
+\begin{equation}\label{second}
+ L_\sigma-2\pi f(m)
+   =\frac{\pi\epsilon^2}{2}\big(f''(m)+\sigma/f(m)^3\big)
+     +o(\epsilon^2).
+\end{equation}
+For continuous $f$, use a smooth positive test function $b$
+touching $f$ from above at $m$ for the plus sign, from below
+for the minus sign. At sufficiently small slopes the integrand
+is increasing in the value of $f$ near $m$, so the required
+one-sided comparison still holds upon replacing $f$ by $b$.
+It follows that $\sigma b''(m)+f(m)^{-3}\ge0$.
+
+Consequently $\sigma f''+f^{-3}\ge0$ in distributions in $w$.
+Indeed add to $\sigma f$ any double primitive of $f^{-3}$.
+Every twice continuously differentiable test touching the result
+from above has nonnegative second derivative. This implies
+convexity. A violation of a chord would allow one to raise a
+slightly concave quadratic with the same end values as the chord
+until first contact at an interior maximum of the difference.
+The test argument just given uses only two continuous derivatives.
+Now $f$ is locally Lipschitz with derivative locally of bounded
+variation. The identity $h'=-f'\circ W$ holds almost everywhere,
+and differentiation in measures transports $f''\dd w$ to
+$-h''\dd s$, with the notation denoting distributional second
+derivatives. The density $f^{-3}\dd w$ becomes $h\dd s$.
+This is \eqref{criterion}.
+
+\subsection{All equality curves}\label{equality}
+
+Suppose equality holds and $u<v$. Necessarily $\Delta>0$.
+If $\Delta=0$, \eqref{bound} forces $g$ to vanish everywhere.
+Then $H=f$ on $J$, and the pointwise comparison forces the
+height to be constant.
+
+When $\Delta>0$, equality in \eqref{turn} holds for almost
+every $0<t<\Delta$. The comparison of the integrands is strict
+away from equality, so on each of these component intervals
+$Y=\CC(s-a)/\CC(d)$, with the center and radius of that interval.
+By \eqref{cancel} we have $h''=\sigma h$ there.
+The intervals are nested and exhaust the component at level zero
+containing $W^{-1}(m)$. Outside its closure $g$ must vanish, since
+otherwise the level integration would have left a positive unused
+integral. No interval with $g=0$ can be traversed under equality
+in the pointwise length comparison. Thus the component is the
+whole open range $(u,v)$.
+
+Write $a=(u+v)/2$, $d=(v-u)/2$. In the minus case $2d<\pi$
+since $h$ is strictly positive on the closed range and solves
+$h''=-h$ there. The original line satisfies
+\[
+                    Y_0=H(W)h=\CC(s-a)/\CC(d)
+\]
+by the endpoint data. It is strictly positive.
+Equality in the inner product comparisons requires, in the
+interior,
+\begin{equation}\label{speed}
+                  \dot\theta=\frac{Y_0}{\sqrt{\sigma(1-Y_0^2)}}
+                                   |\dot s|.
+\end{equation}
+This excludes backtracking in angle. Each crossing uses at least
+$\pi$ in angle by \eqref{turn}, so there are just two monotone
+crossings, with no time left at the ends. Integration gives the
+two formulas of Theorem~\ref{main}.
+
+Conversely suppose $h''=\sigma h$ on a closed range.
+The endpoint chord has $H(W)h=\CC(s-a)/\CC(d)$ by
+\eqref{cancel}. The gap $B=\sigma(f-H)$ is positive inside
+and strictly concave in $w$ since $\sigma f''=-f^{-3}$.
+Let $w_*$ be its unique maximizer. For a graph of the displayed
+form in Theorem~\ref{main}, both crossings satisfy
+\eqref{speed} and the bound \eqref{bound} is exact.
+To see that the mean is $w_*$, consider
+\[
+                  J(H)=\int_u^v g(s)\dd s=\pi\max B.
+\]
+The identity follows by integrating \eqref{turn} with equality
+over every level to $\max B$. It continues to hold for nearby
+lines with the two endpoints moved to their new intersections,
+extending $h$ a little by its differential equation if necessary.
+The intersections are simple. Differentiating in the coefficient
+of $w$ in $H$ gives
+\[
+       -\sigma\int_u^v
+          \frac{W(s)Y_0\dd s}{\sqrt{\sigma(1-Y_0^2)}}
+                                 =-\sigma\pi w_* .
+\]
+There are no boundary terms since $g$ vanishes at the ends.
+The derivative has at worst inverse square root singularities,
+as also seen by factoring out the two simple roots.
+Now \eqref{speed} gives $m=w_*$ and hence equality. This
+finishes Theorem~\ref{main}.
+
+\subsection{Quantitative slack}\label{slack}
+
+\begin{corollary}\label{strict}
+Suppose $\sigma h''\le\kappa h$ for $0\le\kappa<1$.
+With the previous conventions,
+\begin{align}
+ L_+-2\pi f(m)&\ge
+ \frac{1-\kappa}{2}\int
+       \frac{f(W)\dot s^2}{\sqrt{\dot\theta^2+\dot s^2}}\dd t
+                                                    &&(\sigma=+1),\label{rdef}\\
+ 2\pi f(m)-L_-&\ge
+ \frac{1-\kappa}{2}\int_0^{2\pi}f(W)s_\theta^2\dd\theta
+                                                    &&(\sigma=-1).\label{ldef}
+\end{align}
+The coefficient is sharp in both inequalities. Zero speeds in
+\eqref{rdef} contribute zero.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{main} with height $\sqrt{\kappa}s$ and
+unchanged length factor $1/h(s)$. The area coordinate scales by
+$\sqrt{\kappa}$ so the comparing slice is unchanged. This replaces
+$\sigma\dot s^2$ by $\sigma\kappa\dot s^2$ in the length.
+Rationalizing the difference of square roots gives the two
+bounds. For $\kappa=0$ pass to the limit from above.
+At $s=0$ take $h(s)=\CC(\sqrt\kappa s)$ on a small interval.
+In \eqref{second} the perturbations have ratio tending to the
+stated coefficient.
+\end{proof}
+
+\section{One prescribed area, with any positive continuous warp}
+\label{any}
+
+The criterion in Theorem~\ref{main} concerns \emph{all} areas.
+At just one area, failure of the condition far away may be
+irrelevant. Even local stability at the desired slice gives no
+general guarantee. Fix the full nontrivial height range $[u,v]$
+first, so optimization over possible ranges can be done last.
+
+\begin{theorem}\label{fixed}
+Keep $J=[W(u),W(v)]$. For the plus sign take $m$ in its interior.
+The infimum of length at this range and area is
+\begin{equation}\label{fixedplus}
+ \sup_{H\le f}\left\{2\pi H(m)+2\int_u^v
+      \sqrt{f(W(s))^2-H_+(W(s))^2}\dd s\right\}.
+\end{equation}
+The same infimum holds with the competitors restricted to
+Lipschitz graphs. For the minus sign write $e=2\pi-2(v-u)$.
+The data are feasible exactly when
+\[
+           e\ge0,\qquad
+           2\pi m-2\int_u^v W(s)\dd s\ \in\ eJ .
+\]
+For feasible data the maximum length is
+\begin{equation}\label{fixedminus}
+ \inf_{H\ge f}\left\{2\pi H(m)-2\int_u^v
+           \sqrt{H(W(s))^2-f(W(s))^2}\dd s\right\}.
+\end{equation}
+In both formulas $H$ ranges over affine functions on $J$,
+with the indicated inequality everywhere there.
+\end{theorem}
+
+\begin{proof}
+The bounds in one direction follow from \eqref{bound}.
+It remains to achieve them. Put $d\lambda=2\dd s$ on $[u,v]$.
+Spread a positive measure $\eta$ of angular time over that
+interval, requiring
+\[
+              \int\dd\eta=2\pi,\qquad\int W\dd\eta=2\pi m .
+\]
+Only in the minus case require also $\eta\ge\lambda$.
+This extra condition is necessary for the angular occupation
+measure of any weakly spacelike graph. For each nonnegative
+continuous test, integrate against $\dd\theta\ge |{\dif s}|$
+and count two crossings. The feasibility assertion follows by
+allocating the remaining time between the endpoints.
+
+For $\eta=q\lambda+\eta_{\rm sing}$ use the cost
+\begin{equation}\label{measure}
+  F_\sigma(\eta)=
+     \int f(W)\sqrt{q^2+\sigma}\dd\lambda
+                             +\int f(W)\dd\eta_{\rm sing}.
+\end{equation}
+Take a monotone crossing from $u$ to $v$ with angular time
+$\eta/2$ and return by reflection. This means following the
+completed graph of the increasing function
+$\eta([u,s])/2$, filling in any jumps, including at both ends.
+Parametrizing the rising arc by the sum of the height increment
+and the angular increment gives Lipschitz coordinates.
+Its two coordinate differentials pushed to the height axis
+are $\dd s$ and $\eta/2$. Thus the two arcs together have length
+\eqref{measure}. More explicitly, off the jump intervals the
+height parametrization is one-to-one and the velocities are the
+Radon--Nikodym derivatives of the two differentials against their
+sum. On jumps only angle changes. Homogeneity of the length
+integrand gives the formula, including any singular continuous part.
+
+For the minus sign these curves are $1$-Lipschitz graphs. For
+the plus sign we can first mix an arbitrarily small proportion
+of a measure with the same mass and mean whose density is bounded
+below by a positive constant. Take a little uniform mass and
+allocate the rest at the endpoints. The resulting curves are
+Lipschitz graphs, and the lengths converge by \eqref{measure}
+since $q\mapsto\sqrt{1+q^2}$ is $1$-Lipschitz.
+Thus the reverse bounds will follow by optimizing \eqref{measure}.
+
+Here are details of the duality step. As a function of the two
+parameters mass and first moment, the infimum of $F_+$ is closed
+convex and the supremum of $F_-$ is closed concave, with the
+usual infinite values outside their feasible sets. Indeed the
+measure sets with mass bounded above are weakly compact.
+The cost in the plus case is a weighted variation of a vector
+measure and is lower semicontinuous. Equivalently it is the
+supremum of
+\[
+           \int P\dd\eta+\int Q\dd\lambda,\qquad P^2+Q^2\le f(W)^2
+\]
+over continuous pairs. For the minus case it is the infimum of
+\[
+       \int f(W)\cosh z\dd\eta-\int f(W)\sinh z\dd\lambda
+\]
+over continuous $z\ge0$, hence upper semicontinuous. To see
+both representations, choose the pointwise optimal directions
+with respect to the common measure $\eta+\lambda$, truncating
+$z$ first in the second formula. On the singular part take $z=0$.
+Bounded measurable choices are approximated in this measure by
+continuous choices, projecting onto the unit disk after factoring
+out $f$ in the first case. Increase the truncation to remove it.
+These representations also give the asserted convexity and
+concavity and show that the measure optima are attained.
+
+A closed proper convex function of two real variables is the
+supremum of its affine minorants, and dually for a concave
+function. This follows by separating points from its epigraph.
+For prescribed linear coefficients $\alpha,\beta$ the integral
+of $H(W)=\alpha+\beta W$ fixes that linear part. The best
+constant term in the plus case is the unconstrained infimum of
+$F_+-\int H(W)\dd\eta$ over positive measures. Arbitrary point
+masses force $H\le f$, and pointwise
+\[
+       \inf_{q\ge0}\big(f\sqrt{q^2+1}-Hq\big)
+                            =\sqrt{f^2-H_+^2}.
+\]
+For the minus case take the supremum over $\eta\ge\lambda$.
+This forces $H\ge f$, and
+\[
+       \sup_{q\ge1}\big(f\sqrt{q^2-1}-Hq\big)
+                            =-\sqrt{H^2-f^2}.
+\]
+In each formula use truncated pointwise optimizers and then
+pass to the limit. Integrate against $\lambda$ to obtain
+\eqref{fixedplus} and \eqref{fixedminus}. This proof includes
+boundary moment data, where supporting slopes may diverge.
+\end{proof}
+
+\paragraph{One stable slice can lose.}
+In the minus metric use a smooth even $h$ equal to one near zero
+and $1/4$ near $\pm\pi/4$. With $W(0)=0$ the slice at zero is
+strictly stable. Spend equal times at $\pm\pi/4$ and travel
+between them twice with $|s_\theta|=1$. The area is zero
+by symmetry. The two horizontal pieces alone have length $4\pi$,
+twice that of the slice. Reducing the travel speed a little
+retains a strict counterexample.
+
+\section{Two cone points and a flat interval of the profile}\label{cone}
+
+Use the open Riemannian cylinder
+\[
+    h(s)=\cosh(\alpha s),\qquad W(s)=\alpha^{-1}\tanh(\alpha s),
+                           \qquad -\infty<s<\infty .
+\]
+In meridian distance $0<r<\pi/\alpha$ the angular factor is
+$\sin(\alpha r)$. Completing at its two ends gives cone angle
+$2\pi\alpha$ at each pole. Consider simple separating loops
+avoiding the poles. Put $z=\alpha m$ and $F(x)=\sqrt{1-x^2}$.
+The slice has length $2\pi F(z)$.
+
+\begin{theorem}\label{football}
+For $|z|<1$ the infimum of length divided by $2\pi$ is
+\[
+   \begin{cases}
+     \sqrt{1-z^2},&0<\alpha\le1,\\[2pt]
+     \sqrt{t^2-(|z|-1+t)_+^2},&\alpha>1,\quad t=1/\alpha.
+   \end{cases}
+\]
+For $\alpha>1$ the infimum is never attained.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=2.1cm,>=stealth,font=\small]
+\fill[sea!7] (-.5,0) rectangle (.5,.5);
+\draw[->] (-1.14,0)--(1.2,0) node[right] {$z$};
+\draw[densely dotted,gray] (-.5,0)--(-.5,.5) (.5,0)--(.5,.5);
+\draw[thick,ink,dashed,domain=0:180,samples=100] plot ({cos(\x)},{sin(\x)});
+\draw[sea,very thick,domain=0:90,samples=55] plot ({.5+.5*cos(\x)},{.5*sin(\x)});
+\draw[sea,very thick] (-.5,.5)--(.5,.5);
+\draw[sea,very thick,domain=90:180,samples=55] plot ({-.5+.5*cos(\x)},{.5*sin(\x)});
+\node[ink,above] at (0,1) {circle};
+\node[sea,above] at (0,.52) {infimum};
+\node[below] at (-1,0) {$-1$};
+\node[below] at (-.5,0) {$-1/2$};
+\node[below] at (0,0) {$0$};
+\node[below] at (.5,0) {$1/2$};
+\node[below] at (1,0) {$1$};
+\end{tikzpicture}
+
+\small Length in units of $2\pi$ for $\alpha=2$.
+Moving the near-polar portions changes area at arbitrarily little cost.
+\end{center}
+
+\begin{proof}
+The first case follows from Theorem~\ref{main}. Take $\alpha>1$
+and a nonconstant loop. In the variable $x=\alpha W(s)$
+write $H(x)=c+b x$ for the chord of $F$ on its range $[l,r]$.
+Both endpoints are interior to $(-1,1)$. Thus $c>|b|$, since
+the chord extended beyond its two contacts lies strictly above
+$F$ at $\pm1$. The maximum gap occurs at
+$x_*=-b/\sqrt{1+b^2}$ and equals $\sqrt{1+b^2}-c$.
+The level proof now gives the exact integral
+\begin{equation}\label{coneprice}
+          \int_u^v g(s)\dd s
+                    =\pi t\big(\sqrt{1+b^2}-c\big).
+\end{equation}
+Indeed $Hh$ and all its parallel shifts times $h$ solve
+$Y''=\alpha^2Y$. Thus \eqref{turn} integrates to $\pi/\alpha$
+at each level. By \eqref{bound}
+\[
+  \frac{L_+}{2\pi}\ge bz+(1-t)c+t\sqrt{1+b^2}
+       > (1-t-|z|)|b|+t\sqrt{1+b^2}.
+\]
+Minimizing over $|b|\ge0$ gives the claimed bound.
+Constant loops are strictly above it as well.
+
+We give the approximation argument since keeping the area exact
+requires a choice of slope. For any chord, follow the two crossing
+arcs from \eqref{speed}, with $Y_0=Hh$. Each uses $\pi t$
+of angle. Their combined mean in the $x$ variable is $x_*$,
+by differentiating \eqref{coneprice} in $b$ as in
+Section~\ref{equality}. More explicitly, with $u,v$ the two
+heights, a crossing is
+\[
+      \sinh\big(\alpha(s-(u+v)/2)\big)
+        =\sinh\big(\alpha(v-u)/2\big)\cos(\alpha\theta).
+\]
+The remaining angular time may be divided in any proportions
+between the two endpoints, where the line agrees with $F$.
+Equality in the first lower bound above therefore holds for
+every $z\in t x_*+(1-t)[l,r]$.
+
+By reflection take $z\ge0$. If $z<1-t$ let $b=0$, $c\downarrow0$.
+The two contacts tend to $-1,1$ so the required interval contains
+$z$ eventually. If $z\ge1-t$, set
+\[
+ x_*=(z-1+t)/t+\epsilon,\qquad
+ b=-x_*/\sqrt{1-x_*^2},\qquad c=|b|+\epsilon .
+\]
+For small enough $\epsilon>0$ there are two interior contacts.
+The right one satisfies $1-r=O_z(\epsilon^2)$, with constants
+also depending on $\alpha$. Indeed as the parameters converge,
+the right contact tends to one, and
+$\sqrt{1-r^2}=\epsilon+|b|(1-r)$ gives the estimate.
+The left contact stays bounded away from one. Hence
+$t x_*+(1-t)r=z+t\epsilon-O_z(\epsilon^2)>z$ while
+$t x_*+(1-t)l<z$. The angle allocation is feasible and the
+length tends to the asserted value. Keeping the limiting slope
+fixed and moving only the intercept would fail the first of
+these two inequalities.
+\end{proof}
+
+For comparison in the minus metric take
+$h(s)=\cos(\alpha s)$ on $|s|<\pi/(2\alpha)$.
+For $\alpha\le1$ Theorem~\ref{main} gives the slice maximum.
+For $\alpha>1$ the maximum is replaced by an infinite supremum
+at every area. Travel twice between symmetric endpoints tending
+to the edges, at a fixed speed strictly between $1/\alpha$ and
+one. The travel contributions to area cancel. The remaining
+positive time is bounded below and can be divided between the
+two endpoints to give any prescribed mean for late enough
+endpoints. Length on those two pieces alone tends to infinity.
+
+\section{What the numerical trials checked}\label{tests}
+
+Run \texttt{python3 -B circle\_check.py}. The two calculations
+integrate first along the curve, then across the height range.
+The 24 tests use symmetric and asymmetric chords, both signs,
+and four values of $\alpha$. For the excess cone at $\alpha=2$,
+the last five families of trials compare the length with
+Theorem~\ref{football}. All entries are normalized by $2\pi$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+ $z$ & $\epsilon=10^{-2}$ & $10^{-3}$ & $10^{-4}$ & limit\\
+\midrule
+0     & .5050000 & .5005000 & .5000500 & .5000000\\
+.25   & .5050000 & .5005000 & .5000500 & .5000000\\
+.50   & .5050250 & .5005003 & .5000500 & .5000000\\
+.73   & .4489956 & .4444598 & .4440095 & .4439595\\
+.96   & .2014308 & .1964634 & .1960092 & .1959592\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the centered curve with the smallest $\epsilon$, uniform
+midpoint quadrature with 4,096 points first gave about $0.101$.
+Near the middle of a crossing most of the length lies in an
+angular interval of order $\epsilon$. Resolving that interval
+and then doubling the distance between panels fixes the error.
+Other tests use changes of sign of $h''$ and a simple loop whose
+angular velocity becomes negative. They are checks of the
+calculations, separate from the proofs.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Cant} D.~Cant, \href{https://arxiv.org/abs/1610.05844}{A curvature
+flow and applications to an isoperimetric inequality},
+Theorem 1.2 and Section 2.
+\bibitem{LS} B.~Lambert and J.~Scheuer,
+\href{https://arxiv.org/abs/1910.06696}{Isoperimetric problems
+for spacelike domains in generalized Robertson--Walker spaces},
+Theorem 1.1.
+\bibitem{MHH} F.~Morgan, M.~Hutchings and H.~Howards,
+\href{https://doi.org/10.1090/S0002-9947-00-02482-X}{The
+isoperimetric problem on surfaces of revolution of decreasing
+Gauss curvature}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{352}
+(2000), 4889--4909.
+\end{thebibliography}
+\endgroup
+\end{document}
