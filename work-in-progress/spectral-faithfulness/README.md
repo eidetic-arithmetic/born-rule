@@ -13,3 +13,7 @@ This is an ongoing research manuscript, not a formally verified or independently
 [Audit PDF](AUDIT-Spectral-Faithfulness.pdf) · [Audit TeX](AUDIT-Spectral-Faithfulness.tex), December 23, 2026. The independent AI-assisted review of §§52–54 and the underlying product comparisons found no fatal gap. It derives the sharper expansion $4/(7N^2)-9/(28N^4)+O(N^{-6})$, dimension 18 of the minimizing Haar eigenspace, and next rescaled spectral minimum $9/7$. The review is not peer review or formal verification; arbitrary real spacings remain open.
 
 Source Git blob IDs: PDF `6e4dcc00936b2face075e0ec49cf7b079bbc5a4f`; TeX `3d8dc9ec7075a67e58da996154ca43eeba067ecb`.
+
+## Further research on arbitrary real spacing
+
+[Persistent Angular Collisions and the Real Spacing Problem](../persistent-collisions/) collects the continuation through §39 together with the extended audit through §34 and its exact cited earlier source. The all-real spacing problem remains open; the reciprocal-mesh manuscripts and original audit above are unchanged.

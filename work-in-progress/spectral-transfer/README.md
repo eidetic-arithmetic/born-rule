@@ -41,3 +41,7 @@ The weighted algebraic-rotation comparison in Escape and Diffusion concerns SU(2
 - `Simultaneous-Arithmetic-Specialization.pdf`: `85ce9fa4ec24b1dbf4c66e43794fbce92c5367a7`
 - `Simultaneous-Arithmetic-Specialization.tex`: `da8f91e849e2211eaa5808ac27839cea11ca44b3`
 - `Escape-and-Diffusion-cited-source.tex`: `17ea5bf8605c6e4d9c0b2aeac5223b47157bb01a`
+
+## Further research on arbitrary real spacing
+
+[Persistent Angular Collisions and the Real Spacing Problem](../persistent-collisions/) collects the continuation through §39 together with the extended audit through §34 and its exact cited earlier source. The all-real spacing problem remains open; the reciprocal-mesh manuscripts and original audit above are unchanged.
