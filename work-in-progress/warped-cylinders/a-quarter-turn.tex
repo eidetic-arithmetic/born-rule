@@ -1,0 +1,531 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\pd}{\partial}
+\newcommand{\im}{\mathcal I}
+\newcommand{\cP}{\mathcal P}
+\definecolor{teal}{RGB}{0,99,100}
+\definecolor{ink}{RGB}{35,52,90}
+\definecolor{rust}{RGB}{180,70,26}
+\setlength{\emergencystretch}{2em}
+\title{A quarter turn at a vertical wall\\[3pt]
+\large Isoperimetry for graphs across a maximum of the radius}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a warped product with spherical fibers, suppose the radius
+increases and then decreases. Every radial graph costs at least
+as much area as the slice of the same volume exactly when all
+slices pass the second variation test. The differential condition
+has just one side. There is no size restriction on the graph.
+Even with reflection symmetry and only one maximum this result
+can fail for arbitrary regions. To handle graphs we keep turning
+a cap after its mean curvature changes sign. Two obstructions
+then arise. We prove positivity of a derivative by comparing two
+integrals after a change of variable and use monotonicity of the
+section volumes to continue past a vertical wall.
+\end{abstract}
+
+\section{The question at a maximum}
+
+Let $n>1$ be real. Put
+\[
+ Y(\rho)=\int_0^\rho\sin^{n-1}v\dd v,\qquad D=Y(\pi),\qquad
+ \im(Y(\rho)/D)=\sin^{n-1}\rho/D .
+\]
+Use a closed connected Riemannian manifold $M$ with normalized
+volume. Assume that every region of volume $y$ has normalized
+perimeter at least $\im(y)$. This holds on the unit sphere $S^n$
+and on closed connected $n$-manifolds with $\operatorname{Ric}
+\ge(n-1)g$, by L\'evy--Gromov.
+
+On an open interval $I$ let $r=1/h>0$ be continuous. Write
+$W'=r^{n+1}$. A single peak allows flat stretches and either
+monotone case. More precisely $r$ is nondecreasing and then
+nonincreasing.
+
+\begin{theorem}\label{peak}
+If $r$ has a single peak and $h''\le h$ in distributions, then
+for every Lipschitz $v:M\to I$, with $W(m)=\int_M W(v)$,
+\begin{equation}\label{graph}
+       \int_M r(v)^n\sqrt{1+|\nabla v|^2}\ \ge\ r(m)^n .
+\end{equation}
+On $S^n$ the differential condition is necessary.
+\end{theorem}
+
+In dimension $n$ on the base, \eqref{graph} compares areas in
+$r^2(ds^2+g_M)$ at the same relative volume. Distance $dt=r\dd s$
+and radius $\phi(t)=r(s)$ give
+\[
+                  Q=\phi'^2-\phi\phi''=h''/h
+\]
+for smooth coefficients. Guan, Li and Wang \cite[Theorem 1.2]{GLW}
+prove \eqref{graph} under the Ricci condition for smooth data
+and $0\le Q\le1$, with no shape restriction on the radius.
+Their Remark 1.3 separates the roles of these bounds. V\'etois
+\cite[Theorem 1.2]{V} permits both signs of $Q$ for convergence
+of the flow subject to a small initial half-H\"older modulus.
+Here the single peak allows $Q$ arbitrarily negative at some
+points with no hypothesis on the initial modulus.
+
+For a valley of $r$ the comparison in \cite[Theorem 1.1]{C}
+even allows overhangs. Its proof prices remaining area at a cut
+by a function of the local geometry and remaining volume. It
+breaks at a peak, including the round sphere. We describe the
+change needed for graphs. The main new point is the part of the
+estimate after a change in sign of the mean curvature.
+
+\subsection{What graphs supply}
+
+On a compact band $[l,u]\subset I$ it suffices to prove
+\begin{equation}\label{path}
+ r(l)^n(D-Y(\rho(l)))+
+ \int_l^u w\sqrt{1+\rho'^2}\dd s+r(u)^n Y(\rho(u))
+           \ \ge\ D r(m)^n,\qquad w=r^n\sin^{n-1}\rho ,
+\end{equation}
+for absolutely continuous \emph{nonincreasing} $\rho$ in $(0,\pi)$,
+with
+\begin{equation}\label{balance}
+ \int_l^m r^{n+1}(D-Y(\rho))\dd s
+       =\int_m^u r^{n+1}Y(\rho)\dd s .
+\end{equation}
+Indeed approximate the function on the base by smooth Morse
+functions with the same compact range bound in $I$ and convergence
+in $W^{1,1}$ and uniformly. For each such function the fraction
+$y(s)$ above height $s$ is absolutely continuous by coarea.
+At a regular height use the triangle inequality on the level
+surface for $(1,1/|\nabla v|)$ to bound the graph area density
+below by $r^n\sqrt{\im(y)^2+y'^2}$. Set $Y(\rho)/D=
+\epsilon+(1-2\epsilon)y$ for $0<\epsilon<1/2$. The angle decreases.
+In \eqref{path} divided by $D$ let $\epsilon$ tend to zero, using
+domination by a constant times $1+|y'|$. Take $l,u$ strictly outside
+the range to make the endpoint costs vanish in the limit. The cut
+converges by \eqref{balance} to the unique balancing height, which
+is the one in Theorem~\ref{peak} by Fubini.
+
+Necessity is the upper contact test of \cite[Section 4]{C}. In brief put
+$F(W)=r^n$. Test $W(v)=W(m)+\epsilon X$ for a spherical coordinate
+$X$ and replace $F$ in the integrand
+$\sqrt{F^2+F^{-2/n}|\nabla W(v)|^2}$ by a smooth upper support at
+$W(m)$. This increases the integrand for small slopes. The second
+variation gives $F''\ge-n F^{-1-2/n}$ in the upper test sense,
+hence in distributions by adding a double primitive of the right
+hand side with reversed sign and applying the chord test for
+convexity. Since $F'\circ W=-nh'$ and $F^{-1-2/n}\dd W=h\dd s$
+this gives the assertion.
+
+\section{Moving the cap}\label{motionsec}
+
+Use $x=\cos\rho$, $R=r\sin\rho$, $\mu=-h'$ and
+\begin{equation}\label{z}
+ z(\alpha)+iR\lambda(\alpha)=(x+i\mu R)e^{i\alpha}
+                         =Ze^{i(t+\alpha)},\qquad -\pi<t<\pi .
+\end{equation}
+First suppose $\mu\ne0$. At fixed $r,\rho,\mu$ define
+\begin{align}
+ p(z)&=\int_0^\infty (\cosh v+z\sinh v)^{-n}\dd v,\qquad
+     a(z)=-p'(z),\qquad z>-1,\label{kernel}\\
+ C(\alpha)&=R^np(z(\alpha)),\qquad
+ B(\alpha)=\frac{R^{n+1}}{n}\int_0^\alpha a(z(v))\dd v .
+                                                      \label{BC}
+\end{align}
+These give area and volume displaced while turning the normal by
+$\alpha$ at a fixed boundary. Both $p$ and $a$ are strictly positive
+and strictly decreasing. We have
+\begin{equation}\label{initial}
+       C(0)=r^nY(\rho),\qquad B(0)=0,\qquad
+                C_\alpha=n\lambda B_\alpha,\quad B_\alpha>0.
+\end{equation}
+The first identity follows by differentiating
+$\sin^n\rho\,p(\cos\rho)$, using $(1-z^2)a=1-nzp$ from integrating
+the derivative of $-(\cosh v+z\sinh v)^{-n}$.
+
+We recall the differential identity in \cite[Lemma 2.1]{C}.
+With $dr=\mu r^2\dd s$, put
+\[
+                  J=C_\mu-n\lambda B_\mu .
+\]
+The partial derivatives here hold the angle $\alpha$ fixed.
+The combination $J$ is the derivative of the price $C$ in $\mu$
+at \emph{fixed displaced volume}. Then
+\begin{equation}\label{motion}
+ dC=n\lambda(dB+r^{n+1}Y(\rho)\dd s)
+ + w(-\sin\alpha\dd s+\cos\alpha\dd\rho)+J(d\mu+\dd s/r).
+\end{equation}
+This holds all the way through any isolated zeros of $\lambda$
+as long as $z>-1$ throughout the turn. Indeed the identity on the
+initial open interval extends by real analyticity in $\alpha$,
+including its coefficients as a differential in the other variables.
+Analyticity of \eqref{kernel} follows by local expansion in $z$,
+since $\sinh v/(\cosh v+z\sinh v)$ is locally uniformly bounded
+for $v\ge0$. Two useful formulas are
+\begin{align}
+ (J/\lambda)_\alpha
+     &= R^{n+1}\mu\, a(z)/\lambda^2
+                              &&(\lambda\ne0),\label{q}\\
+ J/R^{n+1}
+     &= a(z(\alpha))\sin\alpha
+       +R\lambda(\alpha)\int_0^\alpha a'(z(v))\sin v\dd v .
+                                                 \label{safe}
+\end{align}
+The first follows by differentiating $J$ and using
+\eqref{initial} and $(1-z^2)a=1-nzp$, as in \cite[Lemma 2.1]{C}.
+The second follows directly from \eqref{BC}. It has no singular
+denominator.
+
+\subsection{How far to turn}
+
+Write $H=\pi/2$. Set the stopping angle $A$ as follows.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Sign & Stop & Pressure $\lambda(A)$\\
+\midrule
+$\mu x>0$ & First zero of $\lambda$, at $\pi-t$ if $\mu>0$,
+  at $-t$ if $\mu<0$ & $0$\\
+$\mu x\le0$ & $H$ & $x/R$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At volume $b\ge0$ turn to $B(\alpha)=b$ if possible before $A$
+and charge $C(\alpha)$. When $B(A)<\infty$ and $b\ge B(A)$,
+continue by the tangent
+\begin{equation}\label{extend}
+              \cP=C(A)+n\lambda(A)(b-B(A)).
+\end{equation}
+Use $\cP$ for the price in both rules. It is a lower bound and
+may be negative. If $z$ first reaches $-1$ at or before $A$,
+$B$ diverges there and we need only the first rule. In fact
+$a(-1+\delta)$ is bounded below by a positive constant times
+$\delta^{-1-n/2}$ as $\delta\downarrow0$, by restricting the
+integral for $-p'$ to $e^v$ between $\delta^{-1/2}$ and
+$2\delta^{-1/2}$. The function $z$ is Lipschitz.
+
+\subsection{The derivative after a pressure zero}\label{change}
+
+\begin{lemma}\label{sign}
+For every $0<\alpha\le A$ before any singularity, $J>0$.
+\end{lemma}
+\begin{proof}
+Up to the first zero of $\lambda$ this follows from \eqref{q}
+and $J(0)=0$, using \eqref{safe} at the zero itself. For the
+remaining case $\mu x<0$ the zero is before $H$. After it,
+if $\mu>0$ then $\lambda<0$ and both terms of \eqref{safe}
+are positive.
+
+Thus take $\mu<0$, $x>0$, and put $c=-\mu R>0$. After the
+zero $\lambda>0$ and $J/\lambda$ decreases. We need only the
+sign at $H$. By \eqref{safe} the required inequality is
+\begin{equation}\label{target}
+ x\int_0^H -a'(x\cos v+c\sin v)\sin v\dd v < a(c).
+\end{equation}
+
+The function $f(z)=-z^3 a'(z)$ increases strictly for $z>0$.
+Indeed set $u=z\sinh v$ in the second derivative of \eqref{kernel}.
+We obtain
+\[
+ f(z)=n(n+1)\int_0^\infty
+ \frac{u^2\dd u}
+ {\sqrt{1+u^2/z^2}\left(\sqrt{1+u^2/z^2}+u\right)^{n+2}} .
+\]
+Now write $z=x\cos v+c\sin v$ and use the fraction
+$y=c\sin v/z$. It goes from zero to one with derivative $cx/z^2$,
+and
+\[
+ z=\left((1-y)^2/x^2+y^2/c^2\right)^{-1/2}<c/y
+                    \qquad(0<y<1).
+\]
+The left side of \eqref{target} is therefore
+\[
+ \frac1{c^2}\int_0^1 y f(z)\dd y
+       <\frac1{c^2}\int_0^1 y f(c/y)\dd y
+       =\int_c^\infty -a'(u)\dd u=a(c),
+\]
+as desired. The limit $a(+\infty)=0$ follows by domination.
+\end{proof}
+
+\section{Matching two prices}\label{match}
+
+Opposite cuts use $(\mu,\rho)$ and $(-\mu,\pi-\rho)$, with
+the same $r,R,b$. They have opposite $z$ and opposite pressures
+at any \emph{common angle}. Generally the angles at the same
+volume differ.
+
+\begin{lemma}\label{pair}
+At any common displaced volume $b$,
+\[
+        \cP(r,\mu,\rho,b)+\cP(r,-\mu,\pi-\rho,b)\ge D r^n .
+\]
+\end{lemma}
+\begin{proof}
+For each cut let $\alpha(b)$ mean the inverse of $B$ stopped
+at $A$, with no stop necessary if $B$ diverges. The derivative
+of the price is $n\lambda(\alpha(b))$, including on the linear
+extension. The prices sum to $D r^n$ at zero.
+
+If $\mu x\le0$, orient the first cut so $\mu<0$, $x\ge0$.
+Up to the common angle $H$, its $z=x\cos v+|\mu|R\sin v$
+is nonnegative. Its $a(z)$ is thus at most that of the other cut,
+so its angle at any volume is at least the other angle. Since
+$\lambda'=z/R\ge0$, the price sum is nondecreasing.
+
+For $\mu x>0$, orient so $\mu>0$, $x>0$. Now $0<t<H$ and
+the common stopping angle is $\pi-t$. Set $u=t+\alpha$.
+The two displacements are
+\[
+        b_\pm(u)=\frac{R^{n+1}}n
+                    \int_t^u a(\pm Z\cos v)\dd v.
+\]
+First take $t\le u\le\pi-t$, where both exist. At $\pi-t$
+they reach the same displacement $b_*$ by reflection. There
+the boundary cosines have exchanged values, so the sum of
+prices again equals $D r^n$. On this interval $b_+\le b_-$,
+since the difference decreases then increases. Their inverse
+phases $u_\pm(b)$ therefore satisfy
+\[
+        u_+\ge u_-,\qquad u_+(b)=\pi-u_-(b_*-b).
+\]
+The derivative of the sum is
+\[
+               \frac{n Z}R(\sin u_+-\sin u_-).
+\]
+It is nonnegative and then nonpositive as $u_++u_-$ crosses
+$\pi$ at $b_*/2$. This proves the comparison through $b_*$.
+
+Thereafter $u_+\le u_-$, since the first displacement increases
+faster as a function of phase. This still holds if the first
+integral diverges or the second angle stops. Both phases are
+in $[\pi-t,\pi]$, so the derivative of the sum is nonnegative.
+\end{proof}
+
+\subsection{Passing the peak}
+
+\begin{lemma}\label{atpeak}
+At fixed $r,\rho,b$, the limit of $\cP$ as $\mu\to0^-$
+is at least the limit as $\mu\to0^+$. The same holds if the
+other data converge, with limiting $r>0$ and $0<\rho<\pi$.
+\end{lemma}
+\begin{proof}
+At $\mu=0$ the formulas for the turns use $z=x\cos v$ and
+$\lambda=(x/R)\sin v$. There is no singularity. By continuity
+and strict increase of the displacements the two limiting prices
+are obtained by stopping at $H$ and at $\pi$ respectively,
+in some order. At $x=0$ both give the initial cost.
+For $x>0$ the price that continues turning is concave as a
+function of displacement from $H$ to $\pi$ and then constant.
+Hence the linear continuation from $H$ is above it. This
+is the $\mu\to0^-$ choice. For $x<0$ the price is convex
+on that stretch and then constant. The choice $\mu\to0^-$
+now continues turning and is again the higher price.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=2.3cm,y=1.5cm,>=stealth,font=\small]
+\foreach \k/\lab in {0/{$x>0$},2.5/{$x<0$}}{
+\begin{scope}[shift={(\k,0)}]
+\draw[->,ink] (0,0)--(1.65,0) node[right] {$b$};
+\draw[->,ink] (0,0)--(0,1.25) node[above] {$\cP$};
+\node at (.72,1.23) {\lab};
+\draw[gray,dashed](.55,0) node[below] {$B(H)$}--(.55,1.06);
+\draw[gray,dashed](1.24,0) node[below] {$B(\pi)$}--(1.24,1.06);
+\end{scope}}
+\draw[thick,ink] (0,.12)..controls(.24,.12) and (.35,.23)..(.55,.36);
+\draw[very thick,teal] (.55,.36)--(1.58,1.0295);
+\draw[very thick,rust] (.55,.36)..controls(.88,.5745) and (1.02,.62)..(1.24,.62)--(1.58,.62);
+\begin{scope}[shift={(2.5,0)}]
+\draw[thick,ink] (0,1.02)..controls(.24,1.02) and (.35,.91)..(.55,.78);
+\draw[very thick,rust] (.55,.78)--(1.58,.1105);
+\draw[very thick,teal] (.55,.78)..controls(.88,.5655) and (1.02,.52)..(1.24,.52)--(1.58,.52);
+\end{scope}
+\end{tikzpicture}
+
+\small Limiting prices, schematically. As height increases across
+the peak, the rule changes from \textcolor{rust}{orange} to
+\textcolor{teal}{green}.
+\end{center}
+
+\section{Integration}\label{proof}
+
+Suppose first that $h$ is smooth, with $h'$ strictly negative
+up to its minimum and strictly positive after it. Either side
+may be absent. On the path in \eqref{path} keep
+\[
+ b(s)=\int_s^u r^{n+1}Y(\rho)\dd s .
+\]
+Before the stopping angle \eqref{motion} gives
+\begin{equation}\label{ineq}
+ \frac{d\cP}{ds}
+ = w(-\sin\alpha+\cos\alpha\,\rho')+J(h-h'')
+ \ \ge\ -w\sqrt{1+\rho'^2}
+\end{equation}
+by Lemma~\ref{sign}. On the extension \eqref{extend} the same
+formula with $\alpha=A$ gains one more term on the right,
+\[
+                  n(b-B(A))\frac{d}{ds}\lambda(A).
+\]
+For the zero-pressure stop it vanishes. For the other stop
+\[
+       \frac{d}{ds}\lambda(H)
+       =\frac{d}{ds}(h\cot\rho)
+       =-\mu\cot\rho-h\csc^2\rho\,\rho'\ \ge\ 0 ,
+\]
+since $\mu x\le0$ and $\rho'\le0$. This last sign is precisely
+where we need a graph.
+
+The price is locally Lipschitz away from $\mu=0$ and the angle
+endpoints. This follows from $B_\alpha>0$, the tangent agreement
+at the stopping point and agreement of the two stops at $x=0$.
+Near a singular limit of a stop, any bounded displacement is
+reached strictly before the singularity, so the same argument
+applies. We may use \eqref{ineq} almost everywhere along the
+path, including on a set where two formulas agree since their
+derivatives agree there almost everywhere. Integrate separately on
+each side of a peak and pass to the limits by Lemma~\ref{atpeak}.
+The possible jump is upwards. With $b(u)=0$ this gives
+\[
+ \cP\big(r(m),\mu(m),\rho(m),b(m)\big)
+ \le r(u)^nY(\rho(u))+\int_m^u w\sqrt{1+\rho'^2}\dd s .
+\]
+Use the same argument from $m$ to $l$ with height and angle
+both reversed. This preserves the direction of monotonicity
+of $\rho$. By \eqref{balance} the two $b$'s at $m$ agree.
+Lemma~\ref{pair} proves \eqref{path}. If $m$ itself is the
+peak, both outgoing prices are the higher one-sided limit,
+so Lemmas~\ref{pair} and \ref{atpeak} again suffice.
+This proves the smooth case.
+
+For approximation at a minimum $s_0$ of $h$, work on a slightly
+larger compact interval. On either side extend $h$ by its minimum
+on the other side. This preserves $h''\le h$. Indeed $h''$ is a
+locally finite measure and $h'$ has locally bounded variation.
+An upward jump in $h'$ is impossible, so at an interior minimum
+both one-sided derivatives are zero. Smooth each extension by
+averaging translations toward the constant part using a smooth
+probability density supported in $[\epsilon,2\epsilon]$ for the
+translation amount. The two smooth functions agree near $s_0$,
+and their join still satisfies the differential inequality.
+Add $\epsilon\cosh(s-s_0)$ for strict derivative signs. For a
+monotone piece alone, ordinary mollification and addition of
+$\epsilon e^{\pm s}$ with the desired sign suffice. The resulting
+positive functions converge uniformly. Balancing heights converge
+by strict increase of the volume primitive. Passing to the limit
+in \eqref{path} finishes Theorem~\ref{peak}.
+
+\begin{corollary}
+If $h''\le\kappa h$, $0\le\kappa<1$, under the shape assumption
+of Theorem~\ref{peak}, the left side of \eqref{graph} exceeds the
+right by at least
+\[
+ \frac{1-\kappa}{2}\int_M
+              \frac{r(v)^n|\nabla v|^2}{\sqrt{1+|\nabla v|^2}}.
+\]
+The factor is sharp on spheres.
+\end{corollary}
+\begin{proof}
+Use height $\sqrt\kappa\,s$ with unchanged values of $r$,
+rationalize the difference and take the limit if $\kappa=0$.
+The coordinate test at zero for $h=\cosh(\sqrt\kappa\,s)$
+gives sharpness.
+\end{proof}
+
+\section{Symmetry and the limits of the argument}\label{obstructions}
+
+On a compact rotational model with two poles let $F(v)$ be the
+area of a slice enclosing volume $v$ from the first pole. Use
+normalized units throughout. For isoperimetry among all regions
+at every volume, reflection symmetry is necessary by comparison
+to the opposite cap \cite[Section 7]{C}. A further necessary condition
+is subadditivity,
+\[
+                 F(a+b)\le F(a)+F(b),
+\]
+whenever $a,b\ge0$ and their sum is at most the total volume.
+Indeed take disjoint polar caps of volumes $a,b$ and use symmetry.
+
+\begin{proposition}\label{example}
+For every integer $n\ge2$ there are smooth rotational spheres with
+equatorial symmetry, radius strictly increasing up to its maximum,
+$Q\le1$ everywhere and $Q<1$ off the poles if desired, for which
+the isoperimetric comparison with polar caps fails at half volume.
+The ratio of the competing area to the equatorial area can be
+arbitrarily small.
+\end{proposition}
+\begin{proof}
+Choose $a>0$, $L>0$ and $T=\cosh a$. Start with the even function
+\[
+ h(s)=
+ \begin{cases}
+ \cosh s & |s|\le a,\\
+ T & a\le |s|\le a+L,\\
+ T\cosh(|s|-a-L) & |s|\ge a+L .
+ \end{cases}
+\]
+At the joins $h'$ has only downward jumps or is continuous,
+so $h''\le h$. For fixed $a$ choose $L$ large. The cylindrical
+stretch on each side then contains more than half the volume
+of that side. Thus a quarter of the total volume from each
+pole ends on a cylinder, and the two boundary areas sum to
+$2T^{-n}$ against the equator's $1$.
+
+Mollify with a nonnegative even smooth probability kernel of
+support $[-\epsilon,\epsilon]$ decreasing on the positive side.
+The result is nondecreasing on $s>0$ by pairing $u$ and $-u$
+in its convolution with $h'$. Add $\epsilon(2\cosh s+
+\operatorname{sech}s)$. This gives strict increase on $s>0$
+and $h''<h$, since
+\[
+  (\operatorname{sech}s)''-\operatorname{sech}s
+        =-2\operatorname{sech}^3 s,\qquad
+  (2\cosh s+\operatorname{sech}s)'>0\quad(s>0).
+\]
+The mollified exponential tails are linear combinations of
+$e^{\pm s}$. Near either pole with $u=e^{-|s|}$ the metric is
+$(du^2+u^2g_{S^n})/(u h)^2$ with $u h$ smooth positive in $u^2$
+at zero. This closes smoothly. Dominated convergence on the
+exponential tails and local uniform convergence give convergence
+of volumes, quantiles and areas. Increasing $a$ and then choosing
+$L$ and $\epsilon$ proves the assertion. If the original end
+conditions are imposed, delete an arbitrarily small neighborhood
+of the second pole and adjust one of the two caps.
+\end{proof}
+
+\paragraph{A change of sign in the other direction.}
+The calculation in Lemma~\ref{atpeak} has a cost. At a valley,
+when $\mu$ passes from negative to positive, the inequality for
+the jump goes the wrong way. For example take $n=2$, $r=1$,
+$\rho=\pi/3$ and $b=1$. At $\mu=0$ the quarter-turn displacement is
+\[
+ B(H)=\frac{(\sqrt3/2)^3}{2}
+       \int_0^{\pi/2}\frac{\dd v}{(1+\cos v/2)^2}<1 .
+\]
+The linear continuation is strictly above the continuing turn.
+The script \texttt{quarter\_turn.py} measures a drop near $0.19724$
+for a valley with one-sided values $\mu=\mp10^{-8}$. It also tests
+1,056 price pairs and 216 turns beyond a zero of the pressure.
+A warp with a valley alone is covered by \cite{C}. A warp with
+several changes of monotonicity still poses the problem of how
+to get through both kinds of turn with the same bound.
+
+\begin{thebibliography}{9}
+\bibitem{C} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/919a71470/research/warped-cylinders/two-caps.pdf}{Two caps at the same volume},
+24 December 2026, Sections 2--4, 7.
+\bibitem{GLW} P.~Guan, J.~Li and M.-T.~Wang,
+\href{https://arxiv.org/abs/1609.08238}{A volume preserving flow
+and the isoperimetric problem in warped product spaces},
+Theorem 1.2 and Remark 1.3.
+\bibitem{V} J.~V\'etois,
+\href{https://arxiv.org/abs/1705.10839}{Convergence result and blow-up
+examples for the Guan--Li mean curvature flow on warped product spaces},
+Theorem 1.2.
+\end{thebibliography}
+\end{document}

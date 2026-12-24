@@ -1,0 +1,839 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\,d}
+\newcommand{\dif}{\mathop{}\!d}
+\newcommand{\CC}{C_\sigma}
+\newcommand{\SSs}{S_\sigma}
+\newcommand{\arcsinh}{\operatorname{arsinh}}
+\definecolor{sea}{RGB}{0,99,100}
+\definecolor{ink}{RGB}{35,52,90}
+\definecolor{rust}{RGB}{180,70,26}
+\setlength{\emergencystretch}{2em}
+\newcommand{\im}{\mathcal I}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\pd}{\partial}
+\title{Two caps at the same volume\\[3pt]
+\large When do centered balls minimize perimeter?}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In $dt^2+\phi(t)^2g_{S^n}$, $n\ge2$, suppose the radius is monotone
+or decreases and then increases. The slices minimize perimeter at
+every relative volume exactly when $\phi'^2-\phi\phi''\le1$.
+The sets fill one end and miss the other. They may be disconnected
+and their boundaries may turn back. With a pole the result applies
+to bounded regions whether or not they contain the pole.
+In particular it characterizes centered isoperimetry on rotationally
+symmetric Cartan--Hadamard manifolds.
+We use only the normalized isoperimetric comparison on the base.
+This gives the sufficient direction also for other fibers and for
+continuous radii in conformal coordinates. Cut the region at the
+equal-volume slice. The missing volume on one side equals the
+surplus on the other. We price both by round caps, switching to
+the complementary cap at a computable displacement. A peak of
+the radius exposes an obstruction to this choice of prices.
+\end{abstract}
+
+\section{What the slices test}
+
+Use a closed connected Riemannian manifold $M$ with volume normalized
+to one. The number $n>1$ in the functional inequality may be real.
+Set
+\[
+ Y(\rho)=\int_0^\rho\sin^{n-1}v\dd v,\quad D=Y(\pi),\qquad
+ \im\big(Y(\rho)/D\big)=\sin^{n-1}\rho/D,\quad 0\le\rho\le\pi .
+\]
+Assume that a region of normalized volume $y$ in $M$ has normalized
+perimeter at least $\im(y)$. This holds on the unit $n$-sphere and,
+by the L\'evy--Gromov inequality, on every closed connected
+$n$-manifold with $\operatorname{Ric}\ge(n-1)g$.
+
+On an open interval $I$ let $r=1/h$ be continuous and positive.
+A valley means that $r$ is nonincreasing and then nondecreasing,
+including monotone functions and flat intervals.
+Take $W'=r^{n+1}$. On $I\times M$ let $E$ fill the lower end
+and miss the upper end, with transition confined to a compact
+subinterval. Write $y(s)$ for the fraction of $M$ it fills at $s$.
+The equal-volume slice $m$ is determined by
+\begin{equation}\label{balance}
+ \int_{s<m}r^{n+1}(1-y)\dd s=\int_{s>m}r^{n+1}y\dd s.
+\end{equation}
+The difference of the two sides increases with derivative $W'$.
+Perimeters below use the product metric $ds^2+g_M$ with the
+same normalization on the base.
+
+\begin{theorem}\label{main}
+Suppose $r$ is a valley and $h''\le h$ in distributions. For every
+such set of finite perimeter,
+\begin{equation}\label{set}
+             \int_{\pd^* E} r^n\dd A\ \ge\ r(m)^n .
+\end{equation}
+In particular, writing $F(W(s))=r(s)^n$, for every Lipschitz $w$
+with compact range in $W(I)$,
+\begin{equation}\label{bob}
+ \int_M\sqrt{F(w)^2+F(w)^{-2/n}|\nabla w|^2}
+                 \ \ge\ F\left(\int_M w\right).
+\end{equation}
+On $S^n$ the condition $h''\le h$ is necessary even for
+\eqref{bob}, without any valley assumption.
+\end{theorem}
+
+For $\dim M=n$ the left side of \eqref{set} measures boundary
+area in $r(s)^2(ds^2+g_M)$. In distance $dt=r\dd s$,
+$\phi(t)=r(s)$ satisfies
+\begin{equation}\label{Q}
+ Q=\phi'(t)^2-\phi(t)\phi''(t)=h''(s)/h(s)
+\end{equation}
+for smooth coefficients.
+Thus there is no lower bound on $Q$ in the theorem. For example
+$h(s)=e^{-.42s}(1+.036\cos(4s))$ is strictly decreasing with
+$Q<1$ and $Q$ of both signs.
+The graph inequality follows from \eqref{set} with upper boundary
+$W^{-1}(w)$. In the $w$ coordinate the differential condition is
+$F''\ge-nF^{-1-2/n}$.
+
+Guan, Li and Wang \cite[Theorem 1.2 and Remark 1.3]{GLW}
+prove the smooth graph comparison with $0\le Q\le1$ under the
+Ricci bound. Their Theorem 2.7 uses the upper bound to decrease
+area. The gradient estimate uses the lower bound.
+V\'etois \cite[Theorem 1.2]{V} proves convergence allowing both
+signs for initial graphs of small half-H\"older modulus.
+Kwong \cite[Theorem 2]{Kw} treats $Q\le0$ throughout for graphs,
+by convexity of $F$. The proof here does not evolve the boundary.
+
+\subsection{Reduction to one function, including overhangs}\label{reduce}
+
+It suffices to prove that for absolutely continuous $0<\rho<\pi$
+on a compact interval $[l,u]$,
+\begin{equation}\label{goal}
+ r(l)^n(D-Y(\rho(l)))+
+ \int_l^u r^n\sin^{n-1}\rho\sqrt{1+\rho'^2}\dd s+
+ r(u)^n Y(\rho(u))\ \ge\ D r(m)^n ,
+\end{equation}
+where $y=Y(\rho)/D$ inside, one below and zero above.
+No monotonicity of $\rho$ is imposed.
+
+Indeed first use a smooth boundary on which height is Morse, with
+$l,u$ beyond all transitions. The critical levels are finite and
+the distribution of section volumes is absolutely continuous.
+At a regular level, write $v$ for the signed normal velocity of
+the section boundary in $M$. Then $y'=\int v$ on that boundary.
+Coarea on the hypersurface expresses its area density as
+$\int\sqrt{1+v^2}$. The triangle inequality in the plane and
+isoperimetry on $M$ give a lower bound
+$\sqrt{\im(y)^2+y'^2}$. The same coarea formula applied to
+the normal component proves absolute continuity across critical
+levels, whose preimages have hypersurface measure zero.
+Now take $y_\epsilon=\epsilon+(1-2\epsilon)y$ on $[l,u]$.
+Its angle is absolutely continuous and stays away from the poles.
+Divide \eqref{goal} by $D$ and pass to the limit by domination by
+a constant times $1+|y'|$. Both endpoint costs vanish and the
+balancing levels converge.
+
+Smooth sets with the prescribed ends approximate sets of finite
+perimeter in volume and perimeter in a slightly larger compact
+band. This is strict smooth approximation in BV, obtained by
+smoothing the characteristic function and taking regular levels
+using coarea. The constant portions can be left unchanged outside
+that band. Weak convergence of perimeter measures under strict
+approximation gives convergence with the continuous weight $r^n$.
+For a smooth boundary one can perturb height by an arbitrarily
+small smooth function on the hypersurface to make it Morse,
+extending the vertical displacement to an ambient diffeomorphism.
+This proves the reduction.
+
+
+\section{The cost of moving a cap}\label{cap}
+
+Our units from now on are those of \eqref{goal}. At height $s$
+keep the fraction $Y(\rho)/D$ and the volume
+\[
+                    b=\int_s^u r^{n+1}Y(\rho)\dd s
+\]
+remaining above it. We seek a lower bound for the remaining area
+with just this information and the local radius and derivative.
+The volume on the other side of the cut uses $D-Y$ and the
+opposite height direction. At $m$ the two values of $b$ agree.
+That is the only place we add the bounds.
+
+\subsection{One parameter at a fixed boundary}
+
+Put $x=\cos\rho$, $R=r\sin\rho$ and $\mu=-h'$.
+For now $r>0$, $0<\rho<\pi$ and $\mu\ne0$ are independent data.
+The model with these data has $h''=h$ and constant curvature
+$K=r^{-2}-\mu^2$. Define
+\begin{align}
+ z(\alpha)&=x\cos\alpha-\mu R\sin\alpha=Z\cos(t+\alpha),
+        \nonumber\\
+ R\lambda(\alpha)&=\mu R\cos\alpha+x\sin\alpha=Z\sin(t+\alpha),
+                                                    \label{rotate}\\
+ Z^2&=x^2+\mu^2 R^2=1-KR^2,\qquad -\pi<t<\pi.\nonumber
+\end{align}
+Here $t$ is the argument of $x+i\mu R$. Think of turning the normal
+through angle $\alpha$ while fixing the boundary circle of radius
+$R$. The new round cap has normalized mean curvature $\lambda$,
+intrinsic curvature $K+\lambda^2$ and boundary cosine $z$. We
+will use the formulas directly, including when $z$ exceeds one.
+
+For $z>-1$ define
+\begin{equation}\label{p}
+ p(z)=\int_0^\infty(\cosh v+z\sinh v)^{-n}\dd v,\qquad
+ a(z)=-p'(z).
+\end{equation}
+Both functions are positive and strictly decreasing by differentiation.
+For $G=\cosh v+z\sinh v$ use $G'-zG=(1-z^2)\sinh v$ and
+integrate the derivative of $-G^{-n}$. This gives
+\begin{equation}\label{identity}
+       (1-z^2)a(z)=1-nzp(z),\qquad
+       p(\cos\rho)=Y(\rho)/\sin^n\rho .
+\end{equation}
+Indeed the second identity follows from the first by differentiation
+and the value at $\rho=0$ after multiplying through by $\sin^n\rho$.
+Define area and displacement by
+\begin{equation}\label{price}
+ C(\alpha)=R^n p(z(\alpha)),\qquad
+ B(\alpha)=\frac{R^{n+1}}n\int_0^\alpha a(z(v))\dd v .
+\end{equation}
+We use only intervals starting at zero on which $z>-1$.
+Then $C(0)=r^nY(\rho)$ and $B$ increases strictly from zero.
+The angle derivative is particularly simple,
+\begin{equation}\label{pressure}
+              C_\alpha=n\lambda B_\alpha.
+\end{equation}
+In other words the cost per extra unit of volume is $n\lambda$.
+The differential calculation below justifies the volume interpretation
+without requiring a geometric cap existence theorem.
+
+\subsection{Which derivative has a sign?}\label{differential}
+
+The relevant price is $C$ with $\alpha$ chosen by $B(\alpha)=b$.
+The derivative at a fixed turning angle would give a different answer.
+
+\begin{lemma}\label{variation}
+In model variations $dr=\mu r^2\dd s$, $d\mu=-\dd s/r$, with
+$\rho,\alpha$ also free, one has
+\begin{equation}\label{model}
+ dC=n\lambda\big(dB+r^{n+1}Y(\rho)\dd s\big)
+      +w(-\sin\alpha\dd s+\cos\alpha\dd\rho),\qquad w=rR^{n-1}.
+\end{equation}
+At fixed $r,\rho,b$, while $\lambda$ stays nonzero from $0$ to
+$\alpha$,
+\begin{equation}\label{positive}
+ \left.\frac{\pd C}{\pd\mu}\right|_{b}
+  = R^{n+1}\mu\lambda(\alpha)
+       \int_0^\alpha\frac{a(z(v))}{\lambda(v)^2}\dd v\ \ge\ 0 .
+\end{equation}
+It is strictly positive for $\alpha>0$.
+\end{lemma}
+
+\begin{proof}
+Write $d$ at first for variations with $\alpha$ fixed. Differentiating
+$z^2+R^2(K+\lambda^2)=1$ and using \eqref{identity} gives
+\begin{equation}\label{master}
+ z\,dC=R^{n-1}\left(dR+R^3 a(z)
+                                 \big(\lambda\,d\lambda+dK/2\big)\right).
+\end{equation}
+Set $U=\cos\alpha\dd s+\sin\alpha\dd\rho$ and
+$V=-\sin\alpha\dd s+\cos\alpha\dd\rho$.
+For model variations $dK=0$ and $dR=r(R\lambda U+zV)$.
+If $T=(dC-wV)/(n\lambda)$ then \eqref{master} yields
+\[
+       \lambda_\alpha T=wU/n+B_\alpha\,d\lambda .
+\]
+Use $\lambda_\alpha=z/R$ here. By \eqref{pressure} and
+$V_\alpha=-U$ we obtain $\pd_\alpha(T-dB)=0$. At zero the
+constant is $r^{n+1}Y(\rho)\dd s$. This proves \eqref{model}
+where $\lambda$ has kept its sign. The formula extends by continuity
+to its first zero. The free $d\alpha$ term follows from
+\eqref{pressure}.
+
+For the other variation $dR=0$ and $dK=-2\mu\dd\mu$. Set
+$J=C_\mu-n\lambda B_\mu$, with subscripts denoting derivatives
+at fixed angle. Then $J$ is precisely the derivative at fixed
+displacement. Differentiate using \eqref{pressure} and
+\eqref{master} to get
+\[
+ \left(\frac{J}{\lambda}\right)_{\!\alpha}
+ =\frac{n B_\alpha\lambda_\mu}{\lambda}
+       -\frac{z C_\mu}{R\lambda^2}
+ =R^{n+1}\frac{\mu a(z)}{\lambda^2}.
+\]
+At angle zero $J=0$, giving \eqref{positive}.
+\end{proof}
+
+Along the actual warp $r'=\mu r^2$ and
+$\mu'=-h''=-1/r+(h-h'')$. The extra term in \eqref{model}
+at prescribed $b$ is therefore nonnegative as long as we stay
+on the indicated branch. This is the use of the curvature bound.
+
+
+\section{When to use the other cap}\label{switchsec}
+
+Write $\cP(r,\mu,\rho,b)$ for the bound we will use. Reversing a
+cut replaces $(\mu,\rho)$ by $(-\mu,\pi-\rho)$ and leaves $R$
+unchanged. In this section let $F_0=D r^n$ denote the whole
+slice cost.
+
+\paragraph{Decreasing radius, $\mu<0$.}
+Here $-\pi<t<0$. Turn the normal up to $\alpha=-t$, when
+$\lambda$ first reaches zero. At displacement $b$ choose
+\[
+       B(\alpha)=\min\{b,B(-t)\},\qquad \cP=C(\alpha).
+\]
+After that first zero the price is constant at $R^n p(Z)$.
+The function is nonincreasing in $b$, starting at $r^nY(\rho)$.
+On the constant part the derivative in $\mu$ is
+$-R^{n+2}a(Z)\mu/Z>0$. Formula \eqref{model} continues to hold
+there with $dB$ replaced by $db$, since its coefficient vanishes.
+
+\paragraph{Increasing radius, $\mu>0$.}
+Now $0<t<\pi$. Let
+\[
+                \alpha_*=(\pi-2t)_+,\qquad b_*=B(\alpha_*).
+\]
+Up to $b_*$ use $C$ at $B(\alpha)=b$. Beyond it put
+\begin{equation}\label{other}
+   \cP(r,\mu,\rho,b)=F_0-\cP(r,-\mu,\pi-\rho,b).
+\end{equation}
+The reversed price is already defined. On the direct part
+$t+\alpha$ stays in $(0,\pi)$ so $\lambda>0$.
+Both rules use $z>-1$. It increases from $x$ on the decreasing
+side. On the increasing side the nontrivial turn takes $z$
+from $x>0$ to $-x$.
+
+\begin{lemma}\label{pair}
+The prices match continuously at the switch. They satisfy
+\begin{align}
+  \cP(r,\mu,\rho,b)+\cP(r,-\mu,\pi-\rho,b)&\ge F_0,\label{paircost}\\
+  \mu\left[\cP(r,\mu,\rho,b)-r^n Y(\rho)\right]&\ge0.\label{jump}
+\end{align}
+For $\mu>0$ the pressure $\lambda_-$ of the reversed cap, including
+zero on its constant part, satisfies $\mu+\lambda_-\ge0$ whenever
+$b\ge b_*$.
+\end{lemma}
+
+\begin{proof}
+Take $\mu>0$. At $t\ge\pi/2$ the switch is immediate and
+the reversed phase goes from $t-\pi\in[-\pi/2,0)$ toward zero.
+Its sine increases, proving the pressure assertion.
+
+Take $0<t<\pi/2$. Use $u=t+\alpha$ for the direct cap and $u-\pi$
+for the reversed one. At the same $u\in[t,\pi-t]$ the displacements
+are
+\begin{equation}\label{tworates}
+ b_\pm(u)=\frac{R^{n+1}}n\int_t^u a(\pm Z\cos v)\dd v .
+\end{equation}
+They agree at the right endpoint by reflection. There the two
+boundary cosines have exchanged values, so the prices still sum
+to $F_0$. The reversed phase is now $-t$ and its sine increases
+until it reaches zero. This proves the pressure assertion.
+
+Since $a$ decreases, $b_+(u)\le b_-(u)$ on the whole interval.
+First the difference decreases and then it returns to zero.
+Consequently their inverses satisfy $u_+(b)\ge u_-(b)$.
+Also $u_+(b)=\pi-u_-(b_*-b)$ by reflection.
+By \eqref{pressure} the derivative in $b$ of the sum of prices is
+\[
+         \frac{nZ}{R}\big(\sin u_+(b)-\sin u_-(b)\big).
+\]
+It is nonnegative up to $b_*/2$ and nonpositive afterwards,
+since $u_++u_-$ increases through $\pi$ at the midpoint.
+The endpoint values give \eqref{paircost}. Finally the positive
+side increases with $b$ before the switch and does not decrease
+after it. This gives \eqref{jump}.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=3cm,y=2.3cm,>=stealth,font=\small]
+\draw[->,ink] (0,0)--(1.22,0) node[right] {$u$};
+\draw[->,ink] (0,0)--(0,1.23) node[above] {$b$};
+\draw[dashed,gray] (0,1) node[left] {$b_*$}--(1,1)--(1,0);
+\draw[thick,sea,domain=0:1,samples=70] plot (\x,{\x-.24*sin(180*\x)});
+\draw[thick,rust,domain=0:1,samples=70] plot (\x,{\x+.24*sin(180*\x)});
+\draw[<->,ink] (.301,.5)--(.699,.5);
+\node[below] at (0,0) {$t$};
+\node[below] at (1,0) {$\pi-t$};
+\node[rust,left] at (.37,.75) {$b_-$};
+\node[sea,right] at (.66,.35) {$b_+$};
+\begin{scope}[shift={(2,0)}]
+\draw[->,ink] (0,0)--(1.35,0) node[right] {$b$};
+\draw[->,ink] (0,0)--(0,1.23) node[above] {sum};
+\draw[dashed,gray] (0,.55) node[left] {$F_0$}--(1.3,.55);
+\draw[very thick,sea,domain=0:1,samples=70] plot (\x,{.55+.39*sin(180*\x)^2});
+\draw[very thick,sea] (1,.55)--(1.3,.55);
+\draw[dashed,gray] (1,0) node[below,ink] {$b_*$}--(1,.55);
+\end{scope}
+\end{tikzpicture}
+
+\small Schematic for $t<\pi/2$. Match at equal volume by going
+horizontally on the left. The sum returns to the full slice price
+at the switch.
+\end{center}
+
+\section{Integration and the converse}\label{proof}
+
+Assume first that $h$ is smooth with nonzero derivative on each
+side of a possible corner at its maximum, with nonzero one-sided
+derivatives there. Purely monotone $h$ with nonzero derivative
+is included. We verify the remaining area bound by integrating
+from a cut up to $u$. As $s$ increases,
+\[
+           b'=-r^{n+1}Y(\rho),\qquad
+           w=r^n\sin^{n-1}\rho .
+\]
+We claim
+\begin{equation}\label{flow}
+        \frac{d}{ds}\cP(r,\mu,\rho,b)\ge
+                                -w\sqrt{1+\rho'^2}.
+\end{equation}
+For a direct cap, Lemma~\ref{variation} gives a lower bound
+$w(-\sin\alpha+\cos\alpha\,\rho')$. The volume terms cancel.
+The same bound holds on the constant part of the decreasing
+price using the final angle.
+
+For \eqref{other}, apply \eqref{model} in the reversed coordinates
+with increments $-\dd s,-\dd\rho$ and the original $db$. Its
+extra curvature term has the opposite sign, since the slope
+parameter is $-\mu$. Subtract this derivative from
+$F_0'=n\mu r^{n+1}D$. The result is bounded below by
+\[
+     w(-\sin\alpha_-+\cos\alpha_-\,\rho')
+               +n r^{n+1}D(\mu+\lambda_-).
+\]
+Here the two volume contributions added because
+$Y(\rho)+Y(\pi-\rho)=D$. By Lemma~\ref{pair} the last term
+is nonnegative. Cauchy--Schwarz proves \eqref{flow} in every case.
+This is why the second rule starts at the particular displacement
+$b_*$.
+
+These differentiations suffice for absolutely continuous angles.
+On compact portions away from $\mu=0$ and the angle endpoints
+each formula is locally Lipschitz by $B_\alpha>0$. They agree
+on the switching sets. The composition is absolutely continuous,
+with the indicated derivatives almost everywhere, including on
+a switching set by equality of derivatives there almost everywhere.
+At a valley corner $\mu$ jumps from negative to positive.
+By \eqref{jump} the price can only jump up.
+
+Since $b(u)=0$, integration yields
+\begin{equation}\label{half}
+   \cP(r(m),\mu(m),\rho(m),b(m))
+       \ \le\ r(u)^nY(\rho(u))
+                 +\int_m^u w\sqrt{1+\rho'^2}\dd s.
+\end{equation}
+Apply the same result from $m$ to $l$ by reversing height and
+angle. The two values of $b$ are equal by \eqref{balance}.
+Add by \eqref{paircost} to get \eqref{goal}. If $m$ itself is
+the corner, both outgoing slopes are positive and
+\eqref{jump} gives the sum bound directly.
+
+\paragraph{Approximation.}
+Work in a slightly larger compact interval. A continuous $h$
+with $h''\le h$ has locally bounded first derivative of bounded
+variation, since $h''$ is locally a measure. Split at a maximum
+if necessary. On the increasing half extend by the constant maximum
+to the right, and on the decreasing half to the left. The jumps
+in derivative are downward, so the distributional bound persists.
+Mollify separately with a nonnegative kernel. Add a uniformly
+small positive affine function with the desired strict derivative
+sign on each compact half, and multiply by positive constants
+tending to one to match values at the join. For one monotone
+piece the same procedure works without a join. This gives uniform
+approximation with the hypotheses just used. All terms of
+\eqref{goal} converge, including $m$ by strict monotonicity of
+the volume primitive. This proves sufficiency.
+
+
+\paragraph{Necessity on the sphere.}
+For a coordinate function $X$ on $S^n$ use $w=w_0+\epsilon X$.
+It has mean $w_0$ and $\int|\nabla X|^2=n\int X^2$.
+If a positive $C^2$ function $G$ touches $F$ from above at
+$w_0$, we may replace $F$ by $G$ in \eqref{bob} for these
+tests at sufficiently small $\epsilon$. The integrand increases
+with the price at sufficiently small slope. Its second variation
+then gives
+\[
+                      G''(w_0)+nF(w_0)^{-1-2/n}\ge0 .
+\]
+Add to $F$ a double primitive of $nF^{-1-2/n}$.
+Every upper touching test for the sum has nonnegative second
+derivative, so the sum is convex. Indeed a violation of a chord
+would allow an upper contact by a slightly concave quadratic
+parallel to that chord after vertical translation. It follows
+that $F''+nF^{-1-2/n}\ge0$ in distributions and $F'$ is locally
+of bounded variation. Under the change $w=W(s)$ the derivative
+$F'\circ W$ is $-n h'$ almost everywhere. Its derivative measure
+is the pullback of $F''$, while $F^{-1-2/n}\dd w=h\dd s$.
+This is exactly $h''\le h$.
+
+\begin{corollary}\label{strict}
+If $h''\le\kappa h$ for $0\le\kappa<1$ in Theorem~\ref{main}, then
+for an upper graph $s=v(x)$,
+\[
+ \int_M r(v)^n\sqrt{1+|\nabla v|^2}-r(m)^n\ \ge\
+ \frac{1-\kappa}{2}\int_M
+           \frac{r(v)^n|\nabla v|^2}{\sqrt{1+|\nabla v|^2}}.
+\]
+The coefficient is sharp on spheres.
+\end{corollary}
+\begin{proof}
+Replace $s$ by $\sqrt\kappa\,s$ with the same values of $r$.
+The balancing slice scales accordingly. Rationalize the difference
+of square roots and take a limit for $\kappa=0$. For sharpness
+use $h(s)=\exp(\sqrt{\kappa}\,s)$ and the coordinate test above.
+\end{proof}
+
+\begin{corollary}\label{one}
+For $M=S^1$ and $n=1$, the set inequality \eqref{set} holds
+with exactly the same hypotheses on the radius.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} with a real exponent $N>1$ and the circle
+of radius $D_N/\pi$, where $D_N=\int_0^\pi\sin^{N-1}v\dd v$.
+Its normalized perimeter for any nontrivial region is at least
+$1/D_N$, sufficient for the required comparison. Let $N\downarrow1$.
+The normalized measure is unchanged, the metrics converge uniformly
+and so do all the weights on the transition band. This argument
+avoids assigning a positive interface cost to an empty section.
+\end{proof}
+
+\section{Centered balls and radial weights}\label{pole}
+
+Suppose the metric $dt^2+\phi(t)^2g_{S^n}$ has a smooth pole at
+$t=0$, with $\phi>0$ and $\phi'\ge0$ for $0<t<T$. Allow
+$T=\infty$. Write
+\[
+ K_{\rm rad}=-\phi''/\phi,\qquad
+ K_{\rm tan}=(1-\phi'^2)/\phi^2 .
+\]
+The second expression represents tangential sectional curvature
+when $n\ge2$.
+
+\begin{theorem}\label{center}
+In every dimension $n+1\ge2$, centered balls minimize perimeter at
+all their volumes against all relatively compact sets if and only if
+$K_{\rm rad}\le K_{\rm tan}$. If $T=\infty$ the comparison includes
+every set of finite volume.
+For $\phi'>0$ the condition is equivalent to nonincreasing
+$K_{\rm tan}$.
+\end{theorem}
+\begin{proof}
+Add a ball of radius $\epsilon$ about the pole if necessary.
+Its extra perimeter tends to zero. Apply Theorem~\ref{main} or
+Corollary~\ref{one} in the punctured space and let
+$\epsilon\downarrow0$. On a complete end, truncate an unbounded
+set at radii tending to infinity where the area of its trace
+tends to zero, possible by finite volume and coarea. The converse
+is the coordinate test, valid also on $S^1$. The identities
+\[
+ K_{\rm tan}-K_{\rm rad}=(1-Q)/\phi^2,\qquad
+ K_{\rm tan}'=2(\phi'/\phi)(K_{\rm rad}-K_{\rm tan})
+\]
+finish the proof.
+\end{proof}
+
+In a rotationally symmetric Cartan--Hadamard manifold
+$\phi''\ge0$, $\phi'(0)=1$. Thus Theorem~\ref{center}
+supplies the converse to the necessary conditions (ii) and
+(iii) of Banerjee \cite[Theorem 1.3]{Ban}. The comparator is
+a ball \emph{in the given manifold}, which can be more expensive
+than the ball of that volume in a constant curvature model.
+For the general comparison with a space of sectional curvature
+$\kappa\le0$ under $\sec\le\kappa$, see OpenAI \cite{OAI}.
+
+For example let $\phi(t)=t e^{a t^2}$ with $a>0$. Then
+$\phi'>0$ and $Q=e^{2at^2}(1-2at^2)<1$ away from zero.
+This is a complete example with $Q$ negative and unbounded below
+on the end. The exact isoperimetric profile in ordinary units is
+\[
+   \left( |S^n|\int_0^t v^n e^{na v^2}\dd v,\
+                                  |S^n| t^n e^{na t^2}\right),
+                          \qquad t>0 ,
+\]
+giving volume and perimeter respectively.
+
+\begin{corollary}\label{density}
+In a Euclidean ball centered at the origin, possibly all of
+$\RR^{n+1}$, give volume and perimeter the weights
+\[
+             G(|x|^2)^{-n-1},\qquad G(|x|^2)^{-n},
+\]
+where $G$ is positive and continuous, including at zero.
+Suppose $u/G(u^2)$ is nondecreasing for $u>0$. Centered balls
+minimize weighted perimeter at all volumes against relatively
+compact competitors if and only if $G$ is concave.
+\end{corollary}
+\begin{proof}
+Use $s=\log |x|$ and $h=e^{-s}G(e^{2s})$. For smooth $G$,
+$h''-h=4e^{3s}G''(e^{2s})$, also valid by local approximation in
+distributions. The radius is nondecreasing by assumption.
+Filling a neighborhood of zero has vanishing cost, so the proof
+of Theorem~\ref{center} applies.
+\end{proof}
+
+
+\section{Equality, even for disconnected competitors}\label{rigid}
+
+\begin{theorem}\label{all}
+Suppose $n\ge2$ in Theorem~\ref{center}, $\phi'>0$ off the
+pole, and $Q\le1$. Let $E$ have positive finite volume and equality
+in the comparison. Besides centered balls the possibilities are
+exactly the following, up to null sets.
+
+Consider the full interval of transition, from the first departure
+from a full section to the last occupied section, ignoring null sets.
+On this interval $Q=1$. Identify the corresponding annulus with
+the annulus of the same radii in the simply connected space form
+of curvature $K_{\rm tan}$ there. Keep the region in this annulus,
+fill the inside and leave the outside empty. The resulting region
+is a geodesic ball in the space form. Conversely every such
+transplant gives equality.
+\end{theorem}
+
+In particular, strict curvature inequality on a dense set gives
+uniqueness. The inner fill in the theorem is important. The
+geometry deep inside it need not be that of the annulus.
+
+\subsection{What is left at an empty cut?}\label{empty}
+
+Use $\mu>0$ and keep $r,\mu$ fixed. For $0<P\le F_0$ put
+\begin{equation}\label{modelvolume}
+        V_K(P)=\int_0^P
+                \frac{dA}{n\sqrt{(D/A)^{2/n}-K}} ,
+               \qquad K=r^{-2}-\mu^2.
+\end{equation}
+This is the volume of a model ball on the increasing branch,
+in the units of \eqref{goal}. For $b$ fixed or converging to a
+positive finite value, as $\rho\downarrow0$ the price tends to
+\begin{equation}\label{zero}
+   \begin{cases}
+   V_K^{-1}(b), & b<V_K(F_0),\\
+   F_0,         & b\ge V_K(F_0).
+   \end{cases}
+\end{equation}
+
+Indeed on the direct branch $\lambda\ge\mu$ and $C$ increases from
+$r^nY(\rho)$ to $r^n(D-Y(\rho))$. Regard $B$ as a function of
+$C$. Its derivative $1/(n\lambda)$ is bounded by $1/(n\mu)$.
+For fixed $0<C<F_0$, $p(z)=C/R^n$ forces $z\to-1$ and
+\[
+    \lambda^2+K=(1-z^2)/R^2
+                       =\big(Y(\arccos z)/C\big)^{2/n}.
+\]
+Dominated convergence therefore gives \eqref{modelvolume}, uniformly
+in the upper integration limit if the derivative is extended by
+zero. After the switch the price is between $r^n(D-Y(\rho))$
+and $F_0$. This proves \eqref{zero} also at the threshold.
+
+At fixed $b>0$ the limit \eqref{zero} is strictly increasing on
+any open band with $Q<1$. Indeed $F_0$ strictly increases while
+$K=K_{\rm tan}$ strictly decreases, so the volume at a given
+admissible positive cost strictly decreases. These two comparisons
+also prove strict increase across a switch.
+
+\subsection{Where could curvature slack be hidden?}\label{hide}
+
+Write $(s_-,s_+)$ for the open interval of transition in optical
+coordinates. More precisely $s_-$ is the essential infimum of
+$\{s:y(s)<1\}$ and $s_+$ the essential supremum of
+$\{s:y(s)>0\}$. A nonslice has $s_-<m<s_+$.
+At every interior cut on each side the remaining volume $b$
+in the outgoing direction is strictly positive. On the lower
+side this refers to the missing volume.
+
+Use the smooth approximations in Section~\ref{reduce}, filling
+at the pole and truncating at infinity first when needed.
+The costs tend to the area of $E$ and the volumes converge.
+Choose the endpoint regularizations sufficiently small at each
+stage for the same to hold for volumes and for the additional
+cost to be $o(1)$. Pass to a subsequence with section fractions
+converging almost everywhere. The balancing levels converge to
+$m$ and the remaining volumes converge at every fixed cut.
+The perimeter measures of the approximations converge locally
+to the perimeter measure of $E$. This also follows from local
+lower semicontinuity and convergence of total masses.
+
+Here are two consequences of equality in the limit.
+\begin{enumerate}
+\item
+On a compact interval strictly inside either side of the transition,
+a mixed fraction $0<y<1$ can occur almost everywhere only where
+$Q=1$, in the sense that the set of mixed cuts with $Q<1$ is null.
+Indeed the integral of the nonnegative excess in \eqref{flow}
+tends to zero. All losses from coarea, the two half comparisons
+and \eqref{paircost} are nonnegative and their sum tends to zero.
+At a mixed cut with positive remaining volume, the coefficient
+of $h-h''$ in \eqref{flow} is strictly positive. It is
+\eqref{positive} on the direct branch, the derivative of the
+constant price on the clipped branch, or the corresponding
+positive derivative for the reversed price in \eqref{other}.
+At a join each possible limiting derivative is positive, since
+$b>0$. The same is true for the lower half with reversed coordinates.
+Fatou's lemma gives the assertion.
+\item
+At any fixed interior cut on either side where the fractions
+converge and the bounding slice carries no perimeter mass of $E$,
+the outgoing price tends to the actual remaining perimeter in the
+units of \eqref{goal}. In fact the gap on the tail is part of
+the total nonnegative loss. For precision, the discrepancy between
+the regularized and unregularized one-dimensional lengths tends to
+zero even in absolute integral, by the domination used in
+Section~\ref{reduce} at each approximation stage. Thus the tail
+coarea loss tends to zero as well.
+\end{enumerate}
+
+Suppose $Q<1$ somewhere in the open transition interval. Choose
+an open subinterval of strict inequality away from $m$.
+There $y$ is binary almost everywhere. It is locally of bounded
+variation by integrating the axial distributional derivative of
+the characteristic function. Hence on a smaller open interval
+$y$ is constant almost everywhere, zero or one. This uses only
+the one-dimensional fact that infinitely many switches on a
+compact interval would give infinite variation. We eliminate
+all four possibilities.
+
+\begin{itemize}
+\item Above $m$ a full section interval costs at least $F_0(s)$
+on its upper side, by \eqref{jump} and the second consequence.
+That already exceeds the full budget $F_0(m)$.
+\item Above $m$ an empty interval has constant remaining volume
+and constant remaining perimeter. By \eqref{zero} the price
+strictly increases there, contradicting the second consequence
+at two cuts.
+\item Below $m$ a full interval gives reversed angle tending to
+zero and negative outgoing slope. The price is nonnegative and
+at most $r^nY(\pi-\rho)$, tending to zero. Thus the region has
+zero perimeter on its lower side. It is full there by connectedness
+and fullness on the interval, contradicting $s>s_-$.
+\item Below $m$ an empty interval allows us to increase $h$ by
+a nonzero nonnegative smooth bump supported strictly inside it.
+Take its $C^2$ norm so small that $h'<0$ and $h''\le h$ persist.
+Both volume and perimeter of $E$ are unchanged. The volume of
+the centered ball to $m$ decreases, so its upper level must move
+outward and the equal-volume sphere now has strictly larger
+area. This contradicts Theorem~\ref{center} for the modified
+metric, which is unchanged outside this compact band.
+\end{itemize}
+
+Consequently $Q=1$ throughout the transition. There $\phi'>0$
+and $K_{\rm tan}$ is constant, so
+$\phi'=\sqrt{1-K_{\rm tan}\phi^2}$ identifies this band with
+the increasing branch of a space form, using area radius $\phi$
+to identify the points. This also handles the pole by continuity.
+If the upper end is infinite in distance, a constant-curvature
+increasing end continues in the noncompact model.
+Transplant as stated. On both sides the changed inner volume is
+common to $E$ and its centered comparison ball. The boundary
+areas, including possible portions on the endpoint slices, are
+unchanged since the radii agree. Thus equality transfers to the
+classical space form inequality, whose equality regions are balls.
+Conversely the same argument transfers equality back. This
+proves Theorem~\ref{all}.
+
+
+\section{A failed extension and numerical checks}\label{checks}
+
+The valley assumption lets the two direct estimates be used in
+either direction. At a peak of $r$, $\mu$ passes from positive
+to negative and the sign of the jump in \eqref{jump} is wrong.
+Here is a specific failure on the round model $h=\cosh s$.
+Take $n=2$, $\rho=\pi/3$, and $b=1/10$ in the units of
+\eqref{goal}. Then $p(z)=1/(1+z)$. At $r=1$ the $\mu\to0^-$
+limit of the price is $1/2$. From the positive side the limiting
+direct branch runs to angle $\pi$, at displacement
+\[
+ \frac{(\sqrt3/2)^3}{2}\int_0^\pi \frac{\dd v}{(1+\cos v/2)^2}
+                              =\frac{\pi}{2}.
+\]
+Thus $b$ gives a strictly positive angle below $\pi$ and the price
+is strictly larger than $1/2$. These data can occur at a cut.
+Keeping the angle fixed above zero height until a terminal slice
+gives remaining volume ranging continuously from zero to
+$Y(\pi/3)\int_0^\infty\cosh^{-3}s\dd s=\pi/8$.
+The drop obstructs this proof even for a round sphere, where the
+isoperimetric comparison itself holds.
+
+\paragraph{Computing in dimension three.}
+With $n=2$ the two prices can be computed by inverting a rational
+integral. Set $u=t+\alpha$, $v=\tan(u/2)$,
+$H(v)=1+Z+(1-Z)v^2$. Then
+\[
+ C=R^2\frac{1+v^2}{H(v)},\qquad
+ B=R^3\int_{\tan(t/2)}^v\frac{1+w^2}{H(w)^2}\dd w .
+\]
+For example in the flat case $Z=1$ the primitive in $B/R^3$ is
+$(w+w^3/3)/4$. These formulas follow from \eqref{price} with
+$a(z)=(1+z)^{-2}$.
+
+\paragraph{An actual obstruction for arbitrary sets.}
+On a smooth compact model with two poles, let $L$ be its volume
+and $f(v)$ the area of the slice enclosing volume $v$ from the
+first pole. If \eqref{set} holds at every volume then
+$f(v)=f(L-v)$. Indeed compare with a cap of volume $v$ about
+the second pole. One can fill and delete arbitrarily small balls
+at the two poles to restore the end conditions. This gives
+$f(v)\le f(L-v)$ by continuity, and then the reverse. In
+particular the two halves must be isometric by reflection,
+since distance in the volume coordinate has element $dv/f(v)$
+in consistent units.
+
+For a smooth counterexample take
+\[
+ h(s)=\cosh s-\epsilon\int_{-\infty}^s
+                 \sinh(s-u)\eta(u)\dd u
+\]
+with $\eta$ smooth nonnegative, nonzero and supported in $(1,2)$.
+For small $\epsilon>0$, $h$ is positive, has its only minimum at
+zero and satisfies $h-h''=\epsilon\eta$. Both ends close smoothly,
+since there $h$ is a sum of two positive exponentials with
+exponents $1,-1$, giving round polar caps. The two halves about
+the unique largest slice have different volumes since
+$h(s)<h(-s)$ for $s>2$ and $h(s)\le h(-s)$ for $s>0$.
+Thus even one peak permits failure of the set inequality.
+The competitors in this argument have disconnected radial
+sections, leaving the graph question open.
+
+\paragraph{Checks.}
+The script \texttt{cap\_check.py} measures the drop as about
+$0.03758$. It checks the two switch identities at 80 parameter
+choices, the sum bound at 1,520 displacements and three derivatives
+at 384 points each. It also integrates 192 angular paths, half
+with an exactly vertical wall. In \texttt{axial\_search.py} we
+varied the angles at 25 heights on warps made of two constant
+curvature pieces. In 34 of 48 trials with a corner the optimized
+angle there lay within $0.01$ of a pole. This motivated the
+forced crossings in the first script. These are diagnostics,
+independent of the proof.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{Ban} A.~Banerjee,
+\href{https://arxiv.org/abs/2603.22069}{Isoperimetric inequalities
+and spectral consequences in warped product manifolds},
+Theorem 1.3.
+\bibitem{GLW} P.~Guan, J.~Li and M.-T.~Wang,
+\href{https://arxiv.org/abs/1609.08238}{A volume preserving flow
+and the isoperimetric problem in warped product spaces},
+Theorems 1.2, 2.7 and Remark 1.3.
+\bibitem{Kw} K.-K.~Kwong,
+\href{https://arxiv.org/abs/1708.06682}{Weighted isoperimetric
+inequalities in warped product manifolds}, Theorem 2.
+\bibitem{OAI} OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Generalized-Cartan-Hadamard-isoperimetry-and-Euclidean-equality-rigidity-September-23-2026}{Generalized Cartan--Hadamard isoperimetry and Euclidean equality rigidity},
+23 September 2026.
+\bibitem{V} J.~V\'etois,
+\href{https://arxiv.org/abs/1705.10839}{Convergence result and blow-up
+examples for the Guan--Li mean curvature flow on warped product spaces},
+Theorem 1.2.
+\end{thebibliography}
+\endgroup
+\end{document}
