@@ -4,6 +4,10 @@
 
 [Manuscript, 321 pages](The-Arithmetic-of-de-Sitter-Witnesses.pdf) · [TeX](The-Arithmetic-of-de-Sitter-Witnesses.tex) · [De Luca, Silverstein and Torroba, v1](https://arxiv.org/abs/2612.30255v1)
 
+## Separate continuation: The Compact Charged State
+
+[54-page research draft and source, §§1–22](compact-charged-state/) · [finite checks and proof dependencies](compact-charged-state/README.md). The sequel studies a conditional link mass deficit, classical negative spaces and matrix-current ordering. The actual compact product I.(126), the physical domain and the full M-theory existence or obstruction question remain open. The original 321-page first manuscript below is unchanged.
+
 Can the example in the December 2026 paper be turned into a sequence of controlled positive vacua accumulating at zero? The reference model on the fixed discrete grid has a gap with any positive length floor. The same obstruction applies to relaxed minima certified by a common Casimir band. We construct three routes to accumulation in enlarged potentials. None yet supplies a family of M-theory compactifications.
 
 The central calculation is on [pages 5–7](The-Arithmetic-of-de-Sitter-Witnesses.pdf#page=5). Stationarity makes the second flux nonzero. The fibre force removes exactly resonant windings from the estimate. At fixed fractional margin the lower bound for energy in four-dimensional Planck units is proportional to the fourteenth power of the second flux magnitude divided by the thirteenth power of Casimir weight and the thirty-first power of winding denominator. Sections 5 and 6 attain these exponents. The wall can test the very same winding that carries the force.

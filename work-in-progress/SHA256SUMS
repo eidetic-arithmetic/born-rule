@@ -1,4 +1,4 @@
-0dbb1f28ddcc914b52940a1c26d640d13f3a0dfee6243999676bc0b818de728f  ./README.md
+5a1e3b4bdabe2e964510ee5a6ba3b19ca982bc620811e204fece35b90f791128  ./README.md
 974bb1969549d85e6fcfc957e1c4d332703fc8f53b965e9f3db105c71ed83000  ./bfss-scattering/BFSS-All-Size-Amplitude.md
 7d71956d1375f09b0af39849e9c4666821f67ba09734530d3224cd15a9819a6d  ./bfss-scattering/BFSS-Binary-Collisions.md
 2a27387e04a964de80296d877c3aa1ed32c1c6cbafcb61d202f1bb4ab983824e  ./bfss-scattering/BFSS-Binary-Tails.md
@@ -123,7 +123,14 @@ fd85f687160447986edb6db03de8ed4dabd581a1d25a0a4d09827a0ff9f2874e  ./bfss-scatter
 e7201634fc71eb32df070cb842d7c138cecee1b1bd0ccc6d5cbb7fc534af7610  ./bfss-scattering/checks/check_bfss_triple_trace.py
 ecee2529566403734b2b01a8744ad6033eb3dfb6d71ee135c4ff64d93a10079b  ./bfss-scattering/checks/check_bfss_weighted_charge.py
 6be5e4135ecfab611767c2a9a94c3d84e0b84a1ed4709e7a1b035e86ebf3d31a  ./bfss-scattering/checks/check_bfss_zero_channels.py
-c2ce86e942633b6d32821ff6a536d93cf87fa6a19d68e7e1bb7468f35edb2f0e  ./de-sitter-witnesses/README.md
+1ecf4668fa9714918ce369b25394c2d7c4e27089a21537941000cdf8b7e56576  ./de-sitter-witnesses/compact-charged-state/dependencies/BFSS-Coarse-Ward.md
+032cc17a2ecccad45976f0308f1982ff57d09f1dc7075e81768597c66b5b8d74  ./de-sitter-witnesses/compact-charged-state/dependencies/checks/check_bfss_coarse_ward.py
+f3a9633399998993c7b323bf706e4df325641b9fa7c8cea7359fd768097c9d01  ./de-sitter-witnesses/compact-charged-state/pressure_companion.py
+f277fd53babc870e45080d3c90d51901644e97bcf101998188822cc71971c76b  ./de-sitter-witnesses/compact-charged-state/pressure_grid.py
+303a59c945585172d822568a7d25465157bfc50da1c5b7e4355f9ae743ccb0c4  ./de-sitter-witnesses/compact-charged-state/README.md
+789c17043fbe49bbff3011740f730b12ae3b970e43a4bafde885a52dbaf37b2a  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State.pdf
+006d93b6571ca440ae7a274eb8d9dc4c05ffa7a66780a82186e08c3d355bed59  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State.tex
+793addb14fa6ab86b1700837b31ddb88525547a1274d99721b8722e5e79cdfb6  ./de-sitter-witnesses/README.md
 3a4ff57ff236769d5964f5cdb8565840a24ceafe790bb08ee3121308b8da2a8a  ./de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.pdf
 29fec0e53fa5dcde012fccf20edaea1f81732e8b7bf17a000d4829b5979d8d0e  ./de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex
 3aff609fc512dcda905e4f6cd831d49d7ecaf8797eac542eefe3765b2a3e743a  ./de-sitter-witnesses/casimir.py
