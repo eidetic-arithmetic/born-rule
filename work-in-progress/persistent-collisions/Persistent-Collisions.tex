@@ -3402,12 +3402,641 @@ sum the displayed lower bounds against a fixed Plancherel
 budget for the atomic measure. A further step would have to
 exploit compatibility between bands or obtain an independent
 upper bound for a suitably chosen witness.
+
+\section{Effective dimension before taking the heat limit}
+The rate in \cite[Sections 29,33--34]{AuditNew} is the joint
+escaping liminf for the quarter-lazy walk. It is zero in the
+case we have to exclude. Indeed fixed positive types have
+positive limiting rescaled gaps, and the two lazy defects
+differ by a factor two. At zero rate the audit's chosen bottom
+vector is fixed in the limit, so its path covariance can have
+rank one. Also the internal directions of Section 37 are indexed
+by vertices, whereas that covariance lives in a representation
+space. Comparing the two ranks directly would be invalid.
+
+We instead retain a spatial observation at the resolution of
+the graph. A tensor product puts the two costs in a single
+covariance. We use half laziness again. For a partition of
+the group into sets of diameter at most $s$ write $a(j)$ for
+the cell of $x_j$. Only cells occupied by vertices are needed.
+Let $F_i$ be any unit vectors in a common Hilbert space and put
+\[
+ M=\sum_i\pi_i F_i F_i^*,\quad
+ \epsilon=\tfrac12\sum_{i,j}\pi_iP_{ij}\|F_i-F_j\|^2,\quad
+ p_n(u)=\sup_y\mu^{*n}(B(y,u)).
+\]
+For each occupied cell $a$ let $V_a$ contain the vectors of
+its vertices and set $b=\sum_a\dim V_a$.
+
+\begin{theorem}[Joint dimension charge]\label{jointdim}
+For $n\ge1$,
+\[
+ b\ \ge\
+ \frac{\rho^{2n}(1-\epsilon)^{4n}}
+ {p_n(s+nr)\operatorname{tr}M^2}.
+\]
+In particular one may always take $b\le m$. More precisely,
+if $\theta_j$ are the decreasing eigenvalues of $M$, then
+\[
+ \rho^n(1-\epsilon)^{2n}\le
+ p_n(s+nr)\sum_a\sum_{j\le\dim V_a}\theta_j .
+\]
+\end{theorem}
+\begin{proof}
+Sample $I$ from $\pi$ and a word independently from the
+unconditioned law. Give an undefined path the zero vector.
+Otherwise output $X=e_{a(J)}\otimes F_I$, where $J$ is the
+actual endpoint and the first factor uses orthonormal cell
+labels. For each start the probability of reaching cell $a$
+is at most $p=p_n(s+nr)$ by placement and right cancellation.
+Thus the uncentered covariance $D$ has diagonal blocks
+$D_a\le p M$ with $\sum_a D_a\le M$. In particular
+\[
+ \operatorname{tr}D^2\le p\sum_a\operatorname{tr}(D_a M)
+                  \le p\operatorname{tr}M^2 .
+\]
+As in the audit, any conditional mean of $X$ has covariance
+dominated by $D$ by scalar conditional Jensen. Here we can
+already test $D$ itself on the projection $Q$ onto the direct
+sum of the indicated cell spaces.
+
+For the opposite direction,
+\[
+\begin{aligned}
+ \operatorname{tr}(QD)
+ &\ge\sum_{i,j}v_i^2(B^n)_{ij}|\langle F_i,F_j\rangle|^2\\
+ &\ge\sum_{i,j}v_i v_j(B^n)_{ij}|\langle F_i,F_j\rangle|^2\\
+ &\ge \rho^n\left|\sum_{i,j}\pi_i(P^n)_{ij}
+                             \langle F_i,F_j\rangle\right|^2
+ \ge \rho^n(1-\epsilon)^{2n}.
+\end{aligned}
+\]
+The second line pairs each path with its reverse before using
+the arithmetic-geometric mean. The third uses the stationary
+chain and then the spectral theorem for $0\le P\le I$ on the
+unit vector field, with Jensen for the $n$-th power.
+Hilbert--Schmidt Cauchy--Schwarz gives the first claim and
+the block bounds give the second by the variational principle.
+\end{proof}
+
+
+\begin{corollary}[Discounting copies]\label{copiesdim}
+Suppose $F_i=\tau(x_i)^*u$ in a unitary representation of
+heights at most $H$, $\|u\|=1$. Let $N_H$ be the minimum
+number of sets of diameter $1/H$ covering the positions.
+For $e,\epsilon\le1/4$,
+\[
+ N_H\operatorname{tr}M^2\ \ge\
+ \frac{c\exp[-C n(e+\epsilon)]}
+      {p_n(H^{-1}+nr)} .
+\]
+The constants do not depend on the multiplicities of $\tau$
+or the number of copies of any position.
+\end{corollary}
+\begin{proof}
+Assign points to a covering set, breaking ties once. Around a
+representative $x$ write $x_i=x\exp Z_i$ with
+$|Z_i|\le C/H$ for large $H$. The Taylor polynomial of order
+$k$ in $\exp(-d\tau(Z_i))\tau(x)^*u$ takes values in a common
+space of dimension at most $\binom{k+D}{D}$ by counting the
+commuting scalar monomials, even though the matrix coefficients
+need not commute. The remainder is bounded by
+$e^C C^{k+1}/(k+1)!$ by the weight bound. Bounded $H$ can
+instead use the exact orbit span of dimension at most $O(1)$
+by the matrix coefficients. Choose $k=O(1+n(e+\epsilon))$
+so the error is at most half of
+$\rho^{n/2}(1-\epsilon)^n$. In the proof above,
+$|\langle F_I,F_J\rangle|\le\|QX\|+\text{error}$ on
+success. The triangle inequality in probability $L^2$ therefore
+loses at most a factor four in the lower bound for
+$\operatorname{tr}(QD)$. Absorb the polynomial dimension cost
+into the exponential.
+\end{proof}
+
+\section{Accelerated escape on the energy budget}
+For the sparse sequences write $H=\exp X$ and
+$N=N_H$ as in Corollary~\ref{copiesdim}. There are absolute
+$0<\omega<1$ and $c>0$ for which the following scale is available:
+\[
+ R(X,e)=\sqrt X\min\left\{
+       (\sqrt X/U)^\omega,\ (eU)^{-\omega/(1-\omega)}
+                              \right\}.
+\]
+Here and below the range is $X/U^2\to\infty$, $X\le Y/2$.
+In particular $R(X,e)/\sqrt X\to\infty$. The second branch
+is important when the walk at time $X$ costs too much.
+
+\begin{lemma}\label{budgetclock}
+For every fixed $A>0$ we can choose $n\le C X$ such that
+\[
+             p_n(H^{-1}+nr)\exp(Ane)
+                        \le\exp(-c_A R(X,e)).
+\]
+\end{lemma}
+\begin{proof}
+For the half-lazy triple, the time induction in
+\cite[Section 10, equation labelled \texttt{accelerated}]{ED}
+with initial exponent $1/2$ and base scale $C U^2$ gives
+\[
+ -\log p_{2l}(C/H)\ge
+ c\sqrt X\, y^\omega,\qquad
+ l=\lceil\sqrt X\,U y\rceil,\quad
+ 1\le y\le\sqrt X/(2U).
+\]
+Indeed its two terms are $l$ and a constant times
+$\sqrt X(l/(\sqrt X U))^\omega$, and the first dominates.
+For arbitrary centers one can also square the mass and use
+the identity estimate at $4l$ with doubled radius, using a
+fixed smaller upper constant on $y$.
+
+For clarity, transfer the estimate to the half-lazy nine letters
+at the same clock. The subgroup triple lifts to a coordinate
+$\SU(2)$, and a group ball meeting that subgroup projects on
+the intersection to a rotation ball of at most a constant
+times the radius. Write $T,S$ for the full and subgroup
+averages on $L^2(G)$. The actual signed letters give
+$I-S\le C(I-T)$ by termwise comparison. As in the positive
+bump proof of \cite[Section 10]{ED}, take the normalized
+nonnegative indicator $b$ of the identity ball of radius $4/H$,
+put $a=\|T^{2l}b\|_2$ and $f=T^{2l}b/a$. By testing against
+the translated bump, $p_{2l}(2/H)\le C a$.
+Convexity of the log moments of the positive operator $T$
+gives $\langle f,(I-T)f\rangle\le\log(1/a)/(2l)$:
+the logarithmic derivative at $4l$ is at least the secant
+slope from zero, and $1-x\le-\log x$. If $\log(1/a)$ exceeds
+a sufficiently small fixed multiple of $l$ we are done.
+Otherwise Jensen gives $\langle f,S^{2l} f\rangle\ge a^{C'}$.
+But $f$ is a positive mixture of ball translates of total mass
+$1/a$, so the subgroup estimate bounds the pairing above by
+$a^{-2}\exp(-c\sqrt X y^\omega)$. This gives the claimed
+decay also on the full group.
+
+Take $n=2l$ and
+$y=c_A'\min\{\sqrt X/U,(eU)^{-1/(1-\omega)}\}$.
+Both entries diverge. Since $eUy^{1-\omega}$ is as small
+as desired, $Ane$ absorbs at most half the decay for sufficiently
+small $c_A'$. Also $nr\le H^{-1}$ in the stated range.
+\end{proof}
+
+\begin{theorem}[Fourier excess with local covering numbers]\label{localex}
+On all these scales $\log N\ge cR(X,e)$. Whenever also
+$N^2\le H^D$, we have
+\[
+ \sum_{\substack{H/N<h_\tau\le C H\\
+            \|A_\tau\|\ge N^{-1/2}\exp(cR(X,e))}}
+        (\dim\tau)^2\ \ge\ \frac{H^D}{N^2}\exp(cR(X,e)).
+\]
+At $X=Y/2$ one obtains
+$\log m/\sqrt Y\to\infty$ for the original graph.
+\end{theorem}
+\begin{proof}
+Build $f$ as in Section 37 with $s=1/H$. Its support has
+volume at most $C N H^{-D}$, by enlarging the covering cells.
+The field has edge differences $O(\sqrt e)$ since
+$rH\le e^{-Y/2}$. Project $f$ to heights through $C_0H$
+and normalize to get $u$. The gradient estimate and the
+Casimir bound give retained norm at least $1/2$ for a fixed
+large $C_0$. Projection commutes with every left translation,
+so the field $F_i=L_{x_i}^{-1}u$ still has $\epsilon=O(e)$.
+The covering number at $C_0H$ is at most a constant times $N$
+by local doubling. Corollary~\ref{copiesdim} and
+Lemma~\ref{budgetclock} therefore give
+\[
+       1\ge\operatorname{tr} M^2\ge N^{-1}\exp(c_1R(X,e)).
+\]
+In particular $N$ diverges.
+
+Apply the diagonal-action argument of Section 39 to $uu^*$.
+Its type weights vanish above $2C_0H$ and satisfy
+$w_\tau\le C(\dim\tau)^2 N H^{-D}$. Indeed the two tensor
+factor projections commute with the diagonal action, so the
+unnormalized projection cannot increase any type weight,
+and before projection the support proof of Section 39 applies.
+This order avoids assuming the truncated vector is still
+spatially supported. Heights through $H/N$ cost $O(N^{1-D})$
+when $H/N\ge1$. If $H/N<1$ there is still a scalar contribution
+bounded by $C N H^{-D}$.
+
+Under the stated condition both bounds are $O(1/N)$.
+Types with $\|A_\tau\|^2<N^{-1}\exp(c_1R(X,e)/2)$
+also cost less than half the lower bound eventually. Use
+$\operatorname{tr} M^2\le\sum w_\tau\|A_\tau\|^2$ and the
+individual weight estimate to finish. At $X=Y/2$ the condition
+is automatic since $\log m=o(Y)$, and $Y/U^2\to\infty$
+by Section 19.
+\end{proof}
+
+Thus the cost cannot be evaded by copying vertices or placing
+many of them within one resolution cell. The bound is still
+sublinear in the logarithmic resolution, even on its faster
+branch. In particular it does not imply $\log m\gtrsim Y$.
+
+\section{Transporting an entire covariance at the graph energy}
+There is a different use of the conjugation calculation in
+\cite[Section 34]{AuditNew}. Inside a placed graph one can
+average the transported matrices with the Perron \emph{amplitudes}.
+This choice makes the incoming part of the average exactly the
+Perron equation. The outgoing remainder has a sign. No energy
+factor from differentiating a tensor square is needed.
+
+Let $R$ be any finite-dimensional unitary representation of
+$G$ of heights through $H\ge1$, on a space of dimension $d_R$.
+Let $\mathcal U_g A=R(g)AR(g)^*$ on its Hilbert--Schmidt space,
+$\mathcal T=\sum_g\nu(g)\mathcal U_g$ for the original
+half-lazy letters, and $\mathcal L=I-\mathcal T$.
+Write $\alpha_i=v_i/\|v\|_1$. For a unit vector $u$ define
+\[
+ X_i=\mathcal U_{x_i}(uu^*),\qquad
+ D_u=\sum_i\alpha_i X_i,\qquad
+ k_u=(\operatorname{tr}D_u^2)^{-1}.
+\]
+Thus $k_u$ is the effective dimension of the forward orbit,
+with a different law and orientation from Section 37.
+
+\begin{theorem}[Amplitude transport]\label{amplitude}
+For every such $R,u$, on the same graph,
+\[
+ k_u\le\min\{\|v\|_1^2,C N_H\},\qquad
+ \frac{\langle D_u,\mathcal L D_u\rangle}{\|D_u\|_{\rm HS}^2}
+             \le (\sqrt e+C H r\sqrt{k_u\log(2m)})^2 .
+\]
+The constant does not depend on the dimension or multiplicities.
+\end{theorem}
+\begin{proof}
+The diagonal in the purity gives the first bound since
+$\langle X_i,X_j\rangle=|\langle R(x_i)u,R(x_j)u\rangle|^2$
+is nonnegative. Subdivide a minimal cover into $O(N_H)$
+cells of diameter $c/H$ for small absolute $c$. The weight
+bound makes the displayed overlap at least $1/2$ within
+each cell. Sum the squared cell masses and use Cauchy--Schwarz.
+
+Write $D=D_u$, $E=\langle D,\mathcal L D\rangle$.
+On a defined edge $i\xrightarrow{g}j$ put
+$Z_{ig}=\mathcal U_g X_i-X_j$, of norm at most $CHr$.
+The matched contributions with $X_j$ in place of
+$\mathcal U_g X_i$ sum to $\rho D$ by $Bv=\rho v$ and
+symmetry. All unmatched contributions to $\mathcal T D$
+are positive semidefinite. Pair with $D$ to obtain
+\[
+ E\le e\|D\|_{\rm HS}^2-
+      \sum_{\rm defined}\nu(g)\alpha_i\langle D,Z_{ig}\rangle.
+\]
+On the reverse edge $Z_{j,g^{-1}}=-\mathcal U_g^{-1}Z_{ig}$.
+Thus the last sum before its minus sign equals
+\[
+ \tfrac12\sum_{\rm defined}\nu(g)
+        \langle \alpha_i D-\alpha_j\mathcal U_g D,Z_{ig}\rangle .
+\]
+
+To control the first differences of the amplitudes in their
+own normalization, test $(I-B)\alpha=e\alpha$ against
+$\ell_i=\log(1+m\alpha_i)$. Ground terms are nonnegative
+since $\ell(0)=0$. The mean value theorem gives
+\[
+ \frac12\sum_{\rm defined}\nu(g)
+ \frac{(\alpha_i-\alpha_j)^2}{1/m+\alpha_i+\alpha_j}
+ \le e\sum_i\alpha_i\ell_i\le e\log(1+m).
+\]
+The denominators have weighted sum at most three, so the
+weighted absolute differences cost $C\sqrt{e\log(2m)}$.
+The other part uses $\sum_{i:\,g\ {\rm defined}}\alpha_j\le1$
+and $\sum_g\nu(g)\|D-\mathcal U_gD\|_{\rm HS}^2=2E$.
+Consequently
+\[
+ E\le e\|D\|_{\rm HS}^2+
+ CHr\big(\sqrt{e\log(2m)}\|D\|_{\rm HS}+\sqrt E\big).
+\]
+Divide by the squared norm and solve the quadratic inequality
+in $\sqrt E/\|D\|_{\rm HS}$, increasing $C$.
+\end{proof}
+
+\begin{corollary}[Every tensor square at once]\label{everytensor}
+Let $\mathcal P_b$ be the projection through energy $b>0$
+in $R\otimes\bar R$. For $H\le e^{Y/2}$ on the sparse
+sequences, uniformly in $R$,
+\[
+ \frac{\operatorname{rank}\mathcal P_b}{d_R^2}
+      \ge \frac{c}{N_H}
+         \left(1-\frac{(1+o(1))e}{b}\right)_+ .
+\]
+Thus for every fixed $\eta>0$, at $b=(1+\eta)e$ and on either
+group, the cumulative Plancherel fraction through height $2H$
+is at least $c_\eta/N_H$ for integer $H$ in this range.
+\end{corollary}
+\begin{proof}
+Use the theorem on $R\otimes I_{d_R}$ with unit vector
+$u=d_R^{-1/2}\sum_j e_j\otimes e_j$ in an orthonormal basis.
+Its height is unchanged. On regrouping tensor factors, the
+vector $uu^*$ in Hilbert--Schmidt space is the normalized
+sum of the $d_R^2$ matrix units tensored with the corresponding
+matrix units in the spectator space. The energy projection
+acts on the first factor only. For every $i$ we therefore have
+\[
+ \|(\mathcal P_b\otimes I)X_i\|_{\rm HS}^2
+      =d_R^{-2}\operatorname{rank}\mathcal P_b
+\]
+by invariance of trace under unitary conjugation of the basis.
+Squared norm convexity bounds the same quantity for $D_u$
+from above. The spectral theorem bounds it below by
+$\|D_u\|_{\rm HS}^2(1-(1+o(1))e/b)_+$, since
+$Hr\sqrt{m\log(2m)}=o(\sqrt e)$ by Section 19.
+This proves the first assertion.
+
+For the second take $R$ to contain every type $\sigma$ through
+$H$ with multiplicity $d_\sigma$. Then $d_R=D_H$.
+The multiplicity of a type $\tau$ in the tensor square with
+the dual is at most $d_\tau D_H$ by integrating
+$|\chi_R|^2\overline{\chi_\tau}$ and character orthogonality.
+All types have height at most $2H$ by the highest weight
+bound. Sum the ranks and use $D_{2H}\asymp D_H$.
+\end{proof}
+
+There is an additional restriction on the directions contributing
+this rank. Put $A^\alpha_\tau=\sum_i\alpha_i\tau(x_i)$.
+Replacing the convexity estimate by the matrix-unit identity
+after averaging gives, for irreducible $R$ and
+$b=(1+\eta)e$,
+\[
+ \sum_{\tau\subset R\otimes\bar R}
+  m_\tau\|\Pi_\tau(b) A^\alpha_\tau\|_{\rm HS}^2
+       \ge c_\eta d_R^2/N_H ,
+\]
+where $m_\tau$ is the multiplicity and $\Pi_\tau$ the original
+walk's spectral projection. Indeed the left side divided by
+$d_R^2$ is exactly the projected purity. Thus the same amplitude
+law must place mass on the actual slow rows in every such
+tensor product. For $d_R^2/N_H\to\infty$ the one scalar
+summand is negligible. For a single unamplified column the
+audit's character projection bound $d_\tau^2/d_R$ follows by
+integrating the absolute character against its squared matrix
+coefficient, and convexity preserves it under our averaging.
+The spectator argument instead gives a trace identity without
+having to select a favorable column.
+
+\paragraph{Which loss has disappeared?}
+Transport from a given placed graph back to spectral rank now
+has asymptotic energy coefficient one throughout this range.
+This does not reverse the loss in constructing the graph from
+a spectral projector in Section 9, or the cost of selecting
+children in Section 38. In particular the lower fraction
+$c_\eta/N_H$ and a stretched exponential upper fraction from
+\cite[Section 11]{ED} can coexist for $\log N_H=o(\log H)$.
+We have no contradiction in that remaining range.
+
+\section{A common transport measure directly from slow rank}
+The positivity argument admits an exact version without a
+finite graph. It allows a change of representation and a change
+of height at the same time. Use either group and any symmetric
+half-lazy probability $\mu$ with averaging operator $T$.
+Let $p_J(a)$ denote the Plancherel fraction through height $J$
+at energy at most $a$, including the scalar, with the obvious
+extension of Section 7 to $\SU(3)$.
+
+\begin{lemma}\label{supportmeasure}
+Suppose $S$ is closed and supports a nonnegative unit $L^2$
+function of energy at most $b<1$. There is a probability
+$\alpha$ supported on $S$ such that
+\[
+                          \mu*\alpha\ge(1-b)\alpha
+\]
+as measures.
+\end{lemma}
+\begin{proof}
+Write $K={\bf1}_S T{\bf1}_S$ on Haar space. It is positive
+semidefinite and preserves nonnegativity. Write $h$ for the
+given function and $l_j=\int K^j h$. By spectral Jensen
+$\langle h,K^j h\rangle\ge(1-b)^j$. For bounded $h$ this
+gives $l_j\ge(1-b)^j/\|h\|_\infty$.
+
+First take bounded $h$ and put $u_j=(1-b)^{-j}K^j h$.
+Normalize $\sum_{j=0}^{n-1}u_j$ by its integral, which diverges
+before normalization. Applying $T$ gives at least $1-b$ times
+the same unnormalized sum minus $(1-b)h$, by telescoping and
+positivity. Take a weak limit of a subsequence of the normalized
+measures. Convolution is weakly continuous on the compact group,
+and the support stays in $S$. For unbounded $h$ truncate and
+normalize, use convergence of the energies, and take another
+weak limit. No eigenfunction at the norm of the killed operator
+is required.
+\end{proof}
+
+\begin{theorem}[One measure for all probes]\label{allprobes}
+Let $0<z\le1/4$, $0<a<1/4$, $d=p_J(a)$, and put
+\[
+ b=\left(1+\frac{z^2}{1+2z}\right)(1-z^2)^{-1}a,\qquad
+ B=C(cz^2 d^{1+z})^{-1/z}.
+\]
+There is a single probability $\alpha$ supported in at most
+$B$ balls of radius $1/J$ with $\mu*\alpha\ge(1-b)\alpha$.
+In particular, for every finite-dimensional unitary $R$ through
+height $J$, and every $b'>b$,
+\[
+ \frac{1}{d_R^2}\sum_{\tau\subset R\otimes\bar R}
+ m_\tau\|\Pi_\tau(b')\widehat\alpha(\tau)\|_{\rm HS}^2
+                 \ge \frac{c}{B}(1-b/b').
+\]
+Here and in Section 42 the sum is over distinct types, with
+$m_\tau$ their multiplicities, and transforms average the
+representation itself.
+\end{theorem}
+\begin{proof}
+Use the maximizer $v$ of Section 8 at $p=1+z$ and write
+$H=\int |v|^{2p}$, $h=|v|^p/\sqrt H$. In group dimension $D$
+the same projection-kernel competitor gives
+$H\ge c J^{Dz} d^p$, since all types through height $J$
+are within $1/2$ of identity on a ball of radius $c/J$.
+The first variation and scalar inequality of Section 8 give
+energy of $h$ at most $p^2 a/(2p-1)$. To avoid a mesh cost
+depending on $a$, choose $s>0$ by
+$2s^{2z}=z^2 H$. Then
+\[
+  1-\|(h-s^p/\sqrt H)_+\|_2^2
+    \le 2s^{2z}\int |v|^2/H=z^2 .
+\]
+Indeed below $s$ bound $|v|^{2p}$ by $s^{2z}|v|^2$,
+and above $s$ use $s^p|v|^p\le s^{2z}|v|^2$ since $p\le2$.
+Truncation contracts energy, so after normalization we can
+use Lemma~\ref{supportmeasure} on $S=\{|v|\ge s\}$.
+
+For a maximal $1/J$-separated list in $S$ the sum of
+$|v|^2$ on the list is at most $C J^D$. Indeed use local
+Sobolev on disjoint balls of radius $1/(3J)$ with integer
+order $k>D/2$. After division by $J^D$ the bound is
+$C\sum_{i=0}^k J^{-2i}\|\nabla^i v\|_2^2\le C$ by the
+band cutoff and invariant derivatives. Thus the covering
+number is at most $C J^D/s^2\le B$.
+
+Finally average the rank-one orbit matrices of Section 42
+against $\alpha$. The resulting $D_u$ satisfies
+$\mathcal T D_u\ge(1-b)D_u$ in positive semidefinite order,
+since the matrix integrand is positive. Its purity is at least
+$c/B$ by the same subdivision argument, and its energy quotient
+is at most $b$ by trace pairing. Apply the spectator construction
+and the exact matrix-unit identity of Section 42.
+\end{proof}
+
+\paragraph{A test that does not require a common eigenbasis.}
+For example take $R$ to be the $j$-th symmetric power of the
+defining representation of $\SU(3)$, $1\le j\le J$.
+Its tensor product with the dual contains exactly the types
+$(k,k)$, once each for $0\le k\le j$. Indeed model the tensor
+by polynomials of bidegree $(j,j)$ on the defining module
+and its dual. Multiplication by the invariant pairing injects
+the preceding bidegree. The product of highest vectors gives
+the new type $(j,j)$, absent at earlier heights, and its
+dimension $(j+1)^3$ is the difference of the two dimensions.
+Consequently the \emph{same} measure obeys for every such $j$
+\[
+ \sum_{k=0}^j\|\Pi_{(k,k)}(b')\widehat\alpha(k,k)\|_{\rm HS}^2
+       \ge c (j+1)^4 (1-b/b')/B .
+\]
+This is a constraint on a single ray of the weight lattice,
+even if the input slow ranks were on unrelated rays.
+It still allows the scalar to pay when $j$ is small.
+At $b'=(1+4z^2)a$ the energy loss tends to zero with $z$,
+but the log covering bill grows like
+$((1+z)\log(1/d)+O(\log(2/z)))/z$.
+The joint inequalities would need an upper bound incompatible
+with that bill. Neither the finite covariance estimate nor the
+positive-rate heat limit supplies one at zero escape rate.
+
+\section{A common spectral edge for all local tests}
+Work on $\SU(3)$ with the half-lazy nine-direction law,
+$L=I-T$ and $U=1+\log(1/t)$. Write $N_Y$ for covering number
+by closed balls of radius $e^{-Y}$. Call a probability sparse
+along a sequence if $Y/U\to\infty$ and
+$\log N_Y(\operatorname{supp}\alpha)=o(Y)$.
+
+\begin{theorem}
+Subject in the forward direction to the sparse witness theorem
+of \cite[Section 21]{AuditNew}, failure of the uniform diffusive
+lower bound is equivalent to existence, along $t\downarrow0$,
+of sparse probabilities with
+\[
+             \mu*\alpha=(1-b)\alpha+b\beta,\qquad
+             0<b=o(t^2),
+\]
+where $\beta$ is a probability. Moreover one can require the
+following simultaneous conclusions. Put $n=\lfloor Y/\log^3 Y\rfloor$,
+$\delta=(\log Y)^{-1/2}$, $q=1-b$. For every nonzero $L^2$
+function $f$ supported in at most $\exp(n)$ balls of radius
+$e^{-Y}$, let $h=\alpha*f$, $k=\beta*f$. Then
+\[
+ \|{\bf1}_{[0,(1-2\delta)b]}(L)h\|_2^2
+ \le \frac{4}{\delta b}\exp(-c n\sqrt{\delta b})\|h\|_2^2 .
+\]
+Signed and complex tests are allowed here. For $f\ge0$,
+with $H=h/\|h\|_2$, we also have
+\[
+ \int |x/b-1|\,d\langle H,E_L(x)H\rangle=O(\delta),
+ \qquad
+ 0\le\langle h,k\rangle\le O(\delta)\|h\|_2^2 .
+\]
+For every fixed $s>0$ and $j=\lfloor s/b\rfloor$,
+\[
+ \|T^jh-q^jh\|_2+\|T^jk\|_2
+                  \le C_s\sqrt\delta\,\|h\|_2 .
+\]
+In particular the exit probability becomes negligible in this
+relative norm after any fixed positive fraction of the inverse
+defect time. All estimates use the same pair of measures.
+\end{theorem}
+
+\begin{proof}
+For the initial implication take the nonnegative truncated
+function in Step 4 of the cited proof, before volume rounding.
+Its closed support fits in $\exp(O(S))$ balls at log resolution
+$Y_0/2-O(1)$, with $S=o(Y_0)$ and energy $O(S/N)=o(t^2)$
+in the first case there. Apply Lemma~\ref{supportmeasure}.
+Equivalently, starting with the theorem's graph, take the square
+root of the mixture of squared unit bumps at radius $e^{-Y/2}$
+with Perron-square weights. Matching the components for each
+letter bounds the energy by the graph defect plus $O(e^{-Y})$
+by the squared translation estimate for unit bumps. Halving
+$Y$ preserves sparsity. These arguments use the audit's
+extraction, including its flag estimates, as input.
+
+Conversely smooth on the right by a nonnegative probability
+bump at radius $e^{-Y}$. The resulting density $h$ satisfies
+$Th\ge(1-b)h$ and has support volume $V\le C e^{-8Y+o(Y)}$.
+Subtracting its mean gives quotient at most $b/(1-V)$ by
+Cauchy--Schwarz. The case $b=0$ would give a nonconstant
+invariant by the same argument, impossible by dense generation.
+The positive remainder divided by $b$ has mass one and is
+supported on the letter translates including the hold.
+
+We now optimize. Keep the initial resolution $Y$ and initial
+cover size $M$. Let $a_i$ be the infimum of the admissible
+defects for measures covered by at most
+$\lfloor M\exp(10in)\rfloor$ balls at this resolution,
+$0\le i\le\lceil\log^2 Y\rceil$. All these budgets have log
+size $o(Y)$. Uniformly,
+\[
+ a_i\ge c\min(t^2,1/(YU^\xi)).
+\]
+Indeed the preceding smoothing has gradient norm at most
+$Ce^{5Y}$ by Minkowski and norm at least $V^{-1/2}$.
+Thus heights above $e^{2Y}$ have negligible relative squared
+mass by the Casimir bound, and the scalar does too. Apply the
+finite-height estimate used in Section 19. Since $a_0=o(t^2)$,
+we have $YU^\xi t^2\to\infty$, hence $U=O(\log Y)$ and
+$\log(a_0/a_{\lceil\log^2 Y\rceil})=O(\log Y)$.
+Some consecutive ratio is therefore $1+O(1/\log Y)$.
+Choose a measure at the smaller budget within relative
+$1/\log Y$ of its infimum. Its defect $b$ satisfies
+$a_{i+1}\ge(1-\delta)b$ eventually.
+
+Every polynomial $P(L)h$ of degree at most $n$ fits the next
+budget. Products of two balls fit a doubled ball, covered by
+a bounded number of original balls, and words cost at most
+$19^n$ because the hold pads them. Taking absolute values
+contracts energy, so Lemma~\ref{supportmeasure} gives quotient
+at least $a=(1-\delta)b$ for every nonzero such vector.
+For the spectral measure $\nu$ of $h$ this says
+$\int(a-x)|P(x)|^2\,d\nu\le0$.
+Take the degree $n$ Chebyshev polynomial of the first kind
+evaluated at $(1+a-2x)/(1-a)$. Its modulus is at most one
+on $[a,1]$ and at least $\exp(c n\sqrt{\delta b})/2$
+below $a-\delta b$ by the hyperbolic cosine formula.
+This proves the first bound. Its multiplier is smaller than
+any inverse power of $Y$ by the lower bound on $b$.
+
+For nonnegative tests $(b-L)h=bk$ gives mean energy at most
+$b$. The negative part of $x/b-1$ has normalized integral
+at most $2\delta$ plus the preceding tail, and the positive
+part costs no more. Pairing with $h$ gives the overlap bound.
+Finally both
+$|(1-x)^j-q^j|^2$ and $(1-x)^{2j}|1-x/b|^2$
+are bounded by $C_s|1-x/b|$ on $[0,1]$ for late indices.
+Use the derivative bound $j$ near $b$ and exponential decay
+in $x/b$ above $2b$. Integration proves the claim.
+\end{proof}
+
+\paragraph{Where mixed products enter.}
+Write $A_\tau,B_\tau$ for transforms of the two probabilities
+averaging $\tau(x)$, and $L_\tau=I-\widehat\mu(\tau)$.
+Then $(L_\tau-bI)A_\tau=-bB_\tau$. For a rectangular matrix
+coefficient sum $F$ (for example from consecutive symmetric
+powers), let $D_gF(x)=F(gx)-F(x)$. The full mixed identity is
+\[
+ b\int F^*F\,d\beta=b\int F^*F\,d\alpha+
+ \int\!\left[\E_g(D_gF)^*D_gF
+ -(LF)^*F-F^*LF\right]d\alpha ,
+\]
+by expansion with the same letter in both factors.
+In particular if $LF=bF$, the gradient covariance dominates
+$b\int F^*F\,d\alpha$. The sign leaves room for a large
+gradient on the support. The new restriction concerns an
+entire interval of energies and survives arbitrary signed
+combinations of local probes. It still permits mass in the
+shrinking relative window about $b$. Excluding that window
+for the actual walk remains open.
 \begin{thebibliography}{9}
 \raggedright
 \bibitem{SF} J. Gray, \emph{Spectral Faithfulness under Arithmetic Refinement},
 Sections 1--54, private research manuscript.
 \bibitem{ED} J. Gray, \emph{Escape and Diffusion},
-private research manuscript, Sections 2--3.
+private research manuscript, Sections 2--3 and 10--11.
 \bibitem{AP} J. Gray, \emph{Cubic Arithmetic and Physical Law},
 Section 208, two marked positions, source file
 \texttt{sections/eidetic-return.tex}.
@@ -3421,5 +4050,7 @@ and \texttt{products.md}.
 consuming a mark, source \texttt{stahl-four/core.tex}.
 \bibitem{Code} \emph{Code Lattices and Auxiliary Forms},
 row and column distributions, (37)--(38).
+\bibitem{AuditNew} Independent proof review, \emph{Audit of Spectral Faithfulness},
+Sections 29 and 32--34, source file \texttt{AUDIT-Spectral-Faithfulness.tex}.
 \end{thebibliography}
 \end{document}

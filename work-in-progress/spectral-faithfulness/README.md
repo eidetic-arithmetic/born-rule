@@ -16,4 +16,4 @@ Source Git blob IDs: PDF `6e4dcc00936b2face075e0ec49cf7b079bbc5a4f`; TeX `3d8dc9
 
 ## Further research on arbitrary real spacing
 
-[Persistent Angular Collisions and the Real Spacing Problem](../persistent-collisions/) collects the continuation through §39 together with the extended audit through §34 and its exact cited earlier source. The all-real spacing problem remains open; the reciprocal-mesh manuscripts and original audit above are unchanged.
+[Persistent Angular Collisions and the Real Spacing Problem](../persistent-collisions/) collects the continuation through §44 together with the extended audit through §38 and its exact cited earlier source. The all-real spacing problem remains open; the reciprocal-mesh manuscripts and original audit above are unchanged.

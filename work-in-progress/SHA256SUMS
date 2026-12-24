@@ -144,11 +144,11 @@ b68a4385ba20159462638709705c3014abad2535e94a9100e86db6a3cbbe44d6  ./kibble-zurek
 9c5f0c14134b449c419be892a929ebaec255000f7f17b7efc1c1e489fbd6fb9e  ./kibble-zurek-random-ising/drafts/kibble.tex
 f68ffb020690e182b7db768d68c031b80c87fb8cd1f2f5859f6ade7ee2e474bb  ./kibble-zurek-random-ising/README.md
 45c7bdf12b482e334259986230f659349a36049ffb67a68ce03a6c2ab804f091  ./persistent-collisions/AUDIT-Spectral-Faithfulness-cited-source.tex
-13ad8e0adb3016a08cd6b215d179d1ff512f40c2947b1ab92f894e4794bb8bec  ./persistent-collisions/AUDIT-Spectral-Faithfulness-extended.pdf
-f1a782cebf150c35c14f2cf5c7c89ae741d619733f113b0b463112afb57dc4b6  ./persistent-collisions/AUDIT-Spectral-Faithfulness-extended.tex
-aa22487786a7b7db8b931d3acd67253dc96763c66eb74d3916d0f43b63a7d714  ./persistent-collisions/Persistent-Collisions.pdf
-a5aaf79610f6db2a00ef075ddecfcf49028a198c5ddc6120ddee5359cb82dcc9  ./persistent-collisions/Persistent-Collisions.tex
-090cb67ad7b8dc93eec027fcc99247695b02282da2ba9eeefc5208b9896a40e7  ./persistent-collisions/README.md
+9c3655e69c68fcdb57f0b2fca36fb9149b0c9f8cbd6f50fc958ad4b965bf441d  ./persistent-collisions/AUDIT-Spectral-Faithfulness-extended.pdf
+f2edd66cd6de1702ddf59117286e47313022421b3ffce7c5368824c57c427fe1  ./persistent-collisions/AUDIT-Spectral-Faithfulness-extended.tex
+0fd7aab2b36ebb195cd80403617d7062f7e7880f2f34b98d48185f9549a1f29e  ./persistent-collisions/Persistent-Collisions.pdf
+fc7c34cac063842aa751f63fdf8652a400ba39d61f66631b13ff4015cb175981  ./persistent-collisions/Persistent-Collisions.tex
+b48c1ae200b0b9fed7efefba95e31418e1828b33c189af49b9a33e2238a75bdd  ./persistent-collisions/README.md
 175071f1fec30bd5ded82596aae80c08ff04bc6c2bdc6700b68880d2da7a9bda  ./ppt-entanglement-notes/notes/ppt-angle.md
 0cfca74884ea26581e8dafad5de52d85c77d92a84e139d88e579623ca669453f  ./ppt-entanglement-notes/notes/ppt-angle.py
 fa2028d3c8a3361c07b206f812f6b6b4a4df04a6686b19fdc140c4f40b6759e1  ./ppt-entanglement-notes/notes/ppt-arbitrary.md
@@ -181,7 +181,7 @@ a682d6fd7a0d42def870b6dc12d2287321d48438c31537296d3caa3a4446ff8d  ./quantum-grav
 bd4ada08ccfa098055b32cdeca98b178c6dc4e42dd03c8a218425a5e89417d34  ./quantum-gravity-from-finite-capacity/paper/Quantum-Gravity-from-Finite-Capacity-Local-Arithmetic.tex
 884452d9e927cb1e3e0fd033b456234537f77e56db877329047a2048b55c892b  ./quantum-gravity-from-finite-capacity/paper/README.md
 c938348142acced302412c0b04bbbc9e1c8ee78f48e5bdd0d560c7af3d1f868c  ./quantum-gravity-from-finite-capacity/README.md
-7b84ddd3a91d36eefe2fbe17f928ec4f33630e488b26b6dccef4fcd385c9c7da  ./README.md
+0dbb1f28ddcc914b52940a1c26d640d13f3a0dfee6243999676bc0b818de728f  ./README.md
 d0b7fe7ddb0da9760d69c06ca6901d74adff8f156de26387b5e6dfe562ea76da  ./smaller-ising-results/drafts/check_lines.py
 16402582ee5b8ce000b2dbfd3dec5dc5c4ef64d7f75cb8d7f8d687d0fe5dbf20  ./smaller-ising-results/drafts/critical-gmc.pdf
 39c08912814bf9dfddc550077c19818f8cf6ddbc23129fcc465892d89e1a4da2  ./smaller-ising-results/drafts/critical-gmc.tex
@@ -194,7 +194,7 @@ b6dfa227270da0fa25334caf47a6f0467eff671e857def8d2b0f9ab76493cb29  ./smaller-isin
 bb6e3d208f456f6d6a8c3b2374526f2c1bbc721f53ecfe0e2a827063313f2661  ./smaller-ising-results/README.md
 0a616dc8cce89fa29d0b8d0bb8a9257bb98973c413f6f167586eb1977718cc4f  ./spectral-faithfulness/AUDIT-Spectral-Faithfulness.pdf
 1348d265ec63258cccfaaf2bab064d25fa611624ce07f1f3e73aba53fb1ae45b  ./spectral-faithfulness/AUDIT-Spectral-Faithfulness.tex
-e42dd8359a9643d41f1f13735b966c5be5036bdff6c31a43268454ad0a4721d2  ./spectral-faithfulness/README.md
+bb7aef87680758b0fa8939d808822e1004676669a489cc1a4906a515d77d7a86  ./spectral-faithfulness/README.md
 a0bda2f8c86f6d65a3cab87d9e4b7109f192595042c4775ae20812446866894e  ./spectral-faithfulness/Spectral-Faithfulness.pdf
 8d84fcf773c6cbdc6502fa0e629eb154aece4b812ae5ee3f780b003071e7e3a7  ./spectral-faithfulness/Spectral-Faithfulness.tex
 fea3fcedcb8e567e9c729c1ca53ac619808fcaf58736dd8ba246c557796c6da6  ./spectral-transfer/context/Cubic-Arithmetic-and-Physical-Law-regulator.tex

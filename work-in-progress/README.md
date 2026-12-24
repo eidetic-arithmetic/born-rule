@@ -16,7 +16,7 @@ Jason Gray.
 | [de-sitter-witnesses](de-sitter-witnesses/) | **Draft:** The Arithmetic of de Sitter Witnesses; model bounds and conditional constructions, not an M-theory realization. |
 | [spectral-faithfulness](spectral-faithfulness/) | **Draft:** Spectral Faithfulness under Arithmetic Refinement; all-frequency reciprocal-mesh gap argument for the original SU(3) walk, with uniform arbitrary-spacing question still open. |
 | [spectral-transfer](spectral-transfer/) | **Drafts:** Four spectral-comparison manuscripts, pinned dependency, earlier context and independent reciprocal-mesh audit. |
-| [persistent-collisions](persistent-collisions/) | **Research drafts:** Persistent Angular Collisions and extended Spectral Faithfulness audit; conditional all-real gap reductions and obstructions to methods, not an all-real gap theorem. |
+| [persistent-collisions](persistent-collisions/) | **Research drafts:** Persistent Angular Collisions and extended Spectral Faithfulness audit; conditional all-real gap reductions, common spectral edge, two loop clocks and obstructions to energy charging, not an all-real gap theorem. |
 | [bfss-scattering](bfss-scattering/) | **Research drafts:** fixed finite-size relative matrix scattering, threshold transforms, two-particle amplitudes and the continuum coefficient; size-three production and the separately normalized gravity tree. |
 
 See also the [critical Ising correlation amplitude sequel](https://github.com/eidetic-arithmetic/infinite-randomness-quantum-ising-criticality/tree/main/research-drafts/critical-correlation-amplitudes) in the dedicated Ising repository.
