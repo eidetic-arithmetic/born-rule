@@ -1,0 +1,607 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\,d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\sg}{\sigma}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\artanh}{artanh}
+\setlength{\emergencystretch}{2em}
+\title{The second logarithm\\[4pt]
+\large Sharp stability to all logarithmic orders on the de Sitter two-sphere}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two ways of losing area in de Sitter space have the same sharp
+leading cost at a small uniform distance from equality. On the
+two-sphere the next scale separates them. We determine the minimum
+deficit with an error smaller by a positive power of the distance.
+In particular the reciprocal cost involves a second logarithm and
+a volume-dependent constant. Only the same-sign antipodal peaks
+survive at this precision. Near minimizers have explicit limits
+both away from the poles and inside the peaks. The proof controls a
+nonlinear functional of signed point charges uniformly through
+collisions.
+\end{abstract}
+
+\section{How much do the two peaks cost?}
+
+Write a weakly spacelike graph in three-dimensional de Sitter
+space as
+\[
+ X=(\tan v,\sec v\,x)=(\sinh t,\cosh t\,x),\qquad x\in S^2,
+ \qquad |v|<\pi/2,\quad |\nabla v|\le1 .
+\]
+We require $v$ Lipschitz and write $\av{\cdot}$ for integration
+against spherical probability $\sg$. Fix the signed volume of
+the slice $t=a$ by requiring
+\[
+     \av{W(v)}=W(m),\qquad W(s)=\int_0^s\sec^3 z\dd z,\qquad
+     m=\arctan(\sinh a),\quad R=\cosh a .
+\]
+Let $t_g$ be the proper time in a proper orthochronous Lorentz
+frame $g$. Consider the area deficit, distance to the equality
+orbit, and excess width
+\begin{equation}\label{def}
+ \cD=R^2-\av{\sec^2 v\sqrt{1-|\nabla v|^2}},
+ \qquad d=\inf_g\|t_g-a\|_\infty,\qquad
+ b=\inf_g\|t_g\|_\infty-|a| .
+\end{equation}
+In particular $0\le b\le d$. For $s>0$ small, let $I_a(s)$
+denote \emph{any} of the four minima of $\cD$ under
+$d=s$, $d\ge s$, $b=s$ or $b\ge s$. The leading term is
+$s^2/(2\log(1/s))$ by \cite[Theorem 1.1]{two}.
+
+\begin{theorem}\label{price}
+Define $\alpha$ by the small positive solution of
+\begin{equation}\label{eq}
+           s=R\alpha(U-\tfrac12),\qquad U=\log(4/\alpha).
+\end{equation}
+For some absolute $\xi>0$, at each fixed $a$,
+\begin{equation}\label{cost}
+             I_a(s)=\tfrac12 R^2\alpha^2(U-1)+O_a(\alpha^{2+\xi}).
+\end{equation}
+In particular with $L_s=\log(1/s)$ we have
+\begin{align}
+ \frac{s^2}{2I_a(s)}
+   &=U+\frac{1}{4(U-1)}+O_a(\alpha^\xi)\label{rational}\\
+   &=L_s+\log L_s+\log(4R)+o(1).\label{second}
+\end{align}
+\end{theorem}
+
+Indeed $U=L_s+\log(4R)+\log(U-1/2)$. Formula \eqref{rational}
+specifies all the inverse logarithmic orders without expanding
+the implicit solution. The term $\log(4R)$ is the first to
+distinguish different volumes.
+
+Work in frames with $\av{xv}=0$, which always exist.
+Set $u=v-m$. In the next theorem take $s=d\to0$ and use
+the corresponding $\alpha$ from \eqref{eq}.
+
+\begin{theorem}\label{shape}
+Suppose $\cD-I_a(d)=O_a(\alpha^2)$. After passage to a
+subsequence, for some $p\in S^2$ and $\epsilon\in\{-1,1\}$,
+\[
+ \frac{R^2}{\cD}\big(1-\sqrt{1-|\nabla u|^2}\big)
+               \mathbf1_{\{\epsilon u>0\}}\dd\sg
+       \ \rightharpoonup\ \tfrac12(\delta_p+\delta_{-p}),
+\]
+and the complementary measure tends to zero.
+If $\cD-I_a(d)=o(\alpha^2)$, then
+\begin{equation}\label{far}
+    \frac{\epsilon u(x)}{\alpha}\longrightarrow
+       (x\cdot p)\artanh(x\cdot p)-\tfrac12
+\end{equation}
+strongly in $W^{1,q}(S^2)$ for $1\le q<2$ and in
+$H^1_{\rm loc}(S^2\setminus\{p,-p\})$. There are centers
+$y_\alpha$ tending to $p$ and $-p$, respectively, at each of which
+\begin{equation}\label{near}
+ \frac{\epsilon}{\alpha}\left(
+      u(y_\alpha)-u(\exp_{y_\alpha}(\alpha z))\right)
+         \ \longrightarrow\ \arsinh |z|
+\end{equation}
+locally uniformly and strongly in $H^1_{\rm loc}(\RR^2)$.
+Use any orthonormal tangent coordinates.
+\end{theorem}
+
+The distinction occurs at a scale smaller than the leading
+cost by a full logarithm. A peak and a depression approaching
+one another can attain the leading constant
+\cite[Section 6]{two}. For every such sequence with the
+opposite-sign energy limit the excess divided by $\alpha^2$
+must tend to infinity.
+
+\section{A field with a singularity at each contact}
+
+We record the reductions from \cite[Sections 2--3]{two}.
+For a sequence with $d\ge s$ and
+$\cD=O_a(s^2/L_s)$ one has $d\to0$ by compactness modulo
+boosts and equality, and $d=O_a(s)$ by the leading theorem.
+In the indicated frames, with $\bar u=\av u$, let
+\[
+        h=\min_{c\in\RR^3}\|u-c\cdot x\|_\infty,
+        \qquad \Psi(P)=1-\sqrt{1-|P|^2}\quad(|P|\le1).
+\]
+Then
+\begin{align}
+ d&=Rh+O_a(h^2),& \|u\|_\infty&\le4h,\label{repl}\\
+ |\bar u|&=O_a(\|u\|_2^2),& \|u\|_{H^1}^2&=O_a(\alpha^2 U),\label{small}\\
+ \cD/R^2&=J(u)+O_a(\alpha^3 U^2),&
+       J(u)&=\av{\Psi(\nabla u)-u^2}.\label{J}
+\end{align}
+The last expansion retains all orders in the gradient. By
+separating signed contacts for the best approximation defining
+$h$, followed by Carath\'eodory's theorem, we can take
+\begin{equation}\label{charges}
+ \mu=\sum_{i=1}^k w_i\epsilon_i\delta_{x_i},\quad
+ k\le4,\quad w_i>0,\quad \sum w_i=1,\quad \epsilon_i=\pm1,\quad
+ \int x\dd\mu=0,\quad \int u\dd\mu=h .
+\end{equation}
+Here $\epsilon_i(u(x_i)-c\cdot x_i)=h$ for the minimizing $c$.
+
+Use the reduced Green function of $-\Delta-2$,
+\begin{equation}\label{green}
+ G_y(x)=G(x\cdot y),\qquad
+ G(t)=-t\log(1-t)+(\log2-\tfrac43)t-\tfrac12 .
+\end{equation}
+Direct integration gives $\av{G_y}=\av{xG_y}=0$.
+In spherical probability normalization,
+\begin{equation}\label{operator}
+ (-\Delta-2)G_y=\delta_y-1-3x\cdot y,\qquad
+ (-\Delta-2)H=\mu-\mu(S^2),\qquad H=\int G_y\dd\mu(y).
+\end{equation}
+For the first equality apply $-\frac{d}{dt}(1-t^2)\frac{d}{dt}-2$
+away from the pole and use the flux of $2\log(1/r)$ at
+$r=\dist(x,y)=0$. The second uses balance. For
+$\mu_*=(\delta_p+\delta_{-p})/2$ the field is
+\begin{equation}\label{star}
+              H_*(x)=t\artanh t-\tfrac12,\qquad t=x\cdot p .
+\end{equation}
+
+The convex conjugate of $\Psi$ is
+$f(X)=\sqrt{1+|X|^2}-1$. Define
+\begin{equation}\label{B}
+ B=f'(\alpha\nabla H)=\frac{\alpha\nabla H}
+          {\sqrt{1+\alpha^2|\nabla H|^2}},\qquad
+ \cB_\alpha(\mu)=\alpha^{-2}\av{f(\alpha\nabla H)}-\av{H^2}.
+\end{equation}
+The quadratic gradient energy of a point charge is infinite.
+The quantity in \eqref{B} is finite.
+
+\begin{lemma}\label{dual}
+Uniformly in the contacts, for an absolute $c_0>0$,
+\begin{equation}\label{ineq}
+ \cD/R^2\ \ge\ \alpha d/R-\alpha^2\cB_\alpha(\mu)
+                  +c_0\|\nabla u-B\|_2^2-O_a(\alpha^3 U^2)
+\end{equation}
+under the size assumptions of this section.
+\end{lemma}
+\begin{proof}
+Strong convexity of $\Psi$ gives
+$\Psi(P)\ge P\cdot X-f(X)+|P-f'(X)|^2/2$,
+with equality when $P=f'(X)$. Apply this with $X=\alpha\nabla H$,
+integrate by parts in \eqref{operator}, and complete the square.
+For $w=u-\bar u-\alpha H$ this yields
+\begin{align}
+ J(u)\ \ge\ &\alpha\int u\dd\mu-\alpha\bar u\mu(S^2)-\bar u^2
+             -\alpha^2\cB_\alpha(\mu)\notag\\
+       &+\tfrac12\|\nabla u-B\|_2^2-\|w\|_2^2 .\label{identity}
+\end{align}
+This step works for every balanced $\mu$ as in \eqref{charges}
+even without the contact condition. One can remove small
+discs, using continuity of $u$ to take the flux limits.
+
+Let $r$ be distance to the nearest atom. Since
+$|\nabla H|\le C/r$, we have
+\begin{equation}\label{tail}
+ |B-\alpha\nabla H|\le C\min\{(\alpha/r)^3,\alpha/r\},
+ \qquad \|B-\alpha\nabla H\|_{4/3}\le C\alpha^{3/2}
+\end{equation}
+by polar integration at at most four points. Solve
+$-\Delta z=w$ with mean zero. Orthogonality of $w$ to
+constants and first harmonics gives
+$\|\nabla z\|_2\le\|w\|_2/\sqrt6$. Elliptic regularity and
+Sobolev embedding give $\|\nabla z\|_4\le C\|w\|_2$.
+Pairing $\nabla w$ with $\nabla z$ gives
+\[
+             \|w\|_2\le\|\nabla u-B\|_2/\sqrt6+C\alpha^{3/2}.
+\]
+This absorbs the negative square with room to spare. Now use
+\eqref{repl}--\eqref{charges}.
+\end{proof}
+
+\section{The cost of isolated poles}
+
+Put $L=\log(1/\alpha)$. Two evaluations fix all constants.
+
+\begin{lemma}\label{pole}
+For an absolute $C_0$,
+\begin{align}
+    S(\alpha)&=\alpha^{-2}\av{f(\alpha\nabla G_p)}
+                      =L+C_0+O(\alpha^{1/2}),\label{self}\\
+    \cB_\alpha(\mu_*)&=\tfrac12\log(4/\alpha)+O(\alpha^{1/2}).
+                       \label{pair}
+\end{align}
+\end{lemma}
+\begin{proof}
+Write $K$ for $G_p$ or $H_*$. Near each of its poles,
+\[
+ K=A\log(1/r)+C_A+O(r^2|\log r|),\quad
+ K'=-A/r+O(r|\log r|),
+\]
+where $A=2$ in the first case and $A=1$, $C_1=\log2-1/2$ in
+the second. In a cap of radius $\rho=\sqrt\alpha$ use $-A/r$
+and the radial element $r\dd r/2$ in the first term of \eqref{B}.
+The total error is $O(\rho^2(1+|\log\rho|))$ by
+$|f'(X)|\le |X|$ and $0\le f(X)\le |X|^2/2$. The cap contributes
+\[
+ \frac{1}{2\alpha^2}\int_0^\rho
+            \left(\sqrt{r^2+\alpha^2 A^2}-r\right)\dd r
+  =\frac{A^2}{4}\left(\log\frac{2\rho}{A\alpha}+\frac12\right)
+       +O(\alpha^2/\rho^2).
+\]
+On the complement the quadratic approximation to the
+integrand costs $O(\alpha^2/\rho^2)$ by integrating its fourth
+order error. Integrate $|\nabla K|^2/2-K^2$ there by parts.
+The smooth terms in \eqref{operator} are orthogonal to $K$ on
+the whole sphere. The omitted integrals of $K^2$ and $|K|$
+on caps are $O(\rho^2(1+|\log\rho|^2))$. The boundary term per
+pole is
+\[
+           \frac{A}{4}\big(A\log(1/\rho)+C_A\big)
+                        +O(\rho^2(1+|\log\rho|^2)).
+\]
+Adding gives \eqref{self} on restoring $\av{G_p^2}$. With two
+poles the result is
+$\frac12(\log(2/\alpha)+\tfrac12+C_1)$ up to the same error,
+as required.
+\end{proof}
+
+\section{Optimization through collisions}
+
+\begin{proposition}\label{max}
+Over all balanced signed lists in \eqref{charges}, without
+the last condition $\int u\dd\mu=h$, uniformly
+\begin{equation}\label{upper}
+                  \cB_\alpha(\mu)\le U/2+O(\alpha^\xi)
+\end{equation}
+for some absolute $\xi>0$. If
+$\cB_\alpha(\mu)\ge L/2-O(1)$ then after passage to a
+subsequence and an overall change of sign the limiting list
+consists of two positive half masses at antipodes, after
+combining coincident entries and discarding zero masses.
+If $\cB_\alpha(\mu)\ge U/2-o(1)$, any two atoms of positive
+limiting weights with the same limiting position are at
+distance $o(\alpha)$.
+\end{proposition}
+
+We first give the estimates needed to separate the interactions.
+For vectors $X,Y$,
+\begin{equation}\label{cross}
+ \big|f(X+Y)-f(X)-f(Y)\big|\le |X|\,|Y|,\qquad
+ f(X+Y)-f(X)-f(Y)\le(X\cdot Y)_+ .
+\end{equation}
+For the first, integrate the mixed derivative using
+$0\le f''\le 1$ as a quadratic form. For the second, use
+subadditivity of $t\mapsto\sqrt{1+t}-1$ on the nonnegative
+axis and its derivative bound $1/2$.
+
+For two poles $x,y$ at distance $l>0$ we have
+\begin{align}
+ \av{|\nabla G_x|\,|\nabla G_y|}
+           &\le C(1+\log_+(1/l)),\label{unsigned}\\
+ \av{(-\nabla G_x\cdot\nabla G_y)_+}&\le C .\label{signed}
+\end{align}
+The second also holds for $l=0$. Indeed when $l$ is small,
+inside the union of the $2l$-balls the integral of the
+product is bounded by scaling, using the inverse distance
+bound at each pole. Outside these balls the distances are
+comparable, giving the logarithm. For \eqref{signed}, where
+both distances are small and exceed $2l$, the dot product
+is nonnegative. The two scalar derivatives of $G$ in
+\eqref{green} are positive there, and the tangential
+projections of $x,y$ at $z$ have dot product
+$x\cdot y-(x\cdot z)(y\cdot z)\ge0$. The other regions have
+bounded integral. In particular the positive part of the
+interaction of opposite signs has a uniform $L^1$ bound.
+
+\begin{proof}[Proof of Proposition~\ref{max}]
+Choose a small absolute $\gamma>0$ and put $\eta=\alpha^\gamma$.
+Join atoms of the same sign at distances at most $\eta$.
+The connected components have diameters at most $3\eta$.
+Order them by decreasing total weights $m_j$, write $H_j$
+for their contributions to $H$, and set $\beta=1-m_1-m_2$.
+Project balance on the signed direction of a point of
+component $j$. This gives
+$m_j\cos(3\eta)\le1-m_j$, hence $m_j\le1/2+C\eta^2$.
+There are at least two components and
+\begin{equation}\label{sum}
+       \sum m_j^2\le m_1^2+(1-m_1)m_2
+                      \le (1-\beta)/2+C\eta^2 .
+\end{equation}
+Indeed the middle expression, with $m_2=1-\beta-m_1$, is
+convex in $m_1$ on $[(1-\beta)/2,1/2+C\eta^2]$ and has
+value $(1-\beta)/2$ at $(1-\beta)/2$ and $1/2$.
+
+\paragraph{Two large components.}
+Jensen's inequality within a component gives
+\begin{equation}\label{jensen}
+  \alpha^{-2}\av{f(\alpha\nabla H_j)}
+       =m_j^2 S(\alpha m_j)-D_j,\qquad D_j\ge0 .
+\end{equation}
+The total of the first terms on the right is
+$L\sum m_j^2+O(1)$ by \eqref{self}.
+Combine components of each sign first using \eqref{unsigned}
+and \eqref{cross}. Each pair of the same sign adds at most
+$C m_i m_j(1+\gamma L)$. Combine the totals of the two
+signs last. By \eqref{cross} and \eqref{signed} the positive
+part of this last interaction divided by $\alpha^2$ has
+integral $O(1)$. If $\beta\ge1/10$, \eqref{sum} therefore
+gives a gap of order $L$ below $L/2$ for $\gamma$ sufficiently
+small. Here we used only $-\av{H^2}\le0$.
+
+If $\beta<1/10$ the two large components have signed
+directions separated by a fixed angle by balance. More
+precisely, for representatives $p_j$ and signs $\epsilon_j$,
+\begin{equation}\label{balance}
+        |m_1\epsilon_1p_1+m_2\epsilon_2p_2|\le\beta+3\eta,
+        \quad |m_i-1/2|\le\beta+C\eta^2\quad(i=1,2).
+\end{equation}
+If their signs agree, their interaction now costs at most
+$O(1)$. Same-sign interactions involving smaller components
+cost at most $C\beta(1+\gamma L)$ in total.
+Decreasing $\gamma$ once and for all, we obtain
+\[
+     \cB_\alpha(\mu)\le L/2-\beta L/4+C-\sum_j D_j .
+\]
+We can restrict the remainder of the proof to sequences with
+$\cB_\alpha(\mu)\ge L/2-O(1)$. Thus $\beta=O(1/L)$.
+
+\paragraph{The signs agree.}
+If the signs of the two large components were opposite along
+a subsequence, their positions would tend to the same point
+$p$ after extraction by \eqref{balance}. Pass to limits of
+all the finitely many positions. Write $P,N$ for the
+contributions to $\nabla H$ from the positive and negative
+charges, including their signs. Off the limiting positions,
+\[
+  \alpha^{-2}\big(f(\alpha(P+N))-f(\alpha P)-f(\alpha N)\big)
+                      \longrightarrow -|\nabla G_p|^2/4 .
+\]
+The negative part has divergent integral by Fatou's lemma.
+The positive part has bounded integral by \eqref{signed}.
+Retaining this loss in the previous bound contradicts
+$\cB_\alpha(\mu)\ge L/2-O(1)$. Thus eventually the two
+large signs agree. Their positions are within $O(\beta+\eta)$
+of being antipodal.
+
+\paragraph{A power error.}
+The interaction between the two large components, divided by
+$\alpha^2$ and integrated, equals
+\begin{equation}\label{approx}
+                  \av{\nabla H_1\cdot\nabla H_2}+O(\alpha^{1/4}).
+\end{equation}
+Indeed in the $\alpha^{1/4}$-balls about their atoms, one of
+the fields stays bounded and the product has integral
+$O(\alpha^{1/4})$, so use \eqref{cross}. Outside the balls
+use the quadratic approximation with pointwise error
+$O(\alpha^2(\alpha^{-1/4})^4)$. The same estimate applies
+to the two individual atoms of $\mu_*$.
+
+By \eqref{operator},
+\[
+ \av{\nabla H_1\cdot\nabla H_2-2H_1H_2}
+        =\sum_{i\in 1,\ k\in 2} w_iw_k G(x_i\cdot x_k)
+        =\tfrac14 G(-1)+O(\beta+\eta),
+\]
+where membership refers to the two components. The poles
+are separated, so the integrations by parts follow by
+excision. Also
+\[
+ \av{H_j^2}=m_j^2\av{G_p^2}+O(\eta^{1/2}),\quad j=1,2 .
+\]
+To see this, $\|G_x-G_y\|_{4/3}\le C\dist(x,y)$ by rotation
+along a shortest arc, using $\nabla G_p\in L^{4/3}$.
+Interpolate with the uniform $L^4$ bound. Contributions of
+smaller components to $\av{H^2}$ are $O(\beta)$ by
+Cauchy--Schwarz.
+
+Combine the two large components first. The same-sign
+interactions with smaller ones are still bounded by
+$C\beta(1+\gamma L)$ and opposite-sign interactions from
+above by $C\beta$. Compare \eqref{jensen}, \eqref{self} and
+\eqref{approx} with the same expressions for $\mu_*$.
+The function $x^2\log(1/x)$ extends to a Lipschitz function
+on $[0,1]$. Thus \eqref{sum} and \eqref{balance} give
+\begin{equation}\label{defect}
+ \cB_\alpha(\mu)\le\cB_\alpha(\mu_*)-\beta L/4-\sum_j D_j
+       +O(\eta^2 L+\eta^{1/2}+\alpha^{1/4})
+\end{equation}
+for small $\alpha$, choosing $\gamma$ sufficiently small as
+above. Equation \eqref{pair} proves \eqref{upper}. The
+restriction to sequences within a bounded amount of $L/2$
+is sufficient for uniformity, since a sequence violating
+\eqref{upper} would satisfy that restriction.
+
+\paragraph{Separation inside a large component.}
+For $\cB_\alpha(\mu)\ge U/2-o(1)$ we have $D_j=o(1)$.
+Suppose that two entries of a large component have positive
+limiting weights and separation not $o(\alpha)$. Center
+normal coordinates of scale $\alpha$ on the first. After
+passing to a subsequence the second has a nonzero finite
+limiting coordinate $z_0$ or escapes to infinity. In an
+annulus $1<|z|<2$ away from $z_0$ the two arguments
+$\alpha m_j\nabla G_{x_i}$ and $\alpha m_j\nabla G_{x_k}$
+in Jensen's inequality tend, in orthonormal coordinates,
+to $-z/|z|^2$ and $-(z-z_0)/|z-z_0|^2$, respectively,
+with the latter replaced by zero in the escape case. Their
+common sign has been suppressed. The limits differ on a
+disc of fixed positive area. First combine just these two
+entries in Jensen's inequality. Strict convexity of $f$
+gives a positive limiting lower bound for $D_j$, since the
+area scaling cancels $\alpha^{-2}$. This contradiction proves
+the last assertion.
+\end{proof}
+
+\section{Matching the field and recovering the graph}
+
+\begin{proof}[Proof of Theorem~\ref{price}]
+All four minima are $O_a(s^2/L_s)$ by the leading theorem,
+and $d\ge s$ in all four problems. Apply Lemma~\ref{dual}
+and Proposition~\ref{max} to their minimizers, using
+\eqref{eq}. This proves
+\[
+       \cD/R^2\ge\alpha s/R-\alpha^2 U/2-O_a(\alpha^{2+\xi})
+               =\alpha^2(U-1)/2-O_a(\alpha^{2+\xi})
+\]
+after reducing $\xi$ if needed.
+
+For the upper bound suppose $a\ge0$, by time reversal. Use
+$\mu_*$ in \eqref{B}. In this case $B_*$ is exactly the
+gradient of a radial function $u_\alpha$ of mean zero, even
+under the antipodal map. Integrate its meridional derivative
+and reflect at the equator. It is $1$-Lipschitz and strictly
+decreases from pole to equator. By \eqref{tail} and the
+Sobolev--Poincar\'e inequality,
+\begin{equation}\label{l2}
+         \|u_\alpha-\alpha H_*\|_2=O(\alpha^{3/2}).
+\end{equation}
+We claim
+\begin{equation}\label{height}
+     u_\alpha(p)=\alpha(U-\tfrac12)+O(\alpha^{3/2}) .
+\end{equation}
+For $\rho=\sqrt\alpha$ we have
+$u_\alpha(\rho)=\alpha H_*(\rho)+O(\alpha^{3/2})$ in radial
+notation. Indeed the difference has oscillation
+$O(\alpha^3/\rho^2)$ between this radius and the equator by
+\eqref{tail}, and we can use \eqref{l2} on a fixed equatorial
+band. Inside the cap,
+\[
+ u_\alpha(p)-u_\alpha(\rho)
+       =\alpha\arsinh(\rho/\alpha)+O(\alpha\rho^2|\log\rho|).
+\]
+Here $f'$ is $1$-Lipschitz and $H_*'=-1/r+O(r|\log r|)$.
+Use $C_1=\log2-1/2$ from Lemma~\ref{pole} to get
+\eqref{height}. The minimum at the equator is $O(\alpha)$.
+
+Add a constant $O_a(\alpha^2)$ to $m+u_\alpha$ to correct the
+volume by \eqref{l2} and Taylor expansion. The largest proper
+time is attained at antipodes and dominates the absolute
+minimum for small $\alpha$. No boost reduces that largest
+absolute value since one of the two vertical coordinates
+$\sinh t$ can only increase \cite[Section 2]{two}. Thus
+\begin{equation}\label{distnew}
+           d=b=R\alpha(U-\tfrac12)+O_a(\alpha^{3/2}).
+\end{equation}
+By radial integration, or the inverse distance bound on the
+field, $\|\nabla u_\alpha\|_2^2=O(\alpha^2 U)$.
+Apply the exact equality in \eqref{identity} at $u_\alpha$,
+then \eqref{height}, \eqref{l2} and \eqref{pair}. The volume
+correction changes $J$ by $O_a(\alpha^4)$. Expanding the area
+as in \eqref{J} gives
+\[
+          \cD/R^2=\alpha^2(U-1)/2+O_a(\alpha^{5/2}).
+\]
+The graphs and their distances depend continuously on the
+parameter. To realize the exact prescribed $s$, bracket
+the parameter in \eqref{eq} by $\alpha(1\pm\sqrt\alpha)$.
+The leading variation in \eqref{distnew} dominates the error.
+Throughout that bracket the leading loss varies by
+$O(\alpha^{5/2} U)$, admissible for a smaller $\xi$.
+This proves all four upper bounds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{shape}]
+Use the contact list in \eqref{charges} for $s=d$. By
+\eqref{ineq} and \eqref{cost}, $\cB_\alpha(\mu)\ge L/2-O(1)$.
+The limiting list from Proposition~\ref{max} is the one
+used in the concentration proof of \cite[Section 5]{two}.
+The first conclusion follows since that proof assigns half
+the cost to each limiting signed point.
+
+Now assume an $o(\alpha^2)$ excess. Equations
+\eqref{ineq}, \eqref{upper} and \eqref{cost} give
+\begin{equation}\label{grad}
+       \|\nabla u-B\|_2=o(\alpha),\qquad
+             \cB_\alpha(\mu)\ge U/2-o(1).
+\end{equation}
+For $1\le q<2$ the difference $B/\alpha-\nabla H$ tends to
+zero in $L^q$, by the pointwise bound in \eqref{tail} and
+integration at the finitely many poles. The translates of
+$G_p$ are continuous in $W^{1,q}$, so
+$\epsilon H\to H_*$ there. Poincar\'e's inequality and
+\eqref{small} now give the global assertion of \eqref{far}.
+
+To obtain the stronger convergence off the poles, discard
+all components except the two largest. By \eqref{defect}
+their discarded weight is $\beta=o(1/L)$. The resulting
+change to $B$ is pointwise bounded by
+$\min(2,C\alpha\beta/r)$, using distance to the closest
+discarded atom. Hence the squared $L^2$ change is at most
+$C\alpha^2\beta^2(1+\log(1/(\alpha\beta)))=o(\alpha^2)$,
+with value zero when $\beta=0$. Away from the two limiting
+poles the remaining fields divided by $\alpha$ converge
+locally uniformly to $\epsilon\nabla H_*$ after applying
+$f'$ as in \eqref{B}. Together with \eqref{grad} and the
+$L^2$ convergence from the global statement by Sobolev
+embedding, this proves \eqref{far}.
+
+Finally choose an atom of positive limiting weight as center
+$y_\alpha$ in each large component. At scale $\alpha$ the
+other positive limiting weights in that component are at
+distance $o(1)$ from the center by Proposition~\ref{max}.
+The rescaled fields $\epsilon\alpha\nabla H$ tend almost
+everywhere, after extraction, to $-z/|z|^2$. Indeed the other
+large component is far away, and atoms of vanishing weights
+can be ignored off their finitely many limiting rescaled
+positions. Thus $\epsilon B$ converges strongly in
+$L^2_{\rm loc}$ by bounded convergence to
+$-z/(|z|\sqrt{1+|z|^2})$. Equation \eqref{grad} keeps this
+conclusion for $\epsilon\nabla u$ after rescaling, since the
+area element has factor $\alpha^2$. The rescaled differences
+in \eqref{near} are locally equi-Lipschitz, vanish at zero
+and have limiting gradient $\nabla\arsinh|z|$. This proves
+both forms of convergence.
+\end{proof}
+
+\paragraph{Numerical check.}
+The companion \texttt{green\_check.py} integrates the graph
+used in the upper bound with the exact volume correction.
+Here are the last three columns of interest at
+$\alpha=10^{-100}$, rounded to five decimal places.
+The last two columns still differ at this scale.
+\[
+\begin{array}{c r r r}
+\toprule
+ a & 2\cB_\alpha(\mu_*)-\log(1/\alpha)
+   & d^2/(2\cD)-L_d-\log L_d &\log(4R)\\
+\midrule
+ 0   &1.38629&1.41514&1.38629\\
+ 1/2 &1.38629&1.53579&1.50641\\
+ 1   &1.38629&1.85085&1.82008\\
+\bottomrule
+\end{array}
+\]
+The implicit formula \eqref{rational} removes this slow
+drift. Whether every sufficiently small \emph{exact} minimizer
+is rotationally symmetric about an antipodal pair is a
+separate question.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{two} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/a8c3b526e/research/warped-cylinders/two-points.pdf}{Two points determine the sharp cost of a uniform error},
+24 December 2026.
+\end{thebibliography}
+\end{document}

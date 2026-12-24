@@ -19,7 +19,7 @@ Jason Gray.
 | [persistent-collisions](persistent-collisions/) | **Research drafts:** Persistent Angular Collisions and extended Spectral Faithfulness audit; conditional all-real gap reductions, common spectral edge, two loop clocks and obstructions to energy charging, not an all-real gap theorem. |
 | [bfss-scattering](bfss-scattering/) | **Research drafts:** fixed finite-size relative matrix scattering, threshold transforms, two-particle amplitudes and the continuum coefficient; size-three production and the separately normalized gravity tree. |
 | [record-precision](record-precision/) | **Research draft:** two-date timing detection, exact adaptive scalar-query count, calibration bounds and fixed-duration recovery precision in the limiting weak-record model. |
-| [warped-cylinders](warped-cylinders/) | **Research drafts:** A circle at every area, Two caps at the same volume, and A quarter turn at a vertical wall; exact local-to-global criteria, centered balls on increasing models, single-peak graph comparison and counterexamples for arbitrary sets. Standalone geometry, not a physical existence theorem. |
+| [warped-cylinders](warped-cylinders/) | **Research drafts:** Exact local-to-global isoperimetric criteria for all radial graphs and weakly spacelike graphs; centered balls on increasing models, restrictions for general sets, sharp de Sitter strip-width and uniform-distance stability including the second logarithm. Standalone geometry, not a physical existence theorem. |
 
 See also the [critical Ising correlation amplitude sequel](https://github.com/eidetic-arithmetic/infinite-randomness-quantum-ising-criticality/tree/main/research-drafts/critical-correlation-amplitudes) in the dedicated Ising repository.
 

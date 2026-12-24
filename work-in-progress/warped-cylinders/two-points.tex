@@ -1,0 +1,702 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs,tikz}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\dd}{\,d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\sg}{\sigma}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\artanh}{artanh}
+\definecolor{sea}{RGB}{0,99,100}
+\definecolor{ink}{RGB}{35,52,90}
+\definecolor{rust}{RGB}{180,70,26}
+\setlength{\emergencystretch}{2em}
+\title{Two points determine the sharp cost of a uniform error\\[4pt]
+\large Quantitative isoperimetry for weakly spacelike graphs in de Sitter space}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much area must a graph of prescribed volume lose to be a
+uniform distance $d$ from every equality surface? In hypersurface
+dimension $n\ge3$ the exact leading cost in de Sitter space is
+$C_n d^n$. In dimension two it is $d^2/(2\log(1/d))$. We use
+proper time and normalize by the area of the unit sphere. The
+leading constants are independent of the prescribed volume.
+They equal twice the cost of a single point. Two equal peaks
+at antipodes work, as does a peak and a depression converging
+to the same point. We prove these are the only limiting
+configurations of the energy at the leading constant. We also
+determine the sharp local $H^1$ bound, the greatest possible
+width about an equator, and the corresponding single-point
+asymptotic at a strictly stable slice.
+\end{abstract}
+
+\section{Three distances from equality}\label{intro}
+
+Write the de Sitter hyperboloid as
+\[
+ X=(\tan v,\sec v\,x)=(\sinh t,\cosh t\,x),
+ \qquad x\in S^n,\quad |v|<\pi/2,\quad
+ t=\tau(v)=\arsinh(\tan v).
+\]
+The metric is $\sec^2v\,(g_{S^n}-dv^2)$. Our graphs have
+$v:S^n\to(-\pi/2,\pi/2)$ of Lipschitz constant at most one.
+We take $n\ge2$ and use spherical probability $\sg$.
+Write $\omega_k$ for the ordinary area of the unit $k$-sphere.
+Set
+\begin{equation}\label{data}
+ W(s)=\int_0^s\sec^{n+1}z\dd z,\quad
+ W(m)=\int W(v)\dd\sg,\quad a=\tau(m),\quad R=\cosh a.
+\end{equation}
+Fix this signed volume. The area deficit is
+\begin{equation}\label{def}
+ \cD=R^n-\int\sec^n v\sqrt{1-|\nabla v|^2}\dd\sg .
+\end{equation}
+It is nonnegative. Equality means the graph is the slice $t=a$
+in some Lorentz frame. For the smooth comparison see Lambert and
+Scheuer \cite[Theorem 1.1]{LS}. We use the comparison including
+weak equality in \cite[Theorem 1.1]{graph}.
+
+In each proper orthochronous frame $g$ let $t_g$ denote the new
+graph in proper time. Consider
+\begin{equation}\label{dist}
+ d=\inf_g\|t_g-a\|_\infty,\qquad
+ e=\inf_g\|t_g-a\|_{H^1},\qquad
+ b=\inf_g\|t_g\|_\infty-|a|.
+\end{equation}
+Here $\|f\|_{H^1}^2=\int(f^2+|\nabla f|^2)\dd\sg$.
+The last quantity is the excess half-width of the thinnest strip
+about a totally geodesic sphere. Always $0\le b\le d$ and they
+agree at volume zero.
+
+\begin{theorem}\label{main}
+Fix $a\in\RR$. For either $z=d$ or $z=b$, as $s\downarrow0$,
+\begin{equation}\label{mainlimit}
+      \inf_{z=s}\cD\ \sim\ \inf_{z\ge s}\cD\ \sim\
+      C_n\,\Phi_n(s),
+\end{equation}
+where
+\begin{align}
+ \Phi_2(s)&=\frac{s^2}{\log(1/s)},& C_2&=\frac12,\label{two}\\
+ \Phi_n(s)&=s^n,&
+ C_n&=\frac{2\omega_{n-1}}{n\omega_n I_n^{n-1}},
+ & I_n&=\int_0^\infty\frac{\dd x}{\sqrt{1+x^{2n-2}}}
+                                      \quad(n>2).\label{higher}
+\end{align}
+Both infima are attained for small $s>0$. For $e$
+we have the global comparison and sharp lower asymptotic
+\begin{equation}\label{norm}
+ \cD\asymp_{a,n}e^2,\qquad
+ \liminf_{0<e\to0}\frac{\cD}{e^2}
+          =\frac{R^{n-2}}{2}\frac{n+2}{2n+3}.
+\end{equation}
+\end{theorem}
+
+The uniform error can concentrate. The optimizing sequence for
+\eqref{norm} uses a smooth second harmonic.
+In dimension one there is a full fixed-volume diagram for $b$
+and the leading term is $s^2/(2\cosh a)$ in the present
+normalization \cite[Theorems 1.1 and 1.2]{strip}.
+
+\begin{theorem}\label{range}
+Let $T=b+|a|$ and $D=\arctan(\sinh T)$. At the fixed volume the
+possible $D$ are exactly
+\[
+              |m|\le D\le D_{\max} .
+\]
+The right endpoint is the unique solution of
+\begin{equation}\label{max}
+ \frac{2\omega_{n-1}}{\omega_n}
+     \int_0^{\pi/2} W(D_{\max}-\theta)\sin^{n-1}\theta\dd\theta
+                                      = |W(m)|.
+\end{equation}
+At that endpoint the only graphs in a minimizing frame are,
+up to time reversal as allowed by the volume,
+$v(x)=D_{\max}-\operatorname{dist}(x,\{p,-p\})$ with $p\in S^n$.
+They have zero area.
+\end{theorem}
+
+We state the concentration result using frames with
+$\int x v(x)\dd\sg=0$, whose existence we prove below.
+Write $u=v-m$ and $\Psi(q)=1-\sqrt{1-|q|^2}$ for $|q|\le1$.
+
+\begin{theorem}\label{rigid}
+Suppose $d\to0$ through positive values with
+$\cD/(C_n\Phi_n(d))\to1$. In the indicated frames,
+after passing to a subsequence, the measures
+\begin{equation}\label{signedmass}
+   \frac{R^n}{\cD}\,\Psi(\nabla u)\,\mathbf1_{\{\pm u>0\}}\dd\sg
+\end{equation}
+have the following possible limits.
+\begin{enumerate}
+\item Both halves are of the same sign, at antipodal points
+$p,-p$. That sign's measure tends to $(\delta_p+\delta_{-p})/2$
+and the other tends to zero.
+\item The signs are opposite, at one limiting point $p$.
+Each measure tends to $\delta_p/2$.
+\end{enumerate}
+Both behaviors occur. For $n>2$, at the two centers provided by
+the proof, in normal coordinates of scale $\ep=d/R$ and after
+division of $u$ by $\ep$, the local limit with the corresponding
+sign is
+\begin{equation}\label{limitshape}
+           U(y)=\int_{|y|}^\infty
+                       \frac{\dd r}{\sqrt{1+(I_n r)^{2n-2}}}.
+\end{equation}
+Convergence is locally uniform and strong in $H^1_{\rm loc}$.
+In case 2 the distance between the centers divided by $\ep$
+tends to infinity.
+\end{theorem}
+
+The profile \eqref{limitshape} is the single point charge from
+electrostatic Born--Infeld theory, normalized to height one.
+See Bonheure, Colasuonno and F\"oldes \cite[proof of Proposition 3.10,
+(3.20)--(3.21)]{BCF}. The issue here is how many such charges
+the choice of frame forces, and whether they can merge. For
+related stability problems see Fuglede \cite{F} for nearly
+spherical and convex Euclidean domains and Lange and Peteranderl
+\cite{LP} for hypersurfaces in conical Minkowski spacetimes.
+
+\section{Contacts and compactness modulo boosts}\label{compact}
+A boost with rapidity $\chi\ge0$ along $p\in S^n$ has new time
+coordinate at a point of the graph
+\begin{equation}\label{boost}
+       \sinh t_g=\cosh\chi\tan v+\sinh\chi\sec v\, p\cdot x .
+\end{equation}
+Together with rotations these suffice. The graph is achronal
+by its Lipschitz bound, hence projects injectively to the new
+sphere, and onto it by invariance of domain and compactness.
+It is again $1$-Lipschitz in optical height by the conformal
+cylinder description of timelike separation. The angular
+reparametrization is bi-Lipschitz by applying the smooth frame
+change and its inverse on the compact graphs. This gives area
+invariance also for null pieces. The signed volume between
+two graphs is invariant by time orientation and the volume
+formula. A moved equator has zero signed volume by antipodal
+cancellation since its equation is $\sin v=-\tanh\chi\,p\cdot x$.
+Thus the volume in \eqref{data} is invariant.
+
+At $x=p$ the right side of \eqref{boost} tends uniformly to
+infinity for graphs in a common compact band. Therefore the
+infima for $b,d$ are attained and continuous in the uniform
+topology on such a band. At a minimizing frame for $b$, let
+$D=\max|v|$. If $D>0$, the signed contacts satisfy
+\begin{equation}\label{signed}
+          0\in\operatorname{conv}
+          \{\operatorname{sign}(v(x))x: |v(x)|=D\}.
+\end{equation}
+Otherwise a separating direction decreases the maximum for
+a small boost, by compactness and the first variation of
+\eqref{boost}. Conversely \eqref{signed} forces at least one
+contact to have new absolute time coordinate at least
+$\cosh\chi\tan D$ in every direction.
+
+\subsection{The widest possible strip}\label{width}
+The left side of \eqref{max} is strictly increasing and tends
+to infinity as $D_{\max}\uparrow\pi/2$ since
+$W(\pi/2-z)\sim z^{-n}/n$. At $D_{\max}=\pi/4$ it is negative
+by pairing $\theta$ and $\pi/2-\theta$ using the increasing
+weight. Thus the root exists and is strictly above $\pi/4$.
+It is also strictly above $|m|$.
+
+To prove the bound it suffices to consider $D>\pi/4$. Then any
+two contacts of opposite sign have spherical distance at least
+$2D>\pi/2$. Their signed directions have positive inner product.
+Thus no representation of zero in \eqref{signed} can have
+both signs with positive weights. The sums of the positive and
+negative groups of signed vectors would have positive inner
+product and sum to zero. Reversing time if needed, take finitely
+many distinct contacts $p_i$ at height $D$ with zero in their
+convex hull.
+
+Every point is at distance $\rho\le\pi/2$ from its nearest
+$p_i$. The spherical Voronoi region about $p_i$ cuts each
+geodesic ray from $p_i$ at a length at most $\pi/2$. Indeed
+the conditions $(p_i-p_j)\cdot x\ge0$ each cut an initial
+interval there. The polar density is proportional to
+$\sin^{n-1}\theta$. On each ray the average of the strictly
+decreasing function $W(D-\theta)$ up to its cut is at least
+the average up to $\pi/2$. As $v\ge D-\rho$, integration over
+the regions gives
+\[
+  |W(m)|\ge\int W(v)\dd\sg\ge
+      \frac{2\omega_{n-1}}{\omega_n}
+      \int_0^{\pi/2}W(D-\theta)\sin^{n-1}\theta\dd\theta .
+\]
+Equality at the right endpoint requires every region to be
+a hemisphere up to measure zero. Since each contains a
+neighborhood of its center, there are exactly two and the
+centers are antipodal. Continuity then forces $v=D-\rho$.
+
+For attainability take $m\ge0$ and fix two antipodes, using
+$\rho$ for their distance function. Interpolate between $D$
+and $\max(-D,D-\rho)$ at each $m\le D\le D_{\max}$. The latter
+has volume at most $W(m)$ by \eqref{max} for $D\ge\pi/4$.
+For smaller $D$ its volume is nonpositive by pairing $\theta$
+and $\pi/2-\theta$ as above. The sum of the two heights is
+nonpositive and the lesser has the greater weight. The two
+contacts persist, giving the required width. This proves
+Theorem~\ref{range}.
+
+\subsection{Eliminating the first harmonics}\label{gauge}
+By the width bound all graphs of the fixed volume have a
+representative in a common compact band. They form a compact
+family there after closing under uniform limits. The area
+is upper semicontinuous by concavity of the gradient factor
+and weak star convergence of the gradients, as in
+\cite[Section 3]{graph}. This proves the attainment assertions
+in Theorem~\ref{main} whenever the indicated classes are
+nonempty.
+
+We can also take representatives with
+\begin{equation}\label{first}
+                         \int x v(x)\dd\sg=0 .
+\end{equation}
+Indeed starting in a common compact band, let $v_g$ be the
+new optical height. Using \eqref{boost} for the inverse gives
+\[
+       |\sin v_g(x)-\tanh\chi\,p\cdot x|\le C/\cosh\chi .
+\]
+Thus as $\chi\to\infty$, $v_g$ tends uniformly to
+$\arcsin(p\cdot x)$, with the estimate uniform in $p$ and
+the starting graph. The vector $\int x v_g\dd\sg$ depends
+continuously on $\chi p$, by continuity of the graphs and
+their angular reparametrizations. On a large parameter sphere
+it points strictly outward. It must vanish inside by the
+no-retraction theorem. The estimate also shows that \emph{all}
+representatives satisfying \eqref{first} stay in a common
+compact band. In the orbit of a constant graph the only such
+graph is constant. In fact in any nontrivial boost of a
+constant, the optical height is strictly monotone in the
+axial coordinate by \eqref{boost} for the inverse.
+
+Consequently if $\cD\to0$, in every frame satisfying
+\eqref{first} we have $u=v-m\to0$ uniformly. Otherwise
+compactness and upper semicontinuity would give a nonconstant
+equality graph satisfying \eqref{first}. The same uniform
+conclusion holds as $d\to0$, by continuity of $d$ and
+attainment of zero distance.
+
+\section{What is left after centering?}\label{quadratic}
+In any frame in which $\|u\|_\infty$ is small, put
+$\langle f\rangle=\int f\dd\sg$. Expansion of the volume
+constraint and subtraction of $n\sin m$ times the change of
+volume from the change of slice area give
+\begin{align}
+ \langle u\rangle&=O(\langle u^2\rangle),\label{mean}\\
+ R^{-n}\cD&=\big\langle\Psi(\nabla u)-\tfrac n2 u^2\big\rangle+
+ O\big(\|u\|_\infty\|u\|_{H^1}^2\big).\label{expansion}
+\end{align}
+Indeed $(\sec^n v)'=n\sin v\,W'(v)$ and
+$|q|^2/2\le\Psi(q)\le |q|^2$. We keep $\Psi$ exact, since
+parts of an almost maximizing graph can still have unit speed.
+
+Under \eqref{first} the next eigenvalue after $n$ is
+$\lambda_2=2(n+1)$. By \eqref{mean},
+$\langle|\nabla u|^2\rangle\ge
+\lambda_2(\langle u^2\rangle-O(\langle u^2\rangle^2))$.
+In particular
+\begin{equation}\label{coerce}
+    \cD\asymp_{a,n}\|u\|_{H^1}^2,\qquad
+    \cD\ge R^n\left(\frac{\lambda_2-n}{2(1+\lambda_2)}-o(1)\right)
+                                          \|u\|_{H^1}^2
+\end{equation}
+near equality in these frames.
+
+\paragraph{Proof of \eqref{norm}.}
+We have $\|\tau(v)-a\|_{H^1}=(R+o(1))\|u\|_{H^1}$ near the
+slice. A small $e$ gives a frame with small $\|u\|_{H^1}$
+since $\tau'\ge1$. The Lipschitz bound then gives uniformly
+small $u$, so \eqref{expansion} yields $\cD\le C e^2$ by
+taking the infimum. Conversely a small $\cD$ gives uniform
+closeness in \eqref{first}, where \eqref{coerce} gives the
+sharp lower bound in \eqref{norm}. The global assertion
+follows since $e$ and $\cD$ are bounded at fixed volume.
+
+For sharpness take $u=\delta Y+O(\delta^2)$ for a second
+spherical harmonic $Y$ with a constant correcting the volume.
+Its deficit is $R^n(\lambda_2-n)\delta^2\langle Y^2\rangle/2+
+O(\delta^3)$. In any frames giving proper $H^1$ size $O(\delta)$
+the transformed optical heights tend uniformly to $m$.
+By \eqref{boost} this requires $\chi\to0$. Up to rotation
+the new proper height minus $a$ equals
+\[
+             R\delta Y+\chi\,p\cdot x+O((\delta+\chi)^2)
+\]
+in $C^1$, by smooth dependence near the constant graph,
+including reparametrization. Orthogonality first gives
+$\chi=O(\delta)$, then $e\sim R\delta\|Y\|_{H^1}$.
+This proves \eqref{norm}.
+
+\subsection{The contact problem in a linear space}\label{linear}
+Assume \eqref{first}, with $d\to0$. Define
+\begin{equation}\label{cheb}
+                      h=\min_{c\in\RR^{n+1}}\|u-c\cdot x\|_\infty .
+\end{equation}
+There is a minimizer. Taking first moments gives
+$|c|\le(n+1)h$, and hence $\|u\|_\infty\le(n+2)h$.
+For small boosts, \emph{at the original points},
+\[
+  \arsinh\big(\cosh\chi\tan v+\sinh\chi\sec v\,p\cdot x\big)-a
+                =R u+\chi\,p\cdot x+O(\chi^2+\|u\|_\infty^2).
+\]
+Minimizing boosts must have $\chi=O(\|u\|_\infty)$, by
+looking at the point $x=p$ where proper time increases by
+exactly $\chi$. Since a supremum ignores reparametrization,
+comparison in both directions gives
+\begin{equation}\label{replace}
+                     d=R h+O(h^2).
+\end{equation}
+
+At $h>0$ there are at most $n+2$ points $x_i$, signs
+$\epsilon_i$ and probabilities $w_i$ such that
+\begin{equation}\label{dual}
+  \sum_i w_i\epsilon_i x_i=0,\qquad
+  \epsilon_i(u(x_i)-c\cdot x_i)=h,\qquad
+  \sum_i w_i\epsilon_i u(x_i)=h .
+\end{equation}
+Indeed a separating linear function on the signed contacts
+would improve \eqref{cheb}. Use Carath\'eodory's theorem.
+Again we must keep the signs.
+
+\section{The exact leading cost at one point}\label{capacity}
+Write
+\[
+           k_n=\frac{C_n}2=\frac{\omega_{n-1}}{\omega_n}
+                 \begin{cases}1/2&n=2,\\
+                         1/(n I_n^{n-1})&n>2.\end{cases}
+\]
+Here and below $\Phi_n$ is evaluated only near zero. We use
+the following local assertion, retaining the error term that
+will identify the shape.
+
+\begin{lemma}\label{ball}
+Let $h\downarrow0$, $f\ge0$ be $1$-Lipschitz on the unit sphere,
+$\|f\|_2=O(\sqrt{\Phi_n(h)})$, and $f(p)/h\to t>0$,
+where $f,p$ can vary with $h$. In the ball of any sufficiently
+small fixed radius $\rho$ at $p$,
+\begin{equation}\label{local}
+ \liminf\frac{\int_{B_\rho(p)}\Psi(\nabla f)\dd\sg}{\Phi_n(h)}
+                       \ge (1-O(\rho^2)) k_n t^n .
+\end{equation}
+In normal coordinates the right side can be augmented inside
+the lower limit by the same metric factor times
+\begin{equation}\label{error}
+  \frac{1}{2\omega_n\Phi_n(h)}
+    \int_{|y|<\rho/2}|\nabla_{\RR^n} f-Q_\ell|^2\dd y,\qquad
+  Q_\ell=-\frac{y/|y|}{\sqrt{1+(|y|/\ell)^{2n-2}}},
+\end{equation}
+where $\ell=th/I_n$ for $n>2$ and $\ell=th/\log(1/h)$
+for $n=2$. More precisely the inequality holds for the lower
+limit of the left ratio minus this weighted error.
+\end{lemma}
+
+\begin{proof}
+In normal coordinates the Euclidean gradient norm is no
+larger than the spherical one. The volume factor relative to
+Lebesgue measure divided by $\omega_n$ is at least $1-C\rho^2$.
+Choose $r_0\in[\rho/2,\rho]$ where the spherical average of
+$f$ over the directions is $o(h)$. This is possible by the
+$L^2$ bound since $\Phi_n(h)=o(h^2)$.
+
+The Euclidean integrand is strongly convex with Hessian at
+least the identity in the open ball. At $Q_\ell$ its derivative
+is $-(\ell/r)^{n-1}y/r$, $r=|y|$. The supporting inequality
+with quadratic remainder, integrated on the ball of radius
+$r_0$ and divided by $\omega_{n-1}$, gives
+\begin{align}
+ \frac{1}{\omega_{n-1}}\int_{|y|\le r_0}\Psi(\nabla f)\dd y
+ &\ge \int_0^{r_0}\Psi(Q_\ell)r^{n-1}\dd r \notag\\
+ &\quad+\ell^{n-1}
+     \left(f(p)-\av_{|y|=r_0} f-\int_0^{r_0}|Q_\ell|\dd r\right)
+     \notag\\
+ &\quad+\frac1{2\omega_{n-1}}\int_{|y|\le r_0}
+                              |\nabla f-Q_\ell|^2\dd y .\label{support}
+\end{align}
+The linear term is just integration along rays. The origin has
+measure zero and the radial integral is finite.
+
+For $n>2$ the height integral is $\ell(I_n+o(1))$. The first
+integral is $\ell^n(I_n/n+o(1))$. To verify the coefficient,
+write $q=(1+r^{2n-2})^{-1/2}$. Integrating by parts,
+\[
+ n\int_0^\infty\Psi(q)r^{n-1}\dd r
+       =-\int_0^\infty r q'\dd r= I_n,
+\]
+since $\Psi'(q)=r^{1-n}$ and the boundary terms vanish.
+For $n=2$ the height integral is
+$\ell\arsinh(r_0/\ell)=th+o(h)$ and the first integral is
+$\ell^2(\tfrac12\log(1/\ell)+O_\rho(1))$, by expansion at
+infinity after scaling. In both cases the linear term is
+$o(\Phi_n(h))$. This proves the assertion.
+\end{proof}
+
+\section{Why two contributions survive}\label{lower}
+Work in the frame \eqref{first} along a sequence with $d\to0$
+and $\cD=O(\Phi_n(d))$. By \eqref{replace} and \eqref{coerce}
+the functions $u/\sqrt{\Phi_n(h)}$ are bounded in $H^1$.
+Pass to a subsequence on which they converge weakly there and
+strongly in $L^2$ to $V$, orthogonal to constants and first
+harmonics by \eqref{mean} and \eqref{first}. Also take limits
+in the finite lists \eqref{dual}, with signs fixed and $c/h$
+convergent. Discard zero limiting weights and combine equal
+limiting pairs of position and sign. Denote the resulting
+positions by $p_i$, signs by $\epsilon_i$ and weights by $w_i$.
+For any of the original indices contributing to this pair let
+\[
+           t_i=\lim \epsilon_i u(x_i)/h
+                         =1+\epsilon_i(\lim c/h)\cdot p_i .
+\]
+This is well defined and finite. Then
+\begin{equation}\label{mass}
+  \sum w_i\epsilon_i p_i=0,\qquad
+  w_i\le\tfrac12,\qquad \sum w_i t_i=1.
+\end{equation}
+The middle claim follows by comparing one summand to all others.
+
+Apply Lemma~\ref{ball} once per such pair with $t_i>0$, to
+$f=(\epsilon_i u)_+$ at one of its moving centers. Take
+$\rho$ small so distinct limiting positions have disjoint
+neighborhoods. If both signs occur at the same position we
+can still add both estimates since
+\[
+       \Psi(\nabla u)=\Psi(\nabla u_+)+\Psi(\nabla u_-)
+                               \quad\text{almost everywhere}.
+\]
+Outside fixed $2\rho$-balls about the limiting positions, use
+$\Psi(q)\ge |q|^2/2$ and weak lower semicontinuity.
+Use strong $L^2$ convergence for the negative term in
+\eqref{expansion}, then send $\rho$ to zero. This gives
+\begin{equation}\label{lowerineq}
+ \liminf\frac{\cD}{R^n\Phi_n(h)}
+     \ge k_n\sum_i(t_i)_+^n+
+            \tfrac12\langle|\nabla V|^2-n V^2\rangle .
+\end{equation}
+The last term is nonnegative and vanishes only at $V=0$.
+By \eqref{mass},
+\begin{equation}\label{factor}
+                \sum_i(t_i)_+^n
+           \ \ge\ 2\sum_i w_i(t_i)_+^n\ \ge\ 2 .
+\end{equation}
+This is the factor of two. As $R^n\Phi_n(h)\sim\Phi_n(d)$,
+we have the desired lower bound.
+
+Equality at leading order requires $V=0$ and equality in both
+steps of \eqref{factor}. Strict convexity on the positive
+axis and mean one force all $t_i=1$. Thus there are exactly
+two pairs, each of weight $1/2$, and their signed directions
+are opposite. This gives exactly the two possibilities in
+Theorem~\ref{rigid}. Indeed \eqref{expansion} and strong
+$L^2$ convergence to zero leave unit total mass in
+\eqref{signedmass}, and the two local bounds exhaust it in
+arbitrarily small neighborhoods.
+
+\paragraph{The local profile.}
+At equality the error \eqref{error} on either signed part tends
+to zero on every ball of radius $C h$ for fixed $C$. Otherwise
+pass to a subsequence with a positive lower bound for it, keep
+that ball in \eqref{support} and send $\rho$ to zero as
+before. This would improve \eqref{lowerineq} strictly. For
+$n>2$ rescale by $h$ in both height and space. The rescaled
+sign part has height tending to one at zero and gradient
+converging in $L^2_{\rm loc}$ to $\nabla U$. By the Lipschitz
+bound this forces locally uniform convergence to $U$. Since
+$U$ is strictly positive at finite distance, the original
+signed function agrees with its positive part on each such
+compact set eventually. For $n=2$ the analogous limit on this
+scale is the constant one since $Q_\ell(hy)\to0$ for $y\ne0$.
+In either dimension centers of opposite signs must be farther
+apart than any fixed multiple of $h$. By \eqref{replace}
+we may use $\ep=d/R$ in place of $h$.
+
+\section{Examples that attain the leading cost}\label{upper}
+We may take $a\ge0$. Fix a small radius $r_0$ and put
+\begin{equation}\label{bump}
+ f_\ell(r)=\int_{\min(r,r_0)}^{r_0}
+              \frac{\dd x}{\sqrt{1+(x/\ell)^{2n-2}}},\qquad
+ h_0=f_\ell(0) .
+\end{equation}
+Then $h_0\sim I_n\ell$ for $n>2$ and
+$h_0\sim\ell\log(1/\ell)$ for $n=2$. At one center, with
+$r$ the spherical distance to it, we have
+\begin{equation}\label{one}
+ \langle\Psi(\nabla f_\ell)\rangle\sim k_n\Phi_n(h_0),
+       \qquad \langle f_\ell^2\rangle=o(\Phi_n(h_0)).
+\end{equation}
+For the first use the integrals in Lemma~\ref{ball} and
+$\sin r\sim r$ near zero. Outside a fixed small radius the
+integral is $O(\ell^{2n-2})$. For the second, when $n>2$ use
+$f_\ell(r)\le C\ell(1+r/\ell)^{2-n}$. The bound on the square
+integral is $O(\ell^4)$ for $n=3$, $O(\ell^6\log(1/\ell))$
+for $n=4$, and $O(\ell^{n+2})$ above. When $n=2$ use
+$f_\ell(r)\le\ell\log(r_0/r)$ on $(0,r_0]$ to get
+$O(\ell^2)$. These results remain true with $r_0$ tending to
+zero if $r_0/\ell\to\infty$ and, in dimension two,
+$\log(1/r_0)=o(\log(1/\ell))$.
+
+\paragraph{Antipodes.}
+Place identical positive copies at two antipodes and add a
+constant to $m$ plus their sum to correct volume. The constant
+is $O(\langle f_\ell\rangle)$ by the mean value theorem,
+so its square is $o(\Phi_n(h_0))$. In particular it is
+$o(h_0)$. These are graphs satisfying \eqref{first}. Their
+largest proper time is $a+R h_0+o(h_0)$ at the two antipodes
+and the negative deviation from $a$ is $o(h_0)$. Hence $b=d$
+by \eqref{signed}, and $d\sim R h_0$. Using
+\eqref{expansion} proves the upper bound. This family is
+continuous in $\ell$ from the zero perturbation, so all small
+distances are realized. The lower bounds already proved for
+$d$ apply for $b$ and to the constraints $d\ge s,b\ge s$:
+any competing sequence with deficit tending to zero must have
+$d\to0$, and the rates increase near zero. This completes
+Theorem~\ref{main}.
+
+\paragraph{An approaching pair of opposite signs.}
+Use $r_0=\sqrt\ell$ for $n>2$ and $r_0=1/\log(1/\ell)$ for
+$n=2$. Put a positive and a negative copy at distance $4r_0$.
+Correct the volume as before with a constant of squared size
+$o(\Phi_n(h_0))$. Again \eqref{one} and \eqref{expansion}
+give $\cD\sim 2R^n k_n\Phi_n(h_0)$. A minimizing boost has
+size $O(h_0)$ and its first-order changes of height at the
+two centers differ by $O(h_0 r_0)$. Their original difference
+is $2R h_0+o(h_0)$, hence $d\sim R h_0$.
+
+For clarity, centering by \eqref{first} does not alter this
+limit configuration. Any centering boost has $\chi\to0$
+by compactness and uniqueness for a constant graph. In the
+new angular variables, the graph differs by $O(h_0)$ uniformly
+from the image of the slice, by the inverse boost equation.
+Its first moment forces $\chi=O(h_0)$. In fact the difference
+has $L^1$ norm $o(h_0)$ since the angular Jacobians are bounded
+and the two supports shrink. This gives $\chi=o(h_0)$.
+The centered graph has both signs of height $h_0+o(h_0)$ at
+the two moved points and they have the same limiting location.
+Applying Lemma~\ref{ball} to both signs there exhausts the
+energy. This proves occurrence in Theorem~\ref{rigid}.
+
+\paragraph{An exact boost for the numerical example.}
+For $a=0$ the opposite bumps already have zero signed volume.
+Choose a unit vector $p$ along the difference of the two
+centers. Their $p$ components are $\pm\sin(2r_0)$.
+For sufficiently small $\ell$ the exact optimum is
+\begin{equation}\label{boostpair}
+           d=\artanh z,\qquad
+           z=\frac{\sin h_0}{\cos h_0+\sin(2r_0)} .
+\end{equation}
+Indeed write a general boost using $w$ of norm below one,
+with vertical coordinate
+$(\tan v-\sec v\,w\cdot x)/\sqrt{1-|w|^2}$. Testing the two
+centers and $\pm p$ gives for the maximum absolute value
+at least
+\[
+   \frac{\max\{|q|,(\sin h_0-q\sin(2r_0))/\cos h_0\}}
+        {\sqrt{1-q^2}},\qquad q=w\cdot p .
+\]
+This is smallest at $q=z$, by differentiation since
+$\sin h_0<\sin(2r_0)$. Use $w=zp$. On the positive cap at
+distance $r\le r_0$, $p\cdot x\ge\sin(2r_0-r)$. By convexity
+$f_\ell(r)\le h_0(1-r/r_0)$, hence
+\[
+ \sin f_\ell(r)\le\sin h_0-h_0\cos h_0\,r/r_0
+          \le z\big(\cos f_\ell(r)+\sin(2r_0-r)\big),
+\]
+where the second inequality follows from
+$h_0\cos h_0/r_0\ge z$. For the other direction use
+$p\cdot x\le\sin(3r_0)<\cos h_0$. Reflection handles the
+negative cap and off both caps the bound is immediate.
+Thus the maximum absolute vertical coordinate is
+$z/\sqrt{1-z^2}$, giving \eqref{boostpair}.
+
+\section{A single point at a strictly stable slice}\label{single}
+There is a useful local version with no symmetry to remove.
+Take any closed smooth connected $n$-manifold $M$ with
+$n\ge2$, let $V_M$ denote its ordinary volume and normalize
+by $V_M$. Take a positive $C^2$ function $h$ near $m$,
+$r=1/h$, $W'=r^{n+1}$. Use $1$-Lipschitz $v$ satisfying
+$\langle W(v)\rangle=W(m)$, with angle brackets now denoting
+probability average on $M$. Set
+\[
+       d_0=\left\|\int_m^{v(\cdot)}r(s)\dd s\right\|_\infty,
+       \quad \cD_0=r(m)^n-\langle r(v)^n\sqrt{1-|\nabla v|^2}\rangle .
+\]
+\begin{theorem}\label{onepoint}
+If $\lambda_1(M)>-n h''(m)/h(m)$, where $\lambda_1$ is the
+first positive eigenvalue, then
+\begin{equation}\label{strict}
+       \inf_{d_0=s}\cD_0\ \sim\
+           \frac{\omega_n}{2V_M}\, C_n\Phi_n(s)
+                                \qquad(s\downarrow0).
+\end{equation}
+\end{theorem}
+\begin{proof}
+In this section write $u=v-m$, $R=r(m)$ and
+$\kappa=-h''(m)/h(m)$. We have $\|u\|_\infty\sim s/R$.
+Subtract $-n h'(m)$ times the volume change in the expansion
+of slice area. Equations~\eqref{mean}--\eqref{expansion}
+hold with $n u^2$ replaced by $n\kappa u^2$ and error
+$o(\|u\|_{H^1}^2)$. The strict eigenvalue inequality now
+gives coercivity without \eqref{first}. For a sequence
+with $\cD_0=O(\Phi_n(s))$, repeat \eqref{lowerineq} with
+one center maximizing $|u|$, taking a subsequence of fixed sign.
+In normal coordinates on $M$ there is a minor change to
+Lemma~\ref{ball}. Replace $f$ by $f/(1+C\rho^2)$ in the
+Euclidean calculation so the Euclidean gradient is at most
+the actual gradient, and use the volume factor
+$(1-O(\rho^2))/V_M$. Letting $\rho$ tend to zero gives
+$\omega_n k_n/V_M$ in place of $k_n$. The residual term
+is nonnegative by the eigenvalue inequality. One radial
+copy of \eqref{bump} in a small normal ball with the same
+constant volume correction attains the bound to leading
+order. For a radial function its gradient norm is just the
+absolute radial derivative. The volume distortion tends to
+one near the center and the energy outside each fixed radius
+is lower order. This proves \eqref{strict}.
+\end{proof}
+
+\paragraph{Computational checks.}
+The accompanying \texttt{peak\_check.py} integrates the
+examples of Section~\ref{upper} in $\arsinh(r/\ell)$, with
+a separate volume correction. It checks the ratio of the
+deficit to the predicted leading term for $n=2,3,4,6$,
+including \eqref{boostpair}. In dimension two convergence
+is slow enough that a direct check of the next term is
+worthwhile. The program \texttt{green\_check.py} tests a
+different profile there.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{BCF} D.~Bonheure, F.~Colasuonno and J.~F\"oldes,
+\href{https://arxiv.org/abs/1707.07517}{On the Born--Infeld
+equation for electrostatic fields with a superposition of
+point charges}, in particular the calculation inside the proof
+of Proposition 3.10.
+\bibitem{F} B.~Fuglede,
+\href{https://doi.org/10.2307/2001401}{Stability in the
+isoperimetric problem for convex or nearly spherical domains
+in $\mathbb R^n$}, Trans. Amer. Math. Soc. 314 (1989), 619--638.
+\bibitem{graph} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/d0a6b7419/research/warped-cylinders/a-spacelike-graph.pdf}{A spacelike graph at fixed volume},
+24 December 2026.
+\bibitem{strip} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/ebb7988d4/research/warped-cylinders/the-thinnest-strip.pdf}{The thinnest strip},
+24 December 2026.
+\bibitem{LS} B.~Lambert and J.~Scheuer,
+\href{https://arxiv.org/abs/1910.06696}{Isoperimetric problems
+for spacelike domains in generalized Robertson--Walker spaces},
+Theorem 1.1.
+\bibitem{LP} C.~Lange and J.~W.~Peteranderl,
+\href{https://arxiv.org/abs/2510.26755}{Quantitative Lorentzian
+isoperimetric inequalities in conical Minkowski spacetimes}.
+\end{thebibliography}
+\end{document}

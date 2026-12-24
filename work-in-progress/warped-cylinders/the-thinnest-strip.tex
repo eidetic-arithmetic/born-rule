@@ -1,0 +1,535 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,tikz}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\artanh}{artanh}
+\DeclareMathOperator{\arcosh}{arcosh}
+\definecolor{sea}{RGB}{0,99,100}
+\definecolor{ink}{RGB}{35,52,90}
+\definecolor{rust}{RGB}{180,70,26}
+\setlength{\emergencystretch}{2em}
+\title{The thinnest strip\\[4pt]
+\large Length, signed area and width of a circle in de Sitter space}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Put a closed weakly spacelike graph in the thinnest strip about
+a spacelike geodesic that contains it. We determine all possible
+triples of length, signed area and strip width. At fixed area
+the maximal length decreases strictly and concavely with proper
+half-width. The extremal starts as a horizontal circle, develops
+two corners at opposite longitudes and ends as a null polygon.
+At zero area the result gives the exact length deficit at each
+uniform distance from the closest boosted equator. The main
+point is to keep the signs of the contacts. Three of them can
+require two unequal arcs. The shorter one must pay for the
+deeper excursion.
+\end{abstract}
+
+\section{The diagram}\label{diagram}
+Write de Sitter space of curvature one as
+\[
+    X=(\tan s,\sec s\,e(\theta)),\qquad
+    e(\theta)=(\cos\theta,\sin\theta),\qquad |s|<\pi/2 .
+\]
+The metric induced by $-dX_0^2+dX_1^2+dX_2^2$ is
+$\sec^2s\,(d\theta^2-ds^2)$. In proper time $t=\arsinh(\tan s)$
+it is $\cosh^2t\dd\theta^2-dt^2$. Take a $2\pi$-periodic
+$1$-Lipschitz function $s(\theta)$ in this interval. Null pieces
+are allowed. Let
+\begin{equation}\label{data}
+ A=\int_0^{2\pi}\tan s\dd\theta,\qquad
+ L=\int_0^{2\pi}\sec s\sqrt{1-s'^2}\dd\theta .
+\end{equation}
+These are signed area from the equator and length. By reversing
+time we may take $A\ge0$ throughout. For arbitrary signed area
+use $|A|$ in the bounds.
+
+Over all proper orthochronous Lorentz changes of frame, minimize
+$\max|s|$. Call the minimum $d$. Equivalently minimize $\max|t|$,
+giving the \emph{proper half-width} $T=\arsinh(\tan d)$. The
+equator may move with the frame. These are widths about totally
+geodesic circles.
+
+\begin{theorem}\label{main}
+For fixed $A\ge0$ the possible values of $d$ are exactly
+\begin{equation}\label{range}
+   d_0=\arctan(A/(2\pi))\ \le\ d\ \le\
+                  d_1=\arctan(\exp(A/4)).
+\end{equation}
+At $d_0$ the only possibility is a circle of length
+$\sqrt{4\pi^2+A^2}$ in its orbit under changes of frame.
+At every $d_0<d\le d_1$ the possible lengths fill
+$[0,L(g)]$, where
+\begin{equation}\label{lens}
+   g(\theta)=d-\arcsin(b|\sin\theta|),\qquad
+           \int_0^{2\pi}\tan g\dd\theta=A .
+\end{equation}
+The solution $b\in[0,1]$ is unique, from $b=0$ at $d_0$
+to $b=1$ at $d_1$, where $L(g)=0$. In a minimizing frame
+all maximizers are \eqref{lens} up to angular translation
+and, if $A=0$, reversal of time.
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=stealth]
+\begin{scope}[x=.79cm,y=2.35cm]
+\fill[sea!5](0,-.5) rectangle (6.2832,.5);
+\draw[gray] (0,0)--(6.2832,0);
+\draw[dashed,sea] (0,.5) node[left,ink]{$d$}--(6.2832,.5);
+\draw[dashed,sea] (0,-.5) node[left,ink]{$-d$}--(6.2832,-.5);
+\foreach \i in {0,1}{
+ \draw[very thick,sea] plot[domain=0:180,samples=61]
+  ({3.14159*\i+\x*pi/180},{.5-asin(.7330559*sin(\x))*pi/180});}
+\foreach \i/\v in {0/0,3.14159/\pi,6.28318/2\pi}{
+ \fill[rust] (\i,.5) circle(1.8pt);
+ \node[below,ink] at (\i,-.5){$\v$};}
+\node[above,ink] at (3.14159,.58){$A=0,\quad d=1/2$};
+\end{scope}
+\begin{scope}[shift={(6.2cm,-1.21cm)},x=6.4cm,y=2.1cm]
+ \draw[->,ink] (0,0)--(1.016,0) node[right]{$T$};
+ \draw[->,ink] (0,0)--(0,1.32) node[above]{$L/(2\pi)$};
+ \fill[sea!10] plot[smooth] coordinates{(0,1) (.0999,.9950) (.1959,.9805)
+  (.2721,.9618) (.3546,.9336) (.4407,.8940) (.5268,.8417)
+  (.6093,.7755) (.6855,.6946) (.7524,.5980) (.807,.4847)
+  (.8478,.3528) (.8625,.2788) (.8730,.1981) (.8793,.1084)
+  (.88137,0)}--(0,0)--cycle;
+ \draw[very thick,sea] plot[smooth] coordinates{
+  (0,1) (.0999,.9950) (.1959,.9805) (.2721,.9618)
+  (.3546,.9336) (.4407,.8940) (.5268,.8417) (.6093,.7755)
+  (.6855,.6946) (.7524,.5980) (.807,.4847) (.8478,.3528)
+  (.8625,.2788) (.8730,.1981) (.8793,.1084) (.88137,0)};
+ \draw[ultra thick,white] (0,.01)--(0,.993);
+ \draw[densely dashed,ink] (0,.01)--(0,.99);
+ \fill[ink] (0,1) circle(1.5pt) node[left]{$1$};
+ \fill[ink] (.88137,0) circle(1.5pt) node[below]{$\arsinh 1$};
+ \fill[rust] (.52224,.84475) circle(2pt);
+ \node[above,ink] at (.43,1.03){$A=0$};
+\end{scope}
+\end{tikzpicture}
+
+\small Left, a maximizing graph. Right, the possible lengths at zero
+area. The dashed vertical edge is excluded below the circle.
+\end{center}
+
+\begin{theorem}\label{profile}
+For $0\le b<1$ put $\eta=\artanh b$, $z=\sinh T\sinh\eta$.
+The diagram's upper boundary is
+\begin{equation}\label{closed}
+ \begin{aligned}
+ L_*&=4\cosh T\,p(z),\\
+ A&=\tanh T\cosh\eta\, L_*-4\eta,
+ \end{aligned}
+ \qquad
+ p(z)=\begin{cases}
+ \arccos(z)/\sqrt{1-z^2}&0\le z<1,\\
+ 1&z=1,\\
+ \arcosh(z)/\sqrt{z^2-1}&z>1 .
+ \end{cases}
+\end{equation}
+At fixed $A$, $L_*$ is strictly decreasing and strictly concave
+in $T$, and in the interior
+\begin{equation}\label{derivative}
+                       \frac{dL_*}{dT}=-4\sinh\eta .
+\end{equation}
+Writing $a=\arsinh(A/(2\pi))$, as $T\downarrow a$,
+\begin{equation}\label{sharp}
+       2\pi\cosh a-L_*=\frac{\pi}{\cosh a}(T-a)^2
+                                +O_a((T-a)^3).
+\end{equation}
+For $A=0$ the same quadratic coefficient holds globally,
+\begin{equation}\label{easy}
+             2\pi-L\ \ge\ 2\pi(\cosh T-1)\ \ge\ \pi T^2.
+\end{equation}
+\end{theorem}
+
+At $A=0$, $T$ is exactly the smallest uniform distance in proper
+time from an equality circle over all frames. For $A>0$ the
+width is still measured from an equator. In particular $T-a$
+measures excess half-width. Uniform distance from the particular
+time $a$ uses a different optimization.
+
+The ordinary isoperimetric inequality and its equality curves
+also follow from the variable-coefficient comparison in
+\cite[Theorem 1.1]{circle}. It uses two crossings of a height
+range. Here we will exploit how many crossings must occur within
+\emph{specified angular times}.
+
+\section{The signs of the contacts}\label{contacts}
+
+A boost of rapidity $v$ in direction $u\in S^1$ changes the time
+coordinate by
+\begin{equation}\label{boost}
+       \tan \widetilde s=\cosh v\,\tan s+
+                        \sinh v\,\sec s\, u\cdot e(\theta)
+\end{equation}
+at each point. Together with rotations these suffice to test every
+frame. The graph remains a graph. Indeed its points are pairwise
+non-timelike separated by the Lipschitz bound in the conformal
+cylinder. This property is invariant and ensures that projection
+to the new longitude is injective, hence a homeomorphism of circles.
+It again gives the $1$-Lipschitz bound by considering straight
+segments in the conformal cylinder. The change of longitude is
+bi-Lipschitz by smoothness on a compact set, applied to the graph
+and its inverse transformation. Thus the usual change of variables
+preserves length also for null pieces. The signed area between two
+graphs is invariant by the volume formula and time orientation.
+A moved equator has zero signed area from the old one, since the
+equation of its preimage is $\sin s=-\tanh v\,u\cdot e$ and the
+integral cancels at antipodes. This gives invariance of $A$.
+
+A minimizing frame exists. At $e(\theta)=u$ and $v\to+\infty$
+the right hand side of \eqref{boost} tends uniformly to infinity
+since the original graph is in a compact band. It remains to
+minimize a continuous function on a compact set.
+
+\begin{lemma}\label{hull}
+For $d=\max|s|>0$, the current frame minimizes width exactly when
+\begin{equation}\label{signed}
+ 0\in\operatorname{conv}
+ \big\{\operatorname{sign}(s(\theta))e(\theta):|s(\theta)|=d\big\}.
+\end{equation}
+The minimizing frame is unique up to spatial rotation.
+\end{lemma}
+\begin{proof}
+If the hull misses zero, take a direction with strictly negative
+inner product against every signed contact. In \eqref{boost} the
+absolute value decreases for small positive $v$, uniformly in
+a neighborhood of the contact set. The remaining compact part
+has slack. Conversely, in each direction some signed contact has
+nonnegative inner product. Its new absolute time coordinate is
+at least $\cosh v\tan d$ for $v>0$. This proves strict increase.
+For the zero graph the uniqueness follows directly.
+\end{proof}
+
+For a warning about signs, $s=\arcsin(\sin d\cos\theta)$ attains
+$d$ and $-d$ at opposite longitudes. The unsigned contacts contain
+zero in their convex hull. Yet \eqref{boost} takes the graph to
+the equator. Both signed directions point the same way.
+
+\begin{lemma}\label{arcs}
+In a minimizing frame, possibly reversing time, one of the following
+descriptions applies for $d>0$.
+\begin{enumerate}
+\item The circle splits into two or three arcs, each of angular
+length at most $\pi$, whose endpoints have height $d$.
+\item Two endpoints at height $d$ bound an arc of length at most
+$\pi$ on which the graph reaches $-d$. The complementary arc can
+have length greater than $\pi$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use a minimal selection of at most three signed directions
+whose hull contains zero, by planar convexity. If all signs
+agree, make them positive. No gap is greater than $\pi$.
+Two opposite signed vectors from different signs would require
+both heights at one longitude. Thus in the mixed case there
+are three, say two positive. Their positive combination points
+in the direction of the \emph{unsigned} third contact. That
+longitude lies between the first two along the shorter arc.
+\end{proof}
+
+\paragraph{Widths and the null endpoint.}
+Clearly $|A|\le2\pi\tan d$, with equality only for a constant
+graph. In the second case of Lemma~\ref{arcs}, visiting $-d$
+and returning from it needs time at least $4d$, so $d\le\pi/4$.
+In the first case use the cone bound
+$s(\theta)\ge d-\min(\theta,\tau-\theta)$ on each arc of
+length $\tau$, with origin at its start. The integral of its
+tangent is
+\[
+   B(\tau)=2\int_0^{\tau/2}\tan(d-x)\dd x .
+\]
+This is strictly concave on $[0,\pi]$, with $B(0)=0$. Thus the
+signed area in this orientation is at least
+$2B(\pi)=4\log\tan d$. In particular $d\le d_1$.
+If $d=d_1$ then $d\ge\pi/4$. In the second case equality
+forces $4d=\pi$ and there are two antipodal positive contacts.
+We can use the first case. Equality in the integral requires
+two arcs of length $\pi$ following the cones exactly. This is
+\eqref{lens} at $b=1$.
+
+\paragraph{An admissible curve at every width.}
+For $d_0<d<d_1$ the area of \eqref{lens} decreases continuously
+and strictly in $b$ from $2\pi\tan d$ to $4\log\tan d$ at $1$.
+The graph is $1$-Lipschitz. For $d\ge\pi/4$ it stays strictly
+above $-d$ when $b<1$. For $0<d<\pi/4$, take $b=\sin(2d)$.
+On $[0,\pi/2]$ the graph goes from $d$ to $-d$ strictly below
+the linear interpolant, by strict convexity on the interior.
+The integral of the tangent of the interpolant vanishes. Thus
+the required $b$ is smaller and the minimum is again above $-d$.
+The two positive contacts are opposite, so Lemma~\ref{hull}
+proves minimality of the frame.
+
+\section{A bound on a single arc}\label{arcproof}
+Fix $d_0<d<d_1$ and the corresponding $0<b<1$. Put
+\begin{equation}\label{mult}
+ \lambda=\frac{\sin d}{\sqrt{1-b^2}},\qquad
+ K_*=\frac{\cos d}{\sqrt{1-b^2}},\qquad
+ k(s)=\sec s-\lambda\tan s .
+\end{equation}
+Here $\lambda>\sin d$, so $k$ decreases strictly on $[-d,d]$.
+Always use the orientation given by Lemma~\ref{arcs}. Its signed
+area $A'$ may be either $A$ or $-A$.
+
+Consider an arc starting and ending at $d$, of angular length
+$\tau$ and minimum $m$. Take $K=k(m)$. Throughout $[m,d]$,
+\[
+ K+\lambda\tan s\ \ge\ \sec s,\qquad
+ j_K(s)=\sqrt{(K+\lambda\tan s)^2-\sec^2s}.
+\]
+For $|p|\le1$, Cauchy--Schwarz gives
+\begin{equation}\label{charge}
+ \sec s\sqrt{1-p^2}+j_K(s)|p|\le K+\lambda\tan s .
+\end{equation}
+With $p=s'$ the second term integrates to at least twice
+$I(K)=\int_m^d j_K(s)\dd s$. This follows by integrating the
+absolute derivative of a primitive on the way to a minimum and
+back. Consequently, writing $L_J,A_J$ for the two integrals
+on this arc,
+\begin{equation}\label{arc}
+                 L_J-\lambda A_J\le K\tau-2I(K).
+\end{equation}
+The slope $\lambda$ is common. The intercept $K$ changes with
+the actual minimum.
+
+\begin{lemma}\label{timepi}
+On $k(d)\le K\le k(-d)$, $\pi K-2I(K)$ has its unique maximum
+at $K_*$. This maximum is
+\[
+                  M=\tfrac12(L(g)-\lambda A).
+\]
+On an arc of length $\pi$, achieving $L_J-\lambda A_J=M$
+requires exactly one half of $g$ with the origin
+of angle at the first endpoint.
+\end{lemma}
+\begin{proof}
+At interior values, differentiation under the integral gives
+\[
+ I'(K)=\int_m^d \frac{K\cos s+\lambda\sin s}
+                         {\sqrt{(K\cos s+\lambda\sin s)^2-1}}\dd s.
+\]
+The lower endpoint is a simple root inside the square root,
+since $\lambda>\sin m$. For instance factor out $s-m$ to
+justify differentiation with an integrable singularity.
+Put $z=K\sin s-\lambda\cos s$. Then $z'=K\cos s+\lambda\sin s
+\ge1$ and $z(m)=(\sin m-\lambda)/\cos m<0$. Thus
+\begin{equation}\label{T}
+ I'(K)=\frac{\pi}{2}+
+       \arcsin\frac{K\sin d-\lambda\cos d}{\sqrt{K^2+\lambda^2-1}} .
+\end{equation}
+The derivative of $\pi K-2I(K)$ is positive before $K_*$ and
+negative after. The corresponding $m=d-\arcsin b$ lies strictly
+inside $[-d,d]$ by Section~\ref{contacts}. Continuity includes
+the endpoints.
+
+For $g$ on $[0,\pi]$ we have
+\[
+ K_*\cos g+\lambda\sin g
+       =\frac{\cos(d-g)}{\sqrt{1-b^2}}
+       =\frac1{\sqrt{1-g'^2}} .
+\]
+Hence \eqref{charge} and the crossing bound are exact. Conversely
+equality determines $|s'|=j_{K_*}(s)/(K_*+\lambda\tan s)$
+and requires monotonicity on either side of a minimum. Indeed
+the primitive of $j_{K_*}$ is strictly increasing. Each crossing
+takes time $I'(K_*)=\pi/2$, by separation of variables away from
+the minimum and passage to the limit. No time remains for a
+plateau. This determines $g$ on the arc.
+\end{proof}
+
+\section{Using the angular times}\label{finish}
+For each arc with $\tau\le\pi$ we have
+\[
+ K\tau-2I(K)
+    =\frac{\tau}{\pi}\big(\pi K-2I(K)\big)
+                         -2(1-\tau/\pi)I(K)\le\frac{\tau}{\pi}M .
+\]
+Equality for a positive length arc requires $K=K_*$, for
+which $I(K_*)>0$, hence $\tau=\pi$. This proves the bound in
+the first case of Lemma~\ref{arcs}.
+
+In the second case let $\tau\le\pi$ be the length of the arc
+visiting $-d$. Its intercept $K_1=k(-d)$ is at least the
+intercept $K_2$ of the other arc. Thus
+\[
+ \underbrace{\tau K_1+(2\pi-\tau)K_2}_{\text{actual angular times}}
+     =\pi K_1+\pi K_2-(\pi-\tau)(K_1-K_2)
+     \le\pi K_1+\pi K_2 .
+\]
+The two crossing costs are unchanged by this estimate.
+Taking $-2I(K_1)-2I(K_2)$ on both sides gives an upper bound
+strictly less than $2M$, since $k(-d)>K_*$.
+
+In either case we have
+\[
+       L\le 2M+\lambda A'\le 2M+\lambda A=L(g).
+\]
+Equality requires the orientation of $A$ if $A>0$, and two
+copies of the arc in Lemma~\ref{timepi}. This proves the upper
+boundary and its rigidity.
+
+\paragraph{Every length below the boundary.}
+It remains to exhibit all intermediate lengths for
+$d_0<d<d_1$. Keep the contacts at $0,\pi$ fixed at $d$.
+On each identical half of duration $\pi$ first find a path
+with slopes $\pm1$ almost everywhere, range in $[-d,d]$,
+endpoints $d$, and integral of its tangent $A/2$.
+
+A sufficiently fine sawtooth immediately below $d$ gives a
+strictly larger integral. For a smaller one, if $d\ge\pi/4$
+use the cone of Section~\ref{contacts}. Otherwise go at speed
+one to $-d$, spend the remaining time $\pi-4d$ in a fine
+sawtooth immediately above $-d$, and return at speed one.
+The two long legs give zero together and the sawtooth gives
+a negative integral. To interpolate, list the consecutive
+durations at speeds $-1,+1,-1,+1,\ldots$ in both paths,
+padding with zero durations to equal length. Interpolate
+the durations linearly. Total time, end height and the strip
+constraints at the vertices are linear conditions. The integral
+is continuous since the paths vary uniformly. This gives the
+desired null graph.
+
+Interpolate its heights linearly with $g$. At each interpolation
+parameter correct the area by mixing heights with the constant
+$d$ if the area is too small, or with
+\[
+     s_{\rm low}=\max\{-d,d-\operatorname{dist}(\theta,\pi\mathbb Z)\}
+\]
+if too large. These functions bound both graphs, preserve the
+two contacts and give areas strictly bracketing the desired
+one. The correction parameter exists uniquely by strict
+monotonicity and depends continuously on the interpolation,
+tending to zero when no correction is needed. The corrected
+path is continuous in $W^{1,\infty}$, so its length is continuous
+also at null pieces. It always has minimal width $d$ by
+Lemma~\ref{hull}. This proves Theorem~\ref{main}.
+
+\section{The exact deficit}\label{evaluate}
+Set $c=\sqrt{1-b^2}$, $w=\sqrt{1-b^2\sin^2\theta}$. On the
+first quadrant $g'=-b\cos\theta/w$ and
+$\cos g=w\cos d+b\sin d\sin\theta$. Use
+$\tan\psi=c\tan\theta$, so that $\dd\psi=c\dd\theta/w^2$
+and $\sin\psi=c\sin\theta/w$. It follows that
+\[
+ \frac{L_*}4
+   =\int_0^{\pi/2}\frac{c\dd\theta}{w\cos g}
+   =\sec d\int_0^{\pi/2}\frac{\dd\psi}{1+z\sin\psi}
+   =\sec d\,p(z).
+\]
+The last integral is evaluated by the half-angle substitution.
+On this quadrant
+\[
+ \frac{d}{d\theta}\artanh(g')
+       =\frac{b\sin\theta}{w}
+       =\lambda\sec g\sqrt{1-g'^2}-\tan g .
+\]
+Integrating from initial slope $-b$ to zero gives the other
+identity in \eqref{closed}.
+
+\paragraph{Varying the strip.}
+In the interior $b$ increases smoothly with $d$ at fixed area
+since the area increases strictly with $d$ and has strictly
+negative $b$ derivative. For each half arc $g$ satisfies the
+Euler equation for $\sec g\sqrt{1-g'^2}-\lambda\tan g$, as
+also follows by differentiating the constant first integral
+in Lemma~\ref{timepi}. At the current value of $\lambda$, vary
+the two endpoints together by $\dd d$. The area derivative
+is zero. The momentum
+\[
+              -\sec g\,g'/\sqrt{1-g'^2}
+\]
+is $\sec d\sinh\eta$ at the start of an arc and its negative
+at the end. Thus $\dd L_*=-4\sec d\sinh\eta\dd d$.
+This gives \eqref{derivative} since $\dd T=\sec d\dd d$.
+The profile extends continuously to the endpoints by
+\eqref{lens} and dominated convergence. Strict concavity follows.
+At $b=0$ the two partial derivatives of the area in $d,b$ are
+$2\pi\sec^2d$ and $-4\sec^2d$. It follows that
+$\eta=\pi(T-a)/(2\cosh a)+O_a((T-a)^2)$ at the left endpoint.
+Integrating proves \eqref{sharp}.
+
+\paragraph{A global estimate at zero area.}
+On a quadrant put $q=\tan d$,
+$U=b\sin\theta/\sqrt{1-b^2\sin^2\theta}$ and take uniform
+probability measure. Then $\tan g=(q-U)/(1+qU)$.
+At zero area $q$ is the weighted mean of $U$ with decreasing
+weight $1/(1+qU)$. Consequently
+\[
+ q\le\mathbb E U\le\frac2\pi \frac b{\sqrt{1-b^2}}
+         =\frac2\pi\sinh\eta .
+\]
+The first inequality follows by multiplying the opposite-signed
+increments of $U$ and its weight on two independent copies
+and integrating. Since $q=\sinh T$, \eqref{derivative} gives
+\eqref{easy} by integration. This proves Theorem~\ref{profile}.
+
+\section{A second route to the leading constant}\label{linear}
+For $A=0$ the sharp asymptotic can be read off before knowing
+the maximizing curves. Put $y=\tan s$, $q=\tan d$ in a minimizing
+frame. Applying the tangent inequality for the square root at one
+gives
+\begin{equation}\label{attempt}
+ L=\int\sqrt{1+y^2-y'^2/(1+y^2)}
+      \le 2\pi+\tfrac12\int\big(y^2-y'^2/(1+y^2)\big).
+\end{equation}
+This already loses on $g$ for $0<b<1$, since its length
+density is greater than one at a negative minimum. But the
+signed contacts give a sharp quadratic estimate.
+
+\begin{lemma}
+For a mean-zero real $y\in H^1(S^1)$ satisfying the signed
+contact condition \eqref{signed} at $\pm q$,
+\[
+                      \int(y'^2-y^2)\ge2\pi q^2 .
+\]
+The coefficient is sharp.
+\end{lemma}
+\begin{proof}
+Using the convex weights in \eqref{signed} with the contact
+signs gives a signed measure $\mu$ of variation one killing
+the first harmonics, with $\int y\dd\mu=q$. On $0\le t\le\pi$
+the even periodic kernel
+\[
+ G(t)=\sum_{k\ge2}\frac{2\cos(kt)}{k^2-1}
+           =1+\tfrac12\cos t-(\pi-t)\sin t
+\]
+is obtained by integration by parts for the Fourier coefficients.
+The product $(\pi-t)\sin t$ lies between zero and two.
+Indeed use the tangent to sine at $\pi/3$ to bound it by
+$(2\pi/3+\sqrt3)^2/8<2$. Hence after dropping the cosine
+term the remaining kernel has absolute value at most one.
+Fourier Cauchy--Schwarz gives
+\[
+ q^2\le\frac1{2\pi}\int(y'^2-y^2)\dd t
+             \iint G(t-u)\dd\mu(t)\dd\mu(u)
+        \le\frac1{2\pi}\int(y'^2-y^2)\dd t .
+\]
+Direct substitution gives equality at
+$y=q(1-\tfrac{\pi}{2}|\sin t|)$.
+\end{proof}
+Inserting this in \eqref{attempt} with $|y|\le q$ yields
+$2\pi-L\ge\pi q^2(1-q^2)/(1+q^2)$, with the same leading
+term as in \eqref{sharp}.
+
+\paragraph{Checks.}
+The accompanying \texttt{strip\_check.py} solves \eqref{closed}
+for five areas at six widths each. It compares both integrals
+after 90 boosts, including the angular Jacobian. It tests
+\eqref{derivative} by differences at fixed area and evaluates
+570 arc estimates, including the predicted point of equality
+at every width. The proof uses none of these numerical tests.
+
+\begin{thebibliography}{9}
+\bibitem{circle} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/80ad5b462/research/warped-cylinders/a-circle-at-every-area.pdf}{A circle at every area},
+24 December 2026.
+\end{thebibliography}
+\end{document}

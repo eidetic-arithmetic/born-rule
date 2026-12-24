@@ -1,0 +1,416 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\,d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cV}{\mathcal V}
+\setlength{\emergencystretch}{2em}
+\title{A spacelike graph at fixed volume\\[4pt]
+\large A direct comparison with corners in the metric and null pieces in the graph}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On the unit $n$-sphere the slices maximize area among weakly
+spacelike graphs in the metric $(g_{S^n}-ds^2)/h(s)^2$ at every
+volume exactly when $h''+h\ge0$ in distributions. We give all
+equality cases for positive continuous $h$. The proof only uses
+the isoperimetric inequality on the base and works with a real
+comparison dimension. After rearrangement the variable to optimize
+is the graph's slope. One choice of derivative at corners must
+work for all variations. It gives a monotone quantity on every
+open interval of descent, eliminating both null arcs and partial
+plateaux from the maximizers.
+\end{abstract}
+
+\section{Comparison and rigidity}\label{intro}
+Take a positive continuous $h$ on an open interval $I$, and put
+$r=1/h$, $W'=r^{n+1}$. Use probability measure on the closed
+connected Riemannian base $M$. Our assumption for real $n\ge1$
+is the isoperimetric lower bound
+\[
+     \operatorname{Per}(E)\ge\cI(|E|),\quad
+     \cI\left(\frac1D\int_0^\theta j(t)\dd t\right)
+             =\frac{j(\theta)}D,\quad
+     j(\theta)=\sin^{n-1}\theta,\quad D=\int_0^\pi j(\theta)\dd\theta
+\]
+for $0<\theta<\pi$, with $\cI(0)=\cI(1)=0$. Perimeter uses
+the same normalization. The unit sphere $S^n$ satisfies this
+for integer $n\ge1$. Another example for $n\ge2$ is an
+$n$-dimensional base with $\operatorname{Ric}\ge(n-1)g$,
+by L\'evy--Gromov.
+
+For a $1$-Lipschitz $v:M\to I$ set
+\begin{equation}\label{data}
+ \cA(v)=\int_M r(v)^n\sqrt{1-|\nabla v|^2},\qquad
+ \cV(v)=\int_M W(v)=W(m).
+\end{equation}
+In dimension $n$ these are the normalized area of the graph and
+volume relative to a reference level in $r^2(g_M-ds^2)$.
+
+\begin{theorem}\label{main}
+If $h''+h\ge0$ in distributions then
+\begin{equation}\label{bound}
+                         \cA(v)\le r(m)^n .
+\end{equation}
+On $S^n$ this condition is necessary even for comparison with
+arbitrarily small perturbations of every slice.
+
+On $S^n$ the nonconstant equality graphs are precisely
+\begin{equation}\label{boost}
+         v(x)=a+\arcsin(b\,x\cdot e),\qquad
+             0<b<1,\quad e\in S^n,
+\end{equation}
+whose range lies in $I$ with $h''+h=0$ throughout the interior
+of that range. No condition of smooth contact with the metric
+outside this range is needed.
+\end{theorem}
+
+For smooth $h$, in distance time $\dd t=r\dd s$ with
+$\phi(t)=r(s)$, the condition reads
+$\phi'^2-\phi\phi''\ge-1$. On the round base in dimension
+$n\ge2$ this is null convergence. Lambert and Scheuer
+\cite[Theorem 1.1]{LS} prove the smooth spacelike comparison
+under null convergence on a generalized Robertson--Walker space.
+They prove total umbilicity at equality and rigidity to slices
+under strict null convergence. Their argument uses a locally
+constrained mean curvature flow. Here the base assumption and
+the one-dimensional test on $h$ are separate. The present
+method gives rigidity even for limits with lightlike pieces,
+which is important when proving estimates on the deficit.
+For $n=1$ see also the direct crossing proof in \cite{circle}.
+
+\begin{corollary}\label{functional}
+For continuous $F>0$ on an open interval the condition
+\begin{equation}\label{criterion}
+                    F''\le n F^{-1-2/n}
+\end{equation}
+in distributions implies
+\begin{equation}\label{functionalarea}
+     \int_M\sqrt{F(f)^2-F(f)^{-2/n}|\nabla f|^2}
+                       \le F\left(\int_M f\right)
+\end{equation}
+for all Lipschitz $f$ taking values there with
+$|\nabla f|\le F(f)^{1+1/n}$ almost everywhere. On $S^n$ the
+condition is necessary.
+\end{corollary}
+
+The change of variables is $F(W(s))=r(s)^n$, $f=W(v)$, or
+$\dd s=F^{-1-1/n}\dd W$ in reverse. Either differential bound
+gives a locally Lipschitz unknown with first derivative locally
+of bounded variation. In particular $F'\circ W=-nh'$ almost
+everywhere. Its distributional derivative is the pullback of
+$F''$, and $F^{-1-2/n}\dd W=h\dd s$, giving equivalence of
+the bounds. The gradient restrictions are equivalent as well.
+
+\paragraph{Necessity for both formulations.}
+If the comparison holds, let a positive $C^2$ function $G$ touch
+$F$ from below at $f_0$. Use $f=f_0+\epsilon X$ on the sphere,
+where $X$ is a coordinate. For small $\epsilon$ we can replace
+$F$ on the left of \eqref{functionalarea} by $G$, since this
+decreases the integrand. The right side is unchanged.
+The second variation, with $\int|\nabla X|^2=n\int X^2$, gives
+$G''(f_0)\le nF(f_0)^{-1-2/n}$. Subtract a double primitive
+of the right hand side from $F$. All lower tests on the result
+have nonpositive second derivative. It is concave, since a dip
+below a chord would allow a strictly convex lower test by moving
+a small convex perturbation of the chord vertically. This proves
+\eqref{criterion} and hence the necessity in Theorem~\ref{main}.
+
+\section{Rearranging a graph up to the light cone}\label{arrange}
+Use $j\dd\theta/D$ on $[0,\pi]$ as a second probability space.
+Let $u$ be the nonincreasing rearrangement of $v$ on it. We
+show it is $1$-Lipschitz and
+\begin{equation}\label{rearranged}
+    \cV(v)=\cV(u),\qquad
+    \cA(v)\le\cA(u):=\frac1D\int_0^\pi
+                       j\,r(u)^n\sqrt{1-u'^2}\dd\theta .
+\end{equation}
+At equality the distributions of $(v,|\nabla v|)$ and
+$(u,|u'|)$ agree.
+
+Indeed let $\nu$ be the law of $v$, $y(s)=\nu((s,\infty))$,
+and $P(s)$ the perimeter of $\{v>s\}$. By coarea,
+\begin{equation}\label{push}
+ \nu\ \ge\ v_\#(|\nabla v|\dd\operatorname{vol}_M)
+               =P(s)\dd s\ \ge\ \cI(y(s))\dd s.
+\end{equation}
+Between the extrema define $\rho(s)$ by
+$\int_0^{\rho(s)}j=D y(s)$. The almost everywhere derivative
+satisfies $-\rho'\ge1$ by \eqref{push}. The singular part of
+the derivative measure has the same sign by monotonicity.
+Thus the decreasing generalized inverse, extended by constants
+at the ends if necessary, is $1$-Lipschitz. This is $u$.
+The case of a constant function is immediate.
+
+On the interval the analogue of the middle measure in
+\eqref{push} is exactly $\cI(y(s))\dd s$ by substitution for
+a monotone function. Moreover $|u'|$ is a function of $u$
+almost everywhere, since the only multiple fibers are plateaux
+on which the derivative vanishes almost everywhere. Apply
+conditional Jensen to the strictly concave decreasing function
+$\ell(p)=\sqrt{1-p^2}$ on $[0,1]$, given $v=s$. The conditional
+mean of $|\nabla v|$ is the density of $P(s)\dd s$ with respect
+to $\nu$, at least that of $\cI(y(s))\dd s$. The latter equals
+$|u'|$ in the rearranged variables. This proves \eqref{rearranged}
+including the equality assertion. The same argument rearranges
+any $1$-Lipschitz function on the weighted interval. To see
+the needed perimeter bound there, change to the uniform
+coordinate $x=\int_0^\theta j/D$. The cost of a cut is $\cI(x)$.
+This is symmetric and concave since its derivative in the
+interior is $(n-1)\cot\theta$, with the stated zero endpoint
+values also for $n=1$. Hence it is subadditive for sums at most
+one. Each component $(a,b)$ pays at least $\cI(b-a)$ by
+subadditivity on $a,1-b$. Sum over the components and take
+limits. This applies to the coarea slices, which are unions
+of intervals up to null sets with locally finite perimeter
+in the interior.
+
+\section{A slope variable and one choice at every corner}\label{choose}
+Fix a compact subinterval of $I$ containing the given range in
+its interior. We may extend $h$ from there to the line. It is
+locally semiconvex because $h''\ge-h$. Use an affine extension
+on each side with an upward jump or no jump of derivative,
+nonpositive slope on the left and nonnegative slope on the right.
+The result is positive and still satisfies the differential
+bound. We will compare with a constant graph of the original
+volume.
+
+Maximize $\cA$ on the weighted interval among all $1$-Lipschitz
+functions of this volume, without requiring monotonicity.
+Every graph takes the value $m$ and hence stays in
+$[m-\pi,m+\pi]$. A maximum exists by uniform compactness
+and upper semicontinuity. Indeed under uniform convergence the
+slopes converge weak star in $L^\infty$ and the coefficients
+converge uniformly. The integral of the concave continuous
+function $\ell$ on $[-1,1]$ against a fixed positive density
+is upper semicontinuous, for instance by taking the infimum
+of the integrals of its affine tangents with location-dependent
+rational points of tangency in $(-1,1)$. One may first use
+finite minima and then increase the set of tangencies.
+By Section~\ref{arrange} there is a nonincreasing maximizer.
+We analyze any such maximizer $u$.
+
+Write $p=u'$, $D_p=\ell(p)$ and let $h'_\pm$ denote one-sided
+derivatives. A measurable choice
+\[
+        -h'_+(u)\le\mu\le-h'_-(u)
+\]
+is allowed at each position. Different positions of a plateau
+may initially use different choices.
+
+\begin{lemma}\label{euler}
+There is a single such $\mu$ and a constant $H$ for which
+\begin{equation}\label{momentum}
+    \frac{p}{D_p}=\frac{Z}{j r(u)^n},\qquad
+    Z(t)=\int_t^\pi n j r(u)^{n+1}(\mu D_p-H)\dd\theta,\qquad
+    Z(0)=0.
+\end{equation}
+The slope $p$ has a continuous representative with $|p|<1$
+everywhere, locally Lipschitz in the interior and
+$p=O(\sin\theta)$ at both ends.
+\end{lemma}
+\begin{proof}
+Take any measurable $q$ with $|q|\le1$ and put
+$P(\theta)=\int_0^\theta(q-p)$. Change $p$ towards $q$ by
+fraction $\epsilon>0$. Add a constant to the new graph to
+preserve volume. This is uniquely possible near zero by
+$W'>0$. The first variation of the height, uniformly, is
+\[
+        \xi=P-\frac{\int j r(u)^{n+1}P}
+                          {\int j r(u)^{n+1}} .
+\]
+By concavity, the change of $\ell$ is at least
+$\epsilon(\ell(q)-D_p)$. The directional derivative of
+$r(u)^n$ is $n r(u)^{n+1}\min_\mu(\mu\xi)$, by the two
+one-sided derivatives. Thus maximality and dominated
+convergence give
+\begin{equation}\label{choice}
+ \min_\mu B(\mu,q)\le0,\qquad
+ B(\mu,q)=\int j r(u)^n\big(\ell(q)-D_p\big)
+             +\int n j r(u)^{n+1}D_p\,\mu\,\xi .
+\end{equation}
+The minimizing choice can be made pointwise and measurably.
+
+We need one choice for \emph{all} $q$. The set of choices is
+convex and weak star compact in $L^\infty$ and each
+$B(\,\cdot\,,q)$ is continuous affine there. For any finite
+list $q_i$ the joint image of $(B(\mu,q_i))_i$ must meet the
+closed negative orthant. Otherwise strict separation gives
+nonnegative weights summing to one with
+$\sum_i w_i B(\mu,q_i)>0$ uniformly in $\mu$. Concavity in
+$q$ gives the same strict lower bound for
+$B(\mu,\sum_i w_i q_i)$, contradicting \eqref{choice}.
+Compactness now gives a simultaneous choice.
+
+Fix this $\mu$. Take $H$ to be the mean of $\mu D_p$ with
+weight $j r(u)^{n+1}$. Substitution of $\xi$ and Fubini give
+\[
+    \int \big[j r(u)^n(\ell(q)-D_p)+Z(q-p)\big]\le0
+                          \qquad\text{for every }q .
+\]
+The unique pointwise maximizer of $j r(u)^n\ell(q)+Zq$
+is $Z/\sqrt{j^2r(u)^{2n}+Z^2}$ in the interior. It is
+measurable, so $p$ agrees with it almost everywhere. This
+proves \eqref{momentum}. Since $Z$ vanishes at both ends,
+$Z/j=O(\sin\theta)$ there. All the asserted regularity follows.
+\end{proof}
+
+\section{An interval of descent cannot stop}\label{flux}
+Omit the argument $u$ in $h,r$. Differentiating \eqref{momentum}
+on an interval of strict descent $p<0$ gives almost everywhere
+\begin{equation}\label{curv}
+ \gamma+(n-1)\lambda=nH,\qquad
+ \gamma=\frac{\mu}{D_p}+\frac{h p'}{D_p^3},\qquad
+ \lambda=\frac{\mu+h p\cot\theta}{D_p}.
+\end{equation}
+Here $r(u)'=\mu p r^2$ almost everywhere. Indeed $u$ has a
+locally Lipschitz inverse on this interval. Now $\mu=-h'(u)$
+almost everywhere, of locally bounded variation, and
+\begin{equation}\label{positive}
+                      \dd\mu-h p\dd\theta\ \ge\ 0 .
+\end{equation}
+For a direct verification let $J'=h$. The function $h'+J$
+has nonnegative distributional derivative. Its negative,
+composed with the decreasing $u$, is nondecreasing.
+
+Put $R=r\sin\theta$. The decisive identity of measures is
+\begin{equation}\label{identity}
+       \dd\big((\lambda-H)R^n\big)
+         = \frac{R^n}{D_p}\big(\dd\mu-h p\dd\theta\big).
+\end{equation}
+Indeed $R'/R=\cot\theta+\mu p/h$. Differentiating $\lambda$
+in \eqref{curv} gives
+\[
+   \dd\lambda=(\gamma-\lambda)\frac{R'}R\dd\theta+
+                  \frac{\dd\mu-hp\dd\theta}{D_p}.
+\]
+Only $\mu$ can contribute a singular derivative. Use
+$\gamma-\lambda=n(H-\lambda)$ to obtain \eqref{identity}.
+The formula also works when $n=1$, with $\lambda$ simply the
+displayed auxiliary function.
+
+Take a component $(l,u_1)$ of $\{p<0\}$. At a pole the
+quantity $(\lambda-H)R^n$ tends to zero, since $\lambda$
+is bounded by Lemma~\ref{euler}. At an interior left endpoint
+$p(l)=0$. The interior trace of $\mu$ exists by the one-sided
+limits of $h'$. By \eqref{curv} the essential right limit
+of $p'$ equals $n(H-\mu(l+))/h$. This must be nonpositive
+because $p<0$ to the right. Thus $\lambda(l+)\ge H$.
+At an interior right endpoint the same argument gives
+$\lambda(u_1-)\le H$. The nondecreasing quantity in
+\eqref{identity} starts nonnegative and ends nonpositive.
+It vanishes identically.
+
+Consequently $h''+h=0$ on the open range of this component,
+by \eqref{positive} and the invertibility of $u$ there. Also
+$\lambda=\gamma=H$, whence
+\[
+             \left(\frac p{D_p}\right)'
+                        =\frac p{D_p}\cot\theta .
+\]
+The ratio is a negative constant times $\sin\theta$, so the
+component has no interior endpoint. Integrating proves that
+every nonconstant nonincreasing maximizer is of the form
+\begin{equation}\label{meridian}
+                      u=a+\arcsin(b\cos\theta),\qquad 0<b<1 ,
+\end{equation}
+and its entire open range has $h''+h=0$.
+
+\section{The model and the equality distribution}\label{model}
+We verify that every graph in \eqref{meridian} with the prescribed
+model on its range has the same area as its comparison slice.
+This will also compute the maximum. After a translation write
+$h(s)=C\cos s$ on the range, $C>0$, and use the model extended
+to $|s|<\pi/2$. Use the new origin also for $a$ in \eqref{meridian}.
+The range condition is $|a|+\arcsin b<\pi/2$.
+
+There are unique $\chi>0$ and $|m_*|<\pi/2$ satisfying
+\[
+      \tanh\chi=b/\cos a,\qquad \tan m_*=\cosh\chi\tan a .
+\]
+Keeping $m_*$ fixed, vary $\chi$ back to zero. This gives a
+family of graphs of the same form, starting from the constant
+$m_*$ at zero. Their equation is
+\begin{equation}\label{moving}
+   \cosh\chi\tan u-\sinh\chi\sec u\cos\theta=\tan m_* .
+\end{equation}
+Differentiation gives
+\[
+ \partial_\chi u=\cos u\cos\theta+\sin u\sin\theta\,u',
+ \qquad
+ j\sec^{n+1}u\,\partial_\chi u
+                 =\frac1n\partial_\theta(\sin^n\theta\sec^n u).
+\]
+Thus volume is constant for real $n\ge1$. For area, direct
+substitution in \eqref{curv} gives
+$\lambda=\gamma=C\sin a/\sqrt{1-b^2}=C\sin m_*$. Indeed
+$D_p=\sqrt{1-b^2}/\sqrt{1-b^2\cos^2\theta}$ and
+$p/D_p=-b\sin\theta/\sqrt{1-b^2}$. By integration by parts
+as in \eqref{momentum}, the first variation of area is
+$n C\sin m_*$ times the first variation of volume, with no
+endpoint term since $p=0$ at the poles. Hence area is constant
+as well. The equal-volume slice $m=m_*$ lies within the actual
+range. Any extension cancels in this comparison.
+
+This proves \eqref{bound} by maximization. If equality holds
+in the original problem, its rearrangement is itself a maximizer.
+Unless constant, \eqref{meridian} and the conclusion about the
+metric therefore hold and the joint law in Section~\ref{arrange}
+must agree. For the sphere let $f=\sin(v-a)$. Then
+\[
+             \int f=0,\qquad \int|\nabla f|^2=n\int f^2 ,
+\]
+by that joint law and the rearranged function $b\cos\theta$.
+The first eigenspace gives $f=b\,x\cdot e$. Conversely such a
+graph has exactly the required law. This proves Theorem~\ref{main}.
+On any base as in the theorem, the same argument up to the joint
+law gives a characterization. The law of $f$ must be that of
+$b\cos\theta$ and $|\nabla f|^2=b^2-f^2$ almost everywhere.
+With the model on the range these conditions also suffice.
+
+\begin{corollary}\label{pinch}
+If $h''+\kappa h\ge0$ for $0\le\kappa<1$, then
+\begin{align*}
+ r(m)^n-\cA(v)&\ge \int_M r(v)^n
+     \left(\sqrt{1-\kappa|\nabla v|^2}-\sqrt{1-|\nabla v|^2}\right)\\
+   &\ge \frac{1-\kappa}{2}\int_M r(v)^n|\nabla v|^2 .
+\end{align*}
+The coefficient in the second line is sharp on $S^n$.
+\end{corollary}
+\begin{proof}
+Use height $\sqrt\kappa\,s$ with the same values of $h$ in
+Theorem~\ref{main}, taking a limit for $\kappa=0$. The
+comparison height scales by the same factor. Rationalize for
+the second line and test $h(s)=\cos(\sqrt\kappa\,s)$ near zero
+with a small multiple of a coordinate to see sharpness.
+\end{proof}
+
+\paragraph{Checks for the singular term.}
+The script \texttt{spacelike\_check.py} tests 60 graphs of
+the form \eqref{meridian}, including noninteger dimensions.
+It adds a positive multiple of $(s-a)_+$ to $\cos s$ in
+120 further tests. Then $\gamma=\lambda$ but the common value
+varies. The measure $\dd\lambda$ has a positive atom equal to
+that multiple divided by $\sqrt{1-b^2}$ at $\theta=\pi/2$.
+The script integrates $R^n\dd\lambda$ by parts and compares it
+with the sum of the atom contribution and the integral of the
+ordinary derivative. These computations are independent checks.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{LS} B.~Lambert and J.~Scheuer,
+\href{https://arxiv.org/abs/1910.06696}{Isoperimetric problems
+for spacelike domains in generalized Robertson--Walker spaces},
+Theorem 1.1.
+\bibitem{circle} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/80ad5b462/research/warped-cylinders/a-circle-at-every-area.pdf}{A circle at every area},
+24 December 2026.
+\end{thebibliography}
+\end{document}
