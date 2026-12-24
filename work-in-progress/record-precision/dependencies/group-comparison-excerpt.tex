@@ -1,0 +1,59 @@
+Use five travelling coordinates $A=\C^5$, for instance
+the fourth exterior block in its dual basis. Both
+the full letter group $G=\SU(5)$ and the reduced group
+$G=S(\U(3)\times\U(2))$ act by the corresponding
+matrices in these coordinates. Dualization preserves
+each set of matrices. Use a finite auxiliary system $B$
+of unknown dimension, an arbitrary joint density $\tau$
+and a common final effect $0\le E\le I$. A single
+inserted amplitude $M$ on $A$ has success probability
+\begin{equation}\label{eq:turnscore}
+ f(M)=\tr E(M\otimes I)\tau(M^\dagger\otimes I).
+\end{equation}
+Any fixed processing after the insertion can be pulled
+back into $E$. This is a one-use model. It excludes a
+record of the setting reaching the detector by another
+route, and requires that a failed path is never accepted
+as a return. In \cref{sec:liftvote} the insertion is
+$M=P(W)$, after coherent summation. Known common padding
+factors are removed. The input to this section already
+uses complex amplitudes.
+
+Calibrate on the identity and the arithmetic rotation
+\[
+ T=\diag(-1,-1,1,-\omega,-\bar\omega),\qquad
+                \omega^2+\omega+1=0 .
+\]
+It belongs to both groups. The two block traces are
+$-1,1$. Put
+\[
+ \bar f(M)=\int_G f(gMg^{-1})\,dg,\qquad
+          f(I)=1,\qquad \eta=\bar f(T).
+\]
+Use probability Haar measure. If the detector is frame
+independent this is one rotation in any frame. Otherwise
+the experiment uses a random common frame, drawn afresh
+before each attempt, for the return as well as for
+calibration. One rejection in a chosen frame alone does
+not imply $\eta=0$. In the exact zero case there is
+also a finite arithmetic test below.
+
+\begin{theorem}[One score and the electric energy]
+\label{thm:turnrate}
+With full letter changes the entire averaged score is
+\[
+  \bar f(M)=(1-\eta)|\tr M/5|^2+
+                            \eta\,\tr(M^\dagger M)/5 .
+\]
+With the block group, $\eta=0$ still forces
+$f(M)=|\tr M/5|^2$ on every block diagonal matrix.
+In either case use the single-success rule of
+\cref{eq:liftvote} with $\bar f(P(W))$. For this
+statement use the comparison product of
+\cref{sec:liftvote} on the corresponding group modulo
+the five scalar fifth roots, with the same cost $L$,
+time scaling and half weights. The extra link energy
+on central character $\ell$ is
+\[
+                  d_\ell=\frac{\ell(5-\ell)}{20}D_G ,
+ \qquad

@@ -1,0 +1,12 @@
+Fresh finite-check execution on pinned source and archived table (2026-12-24).
+The exact Python checker bodies were run against the transferred table in memory;
+no source or table was edited. Python 3, NumPy, one OpenBLAS thread; exit 0.
+
+625 labels, orbit matrix rank 72 mod 11, 13 calibrations, minimum 0.1978987.
+146 laws, exact and 4 error patterns, worst observed rate error 0.00033152577.
+Archived table agrees.
+3125 shifts, 125 invisible, 625 ratios, max rate error 8.881784197001253e-17
+
+The rank check is exact modular arithmetic; the transform, archived values
+and error-pattern checks are numerical. No general theorem verification,
+Lean replay, or physical implementation is claimed.

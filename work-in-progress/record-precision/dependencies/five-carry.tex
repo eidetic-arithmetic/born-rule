@@ -1,0 +1,255 @@
+\section[Five states and a sharp price for forward calls]{Can the apparatus keep working without a reset?}
+\label{sec:fivecarry}
+
+The obstruction of \cref{thm:longreader} depends on
+the five available powers. Permit a different
+implementation of the same five characters. Count
+every traversal, even when its central contribution
+later cancels. We will remove inverse access and the
+reverse scan, at an exactly determined price in the
+following experiment.
+
+Choose an integer reference of $d$ calls per tick.
+The running excess is $h_i=h_{i-1}+k_i-d$, with
+$h_0=0$, where $k_i$ counts forward calls to the
+same proposed square at occasion $i$. Seal the excess
+at occasion boundaries as before. Choose the count
+coherently before using that proposal, keeping the
+count alternatives distinct through the calls.
+Allow arbitrary isometries independent of the hidden
+proposal around and between calls. No side channel
+supplies its projective part. Use a fixed public
+schedule with coherent bypass. A permanent record
+of active slots would change this experiment.
+
+\begin{theorem}[Five positions suffice and four do not]
+\label{thm:carryrange}
+For independent fifth-root queries, perfect reading
+at every length with bounded excess and allowed counts
+in a nonnegative integer interval $[A,B]$ requires
+\[
+                 A\le d-4,\qquad B\ge d+4 .
+\]
+These conditions suffice with five consecutive
+counter values. At least five values are necessary.
+Thus the least forward rate is four, with eight slots.
+\end{theorem}
+\begin{proof}
+Every residue word must occur in the Fourier support
+by \cref{thm:sealedword}. If $B<d+4$, repeating
+residue $d+4$ modulo five requires a strict deficit
+at every occasion. If $A>d-4$, repeating $d-4$
+forces a strict surplus. Either exhausts a bounded
+counter. The five final residues require five heights.
+
+Prepare successive independent equal superpositions
+of $r_i\in\{-2,-1,0,1,2\}$ with $r_0=0$. Use
+\[
+                 k_i=d+r_i-r_{i-1}.
+\]
+The exact height is $r_i$. The old position passes
+into an output cell and the new one takes its place.
+The phase exponent modulo five is
+\[
+ \sum_i k_i b_i=d\sum_i b_i+
+      \sum_{i<m} r_i(b_i-b_{i+1})+r_m b_m .
+\]
+A fixed Fourier decoder thus reports successive
+differences after one further occasion. At termination
+it reads $b_m$ on the final position. All letters
+follow by addition. The two positions allow coherent
+uncomputation of the slot controls before decoding
+the older cell. A swap implements the height update
+with retention of the old value.
+\end{proof}
+
+A common shift of all past $b_i$ by $q$ multiplies
+each path by $\zeta^{q(ld+h_l)}$ after $l$ occasions.
+Every observation commuting with the still sealed
+height is blind to this change. The differences recover
+the entire distinguishable quotient. Absolute readings
+need the final release or another reference.
+
+\subsection{One additional call per tick}
+
+Use exactly the centred five positions in the
+$\SU(5)$ temporal comparison of \cref{sec:clocktransfer}.
+First work with free independent temporal increments
+on one link, without spatial weights. In travelling
+coordinates write the proposal as $\zeta^{b_i}U_i$,
+where the nearest lifts $U_i$ have the conjugation
+and inversion symmetric law of \cref{sec:liftvote}.
+In particular
+\[
+            \mathbb E U_i=\lambda_a I,\qquad
+            \lambda_a=1-\tfrac6{25}a+o(a).
+\]
+Indeed the trace divided by five has quadratic
+term $-\|X\|^2/10$ for $U_i=e^X$, and the 24
+coordinates have variance $a/10+o(a)$.
+
+\begin{theorem}[The sharp forward rate at minimum range]
+\label{thm:carryprice}
+At rate five a fixed forward reader with nine slots
+has probability of any wrong letter tending to zero
+for every fixed duration and finite box. At rate
+four even arbitrary auxiliaries and a joint decoder
+cannot do so. If $P_a$ is all-word success at rate
+four on one free link and $m=\lfloor T/a\rfloor$,
+\[
+ \liminf_{a\to0}(1-P_a)\ge
+               \frac{1-\exp(-24T/625)}{25}.
+\]
+Bounded projective spatial weighting preserves a
+positive lower bound for every fixed $T>0$ and
+finite box. Below four success tends to zero.
+\end{theorem}
+\begin{proof}
+We prove the upper and lower bounds separately.
+
+\paragraph{Match the fluctuation in every arm.}
+At $d=5$ the counts are $1,\ldots,9$. Use a fresh
+normalized identity pair $\Phi$ with the first
+coordinate travelling and a binary flag initially
+$e$. Put $v=\Phi\otimes e$. For each $k$ choose
+$k$ real plane rotations $R_j$ with $\sum_j R_j e=e$.
+For odd $k$ take identity and opposite pairs.
+For even $k$ take angles $\pm\pi/3$ and opposite
+pairs. On the identity-pair line act trivially and
+on its orthogonal complement rotate the flag by
+$R_j$, giving a unitary $C_j$. Execute in order
+the $k$ forward calls
+\[
+                  C_j(W\otimes I)C_j^\dagger .
+\]
+Only the known rotations are inverted. After removing
+$\zeta^{k b}$ the output on $v$ has the same linear
+term at every count,
+\[
+               v+((X\otimes I)\Phi)\otimes e+O(\|X\|^2),
+\]
+since $\tr X=0$. Compare with one ordinary call of
+$U$ on $v$. The inner product differs from one by
+$O(\|X\|^3)$. All quadratic terms in this scalar
+are real. Terms on a single call use $\tr X^2/5$,
+and terms on two calls pair first derivatives with
+real flag overlaps. Normalization and the matching
+linear terms cancel the real quadratic discrepancy.
+
+Keep the pairs and flags. In the ideal comparison
+their final state is independent of the height word.
+Postpone Fourier measurements in the proof. The
+overlap estimate of \cref{lem:clockecho} on the
+orthogonal height words gives mean trace distance
+$O_T(a^{1/4})$ at fixed volume. Immediate measurement
+of expired positions is equivalent since they are
+never touched again.
+
+\paragraph{The unavoidable empty arm.}
+At $d=4$ every residue word specifies the entire
+height history uniquely. Indeed $h_i$ represents
+$\sum_{l\le i}(k_l-d)$ modulo five in the allowed
+range. Thus it specifies actual counts. Assign
+missing paths zero vector. Under uniform counting
+of residue words the $h_i$, $i\ge1$, are independent
+uniform positions. A zero call occurs on $2\to-2$,
+a single call on $2\to-1$ or $1\to-2$.
+
+Regard the stacked columns $z_j(U)$ of
+\cref{thm:longreader} as functions of the independent
+$U_i$ with values in a common Hilbert space. For
+$Q=5^m$ we have
+\[
+     \sum_j\|z_j\|_{L^2}^2=1,\qquad
+       P_a=Q^{-1}\Big\|\sum_j z_j\Big\|_{L^2}^2 .
+\]
+Split these functions orthogonally by the constant
+or mean-zero projection in each variable $U_i$ for
+$i\ge2$, leaving $U_1$ in the common Hilbert space.
+In every component with at least one mean-zero
+variable the columns with zero calls at that occasion
+vanish. This removes $1/25$ of the columns. Thus
+by Cauchy--Schwarz such components contribute at
+most $24/25$ times their total squared norm to
+success.
+
+Let $z_j^0$ be the remaining constant component,
+$M=\sum_j\|z_j^0\|^2$, and $n_j$ the number of
+single calls after the first. For small $a$,
+\[
+             \sum_j\lambda_a^{-2n_j}\|z_j^0\|^2\le1 .
+\]
+Indeed replace each single-call branch after the
+first by identity in place of $U_i$, keeping its
+central phase. This is a unitary substitution on
+a controlled branch. Average the modified apparatus
+in amplitude over $U_2,\ldots,U_m$. Its columns are
+$\lambda_a^{-n_j}z_j^0$ by multilinearity and the
+unique count history. Averaging is contractive
+and Parseval gives the inequality. No such substitution
+is justified if zero-call branches also have access
+to the projective matrix.
+
+Hence by weighted Cauchy--Schwarz the constant
+contribution is at most both $M$ and
+$L=Q^{-1}\sum_j\lambda_a^{2n_j}$. In total
+\[
+ P_a\le\min(M,L)+\tfrac{24}{25}(1-M)
+               \le 1-(1-L)/25 .
+\]
+Under uniform counting $n_j/m\to2/25$ in probability
+by the law of large numbers for even and odd
+transitions separately. Thus $L\to\exp(-24T/625)$.
+In the normalized ensemble spatial weighting retains
+at least $e^{-T\operatorname{osc} V}$ times the free
+failure bound up to vanishing comparison errors.
+One may first condition on other independent links,
+which supply no information on this one. At smaller
+integer rates a fixed run of a single residue forces
+overflow from every starting height. Independent
+disjoint chances for that run make the Fourier
+support fraction tend to zero.
+\end{proof}
+
+\begin{corollary}[One law with intermediate insertions]
+\label{cor:carrytime}
+At rate five the limiting corrected history of this
+reader has the nearest-lift transfer $H_0$ of
+\cref{sec:clocktransfer}, including any fixed finite
+list of bounded continuous invariant multiplication
+insertions at prescribed times. The early-loop
+discrepancy of \cref{cor:earlyloop} disappears.
+The two extra counter energies of
+\cref{thm:windowstatic} disappear as well.
+\end{corollary}
+\begin{proof}
+Couple to the same proposals with nearest lifts
+everywhere. The probability of any difference tends
+to zero. On the nearest history split the transfer
+product at the insertions and use strong convergence
+and uniform bounds on each segment as in
+\cref{thm:clocklimits}.
+\end{proof}
+
+\paragraph{A finite control schedule.}
+A token circulates around nine ordered slots. With
+both positions present a reversible comparison
+enables slot $j$ precisely when $j\le5+r_i-r_{i-1}$.
+Apply the prescribed flag controls, undo the enable
+bit from the same two positions and advance the
+token on either route. A wrap triggers output and
+exchange. This can use a circulating record as in
+\href{https://github.com/Jason1649/Math/blob/6cf7f7169/research/arithmetic-to-physics/clock-reconstruction/sections/folded.tex}
+{Clock Reconstruction III, section 21} if service
+returns a clean token with equal delay on both
+routes. No clock reading or table of future extension
+counts is needed. All fixed matrices have algebraic
+entries. Each occasion consumes one fresh five-level
+cell and one pair with a binary flag. Used cells
+leave as output or retained junk. Active storage
+is bounded, total records grow linearly. A trigger,
+matched coherent bypass, a stable square for the
+slots, fresh preparations and a terminal signal
+are inputs. Neither an autonomous supply of these
+resources nor their selection by nature follows
+from the rate theorem.

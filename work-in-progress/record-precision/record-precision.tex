@@ -1,0 +1,557 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.86in]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\newcommand{\HH}{H_0}
+\newcommand{\F}{\mathbb F_5}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\UU}{\mathrm U}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\supp}{supp}
+\title[Precision of two-date measurements]{One reading for a timing error\\and the precision needed for a whole law}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+In the two-date inverse problem for a fresh weak record, one bounded
+nonnegative matrix element can test for any visible timing jump.
+No reference measurement is needed. We compute the exact supremum
+of its worst-case separation subject to a zero null signal. The
+separation after allowing for the neutral transfer is independent of
+graph size up to a factor between $1/4$ and $3/10$. For recovering
+the full law we give precision bounds on raw elements, an exact
+scalar query count, and a shorter deterministic experiment under
+a sparsity promise. On a long cycle the precision cost of recovering
+spatial rates grows exponentially at fixed duration, even in the free
+model. The exponent is sharp.
+\end{abstract}
+\maketitle
+
+\section{What can be measured}\label{s:model}
+Use the limiting experiment G435--G436 of \cite{inverse}. The graph
+is finite, oriented and connected, without charged matter, with
+cycle rank $b\ge1$. Use one fresh joint pure record per occasion,
+real weak Gram expansion, the Fourier reader, and a common mesh index
+across links. Write $Q$ for the quotient of $\F$ edge labels by
+vertex differences, identified with $\F^b$ by the fundamental cycles
+of a spanning tree. Put $N=5^b$. The dual group consists of flows.
+The visible rates $\mu$ on $Q^2\setminus\{(0,0)\}$ are nonnegative
+and invariant under negation and $(w,u)\mapsto(w+u,u)$. Conversely
+every such measure occurs with unrestricted joint tables.
+A tree has no visible rates.
+
+At duration $T>0$ the central shifts at the first mesh slice of the
+\emph{completed} history and its terminal slice are $Y$ and $X$,
+respectively, up to a common sign. Here $(X,Y)$ is the sum of
+Poisson jumps $(w,u)$ of rates $\mu(w,u)$ up to time $T$.
+Stopping at the first slice would change the experiment.
+The nearest-lift transfer on invariant states is
+\[
+      e^{-T\HH},\qquad \HH=-\tfrac1{20}\sum_e\Delta_e+V,
+                    \qquad 0\le V\le V_* ,
+\]
+with the trace metric, probability Haar measure $dg$, and bounded
+real projective potential. Both $G=\SU(5)$ and
+$G=S(\UU(3)\times\UU(2))$ are allowed \cite{clock,groups}.
+All functions below are invariant under vertex gauge changes.
+Write $R_z$ for central translation by $z\in Q$. It commutes with
+the heat transfer. The real scalar readings used here are real
+parts of
+\[
+ \mathcal S(h,f,p)
+   =\E\langle h,(R_Y f)\,e^{-T\HH}(R_X p)\rangle.
+ \tag{1}\label{eq:S}
+\]
+The three arguments are the initial pairing, first insertion and
+terminal function. We use bounded continuous functions of sup norm
+at most one. Formula \eqref{eq:S} follows by the two-date law,
+conditioning on the shifts and using the vanishing nearest-lift
+first segment. Equivalently one can project the two insertions
+onto their finitely many central characters first.
+A calibrated query measures the signal and the corresponding
+no-shift element. We charge each scalar to the precision budget.
+Errors are worst-case absolute errors in these limiting elements.
+Mesh error, state preparation, the representation of a function,
+and the number of repetitions to estimate an element are separate
+costs. In particular the $o(a)$ in a weak Gram expansion has no
+specified modulus here.
+
+\section{One uncalibrated test}\label{s:one}
+Put $g_0=e^{-T\HH}\one$ and $Z=\int g_0\,dg$. Positivity and
+comparison with constant potentials give
+$e^{-TV_*}\le g_0\le1$, for instance by the heat product formula.
+The function $g_0$ is central-translation invariant.
+Write
+\[
+ B=\sum_{u\ne0,w}\mu(w,u),\quad
+ a_1=1-\cos(2\pi/5),\quad a_2=1-\cos(4\pi/5),\quad
+ p_*(t)=1-\tfrac15(1+2e^{-a_1 t}+2e^{-a_2 t}).
+\]
+By G436, $B=0$ is exactly the common spatial history condition.
+
+\begin{theorem}\label{t:one}
+Use $\mathcal S(h,f,\one)$ with $0\le f,h\le1$ and require zero
+reading whenever $B=0$. For any $\beta>0$ the supremum over these
+tests of the infimum over $B\ge\beta$ is
+\[
+              Z\frac{N+1}{4N}\,p_*(T\beta).
+\]
+No mixing of different experiments is required. For any prescribed
+loss $\epsilon>0$ a single fixed continuous pair guarantees at least
+$(1-\epsilon)$ times this value. The pair can instead be designed
+using just Haar measure to guarantee the same lower estimate with
+$Z$ replaced by $e^{-TV_*}$. Any absolute error strictly below
+half a guaranteed gap allows a threshold decision.
+\end{theorem}
+
+\begin{lemma}\label{l:cut}
+On one uniform $Q$-orbit the optimal guaranteed reading over
+nonzero displacements, with nonnegative contractions and null
+reading zero, is $(N-1)/(4N)$. Two complementary-indicator designs
+can be given equal weight to get $(N+1)/(4N)$ at \emph{every}
+nonzero displacement.
+\end{lemma}
+\begin{proof}
+The supports are disjoint. Passing to support indicators increases
+or preserves every reading. For supports of sizes $a,c$ the total
+unnormalized count over nonzero shifts is $ac\le(N^2-1)/4$.
+The average is at most $(N+1)/4$, a half integer. Thus the least
+integer count is at most $(N-1)/4$.
+
+Identify $Q$ additively with the field of $N$ elements. Take $A$
+the nonzero squares and $h=\one_A$, $f=\one_{A^c}$. Complementing
+the cut preserves the count, since a permutation has as many edges
+entering as leaving. Editing one point changes the count by at most
+one. Multiplication taking any nonzero shift to any other sends
+$A$ to itself or to its complement minus zero. Hence the counts
+differ by at most one and average $(N+1)/4$, proving the first
+assertion. Multiplication by a nonsquare interchanges the two
+equally large classes of shifts. Use this new cut for the second
+design.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:one}]
+Write $S_y=\int h(R_y f)g_0\,dg$. When $B=0$ we get $S_0$.
+The null condition implies $hf=0$ almost everywhere. Average the
+integrand over central translates. The disjoint-support count in
+Lemma~\ref{l:cut} bounds the average of $S_y$ over $y\ne0$ by
+$Z(N+1)/(4N)$. Only the average bound can be used here, since
+different orbits can have their minima at different displacements.
+
+For a rate $\beta$ equally split between $\pm u$ in the second
+coordinate, $u\ne0$, the probability of a nonzero $Y$ is
+$p_*(T\beta)$ by Fourier inversion on its line. These rates are
+allowed by spreading the first coordinate uniformly along that line.
+Averaging over uniform nonzero $u$ makes the nonzero part of $Y$
+uniform. This proves the upper bound. For any timing rate $B>0$
+write $\nu$ for its normalized second-coordinate law. Then
+\[
+ \pr(Y=0)=\frac1N\sum_{\ell\in\widehat Q}
+ \exp\left[-TB\sum_{u\ne0}\nu(u)
+       (1-\cos(2\pi\ell\cdot u/5))\right]
+ \ \le\ 1-p_*(TB).
+\]
+Apply convexity of the exponential before averaging the characters.
+Every $u\ne0$ gives the same character average. The lower bound
+on $\pr(Y\ne0)$ increases with $B$ and needs no upper rate limit.
+
+Here is how to implement the two cuts inside one continuous pair.
+Let $z_i$ be the normalized defining trace on fundamental cycle $i$.
+Its phase gives a sector in a division of the circle into five
+equal arcs. Away from the cuts and zeros this gives a label in $Q$
+which advances by $y$ under $R_y$. The exceptional sets have Haar
+measure zero. Indeed each cycle holonomy has Haar law by its chord.
+A trace on either connected group is analytic and is not confined
+to a line, as seen at the five scalar matrices. Likewise $|z_1|$
+has no atoms since its square is nonconstant and analytic.
+
+Split by a median of $|z_1|$ for the measure $g_0\,dg$.
+On one side apply the first cut to the label, on the other side
+the second. The choice of side is invariant along the entire orbit.
+Averaging over the central translations thus gives exactly
+$Z(N+1)/(4N)$ for every nonzero $y$ before smoothing.
+Multiply both functions by an invariant continuous factor between
+zero and one, zero on all boundaries, tending to one off them.
+For example take the minimum of one and a large multiple of the
+distance in the trace coordinates to the sector rays and the median
+boundary. Extend by zero there. The supports remain pointwise
+disjoint in the sense $hf=0$. Dominated convergence suffices
+simultaneously for the finitely many displacements.
+With a Haar median and smoothing chosen in Haar measure, use
+$g_0\ge e^{-TV_*}$ pointwise instead. This proves the theorem.
+\end{proof}
+
+If the second point were an independent uniform point translated
+by $y$, every displacement would give the same answer. Also, if
+the functions had to be nonnegative analytic functions, a zero
+null reading would force one of them to vanish identically.
+The construction uses continuous multiplication insertions as
+permitted in \cite{bounded}. It need not be a single cycle character.
+
+\section{Character measurements and errors before division}\label{s:cal}
+For a terminal character $k$ and first character $\ell$ the ratio
+to the same no-shift reading is
+\[
+ R(k,\ell)=e^{-T L(k,\ell)},\qquad
+ L(k,\ell)=\sum_{w,u}\mu(w,u)
+ \big[1-\cos(2\pi(k\cdot w+\ell\cdot u)/5)\big].
+ \tag{2}\label{eq:L}
+\]
+This uses simultaneous negation symmetry. The origin is omitted from
+all rate sums. For any pair with those characters, the complex signal
+is the reference multiplied by this positive real number. Thus we may
+work with a real part whenever its reference is positive.
+
+\begin{theorem}\label{t:count}
+The exact number of real scalar signals needed for unrestricted
+recovery in the limiting two-date experiment with known baseline is
+\[
+           M=\frac{N-1}{2}+\frac{N(N-1)}{10}.
+\]
+One calibrated character signal per dual orbit suffices. The lower
+bound allows arbitrary adaptive choices in \eqref{eq:S}, with
+no charge for calibration.
+\end{theorem}
+\begin{proof}
+On the rate side take orbits by sign and $(w,u)\mapsto(w+u,u)$.
+At $u=0$ a nonzero pair has orbit size two, otherwise ten.
+On the character side use sign and $(k,\ell)\mapsto(k,\ell+k)$
+with the same orbit count. Fill out $L$ by symmetry and $L(0,0)=0$.
+Its normalized Fourier coefficients are the total rate at zero
+and $-\mu$ elsewhere. Thus the real linear map from rates to
+nonzero orbit values of $L$ is invertible. Exponentiating pointwise
+sends the strictly positive rate cone onto an open subset of
+$\mathbb R^M$ in the $R$ coordinates.
+
+Every scalar in \eqref{eq:S} is affine in those coordinates, by the
+finite character projections. Follow the adaptive transcript at an
+interior point. Fewer than $M$ affine readings leave a nonzero
+common kernel direction for their linear parts. A small perturbation
+in that direction stays in the open set and gives exactly the same
+transcript. This proves necessity even with discontinuous decisions.
+\end{proof}
+
+\paragraph{Testing just the timing component with characters.}
+The $b$ tests $k=0$, $\ell$ a fundamental basis vector, detect all
+timing. For each use $f=h=z_i$, $p=\one$ in \eqref{eq:S}. The
+reference is $\int|z_i|^2g_0\,dg\ge e^{-TV_*}/25$, by character
+orthogonality since the defining representation contains at least
+one irreducible. It can be acquired without a no-shift device by
+using $h=p=\one$, $f=|z_i|^2$ on the noisy device.
+If $B\ge\beta$ some exponent $L$ is at least $a_1\beta/b$ by
+summing over the basis. If each nonzero atom has mass at least
+$\lambda$, then some $L$ is at least $10a_1\lambda$ since a timing
+orbit has ten points.
+
+Fewer than $b$ character queries cannot suffice for the unrestricted
+yes-or-no test, even adaptively. Run them at a spatial law with
+positive mass on all $w\ne0$. Choose a nonzero $u$ annihilating all
+the $\ell$ queried. Add a positive timing orbit with second component
+$\pm u$ and subtract its first marginal off zero from the spatial
+law, taking the perturbation small enough. For all queried pairs
+the exponents agree, since the contribution at $w=0$ vanishes too.
+This lower bound concerns single character pairs. Theorem~\ref{t:one}
+combines characters in one reading.
+
+\begin{lemma}\label{l:error}
+Suppose a raw signal $A=D R$ and calibration $D\ge d>0$ each have
+absolute error at most $\eta$, and the total rate is at most $\Lambda$.
+Put $r_0=e^{-a_2T\Lambda}$. If
+\[
+                  \eta\le d\,r_0\tanh(T\varepsilon/2)
+\]
+for a finite $\varepsilon>0$, both observed values are positive
+and the recovered exponent differs by at most $\varepsilon$.
+With this guarantee on the full orbit list, every individual
+recovered rate has absolute error at most $\varepsilon$.
+\end{lemma}
+\begin{proof}
+Both true values are at least $d r_0$. With
+$t=\eta/(d r_0)<1$ the logarithmic error is at most
+$\log((1+t)/(1-t))\le T\varepsilon$. The normalized inverse Fourier
+transform has maximum row sum of absolute values one.
+\end{proof}
+
+For the timing decision alone, logs are unnecessary. If some $L$
+under the alternative is at least $c$, the corresponding difference
+$D-A$ is at least $d(1-e^{-Tc})$, and all differences vanish under
+the null. Raw error strictly less than a quarter of this gap suffices
+by thresholding the largest observed difference at half the gap.
+
+\section{Lower bounds on the calibration itself}\label{s:heat}
+We give two ways to obtain the $d$ in Lemma~\ref{l:error}. Both
+retain the two dates of the original experiment.
+
+\subsection{Unit-modulus probes for the block group}\label{s:det}
+For $G=S(\UU(3)\times\UU(2))$ write $D_3(U)$ for the determinant
+of its three-dimensional block. This character has central charge
+three. Lift the coordinates of $2k$ in the fundamental cycle basis
+to integers, and take the corresponding integer combination $m_e$
+of oriented cycles. It is an integer flow, with $3m_e=k_e$ modulo
+five. Set
+\[
+ P_k=\prod_e D_3(U_e)^{m_e},\qquad E_k=\tfrac3{50}\sum_e m_e^2 .
+\]
+This is gauge invariant. The trace metric identifies the differential
+of the phase of $D_3$ with the traceless diagonal having entries
+$2/5,2/5,2/5,-3/5,-3/5$, up to the factor $i$. Its squared norm is
+$6/5$, so the free energy is $E_k$. Use the initial pairing
+$h=P_\ell P_k$, the first insertion $P_\ell$ and the terminal $P_k$.
+For every $\ell$ the same calibration works, namely
+\[
+ D_k=\langle P_k,e^{-T\HH}P_k\rangle
+           \ge e^{-T(E_k+V_*)}.
+\]
+Here $\|P_k\|_2=1$ and the spectral Jensen inequality applies.
+For $V=0$ the value is exactly $e^{-TE_k}$. Opposite flows can
+use conjugate functions, hence only $(N+1)/2$ calibrations.
+These are bounded continuous invariant functions, extending the
+specific choice of trace powers in the proof of G435.
+
+\subsection{Original cycle traces for either group}\label{s:traces}
+Write $k$ in the fundamental cycle basis using balanced exponents
+$r_i\in\{-2,-1,0,1,2\}$. Put $P_k$ equal to the product of
+$z_i^{r_i}$, using a power of the conjugate for a negative exponent,
+\emph{never} a reciprocal. Let $a=\sum_i |r_i|$ and
+$m_e=\sum_{i:\,e\in C_i}|r_i|$ for fundamental cycles $C_i$.
+Use $P_\ell$ defined in the same way and write $s$ for the number
+of its nonzero exponents. Define
+\[
+ M_k=25^{-a}\exp\left[-2T\left(V_*+\tfrac6{25}\sum_e m_e^2\right)\right],
+                 \qquad t=\left(\frac{M_k}{2\cdot13^s}\right)^4.
+\]
+\begin{theorem}\label{t:trace}
+In the original calibration with $h=P_\ell e^{-T\HH}P_k$,
+$f=P_\ell$, $p=P_k$, the squared norm reference satisfies
+\[
+             D_{k\ell}=\|P_\ell e^{-T\HH}P_k\|_2^2
+                                  \ge \tfrac12 t^2 M_k .
+\]
+If one can replace $P_\ell$ in both positions by the continuous
+contraction $P_\ell/\max(t,|P_\ell|)$ the lower bound becomes
+$M_k/2$.
+\end{theorem}
+\begin{proof}
+Condition on the tree links. The chord holonomies are independent
+Haar variables, so the $z_i$ are independent. Each has
+$\E|z_i|^2\ge1/25$ and Jensen gives $\|P_k\|_2^2\ge25^{-a}$.
+On link $e$ this polynomial belongs to the coefficient space of
+a tensor product of $m_e$ defining or dual factors. On one such
+factor the positive Casimir is bounded by $24/5$ by the trace
+calculation on $\SU(5)$ \cite{casimir}. Restriction to the block
+Lie algebra only drops squares of derivatives. On $m_e$ factors
+each generator is a sum. Cauchy--Schwarz and summation over an
+orthonormal basis give a bound $(24/5)m_e^2$ for the Casimir.
+It passes to the coefficient space by decomposing into irreducibles.
+Spectral Jensen now gives $\|e^{-T\HH}P_k\|_2^2\ge M_k$.
+The heat product formula bounds its sup norm by one.
+
+Here is a uniform small-value estimate for $z=\tr U/5$.
+Multiplying by an independent scalar Haar phase leaves the magnitude
+unchanged and gives Haar law on $\UU(5)$ or
+$\UU(3)\times\UU(2)$, since the product homomorphism is onto.
+Now multiply the first row by another independent phase.
+Conditionally the trace moves on a circle of radius $|U_{11}|$.
+The proportion inside a disk of radius $5v$ is at most
+$\min(1,5v/|U_{11}|)$ by the chord bound. For a uniform complex
+unit vector in dimension $j=5$ or $3$ the first squared magnitude
+has density $(j-1)(1-x)^{j-2}$ on $[0,1]$, by normalizing
+independent complex Gaussians. Thus $\E|U_{11}|^{-1}\le8$.
+Consequently
+\[
+ \pr(|z|<v)\le40v,\qquad
+ \E |z|^{-1/2}\le\int_0^\infty\min(1,40/v^2)\,dv=2\sqrt{40}<13 .
+\]
+Independence gives $\E|P_\ell|^{-1/4}\le13^s$. The set where
+$|P_\ell|<t$ has Haar measure at most $M_k/2$ by Markov.
+Removing it loses at most $M_k/2$ from the squared heat norm.
+On the rest the first multiplier has magnitude at least $t$,
+or exactly one after clipping. This proves both bounds.
+\end{proof}
+
+\section{An experiment on two cycles sharing a link}\label{s:two}
+Take oriented edges $01,12,23,20,31$ in that order, with fundamental
+cycles $01,12,20$ and $12,23,31$ as in the G435 check \cite{check}.
+Use the block group, $T=1$, $V=0$ (no spatial face weight),
+$\Lambda\le1$ and a promise that every positive atom is at least
+$1/100$. The following list in formulas covers \emph{every} translated
+query, with no choice of scale depending on the unknown law.
+For $k=(i,j)$ choose integers $r,s$ lifting $2i,2j$ modulo five and
+minimizing $C=3r^2+2rs+3s^2$. Set
+\[
+ m(k)=(r,r+s,s,r,s),\qquad
+ D_k=e^{-3C/50},\qquad A_{k\ell}=D_k e^{-L(k,\ell)} .
+\]
+Use the functions in Section~\ref{s:det} for both $k$ and $\ell$.
+The complete cost table with rows and columns indexed by $0,\ldots,4$
+is
+\[
+ C=\begin{pmatrix}
+ 0&12&3&3&12\\
+ 12&27&11&19&16\\
+ 3&11&8&4&19\\
+ 3&19&4&8&11\\
+ 12&16&19&11&27
+ \end{pmatrix}.
+\]
+For example, at $(1,1)$ the lifts $-3,2$ cost 27 rather than the
+32 of $2,2$. The table follows by trying $|r|,|s|\le4$, since
+$C\ge2(r^2+s^2)$. Choose opposite lifts for opposite modes.
+
+\begin{itemize}
+\item The full table has $625$ ratios including the trivial one.
+It needs just 72 signal readings with orbit reuse, and at most 13
+distinct calibrations if measured, none if the free formula is used.
+The absolute budgets in Lemma~\ref{l:error} allow $6\cdot10^{-5}$
+on each raw element for exponent and individual rate error at most
+$1/250$, since
+$e^{-81/50-a_2}\tanh(1/500)>6\cdot10^{-5}$.
+Thresholding rates at $1/200$ recovers the exact support.
+\item At this same precision just two signals, $k=0$ and
+$\ell=(1,0),(0,1)$, distinguish the two history classes. Their
+reference is one. In fact any error strictly below
+$(1-e^{-a_1/10})/4>0.016$ suffices even with a separately measured
+reference. A single orbit of timing jumps already contributes
+at least $1/10$ to the mass visible in one of these directions.
+\item With continuous mixtures of characters within a function, use
+Theorem~\ref{t:one} with $\beta=1/10$. Now $Z=1$.
+The supremal one-reading gap is $0.26\,p_*(1/10)>0.0241$.
+This approach also succeeds at the stated precision.
+\end{itemize}
+The accompanying table gives all $625$ pairs, the $72$ representative
+rows, lifts, references and signal values for a specified example.
+It also gives a way to reproduce the calculation at other rate tables.
+
+\section{Finding the rates without scanning every character}\label{s:sparse}
+One can enter the short-transform argument of \cite[Chapter 20,
+\S2]{alternative} after it has converted a reading into a sparse
+function. Here it is $L$, not the raw signal, that is sparse in
+frequency. The old exact arithmetic does not apply to our inexact
+real observations. We give the needed replacement.
+
+\begin{theorem}\label{t:sparse}
+Let $m=2b$. Suppose $\mu$ has at most $s-1$ positive atoms, counting
+all symmetry partners, each of mass at least $\lambda>0$. With
+uniform exponent error $\varepsilon\le\lambda/8$, a fixed list of
+at most $(m+1)P^2$ character queries recovers the support exactly
+and all rates to error $\varepsilon$, where $P$ is the least power
+of five strictly greater than $2ms$. The list can be replaced by the
+full orbit list when that is shorter.
+\end{theorem}
+\begin{proof}
+Write $L(x)=\sum_v c_v\zeta^{v\cdot x}$ with $\zeta=e^{2\pi i/5}$.
+There are at most $s$ nonzero coefficients including the constant.
+For each $z$ in the field of size $P$, use
+$h_z(v)=\sum_{j=0}^{m-1}v_jz^j$, viewed as a linear map to a
+coordinate space over $\F$. Use its transpose in the chosen bases.
+For shifts $a=0,e_1,\ldots,e_m$ measure on $x=h_z^t y+a$ for all
+$P$ values of $y$. The normalized short transform at bin $t$ differs
+by at most $\varepsilon$ from
+\[
+                     \sum_{h_z(v)=t} c_v\zeta^{v\cdot a}.
+\]
+In particular the errors need not be independent. A fixed candidate
+collides with a different true frequency for at most $s(m-1)$ maps
+by the polynomial root bound.
+
+For every unshifted bin of observed magnitude at least $\lambda/2$,
+read each digit by choosing the closest fifth-root rotation of the
+observed unshifted value to the observed shifted value. In a bin
+containing only one true frequency of magnitude at least $\lambda$
+the correct distance is at most $2\varepsilon$, the others at least
+$2\lambda\sin(\pi/5)-2\varepsilon$. Hence every true nonzero
+frequency appears as a candidate. Break any other ties arbitrarily.
+For each nonzero candidate $v$ take the median of the real parts
+of the unshifted bins at $h_z(v)$ over all maps. A strict majority
+are accurate to $\varepsilon$ for $c_v$, even if $c_v=0$.
+Keep the candidates with median below $-\lambda/2$ and negate their
+medians. The collision bound is simultaneous for all candidates
+by its deterministic proof.
+\end{proof}
+
+There is a complementary tradeoff if scanning all potential atoms
+in computation is affordable. For any $\delta>0$ one fixed list of
+$O((m+1)/\delta^2)$ characters has empirical means of every nontrivial
+character of the query space bounded by $\delta$ in modulus.
+Take independent uniform samples, apply the bounded-variable
+exponential tail bound to real and imaginary parts, and sum over
+the $5^m-1$ nontrivial modes. This proves existence, and the means
+can be checked without observing the law. Empirical Fourier inversion
+then gives simultaneous error at most $\varepsilon+2\Lambda\delta$
+for every rate, since $\sum_v |c_v|\le2\Lambda$.
+For example $\delta=\lambda/(8\Lambda)$ and $\varepsilon\le\lambda/8$
+suffice for exact support when $\Lambda>0$ and the mass promise holds.
+A shorter query list alone gives no relief from tiny raw signals.
+
+\section{Why fixed duration can be expensive}\label{s:cycle}
+Consider a single cycle with $m$ edges, zero potential and fixed
+$T>0$. Let $e_j$ be the smallest eigenvalue of $-\Delta/20$ on
+one link with scalar charge $j\ne0$, and $e_*=\max_{j\ne0}e_j$.
+These are positive constants since the group is connected and compact.
+\begin{theorem}\label{t:cycle}
+For bounded total rate and a sufficiently small fixed target additive
+error on every rate, the largest tolerable worst-case absolute error
+per element has order $e^{-Tme_*}$ as $m$ grows. The upper bound on
+tolerable error holds for any number of adaptive readings of the
+form \eqref{eq:S}, even with exact calibration.
+\end{theorem}
+\begin{proof}
+For $j\ne0$ choose an irreducible representation of central charge
+$j$ attaining the minimum, and let $P_j$ be its dimension-normalized
+character on the cycle holonomy. Such a representation exists by
+the compact group coefficient decomposition of the Laplacian.
+Use $P_0=\one$. The heat acts on $P_j$ by $e^{-Tme_j}$, since each
+link appears once. The calibration with $h=P_\ell P_j$ is
+\[
+                    e^{-Tme_j}\int |P_\ell P_j|^2\,dg
+\]
+with $e_0=0$. The integral is a positive constant independent of
+$m$ by Haar invariance and continuity at identity. Lemma~\ref{l:error}
+gives the sufficient error scale.
+
+For necessity choose $j$ attaining $e_*$. Take a strictly positive
+symmetric spatial law on the four nonzero $w$ with room below the
+total-rate bound. Perturb it there by
+$c\cos(2\pi jw/5)$ for a small fixed $c>0$. Both laws are admissible
+and their rates differ by a fixed amount. Formula \eqref{eq:L}
+changes only for terminal charges $\pm j$, by orthogonality including
+the zero summand where $1-\cos$ vanishes. Timing is absent.
+On the invariant subspace of charge $\pm j$ every edge has that
+charge up to sign by flow conservation, so the free heat operator
+has norm at most $e^{-Tme_*}$. The difference of the two signal
+operators is supported on those orthogonal sectors and bounded
+by that norm, since the two scalar factors lie in $[0,1]$.
+Contractions in \eqref{eq:S} cannot increase the bound. Midpoint
+answers are compatible with both laws at half this error, regardless
+of the preceding queries. Choose the required rate error smaller
+than half their separation.
+\end{proof}
+
+Thus the timing decision and the full inverse have different costs
+even when each orbit is observed by the same two dates. The exponential
+obstruction uses fixed duration. Shortening the run changes both the
+heat attenuation and the conversion from a ratio to a rate.
+
+\begin{thebibliography}{9}
+\bibitem{inverse}
+\href{https://github.com/Jason1649/Math/blob/e16bc1a8e/research/arithmetic-to-physics/sections/record-quotient.tex#L4-L181}{Arithmetic to Physics, \S189, G435--G436},
+visible rates and reciprocity.
+\bibitem{clock}
+\href{https://github.com/Jason1649/Math/blob/e16bc1a8e/research/arithmetic-to-physics/sections/clock-transfer.tex#L129-L146}{The nearest-lift operator on character sectors}.
+\bibitem{groups}
+\href{https://github.com/Jason1649/Math/blob/e16bc1a8e/research/arithmetic-to-physics/sections/rejected-turn.tex#L29-L87}{The two compact groups and comparison product}.
+\bibitem{bounded}
+\href{https://github.com/Jason1649/Math/blob/e16bc1a8e/research/arithmetic-to-physics/sections/five-carry.tex#L215-L232}{Bounded continuous insertions in the nearest-lift limit}.
+\bibitem{casimir}
+\href{https://github.com/Jason1649/Math/blob/e16bc1a8e/research/arithmetic-to-physics/sections/lift-vote.tex#L225-L231}{Defining Casimir in the trace metric}.
+\bibitem{check}
+\href{https://github.com/Jason1649/Math/blob/e16bc1a8e/research/arithmetic-to-physics/checks/record_quotient.py#L1-L34}{Two triangles sharing a link, original exact-ratio check}.
+\bibitem{alternative}
+\href{https://github.com/Jason1649/Math/blob/e16bc1a8e/research/alternative-methods/odd.md#L28-L50}{The Cost of Choosing Again, Chapter 20, short transforms at several translations}.
+\end{thebibliography}
+\end{document}

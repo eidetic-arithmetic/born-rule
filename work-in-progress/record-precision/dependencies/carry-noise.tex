@@ -1,0 +1,401 @@
+\section[Five time grids from one road]{When does a weak path record change an earlier loop?}
+\label{sec:carrynoise}
+
+Consider a leak that resolves the actual number of
+active blocks and one that sees only that number
+modulo five. We will find the same limiting endpoint
+Hamiltonian for both, including its absolute electric
+coefficient. One has an ordinary history. In the
+other, moving the intermediate observation by a
+single mesh unit can change its limit. Keeping
+every fifth slice repairs the discrepancy. We will
+also compute what is seen if all five grids enter
+an interaction.
+
+\subsection{From coherent records to independent rare events}
+
+Use $(*)$ of \cref{thm:movingreader}, with the
+same table of unit vectors at each station and
+fresh private cells. Identify each height label
+with its residue in $F=\Z/5$. Assume the Gram
+entries satisfy, uniformly for $z,z'\in F^2$,
+\[
+ \langle e_z,e_{z'}\rangle=1+aG_{zz'}+o(a),
+              \qquad ma\longrightarrow T>0 .
+\]
+A known phase per entry may be undone first.
+We allow complex Gram matrices. Write
+\[
+ e_{xy}=\sum_{p,q\in F} c_{pq}\zeta^{px+qy},
+ \qquad w_{pq}=\|c_{pq}\|^2,\qquad
+ \lambda_{pq}=\lim_{a\to0} w_{pq}/a\quad ((p,q)\ne(0,0)).
+\]
+Parseval gives $\sum w_{pq}=1$. Fourier inversion
+of the Gram entries gives all the indicated limits,
+and inner products between distinct coefficients
+are $O(a)$. Let $\Lambda=\sum_{(p,q)\ne(0,0)}
+\lambda_{pq}$. Errors below are reported minus
+true. Corrections of the proposal use the opposite
+sign.
+
+\begin{theorem}[A total variation law on the growing word]
+\label{thm:wordmarks}
+At each site $i$ independently draw $(p,q)$
+with probabilities $w_{pq}$. Add to the word
+\[
+     3q\ \text{at }i,\qquad 3(p+q)\ \text{at every }j<i,
+     \qquad 0\ \text{later}.
+\]
+Sum all contributions in $F$. The law of the
+entire Fourier decoding error differs from this
+law in total variation by $O(a+ma^2)$ in the
+ideal pure experiment, uniformly in the input.
+One may replace nonzero draws by independent
+Poisson events of means $a\lambda_{pq}$ at each
+site with additional error $o(1)$. Whole-word
+success tends to $e^{-T\Lambda}$. Under the
+hypotheses of \cref{cor:movingreturn} the actual
+road adds at most $O_T(\epsilon_m+\sqrt a)$ in
+mean total variation.
+\end{theorem}
+\begin{proof}
+Expand the record tensor in Fourier modes. Before
+multiplication by three and backwards summation
+the answer shifts are $s_i=q_i+p_{i+1}$, with
+$p_{m+1}=0$, since $r_0=0$. The vector amplitude
+for a shift is the sum of the tensors of coefficients
+giving that shift. Squaring diagonally gives
+precisely the independent draws in the statement.
+
+Bound the sum of absolute cross terms over all
+shifts. At a site with identical modes on the two
+sides, dropping constraints costs $\sum w=1$.
+At a disagreement the sum of absolute inner
+products is at most $Ca$. An isolated disagreement
+at $i>1$ is impossible since equality of $s_{i-1}$
+fixes $p_i$ and equality of $s_i$ fixes $q_i$.
+This includes the right endpoint. Allow an optional
+singleton at one and arbitrary intervals of length
+at least two starting anywhere, dropping disjointness
+for the upper bound. The nonempty terms cost at most
+\[
+ (1+Ca)\exp\left(m\sum_{l\ge2}(Ca)^l\right)-1
+                    =O(a+ma^2).
+\]
+The Poisson replacement costs $o(a)$ per site.
+Except for an event of probability $O(a+ma^2)$
+there is no nonzero draw at site one or at adjacent
+sites. Each remaining nonzero draw then makes a
+nonzero difference shift somewhere on its own
+two sites. Invertibility of the answer transform
+gives the success limit. The moving estimate
+follows by contraction under measurement.
+\end{proof}
+
+\subsection{Can an equally successful decoder remove the effect?}
+
+\begin{theorem}[Rigidity at optimal success]
+\label{thm:markoptimal}
+For uniform central words allow arbitrary normalized
+amplitudes on the orthogonal height histories and
+any joint measurement of the accessible system,
+keeping these same pure private tensors and the
+character encoding in $(*)$. Optimal whole-word
+success still tends to $e^{-T\Lambda}$. Every
+sequence within $o(1)$ of optimum has the same
+input-averaged error law up to $o(1)$ in total
+variation on the full word.
+\end{theorem}
+\begin{proof}
+Let $Q=5^m$, $E_r$ be the private tensor and
+$K_{rs}=\langle E_r,E_s\rangle$. For independent
+uniform $r,s$, in mean square
+\[
+                   K_{rs}\longrightarrow L=e^{-T\Lambda}.
+\]
+Indeed the logarithm obtained by summing principal
+logs of the small factors is a sum of bounded
+$O(a)$ terms, independent beyond distance one,
+with variance $O(ma^2)$. Its expectation tends to
+$-T\Lambda$, since the mean single overlap away
+from site one is $\|c_{00}\|^2$. Exponentiation
+is bounded on these sums. In particular
+$\|K/Q-L{\bf 1}{\bf 1}^\dagger/Q\|_{\rm op}=o(1)$
+by the normalized Hilbert--Schmidt bound.
+
+For clarity, average the measurement over translations
+of the true and reported word together. This preserves
+the law of the difference. The phase characters
+$\chi_r$ in $(*)$ are all distinct and exhaust the
+dual group by the triangular change of variables.
+Compress to one normalized accessible vector per
+orthogonal label. The translated seed effects sum
+to identity exactly when the positive seed has
+diagonal $1/Q$. Factor $Q$ times the seed as a
+Gram matrix, absorbing the input amplitudes times
+$\sqrt Q$ into its vectors $d_r$. Then
+$Q^{-1}\sum_r\|d_r\|^2=1$ and the error probability
+at $u$ is
+\[
+        \left\|Q^{-1}\sum_r \overline{\chi_r(u)}
+                     d_r\otimes E_r\right\|^2 .
+\]
+This is the pure labelled case of
+\href{https://github.com/Jason1649/Math/blob/4bf0049620b58d8660c5a02689394555ed683915/research/arithmetic-to-physics/clock-reconstruction/sections/routes.tex}
+{Clock Reconstruction V}. At $u=0$ the operator
+bound gives $L\|\bar d\|^2+o(1)$ uniformly, where
+$\bar d$ is the average vector. Constant unit
+vectors attain the limit. Since $L>0$, near
+equality forces mean squared distance to a common
+unit vector to vanish. Parseval in $u$ and
+Cauchy--Schwarz for the difference of squared
+norms give the claimed total variation convergence.
+\end{proof}
+
+This conclusion concerns the error averaged over
+uniform inputs. It does not assert the pointwise
+law for a decoder that treats some words specially.
+Changes to the path encoding or access to the
+private records are separate experiments.
+
+\subsection{The joint law on all five time grids}
+
+Call modes with $p+q=0$ balanced. Set
+\[
+ B=\sum_{p+q\ne0}\lambda_{pq},\qquad
+ b_q=\lambda_{-q,q}\quad(q\ne0).
+\]
+Write $D_n$ for the cumulative reported error
+through letter $n$ of the completed run. Use a
+Poisson process with the following marks $(w,u)$
+in $F^2$:
+\begin{itemize}
+\item at rate $b_q$ take $(3q,0)$,
+\item at rate $\lambda_{pq}$ for $p+q\ne0$ take
+$u=3(p+q)$ and an independent uniform $w$.
+\end{itemize}
+Write $X,Y$ for the respective sums of $w,u$
+from time zero.
+
+\begin{theorem}[The five limits and the criterion for one history]
+\label{thm:fivegrids}
+For any fixed finite set of cuts with $na\to S$
+and $n=c\bmod 5$ the joint limiting values are
+\[
+                 D_n\ \Longrightarrow\
+           X(S)+c\big(Y(T)-Y(S)\big).
+\]
+The same processes serve all cuts, including
+different residues at the same limiting time.
+The following conditions are equivalent:
+\begin{enumerate}
+\item The limiting prefix readings agree with
+stopping there, for every horizon and grid.
+\item $B=0$.
+\item Under simultaneous translation of the two
+height labels by one the mean squared change
+of the record vector is $o(a)$.
+\end{enumerate}
+If $B>0$, among regular subsamplings starting at
+zero, keeping every fifth slice is the least
+integer stride giving a common history for all
+cuts. On this grid and at all terminal dates the
+cost for nonzero character $\ell$ of the reported
+error is
+\[
+             M_\ell=B+\sum_{q\ne0}b_q(1-\zeta^{3\ell q}).
+\]
+For real Gram data this is real and gives the
+central energy as in \cref{thm:carryjumps}.
+\end{theorem}
+\begin{proof}
+A mark at $i$ contributes $3q+3(i-1)(p+q)$
+to $D_n$ for $i\le n$ and $3n(p+q)$ otherwise.
+Split the Poisson approximation into the five
+classes of $i\bmod 5$ on each interval between
+cuts. Each receives one fifth of the limiting
+intensity. For $p+q\ne0$ the five past values
+run through the entire field, proving the joint
+formula. In particular a nonzero character at
+a cut acquires the additional factor
+\[
+ \exp\left[-(T-S)\sum_{p+q\ne0}
+           \lambda_{pq}(1-\zeta^{3\ell c(p+q)})\right].
+\]
+Its modulus is strictly below one if $B>0$,
+$c\ne0$ and $S<T$. The stopped character
+$e^{-SM_\ell}$ never vanishes. Every stride
+prime to five allows such subsequences. For
+$B=0$ even the whole error word is approximated
+by independent single-letter shifts. Finally
+Parseval gives the squared change as
+$\sum w_{pq}|1-\zeta^{p+q}|^2$, proving the
+criterion.
+\end{proof}
+
+\begin{corollary}[An endpoint degeneracy visible on one square]
+\label{cor:countleak}
+For $\gamma>0$ use orthogonal flags, also orthogonal
+to the blank, in the two tables
+\[
+ e_{xy}=\sqrt{1-\gamma a}\,|\mathrm{blank}\rangle+
+               \sqrt{\gamma a}\,|f(x,y)\rangle,\qquad
+ f=n=4+y-x\quad\text{or}\quad f=n\bmod 5 .
+\]
+Both give $M_\ell=\gamma$ for every nonzero $\ell$.
+Only the residue table gives a common history on
+all grids. Whole-word successes tend respectively
+to $e^{-108\gamma T/125}$ and $e^{-4\gamma T/5}$.
+\end{corollary}
+\begin{proof}
+The residue table has $b_q=\gamma/5$ and $B=0$.
+For full counts the nine multiplicities are
+$1,2,3,4,5,4,3,2,1$. Their squared sum is 85.
+Each balanced Fourier coefficient of the flags,
+including the constant one, has squared norm
+$85/625=17/125$ because its phase is constant
+within each count. Thus $\Lambda=108\gamma/125$,
+$b_q=17\gamma/125$ and $B=40\gamma/125$. Summing
+the fifth roots gives the result.
+\end{proof}
+
+In fact for the full count and $c\in\{1,2,3,4\}$
+the additional exponent per unit remaining time
+at $\ell=1$ is $2\gamma d(5-d)/25$, where
+$d=3c\bmod 5$ is taken in $\{1,2,3,4\}$. Indeed
+the characteristic sum on that suffix is the
+average overlap under a simultaneous shift by $d$.
+The integer count changes precisely when just
+one height wraps. For independent link devices,
+the defining loop of \cref{cor:earlyloop} picks up
+the fourth power of this extra factor since the
+two orientations have equal real costs. For
+example moving from grid zero to grid one gives
+the ratio $\exp[-48\gamma(T-S)/25]$ after the
+same nearest-lift and stopped factors are removed.
+The neutral ground function still has its original
+endpoint exponential. The vacuum argument of
+\cref{cor:earlyloop} excludes a fixed bounded
+insertion with isometric boundary and a common
+self-adjoint Hamiltonian on that displaced grid.
+No signal propagates backwards. The retrospective
+conversion of differences into absolute letters
+uses later data.
+
+\subsection{A real face weight can break reciprocity}
+
+There is a sharper test that does not require picking
+one displaced slice. Let the Gram data be real, put
+independent identical devices on the links of the
+fixed box and use the projective baseline of
+\cref{thm:clocklimits}. Write $A$ for the visible
+endpoint Hamiltonian, $H_0$ plus the costs $M_\ell$
+on each link ($M_0=0$). Add a bounded continuous
+real invariant potential $V$ by weighting \emph{all}
+corrected slices with $\exp(-a\theta V)$, after
+decoding. Use the original transfer normalization
+and write $K_\theta(T)$ for the limit on invariant
+states. This is a specified change of the history
+measure.
+
+\begin{theorem}[A symmetric generator with different boundary vectors]
+\label{thm:gridweight}
+Add one variable $z_e\in F$ per link with counting
+measure. Let $\nu(w,u)$ be the mark rates above
+and let $R_e(w,u)$ act on functions by replacing
+$(g_e,z_e)$ by $(\zeta^{-w}g_e,z_e-u)$. Put
+\[
+ \begin{split}
+ {\cal H}&=H_0+\sum_{e,w,u}\nu(w,u)(I-R_e(w,u)),\\
+ \bar V(g,z)&=\tfrac15\sum_{c\in F} V(\zeta^{-cz}g).
+ \end{split}
+\]
+The same $c$ acts on every link. Then
+\[
+ K_\theta(T)=(I\otimes\langle{\bf 1}|)
+      e^{-T({\cal H}+\theta\bar V)}
+                      (I\otimes|0\rangle)
+\]
+with the all-ones vector and the unit mass at
+zero. The enlarged operator in the exponential
+is self-adjoint. If $B>0$ and $V$ is the real
+part of the normalized defining trace on a square
+of four distinct edges, $K_\theta(T)$ fails to be
+self-adjoint for every sufficiently small nonzero
+real $\theta$ at each $T>0$. With weighting on
+the fifth grid alone at spacing $5a$, the limit
+is $e^{-T(A+\theta V)}$.
+\end{theorem}
+\begin{proof}
+Expand the weight in powers of $\theta$. At each
+fixed order coincident cuts have vanishing total
+weight. The ordered Riemann sums can be split by
+the residues of all the cuts. On each such grid
+the limits of \cref{thm:fivegrids} apply on the
+open time simplex, also along any approximating
+sequence of those residues. The nearest-lift
+segments converge strongly as in \cref{cor:carrytime}.
+Equivalently apply bounded convergence to step
+functions on the simplex, separately for the
+$5^j$ grids at order $j$. The exponential majorant
+with $T|\theta|\|V\|_\infty$ justifies summation.
+For the road assume $\epsilon_m\to0$. The whole
+word estimate suffices under the bounded weight,
+with extension from bounded tests by the domination
+argument of \cref{thm:clocklimits}.
+
+Run the Poisson marks forwards, translating the
+visible group by $-w$ and subtracting $u$ from
+the hidden coordinate. For each mark history
+there is exactly one initial hidden vector that
+ends at zero. Its value at time $S$ is
+$Y(T)-Y(S)$ link by link. This gives the two
+boundary vectors without any normalization
+factor. Residue averaging at each insertion now
+gives $\bar V$. Summation of the ordered series
+proves the formula. The rates are invariant under
+simultaneous negation by reality of the Gram
+data, proving self-adjointness of the generator.
+On grid zero only $X$ enters and its independent
+increments give the last assertion.
+
+For the strict asymmetry let $g_*$ be the
+normalized neutral ground function of $H_0$ with
+energy $E$ and $h_*=Vg_*$. For $0<S<T$ put
+\[
+ f(S,T)=e^{-E(T-S)}
+               \langle h_*,e^{-SA}h_*\rangle>0 ,
+ \qquad
+ L_c=\sum_{p+q\ne0}\lambda_{pq}
+          (1-\cos(2\pi\,3c(p+q)/5)).
+\]
+In $-\partial_\theta\langle h_*,K_\theta(T)g_*
+\rangle$ at zero the integrand is
+\[
+               f(S,T)\ \tfrac15\sum_c e^{-4(T-S)L_c}.
+\]
+Indeed only the early loop is charged, with the
+two orientations giving equal factors. In the
+reverse matrix element the integrand is
+$f(T-S,T)$ with no extra factor. To see this,
+the neutral initial function selects opposite
+charges of the insertion and terminal loop.
+Their phase difference uses on the suffix the
+increments $w-cu$ up to sign. For $u\ne0$ the
+conditional $w$ is uniform, and for $u=0$ nothing
+changes. Thus the suffix costs exactly those of
+$A$. The two unweighted integrals of $f$ agree
+by substitution. The additional factor is strictly
+less than one in the interior when $B>0$. Analyticity
+at zero proves the claim.
+\end{proof}
+
+In particular no compression with the same isometric
+boundary at both ends can produce this weighted
+transfer. Full counts and residues can have identical
+unweighted endpoint evolution, yet a real weak face
+test separates them even after summing over its
+time. This is a consequence of how the apparatus
+reconstructs the record and how that record is used
+to assign weights. A dynamical origin for either
+choice remains open.

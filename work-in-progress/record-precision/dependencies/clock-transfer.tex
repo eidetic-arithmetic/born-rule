@@ -1,0 +1,381 @@
+\section[When optimal reading violates time positivity]{Can the best whole-history reader have one Hamiltonian?}
+\label{sec:clocktransfer}
+
+The word experiment can be run directly on the
+temporal squares of \cref{sec:liftvote}. A controlled
+return and its inverse remove the leading error from
+the noncentral part of each square. No proposal need
+be discarded. In the resulting limit an apparatus
+which maximizes correct histories at each time can
+give a family of positive operators which fails even
+a two-time test for Hamiltonian evolution. This lets
+us distinguish two requirements on the same apparatus.
+How much can it read at each horizon? Can the readings
+at different horizons describe one stationary law?
+
+We use the assumptions on the projective comparison
+product of \cref{thm:turnrate}, on a fixed finite
+spatial lattice containing at least one elementary
+square with four different links. Use either of its
+two compact groups $G$, with scalar subgroup
+$Z$ of order five. Write $\mathcal L$ for the spatial
+links. Time step $a$ is common to the experiments,
+$m=\lfloor T/a\rfloor$. Fix $R=R(a)$ independently
+of $T$. Each spatial link has its own counter through
+the entire time interval. The challenge at a time
+step is a uniformly proposed lift $W$ of the temporal
+square. Write
+\[
+                     W=\zeta^b W_0
+\]
+with $W_0$ the nearest lift. Ties are immaterial
+for Haar integration. Conditional on the projective
+history the $b$ are independent uniform labels.
+Use travelling coordinates throughout. In dual
+coordinates the sign of the character changes, with
+no change to the conclusions.
+
+The instrument acts on the proposed lift without
+receiving the label $b$. Its output $y$ instructs
+the holder of the proposal to multiply it by
+$\zeta^{-y}$. Thus the accepted lift is
+$\zeta^{b-y}W_0$. This actuator can retain the
+proposal, but cannot send the phase to the reader
+except through the specified controlled gates.
+Given a lifted initial spatial slice and temporal
+links, corrected squares determine the successive
+lifts of the spatial links in time order, as in
+\cref{sec:liftvote}. We need access to the projective
+history and allow the output lifts to be set after
+the last trial. This is an experiment on whole
+histories. There is no assertion of an online rule
+making an irreversible choice at every slice.
+
+\subsection{A return with no conditional retries}
+
+Prepare a fresh five-dimensional pair in its normalized
+identity vector $\Phi$, and an independent four-entry
+register in its first coordinate. Denote this joint
+state by $v$, and let $J_v=I-2vv^\dagger$. With the
+four-path transform $H$ of \cref{sec:pulseaddress},
+put
+\[
+       V_j=H\otimes W^j\otimes I,\qquad
+       U_j=-V_j J_v V_j^\dagger J_v V_j .
+\]
+In this formula the phase of the proposal is used
+coherently. The operation counts net winding, with
+$+j,-j,+j$ on three successive passages. The
+reference tick is subtracted once per completed
+occasion. The internal excursions can be accommodated
+with four extra positions of headroom on each side.
+They do not alter the counter at any tested boundary.
+The physical resources include a fixed square through
+the three passages, inverse access and the reflection
+about a known pair. This is the elementary cubic
+amplitude amplification step. Its use here is to keep
+a prescribed character while suppressing a fluctuating
+matrix error.
+
+\begin{lemma}[A phase query accurate on a whole history]
+\label{lem:clockecho}
+Each $U_j$ has exactly the central factor $\zeta^{jb}$.
+For $W_0=e^X$ near identity with $X$ traceless
+skew-Hermitian,
+\[
+ \left|1-\zeta^{-jb}\langle v,U_jv\rangle\right|
+                                  \le C\|X\|^3 .
+\]
+On the equal legal word state of \cref{thm:sealedword},
+the joint answers converge in total variation, averaged
+over the comparison histories at fixed $T$, to those
+of the pure central queries. In particular the average
+loss in success tends to zero, uniformly in the chosen
+counter width.
+\end{lemma}
+\begin{proof}
+For $\alpha=\langle v,V_jv\rangle=\tr(W^j)/10$,
+expanding the two reflections gives
+$\langle v,U_jv\rangle=\alpha(3-4|\alpha|^2)$.
+The central phases on the three passages multiply to
+the required character on the entire output.
+Write $w=\tr(e^{jX})/5$, so the remaining amplitude is
+$w(3-|w|^2)/2$. Since
+$w=1-j^2\|X\|^2/10+O(\|X\|^3)$ in the trace metric,
+the quadratic term cancels. The estimates are uniform
+over the five arms.
+
+Keep all auxiliary outputs. The overlap of the
+actual pure state with the ideal one, before final
+decoding, is the average over legal words of the
+products of these corrected amplitudes, using an
+independent register at each occurrence. The departure
+of such a product from one is at most the sum of the
+individual departures, since all factors are
+contractions. This argument needs no independence
+of the arm indices. On the small chart the one-step
+projective convolution has third moment $O(a^{3/2})$.
+Outside, use the bound two and its exponentially small
+mass. The free-end normalized spatial weights change
+upper bounds by a fixed factor for bounded $T$.
+The expected overlap defect is therefore
+$O(|\mathcal L|T\sqrt a)$, and the mean trace distance
+is $O_T(a^{1/4})$ by Cauchy--Schwarz. This proves
+the claim by measurement contraction. Making a separate
+first-order estimate on the state norm at every
+step and adding those estimates would not suffice.
+\end{proof}
+
+\subsection{What the transfer remembers}
+
+Write $H_0=-\sum_e\Delta_e/20+V$ on the lifted link
+product with the projective spatial potential of
+\cref{sec:liftvote}, and $\Pi$ for vertex averaging.
+Here $H_0$ is the nearest-lift Hamiltonian, without
+any extra central jumps. Independent central translations
+on each spatial link commute with $H_0$ and $\Pi$.
+On a simultaneous character sector let $\ell_e$ be the
+character on link $e$, and let $N_1,N_2$ count links
+with $\ell_e=\pm1,\pm2$ modulo five respectively.
+
+\begin{theorem}[Three limits of the same readout]
+\label{thm:clocklimits}
+Use the completed-history reader of \cref{lem:clockecho}.
+For positive times the normalized endpoint operators
+converge strongly on each sector to $e^{-TH_0}\Pi$
+multiplied by the following factor.
+\begin{enumerate}
+\item If $R\sqrt a\to\infty$, the factor is one.
+\item If $R\sqrt a\to c\in(0,\infty)$, put $t=T/c^2$.
+The factor is
+\[
+             S(t)^{N_1}\left(\frac{S_{1/2}(t)}{S(t)}
+                                  \right)^{N_2}.
+\]
+\item If $R\sqrt a\to0$, the factor is zero unless
+$N_1=N_2=0$, where it is one.
+\end{enumerate}
+In the first two cases these same limits hold for any
+readers satisfying the word restrictions that attain
+the optimal whole-array success up to $o(1)$ in
+absolute probability under the normalized free-end
+ensemble. The bound and the optimum here concern all
+answers together, with independent counter budgets,
+allowing even a joint decoder. In the last case the
+same generalization requires relative near equality
+to the pure word bound.
+\end{theorem}
+\begin{proof}
+Begin with the ideal errors of \cref{eq:sealedlaw}.
+On one spatial link all the central corrections
+multiply. Their product at the endpoint multiplies
+a character by $F_{\ell_e}(m,R)$ after averaging.
+Intermediate central factors can be moved to the end
+because vertex changes commute with them and all spatial
+weights are projective. The legal set on the whole
+lattice is a product, so the ideal multiplier is
+$\prod_e F_{\ell_e}(m,R)$. No independence between
+successive errors on the same link was used. The
+nearest-lift product converges by the compact
+convolution argument in \cref{thm:liftvote}.
+
+Here are details on passing from averaged errors to
+operators. For any bounded terminal function the
+pointwise error at an initial configuration is bounded
+by twice its supremum norm times the path integral
+of the conditional total variation error under the
+projective comparison measure starting there. The
+mass is bounded by one before the free-end probability
+normalization, since the spatial potential is
+nonnegative. Integrating over initial Haar and
+using the bounded free-end normalization gives
+$L^1$ convergence, hence $L^2$ convergence by the
+uniform bound. For uniform operator bounds even with
+input-dependent phase errors, sum over the at most
+$5^{|\mathcal L|}$ central translates of the absolute
+terminal function applied to the nearest-lift evolution.
+This dominates the output and is bounded in $L^2$
+by a fixed multiple of the input norm. Density
+completes the argument. A uniform multiplicative
+$o(1)$ error on the original projective histories,
+where available, passes through unchanged.
+
+For arbitrary strategies fix the projective history
+and expand in the independent central labels. The
+one-word proof applies to the product group since
+all other factors in the oracle are now fixed.
+The bound is $p_*^{|\mathcal L|}$, independent of
+history. It stays bounded away from zero in the
+first two regimes. The return construction reaches
+it up to $o(1)$ by \cref{lem:clockecho}. Relative
+near equality after averaging implies vanishing
+average total variation error by \cref{thm:sealedword}
+and Jensen's inequality. This proves the universality
+assertion without assuming that the device knows the
+projective history. For the particular construction
+the overlap estimate works even when the optimum
+tends to zero.
+
+In the first regime the ideal probability of no error
+tends to one. In the second use \cref{thm:sealedcharges}.
+It remains to show that the ratio of paired to single
+survival tends to zero in the third regime. The fact
+that both probabilities vanish does not give this ratio.
+
+For any fixed $R$ let the strictly positive Perron
+vector of the single killed walk be $v$, with root
+$\lambda$. On the paired state space use $v(x)$
+independent of the second position. In $2R+1$ steps
+the word constantly equal to two survives in the
+first coordinate but forces exit in the second for
+any nonzero shift. Thus the paired transition power
+on this vector is strictly below $\lambda^{2R+1}v$
+in every row. Iterating and using positive upper
+and lower multiples of $v$ gives exponential decay
+of the ratio.
+
+For $R\to\infty$ take blocks of length $\lfloor LR^2\rfloor$
+with $L$ a large fixed constant. The single Brownian
+survival to $L$ has supremum over starts at most
+$C e^{-\pi^2 L/4}$. From any point of $[-1/2,1/2]$
+the probability to survive and finish in that same
+interval is at least $c_0 e^{-\pi^2 L/4}$. Both
+follow by expanding the Dirichlet heat kernel of
+$(-1,1)$ in sines, whose positive first mode dominates
+uniformly for the latter interior test. For a pair
+with correlation $0$ or $-1/2$, condition on the
+entire first Brownian path. Even just finishing inside
+for the second path has probability at most
+$C'/\sqrt L$ by the independent Gaussian component.
+Thus its joint survival supremum is smaller than
+half the single interior lower bound for large $L$.
+The functional central limit theorem transfers the
+strict separation to the discrete blocks uniformly
+in the indicated starts. Indeed any violating sequence
+would have a convergent subsequence of scaled starting
+points, and both boundary-maximum and terminal tests
+are continuity events, including zero survival from a
+boundary start. Iterate the upper bound over complete
+blocks for the pair and the lower bound over one
+additional block for the single walk. The number of
+blocks tends to infinity and the ratio tends to zero.
+\end{proof}
+
+\subsection{The obstruction to a common positive time evolution}
+
+The critical limit is pointwise a positive operator.
+One should still ask if it is a return from the same
+Hamiltonian at all times. Allow even an enlarged
+Hilbert space with unobserved degrees of freedom.
+A necessary condition for $B(T)=J^\dagger e^{-TH}J$
+with fixed preparation $J$, its adjoint as readout
+and self-adjoint lower-bounded $H$ is
+\begin{equation}\label{eq:clockpositive}
+  \langle f,B(T)f\rangle^2\le
+    \langle f,B(0)f\rangle\langle f,B(2T)f\rangle .
+\end{equation}
+It is Cauchy--Schwarz, or the two by two reflection
+positivity test. The same inequality with times
+shifted away from zero gives the displayed one by
+continuity at zero. Thus an objection to comparing a
+zero-duration trial can be avoided.
+
+\begin{theorem}[Success, time positivity and a surviving charge]
+\label{thm:clockpositive}
+Suppose the readers achieve the whole-array optimum
+up to $o(1)$ at every fixed positive duration, with a
+single radius schedule $R(a)$. Suppose their limiting
+transfers satisfy \cref{eq:clockpositive} with the
+continuous zero-time value on the invariant space.
+If success on the whole array stays bounded away
+from zero at one positive duration, then
+\[
+                         R(a)\sqrt a\longrightarrow\infty .
+\]
+In this model the limiting transfer is then the
+nearest-lift one with all central sectors retained.
+Alternatively the same conclusion follows for the
+explicit readers if any nontrivial link character
+sector has a nonzero limiting transfer at a positive
+time and the time positivity test holds.
+\end{theorem}
+\begin{proof}
+The success bound excludes a subsequence with
+$R\sqrt a\to0$ in the first assertion. In the second
+assertion use the last part of \cref{thm:clocklimits}.
+Suppose a subsequence has finite positive limit $c$.
+Use the sector of a single oriented square carrying
+character one around its four edges, trivial elsewhere.
+It contains a nonzero vertex-invariant function, the
+trace of the product around that square in the defining
+representation. The compact elliptic Hamiltonian
+$H_0$ preserves this subspace and has a normalized
+eigenvector $f$ in it, of energy $E$. The tested
+matrix element on this vector is
+\[
+                      e^{-ET} S(T/c^2)^4 .
+\]
+The exponential cancels from \cref{eq:clockpositive}.
+The resulting inequality would imply $S(2t)\ge S(t)^2$
+at all positive times. By the Brownian reflection
+bound $1-S(t)\le4e^{-1/(4t)}$, hence iteration from
+$t/2^k$ forces $S(t)\ge1$, an impossibility at $t>0$.
+This excludes every bounded subsequence.
+\end{proof}
+
+This is an obstruction to using all horizon optima
+as one reflection-positive transfer. The apparatus
+itself uses a different preparation of legal words
+for different horizons. It is allowed to do so in the
+optimization. No failure of positivity in the
+underlying finite quantum operations is claimed.
+
+\begin{corollary}[A finite separation in the central experiment]
+\label{cor:clockgap}
+At critical scaling, suppose the two limiting
+multipliers for the oriented square at $T=c^2/10$
+and $2T$ come from central errors independent of
+the projective history, with identity normalization
+at zero time. If they obey the two-time positivity
+test, then the upper limiting relative shortfall
+from the optimal whole-array success at one of
+these two times exceeds $0.0025$.
+\end{corollary}
+\begin{proof}
+If both upper limits are at most $\delta$, the
+two multipliers differ from the ideal ones by at
+most $2\sqrt\delta$ by \cref{thm:sealedword}. Their
+moduli are bounded by one. The necessary inequality
+can therefore absorb a defect of at most $6\sqrt\delta$.
+But the ideal defect exceeds $0.300$,
+\[
+                     S(1/10)^8-S(1/5)^4>0.300 .
+\]
+Indeed the interval heat equation gives
+\[
+ S(t)=\frac4\pi\sum_{k\ge0}\frac{(-1)^k}{2k+1}
+                 e^{-(2k+1)^2\pi^2 t/4}.
+\]
+Alternating bounds through indices three and four
+give $0.94930<S(1/10)<0.94931$ and
+$0.77230<S(1/5)<0.77232$. These imply the stated
+defect, which is too large at $\delta=0.0025$.
+\end{proof}
+
+The cost of distinguishing all histories and the
+requirement of one positive time law are thus separate
+constraints. Within this experiment, imposing both
+with nonvanishing success forces more than a fixed
+multiple of the diffusive counter width. It does not
+justify the sealed interval, the inverse calls, the
+history weight, the criterion of recovering all labels
+or the demand to optimize it. The spatial cutoff is
+fixed and no identification of Euclidean time with
+the propagation time of \cref{thm:flightlimit} is made.
+
+\paragraph{Checks.}
+\texttt{checks/clock\_transfer.py} implements the
+100-dimensional return operation and tests all its
+central phases. Rational interval bounds on $\pi$
+and the exponential certify the two alternating sums
+used for the separation.

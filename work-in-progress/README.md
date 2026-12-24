@@ -18,6 +18,7 @@ Jason Gray.
 | [spectral-transfer](spectral-transfer/) | **Drafts:** Four spectral-comparison manuscripts, pinned dependency, earlier context and independent reciprocal-mesh audit. |
 | [persistent-collisions](persistent-collisions/) | **Research drafts:** Persistent Angular Collisions and extended Spectral Faithfulness audit; conditional all-real gap reductions, common spectral edge, two loop clocks and obstructions to energy charging, not an all-real gap theorem. |
 | [bfss-scattering](bfss-scattering/) | **Research drafts:** fixed finite-size relative matrix scattering, threshold transforms, two-particle amplitudes and the continuum coefficient; size-three production and the separately normalized gravity tree. |
+| [record-precision](record-precision/) | **Research draft:** two-date timing detection, exact adaptive scalar-query count, calibration bounds and fixed-duration recovery precision in the limiting weak-record model. |
 
 See also the [critical Ising correlation amplitude sequel](https://github.com/eidetic-arithmetic/infinite-randomness-quantum-ising-criticality/tree/main/research-drafts/critical-correlation-amplitudes) in the dedicated Ising repository.
 

@@ -1,0 +1,208 @@
+\section[Reconstructing the visible record]{Can reciprocity select the allowable records?}
+\label{sec:recordquotient}
+
+The independent-link restriction could be decisive.
+For example, a record that corrupts every edge of
+a star can be harmless for every closed reading.
+We now give an inverse test and a selection result
+on a finite connected oriented graph, in the same
+projective baseline with no charged matter. The
+spatial quotient comes from
+\href{https://github.com/Jason1649/Math/blob/3fa1af1af6824265bb924158117e5f9b4adae346/research/tensor-galois/failed-laws/Failed-Laws.tex\#L1152}
+{Failed Laws III, the complete spatial experiment}.
+The extra coordinate here records an error in the
+reconstruction of time.
+
+Take one fresh pure record per occasion for the
+joint transition on all links. Require the real
+Gram expansion of \cref{sec:carrynoise} on this
+finite alphabet. Write
+\[
+ C=F^{\rm edges},\qquad
+ D=\{(v_{\rm head}-v_{\rm tail})_{\rm edges}:
+                       v\in F^{\rm vertices}\},\qquad
+ Q=C/D .
+\]
+Use the same Fourier reader on each edge and
+allow arbitrary joint tables at first. Fourier
+modes $p,q$ now belong to $C$ using the coordinate
+pairing. For each nonzero mode put rate
+$\lambda_{pq}/5$ at each of the five pairs
+\[
+                (w,u)=(3q+j\,3(p+q),3(p+q)),
+                      \qquad j\in F .
+\]
+Add coincidences. Project both coordinates to
+$Q$ and delete the origin. Call the resulting
+measure $\mu$ on $Q^2\setminus\{0\}$.
+
+\begin{theorem}[Two dates recover the visible rates]
+\label{thm:recordinverse}
+The possible measures are precisely the nonnegative
+measures invariant under negation and
+$(w,u)\mapsto(w+u,u)$. They classify all limiting
+joint closed spatial readings of the corrected
+histories with finite insertions on specified
+grids. With exact calibrated matrix elements it
+suffices to use the first mesh slice of the
+completed history and its terminal slice at one
+fixed positive duration. Among joint tables with
+given $\mu$, the largest limiting success on the
+complete uniform array is
+\[
+                  \exp[-T\mu(Q^2\setminus\{0\})].
+\]
+The success comparison is within the orthogonal
+history encoding of \cref{thm:markoptimal}.
+\end{theorem}
+\begin{proof}
+The disagreement interval proof of
+\cref{thm:wordmarks} applies verbatim to vector
+modes. There is one mesh index for the entire
+graph. In particular the same $j$ occurs on
+all edges. Splitting a time interval by this
+index modulo five gives exactly the five-point
+average above and the vector version of
+\cref{thm:fivegrids}. A vertex difference acts
+trivially on every closed spatial function.
+The projected Poisson increments therefore
+suffice for all the readings, including products.
+Reality gives negation symmetry.
+
+For necessity use any two characters $k,l$ of $Q$,
+viewed as divergence-free edge vectors. Choose
+bounded invariant functions $P_k,P_l$ with
+these central characters by products of oriented
+cycle traces and powers. Indeed subtract the
+fundamental cycles of a spanning tree to cancel
+all chords. A tree has no remaining nonzero
+divergence-free flow by leaf removal. The products
+are nonzero at identity. In the completed history
+$D_1$ converges to $Y(T)$ and $D_m$ to $X(T)$.
+Thus testing $P_l$ at the first slice and $P_k$
+at the end gives, after division by the same
+nearest-lift matrix element,
+\[
+ \exp\left[-T\sum_{w,u}\mu(w,u)
+     \left(1-\cos\left(\tfrac{2\pi}{5}
+                 (k\cdot w+l\cdot u)\right)\right)\right].
+\]
+One may use a constant terminal test after the
+two insertions and pair initially with
+$P_l e^{-TH_0}P_k$. The limiting denominator
+is its positive squared norm. The heat operator
+is injective and a nonzero product of analytic
+cycle traces vanishes only on a Haar null set.
+The fixed first index is allowed by the joint
+mark formula. On the nearest path the first
+short segment tends to identity on invariant
+states. All ratios are positive, so taking
+$-T^{-1}$ times their logarithms and Fourier
+inverting recovers every nonzero rate (the
+negative of the corresponding coefficient).
+No unwrapping of a complex logarithm is needed.
+
+Conversely select representatives for each
+projected pair and put its mass on the lifts,
+symmetrizing by negation and all five shears.
+The projection remains $\mu$. Pull back by
+the bijection $(p,q)\mapsto(3q,3(p+q))$.
+For any such symmetric nonnegative rates take
+the record
+\[
+ \sqrt{1-a\Lambda}\,|0\rangle+
+ \sum_{(p,q)\ne0}\sqrt{a\lambda_{pq}}\,
+      \zeta^{p\cdot x+q\cdot y}|p,q\rangle
+\]
+with mutually orthogonal flags. Its Gram
+entries are real. No mass was spent on the
+invisible pairs. Every other lift has total
+rate at least the visible mass. The vector
+version of \cref{thm:markoptimal} proves the
+optimality statement.
+\end{proof}
+
+If records must factor over a specified finite
+family of edge sets, each with the same type of
+weak expansion, retain exactly the measures
+supported on pairs admitting representatives
+jointly supported in one allowed set per pair.
+Indeed the Gram perturbations add to first order,
+so their nonconstant spectral weights add.
+Conversely the two symmetry operations preserve
+each such support condition. Lift one orbit at
+a time there and tensor the records. This is a
+constraint on the locality of the recording
+operation. A shared coherent preparatory state
+between remote sites would change that constraint.
+
+\begin{theorem}[One real reciprocity test for a common spatial history]
+\label{thm:reciprocalrecord}
+Fix a spanning tree. Let $V$ be the sum of the
+real parts of the normalized defining traces
+of its fundamental cycles. At any fixed $T>0$
+the following conditions are equivalent.
+\begin{enumerate}
+\item The first derivative at zero of the
+all-slice weighted transfer $K_\theta(T)$ for
+this single $V$ is self-adjoint.
+\item Every positive-rate mode has $p+q\in D$.
+\item Every closed spatial reading has the same
+limit on all time grids and agrees with stopping
+at its last reading. The corrected evolution on
+invariants has one self-adjoint transfer generator
+with ordinary multiplication insertions.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The second condition says $u=0$ on the projected
+support. Then the error process on the quotient
+is just $X$, with independent symmetric increments.
+Its negative generator adds the nonnegative
+central jump costs to $H_0$. This proves the
+third condition and hence the first by the
+bounded perturbation series.
+
+If the second condition fails there is a fundamental
+cycle $k$ with $k\cdot u\ne0$ at positive rate.
+Use $h_*$ equal to its real trace times the
+neutral ground function. In the derivative paired
+between $h_*$ and the ground function only that
+cycle contributes. All other cycles have different
+characters even up to sign by their chord entries.
+Repeat the two matrix elements of
+\cref{thm:gridweight} with $4L_c$ replaced by
+\[
+       \sum_{w,u}\mu(w,u)
+               (1-\cos(2\pi c\,k\cdot u/5)).
+\]
+This is strictly positive for $c\ne0$. The
+reverse element again has no penalty because
+$w-cu$ has exactly the law of $w$ under the
+shear symmetry. This contradicts the first
+condition. On a tree $Q=0$ and the assertions
+hold trivially.
+\end{proof}
+
+For independent single-edge records every edge
+lying on a cycle must therefore pass the simultaneous
+translation test of \cref{thm:fivegrids}. In
+particular if the record depends only on the
+ordinary block count, the vectors at $n$ and
+$n+5$ must differ by $o(\sqrt a)$ for
+$0\le n\le3$. The simultaneous shift acts
+transitively on each fixed residue difference,
+so these four tests also suffice. A vertex
+difference still passes the closed test regardless
+of how badly it corrupts a comparison to an
+external frame.
+
+Reciprocity thus has real selection power here.
+It rules out a class of private records if a
+common isometric boundary and the specified real
+coupling are physical requirements. It permits
+every symmetric jump measure on $Q$ at $u=0$,
+subject to the support restriction when imposed.
+Neither the size of that electric term nor a
+reason to impose the coupling follows from
+arithmetic in this argument.
