@@ -1,0 +1,327 @@
+\section[Exact synthesis]{A fixed forward splitter generates every lossless wire}
+\label{sec:synthesis}
+
+A displacement of the detector clock changes what it means to
+\emph{read} a refinement. We now ask who can \emph{build} the
+refinement. This part concerns exact field matrices, with no limiting
+identification of their close real or complex values.
+
+Let $K$ be any cubic field with one real place $\sigma$ and a marked
+nonreal embedding $\tau$. Use $F=\tau K$, let $\overline\tau$ be the
+other embedding, and write $L$ for the normal closure. When a matrix
+$A$ has entries in $K$, put $A_e=e(A)$ at each embedding $e$.
+Inputs are $m$ separate ports. A bank $A$ is a finite list of
+rows in $K^m$, acting on column inputs. The allowed circuit steps are
+\begin{enumerate}
+\item padding by rows of zeros, removal of identically zero rows,
+and rational orthogonal transformations of rows,
+\item replacing one row $y$ by $s_1y,\ldots,s_by$ for a single
+fixed $s\in K^b$ with $\sum_j|\tau s_j|^2=1$ and at least one
+$s_j\notin\Q$.
+\end{enumerate}
+Use the split only forwards. No branch is selected or discarded
+according to its value. The convention on rational denominators is
+important. One may clear them by a common input sublattice for a
+finite program. Integer orthogonal transformations on the unchanged
+standard lattice alone would give only signed permutations.
+
+Call a bank $R$ lossless if $R_\tau^*R_\tau=I$. By
+\QK{1063}{A28} this is exactly the class of rational-linear wires
+preserving, for all references $w$ and signals $x$, the sum over ports of
+\[
+ B(w,x)=\tfrac12\big(N(w+x)+N(w-x)-2N(w)\big).
+\]
+For recall, in Minkowski coordinates this polynomial is
+$t|z|^2+2r\Re(\bar v z)$ for $w=(t,v)$, $x=(r,z)$. The reference
+$(1,0)$ forces preservation of the longitudinal subspace. Rational
+descent transports this to each embedding summand, forcing
+$K$-linearity. The splitting group is $S_3$ by transitivity and complex
+conjugation. Consequently the one adjoint identity implies
+\begin{equation}\label{eq:cross}
+                   R_e^t R_f=I\qquad(e\ne f).
+\end{equation}
+These identities preserve the whole polynomial. An exact square
+lossless wire is rational orthogonal since its marked inverse is
+its adjoint and $F\cap\bar F=\Q$.
+
+\begin{theorem}[Exact generation]\label{thm:exact}
+If $1\notin\Span_\Q\{s_1,\ldots,s_b\}$, the circuits starting at
+$I_m$ generate \emph{every} lossless bank $R$ over $K$, in every
+input and output size, with only identically zero ancillary inputs.
+In particular the one integral binary splitter $U,V$ of
+\cref{prop:281} suffices.
+
+If $1\in\Span_\Q\{s_j\}$, there are lossless one-input banks which
+cannot be built. Even then every lossless $R$ can be implemented with
+one exactly returned auxiliary column, prepared from the same splitter:
+\[
+ C(s\otimes x)=s\otimes Rx
+ \qquad\text{identically in }x
+\]
+for an allowed circuit $C$. Moreover every mixed cubic field admits
+a single splitter of the first kind with rational calibration.
+\end{theorem}
+
+Thus the distinction ignored by the probability criterion
+\QK{1074}{A29} matters to exact synthesis. In the first case all
+interferometers licensed by the polarized cubic, even collective
+ones with many inputs, follow from one scalar splitter and rational
+mixing. The proof will also decide transformations starting at an
+arbitrary bank, where conservation alone is insufficient.
+
+\subsection{The information carried by a list of rows}
+
+Choose a rational basis of $K$ and write $[A]$ for the rational
+matrix obtained by expanding each row in $3m$ coordinates. Set
+\[
+ G_A=[A]^t[A],\quad W_A=\Span_\Q\{\text{rows of }A\}\subset K^m,\quad
+ E_A=A_\tau^*A_\tau,\quad B_A=A^t A\in\Sym_m(K).
+\]
+All row spaces below are spaces of rows, using transposes for column
+pairings. The rational range of $G_A$ identifies with $W_A$.
+Three elementary facts will be used.
+\begin{enumerate}
+\item Two banks differ by padding and rational orthogonal mixing
+exactly when their $G$'s agree. After padding, align the coefficient
+columns successively by rational reflections in their differences.
+Equality of the Gram entries fixes all previously matched columns.
+Every rational positive semidefinite matrix is a rational Gram by
+symmetric elimination and the four-square theorem (apply it to
+$ab$ for a positive pivot $a/b$). Thus a list $Y$ can be exposed as
+some of the rows exactly when $G_Y\le G_A$. In particular every
+finite list in $W_A$ can be exposed after sufficiently small common
+rational scaling.
+\item $G_A$ and the pair $(E_A,B_A)$ determine each other linearly
+over $\Q$ on their image. Indeed the invertible embedding change of
+coordinates sends the coefficient array to
+$(A_\sigma,A_\tau,A_{\overline\tau})$. Its transpose Gram has the
+three evaluations of $B_A$ on the diagonal. All off-diagonal
+blocks are Galois transforms of $E_A$. The argument works for
+differences and rational linear combinations too.
+\item A split on $y$ fixes $E$ and adds
+\begin{equation}\label{eq:cost}
+             \lambda y^t y\quad\text{to }B,\qquad
+             \lambda=\sum_j s_j^2-1,\qquad \sigma\lambda>0.
+\end{equation}
+In fact $\sigma\lambda=\sum_j|\sigma s_j-\tau s_j|^2$ by
+\eqref{eq:cross}. The positive sign makes every nonzero split
+irreversible for this menu.
+\end{enumerate}
+
+Two splitter entries have nonrational ratio. Otherwise all are rational
+multiples of $a\ne0$, whence $|\tau a|^2\in\Q$ and
+$\sigma a=N(a)/|\tau a|^2\in\Q$, a contradiction. Furthermore
+\begin{equation}\label{eq:splitspan}
+                    \Span_\Q\{1,s_1,\ldots,s_b\}=K .
+\end{equation}
+If the span had dimension two, write $s_j=a_j+b_jt$ with
+$a_j,b_j\in\Q$, $t\notin\Q$. Completing a square in
+$\sum_j|a_j+b_j\tau t|^2=1$ gives
+$|\tau(t+c)|^2\in\Q$ for some rational $c$, again impossible.
+Thus the two cases of \cref{thm:exact} are exactly coefficient
+span two and three.
+
+\begin{lemma}[A positive difference can be spent in the interior]
+\label{lem:interior}
+Suppose $W_A=W_C=W$, $E_A=E_C$ and
+$\sigma\Delta\succeq0$ for $\Delta=B_C-B_A$. If the $K$-row space
+$D$ of $\Delta$ is contained in $W$ as a rational subspace, then
+$A$ can be transformed to $C$.
+\end{lemma}
+\begin{proof}
+We need the implication
+$\sigma\Delta\succeq0\Rightarrow \Delta=\lambda Y^tY$
+with $Y$ over $K$. Here is a direct argument for this field.
+Every $a\in K$ with $\sigma a>0$ is a sum of squares in $K$.
+Consider the rational linear map from symmetric coefficient matrices
+to $K$ given on rank-one forms by $[x]^t[x]\mapsto x^2$.
+In the real coordinates $(r,X,Y')$ of one field element it specifies
+the moment of $r^2$ and the complex moment of $(X+iY')^2$.
+Prescribe the first as $\sigma a$ and the second as $\tau a$.
+The latter fixes the difference of the diagonal entries and twice
+the off-diagonal in a real symmetric two-by-two block. Choose the
+trace large and cross terms with $r$ zero. This gives a strictly
+positive lift. The original equations are rational, so rational
+elimination and approximation in the affine fiber give a strictly
+positive rational lift. Decompose it by fact 1. Now eliminate
+$\Delta/\lambda$ symmetrically over $K$ using pivots positive at
+$\sigma$. A zero diagonal in a real positive semidefinite matrix
+forces that whole row to vanish. Absorbing each pivot as a sum of
+squares proves the implication. The rows of $Y$ span $D$ since
+ordinary real Grams preserve rank at $\sigma$.
+
+Let $G(t)=(1-t)G_A+tG_C$. On the real span of $W$ its smallest
+eigenvalue is uniformly positive (the zero space is trivial). Choose
+an integer $N$ so large that $G_Y/N^2\le G(t)$ for all $0\le t\le1$.
+At $t=j/N^2$ expose the rows $Y/N$, then split each of them. This
+advances $B$ by $\Delta/N^2$ and leaves $E$ fixed. Fact 2 gives
+exactly $G((j+1)/N^2)$. After $N^2$ steps a final rational alignment
+gives $C$. This is a finite construction, with no efficiency claim.
+\end{proof}
+
+\subsection{How to enter and leave a boundary face}
+
+For $D\subseteq K^m$ a $K$-subspace and $W$ a rational subspace
+let $\mathcal R_D(W)$ be the stable value of
+\begin{equation}\label{eq:reverse}
+ W_0=W,\qquad W_{i+1}=W_i+
+ \{y\in D:s_jy\in W_i\text{ for every }j\}.
+\end{equation}
+These are rational linear calculations, with at most $3m$ strict
+enlargements. This is a test on supports. It does not make the
+physical split reversible.
+
+\begin{theorem}[Forward reachability including singular banks]
+\label{thm:reach}
+One can transform $A$ to $C$ if and only if, for
+$\Delta=B_C-B_A$ and $D=\operatorname{row}_K\Delta$,
+\begin{align}
+ E_A=E_C,\qquad &\sigma\Delta\succeq0,\label{eq:reach1}\\
+ \Span_K(W_A\cap D)&=D,\label{eq:reach2}\\
+ \mathcal R_D(W_C)&=W_A+D.\label{eq:reach3}
+\end{align}
+\end{theorem}
+\begin{proof}
+For a successful sequence let $y_1,\ldots,y_h$ be all the parent
+rows actually split. By \eqref{eq:cost},
+$\Delta=\lambda\sum_i y_i^ty_i$. Evaluation at the real place shows
+that $D$ is exactly their $K$-span. Before any given split the
+rational support lies in $W_A$ plus the $K$-span of earlier parents.
+Subtracting that earlier contribution from the new parent leaves
+an element of $W_A\cap D$. Induction proves \eqref{eq:reach2}.
+
+All supports lie in $W_A+D$, which is stable under
+\eqref{eq:reverse}. Following the successful sequence backwards,
+the stable space from $W_C$ contains all parents as well as their
+children. By \eqref{eq:splitspan} it contains the complete $K$-line
+of each parent. It therefore contains both $D$ and $W_A$, proving
+\eqref{eq:reach3}.
+
+Conversely, if $D=0$ use facts 1 and 2. Otherwise choose a $K$-basis
+of $D$ in $W_A\cap D$. Expose sufficiently small rational multiples
+of these rows with residual Gram still positive on the original
+support. Splitting them enlarges the support exactly to $W_A+D$ by
+\eqref{eq:splitspan}. At the target work backwards for the proof.
+For each enlargement in \eqref{eq:reverse}, choose finitely many
+eligible $y$ giving the enlargement. Expose sufficiently small common
+rational multiples of the lists $(s_jy)_j$ while leaving the
+residual Gram positive on the current support. Replace each such list
+by its parent at the same scale. This produces a predecessor with the
+enlarged support and an actual \emph{forward} circuit to the former
+target. By \eqref{eq:reach3} the last predecessor has support $W_A+D$.
+
+Both end constructions keep $E$ fixed. Their total consumption of
+$\sigma\Delta$ is a sum of positive matrices on $\sigma D$, arbitrarily
+small in norm. Take the finitely many scales small enough that the
+remaining difference is still positive definite on $\sigma D$ and
+zero on its orthogonal complement. For example allot each enlargement
+less than half the original least positive eigenvalue divided by the
+number of enlargements including the initial step. The remaining
+$K$-row space is $D$. Apply \cref{lem:interior} between the enlarged
+banks, and use the constructed forward circuit to reach $C$.
+\end{proof}
+
+\subsection{Why the test simplifies for a fresh input}
+
+\begin{lemma}[The active directions are rational]\label{lem:active}
+For a lossless $R$, let $\Delta=R^tR-I$. Then $\sigma\Delta\succeq0$,
+and its $K$-row space is $D=K D_0$ for a rational subspace
+$D_0\subset\Q^m$. On $D_0^\perp$ the map $R$ is rational. Also
+\[
+                        W_R\subseteq\Q^m+D .
+\]
+\end{lemma}
+\begin{proof}
+Use \eqref{eq:cross} to write
+$\sigma\Delta=(R_\sigma-R_\tau)^*(R_\sigma-R_\tau)$.
+For $v\in\ker_K\Delta$ all three matrices $R_e$ agree on
+$\sigma v$ by this identity and conjugation. Applying the splitting
+group, all three agree on each $f(v)$ too. Thus for every rational
+basis coefficient vector of $v$ they agree, by inverting the
+embedding matrix. These rational vectors are in the kernel by the
+same identity. This proves the rationality assertion for the kernel
+and hence for its orthogonal complement. Equal values at the three
+embeddings on each rational kernel vector are rational. Projecting
+rows by the rational orthogonal projector to the kernel gives the
+last inclusion.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:exact}]
+Take $A=I_m$, $C=R$. The first two conditions of \cref{thm:reach}
+follow from \cref{lem:active}. Projecting $W_R$ to the rational
+kernel directions gives the entire rational space there by injectivity
+of $R$. Thus $W_R+D=\Q^m+D$. It remains to show that the reverse
+test adds all of $D$ when $1\notin\Span_\Q\{s_j\}$.
+
+Put $P$ equal to the rational orthogonal projector onto
+$D_0^\perp$ and $W=W_R\cap D$. Describe the trace annihilator
+\[
+ T=\{v\in D^t:\operatorname{Tr}_{K/\Q}(w v)=0\text{ for all }w\in W\}.
+\]
+Every rational functional on $D$ has this form before the vanishing
+condition, by nondegeneracy of the trace pairing and of the rational
+dot product on $D_0$. For $v\in T$, the functional on $W_R$ factors
+through $wP$. It is therefore $w\mapsto wP c$ for some rational
+column $c=Pc$. Equivalently
+\[
+                   \operatorname{Tr}_{K/\Q}(Rv)=R c.
+\]
+Multiply by $R_\sigma^t$ and use \eqref{eq:cross} and $\Delta c=0$.
+This gives in $K^m$
+\[
+                   \Delta v+\operatorname{Tr}_{K/\Q}(v)=c.
+\]
+The left side is in $D^t$, so $c=0$. Since $\Delta$ is invertible
+on $D^t$, the trace map is injective on $T$. A rational basis of
+$T$ has rationally independent traces, hence $K$-independent traces
+and therefore is itself $K$-independent.
+
+Now consider the space of eligible parents $Y=\{y\in D:s_jy\in W\
+\forall j\}$. Its trace annihilator in $D^t$ is $\sum_j s_j T$,
+by duality of intersections and sums (zero coefficients impose no
+constraint). Thus $W+Y$ has annihilator $T\cap\sum_j s_jT$.
+In the $K$-independent basis just found, an element of this
+intersection has coordinates both rational and in
+$\Span_\Q\{s_j\}$. They must all be zero. This proves $W+Y=D$.
+One enlargement suffices in \eqref{eq:reverse}.
+
+For a splitter spanning $K$, no enlargement is ever possible since a
+rational combination of the daughters equals the parent. Consider
+the following one-input target. Choose trace-zero $t\notin\Q$ with
+minimal polynomial $X^3+pX+q$. Put $a=t-q$, $b'=t^2+1+p$. The
+root identities give
+\[
+ |\tau a|^2+|\tau b'|^2=1+p+q^2=:d>0
+\]
+as in \QK{1085}{A30}. Write $1/d=\sum_{i=1}^4 h_i^2$ with rational
+$h_i$. The column of entries $h_i a,h_i b'$ is lossless with
+rational span two excluding $1$. It fails \eqref{eq:reach3} for the
+given rank-three splitter, while itself supplying a splitter of the
+first kind in every field. In the benchmark $1,U,V$ are independent,
+so the two integral outputs already suffice.
+
+Finally if the given splitter spans $K$, the banks $s\otimes I$ and
+$s\otimes R$ both have full rational support $K^m$. Their $E$'s
+agree and their difference of $B$'s is $(\sum_j s_j^2)\Delta$,
+positive semidefinite at the real place. Apply \cref{lem:interior}.
+The auxiliary column can be produced by a split on each input row.
+Its exact return asserts an identity on the prepared subspace only.
+\end{proof}
+
+For a direct contrast on the \emph{same} order the lossless list
+$(-2,2+\theta,1+\theta^2)/3$ spans $K$. It selects exactly the same
+probability rule as $(U,V)$ but cannot produce $(U,V)$ from one
+fresh port by itself with rational mixers. Each of these two wires
+can be checked from one norm identity. This distinction survives
+unbounded circuit depth when equality is exact.
+
+\paragraph{Related synthesis results.}
+\href{https://arxiv.org/abs/2305.07720}{Amy et al.} develop catalytic
+embeddings for quantum circuits. For a recent gate application see
+\href{https://arxiv.org/abs/2509.07578}{Kaarsgaard}.
+\href{https://arxiv.org/abs/2603.11812}{Nakayama, Takeuchi and Akibue}
+study the resource needed to obtain arbitrary unitaries exactly from
+real orthogonal operations. Here the nonreal gate is a repeatable
+rectangular isometry, the target is a matrix over a field without
+complex conjugation, and \cref{thm:reach} includes arbitrary initial
+and final banks. Exact square targets remain rational.
