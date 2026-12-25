@@ -1,4 +1,4 @@
-4c7504c212046c465291d817e392dab58a74162019c16a69f15b66c092b71cf8  ./README.md
+e7157b08cef173f851ae2376e3248cd73486e18965fdcc1bef723d44d0e42086  ./README.md
 974bb1969549d85e6fcfc957e1c4d332703fc8f53b965e9f3db105c71ed83000  ./bfss-scattering/BFSS-All-Size-Amplitude.md
 7d71956d1375f09b0af39849e9c4666821f67ba09734530d3224cd15a9819a6d  ./bfss-scattering/BFSS-Binary-Collisions.md
 2a27387e04a964de80296d877c3aa1ed32c1c6cbafcb61d202f1bb4ab983824e  ./bfss-scattering/BFSS-Binary-Tails.md
@@ -123,7 +123,7 @@ fd85f687160447986edb6db03de8ed4dabd581a1d25a0a4d09827a0ff9f2874e  ./bfss-scatter
 e7201634fc71eb32df070cb842d7c138cecee1b1bd0ccc6d5cbb7fc534af7610  ./bfss-scattering/checks/check_bfss_triple_trace.py
 ecee2529566403734b2b01a8744ad6033eb3dfb6d71ee135c4ff64d93a10079b  ./bfss-scattering/checks/check_bfss_weighted_charge.py
 6be5e4135ecfab611767c2a9a94c3d84e0b84a1ed4709e7a1b035e86ebf3d31a  ./bfss-scattering/checks/check_bfss_zero_channels.py
-793addb14fa6ab86b1700837b31ddb88525547a1274d99721b8722e5e79cdfb6  ./de-sitter-witnesses/README.md
+ab0bd1e3cb5a4d393fa0b90ee80c18545cd83272412e65af25f8633de70f0d06  ./de-sitter-witnesses/README.md
 3a4ff57ff236769d5964f5cdb8565840a24ceafe790bb08ee3121308b8da2a8a  ./de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.pdf
 29fec0e53fa5dcde012fccf20edaea1f81732e8b7bf17a000d4829b5979d8d0e  ./de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex
 3aff609fc512dcda905e4f6cd831d49d7ecaf8797eac542eefe3765b2a3e743a  ./de-sitter-witnesses/casimir.py
@@ -131,9 +131,11 @@ a9eae3c0c87d4a61288f7d0a881cfac7bb394ef233b048d991182a749d2e844b  ./de-sitter-wi
 3ef21a43c65b6023c0358f7732dd1ee91738d3f9cd1f744ea8580fb53ccd5394  ./de-sitter-witnesses/check_floor.py
 7326470ed65fb7119a512457af2d50f63c32a70715bfc6918ea47cf9dd2f756a  ./de-sitter-witnesses/check_weight.py
 c948afde8d7cd20834df03591b9a95f4ac7d79c9610179350271484dbdbbbcac  ./de-sitter-witnesses/check_winding.py
-303a59c945585172d822568a7d25465157bfc50da1c5b7e4355f9ae743ccb0c4  ./de-sitter-witnesses/compact-charged-state/README.md
-789c17043fbe49bbff3011740f730b12ae3b970e43a4bafde885a52dbaf37b2a  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State.pdf
-006d93b6571ca440ae7a274eb8d9dc4c05ffa7a66780a82186e08c3d355bed59  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State.tex
+c7dfaf6b6193c60d17d6b7341b92656809081e302c39b88a3777f669d45dd86b  ./de-sitter-witnesses/compact-charged-state/README.md
+789c17043fbe49bbff3011740f730b12ae3b970e43a4bafde885a52dbaf37b2a  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State-54p.pdf
+006d93b6571ca440ae7a274eb8d9dc4c05ffa7a66780a82186e08c3d355bed59  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State-54p.tex
+e4542cdd4275f0f99796bdb38bef18ad6897e31fd3e9046aec2fa01d658f511e  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State.pdf
+92678c70c6a4b8d5fe6e6cb95e5e3683ee79cfb18db83a4c5bbe6686f9ddad3c  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State.tex
 1ecf4668fa9714918ce369b25394c2d7c4e27089a21537941000cdf8b7e56576  ./de-sitter-witnesses/compact-charged-state/dependencies/BFSS-Coarse-Ward.md
 032cc17a2ecccad45976f0308f1982ff57d09f1dc7075e81768597c66b5b8d74  ./de-sitter-witnesses/compact-charged-state/dependencies/checks/check_bfss_coarse_ward.py
 f3a9633399998993c7b323bf706e4df325641b9fa7c8cea7359fd768097c9d01  ./de-sitter-witnesses/compact-charged-state/pressure_companion.py
@@ -239,6 +241,7 @@ b9e7d340b98ff3c30949332af29656b4c52f14560bfce7cc3cc964ed5dcd9821  ./undecidable-
 06e90c40a93f6b7065fcee6c8d369f0c19b90fe17256661cde276e01be83f7a1  ./warped-cylinders/GEOMETRY-AND-STABILITY-2026-12-24.md
 ee8083ae0f5682074730121eea32fc2a6792ef2b8528e6585e45fc9b4230561f  ./warped-cylinders/README.md
 091e39a5d387ef21b85c8c2be8d404159f23c7bc9ca8bf9332b6357c4f51e8e2  ./warped-cylinders/SEQUELS-2026-12-24.md
+d1b7849aeb84fd1e695252d6383d6f9ce41ce56c2627b92ad13ef984f6393cf6  ./warped-cylinders/SHA256SUMS
 32374ccfa2956a001e73c6e9f516d0e3d543cdf8c1587c7284c993a943b6ffd2  ./warped-cylinders/SOURCE-AND-CHECKS.md
 0e8ff11c3a50b67b42d8bf3b501f48bbeb52059b85ee8d3a8a96fd798e9a3998  ./warped-cylinders/a-circle-at-every-area.pdf
 a97831fcf51e041e683c618e7d998221f008e5267b87923185257dd25e176898  ./warped-cylinders/a-circle-at-every-area.tex
@@ -265,4 +268,3 @@ f6e3101229d1b53a8c3fd63d878f81d702776db6030a2ff24d21f5cf90d86531  ./warped-cylin
 85425e0b867737778f3c36d0d1b8b1a7bbfd14a11407b4ebb5c81e31cb336d2c  ./warped-cylinders/two-caps.tex
 831ee607d9d23c28d01085886be90ca8c4f7b48623d8d3c64883b717d00c44e2  ./warped-cylinders/two-points.pdf
 fd6e509408d255f2747f924e9d5073326f240cb2c51236066687c7172f17008c  ./warped-cylinders/two-points.tex
-d1b7849aeb84fd1e695252d6383d6f9ce41ce56c2627b92ad13ef984f6393cf6  ./warped-cylinders/SHA256SUMS

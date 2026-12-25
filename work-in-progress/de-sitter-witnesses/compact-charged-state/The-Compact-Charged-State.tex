@@ -15,7 +15,7 @@ A new $E_8$ connection shows why topology alone does not give the estimate. The 
 We prove a volume lower bound on the negative index of the classical constrained pairing and identify the horizon integration constant missed by a radiative comparison.
 In the interacting one-image Hamiltonian, two spatial orderings of the same integrated supercharge give products differing by at least three powers of the measuring radius.
 We derive transport tests distinguishing the two and compute a fluctuation on a common family of low energy states.
-Identifying the physical compact state and its current product remains open.
+We determine the sharp Ward error allowed by annular difference data and the diagonal contribution required in any bounded radial limit. Identifying the physical compact state and its current product remains open.
 \end{abstract}\begingroup\setcounter{tocdepth}{1}\small\makeatletter\renewcommand*{\l@section}{\@dottedtocline{1}{0em}{2em}}\makeatother\tableofcontents\endgroup\clearpage
 
 \section{Which state is being varied?}\label{state}
@@ -4547,4 +4547,847 @@ the physical fate of the sixteen polarizations,
 and the existence or exclusion of arbitrarily small
 positive cosmological constants in controlled M-theory
 compactifications remain open.
+
+\section{Eliminating the common interior from the subtraction cost}
+\label{annulardual}
+
+Keep the state, spin label, exterior reference, normalization and
+subtraction fixed. Move only the transition. There is an experiment
+in which one need never insert an individual charge to obtain a
+sharp lower bound on its Ward error. It uses the squares of
+differences, including differences spanning several intermediate
+cuts. In particular it retains interference between adjacent shells.
+This addresses the undetermined inner pairing in I.122. There is
+a precise limit to the elimination.
+
+Choose $n\ge2$ ordered, mutually separated monotone transitions in
+the same weak collar. Write $v_i$ for the normalized insertion on
+the prepared state, in the real Hilbert space of its Gram form.
+Here $i$ labels a transition on one link. Only positivity of this
+form is used. Put
+\[
+ N_{ij}=\|v_i-v_j\|^2,\quad
+ F_{ij}=-\int h_i'\ell\,d\rho\quad(i<j),\qquad
+ E_{ij}=(v_i,v_j)-F_{ij}.
+\]
+The $N$'s include changes of the dressing. Bare shell currents
+cannot silently replace them. If only even products exist, the
+argument applies when their real polarized squares are positive
+for all combinations. A subtracted square lacking this property
+must have its subtraction restored first.
+
+\begin{theorem}[Exact cost from annular data]\label{anncost}
+For real edge weights $w_{ij}$, $i<j$, write $s=\sum w_{ij}$
+and $p_i=\frac12\sum_{j\ne i}w_{\min(i,j),\max(i,j)}$.
+For $s>0$ set
+\[
+ B(w)=\sum_{i<j}\frac{p_i p_j}{s}N_{ij}
+            -\sum_{i<j} w_{ij}(F_{ij}+N_{ij}/2).
+\]
+Then the physical errors satisfy the identity
+\begin{equation}\label{commonrem}
+  \sum_{i<j}w_{ij}E_{ij}
+     = B(w)+s^{-1}\Big\|\sum_i p_i v_i\Big\|^2 .
+\end{equation}
+Among \emph{all positive completions} with the measured $N$,
+the smallest possible $\max_{i<j}|E_{ij}|$ is exactly
+\[
+       \max\left(0,\sup_{s>0,\ \sum |w_{ij}|=1} B(w)\right).
+\]
+In particular the lower bound prices even a common correction
+correlated arbitrarily with every shell. Sharpness concerns the
+information retained by the measurements, without claiming a new
+physical preparation.
+\end{theorem}
+\begin{proof}
+Expand the square using $\sum p_i=s$. To prove completeness,
+realize the differences by fixed vectors $x_i=v_i-v_1$ in their
+finite real span $H$. All completions have error arrays
+\[
+ e_{ij}=(x_i,x_j)-F_{ij}+(z,x_i+x_j)+t,\qquad
+ z\in H,\quad t\ge\|z\|^2 .
+\]
+Indeed project the first vector onto the difference span. Conversely
+one common perpendicular component realizes the slack. This image
+is convex and closed since bounded entries bound $t$ by
+$t\le C+C\sqrt t$. Thus a nearest point exists. If the distance
+to zero is positive, separate the image from the open maximum-norm
+ball of that radius. The separating functional normalized in
+$\ell^1$ has infimum equal to the distance. Negative $s$ gives
+infimum minus infinity. Positive $s$ gives $B(w)$ by translating
+to kill the square in \eqref{commonrem}. At $s=0$ a finite
+infimum requires $\sum p_i x_i=0$, and the functional is then
+constant on the image. Add a positive weight $\eta$ on one edge
+and renormalize. Before renormalizing the infimum changes by
+$\eta$ times the finite infimum for that edge. Let $\eta$ tend
+to zero.
+\end{proof}
+
+A signed four-cut test already survives complete loss of individual
+norms. With $T_{ij}=F_{ij}+N_{ij}/2$ one must have
+\[
+  |T_{12}+T_{34}-T_{13}-T_{24}|\le4\max |E_{ij}|.
+\]
+The unknown norms cancel in the alternating sum. In I.122 the same
+operation removes all $k_i+k_j$ exactly, even when the inner
+pairings vary from cut to cut. An error in the resulting test
+cannot be cured by retuning those integration constants alone.
+
+\subsection{A compulsory negative correlation inside the collar}
+
+Write $d=Z-M>0$ in the units of \eqref{test}, and let
+$\eta=\max_{i<j}|(v_i,v_j)+d|$. Thus
+$\eta\le\max |E_{ij}|+O(\epsilon^2)$ for the measured flux.
+For each interior cut set
+\[
+ A_i=-(v_i-v_{i-1},v_{i+1}-v_i)
+     =\tfrac12(N_{i-1,i}+N_{i,i+1}-N_{i-1,i+1}).
+\]
+For an endpoint use $(v_i-v_j,v_i-v_k)$ with any two other
+distinct indices. These numbers are unchanged by every common
+addition to the charges. For $n\ge3$ and $d>\eta$,
+\begin{equation}\label{harmoniccuts}
+ A_i\ge d-3\eta,\qquad
+ (d-\eta)\sum_i\frac1{A_i+3\eta}\le1,\qquad
+ \sum_{i=2}^{n-1} A_i\ge (n-2)^2(d-\eta)-3(n-2)\eta .
+\end{equation}
+Indeed $|A_i-\|v_i\|^2-d|\le3\eta$. For every probability
+vector $a$, positivity gives
+\[
+ 0\le\Big\|\sum a_i v_i\Big\|^2
+ \le \sum a_i^2(A_i+3\eta)-(d-\eta).
+\]
+Minimize by inverse weights, then apply Cauchy--Schwarz on the
+interior. At zero error the inverse sum condition for positive
+$A_i$ is exact for positivity of the candidate Gram
+$\operatorname{diag}(A_i)-d{\bf1}{\bf1}^T$, by weighted
+Cauchy--Schwarz. Equality with all $A_i=nd$ is obtained by the
+centered simplex $\sqrt{nd}(e_i-{\bf1}/n)$.
+
+Thus even an arbitrarily large variance in each shell will not
+suffice if adjoining differences are uncorrelated. On the link of
+Theorem~\ref{logE}, I.(126) for each fixed finite family forces
+some adjacent anticorrelation of magnitude at least
+$(n-2-o(1))d$ as $\epsilon^2/d\to0$. The two differences share
+a transition. Spacelike commutation for separated supports gives
+no reason to set their correlation to zero. No limit uniform in
+the transition widths was used.
+
+\section{The part of the product visible in differences}
+\label{radialcontact}
+
+A few collective intermediate states could produce negative
+correlations at three specified cuts. Can they produce them
+throughout the collar? We can test this on the spectrum of the
+difference experiment alone, without bounding the common
+interior vector.
+
+Use a fixed rescaled interval $I$ of length $L$. Write $f=-h'$
+so a transition is a nonnegative smooth compactly supported
+density of mass one. Divide vectors by $\sqrt d$ along a deficit
+sequence with $d=Z-M\gg\epsilon^2$. Take linear insertions in the
+test on one preparation per geometry. Suppose that for each fixed
+pair of separated transitions I.(126) holds up to $o(d)$, and
+that on smooth compactly supported integral-zero tests the
+normalized difference squares satisfy
+\begin{equation}\label{radbound}
+ \limsup \|v(f)\|^2\le B\int_I f^2 .
+\end{equation}
+Here $v$ includes the division by $\sqrt d$. The bound concerns
+the derivative of the cutoff. We require no uniform Ward error
+for narrowing transitions.
+
+\begin{theorem}[The diagonal contribution is compulsory]\label{radcontactthm}
+Every subsequential limiting Gram form on smooth compact tests is
+\begin{equation}\label{contactprice}
+ G(f,g)=\int_I a f g-\int_I f\int_I g,\qquad
+ 0<a\le B\ \mathrm{a.e.},\qquad \int_I a^{-1}\le1 .
+\end{equation}
+Such subsequential limits exist. The difference measurements alone
+determine $a$ uniquely for each limit. In particular $B\ge L$,
+with equality forcing $a=L$ almost everywhere. On integral-zero
+tests no compact operator approximates the limiting difference
+form in operator norm to error less than $L$. Conversely every
+such coefficient gives a positive form with the required
+separated entries and difference bound.
+\end{theorem}
+\begin{proof}
+Fix separated transitions $u,w$. Their pairing tends to $-1$.
+Their squared distance is bounded in the limit, so both squared
+norms are bounded there. Decomposing $f$ as
+$(f-u\int f)+u\int f$ gives a common finite constant $C$ with
+$\limsup\|v(f)\|\le C\|f\|_2$ for every fixed test.
+Extract on a countable dense rational span, then approximate any
+fixed test by this span. The limsup estimate on each fixed
+difference and Cauchy--Schwarz give convergence of all entries
+along that subsequence. Thus $G$ is bounded on real $L^2(I)$.
+
+Add the integral product to $G$. The resulting bounded symmetric
+operator pairs tests in separated intervals to zero, by
+normalization and linear decomposition into positive smooth tests
+inside their respective intervals. Hence it preserves each interval
+subspace by approximation from the interior and testing outside the
+closure. It commutes with interval projections. Applying it to
+the constant one gives a function $a$ such that the operator is
+multiplication by $a$ on interval steps. The bound on indicators
+of intervals and differentiation of integrals give the essential
+bound, so density extends this identity to all tests.
+Positivity gives $a\ge0$. Testing on a zero set of positive
+measure is impossible. Test with $\mathbf1_{a\ge t}/a$ and let
+$t$ decrease to zero to get the inverse integral bound.
+Weighted Cauchy--Schwarz proves sufficiency.
+
+For any measurable $S$ of positive measure split $S$ into equal
+halves and take the difference of their indicators divided by
+$\sqrt{|S|}$. The difference form reads exactly the average of
+$a$ on $S$. This proves uniqueness and $a\le B$. Ordinary
+Cauchy--Schwarz gives $\int a\ge L^2$ and the equality claim.
+On any positive-measure level set $a>c$ take infinitely many
+disjoint subsets of positive measure and repeat the split.
+These orthonormal tests are weakly null, so compact contributions
+tend to zero. Take $c$ up to the essential supremum.
+\end{proof}
+
+For disjoint unit transitions the limiting normalized fluctuation
+is $\int a(f-g)^2$. If their union of supports is $S$, this costs
+at least $4/\int_S a^{-1}$ by weighted Cauchy--Schwarz.
+At the least possible operator bound the constant transition
+density $1/L$ has zero square in the completed form. This equality
+case allows the negative mixed answer. Positivity and the entire
+separated Ward experiment do not themselves yield a contradiction.
+
+If the normalized differences have a compact bounded limiting
+Gram operator on integral-zero $L^2$ tests, convergence on every
+fixed smooth difference gives \eqref{radbound} on that sequence.
+The theorem excludes it. In particular a uniformly bounded number
+of real intermediate directions with such a bounded limit is
+impossible, since finite Gram minors retain the rank bound. This
+concerns physical radial insertions independently of the classical
+current space of Section~\ref{manyII}. An unresolved ultraviolet
+contribution could instead violate \eqref{radbound}.
+
+On a split set $S$ the annular square measures the mean diagonal
+coefficient in units of the actual deficit if the separated law
+and the bound hold. Subtracting this diagonal term leaves the
+negative integral product, which fails positivity on its own.
+No common addition to the vectors alters the split-set experiment.
+We have not derived the size or regularity of this response in
+the interacting compact theory. In particular $a$ is not a freely
+selectable counterterm in that theory.
+
+\section{One energy budget for the whole collar}\label{wholebudget}
+
+The excitation energy in I.78 can be charged once for all
+adjacent differences, even for a state concentrating on the
+transitions. This tests how much of a physical output can be
+accounted for by any common identification with those channels.
+
+Use Section~\ref{annulardual} in its original normalization with
+$n\ge4$ transitions of widths and gaps comparable to $r/n$
+in physical units. Use one smooth time profile of integral one
+at width $\tau=c r/n\ge1$ with fixed small $c>0$. Assume
+$\eta\le d/20$ for the products measured at this resolution.
+In a common real Hilbert space write
+\[
+ y_j=v_{j+1}-v_j=R(h_{j+1}-h_j)+z_j,\qquad 1\le j<n .
+\]
+Here $R$ is the normalized linear and bilinear radiative
+insertion of I.78 on one free field state of excitation energy
+$E_{\rm exc}$, followed by one contraction. Keep the fixed
+polarizations, box, coefficient and normal ordering hypotheses
+of the two free estimates there. Allow entangled spectators.
+The residual includes all failures of the identification,
+including dressing changes. No orthogonality is required.
+
+\begin{theorem}[Cost outside the radiative channels]\label{radiativeprice}
+With constants independent of $n,r$ and the state,
+\[
+ c_0 n^2 d\le C\left(\epsilon^2+r^{-9}n^{11}
+                 +\epsilon E_{\rm exc}/V_5\right)
+                   +2\sum_{j<n}\|z_j\|^2 .
+\]
+If the separated law holds to $o(d)$ for every fixed such
+family, $\epsilon^2=o(d)$, and $\sum\|z_j\|^2=o(d)$ for
+each fixed $n$, any common energy budget satisfies
+$\epsilon E_{\rm exc}/(V_5d)\to\infty$.
+\end{theorem}
+\begin{proof}
+By \eqref{harmoniccuts} and twice the product inequality,
+\[
+ \sum_{j<n}\|y_j\|^2\ge\sum_{i=2}^{n-1} A_i
+      \ge (n-2)^2(d-\eta)-3(n-2)\eta .
+\]
+For independent fair signs $\sigma_j$ set
+$H=\sum_{j<n}\sigma_j(h_{j+1}-h_j)$. The differences are
+nonnegative and telescope, so $|H|\le1$ and
+$\|H\|_2^2\le C V_5 r^5$ for every sign choice. Thus
+\[
+ \sum_{j<n}\|R(h_{j+1}-h_j)\|^2
+  =\mathbb E_\sigma\|R(H)\|^2
+  \le C\epsilon\left(r^{-3}+r^5\tau^{-11}
+                               +E_{\rm exc}/V_5\right).
+\]
+Here is the two-length check in I.78. The linear term costs
+$r^{-8}\|H\|_2^2$ before normalization. In the bilinear exchange
+kernel the operator between free evolutions is multiplication
+by $H$. The time derivative costs $C/\tau$, so interpolation
+with shifted energies $D+\tau^{-1}$ gives the fermion input
+bound $C(D_f+\tau^{-1})$ and the boson bound remains $CD_b$.
+Above $\tau^{-1}$ this charges excitation energy with constant
+independent of width. Below it the fermion occupation is bounded
+by one. In the pair trace and low exchange trace the factor
+$|p|\,|\widehat f(\tau(|p|\pm|q|))|^2$ for fixed smooth compact
+time shape $f$ is bounded by
+$C_N\tau^{-1}(1+\tau|q|)^{-N}$, using $\tau|q|\le1$
+for exchange. Integrate $|\widehat H(p\pm q)|^2$ first in
+$p$ and count $q$ at scale $\tau^{-1}$ in ten dimensions.
+Periods at least a constant times $r$ suffice. This gives
+$C\tau^{-11}\|H\|_2^2$ with no spatial derivative of $H$.
+The finite kernel approximation and form closure are those
+of I.78. The triangle inequality squared on each output proves
+the bound. Divide by $d$, first fixing $n$ and then letting
+it grow, to obtain the divergence.
+\end{proof}
+
+If the uniform error premise extends to
+$n=\lfloor\alpha(d r^9)^{1/9}\rfloor$ with $\alpha$ sufficiently
+small, the trace term absorbs into the left side. Here $d=O(\epsilon)$
+and $d\gg\epsilon^2$ ensure $n\to\infty$ and $\tau\to\infty$.
+For a purely radiative identification the required energy per
+parallel volume is then at least a constant times
+$(d/\epsilon)(d r^9)^{2/9}$. At the lower scale of
+Theorem~\ref{logE} this is at least of order
+$r^{4/3}/\log(2+m)^{11/9}$. This stronger rate requires the
+stated simultaneous resolution. The fixed-family divergence
+does not.
+
+An order-$d$ allowance for excitation in normalized units leaves
+a total squared residual at least of order $n^2d$ for sufficiently
+large fixed $n$ and sufficiently weak backgrounds. A different
+map for each shell would spoil the signed sum. Neither a free
+excitation energy nor its comparison with the renormalized
+gravitational stress has been assigned to the interacting state.
+A contact response in the constrained product would enter the
+residual and cannot simply be billed as positive bulk energy.
+
+\subsection{How many independent outputs are missing?}
+
+A large residual norm alone could come from one collective mode.
+The separated products exclude that explanation even without the
+radial continuity hypothesis of Section 24.
+
+\begin{theorem}[Residual dimension at finite resolution]
+\label{residualdimension}
+Under the hypotheses of Theorem~\ref{radiativeprice}, let $n\ge8$
+and let $L$ be any real output subspace of dimension $k$. Then
+\[
+ \frac{nd}{10}(\lfloor n/4\rfloor-k)_+
+ \le C(\epsilon^2+r^{-9}n^{11}+\epsilon E_{\rm exc}/V_5)
+      +2\sum_{j<n}\operatorname{dist}(z_j,L)^2 .
+\]
+The subspace may depend on the state and resolution.
+\end{theorem}
+\begin{proof}
+Pair consecutive indices $(1,2),(3,4),\ldots$ without reuse.
+By \eqref{harmoniccuts} fewer than $5n/19$ indices have
+$A_i+3\eta<nd/4$. Discard pairs with two such indices.
+At least $\lfloor n/4\rfloor$ pairs remain, since each discarded
+pair costs two indices. For a retained index pair $(j,j+1)$,
+one member $i$ satisfies $\|v_i\|^2+d\ge nd/4-6\eta$.
+Consequently
+\[
+ \|y_j\|^2\ge nd/4+d-8\eta\ge nd/4 .
+\]
+Between distinct retained pairs the four constant terms cancel,
+so $|(y_j,y_l)|\le4\eta$. Each absolute off-diagonal row sum
+is at most $2n\eta\le nd/10$. Thus the map $Y$ with these
+$m$ retained columns satisfies $Y^*Y\ge(nd/10)I_m$.
+For the orthogonal projection $P$ onto $L$, take an orthonormal
+basis adapted to $\ker(PY)$, of dimension at least $m-k$.
+Summing squared lengths of $(I-P)Y$ on this basis gives
+\[
+ \sum_{\rm retained}\|(I-P)y_j\|^2
+ \ge (nd/10)(m-k)_+ .
+\]
+Project the decomposition of $y_j$ and apply the signed radiative
+estimate above to all columns. This proves the claim.
+\end{proof}
+
+In particular, at bounded $\epsilon E_{\rm exc}/(V_5d)$ and
+$\epsilon^2=o(d)$, the fixed-family law forces
+$k\ge\lfloor n/4\rfloor-O(1/n)$ if the squared distance sum is
+$o(d)$ for each fixed $n$ in the weak limit. Thus even arbitrarily
+strong coupling to a fixed finite-dimensional output cannot close
+the budget. This counts independent vectors on one prepared state.
+A single field with many spatial modes can supply many such vectors.
+The estimate assigns them no stress tensor.
+
+\section{A spectral test on the full charge}\label{softtest}
+
+One can bypass the separation into radiation and dressing if
+a first moment is accessible. Let $K\ge0$ be self-adjoint on
+the actual real output space (realify a complex space).
+Keep only the positive Gram and separated product hypotheses
+of Section~\ref{annulardual}, with $n\ge8$ and $\eta\le d/20$.
+Assume $y_j=v_{j+1}-v_j$ belong to the form domain.
+For independent fair signs put
+\[
+ B_n=\mathbb E_\sigma\Big\|K^{1/2}\sum_{j<n}\sigma_j y_j\Big\|^2,
+ \qquad m=\lfloor n/4\rfloor .
+\]
+Let $\lambda_i$ be the successive variational levels of $K$
+in the closed reducing span of the differences, counting real
+multiplicity. Continuous spectrum is allowed.
+
+\begin{theorem}[First moment and soft states]\label{softlevels}
+One has
+\[
+ B_n\ge\frac{nd}{10}\sum_{i=1}^m\lambda_i .
+\]
+There is a real subspace of the differences' span of dimension
+at least $\lceil m/2\rceil$ with Rayleigh quotient at most
+$20B_n/(ndm)$ throughout. Projection to energies at most
+$40B_n/(ndm)$ is injective there.
+\end{theorem}
+\begin{proof}
+Use exactly $m$ disjoint columns selected in the proof
+of Theorem~\ref{residualdimension}. That selection used only
+the Gram estimates. Write $G=Y^*Y\ge(nd/10)I$ and $U=YG^{-1/2}$.
+The compression $D=(K^{1/2}U)^*(K^{1/2}U)$ is a finite positive
+matrix. Sign averaging kills all cross terms, hence
+\[
+ B_n=\sum_{j<n}\|K^{1/2}y_j\|^2
+ \ge\operatorname{tr}(DG)\ge(nd/10)\operatorname{tr}D .
+\]
+Apply the variational principle to the isometry $U$. At least
+half the eigenvalues of $D$ are at most twice their mean.
+Map their spectral subspace by $U$. For every resulting vector
+the spectral mass above the stated projection threshold is at
+most half its squared norm by the first moment bound.
+If $B_n=0$ the image lies in the kernel.
+\end{proof}
+
+Suppose the separated law holds for each fixed family and
+$\limsup B_n/d\le C n^\alpha$ with $C$ independent of $n$
+and $\alpha<2$, taking the weak background limit first.
+Then below every fixed positive energy the accessible real
+dimension eventually exceeds any prescribed integer. Choose
+one sufficiently large fixed $n$ before weakening the background.
+A uniform bound on that dimension at even one positive cutoff
+would exclude this moment estimate together with the law.
+Energy units must be common to both tests.
+
+\subsection{Which measurement supplies the moment?}
+
+For a ground vector $\Omega$ of $H$ at $E_0$, take $K=H-E_0$
+and suppose the signed difference is $Q_\sigma\Omega$ with
+$Q_\sigma$ self-adjoint. On a common invariant domain,
+\[
+ B_n=\tfrac12\mathbb E_\sigma
+ \langle\Omega,[Q_\sigma,[H,Q_\sigma]]\Omega\rangle .
+\]
+Expansion gives twice the expectation of $Q_\sigma H Q_\sigma$
+minus $2E_0\|Q_\sigma\Omega\|^2$ inside the average before
+division by two. These are ordinary commutators even for odd
+insertions. For an excited eigenvector upward and downward
+transitions can cancel. The signed moment then fails to bound
+the absolute moment in general.
+
+The quadratic threshold is sharp for Gram data. In the real
+hyperplane perpendicular to $\mathbf1$ take the centered simplex
+of Section~\ref{annulardual} and set $K=\omega I$ there.
+Adjoin a unit even ground vector orthogonal to this odd space,
+extend $K$ by zero on it and take the odd self-adjoint charges
+$|v_i\rangle\langle\Omega|+|\Omega\rangle\langle v_i|$.
+Then $\eta=0$ and $B_n=2\omega n(n-1)d$. A fixed positive
+gap permits quadratic growth, while $\omega=n^{-2}$ permits
+a bounded ratio $B_n/d$ at each resolution. The latter examples
+vary with $n$. They test the finite data only. Even the ground
+energy is identical in both examples. The background energy
+alone therefore supplies no upper bound on the insertion moment.
+No ground state hypothesis for the compact preparation has been
+derived here.
+
+\section{Absolute transfer from three time profiles}\label{threeprofiles}
+
+Use the same physical preparation, dressing and spatial tests
+throughout. Write $A_j$ for the normalized Hermitian charge
+difference between cuts $j+1$ and $j$ of Section~\ref{wholebudget}.
+In physical time put
+\[
+ A_j[u]=\int u(t/\tau)e^{itH}A_j e^{-itH}\,dt/\tau,\qquad
+ S(u)=\sum_{j<n}\|A_j[u]\Omega\|^2 .
+\]
+Assume covariant operator distributions for the full insertions
+on a common invariant domain containing the prepared unit vector,
+with the following products defined. Translation must act on the
+dressing too. Choose smooth compact probability densities $f,g$
+in $(-1,1)$ with $g$ positive on the support of $f$. For a small
+fixed $a>0$, $g_\pm=g\pm a f'$ are also probability densities.
+
+\begin{theorem}[Absolute moment on the prepared vector]\label{threebound}
+For $K=|H-E|$, $E$ real, and $y_j=A_j[f]\Omega$,
+\[
+ B_n\le\sqrt{S(f)}
+ \left(\frac{\sqrt{S(g_+)}+\sqrt{S(g_-)}}{2a\tau}
+       +\Big(\sum_{j<n}\|A_j[f](H-E)\Omega\|^2\Big)^{1/2}\right).
+\]
+For an eigenvector at $E$ only the three fluctuation measurements
+are needed. This includes stationary correlations represented on
+an invariant vector with time generator $H$ and $E=0$, in which
+case the moment measures absolute energy transfer.
+\end{theorem}
+\begin{proof}
+Integration by parts gives
+\[
+ (H-E)y_j=A_j[f](H-E)\Omega+
+ \frac{i}{2a\tau}(A_j[g_+]-A_j[g_-])\Omega .
+\]
+Take the triangle inequality in the direct sum over shells.
+Spectral calculus gives $\|K y_j\|=\|(H-E)y_j\|$.
+Cauchy--Schwarz bounds $\sum_j(y_j,K y_j)=B_n$ by the product
+of the two direct sum norms. Both signs of transfer are retained.
+\end{proof}
+
+For $\tau=cr/n$ on a stationary preparation, $S(u)=o(rd)$ for
+all three profiles at each fixed $n$ gives $B_n=o(d)$ in physical
+units. In particular \eqref{radbound} for each profile suffices
+since the spatial tests are fixed in rescaled units. With the
+separated law for $f$, Theorem~\ref{softlevels} then forces
+arbitrarily many accessible directions below each fixed positive
+physical cutoff. A cutoff of order $1/r$ needs a separate argument.
+Conversely if all $y_j$ have support in $K\ge\Delta>0$ then
+$\max_\pm S(g_\pm)\ge a^2\tau^2\Delta^2 S(f)$ by the stationary
+vector identity.
+
+Where I.122's radial transport identity applies to each smeared
+product, sum its two diagonal entries
+and subtract twice the mixed entry. Writing $\delta$ for the
+forward difference in cut index, the contribution to $S(u)$ is
+\[
+ -\int ((\delta h)^2)'\ell_i\,d\rho+
+ C(\delta X,\delta X)+C(\delta Y,\delta Y)
+ +2(\delta D)(\delta h).
+\]
+Here use I's notation and common normalization, evaluating the
+grouped expression when separate expectations are unavailable.
+Both inner constants cancel. The constant part of the flux drops
+out too, leaving $O_n(\epsilon^2)$ for the integral under I.78.
+The remaining diagonal terms require actual dynamical control.
+
+\subsection{A conserved contribution invisible to separated cuts}
+
+Even causal graded commutation and a ground state do not close
+this estimate from separated products. Tensor a ground state
+realization with an independent graded vacuum CAR system over
+spatial $L^2$ with one-particle Hamiltonian $\omega I$, $\omega>0$.
+Let $X(t,x)$ now denote its Hermitian creation plus annihilation
+field and $b^a$ a smooth real vector density inside the collar.
+Add to the current densities
+\[
+ \delta j^0=c_*\partial_a(b^a X),\qquad
+ \delta j^a=-c_* b^a\partial_t X .
+\]
+The divergence vanishes identically and total charge is unchanged.
+The field anticommutator is $2\cos(\omega(t-s))\delta(x-y)$,
+so derivatives preserve causal support. The new charge for $h$
+smears $X$ against $-c_* b^a\partial_a h$. Hence the added
+anticommutator vanishes for separated transitions at all times.
+Mixed terms vanish by graded independence.
+
+Absorb normalization into $c_*$. Choose $b$ so that
+$W=\sum_j\|b^a\partial_a(h_{j+1}-h_j)\|_2^2>0$. Then
+\[
+ \delta S(f)=c_*^2 W|\widehat f(\tau\omega)|^2,\qquad
+ \delta B_n=\omega\,\delta S(f).
+\]
+Indeed the new vectors lie in the orthogonal one-particle sector
+with the original ground vector unchanged. Choose arbitrarily
+large $\omega$ away from the isolated Fourier zeros and adjust
+$c_*$ to keep $\delta S(f)$ fixed and positive. Even the entire
+added Gram matrix for $f$ stays fixed while the moment diverges.
+
+This varies the microscopic realization. It is no freedom to
+change a fixed compact theory. It isolates the missing input in
+I.78: a bound on the time dependence of diagonal fluctuations
+from the interacting dynamics, including metric constraints on
+the current. For a nonstationary preparation the input term in
+Theorem~\ref{threebound} also needs control.
+
+\section{Recovering the diagonal from constrained work}\label{gapwork}
+
+On the deficit link I.80 gives $-d+O(\epsilon^2)$ on a single
+unit transition at the bosonic tangent level. A positive physical
+square must differ from that value by at least $d-O(\epsilon^2)$.
+For a difference the constant cancels. We derive which second
+variation of the constraint would measure the missing square.
+The experiment requires a physical reference. Omitting its work
+on a compact slice can give a spurious vanishing answer.
+
+\subsection{Two gaps with the same transition amplitude}
+
+Fix one profile $u$ of Section~\ref{threeprofiles}. Write
+$A=\sum_{j<n}\sigma_j A_j[u]$ for one sign choice. The following
+calculation also works for one dressed charge or any real linear
+combination. Use a reference with even empty and odd occupied
+states, occupation $N$ and adjustable energy $\mu N$. In the
+ordered empty and occupied representation use the even generator
+\[
+ T=\begin{pmatrix}0&A^*\\A&0\end{pmatrix},\qquad
+ U_\lambda=\exp(-i\lambda T).
+\]
+Take a regulator or assume the following expansions hold in the
+energy form norm. The initial vector is $(\Omega,0)$. Require the
+same interaction picture pulse at both gaps. For a time resolved
+coupling the raising matrix element in the laboratory must carry
+$e^{-i\mu t}$ to cancel the free reference phase, with conjugate
+phase for lowering. This gives the same interaction picture
+evolution at both gaps, even for a time ordered pulse. The latter
+only needs the displayed first derivative and a common second
+order system contribution.
+
+Let $[\,\cdot\,]_2$ denote the coefficient of $\lambda^2$ and
+$\delta$ the high minus low gap difference, $\delta\mu>0$.
+For the exponential pulse the work coefficient is exactly
+\[
+ [\langle H+\mu N\rangle]_2=
+ \langle A\Omega,H A\Omega\rangle
+ -\operatorname{Re}\langle H\Omega,A^* A\Omega\rangle
+ +\mu\|A\Omega\|^2 .
+\]
+Indeed the occupied component starts with $-i\lambda A\Omega$
+and the empty one with $\Omega-\lambda^2 A^*A\Omega/2$.
+Thus the gap difference cancels the entire system contribution,
+including downward transitions and the change of the initial
+component. No stationarity is required.
+
+\subsection{The lapse constraint and its missing term}
+
+Use a fixed lapse and fixed charge ensemble. Suppose the physical
+post-pulse data satisfy a twice differentiable smeared constraint
+in common energy units of the form
+\[
+ 0=\mathcal C_\mu(\lambda)=
+ \mathcal G_\mu(\lambda)+\langle H+\mu N\rangle_\lambda
+                         +\mathcal R_\mu(\lambda).
+\]
+Here $\mathcal G$ is the gravitational part with its prescribed
+surface terms. The reference energy is in lapse units.
+$\mathcal R$ includes the drive, the clock supplying work, changes
+of redshift and all failures of the decoupled pulse description.
+This split must be established for an actual measurement before
+using the result to infer a square from geometry.
+
+\begin{theorem}[Constrained work difference]\label{constrainedwork}
+Under these hypotheses the full diagonal sum satisfies
+\[
+ \delta\mu\, S(u)=-\mathbb E_\sigma
+       \delta[\mathcal G+\mathcal R]_2 .
+\]
+In particular a bound $\big|\mathbb E_\sigma\delta[\mathcal R]_2
+\big|\le b$ gives an interval of radius $b/\delta\mu$ about
+$-\mathbb E_\sigma\delta[\mathcal G]_2/\delta\mu$.
+\end{theorem}
+\begin{proof}
+Subtract the two second order constraints using the work
+calculation. Average over independent signs to remove the mixed
+terms between shells. No factorization between shells is used.
+\end{proof}
+
+For example, if the geometric functional is fixed and its data
+are $x_0+\lambda x_1+\lambda^2 x_2+o(\lambda^2)$, the required
+coefficient is
+$D\mathcal G(x_0)x_2+\tfrac12D^2\mathcal G(x_0)[x_1,x_1]$.
+Even matching $x_1$ at the two gaps leaves the difference of
+$x_2$. The unperturbed screen flux \eqref{horizonmass} does
+not measure this derivative. Nor may its background error be
+differentiated without a uniform derivative estimate.
+
+\subsection{A local scalar constraint readout}\label{localreadout}
+
+One can exclude the direct work density of a spatially separate
+drive. Use a smooth compact lapse $\chi$ equal to one throughout
+the probe, zero on the drive, in a frozen product chart where
+the decomposition in Lemma~\ref{admvar} holds. Unlike the exterior
+weight there, this test has no end at infinity. Write
+\[
+ R(\gamma)=\partial_i(L_i+J_i)+Q,\qquad
+ L_i=\partial_jh_{ij}-\partial_i\operatorname{tr}h,\qquad
+ P=|K|^2-(\operatorname{tr}K)^2+(|G|^2+|E|^2)/2 .
+\]
+Suppose the local scalar equation in expectation is
+$R=P+2(\rho_{\rm probe}+\rho_{\rm rest})/w_*$ in these units,
+including all subtractions in the indicated densities. Require
+$\int\chi\rho_{\rm probe}=\mu\langle N\rangle$ through order two,
+putting redshift and binding corrections in the remainder.
+With the same averages as in Section 18, integration by parts gives
+\[
+ \delta\mu\, S(u)=\mathbb E_\sigma\delta\left[
+ -\frac{w_*}{2}\int \partial_i\chi\,(L_i+J_i)
+ +\frac{w_*}{2}\int\chi(Q-P)-\int\chi\rho_{\rm rest}
+ \right]_2 .
+\]
+Indeed the integrated probe coefficient is $\mu\|A\Omega\|^2$
+by the occupied component calculation. No separate positivity of
+the curvature or extrinsic curvature terms is needed.
+
+For classical data on a flat uncharged background with identical first variations
+of $h,K,G,E$ at both gaps, all quadratic geometric terms cancel
+in this difference. If the remaining weighted density coefficient
+also agrees, just the linear flux of the second metric variation
+remains. On the charged background, even identical first variations
+leave terms linear in the second variations paired with background
+fields. A drive outside the lapse removes its direct density only.
+A constraint field or dressing extending through the probe region
+still contributes. This is why the flat simplification cannot be
+applied to the charged link without an estimate.
+
+\subsection{An exact cancellation on a closed energy constraint}
+
+The reference term can exhaust the signal. In a finite system
+let $|a\rangle$ be energy eigenstates of system plus probe
+with energies $e_a$ and use a work register with orthogonal
+labels $p$ in the additive group generated by the energies
+at both gaps, with $P|p\rangle=p|p\rangle$. For any even pulse
+matrix $U$ the lift
+\[
+ |a,p\rangle\longmapsto
+ \sum_b U_{ba}|b,p+e_a-e_b\rangle
+\]
+is unitary on each fixed total energy space: in the basis
+$|a,E-e_a\rangle$ its matrix is $U$. It preserves
+$H+\mu N+P=E$ exactly. Start in a system energy eigenstate
+with empty probe and the compensating register label. Then
+$\delta[\langle P\rangle]_2=-\delta\mu\,\|A\Omega\|^2$
+with no geometric change. The register can be restricted to
+the occupied total energy block. This example tests the integrated
+energy constraint only, without claiming local gravitational
+closure.
+
+Consequently the needed physical calculation is a second order
+solution of the local constraints for the pulse and its reference,
+or an independent microscopic evaluation of the same grouped
+terms. In the stationary setting of Section~\ref{threeprofiles}
+an averaged difference $o(\delta\mu\, r d)$ for each of the
+three profiles suffices. Neither a compact implementation of the
+two pulses nor such a work estimate follows from the static
+exterior solution.
+
+\section{Second order fields of a compensated pulse}\label{compfields}
+
+Use the expanding ten-dimensional slice of I.67 with a periodic
+external regulator and external translation symmetry. Write
+$\gamma=e^{2A}\delta_3+g$, $K=p\gamma|_3$ extended by zero,
+$p=H e^{-A}$, with closed internal magnetic four-form $G$ and
+purely external electric three-form $E$. Set $F=(|G|^2+|E|^2)/2$.
+Assume $R(\gamma)+6p^2=F$ on a smooth connected closed slice
+with $F$ not identically zero, or on a smooth compact collar
+with Dirichlet data. Integrate in background volume per external
+coordinate volume. Prescribe no matter momentum or form charge.
+Let $P,D$ be smooth nonnegative unit mass profiles with disjoint
+supports for probe and drive. Prescribe the signed energy change
+$\lambda^2 q(P-D)$ per background volume. The negative part
+represents withdrawal from a reference. This specifies initial
+constraint sources without assuming a dynamics for the apparatus.
+
+\begin{theorem}[Expanding magnetic constraint solution]\label{compensated}
+Within the ansatz
+\[
+ \gamma'=e^{2v}\gamma,\quad A'=A+v,\quad
+ K'=e^v K,\quad G'=G,\quad E'=e^{-4v}E
+\]
+there is a unique small smooth branch through $v=0$ for each
+fixed $q$, with zero boundary value in the collar case. With
+$\Delta=\operatorname{div}\nabla$ for $\gamma$ one has
+\[
+ \mathcal L=-18\Delta+6F,\qquad
+ v=\lambda^2 z+O(\lambda^4),\qquad
+ z=\frac{2q}{w_*}\mathcal L^{-1}(P-D).
+\]
+The metric, extrinsic curvature and electric coefficients at
+order two are $2z\gamma,zK,-4zE$. Both magnetic form and
+electric displacement are unchanged.
+\end{theorem}
+\begin{proof}
+The expansion rate $p'=e^{-v}p=H e^{-A'}$ satisfies
+$dp'=-p'\,dA'$, giving the momentum constraint as in I.67.
+Form momentum vanishes by the leg structure. On three-forms
+the spatial Hodge star gains $e^{4v}$, so $*'E'=*E$.
+Also $G\wedge G=0$ by internal dimension. Both squared form
+norms acquire $e^{-8v}$. The ten-dimensional scalar curvature
+transformation and volume factor $e^{10v}$ give exactly
+\[
+ -18\Delta v-72|\nabla v|^2+F(1-e^{-6v})
+   =\frac{2\lambda^2 q}{w_*}e^{-8v}(P-D)
+\]
+after multiplication by $e^{2v}$. The derivative at zero has
+form $\int(18|\nabla z|^2+6Fz^2)$ with trivial kernel.
+Elliptic Fredholm theory gives an isomorphism from
+$C^{2,\alpha}$ to $C^{0,\alpha}$ with the stated boundary
+condition for $0<\alpha<1$. Apply the implicit function theorem
+in $\lambda^2$ and elliptic regularity. Differentiation gives
+the formula.
+\end{proof}
+
+\paragraph{The residual allowed in I.67.}
+On a Dirichlet collar let $B=R+6p^2-F$ be the background
+residual. If the associated material energy is held fixed per
+background volume, add $B(1-e^{-8v})$ on the left of the scalar
+equation. Thus the inverse becomes $(\mathcal L+8B)^{-1}$.
+Writing $\lambda_D$ for the first Dirichlet eigenvalue of
+$-\Delta$, the same proof works when
+$8\|B_-\|_\infty<18\lambda_D$. For the same source the corrected
+coefficient $z_B$ satisfies
+\[
+ \|z_B-z\|_2\le
+ \frac{8\|B\|_\infty}{18\lambda_D-8\|B_-\|_\infty}\|z\|_2
+\]
+by applying the corrected inverse to $-8Bz$. Thus on a fixed
+rescaled collar with a uniform Dirichlet gap the $O(\epsilon^2)$
+residual gives a relative $O(\epsilon^2)$ error under this
+material law. Small background residual alone does not bound
+its variation. We return to $B=0$ below.
+
+\subsection{What the reference changes at the probe}
+
+Let $\chi$ be one on the probe and zero on the drive, supported
+away from any boundary. Testing the linear equation gives
+\[
+ q=9w_*\int\nabla\chi\cdot\nabla z+3w_*\int\chi Fz .
+\]
+The drive enters through $\mathcal L^{-1}D$ even when its
+density is absent from the test. On a closed slice $\int Fz=0$
+by the constant test. For a collar with unknown second order
+boundary trace add its $\mathcal L$-harmonic extension to $z$.
+Its contributions to the displayed sum cancel, although it can
+change the mean warp contrast below.
+
+On the closed slice or with zero boundary trace,
+\[
+ \int(P-D)z=\frac{2q}{w_*}\mathcal C,\qquad
+ \mathcal C=\langle P-D,\mathcal L^{-1}(P-D)\rangle>0 .
+\]
+In particular $\mathcal C\ge
+1/\int(18|\nabla\chi|^2+6F\chi^2)$ by form Cauchy--Schwarz.
+On a closed slice also
+$\mathcal C\le\|P-D\|_2^2/(18\lambda_1)$ for the first positive
+eigenvalue of $-\Delta$. In the variational supremum of
+$2\langle P-D,u\rangle-\langle u,\mathcal Lu\rangle$ discard
+the potential and remove the mean of $u$. Thus the contrast
+avoids the small constant mode as flux weakens provided the
+Poincar\'e constant and the profile norms stay bounded.
+
+For identical spatial profiles and no other gap-dependent
+sources, take $q=\delta\mu\, S(u)$ after sign averaging and
+gap subtraction in Section~\ref{gapwork}. Linearity at order
+two permits these operations. The contrast then determines
+$S(u)$ from the two mean warp changes. Conversely every fixed
+$q\ge0$ gives constraint data with the same background, first
+variations and form periods. The constraints alone cannot select
+the diagonal. The branch radius need not be uniform in $q$ or
+the geometry. The physical state still has to supply the stress
+and momentum of the dressing and reference and the matching
+across the charged core. This calculation provides neither a
+smooth closed continuation of that core nor a time evolution
+of the source.
 \end{document}
