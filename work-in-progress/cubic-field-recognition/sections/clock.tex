@@ -1,0 +1,430 @@
+\section[Clock and refinement]{One detector, two kinds of continuation}
+\label{sec:clock}
+
+\subsection{Holding the apparatus fixed}
+
+Take $\theta=\sqrt[3]2$, $\beta=\theta e^{2\pi i/3}$, $K=\Q(\theta)$,
+$O=\Z[\theta]$. Denote the real and marked complex embeddings by
+$\sigma,\tau$, with $\tau\theta=\beta$. The lattice
+$\Lambda=\Z+\Z\beta$ has covolume $A=\Im\beta>1$ and shortest length one.
+Use $\T=\C/\Lambda$ with its normalized area measure $m_{\T}$.
+The clock ticks by $\alpha=\beta^2\bmod\Lambda$.
+In the basis $1,\beta$ this step is $(-\theta^2,-\theta)$, so every
+nonconstant character has nontrivial multiplier. Geometric summation and
+trigonometric approximation give uniform distribution of $n\alpha$.
+
+In a bank of $m$ slots put $c_j=j/m$, $0\le j<m$. Allow a common
+rational attenuation in advance, including it in the field inputs $a_j$,
+so that $z_j=\tau a_j$ has radius $r_j=|z_j|<1/(5m)$. Reserve empty
+slots before programming any alternatives. In \QK{2380}{A43}, slot $j$
+fires if, for some integers $n\le p,q\le 2n$,
+\begin{equation}\label{eq:latch}
+ X=n\theta^2+p+q\theta-c_j,\qquad
+ N(X-a_j)+2N(X)<N(X+a_j),
+\end{equation}
+where $N(x+y\theta+z\theta^2)=x^3+2y^3+4z^3-6xyz$.
+An unused slot has $a_j=0$. We retain all empty exposures.
+For later use, a \emph{bias} $d\in K$ replaces $X$ by $X-d$ throughout
+a bank. It is an additional control. The first comparison needs $d=0$
+only. Each fixed finite program uses just integer comparisons after
+clearing denominators.
+
+Put $s=\sigma X$, $y=\tau X$, $b=\sigma a_j$, $z=\tau a_j$, $r=|z|$,
+using the biased $X$ if applicable. The left minus right in
+\eqref{eq:latch}, divided by $2s$, is exactly
+\[
+ |y-z|^2-r^2-\frac b s(|y|^2+r^2).
+\]
+Start late enough that $s\ge n$ and $|b|/s\le 1/2$. For a win,
+$|y|<5r$ by the quadratic inequality. Thus for $n>26|b|$ the test
+lies between visits to two disks on $\T$ with common center
+$c_j+\tau d+z$ and squared radii $r^2(1\pm26|b|/n)$.
+Indeed the smaller disk has $|y|\le2r$ and every nearby lift has
+$p=n\theta^2+O(1),q=n\theta+O(1)$, hence lies in the box eventually.
+Zero inputs stay dark. Distinct limiting disks are disjoint with a
+strict margin. The same sandwich applies to every fixed finite word
+of events, including complements, whenever the limiting joint clock
+measure gives the corresponding boundaries measure zero.
+
+In particular, raw rates are $\pi r_j^2/A$ at consecutive ticks.
+Conditioning on any click gives $r_j^2/\sum_i r_i^2$.
+The moving boundary has a uniform price. On any $T$ consecutive ticks
+beginning at $M$ beyond the lift threshold, $M\ge 52\max_j|b_j|$,
+$Tr^2\ge1$, the relative error of a nonzero raw rate is
+\begin{equation}\label{eq:latchrate}
+ O\big((Tr^2)^{-1/3}+|b|/M\big).
+\end{equation}
+Apply the two bounds of \HC{1328}{A44} to the fixed extreme disks
+obtained with $n=M$. In brief, a unit cell scaled by
+$(1+\theta+\theta^2)^k$ has half-widths at most $2E,2/\sqrt E$
+in index and aperture, $E=(1+\theta+\theta^2)^k$. Comparing inner
+and outer cylinders with $E\asymp (T/r)^{2/3}$ gives the first error,
+and the squared radius change gives the second. This estimates
+exposures, with an explicit dependence on longitudinal height.
+It does not give a uniform waiting time from tick one over inputs
+of unbounded longitudinal height.
+
+\begin{proposition}[The padded binary comparison]\label{prop:281}
+Set $U=2+2\theta+\theta^2$, $V=3+2\theta+2\theta^2$,
+$u=\tau U$, $v=\tau V$. With slots $0,1$ reported together and slot
+$2$ a spectator, compare at the same consecutive ticks
+\[
+ (1/32,0,1/96)\qquad\text{and}\qquad(U/32,V/32,1/96).
+\]
+All limiting single-exposure probabilities agree, raw and conditional.
+At lag $281$ the grouped double firing has positive limiting frequency
+before the split. It is impossible after the split for $n\ge10\,000$.
+\end{proposition}
+\begin{proof}
+The identities $|u|^2=2\theta^2-2\theta$,
+$|v|^2=1+2\theta-2\theta^2$ give $|v|<|u|<0.81$ and conserve area.
+The step at lag $281$ has a lift
+\[
+ w=446+354\beta+281\beta^2,\qquad 0.054<|w|<0.055.
+\]
+For instance substitute $1.259921049894873164<\theta<
+1.259921049894873165$ into
+$|x+y\beta+z\beta^2|^2=x^2-2yz+(2z^2-xy)\theta+(y^2-xz)\theta^2$.
+The parent diameter $1/16$ exceeds $|w|$, hence the overlapping
+open disks have positive area. The double firing rate is their area
+divided by $A$. Both daughter diameters are below $0.051$ even
+after enlargement by $\sqrt{1+26/10\,000}$ since all $|b|<1$.
+A jump between the daughters is also excluded. Each enlarged disk is
+within $2.1/32$ of its own offset, and $1/3-4.2/32>0.055$.
+\end{proof}
+
+\paragraph{Finite replay.}
+For $65\,536$ starting ticks from $10\,000$, the integer replay in
+\texttt{checks/latch.py} gives port and empty counts
+$(183,0,19,65334)$ and $(117,65,19,65335)$. It counts ten parent pairs
+and zero daughter pairs, allowing the second tick beyond the window.
+The spectator is unchanged even before averaging. To check the search
+reduction, on a win $|q-n\theta|<5/(32A)$ and
+$|p-n\theta^2-c_j|<5/32+(\theta/2)5/(32A)<1/2$.
+Both lifts must therefore be the respective nearest integers. The
+script also exhausts the full boxes at $10\le n\le70$.
+
+\begin{proposition}[What one continuing spectator recovers]\label{prop:spectator}
+Include a known spectator with radius $0<\rho<1/(10m)$. Keep the
+slot assignments fixed. For each reported group of other ports the
+full positive-lag joint record with that spectator determines every
+occupied slot in the group and its complex input, including phase.
+\end{proposition}
+\begin{proof}
+Write $s_*$ for the spectator center and $E$ for the union of disks
+of the group. With the spectator first, the record samples the
+continuous function $t\mapsto m_\T(E\cap B(s_*+t,\rho))$ on the
+dense positive orbit. Its strictly positive set in the variable
+$s_*+t$ is the union over occupied slots of
+$B(c_j+z_j,r_j+\rho)$. Each of these balls lies strictly inside the
+ball of radius $1/(2m)$ about its own known offset. Thus the occupied
+balls can be read separately and lifted uniquely near those offsets.
+Their centers recover the inputs. The phase here is relative to the
+fixed latch coordinates.
+\end{proof}
+
+For example, assigning independent spectator coincidences to all lags
+passes marginal probability checks. It cannot be the continuing
+record of this bank with a nonempty group. The support just computed
+has gaps. Even the sign of an amplitude, invisible in one exposure,
+matters to that record.
+
+\subsection{A converse that does not assume independent trials}
+
+Let $n_1<n_2<\cdots$ be a deterministic schedule, independent of the
+program, and write $x_i=n_i\alpha\in\T$. We compare limiting
+frequencies in sliding windows of \emph{exposures}. A word of length
+$\ell$ tests one bank per position, with independently chosen fixed
+biases there. Other positions can be ignored. All settings are fixed
+before averaging over origins $1\le i\le T$. For a refinement at one
+position, require the difference of reported word frequencies to tend
+to zero. Existence of the individual limits is not assumed.
+
+\begin{theorem}[A temporal criterion from one splitter]\label{thm:cud}
+The following conditions on a schedule are equivalent.
+\begin{enumerate}
+\item At all finite lengths, insertion of the split
+$(a,0)\mapsto(Ua,Va)$, with these two slots grouped, preserves
+word frequencies in the above sense. It suffices to use three slots,
+biases in $K$, arbitrarily small inputs and ordinary individual
+click tests elsewhere.
+\item At every length $\ell$ the empirical law of
+$(x_i,\ldots,x_{i+\ell-1})$ converges weakly to $m_\T^{\otimes\ell}$.
+\item Every such word has product frequencies with factors given by
+the areas of its reported sets, including empty outcomes. This holds
+also for finite adaptive trees of tests from a fixed initial node.
+\end{enumerate}
+Thus the permitted substitutions at one instant, required to be
+invisible in context, can impose the whole sampling law. The second
+condition is complete uniform distribution on the torus.
+\end{theorem}
+\begin{proof}
+The second implies the third by the boundary sandwich and a finite
+union over branches. The third implies the first by area conservation.
+
+For the converse take any subsequential weak limit $\mu$ at length
+$\ell$, and choose a position $j$. In that position use the difference
+of indicators
+\[
+ f_z=\ind_{B(z,|z|)}
+      -\ind_{B(uz,|uz|)}
+      -\ind_{B(1/3+vz,|vz|)}.
+\]
+Use small single disks in all other positions. Let $f_i$ denote these
+functions with $f_j=f_z$. For almost every translation tuple $t$
+with respect to product Haar measure, all translated circle boundaries
+have marginal $\mu$-measure zero, by Fubini. At such $t$,
+\begin{equation}\label{eq:biased}
+ \int\prod_i f_i(x_i-t_i)\,\dd\mu(x)=0.
+\end{equation}
+Here is why the dense \emph{countable} available biases suffice even
+for singular $\mu$. Approximate $t$ within $\delta$ by one fixed
+tuple of marked field values. Outside the closed $2\delta$-tubes
+about the boundaries at $t$, the late actual trials at this tuple
+give the ideal tests at $t$. The limsup error along the subsequence is
+bounded by a fixed multiple of the $\mu$-mass of the tubes by the
+closed-set inequality. Use the assumed difference limit and then
+let $\delta\downarrow0$.
+
+Take Fourier coefficients of \eqref{eq:biased} in the translations,
+using characters $\exp(2\pi i\langle k,x\rangle)$,
+$k\in\Lambda^*$, with the Euclidean real pairing. Up to simultaneous
+sign convention this gives
+\[
+ \widehat\mu(k_1,\ldots,k_\ell)
+                 \prod_i\widehat f_i(-k_i)=0.
+\]
+At any nonzero tuple choose $j$ with $k_j=k\ne0$. Every other factor
+can be made nonzero by using sufficiently small disks. For $f_z$,
+divide its coefficient by $\pi|z|^2/A$. As $z\to0$ the constant term
+is $|v|^2(1-\exp(-2\pi i\langle k,1/3\rangle))$.
+If this vanishes, the first-order term is
+\[
+ -2\pi i\langle k,(1-|u|^2u-|v|^2v)z\rangle .
+\]
+Indeed the centered disk average of a character has no linear term
+in the radius. The coefficient multiplying $z$ is nonzero since
+$|u|^3+|v|^3<1$. Along one of the two directions $1,\beta$ the
+linear term is nonzero. Positive rational multiples tending to zero
+therefore suffice. Every nonconstant coefficient of $\mu$ vanishes.
+Trigonometric approximation gives product Haar measure and compactness
+removes the subsequence.
+\end{proof}
+
+This conclusion concerns empirical finite words. It gives no secrecy
+against a reader of the integer tick, and no guarantee for selection
+by an arbitrary predicate on the origin. The same product limits do
+hold at origins in a fixed residue class modulo $b$. Indeed the
+empirical measures on one-sided sequences along the $b$ classes
+have shift-by-$b$ invariant subsequential limits whose average is
+the Bernoulli measure. That measure is ergodic under the $b$-shift
+by independence of disjoint cylinders, so every limit equals it.
+This justifies using separated trials of a fixed finite length.
+
+\begin{theorem}[The cost in skipped ticks]\label{thm:skip}
+Every schedule in \cref{thm:cud} has $n_i/i\to\infty$. Conversely,
+given any nondecreasing $g(i)\to\infty$, a single deterministic
+increasing schedule works at every length and has gaps
+$n_{i+1}-n_i\le g(i)$ eventually. A computable bound gives a
+computable construction when the integer allowances are supplied.
+\end{theorem}
+\begin{proof}
+For each fixed $B$ the closed set of pairs with difference in
+$\{\alpha,\ldots,B\alpha\}$ has product measure zero. Thus the
+fraction of gaps $\le B$ tends to zero. Let $B$ grow after taking
+the limit inferior of the average gap.
+
+For sufficiency concatenate lists of gaps. At stage $s$ cycle through
+the concatenation of all length-$s$ words on $\{1,\ldots,s\}$ in
+lexicographic order, a string of length $P_s=s^{s+1}$.
+Use a positive integral number of cycles. Stay at the stage until
+the number of written gaps is at least $(s+1)P_{s+1}$ and the next
+allowance is at least $s+1$ (ignore a finite initial restriction).
+Then enter stage $s+1$. For fixed $\ell$, in a full cycle all but a
+fraction $\le(\ell-1)/s$ of length-$\ell$ windows lie within words.
+On those windows frequencies are the product of the uniform digit
+law, since every complete word occurs once. The incomplete last cycle
+has vanishing relative size by the stage rule. For the increments
+$(n_{i+1}-n_i)\alpha$ this proves product Haar limits at every length,
+by uniform distribution of $h\alpha$, $1\le h\le s$.
+
+For clarity, a starting phase need not be randomized independently.
+On $\T^{\N}$ any subsequential empirical phase law $\nu$ is stationary
+and has independent Haar increments by the preceding construction.
+Average $\nu$ over a common translation of every coordinate. This
+makes the first phase uniform and independent of the increments,
+hence gives the Bernoulli measure. That measure is extreme among
+stationary measures by ergodicity. Thus almost every translate of
+$\nu$ is Bernoulli and translation back gives the result.
+\end{proof}
+
+Two-point checks alone are insufficient. For $n_i=i^d$ with $d\ge2$,
+all windows of length $d$ have product limits. In a character test,
+vanishing of all nonconstant polynomial coefficients would give a
+Vandermonde system on the $d$ dual vectors by rational independence
+of $1,\theta,\theta^2$. Thus a nontrivial tuple has an irrational
+nonconstant coefficient, and Weyl's polynomial theorem applies.
+The next window has the rigid $d$th difference $d!\alpha$.
+Consequently a translated splitter comparison fails already at
+length $d+1$ by the proof of \cref{thm:cud}.
+
+\paragraph{What the positive result changes.}
+There is no restart. The schedule is an additional integer controller,
+and the theorem specifies the necessary time loss in this class.
+No bounded bank supports unbounded simultaneous output count.
+For each finite protocol reserve enough slots and a common attenuation
+before comparing its programs. One schedule serves every such bank.
+The bias control is needed in the converse as proved here. The
+continuous-clock counterexample in \cref{prop:281} needs none.
+
+\subsection{Sharp price of approximate invisibility}
+\label{sec:budget}
+
+Here the error is an absolute error per starting exposure, without
+conditioning on a rare click. For a deterministic increasing schedule
+write $g_i=n_{i+1}-n_i$. In a three-slot bank let $\mathcal D$ be the
+supremum over the fixed translated tests below of the limsup of the
+absolute difference of two empirical frequencies. The first position
+reports the grouped parent or daughters of \cref{thm:cud}, the second
+an ordinary single firing. The two biases can be set independently.
+The same settings are used for the two alternatives. Take the
+supremum \emph{after} the limsup.
+
+\begin{theorem}[Optimal memory at bounded mean gap]\label{thm:memory}
+As $L\to\infty$,
+\[
+ \inf_{\limsup_{T\to\infty}T^{-1}\sum_{i\le T}g_i\le L}\mathcal D
+                   \asymp L^{-3/2}.
+\]
+For the lower bound both nonzero probe radii can be restricted to
+any fixed interval $[a,b]\subset(0,1/15)$ with $a<b$ (the first
+radius is the parent's). The upper construction has all gaps
+$\le 2L$. At every fixed length $\ell$, its absolute word error
+from the product law is $O_{\ell,m}(L^{-3/2})$ in a fixed bank,
+uniformly over the settings and groupings. One schedule works at
+all these lengths. No bound on the number of observed words needed
+to see the asymptote is asserted here.
+\end{theorem}
+\begin{proof}
+\emph{Step 1. A compulsory Fourier coefficient.}
+Let $\mu$ be a subsequential limit of the pair laws. In a dual lattice
+basis, pigeonhole the multipliers of the integer box $[0,B]^2$ on the
+circle. With $B$ a sufficiently large constant times $\sqrt L$, there
+is a nonzero $k\in\Lambda^*$ with
+\[
+ R=|k|\ll\sqrt L,\qquad
+ \|\langle k,\alpha\rangle\|_{\R/\Z}\le (8\pi L)^{-1}.
+\]
+No fixed nonzero $k$ works for unbounded $L$, so $R\to\infty$.
+The $(-k,k)$ coefficient of $\mu$ differs from $1$ by at most
+$2\pi L\|\langle k,\alpha\rangle\|_{\R/\Z}\le1/4$, since the
+difference of clock positions is $g_i\alpha$. This needs no
+assumption on the marginal law. The translation argument in
+\eqref{eq:biased}, now with absolute bound $\mathcal D$ in place
+of zero, gives
+\[
+ \mathcal D\ \ge\
+ \tfrac34|\widehat f_z(k)|\,
+         |\widehat{\ind}_{B(0,r')}(k)|
+\]
+for every allowed $z,r'$. We may take suprema over the continuous
+parameters by density of $\tau K$ and continuity of the Fourier
+coefficients of disks.
+
+\emph{Step 2. The actual splitter sees that coefficient.}
+For the centered disk the coefficient is
+$r J_1(2\pi Rr)/(A R)$, by angular integration. The classical
+\href{https://dlmf.nist.gov/10.17}{large-argument Bessel expansion}
+gives, uniformly on compact positive radius intervals,
+\[
+ R^{3/2}\widehat{\ind}_{B(0,r)}(k)
+   =\frac{\sqrt r}{\pi A}\cos(2\pi Rr-3\pi/4)+O(R^{-1}).
+\]
+In particular the second factor can attain order $R^{-3/2}$.
+For the first set $z=r k/R$, identifying the dual vector with a
+complex number. In $R^{3/2}\widehat f_z(k)/\sqrt r$, the parent has
+a nonzero exponential at frequency $-2R$ in $r$, and a constant.
+The daughters have frequencies of modulus $\le 2|u|R<1.62R$ or
+$\le2|v|R$, with additional constant phases from offsets. Multiply
+by $\exp(4\pi i Rr)$ and average over $[a,b]$. The selected term has
+constant nonzero modulus, and all other contributions are $O_{a,b}(R^{-1})$.
+Consequently the first supremum also has order at least $R^{-3/2}$.
+This gives $\mathcal D\gg R^{-3}\gg L^{-3/2}$.
+
+\emph{Step 3. A matching distribution of gaps.}
+Put $M=\lfloor L\rfloor-1\ge2$. Use increments distributed as
+$(h+h')\alpha$ where $h,h'$ are independent uniform integers from
+$1$ to $M$. Write $P$ for convolution by this law on functions,
+$\Pi$ for Haar averaging, $Q=P-\Pi$, and $q_k$ for the Fourier
+multiplier of $Q$. Then $q_0=0$ and, for $k\ne0$,
+\[
+ |q_k|\le \min\{1,(2M\|\langle k,\alpha\rangle\|_{\R/\Z})^{-2}\}.
+\]
+In a dyadic shell $R\le |k|<2R$, $R\ge1$, the frequencies modulo one
+are separated from each other and from zero by $c/R^2$. Indeed
+the distance for a difference is the absolute real value of
+$p+q\theta+r\theta^2$ with integer coefficients of size $O(R)$.
+The norm is a nonzero integer and the other two embeddings have
+size $O(R)$. The finitely many shorter vectors obey the same bound
+with a changed constant. In order of increasing distance the $j$th
+distance is therefore $\gg j/R^2$. Summing gives
+\[
+ \sum_{|k|\asymp R}|q_k|\ll
+ \begin{cases}
+ R^4/M^2,&R\le\sqrt M,\\
+ R^2/M,&R>\sqrt M.
+ \end{cases}
+\]
+Every single-position indicator $f$ of a reported set, including
+the complement outcome, has $|\widehat f(k)|\ll_m R^{-3/2}$ there,
+uniformly even for small radii. Use the area bound for $rR\le1$
+and the Bessel bound otherwise. Summing the two geometric series gives
+\begin{equation}\label{eq:smoothgap}
+ \sum_{k\ne0} |q_k|\,|\widehat f(k)|^2\ll_m M^{-3/2}.
+\end{equation}
+
+Start in Haar measure and use independent such gaps. In a word
+integral replace each transition $P$ by $\Pi+Q$ and expand. The
+all-$\Pi$ term gives the product. Each $\Pi$ separates adjacent
+blocks. A block with a single $Q$ is $O_m(M^{-3/2})$ by
+\eqref{eq:smoothgap} and Cauchy--Schwarz. In a block with at least
+two $Q$'s, the two end functions acted on by $Q^*$ and $Q$ have
+$L^2$ norms $O_m(M^{-3/4})$ by the same bound and $|q_k|\le1$.
+All intervening multiplications and transitions are contractions.
+This proves the stated word bound and, by taking the difference of
+two words with equal products, the refinement bound.
+
+\emph{Step 4. Removing the random generator.}
+Use the stage construction in \cref{thm:skip} on the fixed alphabet
+$\{1,\ldots,M\}^2$, mapping each letter to the sum of its entries.
+Keep the negligible partial-cycle rule with the new cycle lengths.
+Now gaps have all finite frequencies of the independent gap law,
+so their mean tends to $M+1$. The common-translation argument works
+again because the stationary Haar-start walk is ergodic. To see this,
+$|q_k|<1$ for each $k\ne0$ by irrationality and consecutive gap
+values. Thus $P^n\to\Pi$ strongly on $L^2$ by dominated convergence
+in Fourier series. The Markov property gives mixing for separated
+cylinders and hence ergodicity. The common translation of any
+stationary empirical limit gives exactly that walk because
+the increment laws were fixed. Extremality identifies the limit
+itself. Its marginals are Haar, so the true integer latch has the
+same word limits, by the boundary argument.
+\end{proof}
+
+The power $3/2$ here uses the two-dimensional cubic Diophantine bound,
+disk boundaries and the fact that a specified area-preserving
+intervention has a frequency component that the daughters cannot
+cancel. Smooth readouts or another clock require fresh estimates. In
+particular this is a bound on memory in a prescribed experiment,
+independent of the cost of representing words in a digital controller.
+
+\paragraph{Context.}
+For complete uniform distribution and the polynomial example see
+\href{https://arxiv.org/abs/1610.02368}{Limic and Limi\'c}.
+\href{https://arxiv.org/abs/2610.10881}{Borda and Giannoni} study
+Kronecker sets, Wasserstein distance and $L^2$ discrepancy for balls.
+Our norm instead tests a \emph{difference} of two joint frequencies,
+with a prescribed unequal binary partition on one leg and a disk on
+the other. The compulsory multiplier is imposed by mean elapsed
+time. A ball discrepancy bound alone does not exclude cancellation
+for this partition.
