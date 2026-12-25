@@ -5390,4 +5390,893 @@ and momentum of the dressing and reference and the matching
 across the charged core. This calculation provides neither a
 smooth closed continuation of that core nor a time evolution
 of the source.
+
+\section{Matching a dressed pulse across a core boundary}\label{corepulse}
+
+The two trials of I.82 can be used without its advanced stability
+assumption. Keep the return from the core exactly, even when its
+norm diverges. We test the hypothesis that all large changes enter
+through an interface remote from the transition tubes.
+
+Use a regulated retarded equation on a finite slab, with exterior
+and core history spaces, after any necessary gauge reduction.
+Use the convention that the inner product is linear in its second
+entry. Write
+\[
+ K=\begin{pmatrix}A&B\\ C&D\end{pmatrix},\qquad R=K^{-1},
+ \qquad R_0=A^{-1},\qquad T=(D-CR_0 B)^{-1}.
+\]
+Assume the indicated inverses exist with the retarded endpoint
+conditions. The spaces label equations and unknowns, without a
+tensor factorization of the state. All blocks may include memory.
+Use bounded maps in the tested norms, or finite matrices. The
+adjoints carry the dual norms. For a completed source $F_a=(f_a,g_a)$
+the matched history is
+\[
+ c_a=T(g_a-CR_0 f_a),\qquad x_a=R_0(f_a-Bc_a).
+\]
+This solves both rows, including repeated returns through the
+exterior. The direct core source $g_a$ belongs to the dressing.
+Setting it to zero is an additional assumption.
+
+Take a fixed finite family of separated cuts. Use the exterior
+trials $U_a,V_a$ of I.82, extending by zero in the core. Suppose
+$CU_a=B^*V_a=0$, as for boundary couplings disjoint from both
+histories. Put
+\[
+ r_a=f_a-AU_a,\quad l_a=f_a-A^*V_a,\qquad
+ b_a=g_a-CR_0r_a,\quad a_a=g_a-B^*R_0^*l_a .
+\]
+Thus $c_a=T b_a$. Assume the physical real Gram entries are
+$2w_*\operatorname{Re}(F_a,i(R-R^*)F_b)+O_n(\epsilon^2)$
+as in I.82, including all contact terms. Use its local exterior
+pulse estimates with $A=P$ on the trials and adjoint trials,
+$r_a,l_a=O_n(\epsilon)$ and $\|R_0\|=O_n(1)$.
+In particular the exterior source has the I.82 completion on
+the trial supports. We impose no stability bound on $T$.
+
+\begin{theorem}[Core contribution to the transfer]\label{coretransfer}
+Write $d=Z-M\gg\epsilon^2$ and take $w_*$ fixed and positive.
+With $\nabla_j b=b_{j+1}-b_j$ and likewise for $a$, one has
+\[
+ \frac{q}{\delta\mu}
+ =-4w_*\sum_{j<n}\operatorname{Im}
+       (\nabla_j a,T\nabla_j b)+O_n(\epsilon^2).
+\]
+Here $q$ uses the two-gap hypotheses of Section~\ref{gapwork}.
+If also $g_a=O_n(\epsilon)$ and $B,C$ are uniformly bounded,
+positivity forces $\|T\|\ge c_n d/\epsilon^2$.
+If the separated products equal $-d+o_n(d)$, at least
+$n$ real singular values of $T$ are at least
+$c_n d/\epsilon^2$ in a Hilbert regulator with the stated norm
+bounds.
+\end{theorem}
+\begin{proof}
+Block substitution gives exactly
+\[
+ (F_a,R F_b)=(f_a,R_0 f_b)+(a_a,T b_b).
+\]
+In the exterior term use
+\[
+ (f_a,R_0 f_b)=(f_a,U_b)+(V_a,f_b)-(V_a,A U_b)
+                                  +(l_a,R_0r_b).
+\]
+The last term costs $O_n(\epsilon^2)$. For separated cuts the
+third term vanishes by locality. On the diagonal its imaginary
+part vanishes to the required order by the radial kinetic
+contraction and formal spatial symmetry in I.82, Proposition 82.2.
+The first two terms after antisymmetrization give the exterior
+bracket of I.80 to this accuracy. Thus the exterior Gram entry
+is $-d+O_n(\epsilon^2)$ for every pair. Taking adjacent differences
+kills this common matrix. On a single difference $i(z-\bar z)$
+is $-2\operatorname{Im}z$, giving the stated formula.
+
+For a single cut the core correction must be at least
+$d-O_n(\epsilon^2)$ since the full square is nonnegative.
+Both effective sources have norm $O_n(\epsilon)$, proving the
+norm bound. For the last claim the real symmetric correction
+matrix has off-diagonals $o_n(d)$ and diagonals at least
+$d-O_n(\epsilon^2)$. Hence its least eigenvalue is at least
+$d/2$ eventually at fixed $n$. In fact let $J_b$ send real
+coefficients to the corresponding combination of $b_a$, and
+define $J_a$ similarly. For every real unit vector $v$,
+\[
+ d/2\le -4w_*\operatorname{Im}(J_a v,TJ_b v)
+       \le C_n\epsilon\|TJ_b v\|.
+\]
+Thus $J_b$ is injective and $\|J_b\|\le C_n\epsilon$.
+On its entire real image $T$ expands by at least
+$c_n d/\epsilon^2$. The singular value principle gives
+$n$ real directions.
+\end{proof}
+
+A small spectral gap alone does not supply this amplification
+on a fixed rescaled slab. If the effective core evolution has
+propagator of norm at most one and forcing enters with norm at
+most one, its retarded integral has $L^2$ norm at most the slab
+length by convolution with the indicator of that time interval.
+This excludes such a realization with uniformly equivalent
+tested norms under the small-source hypotheses. Constraints can
+change those norms, introduce direct source terms or couple to
+the trials themselves.
+
+The formula requires two distinct matching data, the completed
+source and the retarded return on its residuals. A single large
+return common to all cuts drops out of the transfer. The scalar
+solution of Section~\ref{compfields} supplies neither datum.
+The compact microscopic derivation would have to specify the
+physical source and contact prescription and compute this
+retarded block or show which interface hypothesis fails.
+
+\subsection{How much does separated matching determine?}
+
+For exact off-diagonal entries $-d$ let $t_i$ be the physical
+diagonal plus $d$. Positivity is equivalent to $t_i>0$ and
+$d\sum_i t_i^{-1}\le1$ by Section~\ref{annulardual}. For
+$n\ge2$ put $p_1=p_n=1$ and $p_i=2$ otherwise. Then
+\[
+ \frac{q}{\delta\mu}=\sum_i p_i t_i
+ \ge d\big(2+(n-2)\sqrt2\big)^2 .
+\]
+Indeed the squared difference on edge $i,j$ is $t_i+t_j$.
+Cauchy--Schwarz proves the bound with equality at
+$t_i=d\sum_j\sqrt{p_j}/\sqrt{p_i}$. The same lower bound
+up to $o_n(d)$ holds with off-diagonal errors $o_n(d)$:
+add the operator norm of the off-diagonal error to each $t_i$
+to restore positivity of the exact model and account for the
+edge errors separately.
+
+Every value from the exact minimum upwards occurs at the level
+of the regulated matching algebra. Scale all the minimizing
+$t_i$ by a common factor at least one. For an exterior Gram
+$-d{\bf1}{\bf1}^T$ take $B=C=0$, $g_i=\epsilon e_i$ and
+$T=-i\operatorname{diag}(t_i)/(4w_*\epsilon^2)$ on one time
+step. The core adds exactly $\operatorname{diag}(t_i)$.
+This tests the algebra with a direct core source and an
+instantaneous response. It does not realize the microscopic
+contact terms or the local gravitational constraints of a
+charged plane. In particular the lower bound is a consequence
+of separated matching, not a selection of its physical value.
+
+\section{Can the effective source be a physical core insertion?}
+\label{corephysical}
+
+The Schur inverse $T$ in Section~\ref{corepulse} is the lower
+right block of $R$. This algebraic fact does not make every
+source for that block independently preparable.
+
+\begin{theorem}[Independent core drives]\label{coreindependent}
+Keep the exterior estimates of Theorem~\ref{coretransfer}.
+Let $Jv=\sum_i v_i b_i$ for real cut coefficients and let $W$
+be a real linear space of independently physical core drives.
+Require that when $Jv\in W$, the source $(0,Jv)$ and the
+completed pulses can be combined on the same preparation, with
+the response identification of I.82 on the difference to error
+$O_n(\epsilon^2)\|v\|^2$. Then for such $v$
+\[
+ d\left|\sum_i v_i\right|^2\le C_n\epsilon^2\|v\|^2 .
+\]
+No individual $b_i$ is independently available in this sense
+for sufficiently weak backgrounds. If separated matching holds
+to $o_n(d)$ and the physical output norm of $(0,Jv)$ is at most
+$o_n(\sqrt d)\|v\|$ uniformly on this preimage, then
+$J^{-1}(W)=\{0\}$ eventually. Thus all $n$ effective sources
+are independent modulo $W$.
+\end{theorem}
+\begin{proof}
+Write $f_v=\sum_i v_i f_i$. Subtracting $(0,Jv)$ leaves
+$(f_v,CR_0 f_v)$ since $CU_i=0$. Its exact retarded solution
+is $(R_0 f_v,0)$. Hence the squared output of the difference is
+\[
+ -d\left|\sum_i v_i\right|^2+O_n(\epsilon^2)\|v\|^2
+\]
+by the exterior calculation. Positivity proves the first claim
+and bounds the difference norm by $O_n(\epsilon)\|v\|$.
+For a unit vector in the preimage the original output would
+therefore have squared norm $o_n(d)$. But its Gram form is at
+least $d(1-|\sum_i v_i|^2)-o_n(d)$ by nonnegative diagonal
+entries and separated matching. This contradicts the first bound.
+\end{proof}
+
+Even arbitrarily large core gain cannot give a positive physical
+response on the entire direct sum under the exterior hypotheses.
+
+\subsection{An interacting microscopic test}\label{coreclifford}
+
+Use $N$ for the matrix rank parameter of Section 19. In its
+singlet quantum mechanics take an equivariant real color and
+spin coefficient $F(X,t)$ in the allowed projected components.
+In an orthonormal color frame form the odd multiplication operator
+\[
+ O_F(t)=N^{-1/2}\sum_\alpha F_\alpha(X,t)\theta_\alpha ,
+ \qquad
+ m_F(t)=N^{-1/2}\mathop{\rm ess\,sup}_X
+                    \left(\sum_\alpha |F_\alpha(X,t)|^2\right)^{1/2}.
+\]
+Color contraction makes the operator invariant. Normalize
+$\{\theta_\alpha,\theta_\beta\}=2\delta_{\alpha\beta}$,
+absorbing fixed conversions into $F$. The coefficients are
+functions of commuting configuration coordinates even though
+the color matrices need not commute. Squaring pointwise gives
+$\|O_F(t)\|\le m_F(t)$, also after singlet restriction.
+This is the normalized multiplier estimate of
+Lemma~\ref{eightwardII}. Include all physical couplings in $F$.
+
+For the full interacting propagator $U(t,t_0)$ put
+$Z_F(t)=U(t,t_0)^* O_F(t)U(t,t_0)$. Linearizing the pulse
+with the odd reference of Section~\ref{gapwork} gives the
+occupied vector $-i\int Z_F(t)\Omega\,dt$ at first order.
+For two histories the retarded pairing in I.82 is
+\[
+ \mathcal T(F,G)=-i\int_{s<t}
+       \langle\{Z_F(t),Z_G(s)\}\rangle\,ds\,dt,\qquad
+ |\mathcal T(F,G)|\le2\|m_F\|_1\|m_G\|_1 .
+\]
+Apply the operator norm product bound at each pair of times.
+No free evolution, occupation estimate or stationarity enters.
+This uses ordinary bounded operator products without extra
+distributional contact terms.
+
+If the tested $(a_i,Tb_i)$ are such pairings with real histories
+$F_i,G_i$ in this normalization, then
+\[
+ 8w_*\,\|m_{F_i}\|_1\|m_{G_i}\|_1
+       \ge d-O_n(\epsilon^2).
+\]
+Indeed the diagonal correction in Theorem~\ref{coretransfer} must
+pay the whole deficit. Two $O_n(\epsilon)$ histories fail even
+at unbounded rank. If the right history alone is of that size,
+the left one must cost at least order $d/\epsilon$.
+Likewise the transfer is bounded above by
+$8w_*\delta\mu\sum_{j<n}\|m_{\nabla_j F}\|_1
+\|m_{\nabla_j G}\|_1+O_n(\delta\mu\,\epsilon^2)$
+when the same linear identification holds for differences.
+
+The dynamical current of Section 21 contains momenta, for which
+the pointwise Clifford estimate does not apply. Nor does the
+matrix singlet projection construct the gravitational reference.
+The physical map from the cut to those operators, the prepared
+state and the contact prescription remain necessary to evaluate $q$.
+
+\section{An energy bound for the momentum current}\label{momentumform}
+
+Keep both the momentum and commutator terms in $\mathcal Q(K)$
+of Section~\ref{orderingII}. Use the interacting one-image singlet
+Hamiltonian of Section~\ref{openimage} at fixed $g>0$, with
+$Q^2=H$ on singlets. No intermediate energy cutoff is imposed.
+
+\begin{theorem}[Color kernel form bound]\label{kernelenergy}
+Let $K$ be a smooth real symmetric color matrix equivariant
+under color rotations, with $\|K\|_\infty\le M$ and
+$\|\nabla K\|_\infty\le L$ in Cartesian matrix coordinates.
+On the singlet form domain,
+\[
+ \|\mathcal Q(K)\psi\|\le C_g
+       (M\|H^{1/2}\psi\|+L\|\psi\|).
+\]
+In particular for the two-factor ordering of a fixed smooth
+compact profile at scale $s$,
+\[
+ \|S_h\psi\|^2\le C_{g,h}
+    (\langle H\rangle_\psi+s^{-2}\|\psi\|^2).
+\]
+Here the expectation denotes the unnormalized form.
+\end{theorem}
+\begin{proof}
+Work first on smooth compact singlets. By equivariance $K(0)$
+is scalar. Subtract it, paying at most $M\|Q\psi\|$.
+The term from symmetric ordering is bounded by $CL$.
+Write $D(K)$ for the expression with coefficients on
+the left, so $D(I)=Q$. On a shell $|x|\asymp R_0$ the subtracted
+kernel is bounded by $C m$, $m=\min(M,LR_0)$.
+
+Use the tube $x=Run^T+Y$ of Section~\ref{openimage} on a large
+shell, so $R\asymp R_0$. Let $U=uu^T$. At $Run^T$ the stabilizer
+forces the subtracted kernel to be $kI+lU$, with $|k|+|l|\le Cm$.
+The difference $B$ on the tube satisfies
+$|B|\le C\min(m,L|Y|)$.
+For a singlet $\phi$ supported inside this tube on the shell put
+$e_\phi=\langle H\rangle_\phi+C_g R_0^{-2}\|\phi\|^2$.
+
+Keep the radial and angular kinetic form $T_{\rm hor}$ before
+conjugating the vertical form by $J^{1/2}$ as in
+Section~\ref{openimage}. Put $w=J^{1/2}\phi$ extended by zero in
+the fibre with measure $R^6\,dR$ times angular and flat fibre
+measures. Let $H_f$ be the nonnegative fast operator there and
+$\Pi$ its ground projection. Then
+\[
+ T_{\rm hor}+\langle H_f\rangle_w+
+ \|(\bigwedge^2 Y)\,w\|^2\le C_g e_\phi .
+\]
+Indeed the remaining quartic is a positive constant times the
+sum of squares of the minors of $Y$. The vertical Jacobian costs
+$O(R_0^{-2})$. The remaining Yukawa multiplication $V$ is linear
+in $Y$, so $\Pi V\Pi=0$ by Gaussian parity and
+$\|V\Pi\|\le C_g R_0^{-1/2}$. On $w_\perp=(1-\Pi)w$ its
+absolute form is bounded by $C_g\||Y|w_\perp\|\|w_\perp\|$.
+The oscillator and its gap give
+\[
+ \|\nabla_Y w_\perp\|^2+R_0^2\||Y|w_\perp\|^2+
+ R_0\|w_\perp\|^2\le C_g\langle H_f\rangle_w .
+\]
+Move the fermion matrix of size $O_g(R_0)$ to the right and
+use the gap. Thus the perpendicular term absorbs for large
+shells, and the mixed term costs at most a quarter of the fast
+form plus $C_g R_0^{-2}\|w\|^2$. This proves the local estimates.
+
+The $kI$ term costs $Cm\|Q\phi\|$. In $D(U)$ the projected
+derivative is horizontal since every vertical displacement has
+color perpendicular to $u$. The projected cross products are
+the longitudinal components of $Y_i\times Y_j$.
+Thus $\|D(U)\phi\|\le C_g\sqrt{e_\phi}$. For $D(B)$ use
+$Cm$ on horizontal derivatives, on the minors of $Y$, and on
+the vertical derivative and $R|Y|$ terms of $w_\perp$.
+Undoing the vertical conjugation costs at most $Cm/R_0$
+times the norm. On $\Pi w$ use instead $CL|Y|$.
+The vertical derivative of its Gaussian is $-gRY$ times
+that Gaussian, and the remaining cross products are bounded
+by $CR|Y|$. The Gaussian fourth moment is $O_g(R^{-2})$.
+Consequently
+\[
+ \|D(K-K(0))\phi\|\le C_g(m\sqrt{e_\phi}+L\|\phi\|).
+\]
+Outside the narrower tube the quartic dominates the linear
+Yukawa term and pays for both the full derivative and all
+minors. On the bounded central ball the same estimate holds
+with $R_0=1$ by boundedness of the Yukawa term there.
+
+Use an invariant squared partition of unity $\chi_j$ on dyadic
+shells, the central ball and the two tube regions, with bounded
+overlap and $|\nabla\chi_j|\le C/R_j$. Apply the estimates to
+$\chi_j\psi$. The commutator with $D(K-K(0))$ costs
+$Cm_j/R_j\le CL$ pointwise on each support. The weighted
+local energies sum with the same cost:
+\[
+ \sum_j m_j^2\|Q(\chi_j\psi)\|^2
+ \le C M^2\|Q\psi\|^2+C L^2\|\psi\|^2
+\]
+by the first-order product rule. This proves the bound by form
+closure. Differentiating \eqref{coloredII} under the angular
+integral gives $M=O_h(1)$ and $L=O_h(1/s)$.
+\end{proof}
+
+\subsection{Retarded response and the price of a small source}
+
+For a unit singlet of finite mean energy $E$ and a time-dependent
+kernel set
+\[
+ b(K)=\int(\sqrt E\,\|K(t)\|_\infty+
+                     \|\nabla K(t)\|_\infty)\,dt .
+\]
+For the retarded pairing of Section~\ref{coreclifford} with the
+two insertions now $\mathcal Q(K)$ and $\mathcal Q(J)$ one has
+\[
+ |\mathcal T(K,J)|\le 2C_g^2 b(K)b(J).
+\]
+Indeed use the two-vector inner product for the unordered product
+in each order, then apply Theorem~\ref{kernelenergy} to the
+evolved state, whose form energy is unchanged. This defines the
+pairing without requiring that either output lie in the domain
+of the other operator. It extends to mixtures by Cauchy--Schwarz
+and purification. It does not add a contact distribution.
+
+Suppose both histories in each diagonal pairing of
+Theorem~\ref{coretransfer} are realized this way, with integrated
+supremum norms at most $C\epsilon$ and integrated gradient norms
+at most $C\epsilon/s$ in matrix units, including coupling factors.
+Then positivity forces
+\[
+ E+s^{-2}\ge c_g d/\epsilon^2 .
+\]
+Here constants also depend on the fixed coupling bounds and
+$w_*$. This follows by paying the diagonal deficit with the
+retarded estimate. On the link of Theorem~\ref{logE} this costs
+at least order $1/(\epsilon\log(2+m))$. In particular at
+$s\ge1$ and $d\gg\epsilon^2$ even an unbounded momentum
+insertion of this class cannot work at bounded mean energy.
+The smallness of a source in an abstract history norm does
+not establish the two kernel bounds.
+
+\subsection{What a time window removes}
+
+Write $P_{>B}$ and $P_{\le B}$ for spectral projections of $H$.
+For fixed $S_h$ and $f\in C_c^\infty(\mathbb R)$ let
+\[
+ A_\tau=\int f(t/\tau)e^{itH}S_he^{-itH}\,dt/\tau .
+\]
+For $B>0$, every integer $k\ge0$ and every form vector,
+\[
+ \|P_{>B} A_\tau\psi\|\le C_{g,h,f,k}\left(
+ \|(H+s^{-2})^{1/2}P_{>B/2}\psi\|
+ +(1+\tau B)^{-k}\|(H+s^{-2})^{1/2}\psi\|\right).
+\]
+For the high input use the form bound directly. On the low
+input put $X=P_{>B}S_h(H+s^{-2})^{-1/2}P_{\le B/2}$.
+This is bounded uniformly. Between these spectral spaces
+the map
+\[
+ Y\longmapsto\int_0^\infty e^{-tH_{>B}}Y e^{tH_{\le B/2}}\,dt
+\]
+inverts $Z\mapsto H_{>B}Z-ZH_{\le B/2}$ weakly by differentiation
+and has norm at most $2/B$. Apply the inverse $k$ times to $X$
+and integrate by parts $k$ times in the pulse, costing
+$\tau^{-k}\|f^{(k)}\|_1$. One may first truncate the upper
+spectrum and pass to the limit by the uniform bound. Combining
+with the direct estimate proves the claim.
+
+The retarded integral has a different endpoint. For a stationary
+eigenvector of energy $E<B$ take the same real profile $f$ in
+both slots and retain intermediate energies above $B$. Write
+$d\nu(\lambda)=d\|P_{\le\lambda}S_h\psi\|^2$ and
+$k(v)=\int f(u+v)f(u)\,du$. The two orders combine to give
+\[
+ -2i\int_{(B,\infty)}\int_0^\infty
+ k(v)\cos(\tau(\lambda-E)v)\,dv\,d\nu(\lambda).
+\]
+Here the evenness of $k$ restores rapid decay. For two different
+real time shapes $f,g$ on the same operator replace $k$ by
+$k_{fg}(v)=\int f(u+v)g(u)\,du$. Two integrations by parts
+give a leading contribution
+\[
+ \frac{2i k_{fg}'(0)}{\tau^2}
+       \int_{(B,\infty)}\frac{d\nu(\lambda)}{(\lambda-E)^2}
+ +O_{f,g}\left(\frac{\|S_h\psi\|^2}{[\tau(B-E)]^4}\right),
+\]
+using two more integrations on the remainder. The displayed
+term changes sign on exchanging the shapes and vanishes in
+their symmetric average. This distinguishes an ordered response
+from the symmetric square even with the same spatial insertion.
+
+Thus for the shrinking bands in Section~\ref{microII}, any fixed
+positive output threshold and a time width growing as a positive
+power of $s$ suppress the high output faster than every inverse
+power of $s$. The equal-time calculation alone cannot fix that
+time-averaged response. Identifying the compact time scale,
+joint dressing and source normalization with this one-image
+calculation remains open.
+
+\section{One matrix energy for all radial cuts}\label{matrixbudget}
+
+The factor in \eqref{test} is $\sqrt{c_i\epsilon/V_5}$.
+It does not by itself give an $O(\epsilon)$ history in
+Section~\ref{momentumform}. We instead compare all cuts at once,
+allowing an arbitrary common conversion factor. The essential
+point is to keep the coefficient of the mean energy independent
+of the number of cuts even though the color kernel differentiates
+the profile.
+
+Take $n\ge2$ nested smooth radial cutoffs $h_j$ decreasing from
+one to zero, with ordered disjoint transitions in a fixed
+$[a,b]\subset(0,\infty)$. Assume $|h_j^{(k)}|\le C_k n^k$
+for $k=1,2$. Use the two-factor current $S_h$ of
+\eqref{coloredII} at scale $s$ on the same one-image singlet.
+Time averaging is allowed with a common real weight of $L^1$
+norm at most one. Denote the resulting Heisenberg insertion
+by $\bar S_h$, also allowing the instantaneous insertion.
+
+\begin{theorem}[Simultaneous matrix fluctuation bound]\label{matrixall}
+For $s\ge s_0$, $2\le n\le s$, a unit singlet in the operator
+domain of $H$, $E=\langle H\rangle$ and $E_2=\|H\psi\|^2$,
+\[
+ \sum_{j<n}\|(\bar S_{h_{j+1}}-\bar S_{h_j})\psi\|^2
+ \le C\left(E+\frac{n^4}{s^2}+\frac{n^4 E_2}{s^4}\right).
+\]
+The constant depends only on the fixed interval, derivative
+bounds and coupling. The same estimate holds for mixtures
+with the indicated moments.
+\end{theorem}
+\begin{proof}
+Put $h=\sum_{j<n}\sigma_j(h_{j+1}-h_j)$ for arbitrary signs.
+Then $|h|\le1$ by telescoping, $h$ vanishes outside $[a,b]$,
+and its first two derivatives cost $O(n),O(n^2)$ by disjointness.
+Thus $K_h$ has supremum $O(n)$ and gradient $O(n^2/s)$.
+We show that the large values occur only in a region of large
+quartic potential.
+
+At rank one the two eigenvalues of the kernel are $h(R/s)$
+and $\int_0^1 h(tR/s)\,dt$ by Section~\ref{orderingII}, both
+bounded by one in modulus. For $x=Ru\nu^T+Y$ in singular coordinates
+(with right unit vector $\nu$),
+the squared argument $|x^Tv/s|^2$ differs from its rank-one
+value by $|Y^Tv|^2/s^2$. The function
+$z\mapsto 3h(\sqrt z)+\sqrt z\,h'(\sqrt z)$ is Lipschitz
+with constant $O(n^2)$ because $a>0$. Hence $K_h$ is bounded
+uniformly for $D\le s/n$, where $D=|Y|$ is distance to rank
+at most one. Also $K_h=0$ for $W=|x|<as$.
+
+Smoothly truncate the matrix in its Euclidean norm, leaving
+the preceding bounded range unchanged. This gives an equivariant
+kernel of bounded norm and gradient $O(n^2/s)$, costing
+$C(\sqrt E+n^2/s)$ in output norm by
+Theorem~\ref{kernelenergy}. The remainder $B$ has norm $O(n)$
+and the same gradient bound. Choose an invariant Lipschitz
+cutoff $\chi$ equal to one on a neighborhood of its support,
+supported where $W\ge as/2$, $D\ge s/(2n)$, with
+$|\nabla\chi|\le Cn/s$. Then
+$\mathcal Q(B)\psi=\mathcal Q(B)(\chi\psi)$.
+On this region the sum of squared minors is at least
+$R^2 D^2\ge W^2D^2/3$. It dominates the $O_g(W)$ Yukawa
+term uniformly for large $s$ since $n\le s$. Consequently
+\[
+ c s^4 n^{-2}\|\chi\psi\|^2
+ \le X^2:=\|Q\chi\psi\|^2
+ =\operatorname{Re}\langle\chi^2\psi,H\psi\rangle
+           +\tfrac12\|\,|\nabla\chi|\psi\|^2
+ \le C(n/s^2)X\sqrt{E_2}+Cn^2/s^2 .
+\]
+Use the localization identity of Section~\ref{microII}, with
+Lipschitz approximation if needed. Thus the remainder costs
+at most $C(nX+n^2/s)\le C(n^2\sqrt{E_2}/s^2+n^2/s)$.
+The bounds persist under time averaging by unitarity and
+conservation of both moments. Square and average over independent
+fair signs to obtain the assertion. Linearity in the density
+matrix gives the mixed state version.
+\end{proof}
+
+\subsection{The conversion factor and the physical deficit}
+
+Suppose the normalized outputs on the prepared vector are
+$v_j=v_*+\alpha\,\bar S_{h_j}\psi+e_j$ in a common realified
+space, allowing a common contraction on the matrix outputs.
+The shared contribution $v_*$ can have arbitrary size.
+For the two-gap experiment the triangle inequality gives
+\[
+ \sqrt{q/\delta\mu}\le
+ C|\alpha|\left(\sqrt E+n^2/s+n^2\sqrt{E_2}/s^2\right)
+       +\left(\sum_{j<n}\|e_{j+1}-e_j\|^2\right)^{1/2}.
+\]
+Under separated matching to $o_n(d)$ the left side is at least
+$(2+(n-2)\sqrt2-o_n(1))\sqrt d$ by Section~\ref{corepulse}.
+Suppose for each fixed family the error sum is $o_n(d)$ and
+\[
+ \frac{|\alpha|^2}{d}\left(s^{-2}+E_2s^{-4}\right)\to0,
+ \qquad s\to\infty .
+\]
+Then $|\alpha|^2 E/d\to\infty$: first take the lower limit
+at fixed $n$, then let $n$ grow. This uses a common energy and
+conversion along the sequence and no simultaneous Ward estimate.
+If the raw charge differences are exactly the matrix differences
+in the same units, $|\alpha|^2=c_i\epsilon/V_5$. In that case
+$E/V_5$ must grow relative to $d/\epsilon$, which can itself
+vanish. A fixed conversion at the level of the integrated charge
+alone does not establish the assumed representation.
+
+Even the second moment can be removed in the fixed-family
+conclusion if the normalized energy tails are tight:
+\[
+ \lim_{B\to\infty}\limsup
+ \frac{|\alpha|^2}{d}\langle H\mathbf1_{H>B}\rangle=0 .
+\]
+Keep $|\alpha|^2/(ds^2)\to0$. On a subsequence with bounded
+$|\alpha|^2 E/d$, apply the proof to the low part at fixed $B$,
+using $\|H\psi_{\le B}\|^2\le BE$. On the high part apply
+Theorem~\ref{kernelenergy} directly to the signed kernel,
+costing $C(n\|H^{1/2}\psi_{>B}\|+n^2/s)$.
+Take the background limit first and then $B\to\infty$ for
+each fixed $n$. The same contradiction follows. Thus a bounded
+normalized mean energy would require a failure of the common
+current description, of the resolution condition, of separated
+matching, or of energy tightness under these error assumptions.
+
+\subsection{Where the escaping energy must go}\label{isotropicescape}
+
+One can locate the exceptional configurations without a second
+moment. Write $\lambda_1\ge\lambda_2\ge\lambda_3$ for the
+eigenvalues of $xx^T/s^2$. Fix $0<\delta<a^2/8$ and put
+\[
+ \mathcal I_\delta=\{a^2/2\le\lambda_3\le\lambda_1\le 2b^2,
+                         \ \lambda_1-\lambda_3\le 2\delta\}.
+\]
+For a common time weight $f$ define
+$E_\delta=\int |f(t)|\|\mathbf1_{\mathcal I_\delta}
+ Qe^{-itH}\psi\|^2\,dt$, using the instantaneous version for a
+single time. This is a localized squared supercharge output,
+not the probability of the configuration.
+
+\begin{theorem}[Concentration at three equal singular values]
+\label{equalcolor}
+With the profiles of Theorem~\ref{matrixall} and gaps and transition widths at most $C/n$, for form vectors
+of unit norm the simultaneous sum is bounded by
+\[
+ C\big(\delta^{-1/2}n^{3/2} E+n^2 E_\delta\big)+C_{\delta,n}s^{-2}.
+\]
+Consequently if $|\alpha|^2 E/d$ stays bounded,
+$|\alpha|^2/(ds^2)\to0$ and the representation and matching
+errors above hold, then for every such $\delta$ and every
+sufficiently large fixed $n$ depending on $\delta$,
+$\liminf |\alpha|^2 E_\delta/d\ge c>0$ with $c$ independent
+of both. The time weights may depend on the family.
+\end{theorem}
+\begin{proof}
+Use a single shell profile $h_{j+1}-h_j$ with transitions and
+gaps of width at most $C/n$ (as assumed
+above). Outside
+$\lambda_1-\lambda_3<\delta$ the angular fraction hitting its
+support is $O((n\delta)^{-1/2})$. Indeed fix the coordinate
+$t$ of $v$ along the middle eigenvector, uniform on $[-1,1]$.
+The squared radius is an affine function of $\cos^2\theta$
+on the remaining circle, with slope
+$(1-t^2)(\lambda_1-\lambda_3)$. The arcsine measure of an
+interval of length $l$ is at most $C\sqrt l$. Integrate
+$(1-t^2)^{-1/2}$ in $t$.
+
+For the signed sum one needs more than a bound for each shell.
+At a fixed $x$ write $p_j$ for these angular fractions. Bounded
+overlap gives $\sum_j p_j\le 2$ and
+$\sum_j\|K_{h_{j+1}-h_j}(x)\|^2\le C n^2\sum_j p_j^2$.
+Thus outside the small spread region the sum of squared kernel
+norms is at most $C n^{3/2}/\sqrt\delta$. Everywhere it is at
+most $Cn^2$.
+
+For clarity, Theorem~\ref{kernelenergy} holds for a list of
+kernels with the squared output norms summed, taking $M,L$ to
+be the suprema of the pointwise Euclidean list norms of the
+kernels and their gradients. Indeed in its proof the scalar
+coefficients at zero, the axial coefficients $k,l$ and the
+remainder $B$ satisfy the same estimates in the list norm by
+linear projection and the fundamental theorem of calculus.
+Every derivative and multiplication estimate there acts on
+the same input, so squaring and summing uses precisely these
+pointwise bounds. The localization weights are common.
+
+Split each shell kernel by a smooth invariant cutoff equal to
+one where the spread is at most $\delta$ and the squared radial
+range meets $[a^2,b^2]$, supported strictly inside
+$\mathcal I_\delta$. Such nested cutoffs exist by compactness
+in $x/s$ and rotation averaging. For the outside list apply
+the list estimate with the improved bound just obtained.
+For the inside list first localize the input by a second smooth
+cutoff equal to one on the first support and supported in
+$\mathcal I_\delta$. The product rule bounds its $Q$ norm by
+$\|\mathbf1_{\mathcal I_\delta}Q\psi\|+C_\delta/s$.
+All list gradients cost at most $C_{\delta,n}/s$.
+The triangle inequality and weighted Cauchy--Schwarz in time
+prove the estimate. Divide by $n^2d$ after multiplication by
+$|\alpha|^2$ and use the transfer lower bound. The outside term
+is at most $C/\sqrt{n\delta}$ times the bounded normalized
+energy. Choose $n$ large at fixed $\delta$, then pass to the
+background limit.
+\end{proof}
+
+In fact the necessary energy reaches the quartic spectral scale.
+On $\mathcal I_\delta$ all three singular lengths are comparable
+to $s$. For a cutoff $\zeta$ equal to one there, supported in a
+slightly enlarged region with the same comparability, the
+localization estimate above gives
+\[
+ \|\mathbf1_{\mathcal I_\delta}Q\psi_{\le B}\|
+ \le C(s^{-2}\sqrt{BE}+s^{-1}).
+\]
+Here the cutoff can be chosen independently of $\delta$ in the
+stated range. The high part costs at most
+$\langle H\mathbf1_{H>B}\rangle^{1/2}$, also after evolution.
+Taking $B=\kappa s^4$ with sufficiently small fixed $\kappa>0$
+therefore forces
+\[
+ \liminf \frac{|\alpha|^2}{d}
+              \langle H\mathbf1_{H>\kappa s^4}\rangle>0 .
+\]
+This is a necessary condition on the matrix preparation. It
+does not identify the compact state with a matrix ensemble.
+
+\section{Time averaging closes the high energy alternative in the image model}
+\label{dwellimage}
+
+The exceptional set in Theorem~\ref{equalcolor} allows a motion
+in which the three lengths remain equal but change together.
+To test a single thin shell one needs all three lengths to stay
+at a \emph{fixed} radius. We use this distinction on the output
+side of the time integral.
+
+\subsection{Occupation at a fixed nonzero radius}
+
+For $0<a<b$ let $P_{s,r,\eta}$ multiply by the indicator of
+$\|xx^T/s^2-r^2 I_3\|\le\eta$, with $a\le r\le b$. Use
+operator norm for the three by three matrix. Write $U(t)=e^{-itH}$
+on the one-image singlets of Section~\ref{openimage}.
+
+\begin{lemma}[Uniform escape from a thin shell]\label{dwelllemma}
+Without an energy restriction,
+\[
+ \lim_{\eta\downarrow0}\limsup_{s\to\infty}
+ \sup_{r,\ \|\phi\|=1}
+ s\int_0^{1/s}\|P_{s,r,\eta}U(t)\phi\|^2\,dt=0 .
+\]
+\end{lemma}
+\begin{proof}
+Suppose otherwise and take a sequence with $r\to r_0$,
+$\eta\to0$ and positive limiting occupation. Dilate $x=sy$,
+put $\theta=st$ and $\hbar=s^{-3}$. By the ball operator of
+I.111 the rescaled evolution on the whole configuration space is
+\[
+ i\hbar\partial_\theta w=
+ \left(-\tfrac12\hbar^2\Delta_y+V_4(y)+\hbar gY(y)\right)w,
+ \quad
+ V_4=\tfrac{g^2}{2}\sum_{i<j}|y_i\times y_j|^2 ,
+\]
+with a fixed finite matrix $Y$ linear in $y$. We record why no
+uniform kinetic bound is needed in this limit.
+
+Take scalar semiclassical measures in space, integrated against
+smooth time tests inside $(0,1)$, retaining the sphere at momentum
+infinity. More explicitly use order zero symbols compactly
+supported in $(\theta,y)$ and smooth in the radial compactification
+of $\xi$ (coordinates $|\xi|^{-1},\xi/|\xi|$ near infinity).
+The limits of the Weyl expectations on a subsequence give a
+positive measure $\mu$ of mass at most one, with time marginal
+bounded by Lebesgue measure. Indeed take weak limits of the
+positive Gaussian coherent state measures, summed over spin
+components. Convolution of each test symbol with the phase
+space Gaussian of width $\sqrt{\hbar}$ changes its bounded
+derivatives by $O(\hbar)$, hence its operator norm by $O(\hbar)$
+by the Calder\'on--Vaillancourt theorem. This gives the same
+limits for Weyl tests.
+
+For any smooth order minus one test $p$ with the same base support
+and smooth classical expansion at infinity the equation gives
+\[
+ \int(\partial_\theta p+\xi\cdot\partial_y p
+              -\nabla V_4\cdot\partial_\xi p)\,d\mu=0 .
+\]
+The integrand extends to momentum infinity. To justify the
+commutator, sandwich the quantization between spatial cutoffs
+equal to one near the base support. Terms differentiated on
+their separated supports are rapidly small by kernel integration
+by parts. The kinetic commutator is exact to principal order,
+the next scalar potential term after division by $\hbar$ is
+$O(\hbar^2)$ on compact sets, and the linear matrix term costs
+$O(\hbar)$ because the test is scalar. These are bounded
+remainders. One can first use smooth domain vectors and pass
+by norm approximation at each $\hbar$.
+
+Use $p=\chi(|\xi|/L)c(\theta,y,\xi/|\xi|)/|\xi|$, with
+$\chi$ zero below one and one above two. Let $L\to\infty$
+after taking the measure limit. The integrands are uniformly
+bounded and vanish at finite momentum in this limit. Thus
+the boundary measure satisfies
+$\int\omega\cdot\partial_y c\,d\mu_\infty=0$.
+It is invariant under translation by $t\omega$ in $y$ at fixed
+$(\theta,\omega)$. A finite such measure is zero, by translating
+a bounded spatial ball to disjoint copies. This step excludes
+a spatial occupation carried entirely by escaping momenta.
+
+At finite momentum the measure is transported by the classical
+Hamiltonian $|\xi|^2/2+V_4$. The flow is complete since velocity
+is bounded on each trajectory by conservation of energy.
+Testing with compact observables pulled back along the flow
+therefore makes the transported measure constant in time.
+The singlet condition gives
+$y\xi^T-\xi y^T=0$ on its support: multiply each infinitesimal
+color equation by $\hbar$ and test against a compact phase space
+symbol. The spin generator is bounded and its term vanishes.
+This constraint is preserved by color invariance.
+
+No such trajectory can stay on $yy^T=r_0^2 I_3$ for an interval.
+Differentiation and the color constraint give $\dot y y^T=0$.
+The three rows of $\dot y$ then lie in a two-dimensional space.
+But $\ddot y=-g^2(\operatorname{tr}(yy^T)I-yy^T)y$ gives
+$\dot y\dot y^T=2g^2r_0^4 I_3$ by a second differentiation,
+a contradiction. The polynomial flow is real analytic in time,
+so each trajectory spends zero Lebesgue time on this set.
+The transported measure gives it zero mass. On the other hand
+the shrinking sets lie in every fixed neighborhood of this
+compact position set eventually. Testing by position cutoffs
+and discarding arbitrarily short endpoint intervals forces
+positive mass there. This proves the lemma.
+\end{proof}
+
+\subsection{A simultaneous bound with no tail condition}
+
+Let the common weight $f$ have $L^1$ norm at most one. Require
+\begin{equation}\label{timeblocks}
+ \frac1s\sum_{k\in\mathbb Z}
+ \|f\|_{L^\infty([k/s,(k+1)/s])}\le C_0 .
+\end{equation}
+For instance a fixed smooth compact time shape at width $\tau$
+satisfies this uniformly for $s\tau$ bounded below. It suffices
+that the same $C_0$ work eventually in $s$ for each fixed $n$.
+In particular $\tau=c s/n$ works in matrix time. We do not
+assume this conversion from physical time.
+
+\begin{theorem}[Exclusion of bounded normalized matrix energy]
+\label{dwellbudget}
+Use the profiles and spacing of Theorem~\ref{equalcolor} and
+\eqref{timeblocks}. Write $\mathcal S_n$ for the sum of squared
+time-averaged adjacent differences in Theorem~\ref{matrixall}.
+For arbitrary finite mean energy singlets, including mixtures,
+\[
+ \mathcal S_n\le n^2\beta_{n,s} E+C_n/s^2,\qquad
+ \lim_{n\to\infty}\limsup_{s\to\infty}\beta_{n,s}=0 .
+\]
+The constants are independent of the state. In the common
+representation of Section~\ref{matrixbudget}, suppose
+$s\to\infty$, $|\alpha|^2/(ds^2)\to0$, the summed squared
+difference errors are $o_n(d)$ and separated matching holds
+to $o_n(d)$ for each fixed family. Then
+\[
+                   |\alpha|^2 E/d\longrightarrow\infty .
+\]
+There is no second moment or spectral tightness assumption.
+\end{theorem}
+\begin{proof}
+Set $\delta=n^{-1/2}$ for large $n$. Use the two kernel lists in
+the proof of Theorem~\ref{equalcolor}. The outside list after time
+averaging costs at most $C n^{7/4}E+C_n/s^2$ in squared norm.
+Write $B_j$ for the inside part of the kernel of the $j$th
+difference. Before averaging the list estimate gives
+\[
+ \sum_j\|\mathcal Q(B_j)U(t)\psi\|^2
+                 \le C n^2 E+C_n/s^2 .
+\]
+For each $j$ this vector is supported in
+$P_j=P_{s,r_j,C(\delta+1/n)}$ for some $r_j\in[a,b]$.
+Indeed the range of the squared radial argument must meet the
+closed squared shell interval of length $O(1/n)$ and the spread
+of the three eigenvalues is at most $2\delta$. The derivative
+in symmetric ordering does not enlarge closed support.
+
+Let $\omega_s(\eta)$ denote the supremum in
+Lemma~\ref{dwelllemma} including the factor $s$. On every time
+block apply the lemma's defining bound to the evolved test
+vector at the left endpoint. Then
+\[
+ \sup_{\|\phi\|=1}\int |f(t)|\|P_j U(t)\phi\|^2\,dt
+ \le C_0\omega_s(C(\delta+1/n)).
+\]
+The test vector here is a singlet since the current preserves
+singlets. Pair the averaged $j$th output against $\phi$.
+Insert $P_j$ on the test side and apply Cauchy--Schwarz in
+$|f|\,dt$. The squared norm is bounded by the last display
+times $\int |f(t)|\|\mathcal Q(B_j)U(t)\psi\|^2dt$.
+Now sum. This order of operations permits a different maximizing
+test vector for each shell. Together with the outside bound it
+gives $\beta_{n,s}=C(n^{-1/4}+\omega_s(C(n^{-1/2}+1/n)))$.
+The iterated limit follows by monotonicity and the lemma.
+Averaging over a density matrix preserves the inequality.
+
+If $|\alpha|^2E/d$ were bounded along a subsequence, divide
+the squared triangle estimate for the physical differences by
+$n^2d$ and take the background limit first. The resulting upper
+bound tends to zero as $n$ grows. Section~\ref{corepulse}
+instead gives a lower limit at least
+$(2+(n-2)\sqrt2)^2/n^2$, tending to two. This contradiction
+also follows directly from the Gram data without implementing
+the two-gap apparatus.
+\end{proof}
+
+\subsection{Scope of the exclusion}
+
+The argument rules out using a rare population at arbitrarily
+high energy to rescue the bounded normalized energy description.
+It concerns the time-averaged \emph{insertion} before taking
+its square. Averaging instantaneous squares would lose the
+output estimate. The rank contradiction uses five spatial
+columns and three color rows. With six columns there is room
+for three orthogonal velocities in the complement. Indeed the
+six-column classical solution
+\[
+ y(\theta)=r\big(\cos(\omega\theta)I_3,\sin(\omega\theta)I_3\big),
+ \qquad \omega=\sqrt2\,gr ,
+\]
+has $\dot y y^T=0$, $yy^T=r^2I_3$ and solves the same quartic
+equation. Thus the fixed-radius escape argument is dimension
+dependent.
+
+Nor can the uniform occupation lemma hold for an instantaneous
+sample. Multiply a color-invariant unit spin vector by a smooth
+nonzero bump in $\|xx^T/s^2-r^2 I\|_{\rm HS}^2$ supported
+strictly inside the desired neighborhood and normalize. This
+compactly supported singlet has occupation one at time zero.
+Strong continuity retains occupation above one half on some
+state-dependent interval. These tests concern the escape argument
+only and do not construct states satisfying separated matching.
+
+The alternatives for the compact theory are now sharper. If
+the matrix energy budget is bounded in the displayed units,
+the common one-image representation, resolution and time
+conditions, and separated law cannot all hold. Deciding which
+condition fails requires the physical relation between the
+jointly dressed observable and the image system. No determination
+of the compact transfer or of the cosmological constant follows
+from the image Hamiltonian alone.
 \end{document}

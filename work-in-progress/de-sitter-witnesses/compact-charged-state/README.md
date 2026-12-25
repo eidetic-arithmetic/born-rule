@@ -2,9 +2,11 @@
 
 **Research draft, December 2026.** Jason Gray, with OpenAI assistance. This is a conditional mathematical-physics investigation, not a completed compactification theorem. Its analytic arguments have not undergone independent peer review or Lean formalization.
 
-[66-page manuscript, §§1–29](The-Compact-Charged-State.pdf) · [LaTeX source](The-Compact-Charged-State.tex)
+[77-page manuscript, §§1–34](The-Compact-Charged-State.pdf) · [LaTeX source](The-Compact-Charged-State.tex)
 
-Earlier edition: [54-page PDF, §§1–22](The-Compact-Charged-State-54p.pdf) · [LaTeX](The-Compact-Charged-State-54p.tex) · [original release guide](https://github.com/eidetic-arithmetic/born-rule/blob/e2a487ba153415a2eb3060c3091006227d76291d/work-in-progress/de-sitter-witnesses/compact-charged-state/README.md).
+Earlier editions: [66-page PDF, §§1–29](The-Compact-Charged-State-66p.pdf) · [LaTeX](The-Compact-Charged-State-66p.tex) · [December 25 first continuation guide](https://github.com/eidetic-arithmetic/born-rule/blob/69b08ddff192c23f619e780a5d54455f9a6c29c8/work-in-progress/de-sitter-witnesses/compact-charged-state/README.md).
+
+[54-page PDF, §§1–22](The-Compact-Charged-State-54p.pdf) · [LaTeX](The-Compact-Charged-State-54p.tex) · [original release guide](https://github.com/eidetic-arithmetic/born-rule/blob/e2a487ba153415a2eb3060c3091006227d76291d/work-in-progress/de-sitter-witnesses/compact-charged-state/README.md).
 
 The manuscript is a separate continuation of [The Arithmetic of de Sitter Witnesses](../The-Arithmetic-of-de-Sitter-Witnesses.pdf) ([source](../The-Arithmetic-of-de-Sitter-Witnesses.tex), 321 pages through §137). Section or equation references prefixed “I” always refer to that version. The first manuscript and its verification files are unchanged.
 
@@ -20,6 +22,10 @@ The manuscript is a separate continuation of [The Arithmetic of de Sitter Witnes
 - §25: charging the same radiative excitation budget once across all shells forces a missing squared response of order at least \(n^2d\) for sufficiently large fixed \(n\) at bounded normalized energy, under the separated-product and free-channel assumptions. The missing correction cannot be confined to fixed finite dimension if it is required to approximate all these outputs to \(o(d)\). No stress cost for that residual is established.
 - §§26–27: the first moment in accessible output energy controls low-energy variational levels; three matched time profiles suffice to bound absolute transfer if the additional diagonal fluctuation estimates hold. An integrated or separated charge law alone does not yield those estimates.
 - §§28–29: second-order work measured at two reference energy gaps recovers the diagonal transfer for the same interaction-picture pulse. The smooth closed magnetic slice or Dirichlet collar constraint equations admit conformal solutions for prescribed compensated probe/reference energy changes under the stated fixed-form and momentum conditions. The conditional solution supplies initial fields and a flux/warp measurement, not a physical selection of the transfer amplitude.
+
+- §§30–31: a regulated retarded Schur-complement matching identity with exact core returns. If the interface is remote and bounded and both effective core sources are of order \(\epsilon\), an identified physical Gram response at deficit \(d\gg\epsilon^2\) requires amplification of order \(d/\epsilon^2\), with at least \(n\) real singular directions under separated matching. Independent bounded Clifford drives cannot supply that correction under the stated matching and contact-term hypotheses. The sharp separated-data transfer lower bound is \(\delta\mu\,d(2+(n-2)\sqrt2)^2\).
+- §§32–33: energy/gradient form bounds for the full momentum and commutator current of the specified one-image singlet Hamiltonian, including simultaneous nested-cut differences. If normalized matrix energy is bounded in a common representation satisfying the resolution and separated-matching conditions, the necessary response can only concentrate near equal nonzero singular lengths at order \(s\), and must retain energy above a fixed quartic-scale cutoff \(\kappa s^4\).
+- §34: the proposed uniform thin-shell escape lemma uses the five-column, three-color singlet geometry and semiclassical transport including momentum infinity. The time-averaged insertion estimate rules out even unbounded high-energy tails rescuing a bounded normalized energy budget in the stated one-image model: \(|\alpha|^2 E/d\to\infty\), with no second-moment or energy-tightness assumption. This requires regular shell geometry, a common time weight satisfying the time-block bound, the common representation and vanishing resolution errors, and fixed-family separated matching. Instantaneous sampling or six spatial columns invalidate the specific escape argument.
 
 **Open:** the physical state and compact current product I.(126), the fate of the classical negative directions, and the construction or general exclusion of actual controlled M-theory vacua with arbitrarily small positive cosmological constant. The manuscript claims neither outcome. See the hypotheses and final physical conclusion for the precise boundaries.
 
@@ -39,16 +45,18 @@ python3 pressure_companion.py
 python3 dependencies/checks/check_bfss_coarse_ward.py # NumPy
 ```
 
-All three unchanged finite scripts were freshly replayed successfully for the December 25 continuation. The exact supplied PDF was checked to contain 66 pages. A fresh LaTeX rebuild was not completed in the verification environment because its pdflatex format was unavailable. The first isolates the interval 413.5–413.9; the second excludes an integral pressure shape after 1,999 interval boxes; the third tests noncommuting resolvents, spin curvature, recentered Cayley tests and a dyadic estimate. These are arithmetic or numerical checks, not complete proofs of the analytic results.
+All three unchanged finite scripts were freshly replayed successfully for the later December 25 continuation. The exact supplied PDF was independently checked to contain 77 pages (828,456 bytes). The §30 Gram minimum was checked numerically for 49 sizes \(2\le n\le50\), and the §34 six-column example was checked at time zero using the exact integer matrix identities with \(r=g=1\) and \(\omega^2=2\). These spot checks do not prove the new analytic arguments, including the microlocal escape lemma. No fresh LaTeX rebuild or full analytic audit is asserted. The first isolates the interval 413.5–413.9; the second excludes an integral pressure shape after 1,999 interval boxes; the third tests noncommuting resolvents, spin curvature, recentered Cayley tests and a dyadic estimate. These are arithmetic or numerical checks, not complete proofs of the analytic results.
 
 ## Provenance
 
-The 66-page manuscript PDF and LaTeX are byte-identical to the corresponding research files at source snapshot `4d75e74a357b45b2101b837db8ac4bef5bc356e6` (2026-12-25 UTC) of Jason Gray’s Math repository. The two pressure checks, BFSS dependency/check and earlier archived 54-page version retain the bytes of the December 23–24 source snapshot `b3add2b10568814ef4824be327fc3ba8287d01ae`. The publication does not include personal correspondence or working handoff notes. This guide records the scope and checks without changing the original PDF or TeX.
+The 77-page manuscript PDF and LaTeX are byte-identical to the corresponding research files at source snapshot `c7e12f04d2c68fb042334eba1dab3396d62e4fb3` (2026-12-25 18:26 UTC) of Jason Gray’s Math repository. The previous 66-page pair at source snapshot `4d75e74a357b45b2101b837db8ac4bef5bc356e6` is archived unchanged. The two pressure checks, BFSS dependency/check and earlier archived 54-page version retain the bytes of the December 23–24 source snapshot `b3add2b10568814ef4824be327fc3ba8287d01ae`. The publication does not include personal correspondence or working handoff notes. This guide records the scope and checks without changing the original PDF or TeX.
 
 | File | Source Git blob SHA-1 | SHA-256 |
 |---|---|---|
-| `The-Compact-Charged-State.pdf` | `946a9a9b472a676fb52bb5a256577a59010b4756` | `e4542cdd4275f0f99796bdb38bef18ad6897e31fd3e9046aec2fa01d658f511e` |
-| `The-Compact-Charged-State.tex` | `76e854f21f86713beb3f0e8b0685aab7cc99449b` | `92678c70c6a4b8d5fe6e6cb95e5e3683ee79cfb18db83a4c5bbe6686f9ddad3c` |
+| `The-Compact-Charged-State.pdf` | `caa230dd79d1ae76d890b2b98365eeed2589550d` | `78dc71556c088fde889da1330d1522aa06b14e3fb157148eb5916aa00cf489c7` |
+| `The-Compact-Charged-State-66p.pdf` | `946a9a9b472a676fb52bb5a256577a59010b4756` | `e4542cdd4275f0f99796bdb38bef18ad6897e31fd3e9046aec2fa01d658f511e` |
+| `The-Compact-Charged-State.tex` | `f96256f0de3590c81dfe40a5a3836e1bb8c19129` | `b0defc9ef7e7256db990f0c52a15648e31d6632e9f94932cf277a3d332fde265` |
+| `The-Compact-Charged-State-66p.tex` | `76e854f21f86713beb3f0e8b0685aab7cc99449b` | `92678c70c6a4b8d5fe6e6cb95e5e3683ee79cfb18db83a4c5bbe6686f9ddad3c` |
 | `The-Compact-Charged-State-54p.pdf` | `1cca748e1b31549e8c058098a18272ee627bb08d` | `789c17043fbe49bbff3011740f730b12ae3b970e43a4bafde885a52dbaf37b2a` |
 | `The-Compact-Charged-State-54p.tex` | `7874f2b1447020206ce34e593462a9c75e608252` | `006d93b6571ca440ae7a274eb8d9dc4c05ffa7a66780a82186e08c3d355bed59` |
 | `pressure_grid.py` | `a7df10aeebd7b08e8de11fc7b581a7d2dd5a694f` | `f277fd53babc870e45080d3c90d51901644e97bcf101998188822cc71971c76b` |

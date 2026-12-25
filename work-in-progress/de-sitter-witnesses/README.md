@@ -6,7 +6,7 @@
 
 ## Separate continuation: The Compact Charged State
 
-[66-page research draft and source, §§1–29](compact-charged-state/) · [finite checks and proof dependencies](compact-charged-state/README.md). The sequel studies a conditional link mass deficit, classical negative spaces and matrix-current ordering, annular response rank and energy bounds, and compensated constrained probe/reference initial fields. The actual compact product I.(126), the physical domain and the full M-theory existence or obstruction question remain open. The original 321-page first manuscript below is unchanged.
+[77-page research draft and source, §§1–34](compact-charged-state/) · [finite checks and proof dependencies](compact-charged-state/README.md). The sequel studies a conditional link mass deficit, classical negative spaces and matrix-current ordering, annular response rank and energy bounds, compensated constrained probe/reference initial fields, and conditional energy divergence of time-averaged one-image insertions under common representation and separated matching. The actual compact product I.(126), the physical domain and the full M-theory existence or obstruction question remain open. The original 321-page first manuscript below is unchanged.
 
 Can the example in the December 2026 paper be turned into a sequence of controlled positive vacua accumulating at zero? The reference model on the fixed discrete grid has a gap with any positive length floor. The same obstruction applies to relaxed minima certified by a common Casimir band. We construct three routes to accumulation in enlarged potentials. None yet supplies a family of M-theory compactifications.
 
