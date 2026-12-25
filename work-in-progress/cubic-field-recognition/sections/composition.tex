@@ -1,0 +1,364 @@
+\section[Composition from local tests]{From a local minimum to a common scalar and a tensor product}
+\label{sec:composition}
+
+This section removes three possible inputs to a joint model. We will
+need neither a prescribed number of counters for a scalar, nor a
+declaration that all sources use the same field, nor a rule allowing a
+field multiplier to pass through a tensor sign. We do assume coherent
+addition and separately additive preparation labels. The degree and
+domain of the joint score play a decisive role.
+
+A \emph{response} on a rational vector space is the coefficient of
+$\epsilon^2$ in $P(d+\epsilon x)$ at an ambient real local minimum of
+a polynomial $P$ with rational coefficients of total degree at most
+three. The measured displacements can lie in a rational subspace of
+the full apparatus. Include any reference coordinates in the ambient
+space for the minimum test. A constrained minimum on a face, or a
+minimum obtained by choosing different hidden displacements for each
+$x$, requires separate analysis. Write $q$ for this response, $h$
+for its symmetric bilinear form, and $P=P_3+P_2+P_1+P_0$ by degree.
+Use $T,B$ for the symmetric polarizations of $P_3,P_2$ respectively,
+so that $h=B+3T(d,-,-)$.
+
+\begin{lemma}[Conjugate null directions]\label{lem:zeros}
+If $W$ is a real subspace of the null space of the response, then
+\[
+ T(W,W,-)=0,\qquad B(W,W)=0 .
+\]
+In particular, for any simultaneous field conjugation $g$ of the
+complexified directions,
+\begin{equation}\label{eq:isotropic}
+                         h(gW,gW)=0 .
+\end{equation}
+The last statement keeps the actual working point $d$ fixed. The
+pairing on complexified vectors is bilinear.
+\end{lemma}
+\begin{proof}
+By positivity, every null displacement is in the kernel of the full
+Hessian, even when originally tested on a slice. On $d+t w$ for
+$w\in W$ the only possible change is a pure cubic. Both signs of
+$t$ force it to vanish. Every such nearby point is still a local
+minimum. The coefficient of $t^2$ in the vanishing ambient gradient
+is $3T(w,w,-)$. Polarize in $W$, then use $h|_{W\times W}=0$ to get
+the claim for $B$. These two identities have rational tensors and
+can be conjugated separately.
+\end{proof}
+
+\subsection{What is needed of one scalar?}
+
+The homogeneous rank-two classification is already in the
+optimization corpus, \SC{1433}{\emph{Supercritical Cubic Arithmetic}},
+with a related \SC{1498}{normal form at an active end}. See also
+\QK{669}{A02} and the
+\href{\courl/19-When-a-Flat-of-Cubic-Zeros-Forces-a-Number-Field/When-a-Flat-of-Cubic-Zeros-Forces-a-Number-Field.tex\#L46}{higher-rank
+flat recognition theorem}. We give the local affine version here
+to specify the exact input used below.
+
+\begin{proposition}[Scalar reduction at an affine minimum]\label{prop:local}
+Suppose the full response has rank at most two and its kernel is
+not defined over $\Q$. Then the rank is two. Up to an additive
+rational constant, a rational affine translation and deletion of
+unused rational directions, the \emph{whole polynomial} is a positive
+rational multiple of the norm of a mixed cubic field. In particular
+the response is a positive multiple of $|\tau x|^2$.
+\end{proposition}
+\begin{proof}
+Work with the orbit of the complexified kernel $W$ under
+$\operatorname{Aut}(\C/\Q)$. We can use this whole group even when
+the minimum was not specified algebraically. An invariant complex
+subspace has a rational reduced echelon basis. Here we use the
+standard fixed field fact: an irrational algebraic number moves by
+a conjugacy, and a transcendental one can be included in a
+transcendence basis and translated before extension to an algebraic
+closure. Thus there are at least two different members.
+
+The form $h$ is positive definite on the real quotient by $W$.
+By \cref{lem:zeros}, every orbit member projects to a totally
+isotropic space in its complexification. Rank at most one would
+force all those projections to vanish. At rank two, any nonzero
+such image is a complex line with no real generator. Thus the
+annihilator planes $H_i=W_i^\perp$ in the dual intersect pairwise
+in lines for distinct members (argue first with $W$ and conjugate
+the dimensions). Their common intersection is zero. Otherwise
+a common rational linear form would put every projected image in
+the complexification of a real line in the positive quotient.
+
+Consequently the planes span a three-space. Indeed take two of
+them and a third avoiding their line of intersection. The third is
+spanned by its two distinct intersection lines in their sum. A
+further plane outside this sum could meet all three only in one
+common line. This is the plane incidence argument in
+\href{\courl/Higher-Rank-Lean/Short-Certificates-and-Higher-Rank-Descent/Cubic-Norm-Certificates-and-Higher-Rank-Descent.tex\#L356}{\emph{Cubic
+Norm Certificates and Higher Rank Descent}}. The three-space is
+rational. Take coordinates on it with the first three annihilator
+planes the coordinate planes, using their intersection lines.
+Every monomial of $P_3$ must have at least two of its factors in
+each of those planes by \cref{lem:zeros}. Thus only $x_1 x_2 x_3$
+survives. Its coefficient is nonzero, since otherwise the Hessian
+would be rational. The same argument gives only $x_i x_j$, $i\ne j$,
+for $P_2$. Hence $P_2$ is a directional derivative of $P_3$, and
+the translating direction can be chosen rational by solving the
+original rational system. Remove $P_2$ by this translation.
+
+The three coordinate axes in the essential quotient are the only
+singular lines of $P_3$, so there are exactly three conjugate
+kernels. The three linear factors are permuted transitively.
+The Hessian kernel at the translated point contains one coordinate
+axis, so the other two coordinates of that point vanish. Stationarity
+kills the remaining linear term, also in any unused directions.
+Two distinct real vanishing factors would give an indefinite
+transverse Hessian. Thus the factors comprise a real one and a
+complex-conjugate pair. Normalize the real factor to value one at
+a rational vector off all three hyperplanes. Its coefficients have
+exactly three conjugate tuples, hence generate a cubic field. The
+factor map onto that field has rank three by independence of its
+three evaluations. The product is the norm, with a rational multiplier
+whose sign can be absorbed into the map.
+\end{proof}
+
+The assumption of an irrational blind space is substantive. With a
+rational blind line the score $t(x^2+y^2)$ also has two curved
+directions. With degree four the sum
+$(x^2-2y^2)^2+(u^2-3v^2)^2$ at $(\sqrt2,1,\sqrt3,1)$ has rank two,
+an irrational kernel and no unused rational direction.
+The argument isolates the first possible nonrational Hessian kernel
+in the stated cubic model. Why a fundamental experiment should use
+that first rank remains a physical question.
+
+\subsection{One scalar meter on an unclassified source}
+
+Let $V$ be a finite rational label space with a full integer lattice.
+Independent scalar and specimen labels can be added in each entry
+and the resulting specimens summed coherently. The free rational
+space of these expressions is $X=K\otimes_\Q V$. This just records
+the coefficients in pairs of rational bases. It has dimension
+$3\dim_\Q V$. An apparatus factoring through any rational linear
+map of those labels gives a polynomial on $X$ by pullback.
+
+Use a rational cubic on $X$ itself with an ambient local minimum.
+No independent reference outside $X$ is allowed in the following
+recognition result. Define $q_V(v)=q(1\otimes v)$. Fix just one
+nonrational lossless list $s$ in $K$. Ask that on simple specimens
+\begin{equation}\label{eq:scalarcal}
+         \sum_j q(s_j a\otimes v)=q(a\otimes v).
+\end{equation}
+This is an equality of quadratic responses obtained by comparing
+scores at a minimum. It can be tested on lattice labels after common
+scaling, since both sides are polynomial. It makes no assertion about
+probabilities or general sums of specimens.
+
+\begin{theorem}[Recognition by a single scalar comparison]
+\label{thm:meter}
+Under \eqref{eq:scalarcal} there are an integer $r\ge0$, a rational
+linear map $A:V\to K^r$ with $K$-spanning image, and a positive
+definite Hermitian form $H$ on $\C^r$ such that
+\begin{equation}\label{eq:meter}
+ q\left(\sum_i a_i\otimes v_i\right)=
+ \left\|\sum_i\tau(a_i)\tau(Av_i)\right\|_H^2 .
+\end{equation}
+The rational kernel of $q_V$ is $\ker A$. If the image of the
+specimen lattice is dense in its measured real quotient
+$V_\R/\ker_\R q_V$, then $A$ is onto as a \emph{rational} map.
+After removing rationally dark directions the specimen therefore has
+exactly $3r$ rational coordinates, $2r$ real response coordinates,
+and the action of the same $K$ as the scalar meter. Density here
+refers to the original integer lattice, before allowing rational
+dilations.
+\end{theorem}
+\begin{proof}
+Extend \eqref{eq:scalarcal} to real arguments. For $a$ on the
+longitudinal real axis its left side multiplies the right side by
+$\sum_j(\sigma s_j)^2>1$. Thus the entire real embedding summand
+of $X$ belongs to the kernel, by positivity and linearity of
+the kernel. Over a splitting field denote the three embedding
+summands by $X_0,X_1,X_2$ in order $\sigma,\tau,\overline\tau$.
+By \cref{lem:zeros} the top tensor $T$ is trilinear in these groups,
+and $B$ has only off-diagonal blocks.
+
+In fact $B$ can be removed. The block $B_{01}$ is
+$-3T(d_2,-,-)$ on $X_0\times X_1$, because $h$ kills $X_0$.
+Membership in the image of this linear contraction is a rank
+condition over the splitting field. Transport it to every pair by
+Galois symmetry. The missing slot is different for each unordered
+pair, so the three solutions combine into $B=3T(c,-,-)$ for some
+$c$. The equations in the original coordinates are rational, hence a
+rational $c$ suffices. In particular $h=3T(d+c,-,-)$.
+
+Let $J$ be the absolute radical of $T$, the space of vectors whose
+contraction is zero. It is rational and splits over the three
+summands because each contraction occupies a different pair of
+slots. It is therefore stable under multiplication by $K$ on the
+first factor. Moreover the complexified kernel of $h$ is exactly
+\[
+             X_0+(J\otimes_\Q\C).
+\]
+Indeed $J$ is in the kernel, and only the $12$ pairing of $h$ can
+be nonzero. For a null vector in $X_1$ or $X_2$, the vanishing of
+$T$ on two kernel directions, one in $X_0$, forces its entire
+contraction to vanish. This uses the complexification of the
+real kernel, to which the polarized identity extends.
+Choose a $K$-basis of $X/J$ and let $A$ be the class of $1\otimes v$.
+The surviving positive real form pairs a complex space only with
+its conjugate, giving \eqref{eq:meter}. Injectivity of $\tau$ gives
+the stated rational kernel.
+
+Pass to $V/\ker A$ and let $A_e$ now denote the three matrices in
+a rational basis. Their stacked map is injective over $\C$, since
+it is an invertible embedding change on the output of the rational
+injection. The complexified local blind space is
+$W_0=\ker A_\tau\cap\ker A_{\overline\tau}$. Its conjugates
+$W_i$ are the analogous intersections omitting slot $i$. Under the
+stacked map each $W_i$ is supported in just slot $i$. They are thus
+in direct sum. Their sum is rational by Galois invariance. If it
+were proper, a nonzero rational linear form vanishing there would
+give a nonzero continuous real record on the measured quotient with
+discrete lattice values, contrary to density. Therefore they span.
+Each $A_e$ has full row rank by $K$-spanning. Hence each $W_i$ maps
+onto its entire slot, giving $\dim_\Q(V/\ker A)=3r$ and the claim.
+\end{proof}
+
+The field action on a faithful dense specimen can also be recovered
+without the chosen $K$-basis. Its rational endomorphisms preserving
+the blind space preserve all three conjugate summands. They are
+precisely $M_r(K)$, whose center is $K$. Such endomorphisms are
+exactly the rational linear changes of labels with bounded gain in the
+measured seminorm. This follows by descending to the finite-dimensional
+quotient. The same argument for different sizes gives rectangular
+$K$-linear maps. Exact preservation of the specified lattice can
+restrict them further. If density is dropped, restricting the
+specimen to $\Q\cdot1$ inside $K$ is already a counterexample to
+surjectivity. It is obtained by pulling the scalar norm back on
+$K\otimes_\Q\Q$ and has a discrete specimen lattice.
+
+\subsection{Composition without a transfer postulate}
+
+Take $p\ge2$ positively calibrated banks $V_i=K_i^{m_i}$, for
+possibly different mixed cubic fields. Each local seminorm depends
+only on its nonreal component and is definite on that component.
+Start again from all formal sums of separately additive expressions
+\[
+                 X=V_1\otimes_\Q\cdots\otimes_\Q V_p .
+\]
+There is no scalar identification between sites. Require a joint
+response on $X$, now allowing arbitrary extra reference directions in
+the ambient minimum. Require finite gain on simple probes: for
+each site, with the other inputs fixed, the joint seminorm on
+simple specimens is bounded by a finite multiple of that site's
+seminorm. It suffices to check lattice inputs since homogeneity
+extends each test to rational inputs and then continuity extends
+the null identities. A substitute for finite gain is the single
+split equality \eqref{eq:scalarcal} separately at each site on
+simple inputs. Either assumption kills a simple tensor with any
+one longitudinal factor.
+
+\begin{theorem}[Common field and arithmetic tensor product]
+\label{thm:tensor}
+A nonzero joint response of this kind requires all $K_i$ to be
+isomorphic. Identify them by their unique isomorphisms and make
+one common choice $\tau$ (reversing any inconsistent local notation).
+Then every such response factors as
+\begin{equation}\label{eq:tensor}
+ q(x)=z^*Hz,\qquad
+ z=\tau(\mathcal M x),\qquad
+ \mathcal M:\bigotimes_{i,\Q}K^{m_i}\longrightarrow K^{\prod_i m_i},
+ \quad
+ \bigotimes_i x_i\longmapsto
+ \left(\prod_i x_{i,j_i}\right)_{(j_i)},
+\end{equation}
+with $H$ positive semidefinite Hermitian. If the total response on
+simple probes is invariant under separate signed permutations of
+the local ports, $H$ is a scalar multiple of $I$. In this case its
+nonzero normalization fixes all cross terms on arbitrary coherent
+sums. In general the common rational kernel over all the stated
+probes is $\ker\mathcal M$. The observable rational dimension then
+drops from $3^p\prod_i m_i$ to $3\prod_i m_i$.
+\end{theorem}
+\begin{proof}
+Split the complexification into simultaneous embedding slots indexed
+by tuples $\gamma=(e_1,\ldots,e_p)$. By positivity the span of all
+slots with a real coordinate lies in the complexified kernel.
+Indeed this follows first for real simple specimens with one
+longitudinal factor and then by linearity. Denote their total
+subspace by $W$. The crucial consequence of \cref{lem:zeros} is
+\begin{equation}\label{eq:sameconjugate}
+ h(X_\gamma,X_\eta)=0
+ \quad\text{if some single Galois element puts both tuples in }W.
+\end{equation}
+It may use different sites to achieve the two real coordinates.
+
+Suppose two fields are not isomorphic. Their $S_3$ normal closures
+differ, since all index-three subfields in a single $S_3$ extension
+are conjugate. Their intersection is normal and thus is $\Q$ or
+their common quadratic subfield. Any two embeddings of the two
+cubic fields can simultaneously be sent to their real embeddings:
+each choice in $S_3$ can be made with either parity, so the choices
+can agree on the intersection. Compatible automorphisms of two
+Galois extensions extend to the compositum and thence to the common
+normal closure. For any $\gamma,\eta$ use the first field in
+$\gamma$ and the second in $\eta$. Equation~\eqref{eq:sameconjugate}
+kills the entire form.
+
+Now identify the fields using the real embeddings. An isomorphism
+is unique since a mixed cubic has no nontrivial automorphism.
+A remaining tuple uses only $\tau,\overline\tau$. If a value
+occurs anywhere in each of $\gamma,\eta$, one permutation takes
+that value to the real place in both. Thus the only surviving
+pair consists of the all-$\tau$ and all-$\overline\tau$ slots.
+These are precisely the two evaluations of the multiplication map
+in \eqref{eq:tensor}. Reality and positivity give the Hermitian
+description.
+
+Signed permutations on simple probes impose genuine matrix
+invariances: products of local rank-one Grams span the real
+Hermitian space, by polarization in each factor and the tensor
+basis identity. The marked inputs are dense. Separate sign
+changes eliminate every off-diagonal entry and permutations
+identify all diagonal entries. Finally a total response with
+$H=I$ exists: apply the sum of norm cubics to the rational image
+under $\mathcal M$, working at a point with all longitudinal
+coordinates one and transverse coordinates zero. The map is onto
+by using coordinate products with all but one coefficient one.
+Injectivity of the marked embedding on rational labels proves the
+kernel and dimension assertions.
+\end{proof}
+
+In particular multiplication balance is a conclusion of local
+finite gain and ambient cubic stationarity. In the original
+\QK{2039}{trace comparison} it follows instead from an explicit menu
+of mixed third derivatives. Here no such measurement, transfer
+identity, sharp local effect or entangled zero has been supplied.
+On a common order $O$ with all coordinate labels available, the
+image of the integral tensors is $O^{\prod_i m_i}$ by the same unit
+argument. Other lattices can have different images. Complex
+completion is a subsequent choice: the marked image is dense and
+the completed seminorm quotient for the unit total is precisely
+the Hilbert tensor product. Finite gain alone does not specify
+which joint interactions can be built by separated observers.
+
+\paragraph{A rival passing every isolated product calibration.}
+For two scalar inputs from the same field define
+\[
+ q_-(\textstyle\sum a_i\otimes b_i)=
+          \left|\sum_i\tau(a_i)\overline{\tau(b_i)}\right|^2,
+ \qquad
+ q_+(\textstyle\sum a_i\otimes b_i)=
+          \left|\sum_i\tau(a_i)\tau(b_i)\right|^2.
+\]
+The two agree on every simple specimen and both pass the separate
+split identities, even on sums. On $x=t\otimes1-1\otimes t$ for
+$t\notin\Q$ the second is zero while the first gives
+$4(\Im\tau t)^2$. The first cannot be an allowed cubic response.
+The sign choice here is relative to algebraic identification of
+the two real fields. Simultaneous conjugation changes neither
+prediction. For a degree-four comparison, in rational coordinates
+$X_j$ on the history space use the nonnegative polynomial
+\[
+                    (\textstyle\sum a_j X_j)^2+
+                    (\textstyle\sum b_j X_j)^2
+\]
+with $a,b$ additional variable rows. At $X=0$ they can be set to
+the real and imaginary coefficients of the opposite-orientation
+map. This realizes $q_-$ at an ambient minimum. It explicitly pays
+for extra reference settings and a fourth degree. Below we show
+that even cubic hardware can lose the distinction after a change
+of scale.
