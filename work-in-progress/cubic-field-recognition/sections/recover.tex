@@ -1,0 +1,284 @@
+\section[Recovering the cubic from the gate]{Recovering the field, the degree and the score from one integer gate}
+\label{sec:recover}
+
+Erase the field, the score, the number of counters per amplitude
+and even commutation of the operations. Start with a nonempty
+list $\mathcal P$ of integer endomorphisms of $V_\Z=\Z^n$,
+one designated member $U$, and the single substitution
+\begin{equation}\label{eq:rawgate}
+       (x,y)\longmapsto
+       \big((D(x+y),D(x-y))_{D\in\mathcal P},\,Ux,Uy\big).
+\end{equation}
+Let $\mathcal D$ be two copies of $\mathcal P$ and one extra
+$U$, with multiplicities. We impose no field multiplication
+rule on $x,y$. The following two tests are independent ways
+to enter the reconstruction.
+
+\begin{itemize}
+\item A nonzero nonnegative reading $w$ per label is conserved
+in sum by the gate. Its polarization on an integer basis has
+nullity at most one. The images of the endomorphisms together
+span $V=\Q^n$ over $\Q$.
+\item Alternatively take an arbitrary rational-valued score
+$f$ on the lattice. The centered difference
+\[
+       B_f(a,x)=f(a+x)+f(a-x)-2f(a)
+\]
+is conserved in sum at each reference $a$. In the real span of
+the matrices obtained by polarizing their quadratic coefficients
+on a basis
+there is a nonzero positive semidefinite matrix of nullity at
+most one. No image-span test is needed on this route.
+\end{itemize}
+Polarization on the basis $e_i$ uses diagonal entries $w(e_i)$
+and off-diagonal entries
+$(w(e_i+e_j)-w(e_i)-w(e_j))/2$, likewise on the second route for the
+coefficient of $t^2$ in the interpolation of $B_f(a,tx)$ at
+$t=0,1,\ldots,4(|\mathcal D|-1)-1$. This is a finite linear
+combination of the readings.
+Conservation is an identity for all integer inputs. In the
+second test one may initially have only the single-input
+identity $B_f(a,x)=\sum_{D\in\mathcal D}B_f(a,Dx)$, using
+$y=0$. The rank test is a restriction on the number of
+invisible \emph{real} directions. There is no assumed rank
+of the visible response, density, nonreal eigenvalue,
+stationarity at an irrational point, polynomial bound on $f$,
+or prior complex amplitude.
+
+\begin{theorem}[One invisible direction]\label{thm:recover}
+Either test forces $n=3$. The rational algebra of the
+endomorphisms is a mixed cubic field $K$ acting in its regular
+representation. In appropriate coordinates $V_\Z$ is a lattice
+in this field, and the gate has exactly the form
+\eqref{eq:pairgate} with entries in its multiplier order. Its
+nonnegative additive readings form the single ray
+$c|\tau x|^2$, $c\ge0$. There is necessarily one invisible real
+direction and the marked image of the lattice is dense in
+$\C$. The probability rule of \cref{thm:onegate} follows
+under its list assumptions. The same one operation has the
+universality and depth bounds of \cref{thm:loggate} on scalar
+arrays over the multiplier order.
+
+All rational-valued scores with the centered conservation law
+for this gate have the form
+\begin{equation}\label{eq:allscore}
+      f(x)=c_3 N_{K/\Q}(x)+T(b,x,x)+\ell(x)+c_0 ,
+\end{equation}
+where $T$ is the symmetric trilinear polarization of the norm,
+$b\in K$, $\ell$ is rational linear, and $c_3,c_0\in\Q$.
+The score supplying the second test has $c_3\ne0$.
+Thus its nonlinear part is a translated multiple of the norm
+modulo affine terms. Both tests can be met on every mixed
+cubic order.
+\end{theorem}
+
+This recovers, from a different input, the geometry of
+\QK{462}{A20}. The integer duplication of arms and the small
+permitted null space are important. We give the steps so that
+the origin of the cubic can be separated from that of
+probabilities.
+
+\subsection{Why a conserved reference comparison is polynomial}
+
+\begin{lemma}[Repeated factors force finite differences]\label{lem:cheby}
+On an integer lattice let $\mathcal D$ be any list of $m\ge2$
+integer endomorphisms in which each occurs at least twice.
+If an arbitrary function $f$ to $\R$ satisfies
+$B_f(a,x)=\sum_{D\in\mathcal D} B_f(a,Dx)$ for all $a,x$,
+it is a polynomial of degree at most $4(m-1)-1$ on the lattice.
+For rational values its coefficients are rational.
+\end{lemma}
+\begin{proof}
+Work in the commutative algebra of lattice translations modulo
+the ideal of operators annihilating $f$. Write $T_x$ for
+translation by $x$ and $A_x=T_x+T_x^{-1}$. Applying the
+identity at $jx$ gives
+\[
+           A_{jx}+2(m-1)=\sum_{D\in\mathcal D}A_{jDx}.
+\]
+The expression $A_{jx}$ is the monic polynomial of degree $j$
+in $A_x$ given by the recursion $p_{j+1}(t)=t p_j(t)-p_{j-1}(t)$,
+$p_0=2,p_1=t$, with $p_j(2)=2$. Thus for $1\le j\le m$
+the power sums of the list $A_x,2,\ldots,2$ and of the list
+$(A_{Dx})_{D\in\mathcal D}$ coincide by triangular elimination.
+Newton's identities over this algebra give
+\[
+     F(t)=(t-A_x)(t-2)^{m-1}
+                   =\prod_{D\in\mathcal D}(t-A_{Dx}).
+\]
+Because every linear factor on the right occurs at least twice,
+$F$ divides $(F')^2$ even over this possibly nonreduced ring.
+In each term of the product of the two derivatives at most two
+of the original doubled multiplicities have been used up.
+Evaluating at $A_x$ gives $(A_x-2)^{2(m-1)}=0$. Since
+$A_x-2=T_x^{-1}(T_x-1)^2$, this proves
+\[
+                        (T_x-1)^{4(m-1)}f=0
+                        \quad\text{for every }x .
+\]
+Use this first on coordinate lines. Repeated univariate Newton
+interpolation gives a polynomial in all coordinates, including
+negative integer arguments by the recurrence. Restriction to
+every line through zero in an integer direction gives the
+total degree bound, by vanishing of the higher homogeneous
+parts on the whole lattice. The interpolation uses only
+rational operations.
+\end{proof}
+
+In fact this polynomial is separately affine in three embedding
+coordinates in \cref{thm:recover}. Before we know the field,
+the coefficient of degree two in $x$ of the difference identity
+already gives, for every reference $a$,
+\[
+ H_f(a)=\sum_{D\in\mathcal D}D^t H_f(a) D,\qquad
+                  H_f(a)=\operatorname{Hess}f(a).
+\]
+Thus the finite interpolation in the second test gives these
+Hessians exactly. The same observation applies to all higher
+derivatives contracted down to two slots.
+
+\subsection{The invariant core}
+
+Call a real symmetric matrix invariant if
+\begin{equation}\label{eq:rawinvariant}
+                         H=\sum_{D\in\mathcal D} D^t H D .
+\end{equation}
+On the first route the reading $w$ is a quadratic form even
+before we know that the operations commute. Indeed $w(0)=0$
+by counting the zero outputs. Put
+$g(x)=\sum_{D\in\mathcal P}w(Dx)$. Conservation gives
+$w(x)=2g(x)+w(Ux)$ and the parallelogram identity for $g$.
+Since $0\le w(Ux)\le g(x)\le w(x)/2$, sum the convergent series
+as in \cref{thm:onegate} to obtain the parallelogram identity
+for $w$. Polarization gives a positive semidefinite invariant
+matrix. On the second route use the specified combination
+of Hessians. In either case choose a nonzero invariant
+$H\ge0$ of nullity at most one.
+
+Every $D$ preserves the null space of $H$ and contracts the
+seminorm of $H$ by a factor at most $1/\sqrt2$, by its
+multiplicity. If $H$ were positive definite, all sufficiently
+long products would therefore be zero, since they are integer
+matrices. Iterating \eqref{eq:rawinvariant} contradicts $H\ne0$.
+Write the kernel as $\R w_0$.
+
+Let $M$ be the smallest rational subspace of $V$ whose real
+extension contains $w_0$. It is invariant under each $D$ by
+$Dw_0=d_D w_0$. On $V/M$ use the positive definite norm
+obtained by minimizing the $H$ seminorm over representatives.
+Each induced endomorphism still contracts by at least the
+stated amount. The induced lattice is discrete because $M$
+is rational. Hence for some common length $l$ all products
+of that length map $V$ into $M$. In particular
+\begin{enumerate}
+\item $H|_M\ne0$, and restriction to $M$ is injective on
+\emph{all} invariant symmetric forms, by iteration,
+\item if the images span $V$, products of every length also
+have images spanning $V$, so $V=M$.
+\end{enumerate}
+No simultaneous triangularization has been assumed.
+
+In a rational basis of $M$ the entries of $w_0$ are rationally
+independent. Thus each restriction $D|_M$ is determined by its
+real scalar $d_D$, which is an algebraic integer. The map to
+the scalar is injective on the entire generated rational
+algebra, by the same independence. This algebra is therefore
+the number field $K=\Q(d_D:D\in\mathcal D)$ acting on $M$ with
+some multiplicity $h$. Write $\sigma$ for the chosen real
+embedding. The line $\R w_0$ lies in its slot.
+
+There must be a nonreal embedding of $K$. Indeed at any slot
+other than $\sigma$ the restriction of $H$ is positive definite.
+On a real slot $\rho$ this forces $\sum_D(\rho d_D)^2=1$.
+On a nonreal slot it forces $\sum_D|\rho d_D|^2=1$, by adding
+the identity for a vector and for its multiple by $i$. If $h>1$
+the real slot $\sigma$ also forces its equality using a nonnull
+vector. A real-slot equality means
+$\sum_D d_D^2=1$ in the field. If $K$ is totally real this gives
+$|\rho d_D|\le1/\sqrt2$ at all places for every entry, impossible
+for a nonzero algebraic integer. The only totally real case
+without such an equality would have $K=\Q$ and $h=1$, excluded
+by $H|_M\ne0$. In the presence of a nonreal slot, a real-slot
+equality would imply both $\sum_D(\rho d_D)^2=1$ and
+$\sum_D|\rho d_D|^2=1$ there, forcing all generators real at
+that slot. This too is impossible. Thus there is exactly one
+real slot and $h=1$.
+
+\paragraph{Counting neighbours.}
+Make a graph on the embeddings of $K$, joining distinct $\rho,\nu$
+when
+\[
+                    \sum_{D\in\mathcal D}\rho(d_D)\nu(d_D)=1 .
+\]
+The Galois group of the normal closure acts transitively, so
+the graph is regular. Every nonreal vertex has its conjugate
+as neighbour. It has no other nonreal neighbour by equality
+in Cauchy--Schwarz for the two unit vectors and generation of
+the field. Thus the common degree is one or two. It cannot be
+one because the vertex count is odd. Every nonreal vertex
+must therefore have the real vertex as second neighbour.
+The latter's degree counts all the nonreal vertices, so there
+are exactly two.
+
+We have proved that $M$ is a copy of a mixed cubic field.
+The invariant symmetric matrices on $M$, in embedding coordinates
+over $\C$, have exactly the three off-diagonal pairs free.
+Indeed a coefficient can occur only when the corresponding
+sum of products is one. The graph is complete, and no diagonal
+can occur since $\sum_D d_D^2\ne1$. Hence the space of
+invariant symmetric matrices on $V$ has real dimension at most
+three. Its positive semidefinite cone on $M$ is the single
+ray of the marked norm, since the real slot is null and
+positivity kills the cross terms with it.
+
+\subsection{Why a score cannot hide temporary extra labels}
+
+Suppose now that a score as in the second test is given, without
+the span hypothesis. Every symmetric coefficient tensor of
+degree at least two is invariant in each pair of slots with the
+others held fixed. This follows by comparing degrees in $a$
+in the Hessian identity and polarizing. On $M$ a tensor of
+degree at least four must vanish because any four embedding
+indices repeat, and every repeated pair is forbidden. It
+vanishes on all of $V$ as well. First extend two slots from
+$M$ to $V$ by injectivity of restriction on invariant forms.
+Then extend the other slots one at a time, pairing each with
+a previously extended slot and using the same injectivity.
+For degree three the restriction is a multiple of the
+polarization of the norm.
+
+If degree three were absent, the Hessian would be constant
+and rational. The required positive semidefinite form would
+then have a rational null line, contrary to $\dim M=3$.
+Thus the trilinear part $T_3$ has nonzero restriction to $M$.
+The forms $T_3(v,-,-)$ for $v\in M$ span three dimensions,
+as can be seen by contracting each of the three axes with
+the product of the three coordinates. They therefore span all
+invariant forms on $V$. The kernel of the rational linear map
+$v\mapsto T_3(v,-,-)$ is contained in the common radical of
+those forms by symmetry. In particular it is contained in the
+irrational null line of $H$, so this rational kernel is zero.
+It follows that $V=M$ on this route too.
+
+Now also on the first route apply the same polynomial argument
+to any conserved score. On $V=M$ the degree-three term is a
+rational multiple of the norm and the degree-two term is
+$T(b,x,x)$ for some rational field vector $b$, by the same
+three-dimensional calculation over $\Q$. The constant and
+linear terms are invisible. Conversely every term of
+\eqref{eq:allscore} passes by the off-diagonal identities.
+For $c_3\ne0$ translation by $b/(3c_3)$ absorbs the quadratic
+part in the norm. The norm alone supplies the second test
+since the contraction on the real embedding axis is a positive
+multiple of the marked square after a choice of sign.
+
+The original lattice is full in the field coordinates.
+Its multiplier order contains all $d_D$ and a unit contracting
+at the marked place. Multiplying two noncollinear marked lattice
+values by successive powers of that unit produces arbitrarily
+fine plane lattices inside the marked image, proving density.
+The probability proof extends verbatim to a full lattice stable
+under the endomorphisms, since it uses its rational span.
+The construction after \eqref{eq:repeated} supplies examples
+in every order, and at least one multiplier is nonzero hence
+invertible over $\Q$. This finishes \cref{thm:recover}.
