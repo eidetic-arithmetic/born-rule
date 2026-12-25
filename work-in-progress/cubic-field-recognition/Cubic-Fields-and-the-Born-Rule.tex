@@ -1,0 +1,91 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1.07in,headheight=15pt]{geometry}
+\usepackage{xcolor,booktabs,fancyhdr}
+\definecolor{ink}{HTML}{183348}
+\definecolor{sea}{HTML}{006660}
+\usepackage[colorlinks,linkcolor=sea,urlcolor=sea,citecolor=sea,bookmarksnumbered]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathbb F}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\baseurl}{https://github.com/Jason1649/Math/blob/9b8dc427324b9c5f60026239be0b0ad6ccf931ab}
+\newcommand{\courl}{\baseurl/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Cubic-Integer-Optimization}
+\newcommand{\SC}[2]{\href{\courl/Arithmetic-Rigidity-and-Semilinearity/Supercritical-Cubic-Arithmetic/Supercritical_Cubic_Arithmetic.tex\#L#1}{#2}}
+\newcommand{\qfurl}{\baseurl/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/flagships/quantum-and-foundations}
+\newcommand{\qcurl}{\qfurl/quantum-kinematics-from-cubic-arithmetic}
+\newcommand{\QK}[2]{\href{\qcurl/Quantum-Kinematics-from-Cubic-Arithmetic.tex\#L#1}{#2}}
+\newcommand{\HC}[2]{\href{\qfurl/hermitian-response-cones-and-composition/Arithmetic-Origins-of-Hermitian-Response-Cones-and-Their-Composition.tex\#L#1}{#2}}
+\newcommand{\HP}[2]{\href{\qfurl/arithmetic-and-physical-law/How-Much-Physics-Does-Arithmetic-Determine.tex\#L#1}{#2}}
+\newcommand{\oburl}{\qcurl/arithmetic-observers-and-hidden-symmetries}
+\newcommand{\OB}[2]{\href{\oburl/Arithmetic-Observers-and-Hidden-Symmetries.tex\#L#1}{#2}}
+\newcommand{\CAP}[2]{\href{\oburl/cubic-arithmetic-and-physical-law/Cubic-Arithmetic-and-Physical-Law.tex\#L#1}{#2}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\register}{\href{https://github.com/Jason1649/Math/blob/b2381e770d03518f3b6da9d45cadefed9f1b4025/ops/repo-map-2026-12/PHYSICS-CLAIMS.tsv}{physics claim register}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}Arithmetic $\longrightarrow$ Physics}
+\fancyhead[R]{\small\color{ink}\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\usepackage{etoolbox}
+\makeatletter
+\renewcommand{\@pnumwidth}{2.6em}\renewcommand{\@tocrmarg}{3.6em}
+\patchcmd{\l@section}{1.5em}{2.2em}{}{}
+\renewcommand*\l@subsection{\@dottedtocline{2}{2.2em}{2.9em}}
+\makeatother
+\setcounter{tocdepth}{2}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\color{ink}\textbf{Cubic fields and the Born rule from integer gates}\thanks{Selected original sections of the private Arithmetic to Physics manuscript; research draft, not an independently certified theorem or law of nature.}}
+\author{Arithmetic $\longrightarrow$ Physics\\[2pt] Jason Gray's research project}
+\date{Original proofs 15 December 2026; public draft 25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+This archival excerpt brings together the original arithmetic arguments for field recognition from a cubic minimum, common-field composition, integer refinement, a fixed probability-forcing gate, and recovery of the field and score without a dimension assumption. It preserves the original sections verbatim and their numbering. Their hypotheses concern specified integer operations, scores and operational comparisons; these are not derived from physical first principles. Some original references point to unpublished precursor material. See the accompanying guide for proof history and finite checks.
+\end{abstract}
+\tableofcontents
+\clearpage
+\input{sections/clock}
+\input{sections/synthesis}
+\input{sections/composition}
+\input{sections/relaxation}
+\setcounter{section}{8}
+\input{sections/extension}
+\setcounter{section}{15}
+\input{sections/integer}
+\input{sections/onegate}
+\input{sections/gate-universal}
+\input{sections/recover}
+\input{sections/minimum-gate}
+\end{document}
