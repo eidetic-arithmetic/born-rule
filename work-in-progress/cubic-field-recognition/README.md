@@ -1,0 +1,51 @@
+# Cubic field recognition and fixed integer Born gates
+
+**Public research draft — 25 December 2026.** Original research: 15 and 17 December 2026. These are archival written mathematical arguments and a separate computational/formal companion, not peer-reviewed or a derivation of the physical assumptions of quantum mechanics.
+
+[46-page selected research manuscript (PDF)](Cubic-Fields-and-the-Born-Rule.pdf) · [excerpt wrapper (TeX)](Cubic-Fields-and-the-Born-Rule.tex) · [exact source sections](sections/) · [earlier mathematical context extracts](CONTEXT.md) · [minimum-output companion (PDF)](minimum-output-gate/Minimum-Output-Gate-for-the-Born-Rule.pdf)
+
+The established Born-rule paper in this repository takes the field \(\mathbb Q(\sqrt[3]{2})\) as input. This draft records the more general private research on **what can force that kind of field and the probability rule**. The proofs work within specified arithmetic models. They do not select the radicand two or establish that nature uses the specified gates, scores, or measurement protocols.
+
+## Original proof dates (UTC) and main results
+
+| Original checkpoint | Result and scope |
+| --- | --- |
+| 15 Dec 2026, 07:56–07:58 | [Clock and refinement](sections/clock.tex), [original comparison](https://github.com/Jason1649/Math/commit/a4c7e856d860445917db878fcb6382e47893d767) and [memory bound](https://github.com/Jason1649/Math/commit/d241d8ae1dfa68eedc8095fad7158500fb1b21bc): a deterministic detector can pass a one-exposure Born count and retain memory; exact finite-word invisibility and a sharp mean-gap bias order in the stated menu. |
+| 15 Dec 2026, 08:05:06 | [Exact synthesis](sections/synthesis.tex) ([checkpoint](https://github.com/Jason1649/Math/commit/56ae70cf1f668b738355009aa60be1058db97706)): one nonrational lossless splitter with rational orthogonal mixing has an exact generation criterion over any mixed cubic field, including the auxiliary-return alternative. Rational denominator conventions matter. |
+| 15 Dec 2026, 08:14:18 | [Composition from local tests](sections/composition.tex) ([checkpoint](https://github.com/Jason1649/Math/commit/cc9b81b18d77e259448f79d5987c8c273063ce7d)): a rational polynomial of degree at most three at an **ambient real local minimum**, with full response rank at most two and a Hessian kernel not defined over the rationals, is, modulo rational affine translation, unused rational directions and an additive constant, a positive rational multiple of the norm of a mixed (signature-(1,1)) cubic field. The simple counterexample with a rational blind line is excluded by the irrational-kernel hypothesis. One scalar split test on a rational label space recognizes a full common-field module when the original lattice is dense in its response quotient. Joint cubic stationarity and finite simple-input gain force positively calibrated interacting mixed fields to be isomorphic and the response to factor through their ordinary field multiplication tensor; separate tests alone cannot fix relative complex orientation. |
+| 15 Dec 2026, 08:19:26 | [Relaxation](sections/relaxation.tex) ([checkpoint](https://github.com/Jason1649/Math/commit/4b8b1ec6fea37bb73a539b23de8cab79d4c3f053)): minimizing over hidden real/integer directions changes the class, including an opposite-orientation countermodel. A subleading bounded rounding comparison tests whether the optimizing map is rational under the stated assumptions. |
+| 15 Dec 2026, 08:53:41 | [Partial extension](sections/extension.tex) ([checkpoint](https://github.com/Jason1649/Math/commit/a55d375116501aed7ff0a59b37832131cda13c8f)): exact forward extension with unused outputs; recorded as context for comparison with the integral-lattice obstruction. |
+| 15 Dec 2026, 09:52:08 | [Integer probability rule](sections/integer.tex) and [one fixed two-input gate](sections/onegate.tex) ([checkpoint](https://github.com/Jason1649/Math/commit/85e25b60f1a04021f1e0abe30e0017322167ad58)): over **every order in any mixed cubic field**, preservation of grouped and outside probabilities under the specified integer lossless row replacements forces the normalized marked complex square, and on coordinate-root measurement arrays one unique density matrix. A fixed two-input gate of the displayed paired form suffices if its multipliers are lossless and one is nonrational; the manuscript gives such gates with at most 16 outputs in every mixed cubic order. A finite collection of one-input integer splitters alone does not suffice on all lists. |
+| 15 Dec 2026, 09:59:22 | [Gate universality](sections/gate-universal.tex) ([checkpoint](https://github.com/Jason1649/Math/commit/524e354f7f8d2a1bc4ff143f2faed181dbff80f5)): approximation of finite complex instruments in the specified parallel gate model with logarithmic worst-case depth in inverse error, polynomially many routes and arbitrary permutations/zero padding. Exact square integer gates remain signed permutations. |
+| 15 Dec 2026, 10:12:48 | [Field recovery from one raw integer gate](sections/recover.tex) and [relative cubic norm without a counter/rank hypothesis](sections/minimum-gate.tex) ([checkpoint](https://github.com/Jason1649/Math/commit/6e6c7039924ee168e9c1347fa4631c9179185aad)): the repeated paired sum/difference arms with the distinguished unpaired return force a mixed cubic field, a three-counter regular representation and norm score under either of the stated one-invisible-direction tests. The separate theorem without rank assumes rational irreducibility, no algebraic unit eigenvalue of the unpaired return, conserved centered differences at all integer references and an ambient large-scale minimum (or the ordinary minimum alternative). It concludes a relative degree-three field norm over a totally real base, with one complex reading ray per real base place. Uniqueness up to scale reduces the base to \(\mathbb Q\); finite route comparisons count the sectors. Alternatively, stable normalized-curvature recalibration at nearby minima gives a single mixed cubic quotient after rational dark directions are removed, even without irreducibility. The results do not assert that a bare local sign condition alone recognizes a field. |
+| 17 Dec 2026, 04:03:26 | [Minimum output gate](minimum-output-gate/Minimum-Output-Gate-for-the-Born-Rule.pdf) ([checkpoint](https://github.com/Jason1649/Math/commit/7e686380be97b33d9b524d1ddeee9f0cd8908061)): the manuscript claims global minimum three outputs (two-input gates in orders of discriminants −23 and −31), exact benchmark minimum four outputs for \(\mathbb Z[\sqrt[3]{2}]\), universal exclusion of six outputs in the paired family with distinguished return repeated, and residue-permutation obstructions at two and three. It gives an infinite lossless three-output family; whether all such gates force Born and the sharp upper bound uniformly over mixed cubic orders remain open. |
+
+The older [context extracts](CONTEXT.md) also reproduce the rank-three stable-substitution/irrational-equilibrium recognition theorem and earlier Gram descent, wire recognition and singular-flat arguments cited by the December 15 sections. These contrast a specified stable substitution with a merely unmarked approximate readout. No claim is made that the assumptions above are necessary and sufficient among all possible physical devices.
+
+## Reproduce
+
+The selected PDF was newly built from the exact archived section files and the short wrapper, preserving original section numbers (1–4, 9, 16–20). Original links inside TeX are unchanged; local excerpts in CONTEXT.md give the relevant cited upstream mathematical context. The original companion PDF and TeX and its Lean source are reproduced unchanged.
+
+```sh
+# In this directory; standard LaTeX packages or tectonic
+tectonic Cubic-Fields-and-the-Born-Rule.tex
+python3 -B checks/latch.py
+python3 -B checks/onegate.py
+python3 -B checks/recover.py
+python3 -B checks/relaxation.py
+python3 -B minimum-output-gate/verify_gates.py
+sha256sum -c SHA256SUMS
+```
+
+The companion includes [Lean 4.36.0 source](minimum-output-gate/MinimumOutputGate.lean) with Mathlib imports. The source manuscript records its original verification, including finite-field classifications, exact gate arithmetic and functional-equation claims. This public draft release did **not** run Lean or independently reconstruct all written proofs. The original published Born-rule paper's Lean certificate is unchanged and must not be treated as a formal proof of the entire excerpt.
+
+### Fresh 25 December verification
+
+- The selected wrapper compiled successfully with Tectonic to a 46-page PDF, no undefined references reported; the previous installed pdfLaTeX executable lacked its format file.
+- Original checkers: fixed latch 65,536-origin comparison (10 parent pairs and zero daughter pairs); onegate all six embedding identities, rank-four four-effect check; recover three and six invariant forms and matching norm contractions, real alternative determinant three; relaxation orientation difference \(3t^2\), normal equations and projected Gram check. All succeeded.
+- Original minimum-output gate exact checker: all 6 binary and all 24 ternary 3-by-2 orthonormal cases; non-subpermutation 4-by-2 examples; exact six conjugate identities for benchmark and the −23/−31 fields; cascade lengths 745, 259, 745 and 257 with the reported duplicate-arm and reachability checks; symbolic all-integer-parameter lossless family. All succeeded under Python and SymPy 1.14.0.
+- These are finite/symbolic arithmetic checks, not fresh full mathematical proof audits. They do not settle the physical selection of an amplitude field or the general minimum gate output problem.
+
+## Provenance
+
+Source snapshot: `1d6246684c3ee89cd0e80c73101ff9559cce6614` of Jason Gray's Math repository. The ten selected sections and five checker/dependency files are exact Git blobs from `research/arithmetic-to-physics`; the original December 17 companion source files are exact blobs from its `minimum-output-gate` directory. The new wrapper, its PDF, this guide, context excerpts and manifests are release artifacts. See [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) for the exact source objects. The earlier Born-rule paper and every existing public edition are unchanged.
