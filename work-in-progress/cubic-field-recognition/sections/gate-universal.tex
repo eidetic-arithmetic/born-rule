@@ -1,0 +1,257 @@
+\section[Optimal depth with one gate]{From the probability gate to all finite complex instruments}
+\label{sec:gateuniversal}
+
+Use only \eqref{eq:pairgate}, permutations and zero padding.
+A layer applies that one gate to any collection of disjoint
+pairs. Count these layers as depth. Permutations of the whole
+coordinate array are free in this model. Width counts scalar
+labels, including all private routes. We allow partitioning the
+outputs into a visible index and a private index. Ignoring the
+latter means summing the corresponding probabilities. All
+branches remain in the array. No gate selected by a random
+outcome is needed.
+
+\begin{theorem}[Logarithmic depth and an exact obstruction]
+\label{thm:loggate}
+For any fixed input and output sizes and any complex isometry
+$V$ between them, for $0<\delta<1/2$ there is an integer circuit
+$C$ and a unit vector $h$ on private routes with
+\begin{equation}\label{eq:gateerror}
+        \big\|C_\tau-V\otimes h\big\|_{\rm op}\le\delta ,
+      \qquad \mathrm{depth}=O(\log(1/\delta)).
+\end{equation}
+Pad unused visible coordinates or put leakage in additional
+private indices with the same visible alphabet. Width is at
+most polynomial in $1/\delta$ for fixed sizes and fixed gate.
+Consequently all fixed finite complex quantum instruments,
+including circuits with memory, are obtained in the limit,
+uniformly on entangled references. The construction supplies
+its own phase reference.
+
+The order of depth is sharp already for preparation of
+$\chi=(1,i)^t/\sqrt2$ from one unit input, even measuring only
+the error probability for its ideal orthogonal complement.
+Moreover any \emph{exact} equal-dimensional unitary channel
+obtained by any finite lossless matrix over $\mathcal O$ with
+unobserved private outputs is a signed permutation channel.
+\end{theorem}
+
+Some ingredients are familiar. See
+\href{https://arxiv.org/abs/quant-ph/0301040}{Aharonov}
+on Hadamard and classical reversible gates,
+\href{https://arxiv.org/abs/2305.11305}{Amy, Glaudell, Li
+and Ross} on dyadic synthesis,
+\href{https://arxiv.org/abs/2103.01805}{Wu et al.}
+on state conversion using real operations, and
+\href{https://arxiv.org/abs/2603.11812}{Nakayama, Takeuchi and
+Akibue} on the exact imaginary reference needed for a real
+processor. We give the construction in our different gate and
+cost model to track the integral input, phase, unused labels
+and depth at once.
+
+\subsection{What remains impossible at finite depth}
+
+For exact unitarity group the rows by private outcome.
+Every nonzero Kraus matrix must be proportional to the same
+unitary by rank one of the channel's Choi matrix. Pick one such
+square matrix $A$ over $\mathcal O$. Its marked Gram is a
+positive scalar times $I$. Apply the automorphism swapping
+$\bar\tau$ and $\sigma$ and fixing $\tau$ to conclude that
+$A_\sigma^t A_\tau$ too is a nonzero scalar times $I$.
+Hence $A_{\bar\tau}$ and $A_\sigma$ are proportional. Every
+ratio of entries in $K$ with nonzero denominator takes the
+same value at two places and is rational. Clear the common
+projective factor to a primitive integer matrix $M$ with
+$M^t M=N I$, $N\in\Z_{>0}$. Each Kraus matrix is $a_j M$
+with $a_j\in\mathcal O$ by an integer B\'ezout relation among
+the entries. Then
+\[
+                     \frac{1}{N}=\sum_j|\tau a_j|^2
+\]
+is an algebraic integer. This forces $N=1$.
+
+For the quantitative obstruction write the two visible amplitude
+lists for the unit input as $(\tau a_j,\tau b_j)$.
+Let $e$ be the error probability for $\chi$. Then
+\[
+    2e=\sum_j|\tau b_j-i\tau a_j|^2,\qquad
+    2(1-e)=\sum_j|\tau b_j+i\tau a_j|^2 .
+\]
+At least one pair is nonzero. For that pair
+\[
+  1\le N_{K/\Q}(a_j^2+b_j^2)
+     =\big((\sigma a_j)^2+(\sigma b_j)^2\big)
+       |\tau b_j-i\tau a_j|^2|\tau b_j+i\tau a_j|^2 .
+\]
+Indeed the element is integral and nonzero by the real
+embedding. The squared operator norm at that place of a layer
+is at most
+$\kappa=2\sum_{d\in P}(\sigma d)^2+(\sigma u)^2>1$.
+Consequently any depth $l$ obeys
+\begin{equation}\label{eq:phaselower}
+                         4 e(1-e)\kappa^l\ \ge\ 1 .
+\end{equation}
+No number of parallel zero inputs relaxes this bound.
+
+\subsection{An intermediate real gate model}
+
+For the next two steps suppose one has an ideal simultaneous
+Hadamard $H_2=2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1
+\end{smallmatrix}\right)$ on disjoint pairs covering an array.
+We explain below how to implement a whole program of such
+layers to the requested accuracy. Pad dimensions to powers of
+two. An arbitrary sign pattern costs a constant number of
+ideal layers. For one sign use $H_2$ on all pairs, swap in the
+selected pair, and repeat $H_2$. This changes the sign of its
+second coordinate only. One can do this for half the coordinates
+at once using a permutation and cover any pattern in two rounds.
+
+Every real orthogonal matrix in fixed dimension can be approximated
+on the input coordinates with zero work coordinates to operator
+error $\eta$ in $O(1+\log(1/\eta))$ layers. To see this, factor it
+into at most the dimension many reflections by successive
+orthogonal alignment. For a reflecting unit normal $v$, round
+$2^k v$ towards zero. The deficit from squared length $4^k$ is a
+nonnegative integer of order $O(2^k)$. Use four additional
+coordinates for its four-square representation and divide by
+$2^k$. The new unit normal differs from $(v,0)$ by
+$O(2^{-k/2})$. This approximates the reflection on the entire
+enlarged space with the same order of error.
+
+A unit normal with denominator $2^k$ can be taken to a coordinate
+in $O(1+k)$ ideal layers. If $k>0$ the number of odd numerators
+is divisible by four. Group odd entries into fours. In each group
+change signs to make their sum $2$ modulo four. Reflect in
+$(1,1,1,1)/2$, subtracting half their sum from each. Every
+numerator is now even. This reflection, in parallel on any
+chosen groups of four, is a sign flip conjugated by the
+four-coordinate Walsh transform $H_2\otimes H_2$ on all
+groups. Halve the denominator and repeat. For denominator one
+use a signed permutation. Conjugating a sign flip by this
+reduction gives the desired reflection. All approximations are
+of matrices, with the extra coordinates kept in the norm estimate.
+
+\subsection{An internal reference from the unused arms}
+
+The column $D=P\sqcup P\sqcup (u)$ of \cref{thm:onegate}
+is already available, with its zero row. It contains entries
+$a,b$ with nonreal marked ratio. Otherwise all nonzero entries
+would be rational multiples of one by $F\cap\R=\Q$, forcing
+that one's marked square to be rational and then the entry
+itself rational by taking the field norm. This contradicts
+the choice of $P$.
+
+In one application to an input array paired with zeros, reorder
+the outputs to append the normalized marked column $\tau D$ to
+the input by tensor product. This uses a layer of the actual
+integer gate. Regard the new factor as a qubit with a private
+index. Pair $a,b$ together and every remaining entry with a
+zero. Order $a,b$ so the probability of $\chi$ on this qubit is
+\[
+             p=\tfrac12+\Im(\overline{\tau a}\,\tau b)>\tfrac12 .
+\]
+Prepare $n$ such factors in $n$ actual layers, $n$ odd. No
+independent state source is required.
+
+Here is a real circuit using $O(n)$ ideal layers to obtain a
+reference qubit of error at most $\exp(-2n(p-1/2)^2)$.
+Let $Y=\left(\begin{smallmatrix}0&-i\\i&0\end{smallmatrix}\right)$,
+so $\chi$ has eigenvalue $+1$. Compute, into separate zero bits,
+all relative signs $Y_1Y_j$, $2\le j\le n$. Each is a real
+signed permutation involution. A Hadamard on the bit, a
+controlled application of this involution, and a second
+Hadamard write the relative sign exactly on its eigenspaces.
+A controlled signed permutation is available by the preceding
+sign argument. The relative signs commute. If a majority of the
+qubits have sign opposite to the first, apply $\diag(1,-1)$ to
+the first, controlled by the stored bits. This is another real
+sign pattern. Now the first sign is the original majority.
+
+To check the error on superpositions, resolve in the joint
+$Y$ eigenbasis. A relative-sign string together with the final
+first sign determines the original sign string. Thus there is
+no cross term in the error probability. The initial sign
+probabilities are the product of $n$ Bernoulli laws with parameter
+$p$, even with the private labels retained. The claimed bound
+is the elementary Hoeffding bound. Projecting the final state
+onto $\chi$ on the first bit and normalizing for the purpose of
+comparison gives a product $\chi\otimes h_1$ within norm
+$\sqrt{2}\exp(-n(p-1/2)^2)$. No physical projection was used.
+
+Pad a desired complex isometry to a unitary $A+iB$ on a fixed
+larger space, $A,B$ real. Its real orthogonal representative
+\[
+                           \begin{pmatrix}A&B\\-B&A\end{pmatrix}
+\]
+acts on $\chi\otimes v$ as $\chi\otimes(A+iB)v$. Approximate this
+real matrix as above, independently of the private bits, and
+keep those bits. The bounds in these two constructions sum to
+at most $\delta/2$ by choosing $n,k=O(1+\log(1/\delta))$. The
+approximation holds in operator norm on the original input
+space. The reference is generated independently of that input.
+
+\subsection{Coherent retries with all failures accounted for}
+
+It remains to implement a program of $L_0$ ideal Hadamard
+layers with permutations between them. On every pair of a
+layer apply the actual gate. Regroup by the \emph{same}
+branch index for all the pairs. On the whole working vector
+the resulting blocks are
+\[
+         (\sqrt2\,\tau d)\,H_{\rm layer}\quad(d\in P),
+                   \qquad (\tau u)I .
+\]
+Their squared scalar weights sum to one. The final block is a
+retry. In each copy of the array follow the prescribed permutation
+and advance the program on each successful block, and retry
+the same layer on the unchanged block. Treat copies already
+finished as idle. This is fixed routing on a finite tree of
+indices, with no knowledge of actual experimental outcomes.
+After $l$ attempts the squared weight $f$ of all unfinished
+copies is exactly
+\[
+                \Pr\{\operatorname{Bin}(l,1-|\tau u|^2)<L_0\}.
+\]
+This notation abbreviates the sum of their squared scalar
+weights. They are independent of the input. Choose
+$l=O(L_0+\log(1/\delta))$ so that $f\le\delta^2/8$ by a
+binomial tail bound. All completed blocks contain the very same
+ideal transformation times their respective scalars. Compare
+with the ideal map tensored with the \emph{normalized} vector of
+these scalars, padded by zeros in unfinished blocks. The
+operator error is at most
+$\sqrt{f+(1-\sqrt{1-f})^2}\le\sqrt{2f}\le\delta/2$.
+The actual map keeps every unfinished block as well. Unused
+output coordinates can be assigned to fresh private values of
+visible coordinates, preserving all error bounds.
+
+Each of the $n$ preparation layers and $l$ attempts increases
+width by at most a fixed factor, and $O(n)$ additional binary
+work indices suffice for the relative signs. This proves the
+width assertion and \eqref{eq:gateerror}. For a finite instrument
+stack its Kraus matrices with private and outcome indices.
+An isometric approximation as above changes the trace norm on
+any input with reference by at most $2\delta$, by expanding the
+two sides of the density matrix and taking partial traces.
+Copying the outcome to a classical record or composing with
+further channels is contractive. Sum these errors for a fixed
+finite number of rounds. Together with \eqref{eq:phaselower}
+this completes \cref{thm:loggate}.
+
+\paragraph{Concrete checks.}
+For the eight-output gate, \texttt{checks/onegate.py} verifies
+all ordered mixed-embedding identities. Its retry weight is
+approximately $0.130554$. The modulus of the inner product of
+$\tau D$ with its conjugate is about $0.662182$. The check
+also exhibits four independent effects in one array on two
+inputs $x,y$. Split both, keep $ux,uy$, and route different
+arms through the gate on $(ax,ay)$ and $(ax,by)$ with the
+first two entries $a,b$ of $P$. The sum outputs in the first
+branch of each comparison and the two retained arms have full
+Hermitian span. All other outputs still count.
+
+The argument charges an arbitrary permutation as free. It is
+a result about coherent routing of a growing list. A local
+propagation bound, a spatial metric, the work to program the
+permutations and rapid preparation of the growing integers
+are separate issues.
