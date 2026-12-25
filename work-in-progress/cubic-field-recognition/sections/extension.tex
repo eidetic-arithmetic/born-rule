@@ -1,0 +1,192 @@
+\section[Lossless extension]{A second order on amplitudes and an extension theorem}
+\label{sec:extension}
+
+A time-ordered experiment requires a stronger operation than the
+formation of a list of terminal rows. An earlier amplitude is
+already in a specified memory and a later stage must act correctly
+on \emph{all} its possible coherent values. In complex quantum
+mechanics one extends a partial isometry using orthogonal complements.
+Here even the adjoint of an available rectangular matrix can leave
+the field.
+
+Use the notation $A_e,E_A,B_A$ of \cref{sec:synthesis}. Write
+$A\preceq C$ when $A,C$ have the same number of columns and there
+is a lossless matrix $R$ over $K$ with
+\[
+                            RA=\binom C0 .
+\]
+The additional rows are zero on all the stated inputs. The matrix
+$R$ must be defined and lossless on its entire domain.
+
+\begin{theorem}[Partial extension with unused outputs]\label{thm:partial}
+One has
+\[
+               A\preceq C
+   \quad\Longleftrightarrow\quad
+               E_A=E_C,\qquad \sigma(B_C-B_A)\succeq0 .
+\]
+For a splitter of coefficient span two these two tests alone
+therefore decide the forward reachability problem of
+\cref{thm:reach}. For either splitter type, equality of $E$ alone
+is equivalent to the existence of a common future by forward
+refinement, with arbitrary finite lists of alternatives allowed.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from \cref{lem:active} by congruence with $A_\sigma$.
+We prove sufficiency in three steps.
+
+\paragraph{Strict inequality.}
+First suppose $\sigma(B_C-B_A)>0$. The matrices have full column
+rank, since equality of $E$ gives a common $K$-kernel on which the
+difference vanishes. In this proof use
+\[
+          X=A_\tau,\quad X_0=A_\sigma,\quad
+          Y=C_\tau,\quad Y_0=C_\sigma,\quad E=X^*X=Y^*Y .
+\]
+All mixed products agree by Galois transport. In particular
+$X^*X_0=Y^*Y_0$. Write $\Pi_X=XE^{-1}X^*$ and
+$L_X=(I-\Pi_X)X_0$, and similarly for $Y$. Then
+\begin{equation}\label{eq:gap}
+ L_Y^* L_Y-L_X^* L_X=Y_0^t Y_0-X_0^t X_0>0 .
+\end{equation}
+Consider the following \emph{linear} constraints on a complex
+matrix $U$:
+\begin{equation}\label{eq:linearU}
+            UX=Y,\qquad Y^*U=X^*,\qquad Y_0^tU=X_0^t .
+\end{equation}
+A solution of norm strictly below one on $(\im X)^\perp$ is
+\[
+       U_c=YE^{-1}X^*+L_Y(L_Y^*L_Y)^{-1}L_X^* .
+\]
+Indeed the second summand acts between the two orthogonal
+complements and has norm below one by \eqref{eq:gap}. The first
+summand matches the projected parts of $X_0,Y_0$ under its adjoint,
+while the adjoint of the second takes $L_Y$ to $L_X$. This proves
+all three equations.
+
+There is a solution $U$ over $F=\tau K$ with the same strict bound.
+The first equation is over $F$. The other two, over $L$, are
+interchanged by the automorphism fixing $F$ and exchanging the
+real and the remaining slot. Taking their sum and the difference
+divided by an anti-invariant scalar gives an equivalent system over
+$F$. Linear elimination gives an affine parametrization over $F$,
+dense in the complex solution space. Now $I-U^*U$ is positive
+semidefinite with kernel exactly $\im X$. Its entries are in $L$
+and its row space is defined over $F$ since it annihilates exactly
+that $F$-defined subspace. By \HC{154}{exact Gram descent} there
+are extra $F$-rows $V$ with $V^*V=I-U^*U$. They obey $VX=0$.
+Lift the stacked rows through $\tau$ to get the required $R$.
+The strict norm margin is the reason that approximation within
+a linear system produces an \emph{exact} isometry.
+
+\paragraph{Singular directions.}
+Put $\Delta=B_C-B_A$. For each $v\in\ker_K\Delta$ and all
+embeddings $e,f$,
+\[
+                (A_e v_e)^t A_f=(C_e v_e)^t C_f .
+\]
+For $e\ne f$ this uses the common mixed products and for $e=f$
+it uses $\Delta v=0$. Expand in a rational basis of $K$. By
+inverting the embedding matrix in the two indices independently
+we get equality of every dot product of a rational coefficient
+column of $Av$ with one of the input columns of $A$ expanded in
+rational coefficients, and the corresponding products for $C$.
+This applies also with any $K$-linear combination of the input
+columns. In particular all coefficient columns of $Av$ as $v$
+varies have exactly the same rational Gram data as those of $Cv$.
+
+After zero padding, a rational orthogonal transformation aligns
+these columns, by the reflection argument in \cref{sec:synthesis}.
+Use a finite $K$-basis of the kernel and its rational multiples
+by a field basis if needed. Let $P$ be the rational orthogonal
+projector onto their common rational span. All the dot products
+just proved give $PA=PC$. Put $A'=(I-P)A$, $C'=(I-P)C$.
+The new mixed products still agree and the difference of the two
+$B$'s is still $\Delta$. Their common kernel is exactly
+$\ker_K\Delta$: inclusion in one direction follows from the
+alignment, and any common zero is killed by the difference of
+Grams. Restrict the column domain to a $K$-complement of this
+kernel. There the real inequality is strict. The preceding step
+gives a lossless $R'$ mapping $A'$ to $C'$ with zero padding,
+also on the original columns by linearity. Enlarge $P$ by zeros
+in the output and let $J$ be the standard padding inclusion.
+Use the map
+\[
+                          JP+R'(I-P).
+\]
+For this to be isometric the two ranges must be orthogonal. One
+may enforce this by applying the strict step with the additional
+constraints $U P=0$ and $P U=0$ on its \emph{first} rows.
+The displayed solution $U_c$ obeys them since all four matrices
+lie in the complement of $P$. The equations are rational in $U$.
+The added Gram rows go to new coordinates orthogonal to $JP$.
+Thus the cross term vanishes, and the two summands give the
+two required orthogonal parts of the input norm. Undo the alignment
+and restrict any padded input by its coordinate inclusion. The
+zero-dimensional strict step can just route the unused complement
+to fresh rows.
+
+\paragraph{Circuits and a common future.}
+For a splitter of span two, \cref{thm:exact} compiles $R$ from a
+fresh input, so it works on $A$. Conversely any such forward
+circuit defines a lossless map on the reachable inputs. If a
+deletion only vanishes on these inputs, route the deleted row
+instead to a new unused output. This gives the required padded
+extension.
+
+For a common future of any finite family with identical $E$,
+all the $K$-row spaces coincide, since their marked kernels do.
+Split all rows of each bank twice. The rational supports now
+coincide with this entire $K$-row space: two entries of
+nonrational ratio give the three products spanning $K$.
+One further full round multiplies the real $B$ by
+$\kappa=\sum(\sigma s_j)^2>1$ and retains full support. Repeat
+on a chosen target until its real $B$ dominates all the others.
+This works because the real Grams are positive on the same
+support. Apply \cref{lem:interior} separately to reach that
+identical target. The zero family is trivial. The converse
+follows from invariance of $E$.
+\end{proof}
+
+The common future can depend on the whole finite menu. There is
+no universal endpoint even for the single-input banks obtained
+by iterating full rounds on a unit column, since their real
+$B$'s tend to infinity. Also, pure marked Gram equality alone
+does not suffice for a prescribed one-way transformation. A
+splitter cannot be sent back to the one-port identity.
+
+\subsection{What an unresolved history identifies}
+
+Suppose an output label indicates the unobserved route, and the
+remaining indices stand for visible input and output ports,
+possibly at several times. Regard the route as the row index of
+a bank $A$ and flatten all the remaining indices as columns.
+Allowed changes on the route are rational orthogonal mixing,
+zero padding, and the fixed forward split, \emph{the same}
+for all values of the visible indices.
+
+\begin{corollary}[Equality by actual common refinement]
+\label{cor:equivalence}
+The induced equivalence relation on such arrays is equality of
+$E_A$. For every finite family in one class the route lists can
+be made literally equal by these changes. For several reported
+outcomes the criterion is equality of a Gram for each outcome
+if changes can be made separately in the corresponding private
+routes.
+\end{corollary}
+\begin{proof}
+Apply the common-future part of \cref{thm:partial} to the
+flattened lists, separately in each reported block.
+\end{proof}
+
+For one visible input and one output index this Gram is the
+matrix of products of operation entries, equivalently a Choi
+matrix up to the fixed convention on conjugation. With only
+input ports it is the effect. Thus an assignment on raw arrays
+unchanged by these concrete private operations must identify equal
+effects or equal Choi matrices in the corresponding experiment.
+The condition on what remains private matters. If a route can be
+recombined with a visible coherent reference, or the clock exposes
+the change as in \cref{prop:281}, the assumed invariance need
+not hold.
