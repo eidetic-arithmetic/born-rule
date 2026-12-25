@@ -1,0 +1,166 @@
+\section[One fixed integer gate forces Born]{One fixed two-input integer gate forces the probability law}
+\label{sec:onegate}
+
+A fixed finite scalar menu fails by the prime test. One operation
+on two labels is enough to remove that freedom, even without
+denominators. For the benchmark order this section can be read
+independently of the integer representation theorem.
+
+Let $P$ be a nonempty finite list in $\mathcal O$, $u$ one
+of its entries, and require
+\begin{equation}\label{eq:repeated}
+                 2\sum_{d\in P}|\tau d|^2+|\tau u|^2=1
+\end{equation}
+with at least one nonrational entry. Use exactly one gate, on
+any two chosen labels:
+\begin{equation}\label{eq:pairgate}
+ R(x,y)=\big((d(x+y),\,d(x-y))_{d\in P},\ ux,\ uy\big).
+\end{equation}
+This is a lossless rectangular integer wire by the parallelogram
+identity and \eqref{eq:cross}. For $\theta^3=2$ take
+\[
+ P=(1+\theta+\theta^2,\ 30+24\theta+19\theta^2,\
+                       13+10\theta+8\theta^2),
+ \qquad u=13+10\theta+8\theta^2 .
+\]
+The gate has eight outputs. The three squares displayed in
+the proof of \cref{thm:scalar18} verify \eqref{eq:repeated}
+by direct substitution. For any mixed cubic order that proof
+gives such a gate with at most sixteen outputs. Indeed take
+the contracting unit there as $u$, occurring once in $P$,
+and include the list representing $(1-3|\tau u|^2)/2$.
+
+\begin{theorem}[One gate]\label{thm:onegate}
+Assign normalized probabilities to the entries of every nonzero
+finite list in $\mathcal O$. Require permutation equivariance,
+unchanged old probabilities under zero padding, and preservation
+of the two labels' total and all outside probabilities under
+\eqref{eq:pairgate}. Then the unique rule is Born. The same
+holds for lists over $K$ with this same integral gate.
+
+More generally start with the list of coordinate rows of $I_m$
+and use only the reachable measurement arrays. An assignment
+on those arrays satisfying the same rules is given by one
+unique density matrix on $\C^m$ in the trace formula of
+\cref{thm:zborn}. In particular this restricted experiment is
+tomographically complete.
+\end{theorem}
+
+The domain of probabilities here is the actual list of outputs,
+including multiplicities. No apparatus record distinguishing two
+ways of producing the same list is added. No joint distribution
+over alternative gates or independence of repeated uses is
+postulated.
+
+\begin{proof}
+Work from a fixed nonzero root list $A$ in either experiment.
+Its entries may be scalars or rows. Call a value reachable if
+it occurs in any array descended from $A$. All zero entries
+have weight zero by padding and permutation. With a zero second
+input the operation is the scalar column
+\[
+                            D=P\sqcup P\sqcup (u)
+\]
+with one additional zero. In particular \emph{each} factor
+in $D$ has a duplicate.
+
+\paragraph{A weight on reachable values.}
+For this root the probability of an occurrence of a reachable
+value $x$ depends only on $x$. Indeed consider circuits $C,C'$
+beginning at $A$ and containing that output. Apply $D$ to all
+the original labels to obtain separate copies $dA$ indexed
+by occurrences $d\in D$. Fix an arm and a duplicate. Run $C$
+on one copy and $C'$ on the other. The two specified outputs
+are both $dx$, so their probabilities coincide. They cannot
+be changed by altering the circuit used on other arms, since
+every such operation preserves outside probabilities. Exchanging
+the two identical starting arms shows that on the same arm
+the two choices of circuit give the same probability for the
+specified output. Apply this for every arm and sum. Running
+$C$ on every arm is identical up to order and zero padding
+to first running $C$ and then applying $D$ to every output,
+by linearity. The sum in this experiment is the original
+probability under $C$. The same holds for $C'$. Write the
+resulting function as $w(x)$.
+
+\paragraph{Extend from reachable values to their additive group.}
+Let $M$ be that group, which is stable under multiplication
+by every $d$ in $D$. For a word $t$ of length $n$ on the
+positions in $D$, also write $t$ for the product of its entries.
+For any $z\in M$, all values $tz$ are reachable for all large
+$n$. Prove this by induction on expressions in reachable
+values using addition and subtraction. The base case follows
+by scalar splitting. For $z=x\pm y$ reserve the last two
+positions of $t$. Use the penultimate factor to obtain duplicate
+scaled root lists. Run the two circuits for the shorter word
+times $x$ and $y$ on them. The gate with the last factor in
+$P$ produces the desired output. This works also when that last
+position was the extra $u$. Likewise, by reserving one more
+factor, $tx,ty$ can be made simultaneously available for every
+sufficiently long word.
+
+For each $z\in M$ define
+\[
+                   F_1(z)=\sum_{t\in D^n}w(tz)
+                   \qquad (n\text{ sufficiently large}).
+\]
+This is independent of $n$ by scalar splitting of each reachable
+value separately, and equals $w$ on reachable values. It is
+nonnegative and satisfies
+\[
+            F_1(z)=\sum_{d\in D}F_1(dz)
+                 =2G(z)+F_1(uz),\qquad
+            G(z)=\sum_{d\in P}F_1(dz).
+\]
+These are finite identities for any fixed inputs. In particular
+the new function need not be bounded by one on its larger domain.
+
+\paragraph{Force the parallelogram.}
+Apply the two-input rule to $tx,ty$ for each sufficiently long
+word and sum. It gives
+\[
+ F_1(x)+F_1(y)=G(x+y)+G(x-y)+F_1(ux)+F_1(uy).
+\]
+Thus $G$ satisfies the parallelogram identity. Since $u$ is in
+$P$, $0\le F_1(uz)\le G(z)\le F_1(z)/2$. Therefore
+\[
+                         F_1(z)=2\sum_{j\ge0} G(u^j z).
+\]
+It too satisfies the parallelogram identity by pointwise
+convergence. This is the reason for putting the extra unpaired
+factor among the paired ones. It removes a possible residual
+weight invisible to the comparison of sums and differences.
+
+Polarization now gives a positive quadratic form on the rational
+span of $M$. In detail, $F_1(0)=0$ and $F_1$ is even. For
+$B(x,y)=(F_1(x+y)-F_1(x-y))/4$, the parallelogram identity
+gives $B(x+z,y)+B(x-z,y)=2B(x,y)$. Exchange $x,z$ and use
+oddness in the first variable to obtain additivity. Symmetry
+and $B(x,x)=F_1(x)$ give the assertion by division on the
+rational span.
+
+\paragraph{Which quadratic form?}
+The span is stable under a nonrational cubic multiplier and
+contains the original entries. Thus it is $K$ for a nonzero
+scalar list and $K^m$ for the coordinate root. Extend the form
+to real Minkowski coordinates by its finite matrix. It stays
+positive semidefinite by density. On the real embedding part
+the scalar identity for $D$ multiplies its restriction by
+$\sum_{d\in D}(\sigma d)^2>1$, by \eqref{eq:cost}. Thus that
+part vanishes, as do all its cross terms by positivity. On the
+marked part, the real part of a complex symmetric square must
+vanish since $\sum_{d\in D}(\tau d)^2\ne1$ by
+\eqref{eq:repeated} and a nonreal entry. The Hermitian part alone
+survives. For scalars, normalization at $A$ determines its
+coefficient uniquely. For rows, evaluation at $I_m$ fixes the
+trace to one. The polarization and extension just constructed
+also prove uniqueness from the reachable data. Conversely the
+displayed gate is an isometry, so all these assignments work.
+\end{proof}
+
+Thus two is the least input count of a fixed finite collection
+of linear integer lossless substitutions sufficient for the
+scalar rule on all lists. The lower bound is the prime example
+of \cref{thm:scalar18}. The theorem makes no assertion of
+minimal output count, exact synthesis of all other integer
+wires, or an unbiased detector under repeated physical timing.
