@@ -7305,4 +7305,319 @@ one-leg Ward identity do not furnish this inequality. Neither
 determines the two physical insertions of I.(126). In particular
 Section~\ref{endpointmodel} tested a linear constraint algebra,
 not the full interacting eleven-dimensional symmetry.
+
+\section{The cost of inhomogeneous stress}
+
+On a connected compact smooth seven-manifold $Y$ include the
+renormalized quantum expectation and resolved core stress in
+bounded piecewise smooth real $V=4(F-S)$ at a candidate solution.
+Allow disjoint smooth closed two-sided interfaces and smooth outer
+boundary faces $D$, with common traces and smooth real $b_D$. Set
+\[
+ \mu(h)=\int_Y Vh+\sum_D\int_D b_D h,\qquad
+ Q[w]=\int_Y|\nabla w|^2+\mu(w^2),\quad w\in H^1(Y).
+\]
+Count a stress sheet once as $b_D=-4S_D$. Assume
+$\sum_j\partial_{\nu_j}u+b_Du=0$ with incident outward normals
+(one on an outer face). An excision alone supplies no such law.
+
+\begin{theorem}[Exact stress budget]
+Let $u$ be continuous positive and smooth up to each face on
+each piece with $Q(u,h)=-12k\int_Y\sqrt u\,h$ for every form
+test, using polarization. On the volume mean-zero space $E$
+the necessary and sufficient conditions for $k\le0$ are
+\[
+ Q|_E\text{ coercive},\qquad m=\mu(1)\ge Q[p],
+ \qquad p\in E,\quad Q(p,z)=\mu(z)\quad(z\in E).
+\]
+If $m=0$ and $\mu\ne0$, any such solution has $k>0$.
+\end{theorem}
+\begin{proof}
+Test with $w^2/u$ for smooth $w$ and extend by density to get
+\[
+ Q[w]=\int_Y u^2|\nabla(w/u)|^2-12k\int_Y u^{-1/2}w^2 .
+\]
+Thus $Q\ge0$ exactly for $k\le0$ by testing $u$. For $z\in E$,
+$z/u$ has zero $u$-weighted mean, so weighted Poincar\'e and
+bounded multiplication by $u$ on $H^1$ give coercivity of
+the first term there. Under coercivity Riesz representation
+gives $p$ and
+\[
+ Q[c+z]=Q[z+cp]+c^2(m-Q[p]).
+\]
+Minimize at $z=-cp$. If $m=0$ and $Q\ge0$, polarization against
+the null constant forces $\mu(h)=0$ for every smooth $h$.
+\end{proof}
+
+On $E$ take Sobolev and trace constants for
+$\|z\|_{14/5,Y}\le C_Y\|\nabla z\|_2$ and
+$\|z\|_{12/5,D}\le C_D\|\nabla z\|_2$. Solve
+$\int\nabla r\cdot\nabla z=\mu(z)$ on $E$ for $r\in E$.
+Writing $a_-=\max(-a,0)$ gives the independent sufficient test
+\[
+ \theta=C_Y^2\|V_-\|_{7/2}+\sum_D C_D^2\|(b_D)_-\|_{6,D}<1,
+ \qquad (1-\theta)m\ge\int|\nabla r|^2
+ \quad\Longrightarrow\quad k\le0 .
+\]
+Indeed H\"older gives $Q[z]\ge(1-\theta)\|\nabla z\|_2^2$
+on $E$, so $Q[p]=\sup_{0\ne z\in E}\mu(z)^2/Q[z]$
+has the required upper bound by Cauchy--Schwarz.
+
+\subsection{Core elimination}
+For disjoint smooth interior cores without internal sheets,
+positive Dirichlet bottoms for $-\Delta+V$ are necessary when
+$k\le0$. Otherwise a nonpositive ground mode extended by zero
+violates the warp identity or is proportional to $u$ everywhere,
+impossible on the open exterior. Given positive bottoms,
+$Q\ge0$ exactly when every exterior test with traces $h_i$ obeys
+\[
+ Q_{\rm ext}[w]+\sum_i\langle h_i,\Lambda_i h_i\rangle\ge0 ,
+\]
+where the exterior includes all face terms and $\Lambda_i$ sends
+the trace to the outward derivative of the homogeneous core
+solution. Indeed strict positivity and bounded potential give
+coercivity on the zero-trace space. Extend each trace and solve
+away its residual there. The homogeneous extension is orthogonal
+in the core form to every zero-trace remainder. Green's formula
+gives the displayed pairing as its minimum energy.
+
+\subsection{Limits of stress conservation}
+Take an unwarped product of de Sitter space and round
+$S^4_R\times S^3_r$, magnetic $B=d\,{\rm vol}_{S^4_R}$,
+$f=0$ and $\kappa_{11}^2 T_{MN}=-\Lambda g_{MN}$.
+Fix $d=P/{\rm Vol}(S^4_R)$ at nonzero period $P$.
+The form is parallel with $B\wedge B=0$ and stress is conserved.
+Trace reversal gives $2\Lambda/9$ in every direction.
+Contracting the volume form gives magnetic Ricci contribution
+$-d^2/6$ off the four-sphere and $d^2/3$ along it. Thus all
+Einstein components and the classical flux equation hold for
+\[
+ 3k=3/R^2-d^2/2,\qquad 2/r^2=3k,\qquad
+ 2\Lambda/9=3k+d^2/6 .
+\]
+At large $R$ this gives $k>0$ and lowest eigenvalue $-12k$.
+This excludes a proof from these equations with arbitrary
+conserved stress. The free cosmological stress has no demonstrated
+M-theory origin. The driven-history estimate of I, Section~84,
+bounds a mass deficit under preparation and stopped-source
+hypotheses. It supplies neither the one-point functional $\mu$
+nor the scalar core map. Their microscopic bounds and the
+limiting form domain for singular cores remain open.
+
+\section{Magnetic matching and the scalar core threshold}
+
+Use the magnetic geometry of I on a flat five-base with two
+unit reference circle forms $e^i$,
+\[
+ g_7=K^{2/3}g_5+K^{-1/3}\sum_i(e^i)^2,\qquad
+ B=-*_5 dK+\sum_i e^i\wedge X_i,\qquad f=0 .
+\]
+Take $K>0$ smooth and basic. Write $F_i=de^i$,
+$P_i=X_i+*_5 F_i$ and
+$j=-\Delta_5 K+\sum_i\langle *_5 F_i,X_i\rangle_5$,
+the horizontal coefficient of $dB$. Define the residual by
+\[
+ S=-\tfrac16 K^{-5/3}j+S_{\rm rem}.
+\]
+Indeed a pure wrapped five-brane of proper signed tension density
+$\sigma$ contributes $-\kappa_{11}^2\sigma/3$ by Section 39.
+The transverse volume is $K^{5/3}$ times reference volume,
+so matched normalization $2\kappa_{11}^2\sigma K^{5/3}=j$
+gives the first term. All violations and quantum corrections
+remain in the residual.
+
+\begin{theorem}[Magnetic factorization]
+Put $v=K^{-2/3}$. For the form of Section 40 and all real tests,
+including those with fibre dependence,
+\[
+ Q[w]=\int_Y v^2|\nabla(w/v)|^2+\int_Y Rw^2+
+ \sum_D\int_D\left(b_D+\sum_j\partial_{\nu_j}\log v\right)w^2 ,
+ \]\[
+ R=\tfrac23 K^{-5/3}\sum_i\langle X_i,P_i\rangle_5-4S_{\rm rem}.
+\]
+Thus on regular compact solutions nonnegative $R$ and nonnegative
+displayed face coefficients imply the inequalities of Theorem 40.1.
+At $P_i=0$ with exact matching, no other stress and no faces,
+the bottom is exactly zero even for sign-changing $j$.
+\end{theorem}
+\begin{proof}
+The volume multiplier is $K^{4/3}$. Thus on basic functions
+$\Delta_7=K^{-4/3}{\rm div}_5(K^{2/3}\nabla_5)$ and
+\[
+ \frac{\Delta_7 v}{v}
+ =\tfrac23 K^{-8/3}|dK|_5^2-\tfrac23 K^{-5/3}\Delta_5 K,\qquad
+ |B|_7^2=K^{-8/3}|dK|_5^2+K^{-5/3}\sum_i|X_i|_5^2 .
+\]
+Subtract the first expression from $4(F-S)$ and use the
+horizontal Bianchi identity. Integrate by parts on each piece.
+Use $w=v$ for saturation.
+\end{proof}
+
+The mixed product here can be negative, for instance at
+$X_i=-*_5F_i/2$ with nonzero curvature. The square in I,
+Theorem 43.1, uses an additional geometric trace. Replacing
+this product by that square without the other terms is invalid.
+
+\subsection{A sharp cut test on the negative harmonic end}
+
+Take the classical continuation of I, Section 86,
+$K=1-a^3/\rho^3$ on $a<t\le\rho\le L$, with trivial torus
+and $X_i=0=S_{\rm rem}$. Impose the matched outer coefficient
+$-\partial_\nu\log v$ at $L$. At $t$ let $B_t[h]$ be the
+whole core and sheet quadratic form on the trace $h$,
+assuming positive core Dirichlet bottom as in Section 40.
+Since $\nu=-K^{-1/3}\partial_\rho$ at $t$, set
+\[
+ c_t=\partial_\nu\log v=\frac{2a^3}{t^4 K(t)^{4/3}} .
+\]
+The exact lower threshold for a constant Robin law
+$B_t[h]=b\int h^2$ is $b\ge-c_t$. Sufficiency follows by
+factorization and necessity by testing $v$. More generally
+any smoothly filled matched region with $R=0$ gives
+\[
+ B_t[h]+c_t\int h^2
+ =\inf_{w|_t=h}\int_{\rm core}v^2|\nabla(w/v)|^2\ge0
+\]
+when the normal logarithmic derivatives cancel across the cut
+including any sheet coefficient. This follows by applying the
+same identity inside and minimizing. Equality holds on the trace
+of $v$. This proves the response bound for all angular modes of
+such fillings without assuming spherical symmetry inside.
+
+There is a domain obstruction to simply removing the cut.
+Per unit reference torus volume and unit solid angle,
+$dA_t=t^4K(t)$, so the cancelling boundary magnitude on $v$ is
+\[
+ c_t v(t)^2 t^4K(t)=2a^3 K(t)^{-5/3}.
+\]
+Meanwhile $v^2d{\rm vol}_7=\rho^4d\rho$ in these units,
+but the radial gradient energy density is
+$\tfrac49\rho^4(K')^2 K^{-8/3}$, nonintegrable at $a$.
+Thus the saturating mode lies in bulk $L^2$ and outside the
+ordinary finite gradient energy space. Its cutoff cancellation
+cannot establish a physical limiting domain. The scalar calculation
+is independent of the fermionic domain obstruction in I.
+A microscopic replacement must determine the actual core form
+and the renormalized stress together. Neither the magnetic period
+nor the classical continuation establishes these data.
+
+\section{Quantum stress and the limiting scalar domain}
+
+\subsection{Which variation enters the potential?}
+Use a renormalized functional $\Gamma_q$ for the extra quantum
+sector with physical first variation
+$\delta\Gamma_q=\frac12\int\sqrt{|g|}\,T_q^{MN}\delta g_{MN}$
+(at the physical limit on a closed time contour if required).
+Hold the state prescription and form fields fixed. Per unit
+unwarped external volume, vary the external metric by $10h g_{\mu\nu}$
+and internal metric by $-8h g_{ab}$, with compact internal support
+away from cuts. Then
+\[
+ D_h\Gamma_q=\int_Y u h(5T_q^\mu{}_\mu-4T_q^a{}_a),\qquad
+ -4\int_Y S_q w^2=-\frac{\kappa_{11}^2}{9}D_{w^2/u}\Gamma_q .
+\]
+Here the integrals use internal proper volume and $u=e^{4A}$.
+The first equality contracts the two metric blocks independently.
+The second uses the eleven-dimensional trace reversal. At a cut
+one must separate any surface variation before using this bulk
+formula. For example a term $-\lambda\int\sqrt{|g|}$ shifts
+$S_q$ by $2\kappa_{11}^2\lambda/9$ since $20-28=-8$.
+This illustrates sensitivity to local terms without asserting
+freedom to add such a term in M-theory.
+
+\subsection{A collapsing stress layer}
+Keep the geometry and outer matching of Section 41, now allowing
+radial extra stress $S_{q,t}$ and a constant inner Robin coefficient
+$b_t$. Write $w=v y$. Per unit angular and torus measure set
+\[
+ p=\rho^4 K^{-2/3},\quad
+ d\eta_t=-4\rho^4 S_{q,t}\,d\rho,\qquad
+ \beta_t=t^4K(t)^{-1/3}(b_t+c_t).
+\]
+The transformed radial form on $[t,L]$ is exactly
+\[
+ \int_t^L p|y'|^2+\int_{[t,L]}y^2\,d\eta_t+\beta_t y(t)^2,
+ \qquad \|w\|^2=\int_t^L \rho^4 y^2\,d\rho .
+\]
+Indeed $v^2$ cancels the volume multiplier and the inverse
+radial metric supplies $K^{-2/3}$. The boundary term follows
+from the area in Section 41.
+
+\begin{theorem}[Joint limit of stress and core response]
+Suppose $\beta_t\to\beta$ finite and the measures extended by
+zero converge weakly on $[a,L]$ with bounded total variation to
+$U\,d\rho+m\delta_a$, with $U$ continuous. The lowest Rayleigh
+quotients converge to the bottom of the closed form
+\[
+ q[y]=\int_a^L(p|y'|^2+Uy^2)\,d\rho+\gamma y(a)^2,\qquad
+ \gamma=\beta+m
+\]
+on absolutely continuous functions of finite weighted derivative
+energy. The operator in $L^2(\rho^4d\rho)$ acts by
+$\rho^{-4}(-(py')'+Uy)$ with
+\[
+ (py')(a)=\gamma y(a),\qquad (py')(L)=0 .
+\]
+Its domain consists of form functions with $py'$ absolutely
+continuous, the displayed action square integrable and these
+endpoint laws. For radially symmetric coefficients as here the
+radial bottom is the full scalar bottom.
+\end{theorem}
+\begin{proof}
+Extend $y$ constantly from $t$ to $a$. Since $p$ is bounded
+below by a positive constant, bounded derivative energy and
+bounded cut norm control the ordinary $H^1$ norm uniformly for
+$t$ near $a$. In particular the functions are precompact in
+$C^0$. More precisely averaging over an adjacent interval of
+length $\delta$ inside the cut domain gives
+\[
+ \|y\|_\infty^2\le C\delta^{-1}\|w\|^2+
+ C\delta\int_t^L p|y'|^2 .
+\]
+Thus the signed terms have arbitrarily small relative form
+bound uniformly. The weighted derivative space is complete
+in its graph norm by ordinary $H^1$ convergence and identification
+of the weighted derivative on compact interior intervals.
+This proves closedness and a uniform lower bound.
+
+For normalized near minimizers the constant trial gives an upper
+bound, hence bounded derivative energy. Pass to a uniformly
+convergent subsequence. The omitted norm tends to zero, all measure
+terms converge by bounded variation, and the derivative term is
+lower semicontinuous first away from $a$, then on the whole interval.
+Restriction of any fixed form function gives the reverse bound.
+Interior testing gives the distributional action, hence an
+integrable derivative of $py'$. Integration by parts with
+independent traces gives exactly the two endpoint laws and the
+converse. Finally apply the radial bound on each angular and torus
+ray and add the nonnegative tangential energy. Radial trials attain
+the same infimum.
+\end{proof}
+
+\subsection{The critical finite part}
+Assume the limiting form restricted to $y(a)=0$ has strictly
+positive bottom. Minimize the bulk form with $z(a)=1$ to get
+$-(pz')'+Uz=0$ and $(pz')(L)=0$. Existence and uniqueness
+follow by coercivity on the zero-trace subspace, using bounded
+$U$ and the positive bottom. Write $y=y(a)z+h$. The cross term
+vanishes and integration by parts gives
+\[
+ q[y]=q[h]+\big(\beta+m-(pz')(a)\big)y(a)^2,\qquad
+ (pz')(a)=-\int_a^L Uz\,d\rho .
+\]
+Thus the exact threshold is $\beta+m\ge(pz')(a)$.
+For $U=0$ it reduces to $\beta+m\ge0$. In particular the same
+leading cancellation $b_t\sim-c_t$ realizes either sign by taking
+$b_t=-c_t+\beta K(t)^{1/3}/t^4$ with zero stress. Even keeping
+$b_t=-c_t$, a layer with $\eta_t$ of constant density $m/(t-a)$
+on $[t,2t-a]$ gives either sign while disappearing on every
+compact interior interval. These are scalar examples, with no
+claim that either prescription is realized microscopically.
+
+The finite-energy condition here applies after the cancellation
+of Section 41. It permits $y(a)\ne0$ and hence the singular
+original mode. This derives the domain for the indicated regulator
+limits only. Determining the physical variation of $\Gamma_q$,
+the subleading core coefficient and whether this radial model
+survives the resolution remains necessary.
 \end{document}
