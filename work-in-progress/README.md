@@ -20,6 +20,7 @@ Jason Gray.
 | [bfss-scattering](bfss-scattering/) | **Research drafts:** fixed finite-size relative matrix scattering, threshold transforms, two-particle amplitudes and the continuum coefficient; size-three production and the separately normalized gravity tree. |
 | [record-precision](record-precision/) | **Research draft:** two-date timing detection, exact adaptive scalar-query count, calibration bounds and fixed-duration recovery precision in the limiting weak-record model. |
 | [warped-cylinders](warped-cylinders/) | **Research drafts:** Exact local-to-global isoperimetric criteria for all radial graphs and weakly spacelike graphs; centered balls on increasing models, restrictions for general sets, sharp de Sitter strip-width and uniform-distance stability including the second logarithm. Standalone geometry, not a physical existence theorem. |
+| [cubic-field-recognition](cubic-field-recognition/) | **Research drafts (original December 15 and 17, public December 25):** arithmetic recognition of mixed cubic fields from specified minimum/gate hypotheses, fixed two-input Born rule over arbitrary mixed cubic orders, relative cubic norm and recalibration, and minimum-output gate companion. |
 
 See also the [critical Ising correlation amplitude sequel](https://github.com/eidetic-arithmetic/infinite-randomness-quantum-ising-criticality/tree/main/research-drafts/critical-correlation-amplitudes) in the dedicated Ising repository.
 
