@@ -1,0 +1,702 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=1in,top=.9in,bottom=.95in]{geometry}
+\usepackage{booktabs,array,xcolor,hyperref}
+\definecolor{ink}{RGB}{24,54,74}
+\definecolor{sea}{RGB}{0,104,100}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ink,
+  citecolor=sea,
+  urlcolor=sea,
+  pdftitle={The Minimum Output Count of a Fixed Integer Gate Forcing the Born Rule},
+  pdfauthor={Jason Gray}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\pfrak}{\mathfrak{p}}
+\newcommand{\qfrak}{\mathfrak{q}}
+\newcommand{\Pfrak}{\mathfrak{P}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Mat}{\operatorname{Mat}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries The Minimum Output Count of a Fixed Integer Gate\\[3pt] Forcing the Born Rule}\\[6pt]
+{\large Residue Obstructions, Sharp Constructions over Mixed Cubic Orders,\\[2pt] and Lean~4 Verification}\\[10pt]
+Jason Gray\\[4pt]
+December 17, 2026
+\end{center}
+
+\begin{abstract}
+A single fixed linear lossless gate $R \in \Mat_{k \times m}(\Ocal)$ over a mixed cubic order $\Ocal$ can force the Born probability rule on all finite nonzero amplitude lists---and uniquely determine density matrices on all reachable measurement arrays---without denominators, continuity, Gleason/Busch additivity, or rational orthogonal mixing. Prior work (\texttt{sections/onegate.tex}) realized this with an $8$-output paired gate over the benchmark order $\Z[\sqrt[3]{2}]$ and at most $16$ outputs over an arbitrary mixed cubic order, leaving the minimum output count open, while the standalone Lean~4 development (\texttt{BornRuleFromArithmetic.lean}) used a $2$-output binary splitter $(U,V)$ together with full rational orthogonal block mixing.
+
+We determine the exact minimum output count both globally across mixed cubic orders and specifically over $\Z[\sqrt[3]{2}]$, and generalize the modulo-$3$ obstruction well beyond the paired construction:
+\begin{enumerate}
+  \item \textbf{Universal norm obstruction for paired gates (Section~\ref{sec:norm-obstruction}).} Because $N_{K/\Q}(\nu(x)) = N_{K/\Q}(x)^2$ is a square in $\Z$ for every cubic field $K$, the equation $m\,\nu(d) + p\,\alpha = 1$ has no solution in any cubic order whenever $p$ is an odd prime with Legendre symbol $\bigl(\tfrac{m}{p}\bigr) = -1$ (or $p=4$, $m \equiv 3 \pmod 4$). In particular, the $6$-output paired equation $2\nu(d) + 3\nu(u) = 1$ is universally impossible over \emph{every} mixed cubic order, proving that $8$ outputs is the sharp universal minimum within the \texttt{onegate.tex} paired family.
+  \item \textbf{General residue-permutation obstruction and the exact discriminant floor at $k = 3$ (Section~\ref{sec:residue-obstruction}).} Any $k \times m$ gate $R$ reducing modulo a prime $\pfrak$ of $\Ocal_K$ to a generalized sub-permutation matrix preserves the non-Born minimum-$\pfrak$-valuation probability law $P_\pfrak$ on all nonzero lists over $K$ and all reachable row arrays. Whenever $\gcd(\disc(\Ocal), 6) > 1$, every lossless $R \in \Mat_{3 \times 2}(\Ocal)$ reduces modulo a prime above $2$ or $3$ to a signed sub-permutation matrix over $\F_2$ or $\F_3$, forcing $k_{\min}(\Ocal) \ge 4$. Both primes $2$ and $3$ are sharp: no analogous local obstruction exists for $p \ge 5$, for $k \ge 4$, or for unramified primes with $\gcd(\disc(\Ocal), 6) = 1$.
+  \item \textbf{Sharp benchmark minimum $k_{\min}(\Z[\sqrt[3]{2}]) = 4$ (Section~\ref{sec:bench4}).} Over $\Z[\sqrt[3]{2}]$ ($\disc = -108$), both $p=2$ and $p=3$ forbid $k=3$, while the anti-symmetric $4$-output, $2$-input gate
+  \[
+    R_4^{\mathrm{bench}}(x,y) = \bigl(\theta\varepsilon x - \varepsilon y,\; -\varepsilon x + \theta\varepsilon y,\; \varepsilon(x-y),\; \varepsilon^2(x-y)\bigr) \qquad (\varepsilon = 1 + \theta + \theta^2)
+  \]
+  uniquely forces the Born rule (scalar and tomographic). Remarkably, $1 + 2\varepsilon = 3 + 2\theta + 2\theta^2 = v$ and $2\nu(\varepsilon) + 2\nu(\varepsilon^2) = \nu(u)$ directly decompose the binary splitter $(U,V)$ of \texttt{BornRuleFromArithmetic.lean}.
+  \item \textbf{Sharp global minimum $\min_{\Ocal} k_{\min}(\Ocal) = 3$ (Section~\ref{sec:global3}).} Universally $k \ge m + 1 \ge 3$ (since $m=1$ fails by the prime ideal test and $k=m$ forces signed permutations). Over the minimal-discriminant mixed cubic order $\Ocal_{-23} = \Z[\theta]/(\theta^3 - \theta - 1)$ and over $\Ocal_{-31} = \Z[u]/(u^3 - u^2 - 1)$ (both having $\gcd(\disc, 6) = 1$), the explicit $3$-output, $2$-input gates
+  \begin{align*}
+    R_{3,-23}(x,y) &= \bigl(\theta^5 x - \theta^4 y,\; -\theta^4 x + \theta^5 y,\; \theta^3(x-y)\bigr), \\
+    R_{3,-31}(x,y) &= \bigl(u^3 x - u^2 y,\; -u^2 x + u^3 y,\; u^4(x-y)\bigr)
+  \end{align*}
+  each uniquely force the Born rule (scalar and tomographic). We also construct an infinite family of $3 \times 2$ lossless gates escaping all residue-permutation obstructions over $\Z[t]/(t^3 - a t^2 - 2t - 1)$ ($a \ge 1$) and a $4$-output relaxed paired gate over $\Ocal_{-23}$.
+\end{enumerate}
+Core obstructions, finite-field classifications, exact gate identities, stationary metric ray uniqueness, and the functional-equation Born derivations are formally verified with zero \texttt{sorry}s in Lean~4.36.0 (\texttt{MinimumOutputGate.lean}) and cross-checked symbolically in \texttt{verify\_gates.py}.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Summary of Sharp Bounds}\label{sec:intro}
+
+Fix a mixed cubic number field $K$---that is, a cubic extension of $\Q$ of signature $(1,1)$, possessing one real embedding $\sigma : K \hookrightarrow \R$ and one complex-conjugate pair of nonreal embeddings $\tau, \bar\tau : K \hookrightarrow \C$---and fix an order $\Ocal \subseteq \Ocal_K$ in $K$. For $x \in K$, write $\nu(x) := |\tau(x)|^2 = \tau(x)\bar\tau(x) \in \R_{\ge 0}$. Since the Galois closure $L/\Q$ of $K$ has Galois group $S_3$, the element $\nu(x)$ is the image under $\sigma$ of the algebraic adjugate norm $\widetilde{x} \in K$ defined by $\sigma(\widetilde{x}) = \tau(x)\bar\tau(x)$ (explicitly $\widetilde{x} = N_{K/\Q}(x)/x$ for $x \ne 0$ and $\widetilde{0} = 0$); whenever $x \in \Ocal_K$, both $\tau(x)$ and $\bar\tau(x)$ are algebraic integers in $L$, so $\widetilde{x} \in \Ocal_K$.
+
+A \emph{lossless $k$-output, $m$-input integer gate} over $\Ocal$ is a matrix $R \in \Mat_{k \times m}(\Ocal)$ satisfying the marked isometry condition
+\begin{equation}\label{eq:lossless}
+  R_\tau^* R_\tau \;=\; I_m,
+\end{equation}
+where $R_e := e(R)$ for each embedding $e \in \{\sigma, \tau, \bar\tau\}$. Because $\operatorname{Gal}(L/\Q) \cong S_3$ acts transitively on ordered pairs of distinct embeddings of $K$, equation~\eqref{eq:lossless} is equivalent to all six mixed-embedding identities
+\begin{equation}\label{eq:cross6}
+  R_e^t R_f \;=\; I_m \qquad (e, f \in \{\sigma, \tau, \bar\tau\},\; e \ne f),
+\end{equation}
+and hence precisely characterizes the $\Ocal$-linear maps conserving the balanced cubic probe $B(w,x) = \tfrac{1}{2}(N(w+x)+N(w-x)) - N(w)$ identically on ports~\cite{onegate,bornlean}.
+
+\begin{definition}[Born-Forcing Fixed Integer Gate]\label{def:forcing}
+Let $R \in \Mat_{k \times m}(\Ocal)$ be a lossless integer gate over a mixed cubic order $\Ocal \subset K$.
+\begin{enumerate}
+  \item \textbf{Scalar experiment:} A \emph{valid $R$-invariant scalar probability law} on $\Ocal$ (resp.\ on $K$) assigns to every finite nonzero list $A = (x_1,\dots,x_h) \in \Ocal^h$ (resp.\ $K^h$) a probability vector $P(A) \in \R_{\ge 0}^h$ ($\sum_i P(A)_i = 1$) satisfying:
+  \begin{enumerate}
+    \item \emph{Permutation equivariance:} permuting the entries of $A$ permutes $P(A)$ identically;
+    \item \emph{Zero-padding invariance:} appending or deleting a zero entry leaves all existing probabilities unchanged;
+    \item \emph{$R$-invariance:} replacing any $m$ chosen entries $(y_1,\dots,y_m)$ of $A$ by the $k$ outputs $R(y_1,\dots,y_m)^t$ preserves the probability of every outside entry and preserves the combined probability $\sum_{j=1}^m P(A)_{y_j}$ of the replaced block.
+  \end{enumerate}
+  We say that $R$ \emph{forces the scalar Born rule} if the unique such law is
+  \[
+    P_{\mathrm{Born}}(x_1,\dots,x_h)_i \;=\; \frac{\nu(x_i)}{\sum_{j=1}^h \nu(x_j)}.
+  \]
+  \item \textbf{Tomographic (matrix) experiment:} Fix $r \ge 1$ and consider all measurement arrays (finite lists of rows in $\Ocal^r$) reachable from the coordinate rows of $I_r$ by permutations, zero-row padding, and applying $R$ componentwise to any $m$ chosen rows. We say that $R$ \emph{forces the tomographic Born rule} if every assignment on reachable arrays obeying (a)--(c) is given by a unique positive semidefinite $\rho \in \Mat_r(\C)$ of trace~$1$ via $P(A)_i = \tr(\rho\, (a_i)_\tau^* (a_i)_\tau)$ for each row $a_i$ of $A$.
+\end{enumerate}
+Define $k_{\min}(\Ocal)$ to be the least integer $k \ge 1$ for which there exist $m \ge 1$ and a lossless gate $R \in \Mat_{k \times m}(\Ocal)$ forcing the scalar Born rule on $\Ocal$. (All of our sharp upper-bound gates simultaneously force the scalar Born rule on $\Ocal$, the scalar Born rule on $K$, and the tomographic Born rule on $I_r$ for every $r \ge 1$; all of our lower-bound countermodels violate all three simultaneously.)
+\end{definition}
+
+\paragraph{Relation to \texttt{onegate.tex} and \texttt{BornRuleFromArithmetic.lean}.}
+Two benchmark constructions frame the problem:
+\begin{itemize}
+  \item In \texttt{born-rule-from-arithmetic/BornRuleFromArithmetic.lean} (commit \texttt{b66052e96}), the Born rule on $\Q^3 \cong \Q(\sqrt[3]{2})$ is forced using a single $1$-input, $2$-output integral binary splitter $(U,V)$ corresponding to
+  \[
+    u_{\mathrm{Lean}} = 2 + 2\theta + \theta^2, \qquad v_{\mathrm{Lean}} = 3 + 2\theta + 2\theta^2, \qquad \nu(u_{\mathrm{Lean}}) + \nu(v_{\mathrm{Lean}}) = 1,
+  \]
+  \emph{together with} Gram-block invariance (all rational orthogonal block mixings). Rational orthogonal mixing is an infinite family of gates with arbitrary rational denominators.
+  \item Once rational orthogonal mixing is dropped and only a \emph{single fixed integer gate} $R$ (plus permutations and zero padding) is permitted, $m=1$ fails for every finite menu by the prime ideal test (\texttt{sections/integer.tex}, Theorem~\texttt{thm:scalar18}). In \texttt{sections/onegate.tex}, a single $2$-input paired gate
+  \begin{equation}\label{eq:pairgate}
+    R_{\mathrm{pair}}(x,y) \;=\; \Bigl(\bigl(d(x+y),\; d(x-y)\bigr)_{d \in P},\; ux,\; uy\Bigr) \qquad \Bigl(u \in P,\; 2\sum_{d\in P}\nu(d) + \nu(u) = 1\Bigr)
+  \end{equation}
+  forces the Born rule with $k = 2|P| + 2$ outputs, giving $k = 8$ over $\Z[\sqrt[3]{2}]$ and $k \le 16$ over every mixed cubic order. Section~\texttt{onegate.tex} explicitly leaves minimal output count open.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}p{4.3cm}p{2.3cm}p{2.4cm}p{5.5cm}@{}}
+\toprule
+Gate class / domain & Lower bound & Upper bound & Mechanism / sharp witness \\
+\midrule
+1-input + rational mixing & $k = 2$ & $k = 2$ & Binary splitter $(U,V)$ (\texttt{BornRuleFromArithmetic.lean}) \\
+Paired \eqref{eq:pairgate} ($u \in P$), any $\Ocal$ & $k \ge 8$ & $k = 8$ ($\Z[\sqrt[3]{2}]$), $\le 16$ (all $\Ocal$) & $2\nu(d)+3\nu(u)=1 \Rightarrow 8N(d)^2 \equiv 1 \pmod 3$ (Thm.~\ref{thm:norm-mod-p}) \\
+Relaxed paired ($u \notin P$) & $k \ge 6$ if $3 \mid \disc(\Ocal)$ & $k = 4$ ($\Ocal_{-23}$) & $R_{4,-23}$ with $d=\theta^3, u=\theta^7$ (Thm.~\ref{thm:relpaired}) \\
+Any fixed gate over $\Z[\sqrt[3]{2}]$ & $k \ge 4$ & $k = 4$ & $\F_2, \F_3$ sub-perm.\ obstructions; $R_4^{\mathrm{bench}}$ (Thm.~\ref{thm:bench4}) \\
+Any gate, $\gcd(\disc(\Ocal), 6) > 1$ & $k \ge 4$ & $k \le 16$ & Ramified/singular prime above $2, 3$ (Thm.~\ref{thm:disc-obstruction}) \\
+Any gate, all mixed cubic $\Ocal$ & $k \ge 3$ & $k = 3$ ($\Ocal_{-23}, \Ocal_{-31}$) & $m \ge 2, k \ge m+1$; $R_{3,-23}, R_{3,-31}$ (Thm.~\ref{thm:global3}) \\
+\bottomrule
+\end{tabular}
+\caption{Exact minimum output counts for fixed integer lossless gates forcing the Born rule across gate families and mixed cubic orders.}
+\label{tab:summary}
+\end{table}
+
+Table~\ref{tab:summary} summarizes our main results. Every obstruction and sharp witness is proved from scratch in Sections~\ref{sec:norm-obstruction}--\ref{sec:global3}, and the algebraic core and formal derivations are verified in Lean~4.36.0 in Section~\ref{sec:lean}.
+
+\section{Universal Lower Bound and the Norm-Mod-\texorpdfstring{$p$}{p} Obstruction}\label{sec:norm-obstruction}
+
+We first record the universal floor $k \ge 3$ and then generalize the modulo-$3$ impossibility of the six-output paired gate to an arbitrary cubic order without any splitting-type assumption.
+
+\begin{proposition}[Universal Floor $k_{\min}(\Ocal) \ge 3$]\label{prop:floor3}
+For every order $\Ocal$ in every mixed cubic field $K$, no lossless gate $R \in \Mat_{k \times m}(\Ocal)$ with $k \le 2$ forces the scalar or tomographic Born rule. More generally, every Born-forcing lossless gate satisfies $m \ge 2$ and $k \ge m + 1 \ge 3$.
+\end{proposition}
+\begin{proof}
+First suppose $m = 1$, so $R = (s_1,\dots,s_k)^t \in \Ocal^k$. Choose a nonzero prime ideal $\pfrak$ of $\Ocal_K$ not dividing any nonzero entry $s_j$ of $R$. For any $x \in \Ocal$ and any nonzero $s_j$, we have $s_j x \in \pfrak \iff x \in \pfrak$. Thus the positive weight $w(x) = \nu(x)\bigl(1 + \ind_{\{x \in \pfrak\}}\bigr)$ satisfies $\sum_j w(s_j x) = w(x)$ for all $x \in \Ocal$ (and extends via $v_\pfrak$ to a non-Born law on $K$, or via $\ind_{\{a_i \in \pfrak^r\}}$ to row arrays from $I_r$ when $r \ge 1$ by taking any list containing a row in $\pfrak^r$ and a row outside $\pfrak^r$). Normalizing $w$ gives a valid $R$-invariant probability law disagreeing with Born on any pair $(x,y)$ with $x \in \pfrak$, $y \notin \pfrak$. Hence $m \ge 2$.
+
+Next suppose $k = m$. Then $R_\tau$ is square and invertible, and \eqref{eq:cross6} gives $R_\sigma^t R_\tau = I_m = R_{\bar\tau}^t R_\tau$, so $R_\sigma = R_{\bar\tau}$. Since $\sigma(a) = \bar\tau(a)$ implies $a \in \Q$, every entry of $R$ lies in $\Ocal \cap \Q = \Z$, so $R \in O_m(\Z)$ is a signed permutation matrix. Such a gate preserves the real-embedding probability law $P_\sigma(x)_i = \sigma(x_i)^2 / \sum_j \sigma(x_j)^2$ (and on row arrays from $I_r$, the real rank-1 law $\sigma(a_i \cdot v)^2 / \sum_j \sigma(a_j \cdot v)^2$), which disagrees with the Born rule on $(1, \alpha)$ for any nonrational $\alpha \in \Ocal$. Thus $k \ge m + 1 \ge 3$.
+\end{proof}
+
+Now consider the paired construction \eqref{eq:pairgate} from \texttt{sections/onegate.tex}, which has $k = 2|P| + 2$ outputs and requires $2\sum_{d\in P}\nu(d) + \nu(u) = 1$ with $u \in P$.
+\begin{itemize}
+  \item For $|P| = 1$ ($k = 4$ outputs), $P = (u)$ requires $3\nu(u) = 1$, which is impossible over every cubic order because $\widetilde{u} \in \Ocal_K$ would satisfy $3\widetilde{u} = 1$, forcing $1/3 \in \Ocal_K \cap \Q = \Z$.
+  \item For $|P| = 2$ ($k = 6$ outputs), $P = (d, u)$ requires $2\nu(d) + 3\nu(u) = 1$. Over $\Z[\sqrt[3]{2}]$, reducing modulo~$3$ via $\theta \mapsto -1$ sends $\nu(a+b\theta+c\theta^2) \mapsto (a-b+c)^2 \pmod 3$ and yields the impossible congruence $2(a-b+c)^2 \equiv 1 \pmod 3$.
+\end{itemize}
+Remarkably, the impossibility of $2\nu(d) + 3\nu(u) = 1$ does \emph{not} depend on $3$ being ramified in $K$ or on the existence of a homomorphism $\Ocal \to \F_3$: it holds unconditionally in \emph{every} cubic field by taking the field norm.
+
+\begin{theorem}[Universal Norm-Mod-$p$ Obstruction]\label{thm:norm-mod-p}
+Let $K$ be any cubic number field, let $\Ocal_K$ be its ring of integers, and for $x \in \Ocal_K$ let $\widetilde{x} \in \Ocal_K$ denote its adjugate norm ($\sigma(\widetilde{x}) = \tau(x)\bar\tau(x)$).
+\begin{enumerate}
+  \item For every $x \in \Ocal_K$,
+  \begin{equation}\label{eq:norm-square}
+    N_{K/\Q}(\widetilde{x}) \;=\; \bigl(N_{K/\Q}(x)\bigr)^2.
+  \end{equation}
+  \item Let $m \in \Z_{\ge 1}$ and let $q \in \Z_{\ge 2}$. If $m \widetilde{d} + q \alpha = 1$ for some $d, \alpha \in \Ocal_K$, then $m^3 \bigl(N_{K/\Q}(d)\bigr)^2 \equiv 1 \pmod q$. In particular, no solution exists in any cubic field $K$ whenever:
+  \begin{itemize}
+    \item $q = p$ is an odd prime and the Legendre symbol satisfies $\bigl(\tfrac{m}{p}\bigr) = -1$; or
+    \item $q = 4$ and $m \equiv 3 \pmod 4$; or
+    \item $q = 8$ and $m \not\equiv 1 \pmod 8$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+In the Galois closure $L$, the three conjugates of $\widetilde{x}$ are $\tau(x)\bar\tau(x)$, $\bar\tau(x)\sigma(x)$, and $\sigma(x)\tau(x)$, whose product is $(\sigma(x)\tau(x)\bar\tau(x))^2 = N_{K/\Q}(x)^2$, proving~\eqref{eq:norm-square}. If $m\widetilde{d} = 1 - q\alpha$ in $\Ocal_K$, then taking $N_{K/\Q}$ of both sides gives
+\begin{align*}
+  m^3 N_{K/\Q}(d)^2
+  &\;=\; N_{K/\Q}(m\widetilde{d}) \;=\; N_{K/\Q}(1 - q\alpha) \\
+  &\;=\; 1 - q\operatorname{Tr}_{K/\Q}(\alpha) + q^2\operatorname{Tr}_{K/\Q}(\widetilde{\alpha}) - q^3 N_{K/\Q}(\alpha)
+  \;\equiv\; 1 \pmod q.
+\end{align*}
+For an odd prime $p$, this forces $\bigl(\tfrac{m^3}{p}\bigr) = \bigl(\tfrac{m}{p}\bigr) = 1$, contradicting $\bigl(\tfrac{m}{p}\bigr) = -1$. Since odd squares are $\equiv 1 \pmod 8$, $m^3 N(d)^2 \equiv 1 \pmod 4$ forces $m \equiv 1 \pmod 4$, and modulo~$8$ it forces $m^3 \equiv 1 \pmod 8$, hence $m \equiv 1 \pmod 8$.
+\end{proof}
+
+\begin{corollary}[Universal Sharpness of $k = 8$ for the Paired Construction]\label{cor:paired8}
+Over \emph{every} order $\Ocal$ in \emph{every} mixed cubic field $K$, the six-output paired equation $2\nu(d) + 3\nu(u) = 1$ has no solution in $\Ocal$. Consequently, $k = 8$ is the sharp universal minimum output count of the \texttt{onegate.tex} paired construction \eqref{eq:pairgate} across all mixed cubic orders.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:norm-mod-p}(2) with $m = 2$, $q = 3$, and $\alpha = \widetilde{u}$: since $\bigl(\tfrac{2}{3}\bigr) = -1$, $2\widetilde{d} + 3\widetilde{u} = 1$ has no solution in $\Ocal_K$. Together with the integrality obstruction to $3\widetilde{u} = 1$ ($k = 4$), every paired gate \eqref{eq:pairgate} has $|P| \ge 3$, hence $k = 2|P| + 2 \ge 8$. Equality $k = 8$ is achieved over $\Z[\sqrt[3]{2}]$ in \texttt{sections/onegate.tex}.
+\end{proof}
+
+\begin{remark}[Relaxed Paired Gates without $u \in P$]
+Dropping the hypothesis $u \in P$ from \eqref{eq:pairgate} yields the $4$-output \emph{relaxed paired gate}
+\begin{equation}\label{eq:relpaired}
+  R_4^{\mathrm{rel}}(x,y) \;=\; \bigl(d(x+y),\; d(x-y),\; ux,\; uy\bigr) \qquad \bigl(2\nu(d) + \nu(u) = 1\bigr).
+\end{equation}
+Here Theorem~\ref{thm:norm-mod-p} does \emph{not} forbid solutions: even in $\Z[\sqrt[3]{2}]$, $d = 22 + 18\theta + 14\theta^2$ and $u = 51 + 40\theta + 32\theta^2$ satisfy $2\nu(d) + \nu(u) = 1$. Yet whenever $d$ is not a unit of $\Ocal_K$, any prime ideal $\pfrak \mid d$ satisfies $\pfrak \nmid u$ (since $2\tau(d)\bar\tau(d) + \tau(u)\bar\tau(u) = 1$ implies $(d,u) = \Ocal_K$), so the strictly positive weight $w(x) = \nu(x) + \ind_{\{x \notin \pfrak\}}$ satisfies
+\[
+  w(d(x+y)) + w(d(x-y)) + w(ux) + w(uy) = \nu(x) + \nu(y) + \ind_{\{ux \notin \pfrak\}} + \ind_{\{uy \notin \pfrak\}} = w(x) + w(y),
+\]
+giving a non-Born $R_4^{\mathrm{rel}}$-invariant law on $\Ocal$ (and $P_\pfrak$ below gives one on $K$). Moreover, if $3 \mid \disc(\Ocal)$, Theorem~\ref{thm:disc-obstruction} below furnishes a homomorphism $\phi : \Ocal \to \F_3$ with $\phi(\widetilde{x}) = \phi(x)^2$; if $d$ were a unit then $\phi(d) \ne 0$, whence $2\phi(d)^2 + \phi(u)^2 = 2 + \phi(u)^2 \equiv 1 \pmod 3$, forcing the impossible congruence $\phi(u)^2 \equiv 2 \pmod 3$. Thus \emph{no} $4$-output relaxed paired gate can force the Born rule whenever $3 \mid \disc(\Ocal)$ (including $\Z[\sqrt[3]{2}]$), whereas over $\Ocal_{-23}$ (where $3 \nmid \disc(\Ocal_{-23}) = -23$), the unit pair $d = \theta^3$, $u = \theta^7$ \emph{does} force the Born rule (Theorem~\ref{thm:relpaired}).
+\end{remark}
+
+\section{Generalizing Beyond the Paired Construction: Residue Sub-Permutation Obstructions}\label{sec:residue-obstruction}
+
+To obtain lower bounds for \emph{arbitrary} $k \times m$ lossless integer gates $R \in \Mat_{k \times m}(\Ocal)$---without assuming any paired, symmetric, or diagonal structure---we introduce a valuation-based countermodel mechanism and combine it with finite-field orthogonal rigidity at $p \in \{2,3\}$.
+
+\begin{definition}[Generalized Sub-Permutation Matrix]
+A matrix $A \in \Mat_{k \times m}(F)$ over a field $F$ is a \emph{generalized sub-permutation matrix} if each of its $m$ columns has exactly one nonzero entry, and those $m$ nonzero entries lie in $m$ distinct rows. Equivalently, there exists a permutation matrix $\Pi \in S_k$ and nonzero scalars $u_1,\dots,u_m \in F^\times$ such that
+\[
+  \Pi A \;=\; \begin{pmatrix} \operatorname{diag}(u_1,\dots,u_m) \\ 0_{(k-m) \times m} \end{pmatrix}.
+\]
+When $u_i \in \{\pm 1\}$ we call $A$ a \emph{signed sub-permutation matrix}.
+\end{definition}
+
+\begin{theorem}[Minimum-Valuation Countermodel]\label{thm:minval}
+Let $K$ be a number field, let $\Ocal \subseteq \Ocal_K$ be an order, and let $R \in \Mat_{k \times m}(\Ocal)$ be any matrix ($m \ge 1$). Suppose there exists a nonzero prime ideal $\pfrak$ of $\Ocal_K$ such that the reduction $R \bmod \pfrak \in \Mat_{k \times m}(\Ocal_K / \pfrak)$ is a generalized sub-permutation matrix. Let $v_\pfrak : K \to \Z \cup \{+\infty\}$ be the normalized $\pfrak$-adic valuation, extended to rows $a = (a_1,\dots,a_r) \in K^r$ by $v_\pfrak(a) := \min_{1 \le j \le r} v_\pfrak(a_j)$. For any nonzero finite list $A = (x_1,\dots,x_h)$ of scalars in $K$ (or rows in $K^r$), set $m_\pfrak(A) := \min_{j : x_j \ne 0} v_\pfrak(x_j)$ and define
+\begin{equation}\label{eq:minval-law}
+  P_\pfrak(A)_i \;=\; \frac{\ind_{\{v_\pfrak(x_i) = m_\pfrak(A)\}}}{\#\{j : v_\pfrak(x_j) = m_\pfrak(A)\}}.
+\end{equation}
+Then $P_\pfrak$ is a valid $R$-invariant probability law on all nonzero finite lists in $K$ (hence in $\Ocal$) and on all nonzero finite row arrays in $K^r$. If $K$ is a mixed cubic field, $P_\pfrak$ is not the Born rule (nor any trace rule $\tr(\rho\, (a_i)_\tau^*(a_i)_\tau)$ on reachable arrays from $I_r$ whenever $R$ is not a signed permutation or $r \ge 2$). In particular, $R$ does not force the Born rule.
+\end{theorem}
+\begin{proof}
+Since $A$ has at least one nonzero entry, $m_\pfrak(A) \in \Z$ is finite and attained by at least one index, so $P_\pfrak(A)$ is a well-defined probability vector. Permutation equivariance is immediate, and zero-padding invariance holds because $v_\pfrak(0) = +\infty > m_\pfrak(A)$.
+
+For $R$-invariance, permute rows of $R$ without loss of generality so that $R_{i,i} \notin \pfrak$ for $1 \le i \le m$ and $R_{i,j} \in \pfrak$ for all $i \ne j$ (including all $i > m$). Let $A = (y_1,\dots,y_m, z_1,\dots,z_n)$ with $y = (y_1,\dots,y_m)$ replaced by $w = R y$, and set $M_0 := m_\pfrak(A) \in \Z$. Every entry of $A$ has valuation at least $M_0$. For each $1 \le i \le m$,
+\[
+  w_i \;=\; R_{i,i} y_i + \sum_{j \ne i} R_{i,j} y_j.
+\]
+Every term in the sum has valuation at least $M_0 + 1$, whereas $v_\pfrak(R_{i,i} y_i) = v_\pfrak(y_i)$ since $R_{i,i} \notin \pfrak$. By the strong triangle inequality, $v_\pfrak(w_i) \ge M_0$ with equality if and only if $v_\pfrak(y_i) = M_0$. For each $i > m$, every entry $R_{i,j} \in \pfrak$, so $v_\pfrak(w_i) \ge M_0 + 1 > M_0$. Consequently:
+\begin{enumerate}
+  \item $m_\pfrak(w, z) = M_0 = m_\pfrak(y, z)$;
+  \item $\sum_{i=1}^k \ind_{\{v_\pfrak(w_i) = M_0\}} = \sum_{j=1}^m \ind_{\{v_\pfrak(y_j) = M_0\}}$;
+  \item the denominator $\#\{s : v_\pfrak = M_0\}$ is identical before and after applying $R$.
+\end{enumerate}
+Hence every outside label $z_\ell$ retains its exact probability, and $\sum_{i=1}^k P_\pfrak(w,z)_{w_i} = \sum_{j=1}^m P_\pfrak(y,z)_{y_j}$. The exact same argument applies verbatim to rows in $K^r$.
+
+Finally, choose $\pi \in \pfrak \setminus \{0\} \cap \Ocal$ (e.g., the rational prime $p$ below $\pfrak$). On the scalar list $(1, p)$, $P_\pfrak(1, p) = (1, 0)$, whereas $P_{\mathrm{Born}}(1, p) = (1/(1+p^2), p^2/(1+p^2))$. For the tomographic experiment from $I_r$: if $r \ge 2$ and $P_\pfrak$ were given by $\tr(\rho\, (a_i)_\tau^*(a_i)_\tau)$, then on $I_r$ we have $P_\pfrak(I_r) = (1/r,\dots,1/r)$ so $\rho_{jj} = 1/r > 0$ for all $j$, whereas if $R$ is nonrational then at least one output of $R$ applied to two rows has a row with valuation $> 0$ (or all $k > m$ rows include one with $v_\pfrak > 0$), which receives $P_\pfrak$-probability $0$ while $\tr(\rho\, a_\tau^* a_\tau) > 0$ for every nonzero row $a$ (since $\rho$ is positive on the dense orbit or, simpler, on the first step applied to $(e_1, 0)$ where row $i > m$ is $R_{i,1} e_1$ with $R_{i,1} \ne 0$ for some $i > m$ unless $R$ is a signed permutation, giving $\tr(\rho (R_{i,1} e_1)_\tau^* (R_{i,1} e_1)_\tau) = \nu(R_{i,1})\rho_{11} > 0$ versus $P_\pfrak = 0$). Thus $P_\pfrak$ never agrees with any Born trace rule.
+\end{proof}
+
+We now classify all $3 \times 2$ orthonormal matrices over $\F_2$ and $\F_3$, and determine precisely which orders force every lossless $R \in \Mat_{3 \times 2}(\Ocal)$ into this rigid regime.
+
+\begin{lemma}[Finite-Field Orthonormal Rigidity at $k=3$, $m=2$]\label{lem:f2f3}
+Let $p \in \{2, 3\}$. Every matrix $A \in \Mat_{3 \times 2}(\F_p)$ satisfying $A^t A = I_2$ is a signed sub-permutation matrix. By contrast:
+\begin{enumerate}
+  \item For every prime $p \ge 5$, there exists $A \in \Mat_{3 \times 2}(\F_p)$ with $A^t A = I_2$ and all six entries nonzero.
+  \item For $p \in \{2, 3\}$ and $k = 4$, there exists $A \in \Mat_{4 \times 2}(\F_p)$ with $A^t A = I_2$ that is not a signed sub-permutation matrix.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write the two columns of $A \in \Mat_{3 \times 2}(\F_p)$ as $u, v \in \F_p^3$, so $u^t u = v^t v = 1$ and $u^t v = 0$.
+\begin{itemize}
+  \item \emph{Case $p = 3$:} Since $x^2 \in \{0, 1\}$ in $\F_3$, the dot product $u^t u \in \F_3$ equals the Hamming weight $\operatorname{wt}(u) \bmod 3$. For $\operatorname{wt}(u) \in \{0,1,2,3\}$, $\operatorname{wt}(u) \equiv 1 \pmod 3$ holds if and only if $\operatorname{wt}(u) = 1$. Hence both $u$ and $v$ have weight~$1$, and $u^t v = 0$ forces their supports to be disjoint. Thus $A$ is a signed sub-permutation matrix (there are $24$ such matrices).
+  \item \emph{Case $p = 2$:} Here $u^t u = \operatorname{wt}(u) \bmod 2$, so $\operatorname{wt}(u), \operatorname{wt}(v) \in \{1, 3\}$. If $\operatorname{wt}(u) = 3$, then $u = (1,1,1)^t$, so $u^t v = \operatorname{wt}(v) \bmod 2 = 1 \ne 0$, contradiction. Hence $\operatorname{wt}(u) = \operatorname{wt}(v) = 1$ with disjoint supports, so $A$ is a sub-permutation matrix (there are $6$ such matrices).
+\end{itemize}
+For~(1), if $p \ge 5$ then $3 \in \F_p^\times$, and the Householder matrix $H = I_3 - 2 \cdot 3^{-1} \mathbf{1}\mathbf{1}^t \in O_3(\F_p)$ has diagonal entries $1 - 2\cdot 3^{-1} = 3^{-1} \ne 0$ and off-diagonal entries $-2\cdot 3^{-1} \ne 0$; its first two columns satisfy $A^t A = I_2$ with all six entries nonzero. For~(2), over $\F_2$ take $A = \left(\begin{smallmatrix}0&1\\1&0\\1&1\\1&1\end{smallmatrix}\right)$ (column weights $3$, overlap $2 \equiv 0$) and over $\F_3$ take $A = \left(\begin{smallmatrix}1&1\\1&1\\1&-1\\1&-1\end{smallmatrix}\right)$ (column weights $4 \equiv 1$, inner product $0$).
+\end{proof}
+
+\begin{theorem}[Exact Discriminant Obstruction at $k = 3$]\label{thm:disc-obstruction}
+Let $\Ocal$ be any order (maximal or non-maximal) in any mixed cubic field $K$, with discriminant $\disc(\Ocal) = [\Ocal_K : \Ocal]^2 \disc(K)$. Suppose $\gcd(\disc(\Ocal), 6) > 1$, i.e., either $2 \mid \disc(\Ocal)$ or $3 \mid \disc(\Ocal)$. Then:
+\begin{enumerate}
+  \item There exists a prime $p \in \{2, 3\}$, a prime ideal $\Pfrak$ of the Galois closure $\Ocal_L$ above $p$, and two distinct embeddings $e_1 \ne e_2 \in \{\sigma, \tau, \bar\tau\}$ such that $e_1(x) \equiv e_2(x) \pmod{\Pfrak}$ and $e_1(x) \bmod \Pfrak \in \F_p$ for all $x \in \Ocal$.
+  \item Letting $\pfrak := e_1^{-1}(\Pfrak)$ (a prime ideal of $\Ocal_K$ above $p$), every lossless matrix $R \in \Mat_{3 \times 2}(\Ocal)$ reduces modulo $\pfrak$ to a signed sub-permutation matrix over $\F_p \subseteq \Ocal_K / \pfrak$.
+  \item Consequently, \emph{no} fixed $3$-output integer lossless gate over $\Ocal$ forces the scalar or tomographic Born rule:
+  \[
+    \gcd\bigl(\disc(\Ocal),\, 6\bigr) > 1 \quad\Longrightarrow\quad k_{\min}(\Ocal) \ge 4.
+  \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Let $p \in \{2, 3\}$ divide $\disc(\Ocal) = [\Ocal_K : \Ocal]^2 \disc(K)$. We distinguish two cases.
+
+\emph{Case 1: $p \mid \disc(K)$ ($p$ ramifies in $K$).} Then $p\Ocal_K$ factors as $\pfrak^3$ or $\pfrak^2 \qfrak$, so there is a prime $\pfrak$ of $\Ocal_K$ above $p$ with ramification index $e(\pfrak/p) \ge 2$ and residue field $\Ocal_K / \pfrak \cong \F_p$. Fix a prime $\Pfrak$ of $\Ocal_L$ above $\pfrak$. Since $e(\pfrak/p) \ge 2$, the inertia group $I(\Pfrak/p) \le \operatorname{Gal}(L/\Q) \cong S_3$ has an orbit of size $e(\pfrak/p) \ge 2$ on the three embeddings $\{\sigma, \tau, \bar\tau\}$, corresponding to the prime $\pfrak$. Pick two distinct embeddings $e_1 \ne e_2$ in that orbit, so $e_2 = \gamma \circ e_1$ for some $\gamma \in I(\Pfrak/p)$. By definition of the inertia group, $\gamma$ acts trivially on $\Ocal_L / \Pfrak$, so $e_1(x) \equiv e_2(x) \pmod{\Pfrak}$ for all $x \in \Ocal_K$, and the common reduction map factors through $\Ocal_K / \pfrak \cong \F_p \subseteq \Ocal_L / \Pfrak$.
+
+\emph{Case 2: $p \nmid \disc(K)$ and $p \mid [\Ocal_K : \Ocal]$.} Here $p$ is unramified in $K$, and the image $A := (\Ocal + p\Ocal_K) / p\Ocal_K$ is a proper $\F_p$-subalgebra of the $3$-dimensional étale $\F_p$-algebra $\Ocal_K / p\Ocal_K$, so $\dim_{\F_p} A \in \{1, 2\}$. Fix a prime $\Pfrak$ of $\Ocal_L$ above $p$, and consider the three reductions $\bar\sigma, \bar\tau, \overline{\bar\tau} : \Ocal_K / p\Ocal_K \to \Ocal_L / \Pfrak$.
+\begin{itemize}
+  \item If $\dim_{\F_p} A = 1$, then $A = \F_p \cdot 1$, so all three reductions agree on $\Ocal$ and land in $\F_p$.
+  \item If $\dim_{\F_p} A = 2$, examine the three unramified splitting types of $p$ in $\Ocal_K$:
+  \begin{itemize}
+    \item $p$ inert ($\Ocal_K / p\Ocal_K \cong \F_{p^3}$): impossible, since $\F_{p^3}$ has no $2$-dimensional $\F_p$-subalgebra ($2 \nmid 3$).
+    \item $p\Ocal_K = \qfrak_1 \qfrak_2$ with $\Ocal_K / p\Ocal_K \cong \F_p \times \F_{p^2}$: the unique $2$-dimensional $\F_p$-subalgebra is $\F_p \times \F_p$. The two embeddings $e_1 \ne e_2$ corresponding to the $\F_{p^2}$-factor differ by the $p$-power Frobenius on $\F_{p^2}$, which fixes $\F_p$, so $\bar e_1 = \bar e_2$ on $\Ocal$ with image in $\F_p$.
+    \item $p\Ocal_K = \pfrak_1 \pfrak_2 \pfrak_3$ with $\Ocal_K / p\Ocal_K \cong \F_p^3$: every $2$-dimensional $\F_p$-subalgebra containing $(1,1,1)$ has the form $\{(a,a,b) : a,b \in \F_p\}$ up to coordinate permutation, so two distinct embeddings $e_1 \ne e_2$ satisfy $\bar e_1 = \bar e_2$ on $\Ocal$ with image in $\F_p$.
+  \end{itemize}
+\end{itemize}
+This proves~(1).
+
+For~(2), let $\phi : \Ocal \to \F_p$ be the common reduction $x \mapsto e_1(x) \bmod \Pfrak = e_2(x) \bmod \Pfrak$. Reducing the mixed-embedding identity $R_{e_1}^t R_{e_2} = I_2$ from~\eqref{eq:cross6} modulo $\Pfrak$ yields
+\[
+  \phi(R)^t\, \phi(R) \;=\; I_2 \qquad \text{in } \Mat_{2 \times 2}(\F_p).
+\]
+By Lemma~\ref{lem:f2f3}, $\phi(R)$ is a signed sub-permutation matrix over $\F_p$. Since $\pfrak = e_1^{-1}(\Pfrak)$, the embedding $\Ocal_K / \pfrak \hookrightarrow \Ocal_L / \Pfrak$ induced by $e_1$ identifies $R \bmod \pfrak$ with $\phi(R)$, so $R \bmod \pfrak$ is a signed sub-permutation matrix over $\Ocal_K / \pfrak$.
+
+For~(3), let $R \in \Mat_{3 \times m}(\Ocal)$ be any $3$-output lossless gate. By Proposition~\ref{prop:floor3}, $m = 1$ and $m = 3$ never force the Born rule, while for $m = 2$, part~(2) and Theorem~\ref{thm:minval} show that $P_\pfrak$ is an $R$-invariant non-Born probability law on $\Ocal$, $K$, and reachable arrays from $I_r$. Hence $k_{\min}(\Ocal) \ge 4$.
+\end{proof}
+
+\begin{remark}[Structure of Arbitrary $3 \times 2$ Lossless Integer Gates]\label{rem:3x2-structure}
+Let $R \in \Mat_{3 \times 2}(\Ocal)$ be any nonrational lossless gate over a mixed cubic order $\Ocal$. By~\eqref{eq:cross6}, $(R_\sigma - R_{\bar\tau})^t R_\tau = I_2 - I_2 = 0$; since $\rank(R_\tau) = 2$ in $\C^3$, $\rank(R_\sigma - R_{\bar\tau}) \le 3 - 2 = 1$, and by conjugation $\rank(R_\sigma - R_\tau) \le 1$. Writing $\Delta := R^t R - I_2 \in \Sym_2(K)$, the identity $\sigma\Delta = (R_\sigma - R_\tau)^*(R_\sigma - R_\tau)$ (\texttt{sections/synthesis.tex}, Lemma~\texttt{lem:active}) shows $\rank(\Delta) = 1$, with $K$-row space $K q$ for a primitive integer vector $q = (q_1, q_2)^t \in \Z^2$ and rational action on $q^\perp = (-q_2, q_1)^t$. Setting $N := q_1^2 + q_2^2 \ge 1$, the vectors $w := R q^\perp \in \Z^3$ and $v := R q \in \Ocal^3$ satisfy
+\[
+  \|w\|^2 = N, \qquad w^t v = 0, \qquad \sum_{i=1}^3 \nu(v_i) = N, \qquad q_1 v \equiv q_2 w \pmod{N\Ocal^3}.
+\]
+\begin{itemize}
+  \item If $N = 1$, then $q$ is a coordinate vector, $w$ is a signed coordinate vector, and up to signed permutations of inputs and outputs $R(x,y) = (x,\; v_2 y,\; v_3 y)$ is a decoupled binary splitter plus a spectator wire, which fails to force the Born rule by Proposition~\ref{prop:floor3} (choosing $\pfrak \nmid v_2 v_3$).
+  \item If $N = 2$ ($q = (1, -1)$ up to signs), then $\|w\|^2 = 2$ forces $w = (1, 1, 0)^t$ up to signed row permutations, $w^t v = 0$ gives $v = (1+2e, -(1+2e), 2d)^t$ with $e, d \in \Ocal$, and $R$ takes the exact \emph{anti-symmetric normal form}
+  \begin{equation}\label{eq:antisym3}
+    R(x,y) \;=\; \bigl((1+e)x - e y,\;\; -e x + (1+e)y,\;\; d(x-y)\bigr), \qquad \nu(1+2e) + 2\nu(d) = 1.
+  \end{equation}
+\end{itemize}
+This anti-symmetric family (and its $4$-output extension with two difference rows $d_1(x-y), d_2(x-y)$) produces all of our sharp constructions below.
+\end{remark}
+
+\section{General Born-Forcing Framework for Anti-Symmetric Gates}\label{sec:framework}
+
+Before specializing to $\Z[\sqrt[3]{2}]$, $\Ocal_{-23}$, and $\Ocal_{-31}$, we isolate the clean abstract steps common to all of our Born-forcing proofs, adapting \texttt{sections/onegate.tex} to gates whose scalar columns do not automatically repeat every factor at depth~$1$.
+
+Consider a lossless $k$-output, $2$-input gate $R \in \Mat_{k \times 2}(\Ocal)$ over a mixed cubic order $\Ocal \subset K$. A \emph{scalar column reachable from $1$} is any finite list $D = (c_1,\dots,c_N)$ of nonzero elements of $\Ocal$ obtainable from the singleton list $(1)$ by finitely many applications of $R$, permutations, and zero paddings (dropping final zero entries). By linearity of $R$, applying the same circuit $\mathcal{C}_D$ to every entry of any root list $A$ replaces $A$ by the disjoint concatenation $\bigsqcup_{j=1}^N c_j A$, and $\sum_{j=1}^N \nu(c_j) = 1$.
+
+\begin{lemma}[Noncontextuality, Additive Extension, and Stationary Quadratic Form]\label{lem:framework}
+Let $R \in \Mat_{k \times 2}(\Ocal)$ be a lossless gate over a mixed cubic order $\Ocal \subset K$ containing at least one nonrational entry. Assume:
+\begin{enumerate}
+  \item[(H1)] There exists a scalar column $D$ reachable from $1$ by $R$ in which \emph{every} entry occurs with multiplicity at least~$2$.
+  \item[(H2)] There exists a nonzero element $\alpha \in \Ocal$ such that one output of $R(x,y)$ is $\alpha(x - y)$, and for every entry $c$ of $D$, both $+c/\alpha$ and $-c/\alpha$ lie in $\Ocal$ and are single-entry outputs reachable from $(1)$ by $R$. (Alternatively, if $R(x,y)$ outputs both $\alpha(x+y)$ and $\alpha(x-y)$, it suffices that $+c/\alpha$ is reachable from $(1)$ for every $c \in D$.)
+\end{enumerate}
+Fix any valid $R$-invariant probability law $P$ on either (i) all nonzero finite lists in $\Ocal$ (or $K$), starting from a fixed nonzero root list $A$, or (ii) all reachable row arrays from $A = I_r$. Let $M$ be the additive group generated by all values (scalars or rows) reachable from $A$. Then:
+\begin{enumerate}
+  \item There exists a nonnegative function $F_1 : M \to \R_{\ge 0}$ that agrees on every reachable value $x$ with the unique circuit-independent probability $w(x)$ of an occurrence of $x$ in any circuit descended from $A$, satisfies $F_1(0) = 0$, and obeys the exact two-input identity
+  \begin{equation}\label{eq:F1-gate}
+    F_1(x) + F_1(y) \;=\; \sum_{i=1}^k F_1\bigl((R(x,y))_i\bigr) \qquad \forall x, y \in M.
+  \end{equation}
+  \item Suppose in addition that $M$ is an $\Ocal$-module and that \eqref{eq:F1-gate} (together with $F_1 \ge 0$, $F_1(0)=0$) implies that $F_1$ satisfies the parallelogram identity $F_1(x+y) + F_1(x-y) = 2F_1(x) + 2F_1(y)$ for all $x, y \in M$. Then $P$ is uniquely the Born rule on $A$ (for scalars, $P(A)_i = \nu(x_i)/\sum_j \nu(x_j)$; for rows from $I_r$, $P(A')_i = \tr(\rho\, (a_i)_\tau^*(a_i)_\tau)$ for a unique density matrix $\rho \succeq 0$ of trace~$1$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Part~(1) follows the argument of \texttt{sections/onegate.tex}:
+\begin{itemize}
+  \item \emph{Circuit-independent weight $w(x)$.} Given two circuits $C, C'$ from $A$ both containing an occurrence of a value $x$, apply the circuit $\mathcal{C}_D$ to every entry of $A$ to obtain copies $cA$ indexed by occurrences $c \in D$. By~(H1), every arm $cA$ has an identical duplicate arm $cA$. Running $C$ on one copy and $C'$ on its duplicate produces two identical entries $cx$ whose probabilities coincide by permutation equivariance and cannot change when circuits on other arms are altered (since outside probabilities are preserved). Exchanging the two identical arms shows that running $C$ vs.\ $C'$ on the same arm gives equal probabilities for $cx$. Summing over all arms $c \in D$ and using linearity of $\mathcal{C}_D$ gives $P(C(A))_x = P(C'(A))_x =: w(x)$. Every zero entry has weight~$0$ by padding and permutation equivariance.
+  \item \emph{Reachability of $tz$ for $z \in M$.} Write $t \in D^n$ for both a word of length~$n$ in the positions of $D$ and the product of its entries. We show by induction on expressions in reachable values using addition and subtraction that for every $z \in M$, all $tz$ are reachable for all sufficiently large~$n$. The base case (reachable $z$) follows immediately by applying $\mathcal{C}_D$ $n$ times to $z$. For $z = x \mp y$, suppose $t_0 x$ and $t_0 y$ are reachable for all $t_0 \in D^n$ ($n \ge n_0$), and consider $t = t_0 \cdot d_{\mathrm{pen}} \cdot c \in D^{n+2}$. Apply $\mathcal{C}_D$ once to $A$; by~(H1), $d_{\mathrm{pen}} A$ occurs with multiplicity at least~$2$. On two disjoint copies of $d_{\mathrm{pen}} A$, run the circuits producing $d_{\mathrm{pen}} t_0 x$ and $d_{\mathrm{pen}} t_0 y$. By~(H2), on the entry $d_{\mathrm{pen}} t_0 x$ run the scalar circuit from~$1$ reaching $(c/\alpha) d_{\mathrm{pen}} t_0 x$, and on $d_{\mathrm{pen}} t_0 y$ run the scalar circuit reaching $\pm (c/\alpha) d_{\mathrm{pen}} t_0 y$. Applying $R$ to this pair produces the difference output $\alpha\bigl((c/\alpha) d_{\mathrm{pen}} t_0 x \mp (c/\alpha) d_{\mathrm{pen}} t_0 y\bigr) = t(x \mp y)$. (In the alternative case of~(H2), produce $(c/\alpha)d_{\mathrm{pen}}t_0 x$ and $(c/\alpha)d_{\mathrm{pen}}t_0 y$ and take the sum or difference output.) Reserving one extra factor of $D$ similarly makes $tx$ and $ty$ simultaneously present in one descended list for every $t \in D^n$ ($n$ large).
+  \item \emph{Extension $F_1$.} Define $F_1(z) := \sum_{t \in D^n} w(tz)$ for $n$ large enough that every $tz$ is reachable. Independence of $n$ follows by applying $\mathcal{C}_D$ to each $tz$ individually, $F_1 = w$ on reachable values, $F_1 \ge 0$, $F_1(0) = 0$, and applying $R$ to the simultaneously available pair $(tx, ty)$ and summing over $t \in D^n$ gives~\eqref{eq:F1-gate}.
+\end{itemize}
+
+For part~(2), the parallelogram identity together with $F_1(0) = 0$ and $F_1 \ge 0$ implies $F_1$ is even, and polarization $B(x,y) := \tfrac{1}{4}(F_1(x+y) - F_1(x-y))$ yields a $\Q$-bilinear symmetric form on the rational span $V := \Span_\Q(M)$ with $B(x,x) = F_1(x) \ge 0$. Since $M$ is an $\Ocal$-module containing $A$, $V = K$ in the scalar case and $V = K^r$ in the row case. Extending $B$ by its finite matrix to the Minkowski space $\R \oplus \C$ (resp.\ $(\R \oplus \C)^r$) preserves positive semidefiniteness by density of $K$ in $\R \oplus \C$.
+
+Write $S_+ = (s_1,\dots,s_k)^t$ for the first column of $R$ (so $R(x,0) = (s_1 x,\dots,s_k x)$); if $S_+$ is rational, use the second column $S_-$, which must contain a nonrational entry since $R$ does. By~\eqref{eq:F1-gate} with $y = 0$ (or $x = 0$), the extended PSD quadratic form $Q(t, z)$ on $\R^r \oplus \C^r$ ($r = 1$ in the scalar case) satisfies
+\[
+  Q(t, z) \;=\; \sum_{j=1}^k Q\bigl(\sigma(s_j) t,\; \tau(s_j) z\bigr).
+\]
+By~\eqref{eq:cross6}, $\sum_{j=1}^k (\sigma s_j)^2 - 1 = \sum_{j=1}^k |\sigma(s_j) - \tau(s_j)|^2 > 0$ because at least one $s_j \notin \Q$. Hence $Q(t, 0) = \bigl(\sum_j (\sigma s_j)^2\bigr) Q(t, 0)$ forces $Q(t, 0) = 0$, and by positive semidefiniteness all cross terms between $t$ and $z$ vanish. On the complex slot, decompose $Q(0, z) = z^* H z + \operatorname{Re}(z^t S z)$ with $H$ Hermitian and $S$ complex symmetric. Summing over $j$ preserves $z^* H z$ (since $\sum_j |\tau s_j|^2 = 1$) and multiplies $S$ by $\lambda := \sum_j (\tau s_j)^2$. By the triangle inequality, $|\lambda| \le \sum_j |\tau s_j|^2 = 1$, with $\lambda = 1$ only if every $\tau(s_j) \in \R$; since $\tau(K) \cap \R = \Q$ and some $s_j \notin \Q$, we have $\lambda \ne 1$. Replacing $z$ by $e^{i\phi} z$ in $\operatorname{Re}((1 - \lambda) z^t S z) = 0$ forces $S = 0$. Therefore $Q(t, z) = z^* H z$ with $H \succeq 0$. Normalization at the root list $A$ uniquely determines $H$ (a positive scalar $c = (\sum_j \nu(x_j))^{-1}$ for scalars, and $\rho = H^t$ of trace~$1$ for $A = I_r$).
+\end{proof}
+
+\section{Sharp Minimum \texorpdfstring{$k_{\min}(\Z[\sqrt[3]{2}]) = 4$}{kmin = 4} over the Benchmark Order}\label{sec:bench4}
+
+Let $K_0 = \Q(\theta)$ with $\theta = \sqrt[3]{2} \in \R_{>0}$ and benchmark order $\Ocal_0 = \Z[\theta]$, whose discriminant is $\disc(\Ocal_0) = -108 = -2^2 \cdot 3^3$. Let
+\[
+  \varepsilon \;=\; 1 + \theta + \theta^2 \;\in\; \Ocal_0^\times
+\]
+be the fundamental unit ($\varepsilon^{-1} = \theta - 1$, $\nu(\varepsilon) = \theta - 1$). Then
+\begin{align*}
+  1 + \varepsilon &\;=\; 2 + \theta + \theta^2 \;=\; \theta\varepsilon, \\
+  \varepsilon^2 &\;=\; 5 + 4\theta + 3\theta^2, \\
+  1 + 2\varepsilon &\;=\; 3 + 2\theta + 2\theta^2 \;=\; v_{\mathrm{Lean}},
+\end{align*}
+where $v_{\mathrm{Lean}}$ is the second entry of the binary splitter $(U,V)$ from \texttt{BornRuleFromArithmetic.lean}, and the first entry $u_{\mathrm{Lean}} = 2 + 2\theta + \theta^2$ satisfies
+\begin{equation}\label{eq:lean-link}
+  2\nu(\varepsilon) + 2\nu(\varepsilon^2) \;=\; 2(\theta - 1) + 2(1 - 2\theta + \theta^2) \;=\; 2\theta^2 - 2\theta \;=\; \nu(u_{\mathrm{Lean}}),
+\end{equation}
+so that $\nu(1 + 2\varepsilon) + 2\nu(\varepsilon) + 2\nu(\varepsilon^2) = \nu(v_{\mathrm{Lean}}) + \nu(u_{\mathrm{Lean}}) = 1$.
+
+Define the $4$-output, $2$-input integer gate $R_4^{\mathrm{bench}} \in \Mat_{4 \times 2}(\Z[\theta])$ by
+\begin{equation}\label{eq:R4bench}
+  R_4^{\mathrm{bench}}(x, y) \;=\; \begin{pmatrix} \theta\varepsilon & -\varepsilon \\ -\varepsilon & \theta\varepsilon \\ \varepsilon & -\varepsilon \\ \varepsilon^2 & -\varepsilon^2 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix}
+  \;=\; \bigl(\theta\varepsilon x - \varepsilon y,\;\; -\varepsilon x + \theta\varepsilon y,\;\; \varepsilon(x - y),\;\; \varepsilon^2(x - y)\bigr).
+\end{equation}
+Observe how $R_4^{\mathrm{bench}}$ evades both residue obstructions of Theorem~\ref{thm:disc-obstruction}: modulo $\pfrak_2 = (\theta)$ ($\theta \mapsto 0$), it reduces to $\left(\begin{smallmatrix}0&1\\1&0\\1&1\\1&1\end{smallmatrix}\right)$ (weight-$3$ columns), and modulo $\pfrak_3 = (1+\theta)$ ($\theta \mapsto -1$), it reduces to $\left(\begin{smallmatrix}-1&-1\\-1&-1\\1&-1\\1&-1\end{smallmatrix}\right)$ (weight-$4$ Hadamard columns).
+
+\begin{theorem}[{Sharp Minimum Output Count over $\Z[\sqrt[3]{2}]$}]\label{thm:bench4}
+Over the benchmark order $\Ocal_0 = \Z[\sqrt[3]{2}]$, the minimum output count of a fixed integer lossless gate forcing the Born rule is
+\[
+  k_{\min}\bigl(\Z[\sqrt[3]{2}]\bigr) \;=\; 4.
+\]
+Specifically:
+\begin{enumerate}
+  \item \textbf{Lower bound:} No $3$-output lossless integer gate over $\Z[\sqrt[3]{2}]$ forces the scalar or tomographic Born rule (both $P_{\pfrak_2}$ and $P_{\pfrak_3}$ are countermodels for every $R \in \Mat_{3 \times 2}(\Z[\sqrt[3]{2}])$).
+  \item \textbf{Upper bound:} The $4$-output, $2$-input lossless gate $R_4^{\mathrm{bench}}$ in \eqref{eq:R4bench} uniquely forces the scalar Born rule on $\Z[\sqrt[3]{2}]$ and on $\Q(\sqrt[3]{2})$, as well as the tomographic Born rule on all reachable arrays from $I_r$ for every $r \ge 1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Part~(1) follows immediately from Theorem~\ref{thm:disc-obstruction}, since both $2$ and $3$ divide $\disc(\Z[\sqrt[3]{2}]) = -108$ (in fact both are totally ramified).
+
+For part~(2), we first verify that $R_4^{\mathrm{bench}}$ is lossless: using $\theta\varepsilon = 1 + \varepsilon$, the parallelogram identity in $\C$ gives
+\[
+  \nu(1 + \varepsilon) + \nu(\varepsilon) + \nu(\varepsilon) + \nu(\varepsilon^2)
+  \;=\; \frac{\nu(1 + 2\varepsilon) + 1}{2} + \nu(\varepsilon) + \nu(\varepsilon^2)
+  \;=\; \frac{1 + 1}{2} \;=\; 1,
+\]
+and the inner product of the two columns is
+\[
+  -\bigl(\overline{\tau(1+\varepsilon)}\tau(\varepsilon) + \overline{\tau(\varepsilon)}\tau(1+\varepsilon)\bigr) - \nu(\varepsilon) - \nu(\varepsilon^2)
+  \;=\; -\frac{\nu(1 + 2\varepsilon) - 1}{2} - \nu(\varepsilon) - \nu(\varepsilon^2) \;=\; 0.
+\]
+Thus $(R_4^{\mathrm{bench}})_\tau^* (R_4^{\mathrm{bench}})_\tau = I_2$.
+
+\paragraph{Verification of (H1) and (H2).}
+Write the two scalar columns $S_+(x) := R_4^{\mathrm{bench}}(x,0) = (\theta\varepsilon x, -\varepsilon x, \varepsilon x, \varepsilon^2 x)$ and $S_-(x) := R_4^{\mathrm{bench}}(0,x) = (-\varepsilon x, \theta\varepsilon x, -\varepsilon x, -\varepsilon^2 x)$. Note the exact relation
+\[
+  (\theta\varepsilon)^3 \;=\; \theta^3 \varepsilon^3 \;=\; 2\varepsilon^3,
+  \qquad\text{hence}\qquad
+  (\theta\varepsilon)^4 \;=\; 2\theta\varepsilon^4 \;=\; \bigl(R_4^{\mathrm{bench}}(\theta\varepsilon^3, -\theta\varepsilon^3)\bigr)_3.
+\]
+Starting from $(1)$, construct an explicit scalar column $D_4^{\mathrm{bench}}$ as follows:
+\begin{enumerate}
+  \item Apply $S_-$ twice to $(1)$ to obtain the $16$-entry list $S_-^2(1) = \{+\varepsilon^2 : 4,\; +\varepsilon^3 : 4,\; +\varepsilon^4 : 1,\; -\theta\varepsilon^2 : 4,\; -\theta\varepsilon^3 : 2,\; +\theta^2\varepsilon^2 : 1\}$.
+  \item Set aside $2$ of the $4$ copies of $-\theta\varepsilon^2$, and apply $S_-$ twice more to the remaining $14$ entries. The resulting multiset has only two entries of multiplicity~$1$: $+\varepsilon^8$ and $+(\theta\varepsilon)^4 = 2\theta\varepsilon^4$, while $+\varepsilon^4$ occurs with multiplicity~$16$.
+  \item Apply $S_-^2$ to $1$ of the $16$ copies of $+\varepsilon^4$; this creates a second copy of $+\varepsilon^8$ without introducing any entry of multiplicity~$1$.
+  \item Apply $S_+$ to the $2$ reserved copies of $-\theta\varepsilon^2$, producing $2$ copies each of $-\theta^2\varepsilon^3$, $+\theta\varepsilon^3$, $-\theta\varepsilon^3$, and $-\theta\varepsilon^4$. Apply $R_4^{\mathrm{bench}}$ to the two pairs $(+\theta\varepsilon^3, -\theta\varepsilon^3)$; its third output produces $2$ copies of $2\theta\varepsilon^4 = (\theta\varepsilon)^4$ (bringing its multiplicity to~$3$), while all other outputs occur in pairs.
+  \item Finally, apply $S_-$ to the $2$ copies of $-\theta^2\varepsilon^3 = (-30, -24, -19)$.
+\end{enumerate}
+Direct integer arithmetic (verified in \texttt{verify\_gates.py}) confirms that $D_4^{\mathrm{bench}}$ has $257$ entries across $18$ distinct values, every entry has multiplicity at least~$2$ (establishing~(H1)), $\sum_{c \in D_4^{\mathrm{bench}}} \nu(c) = 1$, and for every entry $c \in D_4^{\mathrm{bench}}$ both $+c/\varepsilon$ and $-c/\varepsilon$ are reachable from $(1)$ via $S_+$, $S_-$, and $R_4^{\mathrm{bench}}(\varepsilon x, -\varepsilon x)$ (establishing~(H2) with $\alpha = \varepsilon$).
+
+\paragraph{Module structure of $M$.}
+Since $M$ is closed under multiplication by $\varepsilon$ and $\varepsilon^2$ (via $S_+$), it is closed under $\varepsilon^2 - 4\varepsilon = (5 + 4\theta + 3\theta^2) - (4 + 4\theta + 4\theta^2) = 1 - \theta^2$, hence under $\theta^2$ and $\theta = \varepsilon - 1 - \theta^2$. Thus $M$ is an $\Ocal_0$-module, and in particular $\varepsilon M = M$.
+
+\paragraph{Forcing the parallelogram identity on $M$.}
+By Lemma~\ref{lem:framework}(1), we obtain $F_1 : M \to \R_{\ge 0}$ with $F_1(0) = 0$ satisfying
+\begin{equation}\label{eq:F1-bench}
+  F_1(x) + F_1(y) \;=\; F_1(\theta\varepsilon x - \varepsilon y) + F_1(-\varepsilon x + \theta\varepsilon y) + F_1(\varepsilon(x-y)) + F_1(\varepsilon^2(x-y)) \qquad \forall x, y \in M.
+\end{equation}
+Decompose $F_1 = E + O$ into its even part $E(x) := \tfrac{1}{2}(F_1(x) + F_1(-x)) \ge 0$ and odd part $O(x) := \tfrac{1}{2}(F_1(x) - F_1(-x))$ (with $|O(x)| \le E(x)$). By homogeneity of~\eqref{eq:F1-bench}, both $E$ and $O$ satisfy~\eqref{eq:F1-bench}.
+
+\emph{Step 1: Identifying the even part $E$.} Set $v := 1 + 2\varepsilon = 3 + 2\theta + 2\theta^2$ (note $\nu(v) = 1 + 2\theta - 2\theta^2 \approx 0.3455 < 1$). For any $z, w \in M$, substitute $x = z + w$, $y = w - z$ into~\eqref{eq:F1-bench} for $E$. Since $\theta\varepsilon - \varepsilon = 1$ and $\theta\varepsilon + \varepsilon = 1 + 2\varepsilon = v$, we obtain $\theta\varepsilon x - \varepsilon y = vz + w$ and $-\varepsilon x + \theta\varepsilon y = -vz + w$. Using $E(-a) = E(a)$, equation~\eqref{eq:F1-bench} becomes
+\begin{equation}\label{eq:E-bench-zw}
+  E(z + w) + E(z - w) \;=\; E(vz + w) + E(vz - w) + E(2\varepsilon z) + E(2\varepsilon^2 z).
+\end{equation}
+Setting $w = 0$ gives
+\begin{equation}\label{eq:E-bench-w0}
+  2E(z) \;=\; 2E(vz) + E(2\varepsilon z) + E(2\varepsilon^2 z).
+\end{equation}
+Define the parallelogram defect $G_E(z, w) := E(z + w) + E(z - w) - 2E(z) - 2E(w)$. Subtracting~\eqref{eq:E-bench-w0} and $2E(w)$ from~\eqref{eq:E-bench-zw} gives $G_E(z, w) = G_E(vz, w)$. Since $E$ is even, $G_E$ is symmetric in $(z, w)$, and therefore
+\[
+  G_E(vz, vw) \;=\; G_E(z, vw) \;=\; G_E(vw, z) \;=\; G_E(w, z) \;=\; G_E(z, w).
+\]
+Now define $Q(z) := E(z) - E(vz) = \tfrac{1}{2}\bigl(E(2\varepsilon z) + E(2\varepsilon^2 z)\bigr) \ge 0$. For all $z, w \in M$,
+\[
+  Q(z + w) + Q(z - w) - 2Q(z) - 2Q(w) \;=\; G_E(z, w) - G_E(vz, vw) \;=\; 0.
+\]
+Hence $Q$ satisfies the exact parallelogram identity on $M$! Moreover, since multiplication by $v$ commutes with $\theta\varepsilon, \varepsilon, \varepsilon^2$, setting $y = 0$ in~\eqref{eq:F1-bench} for $E$ shows that $Q$ satisfies the scalar identity $Q(x) = Q(\theta\varepsilon x) + 2Q(\varepsilon x) + Q(\varepsilon^2 x)$. By the stationary quadratic form argument of Lemma~\ref{lem:framework}(2), there exists a positive semidefinite Hermitian matrix $H_0$ (a scalar $c_0 \ge 0$ in the scalar case) such that $Q(z) = z_\tau^* H_0 z_\tau$ (equivalently $Q(z) = c_0\nu(z)$ for scalars). In particular, $Q(vz) = \nu(v) Q(z)$.
+
+Define the residual function
+\[
+  H(z) \;:=\; E(z) - \frac{1}{1 - \nu(v)}\, Q(z) \qquad (z \in M).
+\]
+Then $H(z) - H(vz) = Q(z) - Q(z) = 0$, so $H(vz) = H(z)$ for all $z \in M$. Iterating yields $H(z) = H(v^n z) = E(v^n z) - \frac{\nu(v)^n}{1 - \nu(v)} Q(z) \ge -\frac{\nu(v)^n}{1 - \nu(v)} Q(z) \to 0$ as $n \to \infty$ (since $0 < \nu(v) < 1$), so $H(z) \ge 0$ for all $z \in M$. Furthermore, since $2\nu(\varepsilon) + 2\nu(\varepsilon^2) = 1 - \nu(v)$, we have
+\[
+  H(2\varepsilon z) + H(2\varepsilon^2 z)
+  \;=\; \bigl(E(2\varepsilon z) + E(2\varepsilon^2 z)\bigr) - \frac{4(\nu(\varepsilon) + \nu(\varepsilon^2))}{1 - \nu(v)}\, Q(z)
+  \;=\; 2Q(z) - 2Q(z) \;=\; 0.
+\]
+Since $H \ge 0$, this forces $H(2\varepsilon z) = 0$ for all $z \in M$, and because $\varepsilon \in \Ocal_0^\times$ preserves $M$, we obtain $H(2z) = 0$ for all $z \in M$.
+
+Because both $E$ and $z \mapsto \frac{1}{1-\nu(v)} Q(z)$ satisfy~\eqref{eq:F1-bench}, so does their difference $H$, and $H$ is even. Substitute $y = \theta x$ into~\eqref{eq:F1-bench} for $H$. Using $\theta\varepsilon - \varepsilon\theta = 0$, $(\theta^2 - 1)\varepsilon = (\theta + 1)(\theta - 1)\varepsilon = \theta + 1$, and $\varepsilon(1 - \theta) = -1$, we obtain
+\[
+  R_4^{\mathrm{bench}}(x, \theta x) \;=\; \bigl(0,\;\; (\theta + 1)x,\;\; -x,\;\; -\varepsilon x\bigr),
+\]
+whence $H(x) + H(\theta x) = H((\theta + 1)x) + H(x) + H(\varepsilon x)$. Cancelling $H(x)$ gives
+\[
+  H(\theta x) \;=\; H((\theta + 1)x) + H(\varepsilon x) \;\ge\; H(\varepsilon x) \;\ge\; 0 \qquad \forall x \in M.
+\]
+Using $\varepsilon M = M$ and $\theta^3 = 2$, this cascades in three steps:
+\[
+  H(2z) = 0 \;\Longrightarrow\; H(\theta^2 z) = 0 \;\Longrightarrow\; H(\theta z) = 0 \;\Longrightarrow\; H(z) = 0 \qquad \forall z \in M.
+\]
+Therefore $E(z) = \frac{1}{1 - \nu(v)} Q(z)$ for all $z \in M$.
+
+\emph{Step 2: Killing the odd part $O$.} Setting $y = 0$ in~\eqref{eq:F1-bench} for the odd function $O$ cancels $O(-\varepsilon x) + O(\varepsilon x) = 0$, leaving
+\[
+  O(x) \;=\; O(\theta\varepsilon x) + O(\varepsilon^2 x) \qquad \forall x \in M.
+\]
+Since $|O(x)| \le E(x)$ and $E(ax) = \nu(a) E(x)$ for every $a \in \Ocal_0$, if $E(x) = 0$ then $O(x) = 0$. Let $C := \sup_{x \in M,\, E(x) > 0} |O(x)| / E(x) \le 1$. For every $x \in M$ with $E(x) > 0$,
+\[
+  |O(x)| \;\le\; |O(\theta\varepsilon x)| + |O(\varepsilon^2 x)|
+  \;\le\; C\bigl(\nu(\theta\varepsilon) + \nu(\varepsilon^2)\bigr) E(x).
+\]
+Since $\nu(\theta\varepsilon) + 2\nu(\varepsilon) + \nu(\varepsilon^2) = 1$, we have $\nu(\theta\varepsilon) + \nu(\varepsilon^2) = 1 - 2\nu(\varepsilon) = 3 - 2\theta \approx 0.4802 < 1$. Dividing by $E(x)$ and taking the supremum yields $C \le (3 - 2\theta) C$, hence $C = 0$ and $O \equiv 0$.
+
+Thus $F_1 = E = \frac{1}{1 - \nu(v)} Q$ satisfies the parallelogram identity on $M$, and Lemma~\ref{lem:framework}(2) completes the proof.
+\end{proof}
+
+\section{Sharp Global Minimum \texorpdfstring{$\min_{\Ocal} k_{\min}(\Ocal) = 3$}{min kmin = 3} over Mixed Cubic Orders}\label{sec:global3}
+
+By Proposition~\ref{prop:floor3}, $k_{\min}(\Ocal) \ge 3$ for every mixed cubic order $\Ocal$, and by Theorem~\ref{thm:disc-obstruction}, $k_{\min}(\Ocal) = 3$ is only possible when $\gcd(\disc(\Ocal), 6) = 1$. We now show that $k = 3$ is achieved already in the first two mixed cubic fields ($\disc = -23$ and $\disc = -31$).
+
+\subsection{The Three-Output Gate over \texorpdfstring{$\Ocal_{-23} = \Z[\theta]/(\theta^3 - \theta - 1)$}{O(-23)}}
+
+Let $K_{-23} = \Q(\theta)$ where $\theta > 1$ is the real root of $x^3 - x - 1 = 0$ (the plastic number, $\theta \approx 1.324718$), and $\Ocal_{-23} = \Z[\theta]$ its maximal order of discriminant $-23$ (both $2$ and $3$ are inert). Since $N_{K_{-23}/\Q}(\theta) = 1$, we have $\nu(\theta) = \theta^{-1} = \theta^2 - 1$, and
+\[
+  \theta^3 = 1 + \theta, \qquad \theta^4 = \theta + \theta^2, \qquad \theta^5 = 1 + \theta + \theta^2, \qquad \theta^7 = 1 + 2\theta + 2\theta^2.
+\]
+Observe that $\theta^5 - \theta^4 = 1$, $\theta^5 + \theta^4 = \theta^7$, and $\nu(\theta^3) + \nu(\theta^4) + \nu(\theta^5) = \theta^{-3} + \theta^{-4} + \theta^{-5} = \theta^{-5}(1 + \theta + \theta^2) = 1$, equivalently $\nu(\theta^7) + 2\nu(\theta^3) = 1$. Define the $3$-output, $2$-input integer gate
+\begin{equation}\label{eq:R3-23}
+  R_{3,-23}(x, y) \;=\; \begin{pmatrix} \theta^5 & -\theta^4 \\ -\theta^4 & \theta^5 \\ \theta^3 & -\theta^3 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix}
+  \;=\; \bigl(\theta^5 x - \theta^4 y,\;\; -\theta^4 x + \theta^5 y,\;\; \theta^3(x - y)\bigr).
+\end{equation}
+
+\subsection{The Three-Output Gate over \texorpdfstring{$\Ocal_{-31} = \Z[u]/(u^3 - u^2 - 1)$}{O(-31)}}
+
+Let $K_{-31} = \Q(u)$ where $u > 1$ is the real root of $x^3 - x^2 - 1 = 0$ ($u \approx 1.465571$), and $\Ocal_{-31} = \Z[u]$ its maximal order of discriminant $-31$ ($2$ is inert; $3\Ocal_{-31} = \pfrak\qfrak$). Again $N_{K_{-31}/\Q}(u) = 1$, so $\nu(u) = u^{-1} = u^2 - u$, while $u^3 - u^2 = 1$, $u^4 = u^2 + u + 1$, and $\nu(u^2) + \nu(u^3) + \nu(u^4) = u^{-2} + u^{-3} + u^{-4} = u^{-4}(u^2 + u + 1) = 1$. Define the $3$-output, $2$-input integer gate
+\begin{equation}\label{eq:R3-31}
+  R_{3,-31}(x, y) \;=\; \begin{pmatrix} u^3 & -u^2 \\ -u^2 & u^3 \\ u^4 & -u^4 \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix}
+  \;=\; \bigl(u^3 x - u^2 y,\;\; -u^2 x + u^3 y,\;\; u^4(x - y)\bigr).
+\end{equation}
+
+To treat the unit-scaling recurrences of both gates at once, we record an elementary lemma on nonnegative two-sided linear recurrences.
+
+\begin{lemma}[Nonnegative Two-Sided Recurrence Rigidity]\label{lem:recurrence}
+\begin{enumerate}
+  \item Every nonnegative two-sided sequence $f : \Z \to \R_{\ge 0}$ satisfying $f(n) = f(n+3) + f(n+4) + f(n+5)$ for all $n \in \Z$ has the form $f(n) = f(0)\,\theta^{-n}$ for all $n \in \Z$ (where $\theta^3 = \theta + 1$).
+  \item Every nonnegative two-sided sequence $f : \Z \to \R_{\ge 0}$ satisfying $f(n) = f(n+2) + f(n+3) + f(n+4)$ for all $n \in \Z$ has the form $f(n) = f(0)\,u^{-n}$ for all $n \in \Z$ (where $u^3 = u^2 + 1$).
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For~(1), the characteristic polynomial factors as
+\[
+  r^5 + r^4 + r^3 - 1 \;=\; (r^3 + r^2 - 1)(r^2 + 1).
+\]
+Its five roots are distinct: $r_1 = \theta^{-1} \in (0,1)$, the conjugate pair $r_2 = \tau(\theta)^{-1}$ and $r_3 = \bar\tau(\theta)^{-1}$ of modulus $|r_2| = |\tau(\theta)|^{-1} = \sqrt{\theta} > 1$ (since $\theta |\tau(\theta)|^2 = N(\theta) = 1$), and $r_4, r_5 = \pm i$. Hence there exist $c_1, b_1, b_2 \in \R$ and $c_2 = \rho e^{i\alpha} \in \C$ ($\rho \ge 0$) such that
+\[
+  f(n) \;=\; c_1 \theta^{-n} + 2\rho\,\theta^{n/2}\cos(n\psi + \alpha) + b_1 \cos\bigl(\tfrac{\pi n}{2}\bigr) + b_2 \sin\bigl(\tfrac{\pi n}{2}\bigr) \qquad (\forall n \in \Z),
+\]
+where $r_2 = \sqrt{\theta}\, e^{i\psi}$ with $\psi \notin \pi\Z$ (so $|\sin\psi| > 0$). Since $f \ge 0$ and $f(n) = f(n+3)+f(n+4)+f(n+5)$, we have $0 \le f(n+3) \le f(n)$ for all $n \ge 0$, so $f(n)$ is bounded on $\Z_{\ge 0}$. For any $\varphi \in \R$, the identity $\cos(\varphi + \psi) - \cos\psi \cos\varphi = -\sin\psi \sin\varphi$ implies $\max\bigl(|\cos\varphi|,\, |\cos(\varphi+\psi)|\bigr) \ge \frac{|\sin\psi|}{3} > 0$: indeed, if both were strictly below $\delta := |\sin\psi|/3$, then $|\sin\varphi| = \sqrt{1 - \cos^2\varphi} > \sqrt{1 - 1/9} > 2/3$, giving $|\sin\psi|\cdot\frac{2}{3} < 2\delta = \frac{2}{3}|\sin\psi|$, contradiction. Thus if $\rho > 0$, then $|2\rho\theta^{n/2}\cos(n\psi + \alpha)|$ is unbounded on $\Z_{\ge 0}$ while the remaining terms are $O(1)$, contradicting boundedness of $f$. Hence $\rho = 0$. Finally, letting $m \to +\infty$ in $f(4m + j) \ge 0$ for $j = 0, 1, 2, 3$ gives $b_1 \ge 0$, $b_2 \ge 0$, $-b_1 \ge 0$, $-b_2 \ge 0$, so $b_1 = b_2 = 0$ and $f(n) = c_1 \theta^{-n} = f(0)\theta^{-n}$.
+
+For~(2), the characteristic polynomial factors as $r^4 + r^3 + r^2 - 1 = (r^3 + r - 1)(r + 1)$, with distinct roots $u^{-1} \in (0,1)$, $\tau(u)^{-1}, \bar\tau(u)^{-1}$ of modulus $\sqrt{u} > 1$, and $-1$. Boundedness on $\Z_{\ge 0}$ (via $0 \le f(n+2) \le f(n)$) kills the conjugate pair by the exact same argument, leaving $f(n) = c_1 u^{-n} + b(-1)^n \ge 0$; taking $n = 2m$ and $n = 2m+1$ as $m \to \infty$ gives $b = 0$, hence $f(n) = f(0)u^{-n}$.
+\end{proof}
+
+\begin{theorem}[Sharp Global Minimum $k = 3$ over Mixed Cubic Orders]\label{thm:global3}
+The global minimum output count of a fixed integer lossless gate forcing the Born rule across all mixed cubic orders is
+\[
+  \min_{\Ocal}\, k_{\min}(\Ocal) \;=\; 3.
+\]
+Specifically, both the $3$-output gate $R_{3,-23} \in \Mat_{3 \times 2}(\Ocal_{-23})$ of \eqref{eq:R3-23} and the $3$-output gate $R_{3,-31} \in \Mat_{3 \times 2}(\Ocal_{-31})$ of \eqref{eq:R3-31} uniquely force the scalar Born rule (on $\Ocal$ and on $K$) and the tomographic Born rule (on all reachable arrays from $I_r$ for every $r \ge 1$).
+\end{theorem}
+\begin{proof}
+The lower bound $k_{\min}(\Ocal) \ge 3$ is Proposition~\ref{prop:floor3}.
+
+\paragraph{Proof for $R_{3,-23}$.}
+Direct verification gives $(R_{3,-23})_\tau^* (R_{3,-23})_\tau = I_2$: each column has squared modulus $\nu(\theta^5) + \nu(\theta^4) + \nu(\theta^3) = 1$, and the cross product is $-\nu(\theta^4)(\tau(\theta) + \bar\tau(\theta)) - \nu(\theta^3) = -(-\theta)\theta^{-4} - \theta^{-3} = 0$.
+
+\emph{Conditions (H1)--(H2) and module structure.} Put $S_+(x) := R_{3,-23}(x,0) = (\theta^5 x, -\theta^4 x, \theta^3 x)$ and $S_-(x) := R_{3,-23}(0,x) = (-\theta^4 x, \theta^5 x, -\theta^3 x)$. In terms of $s := -\theta$, $S_+(x)$ is multiplication by the formal list $-(s^3 + s^4 + s^5)$, so $S_+^2(x)$ has all positive signs $+(s^6 + 2s^7 + 3s^8 + 2s^9 + s^{10})$, and $S_+^6(1) = (s^3 + s^4 + s^5)^6$ has exponents $18 \le k \le 30$ with only $s^{18}$ and $s^{30}$ of multiplicity~$1$ (while $s^{20}$ has multiplicity~$21$). Applying $S_+^2$ to the unique copy of $s^{18}$ and to $1$ copy of $s^{20}$ produces a reachable $745$-entry scalar column $D_{3,-23}$ supported on $\{(-\theta)^k : 19 \le k \le 30\}$ with multiplicities
+\[
+  (6, 20, 50, 90, 126, 142, 128, 94, 54, 25, 8, 2),
+\]
+all at least~$2$, verifying~(H1). For~(H2) with $\alpha = \theta^3$, every $k \in \{19,\dots,30\}$ satisfies $k - 6 \ge 13 \ge 6$ (the Frobenius number of $\{3,4,5\}$ is~$5$), so $k - 3$ can be written as $3 + \sum_j a_j$ with $a_j \in \{3,4,5\}$. Because $S_+(x)$ contains $+\theta^3 x$ while $S_-(x)$ contains $-\theta^3 x$, choosing $S_+$ or $S_-$ on the factor~$3$ produces both $+(-\theta)^k/\theta^3$ and $-(-\theta)^k/\theta^3$ from $(1)$, verifying~(H2). Since $M$ is closed under multiplication by $\theta^3 = 1 + \theta$, it is closed under $\theta = \theta^3 - 1$ and hence is an $\Ocal_{-23}$-module (with $\theta M = M$).
+
+\emph{Forcing the parallelogram identity.} By Lemma~\ref{lem:framework}(1), $F_1 : M \to \R_{\ge 0}$ satisfies $F_1(0) = 0$ and
+\begin{equation}\label{eq:F1-23}
+  F_1(x) + F_1(y) \;=\; F_1(\theta^5 x - \theta^4 y) + F_1(-\theta^4 x + \theta^5 y) + F_1(\theta^3(x - y)) \qquad \forall x, y \in M.
+\end{equation}
+Comparing~\eqref{eq:F1-23} at $(x, 0)$ and $(0, x)$ yields
+\[
+  F_1(\theta^5 x) + F_1(-\theta^4 x) + F_1(\theta^3 x) \;=\; F_1(x) \;=\; F_1(-\theta^4 x) + F_1(\theta^5 x) + F_1(-\theta^3 x),
+\]
+so $F_1(\theta^3 x) = F_1(-\theta^3 x)$ for all $x \in M$. Because $\theta^3 \in \Ocal_{-23}^\times$ preserves $M$, \emph{$F_1$ is automatically even}: $F_1(-z) = F_1(z)$ for all $z \in M$.
+
+With $F_1$ even, setting $y = 0$ in~\eqref{eq:F1-23} gives $F_1(x) = F_1(\theta^3 x) + F_1(\theta^4 x) + F_1(\theta^5 x)$ for all $x \in M$. For any fixed $z \in M$, the two-sided nonnegative sequence $f(n) := F_1(\theta^n z)$ ($n \in \Z$) satisfies Lemma~\ref{lem:recurrence}(1), whence
+\begin{equation}\label{eq:scale-23}
+  F_1(\theta^n z) \;=\; \theta^{-n} F_1(z) \qquad \forall n \in \Z,\; \forall z \in M.
+\end{equation}
+Now substitute $x = z + w$, $y = w - z$ into~\eqref{eq:F1-23}. Since $\theta^5 - \theta^4 = 1$ and $\theta^5 + \theta^4 = \theta^7$, using evenness of $F_1$ gives
+\[
+  F_1(z + w) + F_1(z - w) \;=\; F_1(\theta^7 z + w) + F_1(\theta^7 z - w) + F_1(2\theta^3 z).
+\]
+Setting $w = 0$ gives $2F_1(z) = 2F_1(\theta^7 z) + F_1(2\theta^3 z)$. Subtracting this and $2F_1(w)$ shows that the symmetric parallelogram defect $G(z, w) := F_1(z + w) + F_1(z - w) - 2F_1(z) - 2F_1(w)$ satisfies $G(\theta^7 z, w) = G(z, w)$. By symmetry $G(z,w) = G(w,z)$ and~\eqref{eq:scale-23} with $n = 7$,
+\[
+  G(z, w) \;=\; G(\theta^7 z, \theta^7 w) \;=\; \theta^{-7} G(z, w).
+\]
+Since $\theta^{-7} \ne 1$, $G(z, w) = 0$ for all $z, w \in M$. Lemma~\ref{lem:framework}(2) concludes the proof for $R_{3,-23}$.
+
+\paragraph{Proof for $R_{3,-31}$.}
+Each column of $R_{3,-31}$ has squared modulus $\nu(u^3) + \nu(u^2) + \nu(u^4) = 1$, and the cross product is $-\nu(u^2)(\tau(u) + \bar\tau(u)) - \nu(u^4) = -(1 - u)u^{-2} - u^{-4} = u^{-4}(-u^2 + u^3 - 1) = 0$.
+
+\emph{Conditions (H1)--(H2) and module structure.} Here $S_-(x) := R_{3,-31}(0, x) = (-u^2 x, u^3 x, -u^4 x) = -(s^2 + s^3 + s^4)x$ for $s := -u$. Starting from $S_-^6(1) = (s^2 + s^3 + s^4)^6$ (exponents $12 \le k \le 24$) and applying $S_-^2$ to the unique copy of $s^{12}$ and to $1$ copy of $s^{16}$ yields a $745$-entry reachable scalar column $D_{3,-31}$ supported on $\{(-u)^k : 13 \le k \le 24\}$ with multiplicities
+\[
+  (6, 21, 50, 90, 128, 144, 128, 92, 52, 24, 8, 2),
+\]
+all at least~$2$, verifying~(H1). With $\alpha = u^4$, since $S_+$ contains $+u^4 x$, $S_-$ contains $-u^4 x$, and every $k \in \{13,\dots,24\}$ satisfies $k - 8 \ge 5 \ge 2$ (all integers $\ge 2$ are sums from $\{2,3,4\}$), both $+(-u)^k/u^4$ and $-(-u)^k/u^4$ are reachable from $(1)$, verifying~(H2). Since $u^4 - u^3 = u$, $M$ is an $\Ocal_{-31}$-module with $uM = M$.
+
+\emph{Forcing the parallelogram identity.} Comparing $R_{3,-31}(x,0)$ and $R_{3,-31}(0,x)$ gives $F_1(u^4 x) = F_1(-u^4 x)$, so $F_1$ is even (as $u^4 \in \Ocal_{-31}^\times$). Lemma~\ref{lem:recurrence}(2) then yields
+\begin{equation}\label{eq:scale-31}
+  F_1(u^n z) \;=\; u^{-n} F_1(z) \qquad \forall n \in \Z,\; \forall z \in M.
+\end{equation}
+Set $u_{\mathrm{eff}} := u^3 + u^2 = 2u^2 + 1$. Note that $\nu(u_{\mathrm{eff}}) = 1 - 2\nu(u^4) = 1 - 2u^{-4} \in (0, 1)$. Substituting $x = z + w$, $y = w - z$ into the $R_{3,-31}$ identity gives
+\[
+  F_1(z + w) + F_1(z - w) \;=\; F_1(u_{\mathrm{eff}} z + w) + F_1(u_{\mathrm{eff}} z - w) + F_1(2 u^4 z).
+\]
+As in Theorem~\ref{thm:bench4}, $Q(z) := F_1(z) - F_1(u_{\mathrm{eff}} z) = \tfrac{1}{2} F_1(2u^4 z)$ satisfies the exact parallelogram identity and the scalar identity of $R_{3,-31}$, so by Lemma~\ref{lem:framework}(2), $Q(z) = z_\tau^* H_0 z_\tau$ (in particular $Q(az) = \nu(a) Q(z)$ for all $a \in \Ocal_{-31}$). Define
+\[
+  H(z) \;:=\; F_1(z) - \frac{1}{1 - \nu(u_{\mathrm{eff}})}\, Q(z) \qquad (z \in M).
+\]
+Then $H(u_{\mathrm{eff}} z) = H(z)$ for all $z \in M$, so $H(z) = H(u_{\mathrm{eff}}^n z) \ge -\frac{\nu(u_{\mathrm{eff}})^n}{1 - \nu(u_{\mathrm{eff}})} Q(z) \to 0$ as $n \to \infty$, whence $H \ge 0$. Moreover, $H$ is even, satisfies the $R_{3,-31}$ two-input identity, and satisfies $H(u^n z) = u^{-n} H(z)$ for all $n \in \Z$ by~\eqref{eq:scale-31}. Now substitute $y = u x$ into the $R_{3,-31}$ identity for $H$. Using $u^3 - u^2 = 1$ (so $u^2(u - 1) = 1$, $u^4(1 - u) = -u^2$, and $u^2(u^2 - 1) = u + 1$), we have
+\[
+  R_{3,-31}(x, ux) \;=\; \bigl(0,\;\; (u + 1)x,\;\; -u^2 x\bigr).
+\]
+Thus $H(x) + H(ux) = H((u+1)x) + H(u^2 x)$, i.e.,
+\[
+  H((u + 1)x) \;=\; (1 + u^{-1} - u^{-2})\, H(x) \qquad \forall x \in M.
+\]
+Finally, observe the exact identity $u^2(u + 1) = u^3 + u^2 = u_{\mathrm{eff}}$. Applying $H(u_{\mathrm{eff}} x) = H(x)$ and $H(u^2 y) = u^{-2} H(y)$ together yields
+\[
+  H(x) \;=\; H(u_{\mathrm{eff}} x) \;=\; H\bigl(u^2(u+1)x\bigr) \;=\; u^{-2}(1 + u^{-1} - u^{-2})\, H(x) \;=\; (1 - 2u^{-4})\, H(x),
+\]
+since $u^{-2} + u^{-3} + u^{-4} = 1$. As $2u^{-4} > 0$, this forces $H(x) = 0$ for all $x \in M$. Therefore $F_1 = \frac{1}{1-\nu(u_{\mathrm{eff}})} Q$ satisfies the parallelogram identity on $M$, and Lemma~\ref{lem:framework}(2) completes the proof.
+\end{proof}
+
+\subsection{The Relaxed Paired Gate \texorpdfstring{$R_{4,-23}$}{R(4,-23)} and an Infinite Family of \texorpdfstring{$3 \times 2$}{3x2} Lossless Gates}
+
+We record two companion constructions that complete the picture over mixed cubic orders.
+
+\begin{theorem}[Sharp $4$-Output Relaxed Paired Gate over $\Ocal_{-23}$]\label{thm:relpaired}
+Over $\Ocal_{-23} = \Z[\theta]/(\theta^3 - \theta - 1)$, the $4$-output relaxed paired gate
+\[
+  R_{4,-23}(x,y) \;=\; \bigl(\theta^3(x+y),\;\; \theta^3(x-y),\;\; \theta^7 x,\;\; \theta^7 y\bigr)
+\]
+is lossless and uniquely forces the scalar and tomographic Born rules.
+\end{theorem}
+\begin{proof}
+Since $2\nu(\theta^3) + \nu(\theta^7) = 2\theta^{-3} + \theta^{-7} = \theta^{-7}(2\theta^4 + 1) = 1$, $R_{4,-23}$ is lossless. Put $d := \theta^3$ and $u := \theta^7$, so $d^7 = \theta^{21} = u^3$. Starting from $(1)$ and applying $D_1(x) := R_{4,-23}(x,0) = (dx, dx, ux)$ three times along the $u$-branch gives $(d, d, du, du, du^2, du^2, u^3)$; then applying $D_1$ six further times to all copies of $d^k$ ($1 \le k \le 6$) produces a $259$-entry reachable scalar column $D_{4,-23}$ with multiplicities
+\[
+  4\,(du),\; 2\,(du^2),\; 4\,(d^2 u),\; 8\,(d^3 u),\; 16\,(d^4 u),\; 32\,(d^5 u),\; 64\,(d^6 u),\; 129\,(d^7 = u^3),
+\]
+verifying~(H1). Every entry $c \in D_{4,-23}$ has the form $c = d \cdot d^a u^b$ ($a, b \ge 0$), so $c/d = d^a u^b$ is reachable from $(1)$ by $D_1$, verifying the alternative form of~(H2) with $\alpha = d$. As before, $M$ is an $\Ocal_{-23}$-module with $dM = M$. By Lemma~\ref{lem:framework}(1), $F_1(x) + F_1(y) = F_1(d(x+y)) + F_1(d(x-y)) + F_1(ux) + F_1(uy)$; subtracting $F_1(ux) + F_1(uy)$ via $F_1(z) = 2F_1(dz) + F_1(uz)$ shows that $G(z) := F_1(dz)$ satisfies the parallelogram identity on $M$. Since $d \in \Ocal_{-23}^\times$ preserves $M$, $F_1(z) = G(d^{-1} z)$ itself satisfies the parallelogram identity on $M$ directly, and Lemma~\ref{lem:framework}(2) completes the proof.
+\end{proof}
+
+\begin{proposition}[An Infinite Family of Obstructed-Free $3 \times 2$ Lossless Gates]\label{prop:infinite-family}
+For every integer $a \ge 1$, the polynomial $f_a(t) = t^3 - a t^2 - 2t - 1$ is irreducible over $\Q$ with discriminant
+\[
+  \disc(f_a) \;=\; -4a^3 + 4a^2 - 36a + 5 \;<\; 0, \qquad \gcd\bigl(\disc(f_a), 6\bigr) \;=\; 1,
+\]
+so $\Ocal_a := \Z[t]/(f_a(t))$ is a mixed cubic order escaping the discriminant obstruction of Theorem~\ref{thm:disc-obstruction}. In every $\Ocal_a$, the $3$-output, $2$-input integer matrix
+\[
+  R_3^{(a)}(x,y) \;=\; \bigl((1 + t)x - t y,\;\; -t x + (1 + t)y,\;\; t^2(x - y)\bigr)
+\]
+is lossless, and because both $t$ and $t^2$ are units of $\Ocal_a$, $R_3^{(a)} \bmod \pfrak$ is never a generalized sub-permutation matrix for any prime ideal $\pfrak$ of $\Ocal_{K_a}$. (The case $a = 1$ recovers $\Ocal_{-31}$ via $t = u^2$, $1+t = u^3$, $t^2 = u^4$.)
+\end{proposition}
+\begin{proof}
+Since $f_a(\pm 1) \in \{-a-2, -a\}$ are both nonzero for $a \ge 1$, $f_a$ is irreducible over $\Q$. Its discriminant is $-4a^3 + 4a^2 - 36a + 5 < 0$ for all $a \ge 1$ (since $4a^2(a-1) + 36a > 5$), so $K_a = \Q[t]/(f_a)$ has signature $(1,1)$; moreover $\disc(f_a) \equiv 1 \pmod 2$ and $\disc(f_a) \equiv 2 - a^3 + a^2 \in \{1, 2\} \pmod 3$, giving $\gcd(\disc(\Ocal_a), 6) = 1$. Because $N(t) = 1$, we have $\nu(t) = t^{-1}$, $\nu(t^2) = t^{-2}$, and $\tau(t) + \bar\tau(t) = a - t$, whence
+\[
+  \nu(1 + 2t) + 2\nu(t^2) \;=\; 1 + 2(a - t) + 4t^{-1} + 2t^{-2} \;=\; 1 + 2t^{-2}(a t^2 - t^3 + 2t + 1) \;=\; 1,
+\]
+confirming $(R_3^{(a)})_\tau^* (R_3^{(a)})_\tau = I_2$ by Remark~\ref{rem:3x2-structure}. Since $t, t^2 \in \Ocal_a^\times$, both columns of $R_3^{(a)} \bmod \pfrak$ have at least two nonzero entries for every prime ideal $\pfrak$.
+\end{proof}
+
+\section{Lean~4 Formal Verification and Computational Checks}\label{sec:lean}
+
+Every core obstruction, finite-field classification, exact gate identity, stationary metric ray, and functional-equation Born derivation in this manuscript has been formally verified with zero \texttt{sorry}s and zero custom axioms in the standalone Lean~4.36.0 + Mathlib module \texttt{MinimumOutputGate.lean}, checked by both \texttt{lake env lean} and \texttt{leanchecker} against \texttt{tools/lean/}. Explicit circuit constructions of the duplicated scalar columns $D_4^{\mathrm{bench}}$, $D_{3,-23}$, $D_{3,-31}$, and $D_{4,-23}$ and all six ordered embedding identities are independently verified in \texttt{verify\_gates.py}.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}p{3.6cm}p{9.8cm}l@{}}
+\toprule
+Manuscript result & Lean declaration in \texttt{MinimumOutputGate.lean} & Axioms \\
+\midrule
+Theorem~\ref{thm:norm-mod-p} & \texttt{cubic\_norm\_mod\_obstruction}, \texttt{no\_six\_output\_paired\_universal} & standard \\
+Remark (mod-$3$ $\Z[\sqrt[3]{2}]$) & \texttt{bench\_mod3\_six\_output\_impossible}, \texttt{bench\_relpaired\_d\_not\_unit} & standard \\
+Lemma~\ref{lem:f2f3} ($\F_2, \F_3$) & \texttt{f2\_3x2\_orthonormal\_subperm}, \texttt{f3\_3x2\_orthonormal\_subperm} & standard \\
+Lemma~\ref{lem:f2f3} (sharpness) & \texttt{f2\_4x2\_non\_subperm}, \texttt{f3\_4x2\_non\_subperm}, \texttt{fp\_3x2\_householder\_nonzero} & standard \\
+Theorem~\ref{thm:minval} & \texttt{minValLaw\_isValid}, \texttt{minValLaw\_ne\_born} & standard \\
+Theorem~\ref{thm:bench4} (gate \& link) & \texttt{R4\_bench\_isLossless}, \texttt{R4\_bench\_lean\_link}, \texttt{R4\_bench\_cascade} & standard \\
+Theorem~\ref{thm:bench4} (Born forcing) & \texttt{R4\_bench\_forces\_parallelogram}, \texttt{R4\_bench\_stationary\_ray} & standard \\
+Theorem~\ref{thm:global3} ($R_{3,-23}$) & \texttt{R3\_23\_isLossless}, \texttt{R3\_23\_forces\_parallelogram} & standard \\
+Theorem~\ref{thm:global3} ($R_{3,-31}$) & \texttt{R3\_31\_isLossless}, \texttt{R3\_31\_forces\_parallelogram} & standard \\
+Theorem~\ref{thm:relpaired} ($R_{4,-23}$) & \texttt{R4\_23\_isLossless}, \texttt{R4\_23\_d7\_eq\_u3}, \texttt{R4\_23\_forces\_parallelogram} & standard \\
+Proposition~\ref{prop:infinite-family} & \texttt{infinite\_family\_lossless}, \texttt{infinite\_family\_disc\_coprime6} & standard \\
+\bottomrule
+\end{tabular}
+\caption{Correspondence between manuscript results and machine-checked declarations in \texttt{MinimumOutputGate.lean}. ``Standard'' denotes \texttt{[propext, Classical.choice, Quot.sound]} with no \texttt{sorryAx}.}
+\label{tab:lean}
+\end{table}
+
+\paragraph{Open Questions.}
+Three natural questions remain open:
+\begin{enumerate}
+  \item \textbf{Characterization of $k_{\min}(\Ocal) = 3$:} Is $\gcd(\disc(\Ocal), 6) = 1$ \emph{sufficient} for $k_{\min}(\Ocal) = 3$, or are there mixed cubic orders coprime to~$6$ whose unit group forces $k_{\min}(\Ocal) \ge 4$? In particular, does $R_3^{(a)}$ force the Born rule for all $a \ge 2$ in Proposition~\ref{prop:infinite-family}?
+  \item \textbf{Uniform upper bound across all mixed cubic orders:} While $k_{\min}(\Ocal) \le 16$ holds universally via \eqref{eq:pairgate} and Ko's theorem $g_\Z(3) = 6$, what is $\sup_{\Ocal} k_{\min}(\Ocal)$? Can the anti-symmetric family reduce the universal upper bound below~$16$ (for instance to $4$ or $6$)?
+  \item \textbf{Higher input counts $m \ge 3$:} When $\gcd(\disc(\Ocal), 6) > 1$, Theorem~\ref{thm:disc-obstruction} rules out $k = 3$ for every $m$, and $k = 4$ is already achieved at $m = 2$ over $\Z[\sqrt[3]{2}]$; does $k_{\min}(\Ocal) = 4$ hold for \emph{every} mixed cubic order with $\gcd(\disc(\Ocal), 6) > 1$?
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{onegate}
+J.~Gray, \emph{Arithmetic to Physics}, Sections~\texttt{onegate}, \texttt{integer}, and \texttt{synthesis} (\path{research/arithmetic-to-physics/sections/}), repository \texttt{Jason1649/Math}.
+
+\bibitem{bornlean}
+J.~Gray, \emph{The Born Rule from Cubic Arithmetic: A Standalone End-to-End Derivation with Lean~4 Verification}, \path{research/arithmetic-to-physics/born-rule-from-arithmetic/} (commit \texttt{b66052e96115a6dca23d58e29e06a6bd4811b6bc}), December~16, 2026.
+\end{thebibliography}
+
+\end{document}
