@@ -6279,4 +6279,1030 @@ condition fails requires the physical relation between the
 jointly dressed observable and the image system. No determination
 of the compact transfer or of the cosmological constant follows
 from the image Hamiltonian alone.
+
+\section{Clock calibration and the dimension of a compact dressing}
+\label{clockdressing}
+
+There are three distinct comparisons: the clock of an isolated
+probe, the normalization of its integrated supercharge, and the
+map on spatially varying insertions. We calculate the first and
+test how much the last must change even with both the radiation
+and matrix contributions available.
+
+\subsection{Which clock does the kinetic experiment fix?}
+
+Write $y=\ell x$ for physical transverse position on the commuting
+axis and $t_m=\kappa t_+$ for matrix time relative to local
+inertial light-cone time. Use the convention
+$ds^2=-2dt_+dt_-+|dy|^2$ at the measurement point. At positive
+longitudinal momentum magnitude $p^+$ the null constraint gives
+the free transverse Hamiltonian $|p_y|^2/(2p^+)$. In I.111 the
+one-image kinetic action is $\int |dx/dt_m|^2dt_m/2$.
+Changing variables gives coefficient $1/(2\ell^2\kappa)$
+on $|dy/dt_+|^2$. Thus matching the principal terms fixes
+\[
+ \kappa=(p^+\ell^2)^{-1},\qquad s=r/\ell,\qquad
+ s\tau_m=\frac{c r^2}{n p^+\ell^3}
+\]
+for a pulse of width $cr/n$ in $t_+$. In the isolated calibration
+of I.69 the dimensionless relative correction $-1/(2|x|^3)$
+has physical coefficient $-\ell^3/2=-\pi$ in the stated
+units. In particular fixed $p^+$ and this length unit give
+$s\tau_m\to\infty$ at every fixed $n$.
+
+More generally suppose throughout the pulse the matrix clock
+is monotone with speed between $c_1\kappa$ and $c_2\kappa$ in
+the physical pulse variable, for fixed positive constants.
+Pushing forward a smooth normalized compact shape of width $T$
+gives a weight of supremum at most $C/(\kappa T)$ supported
+in an interval of length at most $C\kappa T$. Counting blocks
+in \eqref{timeblocks} gives a bound $C(1+1/(s\kappa T))$.
+Thus $p^+\ell^3=o(r^2)$ suffices for the same eventual uniform
+block bound with $T=cr/n$. The local principal symbol alone
+does not give this comparison along an extended history.
+In particular the null probe experiment of I.69 does not
+construct a global null translation on de Sitter space.
+
+If the Hamiltonian in $t_+$ is $\kappa H$, its corresponding
+supercharge $\sqrt\kappa Q$ squares to it. Carrying this
+normalization to the raw cut differences would give
+\[
+ |\alpha|^2=\frac{c_i\epsilon\kappa}{V_5},\qquad
+ \frac{|\alpha|^2}{ds^2}=\frac{c_i\epsilon}{V_5 d p^+r^2},
+ \qquad
+ \frac{|\alpha|^2E}{d}=\frac{c_i\epsilon E_+}{V_5 d},
+ \quad E_+=\kappa E .
+\]
+For instance on the link of Theorem~\ref{logE} the resolution
+condition follows if $c_i$ is bounded and
+$\log(2+m)=o(V_5p^+r^2)$. The energy condition still requires
+an estimate on the state. No rescaling of a global charge
+proves that its restriction is the current in Section 21.
+
+\subsection{Removing the radiation, matrix response and collective modes}
+
+Use the fixed-family order of limits of Theorem~\ref{dwellbudget}.
+Let $y_j=v_{j+1}-v_j$ be the actual adjacent differences, with
+real Gram entries $(v_i,v_j)=-d+o_n(d)$ for $i\ne j$,
+$\epsilon^2=o(d)$. Write
+\[
+ y_j=R_j+M_j+L_j+z_j .
+\]
+Here $R_j$ are the common radiative outputs of
+Section~\ref{wholebudget}, $M_j$ the common contracted matrix
+differences including $\alpha$ of Theorem~\ref{dwellbudget},
+and the $L_j$ lie in an arbitrary real space of dimension at most
+$k_n\le n-1$, which may change with the state. All outputs use
+the same Hilbert space. Neither orthogonality nor any size bound
+on the $L_j$ is imposed. Assume the profile, time and resolution
+conditions of Theorem~\ref{dwellbudget} and the energy bounds
+\[
+ \frac{\epsilon E_{\rm exc}}{V_5d}+
+ \frac{|\alpha|^2 E}{d}=O(1)
+\]
+uniformly in the families. No small error assumption on $z_j$
+is made.
+
+\begin{theorem}[Dimension required of a dressing]\label{dressingrank}
+Put $\rho=\liminf_{n\to\infty}(n-1-k_n)/n$. Then
+\[
+ \liminf_{n\to\infty}\liminf_{\rm background}
+ \frac{\sum_{j<n}\|z_j\|^2}{n^2d}
+ \ \ge\ \frac12\left(2\rho-\frac{2}{\pi}\sin(\pi\rho)\right)^2 .
+\]
+In particular $k_n=o(n)$ leaves the full leading lower bound
+$2$. A vanishing normalized remainder requires $k_n/n\to1$.
+\end{theorem}
+\begin{proof}
+View the lists as column operators. Write $D$ for the
+$(n-1)\times n$ first difference matrix and $Y$ for the
+operator with columns $y_j$. Let $P$ project in the real
+coefficient space onto the kernel of the operator with columns
+$L_j$. Its rank is at least $m_n=n-1-k_n$.
+
+Write the original Gram matrix as
+$\operatorname{diag}(t_i)-d\mathbf1\mathbf1^T+F$ with $F$
+zero on the diagonal and $\gamma=\|F\|=o_n(d)$ at fixed $n$.
+Adding $\gamma I-F$ preserves positivity. Thus $u_i=t_i+\gamma$
+satisfy $d\sum_i u_i^{-1}\le1$ as in Section~\ref{corepulse}.
+Since $D\mathbf1=0$, the squared Hilbert--Schmidt norm satisfies
+\[
+ \|YP\|_{\rm HS}^2\ge
+ \sum_i u_i\|PD e_i\|^2-2\gamma\|D\|_{\rm HS}^2
+ \ge d\left(\sum_i\|PD e_i\|\right)^2-o_n(d).
+\]
+The last step is weighted Cauchy--Schwarz. Each column length
+is at most $\sqrt2$, so their sum is at least
+$\operatorname{tr}(PDD^T)/\sqrt2$. The sine vectors
+$\sin(\pi j l/n)$, $1\le j<n$, diagonalize the tridiagonal
+$DD^T$ with eigenvalues $2-2\cos(\pi l/n)$, $1\le l<n$.
+The trace is at least the sum of the first $m_n$ eigenvalues
+by the variational principle. After division by $n$ its lower
+limit is at least $\int_0^\rho(2-2\cos(\pi x))\,dx$.
+
+Finally $\|Z\|_{\rm HS}\ge\|YP\|_{\rm HS}-\|R\|_{\rm HS}
+-\|M\|_{\rm HS}$. The signed radiative estimate in the proof
+of Theorem~\ref{radiativeprice} gives a vanishing contribution
+after division by $n\sqrt d$ in the iterated limit, since
+$r^{-9}=\epsilon^3$. The matrix estimate gives the same by
+Theorem~\ref{dwellbudget}. This proves the inequality.
+Apply the argument along any subsequence on which the missing
+dimension fraction stays positive to obtain the last claim.
+\end{proof}
+
+\subsection{Why this is not yet a compactification theorem}
+
+At the level of positive products, take
+$v_i=\sqrt{nd}(e_i-\mathbf1/n)$ in $\mathbb R^n$. Then every
+separated entry is $-d$, and the $n-1$ adjacent differences
+are independent. They can all be assigned to $L_j$ with zero
+other outputs. Thus the dimension threshold cannot be improved
+from these data alone. The example is a Gram completion, not
+a gravitational state. A single spatially varying reference
+field can have arbitrarily many independent outputs.
+
+The exterior theorem supplies a deficit for its specified
+magnetic array, reference character and stationarity hypotheses.
+It does not reduce arbitrary compactifications to that array.
+Even there, one must derive the physical separated law, the
+reference and clock on the same preparation, and an energy or
+dimension estimate excluding the remaining outputs. These are
+independent of the isolated kinetic calibration.
+
+\section{How singular must the missing radial response be?}
+\label{radialgain}
+
+A reference field may have infinitely many modes. The relevant
+test is how strongly it acts on narrowing transitions. We first
+derive a width-independent estimate for the weak gauge correction
+itself. Then we allow additional fields with unrestricted output
+dimension. Use a fixed closed radial interval $I$ of length $L>0$
+strictly inside the regular product collar, away from its faces.
+All lengths in this section are rescaled.
+
+\begin{lemma}[Uniform weak correction]\label{widthfree}
+Under the exterior hypotheses of I.80, take its Riesz construction
+for $X_h=-dh\,\eta$ with fixed polarization. For smooth
+$f=-h'$ supported inside $I$ one has
+\[
+ \|Y_h\|_2/\sqrt{V'_5}\le C\epsilon\|f\|_{L^1(I)} .
+\]
+The linear map from radial $L^2(I)$ to normalized bulk $L^2$
+has Hilbert--Schmidt norm at most $C\epsilon\sqrt L$.
+\end{lemma}
+\begin{proof}
+Use the fixed domain and parameter space of I.80 for every
+transition. In the pairing $(X_h,g\xi)_{\mathsf H}$ integrate
+the derivative of the parameter by parts in the collar.
+The term differentiating $dh$ vanishes by antisymmetry in the
+spatial indices. The density, frame and polarization derivatives
+and the connection terms leave a coefficient bounded by
+$C\epsilon |f(\rho)|$ in the product coordinates. More precisely
+the functional is $\int_I f(\rho)\ell_\rho(\xi)\,d\rho$, with
+\[
+ |\ell_\rho(\xi)|\le C\epsilon\sqrt{V'_5}
+       \|\xi(\rho,\cdot)\|_{L^2(\text{slice})}
+ \le C'\epsilon\sqrt{V'_5}\|g\xi\|_2
+\]
+for almost every $\rho$. The last step uses the one-dimensional
+$H^1$ trace bound with values in transverse $L^2$ on the fixed
+larger collar and the parameter coercivity of I.80. Use the
+same copy normalization as there. No derivative of $f$ enters.
+
+Represent $-\ell_\rho$ on the closed range of $g$ and apply
+$\mathsf H^{-1}$ as in I.80. After volume normalization the
+representatives $y(\rho)$ have norm at most $C\epsilon$.
+They are strongly measurable by separability and weak
+measurability. Uniqueness of the Riesz representative gives
+$Y_h/\sqrt{V'_5}=\int f y$. The first assertion follows by
+integration and the second by Parseval applied to this kernel.
+No assertion about the norm of a quantum insertion on the
+prepared state has entered.
+\end{proof}
+
+\subsection{A sharp threshold after the other channels are removed}
+
+Keep the assumptions of Theorem~\ref{dressingrank} with
+$k_n=o(n)$. Write $f_j=-h_j'$ and $\Delta_j f=f_{j+1}-f_j$.
+Suppose the remaining differences there take the form
+\[
+ z_j=A\Delta_j f+B\Delta_j f+e_j,\quad
+ \sum_{j<n}\|e_j\|^2=o_n(d).
+\]
+Here $A,B$ are linear on smooth tests of integral zero, may
+depend on the background and family and need not have orthogonal
+images. Let $\|A\|$ denote its radial $L^2$ operator norm.
+For $B$ allow the following uniform bound on integral-zero tests:
+\[
+ \|Bf\|\le C\sqrt d\,\big(\|f\|_{L^1(I)}
+                    +\|f\|_{H^{-\sigma}(\mathbb R)}\big),
+ \qquad \sigma>0 ,
+\]
+using extension by zero. Neither term bounds the number of modes.
+
+\begin{theorem}[Necessary unsmoothed response]\label{unsmoothed}
+Take $n$ equal cells in $I$ and in each the rescaling to unit
+mass of one nonnegative $p\in C_c^\infty(0,1)$ of integral one.
+Then
+\[
+ \liminf_{n\to\infty}\liminf_{\rm background}
+        \frac{\|A\|^2}{d}\ \ge\ \frac{L}{\|p\|_2^2}.
+\]
+Thus a uniform bound valid for every such shape must be at
+least $L$ in squared normalized units. This constant is sharp
+for the positive Gram data.
+\end{theorem}
+\begin{proof}
+The $L^1$ norms of the differences are bounded by two.
+Their squared $L^2$ norms are $2n\|p\|_2^2/L$. Split the
+negative Sobolev integral at frequency $\sqrt n$.
+The low part costs $O(\sqrt n)$ by the $L^1$ bound, and
+the high part $O_p(n^{1-\sigma})$ by Plancherel.
+Hence $\sum_j\|B\Delta_j f\|^2=o(n^2d)$ uniformly in the
+background. By the triangle inequality on the list and
+Theorem~\ref{dressingrank}, the $A$ list alone must retain
+lower limit at least two in squared units of $n^2d$.
+Its squared norm is at most
+$2n(n-1)\|p\|_2^2\|A\|^2/L$. This proves the claim.
+Approximate the constant one in $L^2(0,1)$ by the permitted
+unit mass shapes, taking the limits separately for each shape.
+For sharpness set
+\[
+ v(f)=\sqrt{dL}\left(f-L^{-1}\int_I f\right)\in L^2(I).
+\]
+Disjoint unit masses pair to $-d$ and the squared operator
+norm on differences is exactly $dL$.
+\end{proof}
+
+\paragraph{A test without choosing a smoothing scale.}
+The same threshold holds for the error of approximating $A$
+by \emph{any} operators of rank $j_n=o(n)$, even ones depending
+on the background. Indeed move their output into the $L_j$
+space of Theorem~\ref{dressingrank}, increasing its dimension
+by at most $j_n$. More strongly, if $j_n/n\to\theta<1$,
+that theorem with $\rho=1-\theta$ gives
+\[
+ \liminf_n\liminf_{\rm background}
+ \frac{\inf_{\operatorname{rank}D\le j_n}\|A-D\|^2}{d}
+ \ge \frac{L}{\|p\|_2^2}
+       \left(\rho-\frac{\sin(\pi\rho)}{\pi}\right)^2 .
+\]
+Use near minimizers with error $o(\sqrt d)$ in the operator
+norm objective. In particular no uniform finite-rank approximation
+at arbitrarily small normalized error is possible. Compactness
+at each separate geometry would not suffice: project the sharp
+example onto the first $N$ nonconstant real Fourier modes in a
+complete ordering, taking $N\to\infty$ along the backgrounds.
+Every fixed finite family then has the limiting products of the
+example after division by $d$, despite finite rank at every step.
+
+\subsection{Two applications and the first missing hypothesis}
+
+Any common map of normalized $Y_h$ into state vectors with
+operator norm $O(\sqrt d/\epsilon)$ belongs to the $L^1$
+part of $B$ by Lemma~\ref{widthfree}. This allows substantial
+amplification as the background weakens. It excludes that
+correction as the sole missing response under the stated budgets.
+
+For a remote reference, let its radial output be
+$\int_I f(\rho)b(\rho)\,d\rho$ with values in the physical
+Hilbert space. One sufficient condition is that $b$ be a
+bounded transverse average of a Hilbert-valued weak solution
+$u$ of $(-18\Delta+6F)u=0$ on a larger regular product collar,
+with $F\ge0$ as in Section~\ref{compfields} and
+$\|u\|_{L^2}\le C\sqrt d$ there in normalized volume.
+Indeed testing with $\chi^2 u$ gives
+$\int\chi^2|\nabla u|^2\le4\int|\nabla\chi|^2\|u\|^2$
+for an interior cutoff, by Cauchy--Schwarz. The same radial
+trace estimate gives $\sup_I\|b\|\le C'\sqrt d$ for uniformly
+bounded slice functionals. This also belongs to $B$.
+The argument does not cover an independent singular contact
+term at the moving cut. The scalar constraint in Section 29
+governs metric data. It does not assert that the odd quantum
+response itself solves this homogeneous equation.
+
+Consequently a physical exclusion still requires control of
+the direct response on $X_h$, or an independent reason that
+all remaining terms have the indicated smoothing. The
+$L^2$ size of $X_h$ grows as the inverse square root of the
+transition width. Treating it like the weak correction would
+discard exactly the order allowed by the sharp example.
+
+\section{Removing the radial derivative on closed tests}\label{properdiff}
+
+The proper parameter between two cuts is supported wholly in the
+regular collar. I.81 uses this fact to choose the second completion
+from the first. Here every cut is completed independently by the
+\emph{same} Riesz rule of I.80. We separate the term on which
+the interacting gauge identity is needed, without applying a
+physical state to an unclosed bare test.
+
+Use the domain, parity, constant external mode and polarization
+of Lemma~\ref{widthfree}. Write $\|\cdot\|_b$ for the ordinary
+bulk norm divided by $\sqrt{V'_5}$. Let $P$ be the ordinary
+orthogonal projection onto the closed range of $g$ and set
+\[
+ \Pi=1-\mathsf H^{-1}P\mathsf H .
+\]
+The Riesz equation gives $L_h=\Pi X_h$. This is a uniformly
+bounded projection onto the tests annihilating $g$ in the
+canonical pairing. It need not be orthogonal in the bulk norm.
+
+\begin{lemma}[One completion for all cuts]\label{quotientgain}
+For $\theta=h_2-h_1$ supported in the collar, let
+$\chi=\theta\eta$. Then
+\[
+ L_{h_2}-L_{h_1}=-\Pi g\chi+\Pi(\theta g\eta),\qquad
+ \|\Pi(\theta g\eta)\|_b\le C\epsilon\|\theta\|_{L^2(I)} .
+\]
+Under exact bulk closure $g^*\mathsf H g\chi=0$ the first term
+is a proper gauge direction. In the quotient by these directions
+the difference has a representative satisfying the displayed
+bound. The map on integral-zero radial transition densities has
+rank-$k$ approximation error at most $C\epsilon L/(\pi(k+1))$
+in quotient norm.
+\end{lemma}
+\begin{proof}
+The product rule gives $X_{h_2}-X_{h_1}=-g\chi+\theta g\eta$.
+Apply $\Pi$ and use the collar bound $|g\eta|\le C\epsilon$.
+Under closure, testing against every allowed parameter gives
+$P\mathsf H g\chi=0$ since $\chi$ vanishes near both faces.
+Thus $\Pi g\chi=g\chi$. The proper-gauge interpretation uses
+the first-class reduction with no extra component of this
+transformation, as in I.81. For the approximation claim take
+the quotient norm induced by the bulk norm. Integration from
+the left takes the normalized nonconstant cosine modes on $I$
+to the normalized sine modes times $L/(\pi j)$, $j\ge1$.
+The input density is $-\theta'$. Truncate after $k$ terms
+before applying the bounded multiplication and projection.
+\end{proof}
+
+If closure fails, the precise additional term in the projection
+has norm bounded by
+\[
+ \|\Pi g\chi-g\chi\|_b\le
+ \frac{C}{\sqrt{V'_5}}\sup_{\|g\xi\|_2=1}
+              |(g\chi,g\xi)_{\mathsf H}|.
+\]
+This follows by duality on the range of $g$. For a multiplication
+residual of size $\beta$ this costs $C\beta\|\theta\|_2$ by
+parameter coercivity. Smallness of this expression does not make
+$g\chi$ a physical null vector. We retain $\Pi g\chi$ as a
+closed test in the following argument.
+
+\subsection{How much of a proper transformation must survive?}
+
+Use Section~\ref{radialgain} with the radiation, image and
+$o(n)$ collective channels of Theorem~\ref{dressingrank}.
+Allow also the smoothing errors of Theorem~\ref{unsmoothed}.
+Suppose the remaining adjacent output is
+\[
+ z_j=\mathcal B(L_{h_{j+1}}-L_{h_j})+
+                 W(\theta_j)+e_j,\qquad
+ \theta_j=h_{j+1}-h_j ,
+\]
+where $\mathcal B$ is one linear response on closed tests
+into the common output space, $W$ collects the other terms of
+the dressing and $\sum_j\|e_j\|^2=o_n(d)$. The smoothing errors
+can be included separately. Maps may depend on the family.
+Define the combined response
+\[
+       D(\theta)=W(\theta)-\mathcal B\Pi g(\theta\eta).
+\]
+Only the combined quantity needs a physical interpretation.
+
+\begin{theorem}[A derivative is compulsory]\label{derivativecost}
+If the gain of $\mathcal B$ on $\Pi(\theta g\eta)$ is at most
+$C\sqrt d/\epsilon$ in bulk norm, uniformly in the families,
+then
+\[
+ \liminf_n\liminf_{\rm background}
+      \frac{\sum_{j<n}\|D(\theta_j)\|^2}{n^2d}\ge2 .
+\]
+In particular a uniform estimate
+$\|D(\theta)\|\le C\sqrt d\,\|\theta\|_{H^t(I)}$
+is impossible for every $0\le t<1$. Without the gain hypothesis, if $D$ vanishes identically,
+the bulk gain required on the indicated subspace is at least of
+order $n\sqrt d/\epsilon$ in the fixed-family limit.
+\end{theorem}
+\begin{proof}
+For the last assertion drop the uniform gain hypothesis and
+denote the actual gain by $G$. The functions $\theta_j$ are
+nonnegative and sum to at most one, so
+$\sum_j\|\theta_j\|_2^2\le L$. The lemma bounds the list norm
+of the bulk terms left after isolating $D$ by
+$C\epsilon G\sqrt L$. Theorem~\ref{dressingrank} requires a
+list norm of at least $(\sqrt2-o(1))n\sqrt d$ in the iterated
+limit. The additional smoothing errors cost $o(n\sqrt d)$ by
+the proof of Theorem~\ref{unsmoothed}. This gives both gain
+claims by the triangle inequality. Finally the regular profiles
+give $\sum_j\|\theta_j'\|_2^2=O(n^2)$. Interpolation and
+H\"older's inequality on the list give
+$\sum_j\|\theta_j\|_{H^t}^2=O(n^{2t})$, proving the exclusion.
+\end{proof}
+
+The order one endpoint is attained for Gram data by
+$D(\theta)=-\sqrt{dL}\,\theta'$ using the sharp example in
+Section~\ref{radialgain}. With exact closure and a response
+descending to the bulk quotient, $D=W$. Hence even allowing
+infinitely many outputs, a reference acting only on the
+undifferentiated parameter with bounded normalized gain cannot
+complete this model. Conversely an extra transformation
+supported at the moving cut can depend on $\theta'$. The
+proper generator identity of I.122 includes the non-bare
+operator $T(\theta)$. Weak gauge invariance of the total
+insertion supplies no sub-first-order bound on that operator
+or on contact terms. The theorem identifies the needed estimate
+without assuming that the classical bulk quotient is already
+the physical quantum quotient.
+
+\section{A dynamical realization of the derivative endpoint}
+\label{endpointmodel}
+
+Can positivity, exact quotient closure, the bare inhomogeneous
+variation and causal propagation of the \emph{differences}
+exclude the last term of Section~\ref{properdiff}? We impose
+all four at once. The example below also distinguishes the
+time-smeared transfer from the entire equal-time product, even
+when the integrated insertion is fixed.
+
+\subsection{A compact quotient with a shared constraint}
+
+On $[0,L]$ put $m_f=\int_0^L f$, $H_f(x)=\int_0^x f$,
+$\bar f=m_f/L$ and $P f=f-\bar f$. Use real triples
+$(f,g,v)$, with $v$ taking values in $\mathbb R^3$, and pairing
+\[
+ [(f,g,v),(k,l,w)]=\int_0^L(fl+kg+v\cdot w).
+\]
+Use smooth interval data and complete the quotient in its
+physical norm. Take $d>0$ and proper generators
+$G\theta=(\theta',-d\theta,0)$ for $\theta$ vanishing at
+both endpoints. For $X(f)=(f,0,0)$ one has
+$[X(f),G\theta]=-d\int f\theta$ exactly. The generators
+are mutually null by integration by parts. Add one common
+generator
+\[
+ Z=(1/L,-dx/L,\sqrt{d/L}\,e_1),
+\]
+where $e_i$ denote the three unit vectors and $x$ is position.
+This is a global constraint, shared by all transitions.
+It is null and orthogonal to every proper generator.
+
+\begin{lemma}[Positive reduction]\label{endpointquotient}
+The orthogonal complement of all generators modulo their span
+is isometric after completion to $L^2((0,L);\mathbb R^3)$.
+Its quotient map is $v-m_f\sqrt{d/L}\,e_1$.
+\end{lemma}
+\begin{proof}
+Orthogonality to the proper generators says $g=c-dH_f$.
+Modulo them the data are $(m_f,c,v)$ since two first components
+of the same mass differ by the derivative of an endpoint-zero
+primitive. The form on two such data is
+\[
+ m_f c_k+m_k c_f-dm_fm_k+\int v\cdot w
+\]
+by integrating $(H_fH_k)'$. Orthogonality to $Z$ says
+$c=dm_f-\sqrt{d/L}\int v_1$. Subtract $m_f Z$ to make
+the mass zero and use a proper generator to set $f=0$.
+The remaining constant is fixed by the vector component.
+That component is arbitrary and carries precisely the ordinary
+positive norm. This proves the claim.
+\end{proof}
+
+\subsection{Same Hamiltonian, same static products, different transfer}
+
+Fix $\lambda>0$. For $0\le\gamma\le\pi/2$ take the closed tests
+\[
+ q_\gamma(f)=(f,-dH_f,v_\gamma(f)),\qquad
+ v_\gamma(f)=\big(\sqrt{dL}\, f,\
+ \lambda(\bar f+\cos\gamma\, Pf),\
+ \lambda\sin\gamma\, Pf\big).
+\]
+They have the same bare component and the same primitive.
+Closure follows from $\int(v_\gamma)_1=\sqrt{dL}\,m_f$.
+The quotient replaces the first entry of $v_\gamma$ by
+$\sqrt{dL}\,Pf$. Thus the mean profile is represented by
+the same vector for every $\gamma$. For $f=-\theta'$ with
+compactly supported $\theta$, the first two entries of the
+triple are exactly $-G\theta$. The remaining entries are
+local first derivatives. The derivative cost in Section 37
+can therefore reside entirely in the additional fields even
+with exact proper gauge cancellation.
+
+Use the circle of length $L$ for the three physical components.
+Let $T_u(t)f(x)=f(x-ut)$ and choose speeds $1,1,v$ with
+$0<v<1$. Quantize the real Hilbert space by Hermitian Clifford
+fields $\Psi(w)$ with half anticommutator $(w,w')I$.
+Use the translations just specified for Heisenberg evolution.
+There is a common nonnegative Hamiltonian and invariant vacuum:
+on each positive Fourier frequency the real sine and cosine pair
+is a rotation plane. Choose its complex orientation to realize
+that rotation by $e^{it u 2\pi k/L}$, $k>0$, and use fermionic
+second quantization of these nonnegative energies. Represent
+constant modes by zero energy Clifford fields, adding an unused
+real partner if needed for parity. Creation plus annihilation
+then realizes the stated normalization.
+
+\begin{theorem}[Dynamical ambiguity at fixed equal-time data]
+\label{endpointtransfer}
+All these insertions have the same full equal-time half
+anticommutator
+\[
+ (dL+\lambda^2)\int f k-dm_fm_k .
+\]
+For two unit mass transitions the mixed entry is $-d$ at
+every relative time smaller in absolute value than their
+circular support separation. Differences have causal graded
+commutation. For a real smooth compact probability pulse $p$,
+write $B_u f=\int p(t)T_u(t)f\,dt$. With $\Delta f_j=f_{j+1}-f_j$
+for unit mass transitions, the transfer of Section~\ref{gapwork}
+is
+\[
+ \frac{q(\gamma)}{\delta\mu}=
+ \sum_j\left[(dL+\lambda^2\cos^2\gamma)
+          \|B_1\Delta f_j\|^2+
+          \lambda^2\sin^2\gamma\,\|B_v\Delta f_j\|^2\right].
+\]
+For any fixed separated family of at least two distinct profiles
+and any such pulse shorter than the minimum separation, one can
+fix $v>0$ so that this gives a nondegenerate interval of values
+with no change of Hamiltonian or state across the interval.
+\end{theorem}
+\begin{proof}
+At relative time $t$ the half anticommutator is
+\[
+ (dL+\lambda^2\cos^2\gamma)(f,T_1(t)k)
+ +\lambda^2\sin^2\gamma(f,T_v(t)k)-dm_fm_k .
+\]
+Indeed translations preserve constants and commute with $P$.
+The first two terms vanish for the separated supports in the
+statement. The last vanishes when either test is a difference.
+Thus the individual charges share a nonlocal term while the
+differences propagate at speed at most one. The retarded
+anticommutator is this expression multiplied by
+$-2i\mathbf1_{t>0}$ in the convention of I.82, with no further
+contact term.
+
+Smear both insertions and take the square on a difference.
+The reference pulse of Section~\ref{gapwork} is well defined
+because each Clifford field is bounded. Its first order occupied
+vector has precisely this squared norm. Sign averaging proves
+the formula. On every nonzero Fourier mode the multiplier of
+$B_1$ has modulus strictly below one since a smooth probability
+density is positive on an open interval. Hence each nonzero
+difference loses squared norm. As $v\downarrow0$, $B_v$ tends
+strongly to the identity. Choose a single positive $v$ for
+which the sum of squared norms is strictly larger than for
+$B_1$. Varying $\sin^2\gamma$ proves the interval claim.
+\end{proof}
+
+\subsection{What measurement distinguishes the dressings?}
+
+A single unequal-time diagonal curvature suffices in this family.
+For any nonconstant smooth periodic $f$ let $C_f(t)$ be its
+half anticommutator with its translate. Then
+\[
+ \sin^2\gamma=
+ \frac{dL+\lambda^2+C_f''(0)/\|f'\|_2^2}
+      {\lambda^2(1-v^2)} .
+\]
+This follows by differentiating the translation pairing twice.
+Thus the missing datum can be specified independently of the
+two-gap experiment. It measures a second spectral moment.
+
+The shared generator and the extra positive fields are explicit
+model inputs. This is not a construction of the eleven-dimensional
+spin bundle, the interacting stress tensor or the compact state.
+In particular proper gauge closure is tested here on a linear
+odd constraint algebra. An actual identification would have to
+fix the extra fields and their time evolution, or exclude them
+by the full local supersymmetry and metric equations. The example
+rules out deriving a unique transfer from the listed identities
+alone, even with positive energy and all static products fixed.
+
+\subsection{No fixed number of time derivatives suffices in general}
+\label{speedmoments}
+
+The two-speed inversion uses knowledge of the available speeds.
+Even if the Hamiltonian is held fixed across competing dressings,
+the required number of time derivatives can be arbitrarily large.
+There is a sharp formula for the ambiguity.
+
+Keep the first physical component and replace the other two by
+a finite list of components at speeds $\sqrt{x_l}$, $0<x_l\le1$.
+Use the coefficient vector
+$\lambda(e_1\bar f+\sum_l\sqrt{w_l}e_l Pf)$ in this extra space
+with probability weights $w_l$. The shared constraint acts only
+on the original first component. Write $\nu=\sum_l w_l\delta_{x_l}$.
+The transfer divided by $\delta\mu$ is
+\[
+ dL\,F(1)+\lambda^2\int F(x)\,d\nu(x),\qquad
+ F(x)=\sum_j\|B_{\sqrt{x}}\Delta f_j\|^2 .
+\]
+Opposite orientations of propagation can be included at each
+speed by doubling the extra components and splitting each weight
+equally between them. Do this below, keeping the mean vector
+fixed. Then odd derivatives of the extra pairings vanish for
+every pair of profiles. The order $2k$ derivative for $k\ge1$
+is $\lambda^2(-1)^k(f^{(k)},h^{(k)})\int x^k\,d\nu$
+for smooth periodic profiles $f,h$.
+
+\begin{theorem}[Sharp ambiguity of finite time data]\label{speedambiguity}
+Fix distinct smooth separated profiles and a smooth probability
+pulse as in Theorem~\ref{endpointtransfer}. For every integer
+$m\ge0$ there is a compact speed-squared interval $J\subset(0,1]$
+on which
+\[
+ e_m=\inf_{\deg P\le m}\|F-P\|_{C(J)}>0 .
+\]
+Among pairs of dressings in this class with speeds squared in
+$J$ and identical time derivatives through order $2m+1$ at
+zero for every profile pair, the largest transfer difference is
+$2\delta\mu\,\lambda^2 e_m$. It is realized using a single
+Hamiltonian with at most $m+2$ distinct extra speed magnitudes.
+\end{theorem}
+\begin{proof}
+The derivative conditions are equivalent to equality of moments
+through $m$, by taking a nonconstant diagonal test. Subtract any
+polynomial of degree at most $m$ before integrating against the
+difference of the two probability measures. This gives the upper
+bound.
+
+To see strict positivity, expand the translation autocorrelation
+at speed zero. The coefficient of $x^k$ in the one-sided Taylor
+expansion at zero is
+\[
+ \frac{(-1)^k}{(2k)!}
+ \int\!\!\int p(t)p(u)(t-u)^{2k}\,dt\,du
+                   \sum_j\|(\Delta f_j)^{(k)}\|^2 .
+\]
+This uses only finite order Taylor expansion of smooth periodic
+functions. For $k=m+1$ it is nonzero, since a nonzero mean-zero
+periodic difference cannot be a polynomial. If $F$ were of
+degree at most $m$ on every $[1/N,1]$, the polynomials would
+agree on overlaps and give that degree at zero as well. Choose
+one interval where this fails.
+
+For a best uniform approximant the Chebyshev alternation theorem
+gives $m+2$ ordered points $x_l$ where the residual alternates
+between the two extremes. The weights
+\[
+                 b_l=\prod_{j\ne l}(x_l-x_j)^{-1}
+\]
+alternate in sign and annihilate polynomials through degree $m$
+by the leading coefficient in Lagrange interpolation. Their
+positive and negative parts have equal mass. Normalize each
+part to a probability measure. The residual integrates to
+opposite extremes on the two measures. Install all the indicated
+speed channels in both theories, assigning zero coupling to
+unused channels. Only the source changes. This attains the bound.
+\end{proof}
+
+The construction also permits one Hamiltonian for all finite
+orders: install countably many speed pairs dense in $(0,1]$,
+with one fixed constant-mode reference. Approximate the finitely
+many alternation points by distinct installed points and recompute
+the interpolation weights. Moment agreement stays exact and
+the transfer difference approaches the bound. Conversely on
+$[0,1]$ the continuous function $F$ is uniformly approximable
+by polynomials. Thus agreement of \emph{all} moments determines
+this transfer in the speed model. The result separates a finite
+list of local sum rules from control of the full time response.
+
+\subsection{Identical short-time response with an unbounded spectrum}
+\label{latecontact}
+
+The compact interval of squared speeds was crucial to the last
+uniqueness statement. We now fix one nonnegative Hamiltonian and
+one invariant vacuum, and match the retarded response on an
+\emph{open time interval} for all spatial profiles.
+
+Keep the first component of Lemma~\ref{endpointquotient}. In
+place of the two extra fields take countably many independent
+pairs of real fields on the circle indexed by $j\ge1$.
+On each pair rotate pointwise at frequency $2\pi j/T_0$.
+The same Clifford construction uses the nonnegative one-particle
+energies $2\pi j/T_0$ with spatial multiplicity. These fields
+have zero propagation speed. For probability weights $w_j$
+the extra source in pair $j$ is $(\lambda\sqrt{w_j}f,0)$.
+The extra half anticommutator is
+\[
+ \lambda^2(f,h)\,k_w(t),\qquad
+ k_w(t)=\sum_{j\ge1}w_j\cos(2\pi jt/T_0).
+\]
+The extra fields do not enter the gauge generators. Their
+contribution to a cutoff difference is a local first derivative.
+The bare term and the mass subtraction remain unchanged.
+Changing $w$ directly would also change the operator on
+constant profiles. To keep that operator fixed we use a local
+spatial projection whose effect cannot be seen until after a
+prescribed delay.
+
+\begin{theorem}[Delayed distinction]\label{delayed}
+Fix the separated family and pulse of Theorem~\ref{endpointtransfer}.
+Let $A(t)=\int p(u+t)p(u)\,du$ and take any $t_*>0$ with
+$A(t)>0$ somewhere beyond $t_*$. There are two closed source
+maps with the same constant-profile operator, the same equal-time
+products, and identical retarded anticommutators for every pair
+of profiles at $0<t<t_*$. They satisfy the separated law
+throughout the pulse for the specified family, yet their
+transfers differ. All spectral moments of the extra fields on
+the vacuum are finite.
+\end{theorem}
+\begin{proof}
+Take $T_0$ more than four times the diameter of the pulse
+support. On the centered period choose a smooth even real
+function $b$ of mean zero, vanishing for $|t|\le t_*$, with
+$\int_{\mathbb R} A b>0$. Put positive bumps where $A>0$
+beyond the delay and compensating negative bumps outside the
+support of $A$. Extend periodically. Write
+$b(t)=\sum_{j\ge1}b_j\cos(2\pi jt/T_0)$. The coefficients
+decay faster than every power and sum to zero since $b(0)=0$.
+Their two signs have the same positive total magnitude $M$.
+Use the two probability lists $w_j^\pm=(\pm b_j)_+/M$.
+Then $k_+-k_-=b/M$ exactly.
+
+Choose a real smooth mean-zero unit vector $u$ supported in an
+arc of length less than $t_*$ with $(u,\Delta f_j)\ne0$ for
+at least one difference. Such a test exists where that difference
+is nonconstant, by differentiating a bump. Let $P_u$ be its
+rank-one orthogonal projection. Use the minus list on the full
+space for the first source. For the second use in pair $j$ the
+first coordinate
+\[
+ \lambda\big(\sqrt{w_j^-}(1-P_u)f+\sqrt{w_j^+}P_u f\big).
+\]
+The two spatial pieces remain orthogonal under each rotation.
+Both sources coincide on constants and agree in equal-time
+Gram form. The change of the half anticommutator is exactly
+\[
+             \frac{\lambda^2}{M}\, b(t)(u,f)(u,h).
+\]
+For $|t|<t_*$ it vanishes. At later times it can be nonzero
+only if both supports meet the same arc of diameter below
+$t_*$. Thus it vanishes at spacelike separation. This proves
+causal graded commutation for the differences and keeps the
+shared $-d$ term unchanged for separated transitions throughout
+the pulse. The rotation energies are unbounded, but rapid decay
+gives every asserted moment. Smearing and summing yields
+\[
+ q_{\rm second}-q_{\rm first}
+ =\frac{\delta\mu\,\lambda^2}{M}
+   \left(\int_{\mathbb R}A(t)b(t)\,dt\right)
+          \sum_{j<n}|(u,\Delta f_j)|^2>0 .
+\]
+The extra spatial projection is nonlocal within the small arc.
+It is bounded on $L^2$ and leaves the derivative order unchanged.
+\end{proof}
+
+The cancellation matches the retarded anticommutator, not the
+complex positive-frequency correlation. Positive-energy
+analyticity of the latter does not give uniqueness from the
+real part on an interval. The construction imposes no freedom
+to vary an already specified microscopic coupling. Rather, it
+shows why even exact short-time Ward data and positive energy
+do not by themselves reconstruct that coupling. A derivation
+from a point-local source action would have to test the spatial
+projection as well as the propagated products.
+
+\section{What local supersymmetry measures in the Einstein equation}
+\label{stressward}
+
+We separate three operations: closing transformations on bosonic
+fields, differentiating an invariant functional, and forming
+a positive product on the constrained state. The first two give
+a stress test for the compactification. The last needs additional
+information even when that test is known.
+
+\subsection{The bosonic commutator in eleven dimensions}
+
+Use the mostly plus Majorana conventions and four-form sign of
+I.79, locally $G=dC$, with unit-weight index brackets. In the
+two-derivative bulk theory take the following normalization of
+the leading transformations at a bosonic field:
+\[
+ \delta_\eta g_{MN}=2\bar\eta\Gamma_{(M}\psi_{N)},\qquad
+ \delta_\eta C_{MNP}=-3\bar\eta\Gamma_{[MN}\psi_{P]},\qquad
+ \delta_\eta\psi_M=\mathcal D_M\eta+O(\psi^2),
+\]
+\[
+ \mathcal D_M=\nabla_M+
+ \frac{-\Gamma_M\widehat G+3\widehat G\Gamma_M}{24},
+ \qquad \widehat G=G_{ABCD}\Gamma^{ABCD}/4! .
+\]
+Use anticommuting parameters, so the variations are even.
+These are the metric and potential variables, with the frame
+rotation suppressed. At $\psi=0$, putting
+$\xi^M=\bar\eta_2\Gamma^M\eta_1$ and
+$\omega_{MN}=\bar\eta_2\Gamma_{MN}\eta_1$, one gets
+\[
+ [\delta_1,\delta_2]g=\mathcal L_\xi g,\qquad
+ [\delta_1,\delta_2]C=\iota_\xi G-d\omega
+       =\mathcal L_\xi C-d(\omega+\iota_\xi C).
+\]
+Indeed the derivative terms combine by the Majorana exchange
+signs at ranks one and two. In the difference of the two spinor
+orders only ranks one, two and five and their duals survive.
+In the metric flux term the rank six and rank two contractions
+are antisymmetric in the metric indices. In the potential flux
+term the rank five cancels and only the vector remains.
+
+Here is a coefficient check by multilinearity. For a unit
+spatial monomial $\widehat G=\Gamma_{1234}$ the flux action is
+$-\Gamma_P\widehat G/6$ for $P$ in the monomial and
+$\Gamma_P\widehat G/12$ otherwise. In
+$\Gamma_{[MN}(\mathcal D-\nabla)_{P]}$ the rank five case
+has one index in the monomial, with cyclic coefficients
+$-1/6,1/12,1/12$ before averaging. Zero and two shared indices
+give ranks seven and three. For $MNP=123$ the result is
+$\Gamma_4/6$. Multiplication by $-3$ and spinor subtraction
+give $-\xi^4=\xi^4 G_{4123}$. Permutation and complexified
+orthonormal frame covariance give the general identity.
+This calculation does not close the algebra on a nonzero
+gravitino or supply the wall transformations.
+
+\subsection{Extracting stress from one gauge leg}
+
+Let $W$ be an even differentiable contribution to the action
+or source functional. Define its bosonic first derivatives by
+\[
+ \delta W=\int\sqrt{|g|}\left(
+ \tfrac12 T^{MN}\delta g_{MN}+
+ \tfrac1{3!}J^{MNP}\delta C_{MNP}\right)
+\]
+at zero fermions with other fields fixed. In a quantum application
+$T$ includes the metric variation of the subtraction. Use the
+Einstein tensor for the gravitational left side. No local
+gauge-invariant energy density of the gravitational field is
+postulated. For an odd test $\zeta$ define $K(\zeta,\mathcal D\eta)$
+as the term linear in $\zeta$ from the gravitino variation of
+$W$ at $\psi=\zeta$, keeping the displayed order of odd factors.
+Allow the remaining transformation terms to contribute
+$U(\eta,\zeta)$ and the variation of $W$ to be
+$\mathcal A(\eta,\zeta)$ at this order. These include respectively
+additional fields or changed transformation laws, and the failure
+of a sector to be separately invariant. Keep boundary terms if
+the tests reach a boundary.
+
+\begin{theorem}[Stress projection of the Ward identity]\label{stressprojection}
+In a regular patch the kernel of
+$\mathcal A-U-K(\zeta,\mathcal D\eta)$, written with
+$\bar\eta$ on the left and $\zeta_N$ on the right, is the
+multiplication distribution
+\[
+ \mathcal W^N=T^{MN}\Gamma_M-\tfrac12 J^{ABN}\Gamma_{AB}.
+\]
+Consequently
+\[
+ T^{PN}=\frac1{32}\operatorname{tr}(\mathcal W^N\Gamma^P)
+       =\frac1{16}\operatorname{tr}(P_b\mathcal W^N\Gamma^P),
+ \qquad P_b=\tfrac12(1+\Gamma_\perp).
+\]
+The second equality only requires the projected parameter of
+I.79, with an unrestricted gravitino test.
+\end{theorem}
+\begin{proof}
+Differentiate the variation once in the odd direction.
+Parity removes odd one-point functions. Inserting the two
+bosonic variations gives the displayed matrix, since the
+antisymmetric current contracts all three terms equally.
+Move all other terms to the indicated side. This derivation
+is distributional, including coincident terms. The trace of
+two gamma matrices is $32\delta_M^P$ and the trace of
+$\Gamma_{AB}\Gamma^P$ vanishes. Inserting the five transverse
+gammas gives no scalar or rank eleven term in either trace.
+The bar of a spinor projected by $(1-\Gamma_\perp)/2$ carries
+the opposite projector since $\Gamma_0$ anticommutes with
+$\Gamma_\perp$. This proves both formulas.
+\end{proof}
+
+In particular one may not omit $\mathcal A$ for a sector merely
+because the \emph{total} action is invariant. On a solution of
+the total equations its total bosonic first derivatives vanish.
+The resulting null gauge leg does not say that the separate
+matter stress vanishes. In a regulator the ambiguity of the
+one-leg inference is explicit. If two odd Hessians agree on
+every gauge leg, their difference descends in both entries to
+the quotient of odd tests by the image of $\mathcal D$, by
+graded symmetry. Conversely any bilinear form of the required
+symmetry on that quotient pulls back to such a difference.
+This is a statement about the differentiated identity alone.
+It does not assert that every such form admits a nonlinear
+supersymmetric completion or a positive causal realization.
+
+There is also a conservation check. If this sector is separately
+three-form gauge and diffeomorphism invariant, has no other
+unsatisfied field equations and is tested away from defects,
+then
+\[
+ \nabla_M J^{MNP}=0,\qquad
+ \nabla_M T^M{}_N=\tfrac1{3!}G_{NABC}J^{ABC}.
+\]
+Indeed vary first by $d\Lambda$ and integrate by parts. Next
+use $\delta g=\mathcal L_\xi g$ and
+$\delta C=\iota_\xi G+d(\iota_\xi C)$. The exact term drops
+by the first equation. The remaining metric term integrates
+to minus the divergence, giving the second equation. Thus
+the current absent from the projected trace still exchanges
+momentum with the metric sector. These divergence equations
+alone impose no pointwise sign on the trace.
+
+\subsection{A signed compactification test including corrections}
+
+Take a warped metric $e^{2A(y)}\bar g_4+g_7$ with
+$\operatorname{Ric}(\bar g_4)=3k\bar g_4$ on a smooth compact
+connected internal manifold without boundary. Write
+$G=f\,\operatorname{vol}_{4,\rm warped}+B$ with $B$ internal,
+$\lvert B\rvert^2=B_{abcd}B^{abcd}/4!$. Put all stress beyond
+the two-derivative four-form on the right in $T$, so that
+\[
+ R_{MN}=\tfrac1{12}\left(G_{MPQR}G_N{}^{PQR}
+             -\tfrac1{12}g_{MN}G_{PQRS}G^{PQRS}\right)
+       +\kappa_{11}^2(T_{MN}-g_{MN}T^P{}_P/9).
+\]
+When a functional description exists, the preceding projection
+must be applied to this same extra sector with its actual
+variation terms. Set
+\[
+ u=e^{4A},\quad F=f^2/3+|B|^2/6,\quad
+ S=\kappa_{11}^2(T^\mu{}_\mu/4-T^P{}_P/9).
+\]
+The Greek trace is external. Equivalently
+$S=\kappa_{11}^2(5T^\mu{}_\mu-4T^a{}_a)/36$ with Latin
+trace internal.
+
+\begin{theorem}[Warped stress balance and sign test]\label{warpsign}
+For smooth data as above,
+\[
+ 3k\int\sqrt u=\int u(S-F),\qquad
+ \operatorname{sign}\lambda_{\min}(-\Delta_7+4(F-S))
+                       =-\operatorname{sign}k .
+\]
+In particular $k>0$ requires
+$\int u S_+\ge\int u F+3k\int\sqrt u$.
+If the extra stress has $S\le0$, positive curvature is
+impossible and $k=0$ forces constant warp, zero flux and $S=0$.
+\end{theorem}
+\begin{proof}
+The electric contraction on external indices is
+$-6 f^2g_{\mu\nu}$ and the full contraction is
+$24(|B|^2-f^2)$. Thus the external Ricci coefficient is
+$-F+S$. The warped product formula gives it independently as
+$3k e^{-2A}-\Delta_7 A-4|\nabla A|^2$. Multiplication by
+$4u$ gives
+\[
+ (-\Delta_7+4(F-S))u=-12k\sqrt u .
+\]
+Integrate for the balance. Pair instead with the strictly
+positive lowest eigenfunction $\varphi$ of the scalar operator.
+Self-adjointness gives the exact relation
+$\lambda_{\min}\int\varphi u=-12k\int\varphi\sqrt u$.
+The equality case follows from the integral and harmonicity.
+\end{proof}
+
+There is a useful version in which the warp need not be known
+to test the sign of a given potential. If for some positive
+smooth $v$ one can prove
+$4S\le4F-\Delta_7 v/v$, then $k\le0$. Indeed for every real
+test $w$, integration by parts gives
+\[
+ \int(|\nabla w|^2+4(F-S)w^2)=
+ \int v^2|\nabla(w/v)|^2+
+ \int\left(4(F-S)-\frac{\Delta_7v}{v}\right)w^2 .
+\]
+For a fixed smooth potential this criterion is also necessary
+for a nonnegative lowest eigenvalue, by choosing its positive
+eigenfunction. It allows regions with $S>F$.
+
+On an excised compact domain the corresponding balance is
+\[
+ 3k\int\sqrt u=\int u(S-F)+\tfrac14\int_{\partial}\partial_\nu u ,
+\]
+with outward normal of the retained domain. A wall may instead
+be counted distributionally on a double when the weak equation
+is justified. Its stress must not then be counted again as
+boundary work. The closed smooth eigenvalue statement does not
+specify a self-adjoint domain across a charged singularity.
+
+\subsection{The outstanding sign}
+
+For the smooth source-free two-derivative problem this recovers
+the classical integrated obstruction directly. For the actual
+charged array neither the omitted boundary flux nor the sign
+of the weighted correction follows from the spin trace. For
+example a pure tension term filling four external and $p$
+internal directions has tangential stress $-\sigma$ times the
+induced metric, and contributes
+$S=\kappa_{11}^2(p-5)\sigma/9$ times its transverse density.
+Thus a negative tension with $p<5$ has the dangerous positive
+sign. This algebraic check does not assign a physical tension
+to an unresolved core.
+
+A general exclusion would require a bound on the full corrected
+stress and the domain or boundary terms for every admitted
+compactification. Local closure on the bosonic fields and the
+one-leg Ward identity do not furnish this inequality. Neither
+determines the two physical insertions of I.(126). In particular
+Section~\ref{endpointmodel} tested a linear constraint algebra,
+not the full interacting eleven-dimensional symmetry.
 \end{document}

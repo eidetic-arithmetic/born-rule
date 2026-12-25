@@ -1,4 +1,4 @@
-d4ab72b6c107d460e74401623a40eab42377adc716381c126e1aee930dc61a67  ./README.md
+32196a4d5ab97efae39984c281e5ac6dbc4bf95c3b66b598ef1ff5cfe30baad5  ./README.md
 974bb1969549d85e6fcfc957e1c4d332703fc8f53b965e9f3db105c71ed83000  ./bfss-scattering/BFSS-All-Size-Amplitude.md
 7d71956d1375f09b0af39849e9c4666821f67ba09734530d3224cd15a9819a6d  ./bfss-scattering/BFSS-Binary-Collisions.md
 2a27387e04a964de80296d877c3aa1ed32c1c6cbafcb61d202f1bb4ab983824e  ./bfss-scattering/BFSS-Binary-Tails.md
@@ -123,7 +123,7 @@ fd85f687160447986edb6db03de8ed4dabd581a1d25a0a4d09827a0ff9f2874e  ./bfss-scatter
 e7201634fc71eb32df070cb842d7c138cecee1b1bd0ccc6d5cbb7fc534af7610  ./bfss-scattering/checks/check_bfss_triple_trace.py
 ecee2529566403734b2b01a8744ad6033eb3dfb6d71ee135c4ff64d93a10079b  ./bfss-scattering/checks/check_bfss_weighted_charge.py
 6be5e4135ecfab611767c2a9a94c3d84e0b84a1ed4709e7a1b035e86ebf3d31a  ./bfss-scattering/checks/check_bfss_zero_channels.py
-45f2228440984f14a1a83a5f20f31a49f1c50cb18f1a3364ef8e8e06937ce2cb  ./de-sitter-witnesses/README.md
+790673b5cefb6ac2904db5be4990017bf6ded139134bff4b301b0239c027c573  ./de-sitter-witnesses/README.md
 3a4ff57ff236769d5964f5cdb8565840a24ceafe790bb08ee3121308b8da2a8a  ./de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.pdf
 29fec0e53fa5dcde012fccf20edaea1f81732e8b7bf17a000d4829b5979d8d0e  ./de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex
 3aff609fc512dcda905e4f6cd831d49d7ecaf8797eac542eefe3765b2a3e743a  ./de-sitter-witnesses/casimir.py
@@ -131,13 +131,16 @@ a9eae3c0c87d4a61288f7d0a881cfac7bb394ef233b048d991182a749d2e844b  ./de-sitter-wi
 3ef21a43c65b6023c0358f7732dd1ee91738d3f9cd1f744ea8580fb53ccd5394  ./de-sitter-witnesses/check_floor.py
 7326470ed65fb7119a512457af2d50f63c32a70715bfc6918ea47cf9dd2f756a  ./de-sitter-witnesses/check_weight.py
 c948afde8d7cd20834df03591b9a95f4ac7d79c9610179350271484dbdbbbcac  ./de-sitter-witnesses/check_winding.py
-861da3c7af71340a7a3a973c70cf333fd2387ae41e870229a3daf42f464a003b  ./de-sitter-witnesses/compact-charged-state/README.md
+644f814cbba90124322c52f41aeef76e72a5d2c405151ee848b61172a6893c97  ./de-sitter-witnesses/compact-charged-state/README.md
 789c17043fbe49bbff3011740f730b12ae3b970e43a4bafde885a52dbaf37b2a  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State-54p.pdf
 006d93b6571ca440ae7a274eb8d9dc4c05ffa7a66780a82186e08c3d355bed59  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State-54p.tex
 e4542cdd4275f0f99796bdb38bef18ad6897e31fd3e9046aec2fa01d658f511e  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State-66p.pdf
 92678c70c6a4b8d5fe6e6cb95e5e3683ee79cfb18db83a4c5bbe6686f9ddad3c  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State-66p.tex
-78dc71556c088fde889da1330d1522aa06b14e3fb157148eb5916aa00cf489c7  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State.pdf
-b0defc9ef7e7256db990f0c52a15648e31d6632e9f94932cf277a3d332fde265  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State.tex
+78dc71556c088fde889da1330d1522aa06b14e3fb157148eb5916aa00cf489c7  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State-77p.pdf
+b0defc9ef7e7256db990f0c52a15648e31d6632e9f94932cf277a3d332fde265  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State-77p.tex
+b45cad3dbf97cae0d8ceab04757b22d5dab77a46e99766cbede188bde3997c32  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State.pdf
+df9136fad2d6d11c72fc7bf534d7544a835ffd7c50d160080b6f28ebd6e1b5cc  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State.tex
+fdf773eddaf3786a9a5b04dba8bd95e03885cd0ed2108f57e682ed98e7739511  ./de-sitter-witnesses/compact-charged-state/check_sections35_39.py
 1ecf4668fa9714918ce369b25394c2d7c4e27089a21537941000cdf8b7e56576  ./de-sitter-witnesses/compact-charged-state/dependencies/BFSS-Coarse-Ward.md
 032cc17a2ecccad45976f0308f1982ff57d09f1dc7075e81768597c66b5b8d74  ./de-sitter-witnesses/compact-charged-state/dependencies/checks/check_bfss_coarse_ward.py
 f3a9633399998993c7b323bf706e4df325641b9fa7c8cea7359fd768097c9d01  ./de-sitter-witnesses/compact-charged-state/pressure_companion.py
