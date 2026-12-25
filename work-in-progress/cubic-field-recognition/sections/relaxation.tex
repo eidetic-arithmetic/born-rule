@@ -1,0 +1,228 @@
+\section[Eliminating hidden labels]{When coarse-graining undoes the tensor law}
+\label{sec:relax}
+
+Minimizing over extra real directions is a tempting way to model
+a detector that equilibrates internally. It changes the problem
+radically. We give an exact image theorem, a way to detect the
+failure with the same splitter, and a converse from the next
+observable term.
+
+\subsection{Every positive form at the real place}
+
+Let $k=\sigma K\subset\R$ for the mixed cubic $K$.
+Use rational-linear inputs $A_j x+B_j y$ in $K$ with visible rational
+coordinates $x$ and hidden rational coordinates $y$. Realify after
+choosing the maps. A single reference with longitudinal coordinate
+one and zero transverse coordinate suffices for the score
+\[
+  P(w,x,y)=\sum_j \tfrac12\{N(w+A_j x+B_j y)+N(w-A_j x-B_j y)\}.
+\]
+It has a local minimum at this reference and $x=y=0$, since the
+real factors are positive nearby. Its signal response there is
+\begin{equation}\label{eq:hidden}
+             Q(x,y)=\sum_j |\tau(A_j x+B_j y)|^2.
+\end{equation}
+Assume the hidden quadratic block is positive definite. Define
+\[
+ q(x)=\min_{y\in\R^h}Q(x,y),\qquad
+ F(x)=\min_{y\in\Z^h}Q(x,y)\quad(x\in\Z^d).
+\]
+Symmetric elimination gives $G>0$ and a matrix $T$ with
+\begin{equation}\label{eq:round}
+ Q(x,y)=q(x)+(y-Tx)^tG(y-Tx),\qquad
+ F(x)=q(x)+r(Tx),\quad r(u)=\min_{n\in\Z^h}\|u-n\|_G^2 .
+\end{equation}
+The periodic $r$ is bounded, so $N^{-2}F(Nx)\to q(x)$ with uniform
+absolute error $\le \max r/N^2$ on integer inputs. This is large
+signal scaling of a quadratic response. It is not an interchange of
+an unrestricted cubic minimization with differentiation.
+
+\begin{theorem}[Exact image of relaxation]\label{thm:schur}
+Over all finite banks \eqref{eq:hidden}, the possible $q$ are exactly
+\emph{all} real positive semidefinite forms with coefficients in $k$.
+This holds including every singular face.
+\end{theorem}
+\begin{proof}
+The entries of the real Gram in \eqref{eq:hidden} belong to $k$:
+real parts of products of two nonreal evaluations lie in the fixed
+field of complex conjugation in the $S_3$ closure. Thus $G,T$ and the
+Schur complement are over $k$.
+
+Choose $t\in K\setminus\Q$ with trace zero. Write
+$\theta_0=\sigma t$, $\gamma=\tau t$, $b=\Im\gamma\ne0$. Then
+$\Im(\gamma^2)=-\theta_0 b$. On $\C^2$ take the real functional
+\[
+              L(z,w)=\Im(z+\theta_0 w)/b .
+\]
+It maps $\tau(K)^2$ onto $k$, since $1,\theta_0,\theta_0^2$
+are obtained from $(\gamma,0),(0,\gamma),(0,-\gamma^2)$.
+Its real kernel has basis
+\[
+                 (1,0),\qquad (0,1),\qquad (\gamma^2,\gamma).
+\]
+For a row $\ell$ over $k$, choose a marked pair for each coefficient
+with the indicated $L$-value. Sum the pairs against $x$ and add the
+three kernel vectors with independent real hidden coefficients.
+The minimum squared pair norm is
+\[
+            c\,(\ell x)^2,\qquad c=b^2/(1+\theta_0^2)\in k_{>0},
+\]
+by orthogonal projection onto the normal of $\ker L$. The hidden
+block is strictly positive. Apply the square decomposition in the
+proof of \cref{lem:interior} at the sole real place to the desired
+matrix divided by $c$. Sum the resulting two-port constructions
+with disjoint hidden variables. This realizes the prescribed form.
+\end{proof}
+
+In particular $q_-$ of \cref{sec:composition} is now attainable:
+all its real Gram entries lie in $k$. The construction also realizes
+the zero set on \emph{rational} labels exactly with rational hidden
+labels. Indeed the kernel of $L$ on $\tau(K)^2$ has rational
+dimension $6-3=3$ and the three displayed vectors form a rational
+basis of that kernel. Thus on each zero of the sum of squares every
+pair can be canceled exactly. One finite common scaling works on
+the lattice of such zeros by choosing generators. A test for the
+mere existence of a native witness at every zero would miss this
+failure of composition.
+
+\paragraph{An integer score version.}
+For the same matrices and bounded $x$, evaluating the raw cubics at
+the scaled signals $(Nx,y)$, $|y|\le C N$, also works. Take $C$ large
+enough to contain a minimizing lift on this set. Such a bound follows
+from \eqref{eq:round} and the covering radius. Use as reference a
+positive power of a norm-one unit with real evaluation $E\to\infty$,
+complex modulus $E^{-1/2}$. Subtract the idle reading and divide by
+$E$. On the box the difference from $Q(Nx,y)$ is
+$O_C(N^2 E^{-3/2})$ by the two terms of $B$ in
+\cref{sec:synthesis}. A rational bound on the box and a unit with
+$E\ge N^2$ suffice for $o(1)$ error in the unscaled minimum, with all
+real norm factors eventually positive. A common fixed denominator
+clears all maps, scaling reference and signals together.
+This uses larger boxes and a growing reference.
+
+\subsection{A substitution at the next order}
+
+Think of $x$ as the coefficients of a formal tensor in integral bases.
+For each nonzero entry of an integral lossless splitter at one site
+let $P_j$ be the integer matrix multiplying that factor, acting on
+the tensor of labels. All $P_j$ have full rank. There are $b\ge2$
+such entries. Suppose the leading law already passes the test on
+simple tensors:
+\[
+               \sum_j q(P_j x)=q(x).
+\]
+This allows both orientations above. For any observed cost $F$ put
+\[
+       D_F(x)=\sum_j F(P_jx)-F(x),\qquad
+       H=\overline{T\Z^d\bmod\Z^h}\subset\R^h/\Z^h .
+\]
+Allow independent lattice settings $v_i$ in each input bank, and
+write $\langle\cdot\rangle_N$ for the uniform average over their
+coefficient boxes $\{1,\ldots,N\}^{m_i'}$, with $m_i'$ the integer
+ranks. Denote Haar probability of the identity component $H^0$ by
+$\nu_0$.
+
+\begin{theorem}[Subleading splitter test]\label{thm:secondscale}
+Let $F(x)=q(x)+r(Tx)$, with $r$ continuous on the hidden torus,
+$r(0)=0$ and $r(u)>0$ off zero. For every positive integer $k_0$
+annihilating $H/H^0$, and every multiple $k$ of $k_0$,
+\begin{equation}\label{eq:subaverage}
+ \lim_{N\to\infty}
+ \big\langle D_F(k\,v_1\otimes\cdots\otimes v_p)\big\rangle_N
+                  =(b-1)\int_{H^0}r\,\dd\nu_0.
+\end{equation}
+In particular a zero limit at all sufficiently divisible settings is
+equivalent to $T$ rational. In the integer minimum model, if $T$ is
+irrational the right hand side is at least
+$(b-1)\ell_G^2/16$, where $\ell_G$ is the shortest nonzero
+$G$-length in $\Z^h$. If $T$ is rational and $Q$ was a cubic
+response, $q$ itself is a cubic response on a rational slice.
+Thus finite gain as in \cref{thm:tensor} again forces common-field
+composition.
+\end{theorem}
+\begin{proof}
+A closed subgroup of a torus is a compact abelian Lie group, with
+finitely many components. Multiplication by $k$ maps $H$ onto $H^0$.
+The same closure $H^0$ is obtained with $kTP_j$ instead of $kT$
+because $P_j\Z^d$ contains a positive integer multiple of $\Z^d$.
+For any of these maps $S$, apply a character to
+$S(v_1\otimes\cdots\otimes v_p)$. If nontrivial on $H^0$, the
+phase polynomial has an irrational coefficient: otherwise the
+character has finite image on the dense group $S\Z^d$, impossible
+on a connected torus. The coefficients are exactly the values
+on the tensor basis before reducing modulo one. Weyl's polynomial
+criterion over boxes gives equidistribution in $H^0$. In this
+multilinear case one can also prove the needed vanishing by differencing
+one participating variable at a time. Each fixed nonzero difference
+retains an irrational coefficient in a monomial of degree one less.
+The van der Corput inequality reduces to the one-variable geometric
+sum, with endpoint errors tending to zero for fixed shifts.
+Apply this to $r$ separately for the parent and each daughter.
+Leading terms cancel identically on the tested inputs.
+
+A finite $H$ is equivalent to rational $T$. Otherwise $H^0$ contains
+a nonzero line modulo the lattice, hence a point $w$ at distance
+$\ell_G/2$ from zero by taking a vector of that length along the
+line. For $r$ in \eqref{eq:round}, triangle inequality gives
+$\sqrt{r(u)}+\sqrt{r(u+w)}\ge\ell_G/2$. Integrate and use
+Cauchy--Schwarz. Finally a rational $T$ allows the rational pullback
+$x\mapsto(x,Tx)$ at the original minimum, giving exactly $q$.
+\end{proof}
+
+This test uses only simple probes for the correction. The coherent
+conclusion concerns every sum. A common dilation $k$ is important:
+finite residue classes can otherwise bias the averages. The hypothesis
+about sufficiently divisible settings can equivalently use the
+iterated limit with $k=j!$ and $j\to\infty$ after the box limit.
+The test certifies that a hidden optimum can be chosen rationally.
+It does not certify that hidden variables are absent, or that every
+model with the right leading tensor passes. Any error $o(1)$ uniform
+on the unscaled costs of these boxes is harmless. Discarding all
+bounded terms loses the guarantee by \cref{thm:schur}.
+
+\subsection{Reverse scaling of a minimum}
+
+The zero-temperature record has a particularly simple inverse. Here
+the allowed acts are all integer $x$, their differences, and dilation
+by one fixed $a\ge2$ integral. There is no thermal average.
+
+\begin{proposition}[What is retained by the rounding term]
+\label{prop:minreverse}
+For \eqref{eq:round}, the costs $F$ determine $q$ and the compact
+group $H$ with its marked generators, equipped with the
+\emph{ambient} restricted flat-torus distance. These data suffice to
+reconstruct $F$. If $H$ is the whole torus they recover $G,T$ up to
+an integral change of basis in the hidden lattice and addition of
+an integer matrix to $T$. Already the scale contrasts
+$A_a(x)=a^2 F(x)-F(ax)$ determine the marked metric group.
+\end{proposition}
+\begin{proof}
+The limit along multiples gives $q$. For the bounded term alone use
+the absolutely convergent identity
+\[
+ r(Tx)=\sum_{j\ge0}a^{-2j-2} A_a(a^j x).
+\]
+The first $J$ terms have truncation error at most
+$a^{-2J}\max r$, and a uniform error $\epsilon$ on contrasts
+contributes at most $\epsilon/(a^2-1)$. The pseudodistance on the
+integer group is $\sqrt{r(T(x-x'))}$. Quotient by its zeros and
+complete. This is exactly $H$ with the claimed distance. Its group
+operation extends by translation invariance and triangle inequality.
+Conversely squared distance to zero and $q$ give $F$. For a full
+torus an isometric group isomorphism lifts through the universal
+covers to a linear map: the additive defect of the continuous lift
+is integer valued and zero at zero. The inverse lift shows the map
+is unimodular. Distances near zero recover its quadratic metric.
+The generators give $T$ modulo the period lattice.
+\end{proof}
+
+For a proper subgroup, even adding an arbitrary independent lattice
+with $T=0$ changes nothing. The detailed residual profile also
+has constraints. For example, along one integer generator, prescribing
+squared distances with values $0,1,9,1$ periodically modulo four is
+bounded, nonnegative, even and has a subgroup of zeros, but violates
+the triangle inequality. This inverse is about whole functions of
+integer settings. The stable scalar series alone gives no uniform
+finite procedure to decide rationality of $T$ without a height bound.
+For a fixed bounded set of settings the records are continuous in
+$T$, and rational and irrational matrices can be arbitrarily close.
