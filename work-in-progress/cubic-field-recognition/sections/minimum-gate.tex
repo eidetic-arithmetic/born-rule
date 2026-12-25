@@ -1,0 +1,521 @@
+\section[Without a dimension hypothesis]{A large-scale minimum forces a relative cubic norm}
+\label{sec:mingate}
+
+We now remove \emph{every} rank assumption on counters and
+readings. This route uses the full two-input wiring law,
+rational irreducibility of the substitutions, and the loss
+of an integer sublattice under the unpaired return.
+It allows a precise alternative to a single quantum sector.
+
+Keep \eqref{eq:rawgate} and any nonconstant function
+$f:\Z^n\to\Q$. Use the following hypotheses.
+\begin{enumerate}
+\item The endomorphisms in $\mathcal P$ preserve no common proper
+nonzero rational subspace. Equivalently the rational span of the
+word orbit of each nonzero integer label is all of $V$.
+\item $U$ has no algebraic unit eigenvalue. This says that
+$\bigcap_{j\ge1} U^j\Z^n=0$. Indeed an eigenvalue which is a
+unit gives a rational invariant subspace with determinant $\pm1$
+by using its irreducible factor. Conversely on the eventual
+rational image $U$ is invertible. The intersection is carried
+onto itself because preimages there are unique, using arbitrarily
+deep preimages. Its nonzero lattice would give unit eigenvalues.
+\item The sum of centered readings $B_f(a,-)$ is conserved
+under the pair gate at all integer $a,x,y$.
+\item There is an ambient minimum at large scale. For some
+$0<c<1$ and labels $x_j$ with $N_j=\|x_j\|\to\infty$ require
+\begin{equation}\label{eq:largemin}
+ f(x_j)-\min_{\|y-x_j\|\le c N_j,\ y\in\Z^n} f(y)
+      =o\!\left(\max_{\|y\|\le 2N_j,\ y\in\Z^n}|f(y)|\right).
+\end{equation}
+The norm here is ordinary Euclidean counter size. Exact minima
+on such balls suffice. Restricting to a face or to a ball of
+bounded radius has not been assumed sufficient.
+\end{enumerate}
+In the second item the nonzero determinant need not be prescribed.
+For our eight-output gate the distinguished multiplier $u$ has
+field norm $5$.
+
+\begin{theorem}[Relative norm or one complex sector]\label{thm:relative}
+Under these hypotheses the endomorphisms commute. Their
+generated rational algebra is a number field $K$ acting on
+itself. There is a totally real subfield $E$ with
+\[
+             [K:E]=3,\qquad n=3[E:\Q],
+\]
+and at every real place of $E$ the local algebra of $K$ is
+$\R\oplus\C$. In field coordinates the entire score is
+\begin{equation}\label{eq:relativescore}
+       f(x)=\tr_{E/\Q}\!\left(b\,N_{K/E}(x+a)\right)
+                         +\ell(x)+c_0,
+       \qquad b\in E^\times,\quad a\in K ,
+\end{equation}
+with $\ell$ rational linear and $c_0\in\Q$. If the polynomial
+itself has an ambient local minimum, $\ell=0$.
+At a local minimum of the leading part exactly two thirds of
+the counter dimensions have positive curvature.
+
+There is one extreme ray of nonnegative conserved label readings
+for each real place of $E$, given by the squared modulus on its
+complex slot. Thus uniqueness of a nonnegative reading up to
+scale, or uniqueness of normalized scalar probabilities under
+the stated list operations, forces $E=\Q$. Then all conclusions
+about the gate in \cref{thm:recover} hold without either
+nullity test. The benchmark supplies an example using only
+integer operations.
+\end{theorem}
+
+One may alternatively assume an ordinary real local minimum
+of the polynomial obtained by finite differences in place of
+\eqref{eq:largemin}. For the rank and field argument it will
+suffice to have either type of minimum. We prove the theorem in
+several steps.
+
+\subsection{An irreversible return bounds the degree}
+
+By \cref{lem:cheby} the function is a polynomial. Extra use of the
+second input is crucial now. At each reference $a$ let
+$g_a(x)=\sum_{D\in\mathcal P} B_f(a,Dx)$. The same subtraction
+as in the proof of \cref{thm:recover} gives the parallelogram
+identity for $g_a$, without any positivity. Hence $g_a$ is
+quadratic and
+\[
+              B_f(a,x)=2g_a(x)+ B_f(a,Ux).
+\]
+Comparing degree four in $x$, the fourth derivative tensor at
+each $a$ is fixed by the fourth tensor power of $U^t$.
+Such a tensor is zero. Indeed an eigenvalue one in the tensor
+power would be a product of four algebraic integers, each then
+a unit. This proves the degree bound three.
+
+The leading homogeneous part $P$ has a local minimum under
+\eqref{eq:largemin}. Take a convergent subsequence of $x_j/N_j$.
+After division by $N_j^{\deg f}$ the right side tends to zero,
+and rounding any point of the open limiting ball gives the
+required inequality for $P$ by uniform convergence on compact
+sets. Degree one is impossible. Degree two would give a nonzero
+positive semidefinite rational invariant Hessian. Its kernel is
+a rational invariant subspace, and positive definiteness was
+excluded by integer contraction. The same argument works using
+an ordinary minimum of $f$. Thus $\deg f=3$.
+
+Write $T$ for the trilinear polarization of $P$. Use $H$ for
+the Hessian at the minimum of $P$ or at the ordinary minimum
+of $f$, according to the hypothesis. It is positive semidefinite
+and invariant. It cannot vanish since a nonzero cubic changes
+sign at a stationary point with zero Hessian. By
+\cref{lem:zeros}, on complexifying the real kernel,
+\begin{equation}\label{eq:twozeros}
+                       T(\ker H,\ker H,V_\C)=0.
+\end{equation}
+In each pair of slots, $T$ with the other fixed is an invariant
+bilinear form. This follows from the Hessian identity, since
+its part linear in the reference is $6T(a,-,-)$.
+
+\subsection{How the cubic forces commuting substitutions}
+
+Let $\mathcal A$ be the unital rational algebra generated by
+the endomorphisms. It acts faithfully and irreducibly, so is
+simple of finite dimension. Its radical kills the simple module
+and hence vanishes, and only one simple factor can act. By
+the matrix-algebra structure over an algebraic closure there
+is a decomposition
+\begin{equation}\label{eq:blocks}
+               V_\C=\bigoplus_{i\in I} L_i^{\oplus h} .
+\end{equation}
+Here the $L_i$ are the inequivalent simple modules, all of the
+same dimension $s$, indexed by embeddings of the centre.
+One can take bases over $\overline{\Q}$. Indeed a central
+simple algebra splits over the algebraic closure, once at each
+embedding of its centre. The Galois action permutes the embeddings
+transitively and preserves the multiplicities because $V$ is
+rational. Complex conjugation sends $i$ to $\bar i$.
+
+Call an index active if the Hermitian extension of $H$ is
+nonzero on its summand. The other summands are in the complexified
+kernel by positivity. On a simple copy with nonzero restriction
+this restriction is positive definite, since the kernel is
+preserved by all generators. Thus on any active $L_i$ we can
+choose a metric making the column
+\[
+                 W_i:v\longmapsto(D_i v)_{D\in\mathcal D}
+\]
+isometric. Write $D_i$ for the action on that module. This
+argument requires no algebraicity of $H$.
+
+We need a fact about two active indices $i,j$. An invariant
+\emph{bilinear} pairing $B$ of $L_i,L_j$ is zero unless
+$j=\bar i$. If nonzero it is nondegenerate and the space of
+such pairings has dimension one. To see this, use the conjugate
+metric to express $B$ by a map $S:L_j\to\overline{L_i}$.
+The bilinear invariance equation reads
+\[
+               S=\overline W_i^{\,*}(\oplus_D S) W_j .
+\]
+For $v$ in the top singular subspace of $S$, both norm
+inequalities on the right must be equalities. Thus every
+$D_j v$ is in that same subspace and
+$(\oplus_D S)W_j v=\overline W_i S v$. By irreducibility
+the top subspace is all of $L_j$. The equality is precisely
+the intertwining identity. Schur's lemma proves the fact.
+
+Take a triple $(i,j,k)$ of indices on whose summands $T$ has
+a nonzero coefficient, allowing repetitions. Every Galois
+translate of this triple also occurs by rationality, even
+though the active set need not be Galois invariant. By
+\eqref{eq:twozeros} each translated triple has at least two
+active positions. Averaging the number of active positions
+over the transitive finite action gives
+\[
+                    3\frac{\# I_{\rm active}}{\# I}\ge2 .
+\]
+For any pair of positions in such a triple some Galois image
+has both active, since the two individual fractions sum to
+more than one. The pairing fact thus holds in the following
+form on \emph{every} such pair. The space of invariant bilinear
+pairings is one-dimensional and its nonzero members are
+nondegenerate. Indeed the defining equations and the rank
+of a generator transport over $\overline{\Q}$, and there is
+at least one nonzero pairing by taking a slice of $T$.
+
+Choose simple copies in the three summands on which the
+trilinear tensor is nonzero. It must have both descriptions
+\[
+          T(x,y,z)=B_{ij}(x,y)\lambda(z)
+                  =B_{ik}(x,z)\mu(y)
+\]
+for nonzero linear forms $\lambda,\mu$. If $s>1$, take $z$
+with $\lambda(z)\ne0$ and nonzero $y$ in $\ker\mu$.
+Nondegeneracy of $B_{ij}$ gives a contradiction by varying
+$x$. Thus $s=1$. In \eqref{eq:blocks} all simple algebra
+factors are scalars, so $\mathcal A$ is a field $K$.
+Its simple rational module is $K$ itself, giving $h=1$.
+Commutation is a conclusion of this argument.
+
+\subsection{Counting the active axes}
+
+We now have ordinary embeddings and generators $d_D\in K$.
+Each active place $i$ has
+$\sum_{D\in\mathcal D}|i(d_D)|^2=1$. If there is an active real
+place then $\sum_D d_D^2=1$ in $K$. As before this excludes
+all active nonreal places. Any two positions in a nonzero
+triple can be transported to two active ones. There the
+indices must be identical, by the pairing fact for real
+places. Hence the original triple has three identical indices.
+By transitivity every diagonal triple occurs. It would follow
+from \eqref{eq:twozeros} that all places are active, impossible
+for nonzero algebraic integers whose conjugates all have
+modulus at most $1/\sqrt2$.
+
+Thus every active index is nonreal. Any pair of positions in
+a nonzero triple must be distinct, since some image of that
+pair consists of active conjugates. No triple can have all
+three positions active, since one index cannot have two
+distinct conjugates. Each translate therefore has \emph{exactly}
+two active positions. Averaging gives active fraction $2/3$.
+The Hessian has this rank fraction since its only pairings
+on active axes join conjugate pairs, nontrivially on each.
+
+Use again the graph with edges between distinct places if
+$\sum_D i(d_D)j(d_D)=1$. Its common degree $k_0$ is at least
+two, since each triple gives a triangle. An active vertex
+has exactly one active neighbour, its conjugate. Counting edges
+from the $2n/3$ active vertices to the $n/3$ inactive ones gives
+\[
+                  \frac{2n}{3}(k_0-1)\le\frac n3 k_0 .
+\]
+Thus $k_0=2$, and by transitivity the graph is a disjoint
+union of triangles, each supporting a nonzero cubic coefficient.
+Conjugation fixes each triangle, exchanges the two active
+vertices and fixes the inactive third vertex. In particular
+no other inactive complex vertices occur.
+
+\subsection{Descent from the triangles}
+
+The triangles are a Galois-invariant block system. More explicitly
+take a normal closure, fix one embedding of $K$, and let $E$
+be the fixed field of the setwise stabilizer of its triangle.
+This stabilizer contains the stabilizer of the chosen embedding
+with index three, since it acts transitively on the triangle.
+Thus $E\subset K$ and $[K:E]=3$. Triangles index the embeddings
+of $E$. All are fixed under complex conjugation, and above
+each there is one real place and one complex pair as claimed.
+
+In embedding coordinates the only cubic terms are the products
+on these triangles. Their coefficients are permuted by Galois,
+so are the conjugates of one nonzero $b\in E$. This gives
+$P=\tr_{E/\Q}(b N_{K/E})$. There are no invariant diagonal
+quadratic coefficients, since the field identity
+$\sum_D d_D^2=1$ was excluded. The invariant symmetric space
+has dimension $n$, one coefficient per edge. Contractions of
+$T$ with a varying vector span it, by the nonzero triangle
+products. This holds also over $\Q$ by linear elimination.
+Translation of $P$ therefore accounts for the whole quadratic
+part of $f$, giving \eqref{eq:relativescore}.
+
+In the translated real coordinates each block of the leading
+expression reads $b_i t_i|z_i|^2$. At a local minimum its
+$t_i,t_i$ Hessian entry is zero, so all mixed entries with
+$t_i$ must vanish, giving $z_i=0$. Stationarity now forces
+the affine gradient to vanish as well. The sign condition
+$b_i t_i>0$ is necessary since a point with $t_i=0$ admits
+nearby values of both signs on this block. It is sufficient
+on all blocks together. These statements also prove the rank
+claim for a minimum of the leading part.
+
+Finally every nonnegative conserved reading polarizes as proved
+in \cref{sec:recover}. Its invariant form has zero diagonal on
+each real axis, hence only conjugate cross pairs survive by
+positivity. This proves the ray count. Normalizing the individual
+rays gives distinct probability rules on all nonzero lists
+since field embeddings are injective and their real quadratic
+forms are not proportional on the dense rational domain.
+One can clear a common denominator in any finite distinguishing
+list. Conversely for $E=\Q$ apply \cref{thm:onegate}.
+
+For the benchmark, the multiplier $1+\theta+\theta^2$ is
+nonrational and generates the cubic, giving irreducibility.
+The unpaired norm is $5$, excluding a unit eigenvalue. The
+score $N_{K/\Q}$ obeys the full two-input test by the mixed
+isometry identities. It has ordinary and large-scale minima:
+round large positive multiples of its real axis and use a
+fixed small relative radius keeping the real coordinate positive.
+This completes \cref{thm:relative}.
+
+\subsection{Counting the sectors with the gate itself}
+
+Uniqueness of a probability law is a strong model-selection
+assumption. It is possible here to replace it by a comparison
+on the same integer signals. Use the positive curvature $W$
+of the leading score at any of its nonzero ambient local minima,
+in any fixed positive units. One can recover $W$ by taking the
+leading scaled score on rounded directions and then polarizing
+at the minimum. In the coordinates just proved it is
+\[
+                       W(x)=\sum_{i=1}^m c_i|\tau_i x|^2,
+      \qquad c_i>0,\qquad m=[E:\Q],
+\]
+with one nonreal embedding per pair. All coefficients are
+strictly positive by the minimum test.
+
+A route is one designated output of a fixed circuit from a
+single input, regardless of all other outputs. Take one
+nonzero multiplier $d_0$ in $\mathcal P$, let $t=d_0^2$,
+and include the following finite route multipliers in a list
+$\mathcal R$:
+\[
+          d\in\mathcal P,\qquad t,\qquad
+          t(d+e)\quad(d,e\in\{1\}\cup\mathcal P).
+\]
+These require no arbitrary multiplication gates. Duplicate
+the signal with $d_0$, use either the identity or the indicated
+scalar arm on each copy, and add with $d_0$ again. Include
+also the comparisons obtained by performing each route twice
+on its designated output.
+
+\begin{theorem}[Operational sector count]\label{thm:countsector}
+Over sequences of integer signals with $W(x)\to1$, collect
+all simultaneous limit vectors
+\[
+                    \big(W(rx), W(r^2x)\big)_{r\in\mathcal R}.
+\]
+They form a polytope with exactly $m$ vertices. In particular
+the ordinary one-pass readings $W(rx)$ have no spread at fixed
+limiting brightness for all these routes iff $E=\Q$.
+\end{theorem}
+\begin{proof}
+Write $v_i=(|\tau_i r|^2)_{r\in\mathcal R}$. With coordinatewise
+squares the set of limits is
+\[
+                    \operatorname{conv}\{(v_i,v_i^2):1\le i\le m\}.
+\]
+Indeed for positive $W(x)$ the mixing fractions are
+$c_i|\tau_i x|^2/W(x)$. All fractions are possible in the
+limit. The joint projection of the lattice onto the $m$
+complex places is dense. It contains a real basis there and
+the images of that basis under arbitrarily high powers of
+$d_0$. Each such image remains a basis, and all vectors tend
+to zero since $|\tau_i d_0|\le1/\sqrt2$ for every $i$.
+Rounding in these bases proves density.
+
+The $v_i$ are distinct. Coincident vectors would give the same
+real Gram for the complex vectors $1,\tau_i d$ as for
+$1,\tau_j d$, by division by the nonzero $|\tau_i t|^2$ and
+polarization. They span the plane since the multipliers generate
+the field. A plane isometry fixing $1$ is the identity or
+conjugation. The two pairs of embeddings would coincide.
+Finally the linear functional on the two coordinate lists
+$(x,y)$ given by $\sum_r (y_r-2(v_i)_r x_r)$ is uniquely
+minimized at vertex $i$, by the strict positivity of
+$\|v_j-v_i\|^2$ for $j\ne i$. This proves the count and the
+one-pass assertion.
+\end{proof}
+
+This uses a finite set of instructions and arbitrarily accurate
+equal-brightness preparation, not a claim of uniform finite
+height or noise tolerance across all fields. Leaving out the
+addition comparisons could miss sectors whose individual
+multiplier magnitudes agree.
+
+\paragraph{A six-counter device with that ambiguity.}
+Take $K=\Q(\theta,\sqrt2)$, $E=\Q(\sqrt2)$, $\theta^3=2$,
+and the lattice $\Z[\theta,\sqrt2]$. Let $a,b,u$ be the three
+entries of $P$ in the benchmark gate, in order. Put
+$d=\sqrt2\,a^j$ for sufficiently large $j$. Since
+$\nu(a)=\theta-1<1$, where $\nu(x)=|\tau x|^2$ on the
+original cubic, the positive number
+\[
+                       \nu(a)+\nu(b)-2\nu(a^j)
+\]
+is in its signed integral Gram lattice. Choose a finite list
+$B$ in the original cubic representing it by
+\cref{cor:zgram}. Use $\mathcal P=(u,d,B)$ and the unpaired
+$u$. At both mixed places over $E$ the normalization is the
+same. On the three axes of each triangle the off-diagonal
+identities follow from the original cubic Galois symmetry,
+since $d$ contributes twice the pair products of $a^j$.
+Thus the trace of the relative norm passes the two-input
+score test. The label action is rationally irreducible since
+$u$ generates the cubic and $d$ adds $\sqrt2$. The unpaired
+return is still irreversible. Both local minimum tests hold
+as for the single norm. Every \emph{individual} multiplier has
+identical brightness factors in the two readings. The sum
+with $1$ distinguishes the two signs of $\sqrt2$ whenever
+$\Re((\tau a)^j)$ is nonzero.
+For $j=2$ a direct certificate is
+\[
+ B=(5+4\theta+3\theta^2,\ 5+4\theta+3\theta^2,\
+                49+39\theta+31\theta^2).
+\]
+Its marked sum is $4\theta^2+7\theta-15$ as required, and
+$\Re((\tau a)^2)\ne0$.
+
+\paragraph{A real law when the minimum test is dropped.}
+In the benchmark cubic, this time at the \emph{real} embedding,
+take four multipliers
+\[
+ \begin{split}
+ u&=-5+4\theta,\qquad b=9+2\theta-7\theta^2,\\
+ c&=-5+8\theta-3\theta^2,\qquad d=-3+2\theta .
+ \end{split}
+\]
+Direct reduction gives $3u^2+2(b^2+c^2+d^2)=1$ in the field.
+Use $(u,b,c,d)$ and unpaired $u$. Its norm is $3$ and it
+generates the field, so the first two hypotheses still hold.
+The real square now gives
+a conserved positive reading, with two invisible directions.
+The score $\tr_{K/\Q}(x^3)$ is conserved in centered differences
+by the field identity. Its leading part has no ambient local
+minimum, as is evident in the real embedding coordinate alone.
+This real example prevents an inference of complex amplitudes
+from the count of integer coordinates or from the sum and
+difference pattern by itself.
+
+\subsection{Remove irreducibility by varying the place of calibration}
+
+There is another way to eliminate the multiple-sector ambiguity.
+It uses the \emph{same} score at slightly different working points,
+and requires neither a sector inventory nor an algebraic simplicity
+test. In this version arbitrary redundant counters are permitted.
+
+Keep the irreversible $U$, centered conservation and large-scale
+minimum of \cref{thm:relative}. Drop rational irreducibility.
+For the leading scaled score $P$ let $d$ be a limiting unit
+direction from \eqref{eq:largemin}. Its Hessian $H_d$ is
+nonzero and positive semidefinite, as proved below. In a fixed
+counter basis define
+\[
+              J(d)=\frac{\tr(H_d^2)}{(\tr H_d)^2}.
+\]
+This number uses just the second differences on the basis and
+pairwise sums of the limiting score. For example it is unchanged
+if all such readings are scaled by the same positive factor.
+Consider the test
+\begin{equation}\label{eq:recalibrate}
+  J(d')\le J(d)\quad\text{for all nearby directions }d'
+              \text{ giving an ambient local minimum of }P .
+\end{equation}
+One can equivalently require that normalized second readings
+are unchanged in this comparison. That stronger looking
+requirement will follow from \eqref{eq:recalibrate}. The test
+is on a family of backgrounds and may use finer resolution
+than a finite noisy experiment. Local minima of $P$ on an
+open cone of directions are accessible in the sense of
+\eqref{eq:largemin} by rounding large multiples, allowing the
+relative ball radius to decrease to a fixed smaller constant.
+
+\begin{theorem}[Stable comparison under recalibration]
+\label{thm:recalibrate}
+Under these hypotheses the rational radical
+\[
+ N=\{v\in V:T(v,-,-)=0\},\qquad
+             T=\text{polarization of }P ,
+\]
+is invariant under every gate entry. On the lattice quotient
+$V_\Z/(N\cap V_\Z)$ the induced gate and leading score are
+precisely a mixed cubic gate and a rational multiple of its
+norm, in the sense of \cref{thm:recover}. The normalized
+quadratic response is independent of the working point in
+that minimum cone. Conversely a cubic quotient of this form
+with leading score pulled back from it passes
+\eqref{eq:recalibrate}. Thus the criterion is independent of
+the basis used to formulate it.
+\end{theorem}
+\begin{proof}
+The degree argument for the irreversible gate is unchanged.
+A nonzero \emph{rational} invariant positive semidefinite
+form is impossible even for reducible substitutions. Its
+kernel is invariant and rational, and the induced maps on the
+quotient lattice strictly contract the positive definite form.
+All sufficiently long products are then zero there. Iteration
+of the form identity gives a contradiction. This excludes the
+quadratic case. The linear case has no large-scale minimum,
+so $P$ is cubic, $H_d\ne0$ and $W=\ker H_d$ satisfies
+$T(W,W,-)=0$. By homogeneity $d\in W$ since the gradient
+vanishes there.
+
+For each $v\in W$ the points $d+t v$ are still local minima
+for all sufficiently small $|t|$. The gradient stays zero.
+Their Hessians have kernel $W$ and remain positive on
+$W^\perp$, since $H_v$ kills $W$. For a displacement $y$ with
+perpendicular component $y_1$, the cubic remainder satisfies
+$|P(y)|\le C\|y\|\|y_1\|^2$ by the two-slot vanishing.
+This proves the local assertion. Positive radial rescaling
+does not affect $J$.
+
+The normalized matrices
+\[
+                 (H_d+t H_v)/\tr(H_d+t H_v)
+\]
+trace an open segment about their middle value unless $H_v$
+is proportional to $H_d$. Squared Frobenius norm is strictly
+convex along every nonconstant segment and cannot have a local
+maximum there. By \eqref{eq:recalibrate}, therefore,
+$H_v=\lambda(v) H_d$ on $W$, with $\lambda(d)=1$.
+This proves
+\[
+      N_\R=\ker(\lambda|_W),\qquad
+      \dim W-\dim N_\R=1,\qquad N=W\cap V .
+\]
+Indeed the full radical lies in $W$, it descends by rationality
+of $T$, and for $v\in W\cap V$ a nonzero proportionality
+would make $H_d$ proportional to a rational invariant matrix,
+already excluded.
+
+Since every gate entry preserves $W$ and is rational, it
+preserves $N$. The quotient lattice is free, the cubic and
+its centered identity descend, and the quotient Hessian has
+nullity one. The second route of \cref{thm:recover} applies.
+For the converse the norm in real coordinates is $t|z|^2$.
+Its nonzero positive minimum Hessians are proportional, and
+this property survives pullback.
+\end{proof}
+
+The classification concerns the leading response. Lower-degree
+terms, exact integer labels in $N$, or an apparatus testing
+these can retain a further record. To infer probabilities on
+the quotient one must compare lists of the quotient labels,
+or test invariance under the discarded displacements. If all
+integer labels are distinguishable by the leading score with
+arbitrary translated references, $N=0$ and no such identification
+is needed.
