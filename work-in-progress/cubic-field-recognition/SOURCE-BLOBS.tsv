@@ -66,3 +66,15 @@ Source snapshot	Source path	Public relative path	Git blob SHA
 7d33ba0673d4e027c8ffe1d0657c0d049c215332	research/arithmetic-to-physics/gate-next/check_identity.py	gate-next/check_identity.py	4e8a897b536bcbe746a9db78d886b57b4171bc68
 7d33ba0673d4e027c8ffe1d0657c0d049c215332	research/arithmetic-to-physics/gate-next/hyperbolic-examples-small.md	gate-next/hyperbolic-examples-small.md	64b23bfa197c6513df72971974b804d61ab3df15
 7d33ba0673d4e027c8ffe1d0657c0d049c215332	research/arithmetic-to-physics/gate-next/hyperbolic-examples.md	gate-next/hyperbolic-examples.md	82a3f1820b0421d58a2838cbc5bd5f0891a0fa7a
+5c4d7833eec64c3614aa95c1365febabb65be841	research/arithmetic-to-physics/gate-next/2026-12-26-noncentral-existence.md	gate-next/2026-12-26-noncentral-existence.md	ec88d9bbfc317168f715ea79c6b2681455c28cb7
+5c4d7833eec64c3614aa95c1365febabb65be841	research/arithmetic-to-physics/gate-next/2026-12-26-noncentral.md	gate-next/2026-12-26-noncentral.md	a305c0b6afd2dd93642e3959cb922991245e806a
+5c4d7833eec64c3614aa95c1365febabb65be841	research/arithmetic-to-physics/gate-next/2026-12-26-ranks.md	gate-next/2026-12-26-ranks.md	cf5fd95c24c5705f58b3c76ae0d24b9547849b6a
+5c4d7833eec64c3614aa95c1365febabb65be841	research/arithmetic-to-physics/gate-next/branching.md	gate-next/branching.md	cbdb491588d478cdaf80e9cea4a552a18b978c08
+5c4d7833eec64c3614aa95c1365febabb65be841	research/arithmetic-to-physics/gate-next/check_hyperbolic_noncentral.py	gate-next/check_hyperbolic_noncentral.py	f6c233d15b068788595af146f82b80dd311c48e9
+5c4d7833eec64c3614aa95c1365febabb65be841	research/arithmetic-to-physics/gate-next/check_partial_orbits.py	gate-next/check_partial_orbits.py	065b1c46fde8530d265af9b570f82c306fe529aa
+5c4d7833eec64c3614aa95c1365febabb65be841	research/arithmetic-to-physics/gate-next/check_rank_one_lines.py	gate-next/check_rank_one_lines.py	eb51ac24bad5a135264c419f5bde698cfe1195ed
+5c4d7833eec64c3614aa95c1365febabb65be841	research/arithmetic-to-physics/gate-next/forward-images.md	gate-next/forward-images.md	71beb6c784fb6f58040c4814339dfbbd8b5832ff
+5c4d7833eec64c3614aa95c1365febabb65be841	research/arithmetic-to-physics/gate-next/hyperbolic-examples-noncentral.md	gate-next/hyperbolic-examples-noncentral.md	780a85e403415bf15afa290132fd59e2758250d3
+5c4d7833eec64c3614aa95c1365febabb65be841	research/arithmetic-to-physics/gate-next/partial-fitting.md	gate-next/partial-fitting.md	164889827c315ce312cf3eae67258fb2cfa22899
+5c4d7833eec64c3614aa95c1365febabb65be841	research/arithmetic-to-physics/gate-next/partial-orbits.md	gate-next/partial-orbits.md	22e35f5e23ee7d58851680ac396a57e918d6a352
+5c4d7833eec64c3614aa95c1365febabb65be841	research/arithmetic-to-physics/gate-next/rank-one-lines.md	gate-next/rank-one-lines.md	2edf5bd4ff8b1806d4985e7963928bb63ffe9c28

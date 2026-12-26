@@ -54,4 +54,6 @@ The companion includes [Lean 4.36.0 source](minimum-output-gate/MinimumOutputGat
 
 ## Provenance
 
+The [fifth public continuation](gate-next/README.md#fifth-public-continuation--26-december-2026-utc-through-123843) gives finite existence and uniqueness tests in several noncentral hyperbolic classes, a new eight-output cubic gate without any central return power, finite label balance criteria, and singular image/branching results. General noncentral arbitrary-return classification remains open, and the original Lean certificate is unchanged.
+
 Source snapshot: `1d6246684c3ee89cd0e80c73101ff9559cce6614` of Jason Gray's Math repository. The ten selected sections and five checker/dependency files are exact Git blobs from `research/arithmetic-to-physics`; the original December 17 companion source files are exact blobs from its `minimum-output-gate` directory. The new wrapper, its PDF, this guide, context excerpts and manifests are release artifacts. See [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) for the exact source objects. The earlier Born-rule paper and every existing public edition are unchanged.
