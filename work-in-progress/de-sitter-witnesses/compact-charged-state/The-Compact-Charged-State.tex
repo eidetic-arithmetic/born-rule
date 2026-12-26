@@ -18141,4 +18141,738 @@ effective odd kinetic law, sources concentrated at a
 singular fixed set, and fillings which change the
 topology or the tensor domain. The displayed test
 specifies the signed quantity they would have to change.
+
+\section{What passes through a moving cut?}
+\label{movingnester}
+
+Consider an artificial cut that admits proper transformations
+of the whole system with arbitrary traces there. The normal translation
+in their commutator need not vanish. We now allow an indefinite
+interior, with no ellipticity or dimension bound on its degrees
+of freedom. The Nester form gives an exact cost after eliminating
+all transformations of zero trace. We also give a way of reading
+the signed curvature term from physical surface anticommutators
+on the regular side alone.
+
+\subsection{The interior response after elimination}
+
+Use the bulk law of Section~\ref{fixedface} and the real kinetic
+normalization of I.79. Put
+\[
+  \Gamma=1-\gamma\gamma^t/10,\qquad
+  P\chi=\Gamma g\chi,\qquad N\chi=3D\chi/\sqrt{10}.
+\]
+Here $\gamma$ is the column of ten spatial matrices. Then
+$Q(\chi)=\|P\chi\|^2-\|N\chi\|^2$.
+Allow arbitrary additional positive and negative Hilbert
+coordinates, orthogonal to this exterior block. They can
+include an interior, displacement variables and other edge
+fields. Write the full gauge vectors, grouped by sign, as
+\[
+             ((P\chi,z),(N\chi,y)).
+\]
+Require $\chi$ locally $H^1$ in the regular exterior.
+Suppose the gauges form an isotropic linear space. Take the full
+orthogonal complement modulo the closed gauge space and
+require that quotient to be nonnegative. The closure of the
+gauges is the graph $(Uu,u)$ of an isometry on the entire
+negative space. Indeed isotropy gives the isometry on a closed
+subspace, and any nonzero vector orthogonal to that subspace
+in the negative coordinates would give a negative physical vector. Subtracting the graph
+vector with the same negative coordinate identifies the
+quotient with the range of the projection
+$C=1-UU^*$ in the positive coordinates. We use its real inner
+product for the canonical reduced anticommutator.
+
+Assume that smooth compact parameters $\zeta$ in the regular
+open exterior give proper gauges with $y=0$. Their $z=T\zeta$
+is unique by isotropy and satisfies, by \eqref{gaugegreen},
+\[
+               \|T\zeta\|^2=-\int\zeta^t R_0\zeta .
+\]
+In particular $R_0\le0$, implying \eqref{bulkgamma} with
+$m=0$ at time symmetry. The map $T$ extends continuously in
+$L^2$ on a smooth collar up to the cut, whether or not its
+output is local. Work in such a collar, on a free patch with
+the required images. Suppose every smooth trace $s$ supported
+there is realized by a proper full gauge with exterior
+parameter $\chi$ supported in the collar, smooth up to the
+cut. Allow all such lifts and denote
+\[
+       \beta(s)=\int_\Sigma s^t\mathcal A s,\qquad
+       p(s)=(P\chi,T\chi),\qquad j(s)=C p(s).
+\]
+Use the exterior normal. Let $Y(s)$ be the projection of
+$y$ onto the orthogonal complement of the closed span of
+the $y$ coordinates of all zero-trace lifts in this same
+collar class. Thus its squared
+norm is the infimum over lifts, in that class, with no bound on their
+other coordinates. Eliminating more global zero-trace
+parameters would need the corresponding orthogonality
+identity for them.
+
+\begin{theorem}[Transmission of the signed square]\label{transmitnester}
+The vector $j(s)$ depends only on the trace and represents
+the Nester surface charge on the reduced space. One has
+\begin{equation}\label{edgecost}
+       \|Y(s)\|^2\ \ge\ \beta(s)+\|j(s)\|^2 .
+\end{equation}
+In fact the excess is the squared distance of a positive
+interior response from the physical space, minimized over
+the same lifts. Both $Y$ and $j$ are linear. On every patch
+where $-H_\Sigma/2+\|B_{\rm tan}\|_{\rm comass}/4>b$
+at some point, there is an infinite-dimensional trace space
+on which
+\[
+       \|Y(s)\|^2-\|j(s)\|^2>b\|s\|_{L^2(\Sigma)}^2
+                    \qquad(s\ne0).
+\]
+\end{theorem}
+\begin{proof}
+For a lift write $z=T\chi+z_0$. Orthogonality to compact
+gauges gives
+$(T\zeta,z)=-\int\zeta^tR_0\chi=(T\zeta,T\chi)$,
+so $z_0\perp T\chi$. Substituting in isotropy and using
+\eqref{gaugegreen} gives the exact cancellation
+\[
+             \|y\|^2-\|z_0\|^2=\beta(s).
+\]
+The projection $C$ annihilates $p(s)+(0,z_0)$.
+Changing the exterior extension by a zero-trace field does
+not change $C p(s)$, by $H^1_0$ approximation with compact
+parameters. Consequently
+\[
+      \|y\|^2=\beta(s)+\|j(s)\|^2+
+                          \|(1-C)(0,z_0)\|^2 .
+\]
+Taking the infimum gives the assertion, including cases
+where a minimum is attained only in the completion.
+Linearity follows by taking differences of lifts.
+The last assertion follows by compression to a smooth
+$\gamma_\nu$ eigenbundle as in the proof of
+Theorem~\ref{fixedcutprice}. A unit vector giving strict
+inequality extends locally to a smooth section still giving
+it. Every scalar multiple supported there has the desired
+sign because the first-order symbol compresses to zero.
+
+For the interpretation take $(\lambda,z')\in\operatorname{ran} C$.
+Then $\gamma^t\lambda=0$ and $g^*\lambda+T^*z'=0$ weakly
+in the collar. In particular the divergence of $\lambda$
+is locally $L^2$ up to the face. The normal trace in
+$H^{-1/2}$ is defined by integration by parts. Thus
+\[
+  (j(s),(\lambda,z'))=(P\chi,\lambda)+(T\chi,z')
+       =\int_\Sigma s^t\nu_i\mathsf H^{ij}\lambda_j ,
+\]
+where the integral denotes $H^{1/2},H^{-1/2}$ duality
+and $\mathsf H\lambda=\lambda$. This is exactly I.79 on
+the representative with vanishing negative coordinates.
+It uses the physical projection of the surface functional.
+No bare bracket before reduction was used.
+\end{proof}
+
+For example suppose the interior negative coordinate is just
+$3D_{\rm in}\chi_{\rm in}/\sqrt{10}$, with common spinor
+trace and arbitrary $H^1_0$ interior changes. Then
+\[
+ Y(s)=\tfrac3{\sqrt{10}}
+   \operatorname{proj}_{\ker (D_{\rm in}|_{H^1_0})^*}
+                                 D_{\rm in}\chi_{\rm in}.
+\]
+Only homogeneous adjoint solutions can carry this residual.
+
+In fact \emph{no} compact response
+$Y:H^{1/2}(\Sigma)\to\mathcal H_-$ on a free patch suffices,
+regardless of mean curvature. Here $\mathcal H_-$ denotes the extra
+negative coordinates. Use complexified traces
+$s_n=n^{-1/2}e^{inf}a$, with real $f$ and $a$ supported
+where $df\ne0$ in the positive eigenspace of
+$-i\gamma_\nu\gamma(df)$. This Hermitian matrix has square
+$|df|^2$ and trace zero. The traces are bounded in
+$H^{1/2}$ by interpolation and weakly null by their $L^2$
+norm, but
+\[
+     \liminf_n\|Y(s_n)\|^2\ge\lim_n\beta(s_n)
+                         =\int_\Sigma |df|\,|a|^2\,dS .
+\]
+The right side is positive for nonzero $a$. This also
+excludes a bounded response in every $H^s$ norm for
+$s<1/2$. A finite-dimensional linear response even without
+continuity fails by using disjoint positive tests and
+taking a kernel vector. The additional content of the
+curvature test is the cost on polarizations with
+\emph{vanishing} first-order compression. The quantity
+$\|Y\|^2$ is a cost in the gauge reduction. It need not
+be the square of a physical operator.
+
+\subsection{The surface anticommutator on nearby leaves}
+
+There is a measurement that avoids all interior coordinates.
+Inside a smooth open exterior patch take a two-sided collar
+of a hypersurface, with signed distance $r$ increasing
+\emph{into} the retained side. On $r=t$ use normal
+$-\partial_r$. Define $j_t(s)$ by the same projection
+with an extension on $r>t$, extending $P\chi$ by zero
+and applying $T$ to the zero extension of $\chi$ in
+$L^2$. No derivative across the jump is taken. Independence
+and the normal trace formula use just compact proper
+transformations on this open patch. Even if the actual
+edge has a different law, all the following measurements
+can be made strictly in the regular exterior.
+
+\begin{theorem}[Two moving surfaces]\label{twomoving}
+Use a smooth real phase $f$ with $l=|df|_\Sigma>0$ on
+the support of a smooth spinor $a$ on $r=0$, compactly
+supported in the patch. Transport $f$ by normal coordinates
+and $a$ by parallel transport. With $s_n=e^{inf}a$ and
+$\tau\ge0$ fixed, the canonical reduced product satisfies
+\begin{equation}\label{movingproduct}
+ \lim_{n\to\infty}\frac1n
+     (j_0(s_n),j_{\tau/n}(s_n))
+       =\frac49\int_{r=0} l e^{-\tau l}|a|^2\,dS .
+\end{equation}
+The error after division by $n$ is $O(n^{-1})$, locally
+uniform for bounded $\tau$ and leaves in a compact
+regular collar with smoothly varying data and $l$ bounded
+away from zero on the support.
+The real part uses just the sum of two real products.
+The limit does not require a global pseudodifferential
+description of $C$ or a gap for the compact gauge equation.
+\end{theorem}
+\begin{proof}
+Use the complexification, writing $e=\partial_r$ and
+$u=(df)^\sharp/l$ at zero. All frame expressions on the
+leaf are transported along the normals. Smoothly cut off
+the following profiles away from zero inside the collar,
+with cutoff one on a fixed neighborhood of zero. Use the
+extension $e^{inf-nlr}a$ for $r>0$. Subtract from its
+positive test the positive part of the proper gauge with
+continuous $H^1$ parameter
+\[
+       e^{inf-nl|r|} A a,\qquad
+       W=(9+i\gamma_e\gamma_u)/10,\qquad A=5W/9 .
+\]
+This subtraction leaves the physical projection unchanged.
+The resulting positive vector equals $(L_n,0)$ up to
+$O(n^{-1/2})$ in norm, where, with the same cutoff,
+\[
+ L_n=nl e^{inf-nl|r|}
+ \begin{cases}
+       \Gamma(iu-e)(1-A)a,&r>0,\\
+       -\Gamma(iu+e)A a,&r<0 .
+ \end{cases}
+\]
+Vectors multiplying spinors here denote vector-spinors.
+The error follows from the $L^2$ bound on $T$, from
+bounded zeroth-order terms and from the factor $O(|r|)$
+in freezing the tangential principal coefficients.
+Differentiating $l$ in the exponent costs $O(n|r|)$.
+These errors have the stated norm by normal integration.
+
+The two normal components coincide \emph{exactly}, with
+\[
+                  (L_n)_e=-\tfrac49 nl e^{inf-nl|r|}a
+\]
+near zero. Indeed $W(1-A)=(9-i\gamma_e\gamma_u)A/10=4/9$.
+Thus $g^*L_n$ has no surface delta. On each side the
+terms of degree two in $n$ at frozen coefficients vanish
+by $(iu\pm e)\cdot\Gamma(iu\pm e)=0$, with bilinear
+contraction. After removing $e^{inf}$ the remaining
+density and its first tangential derivatives have
+$L^2$ norm $O(\sqrt n)$. Indeed they are bounded by
+$Cn(1+n|r|)^m e^{-cn|r|}$ for fixed $m,c>0$, including
+the variation of the principal coefficients. One tangential
+integration by parts along a field differentiating $f$ to
+one gives
+\[
+                      \|g^*L_n\|_{H^{-1}}=O(n^{-1/2})
+\]
+on a fixed slightly larger patch, also in duality against
+$H^1$ there since the support is interior.
+
+This estimate tests \emph{all} gauge vectors. For a gauge
+with positive norm one, isotropy bounds its entire negative
+coordinate by one, so $\|g\chi\|_2$ is bounded on the
+patch. The $H^1$ norm of $\chi$ modulo local solutions of
+$g\chi=0$ is controlled by this norm. Indeed $g$ is a
+connection, so $\|\chi\|_{H^1}\le C(\|g\chi\|+\|\chi\|)$
+on a fixed smooth relatively compact domain. Compact
+embedding and restriction off the kernel give the claim.
+Local solutions pair to zero with $g^*L_n$.
+As $L_n$ is gamma-traceless, taking the supremum proves
+$\|(1-C)(L_n,0)\|=O(n^{-1/2})$.
+Consequently $j_0(s_n)=(L_n,0)+O(n^{-1/2})$.
+
+For the second surface use the extension
+$e^{inf-nl(r-\tau/n)}a$ on $r>\tau/n$, cut off as
+before. Its positive test has norm $O(\sqrt n)$.
+Pair it directly with $L_n$, using self-adjointness of
+$C$. Integration by parts costs $O(1)$ in the bulk
+since $\|g^*L_n\|_2=O(\sqrt n)$ and the parameter has
+norm $O(n^{-1/2})$. The remaining normal component
+is the displayed one with the sign reversed, on the
+displaced surface. The area change is $O(1/n)$ relatively,
+and all the local estimates above are uniform under the
+indicated restrictions. Dividing by $n$ proves
+\eqref{movingproduct}.
+\end{proof}
+
+For $\tau>0$ the two surfaces are disjoint for all large $n$.
+Thus if Hermitian representatives in a positive kinematic
+space have vanishing bare mixed product and physical
+projections giving these charges, the discarded mixed
+product in the full anticommutator normalization, divided
+by $n$, has the \emph{negative} of the limit in
+\eqref{movingproduct}, by I.120. For the real part of
+the state inner product as in I.120 divide both sides
+by two. Local right closure with
+the cover and commutation hypotheses of I.120 would force
+zero and is impossible for this prescription. The conclusion
+is for surfaces probed together at their tangential
+wavelength. No separated Ward law at fixed resolution
+was assumed.
+
+\subsection{Measuring the signed price at the four cuts}
+
+Take nearby hypersurfaces at displacement $d$ along the
+\emph{exterior normal} $\nu$, so $d=-r$. Transport the
+phase and amplitude as above. First take the diagonal
+high-frequency limit of \eqref{movingproduct} on each
+hypersurface. Its derivative at zero in $d$ equals
+\begin{equation}\label{readshape}
+ \frac49\int_\Sigma |df|\,
+   \big(H_\Sigma-\mathrm{II}(u,u)\big)|a|^2\,dS,
+ \qquad \mathrm{II}(u,u)=(\nabla_u\nu,u).
+\end{equation}
+Indeed the area derivative is $H_\Sigma$ times area
+and the metric derivative is $2\mathrm{II}$, giving
+the negative directional term from the inverse metric.
+The amplitude norm is transported without rescaling.
+There is no differentiation of a high-frequency remainder.
+
+At a point choose nine phases whose differentials there
+are orthonormal. Localize the amplitudes to the point
+with unit squared integral on the initial surface.
+Average the nine limits in \eqref{readshape}, then take
+the localization limit. The result is
+\[
+                 D_{\rm obs}=\tfrac{32}{81} H_\Sigma .
+\]
+The individual directional limits then give
+$\mathrm{II}(u,u)$, hence the whole second fundamental
+form by polarization. Use the limiting values from strictly exterior leaves at
+a true interface. Equivalently one may take the one-sided
+derivative of the continued leading coefficient. Smooth
+geometry up to the face suffices, with no uniform frequency
+estimate as a leaf approaches the interface.
+
+In particular the mean signed square $\beta$ on the sixteen
+local orthonormal sections of either $\gamma_\nu$
+eigenbundle multiplied by a common scalar $a$ is exactly
+\[
+            -\frac{81}{64}\int_\Sigma D_{\rm obs}|a|^2\,dS .
+\]
+This follows from the compression in
+Theorem~\ref{fixedcutprice} and vanishing trace of the
+magnetic and extrinsic terms. It reads one signed part
+of the transmission law through physical products on
+the regular side.
+
+Suppose the compactly supported gauge hypothesis holds
+throughout the time-symmetric exterior. Use the fitted
+geometry, $\Phi$ and exact tensor bound of
+Theorem~\ref{fixedno}, allowing any positive warp.
+Assume $H_\Sigma\ge0$ on the reflecting walls. Then
+\begin{equation}\label{movingprice}
+    -\frac{81}{32}\int_{\rm cuts} D_{\rm obs}\Phi^2\,dS_7
+                  >8.77\cdot10^{10}.
+\end{equation}
+Indeed $R_{10}\ge0$ by compact gauge isotropy. In the
+proof of \eqref{waistprice} retain the actual
+$-\int_{\partial Y} H_\Sigma\Phi^2$ in place of the
+boundary error, taking $m=0$. Use \eqref{largestrain}
+with this substitution and $2kN_\Phi\le\mathcal E_T(F)$.
+Without the wall sign include the reflecting walls in
+the integral as well. For a general tensor lift add the two tensor changes in
+\eqref{pricedface} to the left of \eqref{movingprice}.
+For an independent stress test the same substitution
+$b=-H_\Sigma/2$ in the derivation of \eqref{stressforced}
+replaces its boundary term by
+$-(27/16)\int_{\rm cuts} K^{1/3}D_{\rm obs}\,dS_0$.
+These substitutions use the identities before any
+one-sided estimate, so the integrands may change sign.
+
+With the stated wall sign and exact tensor bound, some open
+cut patch has $H_\Sigma<-0.217$ and $D_{\rm obs}<-0.0857$.
+Indeed $\int_{\rm cuts}\Phi^2\,dS_7\le
+0.987^{-1/3}(4.01\cdot10^{11})$ by $|h|\le1$.
+If arbitrary traces are transmitted at the cuts,
+Theorem~\ref{transmitnester} then forces
+$\|Y(s)\|^2-\|j(s)\|^2>0.1085\|s\|^2_{L^2(\Sigma)}$
+on an infinite-dimensional space. The integrated price
+after elimination is greater than $4.385\cdot10^{10}$
+for the sum of the sixteen-spinor means of this difference
+using scalar amplitudes $a_i=\eta_i\Phi w^{-3/4}$
+with $\sum_i\eta_i^2=1$ per unit unwarped external volume.
+Take the charts on the physical links of
+Section~\ref{specificsector}, with the projective
+four-sphere area counted once.
+Use \eqref{edgecost} and the displayed mean formula.
+An exhaustion of free patches gives the same lower bound
+in the lower limit, by integration of the smooth signed
+density. A fixed finite collection of edge modes cannot
+replace this interior. A transmitting regular interior
+may pay the price. The measured quantity is a variation
+of the reduced surface anticommutator, with the specified
+order of limits. No identification of the compact
+interacting current with that reduction follows from
+the geometric equations alone.
+
+\section{Reading the magnetic field and the odd pairing from one collar}
+\label{surfaceinverse}
+
+The term proportional to $n$ in Theorem~\ref{twomoving}
+contains geometry. The terms of orders $n^0$ and $n^{-1}$
+contain more. We use compact gauges on both sides
+of each measured leaf in a smooth regular collar, with
+the signed splitting of Section~\ref{movingnester}.
+At time symmetry allow also
+\[
+ G_i=\nabla_i+F_i+\mu\gamma_i,\qquad
+ P=\Gamma G=\Gamma(\nabla+F),\qquad
+ V=-G^*\mathsf H G=T^*T
+\]
+for a smooth real function $\mu$. Use the negative
+bulk coordinate $3\gamma^i G_i/\sqrt{10}$ on gauges and
+adjoints in spatial volume. The last equality is on compact parameters.
+Indeed the mixed derivative in the mass term integrates
+to multiplication, since $\mathsf H^{ij}\mu\gamma_j
+=-9\mu\gamma_i$ is symmetric. The compact gauge hypothesis
+therefore makes $V$ a nonnegative matrix field even for a
+nonlocal $T$. We later determine which changes of the
+gravitino transformation the indicated bosonic closure permits.
+
+Assume the metric, spin frames and test labels in the
+collar are known. The measurements are squared norms of
+the reduced linear charges, with the full anticommutator
+convention of Section~\ref{movingnester}. Complex
+polarization is shorthand for experiments with real tests.
+Keep the smooth phase $f$, frequency $n$, tangential
+unit vector $u$, length $l$ and positive normal
+$e=\partial_r$ of Theorem~\ref{twomoving}. Let
+\[
+ J=i\gamma_e\gamma_u,\qquad
+ A_\pm=\tfrac12{\bf1}\mp J/18 .
+\]
+The Hermitian involution $J$ acts on complexified spinors.
+In the next statement $\iota_u B=C_\perp+C_e$, where
+$C_\perp$ has no $e$ leg and $C_e$ has one $e$ leg.
+The sign of that leg uses contraction by $u$ first.
+
+\begin{theorem}[Successive coefficients of the physical product]
+\label{oddinverse}
+Let $E_n(a)=\|j_0(e^{inf}a)\|^2$. Define the piecewise
+extension, with a fixed smooth normal cutoff equal to
+one near the leaf,
+\begin{equation}\label{jumpwave}
+ h_n^0=e^{inf-nl|r|}
+ \begin{cases}
+      A_+a,&r>0,\\
+     -A_-a,&r<0 .
+ \end{cases}
+\end{equation}
+Transport the coefficients normally as before. All
+differentiations of an extension are piecewise. Then
+\begin{equation}\label{oddfluxinverse}
+ \lim_{n\to\infty}\big(E_n(a)-\|\Gamma\nabla h_n^0\|^2\big)
+   =\int_\Sigma a^*
+        i\left(\tfrac7{108}\widehat C_\perp
+                       +\tfrac2{27}\widehat C_e\right)a\,dS .
+\end{equation}
+This determines $B$ on the collar. With this $B$ there
+is a specified correction $h_n^1$ of $h_n^0$, independent
+of $V,T,\mu$ and of the global projection, for which
+\begin{equation}\label{oddshiftsinverse}
+ \lim_{n\to\infty} n\big(E_n(a)-\|P h_n^1\|^2\big)
+    =\int_\Sigma \frac1{4l}\,
+              a^*\left(V+\frac{JVJ}{81}\right)a\,dS .
+\end{equation}
+This determines $V$ on the collar. Only local quadratic
+forms enter the subtractions. In particular no reference
+expectation in a second state is used.
+\end{theorem}
+
+\begin{proof}
+\textbf{A projection estimate.}
+For a piecewise smooth compact extension $h$ with
+jump $h_+-h_-=e^{inf}a$ set $p_h=(P h,T h)$.
+Subtracting a continuous compact $H^1$ gauge shows
+$C p_h=j_0(e^{inf}a)$. Thus
+\begin{equation}\label{chargelocal}
+        E_n(a)=\|P h\|^2+(h,Vh)-\|(1-C)p_h\|^2.
+\end{equation}
+The use of $T$ on a discontinuous $L^2$ field is
+by its bounded extension on the collar. For every
+gauge with positive coordinate $(P\chi,z)$ the pairing
+with $p_h$ is
+\[
+                  (P h,P\chi)+(h,V\chi).
+\]
+Indeed test against compact proper parameters and use
+isotropy to identify $T^*z=V\chi$ there, then use
+$L^2$ approximation. On a slightly larger smooth patch
+a gauge of unit positive norm gives bounded $H^1$ norm
+of $\chi$ modulo the kernel of the connection $G$, by
+the proof of Theorem~\ref{twomoving}. Both terms vanish
+on that kernel since $G\chi=0$ implies $V\chi=0$ there.
+These estimates require no bound on a global inverse.
+
+For $h=h_n^0$ the proof of Theorem~\ref{twomoving}
+gives $\|(1-C)p_h\|=O(n^{-1/2})$. Also
+$\|h_n^0\|=O(n^{-1/2})$. Hence in \eqref{oddfluxinverse}
+only the cross term of $\Gamma\nabla$ and $\Gamma F$
+survives. For a unit vector $v$, set
+$S_v=\widehat{v^\flat\wedge B}$,
+$D_v=\widehat{\iota_v B}$. They are respectively
+symmetric and skew. The Clifford rule gives
+\[
+ (\Gamma F)_v=-\gamma_v\widehat B/40+
+                    \widehat B\gamma_v/8=S_v/10-3D_v/20 .
+\]
+Use the leading gradients $nl(-e+iu)$ and $nl(e+iu)$
+on the two sides. The factor two in the cross term
+cancels the factor $1/2$ from integrating
+$nl e^{-2nl|r|}$ on each half-line. Terms with
+differentiated amplitudes, transport, cutoff or a
+coefficient error $O(|r|)$ are $O(n^{-1})$ after
+integration. The limiting matrix is
+\begin{align*}
+ &A_+(-S_e/10+3iD_u/20)A_+
+             +A_-(S_e/10+3iD_u/20)A_-\\
+ &\hspace{12mm}=\{J,S_e\}/180+3iD_u/40+iJD_uJ/1080 .
+\end{align*}
+Now $\{J,S_e\}=-2i\widehat C_\perp$ and
+$JD_uJ=\widehat C_\perp-\widehat C_e$. This gives
+\eqref{oddfluxinverse}. By localization and polarization
+the whole Hermitian matrix is known. Spatial Clifford
+monomials are trace orthogonal, so both components can
+be read separately. Every four-plane has a tangential
+index, and varying $u$ recovers all coefficients.
+One needs both relative sine and cosine amplitudes
+to see the imaginary skew part.
+
+\paragraph{Correcting the extension by one order.}
+We specify the construction to separate the residual
+from the projection error, which at the preceding
+accuracy could still contribute to \eqref{oddshiftsinverse}.
+Use collar coordinates $(y,r)$, and put $s=nr$.
+Write $\mathcal L=P^*P$ in the smooth patch and
+$\mathcal B h=(P h)_e$ for its conormal field in the
+positive $r$ direction. Its principal coefficient
+in the normal derivative is $9{\bf1}/10$. The
+principal symbol of $\mathcal L$ is
+$(9/10)|\xi|^2{\bf1}$ since
+$\xi_i\Gamma^{ij}\xi_j=(9/10)|\xi|^2{\bf1}$.
+
+At $r=s/n$ remove the phase $e^{inf}$ from
+$\mathcal L h_n^0$. Its degree-two term vanishes on
+each half-line. Denote the coefficient of $n$ by
+$g_\pm(y,s)$. At $r=0$ remove the same phase from
+$\mathcal B h_{n,+}^0-\mathcal B h_{n,-}^0$ and call its
+constant term $b_0(y)$. The order-$n$ jump vanishes
+by the matched normal component in
+Theorem~\ref{twomoving}. These coefficients are
+obtained simply by Taylor expansion at $r=0$,
+using the given metric and $F$. Solve
+\[
+ \begin{split}
+ \tfrac9{10}(-\partial_s^2+l^2)b_\pm&=-g_\pm,
+                     \qquad \pm s>0,\\
+ b_+(0)=b_-(0),\qquad
+ \tfrac9{10}(b'_+(0)-b'_-(0))&=-b_0 .
+ \end{split}
+\]
+Use decay at both infinities. Each source is a polynomial
+in $s$ times $e^{-l|s|}$. A decaying particular solution
+of the same kind follows by polynomial integration
+after removing the exponential. The two remaining
+exponential coefficients are fixed uniquely by the
+jump equations since $2l>0$. Equivalently use the
+line kernel $e^{-l|s|}/(2l)$ and the interface delta.
+The solutions depend smoothly on $y$ with the same
+compact tangential support. Set
+\[
+ h_n^1=h_n^0+n^{-1}e^{inf}b_\pm(y,nr)
+\]
+using the common cutoff on the added term.
+Continuity of $b$ across zero makes the tangential
+part of its conormal jump zero.
+
+After this correction the piecewise residual
+$(\mathcal L+V)h_n^1$, with the phase removed,
+and its first tangential derivatives are bounded by
+$C(1+|s|)^m e^{-c|s|}$ for fixed $c>0,m$.
+Indeed the second-order coefficients require Taylor
+expansion only through their linear term, the first-order
+ones through the constant term. A tangential derivative
+of an exponential costs at most another power of $|s|$.
+Cutoff derivatives away from the leaf are exponentially
+small. The conormal jump is $O(n^{-1})$ in $L^2$.
+The bulk pairing against an $H^1$ parameter thus costs
+$O(n^{-3/2})$ by one tangential integration by parts
+against the phase. The surface pairing costs $O(n^{-1})$
+by the trace bound. Taking the supremum over gauges as
+above gives $\|(1-C)p_{h_n^1}\|=O(n^{-1})$.
+
+It remains to take the limit of $n(h_n^1,Vh_n^1)$ in
+\eqref{chargelocal}. The added term is $O(n^{-3/2})$
+in $L^2$, so the limiting matrix is
+\[
+ \frac{A_+VA_++A_-VA_-}{2l}
+             =\frac{V+JVJ/81}{4l}.
+\]
+The map $V\mapsto V+JVJ/81$ has inverse
+$M\mapsto(M-JMJ/81)/(1-81^{-2})$. This proves the
+second recovery.
+\end{proof}
+
+The leading product itself supplies a metric measurement
+when the labels include a known spinor norm and a coordinate
+chart of the leaves in normal distance. Indeed localization
+of \eqref{movingproduct} at $\tau=0$ reads the density
+$\sqrt{\det g_\Sigma}\,|df|_\Sigma$ after dividing out
+the known factors. Its square for all covectors recovers
+$(\det g_\Sigma)g_\Sigma^{-1}$ by polarization. The
+determinant of the latter is $(\det g_\Sigma)^8$ in
+nine dimensions. The family of leaves therefore recovers
+the collar metric, including its curvature for smooth data.
+A spin frame and its transport must still be identified
+for the matrix measurements.
+
+In particular, in the unmodified magnetic case $\mu=0$
+on a smooth patch, the same family of products reads
+\[
+       \frac{2}{32}\operatorname{tr} V
+          =\tfrac12 R_{10}-|B|^2/4
+          =\kappa_{11}^2\rho+c/w
+\]
+on the retained branch. The last equality uses the field
+equations, the first uses the spin trace of
+Section~\ref{fixedface}. This determines a combination of
+the extra energy and the omitted residual. Separating
+the two still requires an independent energy or residual
+measurement. The absolute normalization of the reduced
+products, their availability at short wavelength and
+the absence of an added contact term in those products
+are physical hypotheses here. A finite resolution
+experiment needs bounds on the remainders at its
+available frequencies.
+
+\subsection{Removing all coincidence terms}
+\label{oddseparate}
+
+One can do both experiments with disjoint surfaces only.
+In fact two fixed positive separations in units of the
+tangential wavelength suffice. They need never go to
+zero in those units.
+
+\begin{theorem}[Two separations determine both coefficients]
+\label{twoseparations}
+In Theorem~\ref{oddinverse} replace the measured diagonal
+by the mixed product of the charges at zero and $\tau/n$,
+using the same transported data, with $\tau>0$.
+In each subtraction replace the squared norm by the
+corresponding mixed inner product, building the two
+extensions separately at their own leaves. After localization
+at a point, multiply the limiting matrix by $e^{l\tau}$.
+For \emph{each} experiment the result is affine in $\tau$,
+with intercept equal to the respective matrix of
+\eqref{oddfluxinverse} or \eqref{oddshiftsinverse}.
+Hence the two recoveries are unchanged by any added
+distributions supported at coincident leaves, including
+normal derivatives of such distributions.
+\end{theorem}
+\begin{proof}
+Use the polarized version of \eqref{chargelocal}.
+The error from the two complementary projections is
+$O(n^{-1})$ in the first experiment and $O(n^{-2})$
+in the second, by the two norm estimates. Subtraction
+uses the actual smooth collar, before taking any limit.
+In the first experiment just the mixed gradient and
+magnetic terms survive. In the second only the $V$
+term survives. In those remaining integrals rescale by
+$s=nr$ and freeze the coefficients at zero. Errors tend
+to zero by the polynomial times exponential bounds,
+also for the second extension, centered at $s=\tau$.
+For the second experiment one may again discard the
+corrections to the two extensions in the $V$ term.
+
+At a point the common factor of the two profiles is
+$e^{-l(|s|+|s-\tau|)}$. On each of the three open
+intervals cut out by $0,\tau$ the remaining matrix
+is constant in $s$ and independent of $\tau$. Indeed
+each principal gradient after division by $n$ acts
+by $l(iu\mp e)$ on the corresponding exponential,
+with its own sign. There are no jump derivatives.
+Each outside integral gives $e^{-l\tau}/(2l)$ and
+the middle one gives $\tau e^{-l\tau}$. The sum of
+the two outside coefficients divided by $2l$ is
+precisely the diagonal matrix. For example in the
+second experiment the slope is $-A_+ V A_-$ with
+the first entry conjugated. Thus for either experiment,
+if $M(\tau)$ denotes the limiting matrix before
+multiplication, the required measurement is
+\[
+ \frac{\tau_2 e^{l\tau_1}M(\tau_1)
+              -\tau_1 e^{l\tau_2}M(\tau_2)}{\tau_2-\tau_1}
+                  \qquad (0<\tau_1<\tau_2).
+\]
+Polarize with independent amplitudes on the two
+leaves, and localize after taking the frequency limits.
+An added coincidence distribution has zero restriction
+to the separated experiment at every finite $n$.
+\end{proof}
+
+This two-distance argument needs the prescribed reduction
+on the separated charges. It concerns the limit of mixed
+products at controlled separation and scale. It supplies
+no continuation through the cut, and cannot determine
+a contact term in a different, coincident observable.
+In particular the anticommutator in I.(126) concerns
+its own two smeared charges and subtraction.
+
+\begin{lemma}[One separated pair at a prescribed scale]
+\label{onepair}
+Both recoveries in Theorem~\ref{twoseparations} also
+work at a single positive $\tau$ for equal complex
+amplitudes on the two leaves, taking the real part of
+the mixed products, if $x=\tau l$ avoids
+\[
+                    4/5,\quad 7/8,\quad 40/41,\quad 41/40 .
+\]
+In particular one can use $0<\tau\sup l<4/5$ or localize
+at $x=1$. The two limiting Hermitian matrices are
+\begin{align*}
+ &i e^{-x}\left[
+       (7/108-2x/27)\widehat C_\perp+
+                    (2/27-5x/54)\widehat C_e\right],\\
+ &\frac{e^{-x}}{4l}\left[(1-x)V+(1+x)JVJ/81\right].
+\end{align*}
+\end{lemma}
+\begin{proof}
+For the magnetic experiment the middle interval gives
+$-(3x/10)e^{-x} A_+(D_e+iD_u)A_-$ before taking the
+Hermitian part. This follows by using the $r>0$ gradient
+for the first wave and the opposite normal derivative
+for the second. Use $[D_e,J]=2i\widehat C_e$ and
+$JD_uJ=\widehat C_\perp-\widehat C_e$ to take the
+Hermitian part. Add the outside terms. For the $V$
+experiment take the Hermitian part of the middle
+coefficient in Theorem~\ref{twoseparations}.
+The first two exceptional values are the zeros for
+the two magnetic components. The latter two come
+from the odd and even parts under $V\mapsto JVJ$.
+Where the coefficients are nonzero the same polarization
+and localization determine the matrices.
+\end{proof}
 \end{document}
