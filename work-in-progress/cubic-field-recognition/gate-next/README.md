@@ -88,3 +88,29 @@ The following are exact original mathematical notes, still research drafts under
 **Fresh finite checks:** exact original [eight-output checker](check_hyperbolic_noncentral.py) confirmed Gram conservation and determinants; [partial-orbit checker](check_partial_orbits.py) confirmed all three Gram sums, integral determinants and two-step action at three; [rank-one checker](check_rank_one_lines.py) confirmed the finite-place exclusions and rational bounds (R_4>23/20), (R_5<7/10). These are finite tests, not a full independent proof audit or Lean verification.
 
 All nine new Markdown proofs and three checker files are exact Math blobs from snapshot `5c4d7833eec64c3614aa95c1365febabb65be841`; [source identities](../SOURCE-BLOBS.tsv) and [checksums](../SHA256SUMS). The previous editions and Lean certificate remain unchanged. Some original navigation links refer to private handoffs or earlier mathematical exposition; those navigation documents are not published. The exact per-order scalar minimum and the unrestricted noncentral, nonunit return problem remain open. No physical Born-rule or amplitude-field derivation is claimed beyond the explicit list axioms.
+
+## Sixth public continuation — 26 December 2026 UTC through 14:41:37
+
+These notes continue the classification of **specified finite integer gate models**. They are exact original proof notes in the same research program; they neither deduce the operational axioms from physics nor resolve arbitrary noncentral returns.
+
+| Original checkpoint | Result and limitations |
+| --- | --- |
+| 12:44 UTC, `3d3fe71978` | [One mixed hyperplane](one-hyperplane.md): with a nonsingular hyperbolic return, full rational algebra and one mixed hyperplane image, an effective existence decision includes every return dropping image rank. On the specified twelve counters, the transition is between exponents six and seven. |
+| 12:55 UTC, `51a94e93f9` | [Moving hyperplane spectrum](hyperplane-spectrum.md): a spectral-radius test at infinite places controls quadratic surplus, with an infinite-pencil alternative or avoided lines. One hyperplane with extra lines is covered by the subsequent line test; arbitrary additional mixed ranks require the stated conditions. |
+| 13:00 UTC, `27cdfc6652` | [Integer-time orbit tests](integer-orbit-tests.md): conditional on the cited effective Skolem zero-set theorem, arbitrary additional line contacts in the moving-hyperplane model can be decided in both time directions. Two singular mixed maps also realize the two-sided rational recurrence-zero test; an example can have its only contact at an arbitrarily late negative time. |
+| 13:06 UTC, `946dcd99b8` | [Separate images](separate-images.md): one full-rank return to the mixed image suffices with arbitrary extra line images; restricting inputs in sequence yields a finite certificate for several higher-rank mixed maps, including independent kernel lines in dimension three. |
+| 13:09 UTC, `618d93c81b` | [Nonquadratic images](nonquadratic-images.md): an exact functional criterion in the one nonperiodic hyperplane setting asks for the *sum* of nonnegative surpluses to be quadratic, not each term separately. Equal and unequal scaling examples have the same images and kernels but opposite existence outcomes. |
+| 13:32 UTC, `cd1d2d93b1` | [Shared-kernel convolution](shared-kernel.md): if the relative maps are similarities and their group separates all contact points, the weighted group-algebra sum in the common-kernel setting must lack a right inverse in ℓ¹ after the finite place tests. On the exhibited six-counter and free-generator families the criterion compares the largest weight with the sum of the others; existence uses nonquadratic surplus. |
+| 13:37 UTC, `b6d05bf9f1` | [Relative powers](relative-powers.md): with the stipulated hyperplane orbit and common kernel, maps given by powers of a relative transformation reduce to a polynomial-root annulus test, sufficient under the stated contact-ratio condition including endpoints. The specified six-counter two-letter test is `−h≤l≤h`; the commuting continuation uses a joint convex hull. |
+
+### Verification and source identity
+
+The five new original Python checkers were freshly executed from exact bytes, with assertions enabled:
+
+- [check_one_hyperplane.py](check_one_hyperplane.py): m≤6 fails the eigenvalue bound, m≥7 contracts; nine positive rational entrywise gaps.
+- [check_integer_orbits.py](check_integer_orbits.py): algebra dimension 27 and two-sided hits for h=1, 1000, 1000000; paired delta=1 examples have no hits.
+- [check_nonquadratic_images.py](check_nonquadratic_images.py): 1331 image pairs, strict contraction and failed parallelogram identity.
+- [check_shared_kernel.py](check_shared_kernel.py): conjugate contacts, integral rotations, free generators and phases.
+- [check_relative_powers.py](check_relative_powers.py): contact width, annulus endpoints and two-sided complex phases.
+
+Seven new notes and five checkers are exact Math blobs from snapshot `18732d6e387aba63164cdbca12144ac2569bd4f2`; [source identities](../SOURCE-BLOBS.tsv) and [checksums](../SHA256SUMS). The integer-time note's external Skolem theorem is a cited mathematical input, not proved by the finite checks. Some original navigation links target a private repository map rather than a public document. No change to old Lean evidence, independent full written audit, physical amplitude selection, or general arbitrary-return decision is claimed.
