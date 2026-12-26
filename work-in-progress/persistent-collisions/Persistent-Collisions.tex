@@ -4031,12 +4031,1273 @@ entire interval of energies and survives arbitrary signed
 combinations of local probes. It still permits mass in the
 shrinking relative window about $b$. Excluding that window
 for the actual walk remains open.
+
+\section{The signed walk at both spectral edges}\label{sec:signed}
+Here $S_t$ denotes the \emph{original} average, without a holding
+step. Write $\mathcal C$ for the positive Casimir in the metric
+$-\operatorname{tr}(XY)$ and $H=3\mathcal C/14$. Define
+\[
+ a=\liminf_{t\downarrow0,\ h_\pi\to\infty}
+ t^{-2}\min\operatorname{spec}(I-S_{t,\pi})=4\Lambda ,
+\]
+where $h_\pi=p+q$ for highest weight $(p,q)$ and $\Lambda$ uses
+the quarter-speed convention of \cite[Section 29]{AuditNew}.
+All joint limits in this section allow arbitrary real spacings.
+
+\begin{theorem}\label{thm:signed}
+In every unitary representation, for every real $t$,
+\[
+                    S_t\ge -\tfrac{13}{14}I .
+\]
+In particular the absolute and top gaps on mean-zero Haar space
+agree for all sufficiently small $t$. For $n\ge1$,
+\[
+ \|S_t^n-\exp(-n(I-S_t))\|\le C/n .
+\]
+On full Haar space and for any integers $n(t)$ with $n(t)t^2\to s>0$,
+\[
+ \limsup_{t\downarrow0}\|S_t^{n(t)}-e^{-sH}\|=e^{-sa}.
+\]
+The same formula holds for $\exp(-s(I-S_t)/t^2)$ in place of the
+power, with $e^{-s\infty}=0$.
+\end{theorem}
+\begin{proof}
+Let $U,V$ represent $C_t(H_{12}),C_t(H_{23})$. They commute and
+$UV$ represents $C_t(H_{13})$ by cancellation on the middle
+coordinate. With $\operatorname{Re} W=(W+W^*)/2$,
+\[
+ 2\operatorname{Re}(U+V+UV)+3I
+       =(I+U+V^*)^*(I+U+V^*) .
+\]
+Each diagonal pair has weight $1/21$ and the remaining total
+weight is $6/7$. This proves the bound. On the defining type
+the eigenvalue tends to one, giving the assertion on gaps.
+For $0\le x\le1/2$ one has
+$0\le e^{-nx}-(1-x)^n\le Cnx^2e^{-nx}$.
+For $1/2\le x\le27/14$ both terms have exponentially small
+modulus. Apply spectral calculus with $x=I-S_t$.
+
+On each fixed finite set of types, $t^{-2}(I-S_t)\to H$
+by the frame computation in \cite[Sections 1--2]{SF}.
+For any $0<B<a$, outside a fixed finite set the rescaled
+bottom is at least $B$ eventually. There the heat norm can
+be made arbitrarily small by raising the cutoff. This gives
+the upper bound by letting $B$ increase to $a$, also for
+$a=\infty$. At $a=0$ use that two positive contractions
+differ in norm by at most one, after replacing the power
+by the exponential. For finite $a$ take bottom vectors
+realizing the joint liminf. Their heat multipliers tend to
+zero, giving the matching lower bound.
+\end{proof}
+
+\paragraph{Return counts without holding.}
+Write $Q^S_t(n,r)$ for the largest ball mass at time $n$ and
+radius $r$ for this signed choice of letters. Define
+\[
+ D_S(u)=\liminf_{t\downarrow0,\ Y/(1+\log(1/t))\to\infty}
+ \frac{-\log Q^S_t(\lfloor uY/t^2\rfloor,e^{-Y})}{Y},
+ \qquad u>0 .
+\]
+Let $S(B)$ be the spectral counting exponent of
+\cite[Section 30]{AuditNew}, including Haar column multiplicity.
+Then
+\[
+ D_S(u)=D(4u),\qquad
+ 8-D_S(u)=\sup_{B\ge0}\{S(B/4)-uB\}.                     \tag{45.1}
+\]
+In particular $D_S(7/4)>7$ suffices for the fundamental and dual
+to be the only minimizing types eventually.
+
+Indeed one step can only decrease the largest ball mass, and
+prescribing one letter retains at least its fixed probability
+times the preceding maximum. Hence we may round to even time.
+The positive kernel comparison of \cite[Section 30]{AuditNew}
+uses only positivity of the Fourier matrices of the \emph{even
+power}. It compares the ball mass up to constant factors to
+\[
+ e^{-8Y}\sum_{h_\pi\le e^Y}(\dim\pi)
+                  \operatorname{tr}(S_{t,\pi}^{\,n}).
+\]
+The contribution to the sum from negative eigenvalues is
+$O(e^{8Y}(13/14)^n)=o(1)$ and the trivial contribution is one.
+For positive eigenvalues $\lambda$ with
+$-t^{-2}\log\lambda$ bounded, this rate differs from
+$-4t^{-2}\log((3+\lambda)/4)$ by $O(t^2)$, uniformly on each
+bounded rate interval. Conversely a bounded quarter-speed rate
+forces $\lambda>0$ with bounded original rate. The outer right
+limit in the counting exponent therefore gives $S(B/4)$.
+Discard rates above $10/u$ and partition the remaining interval
+as in the proof of (AF) there. This proves (45.1), and (AG)
+there gives the numerical test.
+
+\paragraph{Three different targets.}
+The lower limit of the rescaled absolute gap is
+$\min(4/7,a)$ by the same finite-block split. If $a>4/7$
+the gap is eventually exactly
+\[
+ \frac{3t^2}{14(1+t^2/4)}+\frac{5t^2}{14(1+3t^2/4)}
+\]
+with multiplicity eighteen, by the defining block and its dual.
+Equality $a=4/7$ alone determines only the leading coefficient.
+Operator norm diffusion requires $a=\infty$. The bound at the
+negative edge costs no hypothesis on $a$.
+
+\section{Can words change the spacing of the whole frame?}\label{sec:rescale}
+On one coordinate plane write $A(x),B(x),H(x)$ for the three
+positive Cayley letters at spacing $x$. Consider three words
+$W_1,W_2,W_3$ of length at most $n\ge1$ in \emph{all} the
+signed letters at $t$. Denote by $a_1,a_2,a_3$ the real parts
+of the traces of $W_1,W_2,W_1W_2W_3$, respectively. The following
+test uses only those three numbers.
+
+\begin{theorem}\label{thm:rescale}
+At a positive transcendental $t$ the three numbers can equal
+the corresponding traces of $A(x),B(x),A(x)B(x)H(x)$ at a
+positive real $x$ only if $x=t$.
+In particular even a common change of basis cannot give a
+different positive spacing by such words.
+
+More quantitatively, let $0<t,x\le1$ and suppose the three
+trace errors are at most $\epsilon\le c x^3$. Then either
+\[
+ |x-t|\le C\epsilon/x^2
+\]
+or a nonzero $P\in\mathbb Z[z]$ from a list of at most two
+polynomials determined by the words satisfies
+\[
+ \deg P+\log\|P\|_1\le Cn,\qquad
+                   |P(t)|\le e^{Cn}\epsilon/x^2 .
+\]
+Here $\|\cdot\|_1$ sums absolute coefficients. All constants
+are absolute.
+\end{theorem}
+\begin{proof}
+Put $c_r(x)=(4-r^2x^2)/(4+r^2x^2)$ and
+$s_r(x)=4rx/(4+r^2x^2)$. The three target traces are
+\[
+ 1+2c_1,\quad 1+2c_{\sqrt3},\quad
+ 1+2(c_1c_{\sqrt3}^2-s_1s_{\sqrt3}^2).
+\]
+In the active block the product of the three unit skew axes
+in that order is $-I$, giving the minus sign. In particular
+$s_1s_{\sqrt3}^2=192x^3/((4+x^2)(4+3x^2)^2)$.
+
+Regard $a_i$ as rational functions of the real variable $z$.
+They lie in $\mathbb Q(z)$ by taking the real parts of
+coefficients over $\mathbb Q(\sqrt{-3})$ with real common
+denominator. They are finite at infinity and their only
+possible poles are in
+\[
+                   E=\{2i,-2i,2i/\sqrt3,-2i/\sqrt3\}.
+\]
+They have integer numerator and denominator of degrees $O(n)$
+and coefficient norms $\le e^{O(n)}$ by multiplying the fixed
+letter numerators and denominators. Define
+\[
+ u=\frac{4(3-a_1)}{a_1+1},\qquad
+ f=\left(\frac{a_1-1}{2}\left(\frac{a_2-1}{2}\right)^2
+                    -\frac{a_3-1}{2}\right)
+                  \frac{(4+u)(4+3u)^2}{192u}.
+\]
+For exact traces $u(t)=x^2$ and $f(t)=x$. In the approximate
+case $u(t)=x^2+O(\epsilon)$, and the numerator before division
+by $u$ in $f$ is $x^3+O(\epsilon)$. Thus $f(t)=x+O(\epsilon/x^2)>0$
+for $c$ sufficiently small.
+
+Clear denominators in the two expressions
+\[
+              a_1-1-2c_1(f),\qquad a_2-1-2c_{\sqrt3}(f).
+\]
+The displayed formulas use a bounded number of arithmetic
+operations. Without cancelling factors, all numerators and
+denominators still have the stated complexity and the denominators
+are nonzero at $t$. The approximate case bounds the two values
+by $O(\epsilon/x^2)$ before clearing. Any nonzero numerator
+gives the polynomial alternative. Exact evaluation at a
+transcendental $t$ forces both identities in $\mathbb Q(z)$.
+
+It remains to handle identities. Then $f(0)=0$ since $a_1(0)=3$
+and the value of $1+2c_1$ at infinity is $-1$. As $f(t)>0$ the
+map is nonconstant. Both target traces have genuine poles at
+the corresponding pairs of points in $E$. Hence $f^{-1}(E)\subset E$
+on the Riemann sphere. The four disjoint nonempty fibres must be
+singletons. In degree $d$ these fibres contribute $4(d-1)$ to
+ramification, at most $2d-2$ by Riemann--Hurwitz. Thus $d=1$.
+A real fractional linear map fixing zero has form $az/(1+bz)$.
+It sends $2i$ to a purely imaginary point only if $b=0$ and
+permuting $E$ forces $|a|=1$. Positivity gives $f(z)=z$.
+\end{proof}
+
+\begin{corollary}
+For $L\ge C_0 n$, the parameters $0<t\le1$ admitting such
+words and some $0<x\le1$ with
+\[
+       \epsilon\le e^{-L}x^3,\qquad |x-t|>C e^{-L}x
+\]
+are covered by at most $\exp(C_1 n)$ intervals of radius
+$\exp(-c_1 L/n)$. Thus for $L_n/n^2\to\infty$ the set of
+parameters admitting these changes for infinitely many $n$
+has Hausdorff dimension zero.
+\end{corollary}
+\begin{proof}
+There are at most $e^{O(n)}$ word triples. A nonzero polynomial
+in the conclusion has absolute value at most $e^{-L/2}$.
+It has positive degree, leading coefficient of modulus at least
+one and a complex root within $e^{-L/(2\deg P)}$ of $t$.
+Project roots to the real axis. For any positive dimension
+the sum of the corresponding powers of diameters over $n$
+converges.
+\end{proof}
+
+This restriction concerns joint reconstruction. Powering only
+the two equal-angle letters, as in \cite[Section 9]{ED}, can
+still be used. Also every finite-height violation of a strict
+energy bound persists under sufficiently small perturbations of
+$t$. Hence when calculating the joint liminf in Section~\ref{sec:signed}
+one may require transcendental spacings, by perturbing each
+chosen finite block separately with vanishing rescaled error.
+The rigidity theorem therefore limits an exact comparison
+method even on candidate escaping sequences. It gives no lower
+bound on their energy.
+
+\section{Finite rates force interior weights}\label{sec:finite-interior}
+Keep the original clock of Section~\ref{sec:signed}. Write
+$\mathcal E_t(v)=\langle v,(I-S_t)v\rangle/t^2$ and
+$S_S(B)=S(B/4)$. The latter counts eigenvalues of rescaled
+energy through $B$ at heights through $e^Y$, with Haar column
+multiplicities. More precisely take the limsup of the log count
+divided by $Y$ in the joint limit of (45.1), first replacing $B$
+by $B+\epsilon$ and then sending $\epsilon$ down to zero.
+Logarithmic and linear rates give the same function there.
+
+\begin{theorem}\label{thm:balanced}
+Suppose $a<\infty$. Take a realizing sequence of unit vectors
+$v$ of heights $h\to\infty$ and pass to a subsequence on which
+\[
+ P=\lim\frac{1}{t^2}\sum_g\mu_t(g)
+           |1-\langle v,\pi(g)v\rangle|^2
+\]
+exists, with $\mu_t$ the original signed law. Then
+\[
+       0\le P\le a,\qquad S_S(2a-P)\ge3,\qquad
+       D_S(u)\le \min(8,6+ua,5+u(2a-P)).
+\]
+More generally let $v_1,\ldots,v_k$ be orthonormal in a single
+type $(p,q)$ of height $h$ and have rescaled energy at most
+$B<\infty$. For every fixed $B'>2B$ and all sufficiently small
+$t$ and sufficiently large $h$, one has
+\[
+ \sum_{\substack{r,s\ge c h\\r+s\le 2h}}
+ d_{r,s}\operatorname{rank}{\bf1}_{[0,B't^2]}
+             (I-S_{t,(r,s)})
+ \ \ge\ c h^3\max\{1,k^2/(1+\min(p,q))\}.
+\]
+Here $d_{r,s}=(r+1)(s+1)(r+s+2)/2$ and $c>0$ may depend on
+$B,B'$. This includes inputs on either wall.
+\end{theorem}
+
+\begin{proof}
+For a highest unit vector $v_0$ write
+\[
+ Dv(x)=\sqrt{d_{p,q}}\langle\pi(x)v_0,v\rangle,\qquad
+ H_{p,q}=h^{-1}\operatorname{diag}(p,0,-q)_0 ,
+\]
+where the subscript removes the trace and inner products are
+linear in the second variable. The map $D$ is an isometry on
+Haar probability space. Every weak limit of $|Dv|^2dx$ along
+$t\downarrow0$, $\mathcal E_t(v)\le B$, for unit $v$, has the
+form $\rho\,dx$ with
+\[
+ \sqrt\rho\in H^1(G),\qquad
+ \frac3{14}\int|\nabla\sqrt\rho|^2\le B,\qquad
+        \left(\int\sqrt\rho\right)^2\ge1-\frac79 B.            \tag{47.1}
+\]
+Indeed convolve the probabilities on the right with a fixed
+central heat kernel $p_\epsilon$ for the Casimir and take the
+square root. Each left displacement contracts by the reverse
+triangle inequality in the variable of the mixture and the
+intertwining of $D$. At fixed $\epsilon$ these functions converge
+smoothly along the weakly convergent sequence since the kernel
+is smooth and strictly positive. The signed frame limit gives
+the energy bound on the smoothed limit. As $\epsilon\downarrow0$,
+Rellich compactness gives a strong $L^2$ limit along a subsequence.
+The squares converge in $L^1$ and weakly as measures to the
+specified limit. Lower semicontinuity proves the first two
+claims. The density is right invariant under the diagonal torus.
+The first nonconstant rate on that quotient is $9/7$ by the
+Casimir formula, since neither fundamental has a zero weight
+and the adjoint does. This gives the third assertion.
+
+Here is how to use absolute continuity without any rate of weak
+convergence. For traceless Hermitian $A$, let
+$J_A=-i\,d\pi(iA)/h$ and
+$m_A(x)=\operatorname{tr}(A xH_{p,q}x^*)$. In an orthonormal
+trace basis $(A_i)$,
+\[
+          \sum_i\|D J_{A_i}v-m_{A_i} Dv\|_2^2=2\|v\|^2/h .
+\]
+Indeed rotate the basis back by $x$ under the integral and
+apply Schur orthogonality. The sum of highest vector variances
+equals $c_\pi/h^2-\|H_{p,q}\|^2=2/h$, as in
+\cite[Section 19]{AuditNew}. Since both the matrices and
+multipliers are uniformly bounded, every fixed ordered monomial
+has the corresponding approximation by telescoping. For a
+conjugate vector in the dual use the negative of the same
+classical coordinates, by differentiating the conjugate action.
+
+For any two such unit vectors $v,w$ of the same type, take a
+subsequence along which $H_{p,q}\to H_*$ and both densities
+converge weakly as measures. In $v\otimes\bar w$ the total
+coordinates therefore have the limiting moments of $M-N$,
+where $M,N$ are independent with the two respective laws of
+$xH_*x^*$ from (47.1). Both are absolutely continuous with
+respect to orbital Haar measure. The discriminant
+$\mathcal D(Z)=\prod_{i<j}(\lambda_i(Z)-\lambda_j(Z))^2$
+is a conjugation-invariant polynomial. It is positive almost
+surely on these differences. Indeed swapping the two extreme
+eigenvalues of $H_*$ gives a difference with eigenvalues
+$1,0,-1$, since the spread of $H_*$ is one. Thus the corresponding
+real analytic function in two group arguments is nonzero
+off a Haar-null set, including for singular $H_*$.
+
+Symmetrize $\mathcal D$ in the total coordinates. Equivariance
+makes it scalar on each constituent $(r,s)$, and it is self-adjoint.
+Its scalar is
+\[
+                \big(rs(r+s)/h^3\big)^2+O(h^{-1/2}) .
+\]
+Indeed apply the monomial estimate in that constituent with the
+same denominator $h$, then use invariance of the classical
+polynomial. The variance sum is $2(r+s)/h^2\le4/h$ and tensor
+heights are subadditive. The scalar case is immediate.
+Moments of this bounded operator give weak convergence of its
+spectral law to that of $\mathcal D(M-N)$. It follows that for
+every $\eta>0$ at least $1-\eta$ of the squared norm lies on
+$r,s\ge c_\eta h$ for all sufficiently large $h$ and small $t$.
+The constants are uniform at bounded $B$ by the subsequence
+argument, since a violating sequence with $c_\eta\downarrow0$
+would give an atom at zero.
+
+For $w=v$, the rescaled energy of the tensor is exactly
+$2\mathcal E_t(v)-P_t$, where $P_t$ is the prelimit expression
+defining $P$. This follows from
+$1-|z|^2=2(1-\operatorname{Re}z)-|1-z|^2$.
+On a realizing sequence, the interior mass just proved costs
+at least $(1-\eta)(a-o(1))$ by the definition of $a$. Hence
+$P\le a$. For each fixed $B'>2a-P$ choose $\eta$ small enough
+to obtain an interior eigenvalue at rate at most $B'$. Its
+column multiplicity is at least $c_\eta' h^3$. One may take
+$Y=\log(2h)$ in the count by the entrance estimate of
+\cite[Section 2]{SF}. Let $B'$ decrease to $2a-P$.
+Also $S_S(a)\ge2$ by the dimension of the input alone.
+Apply (45.1).
+
+Finally the $k^2$ tensors $v_i\otimes\bar v_j$ are orthonormal.
+Their mean rescaled energy is at most $2B$, by applying the
+same scalar inequality at each letter to
+$z=k^{-1}\sum_i\langle v_i,\pi(g)v_i\rangle$.
+Take $\eta<(1-2B/B')/2$. The sum of their squared projections
+onto interior types at rates through $B'$ is then at least
+$c'k^2$. Each type occurs with multiplicity at most
+$1+\min(p,q)$. To see this use the Littlewood--Richardson
+rule for the partitions $(h,p,0),(h,q,0)$, with the smaller
+second part in the content. Total size $3h$ fixes the common
+determinant shift of an output. The tableau uses only ones
+and twos. The top row contains only ones by the ballot rule,
+and the number of twos in the second row determines all rows
+by weak increase. This proves the multiplicity bound. The
+projection has positive rank, and each interior dimension
+is at least $c''h^3$. The asserted count follows.
+\end{proof}
+
+In particular, if a competing escaping sequence exists at or
+below the fundamental rate, then $D_S(u)\le5+8u/7$.
+This improves the former bound $6+4u/7$ for $0<u<7/4$.
+The tensor argument also gives $S_S(a)\ge3$ if $P=a$.
+It can still pay twice the input energy when $P=0$.
+
+\section{Sixth moments at the coherent scale}\label{sec:local-six}
+We need a local estimate with an explicit power of the overlap.
+The error in a single Fourier approximation from
+\cite[Section 19]{AuditNew} can be of constant size at the
+outer radius. We keep the varying amplitude in that approximation.
+
+\begin{theorem}\label{thm:local-six}
+Let $\pi$ have height $h\ge2$ and $w$ be a unit vector with
+$\|Dw\|_\infty=M$. Put $f(g)=\langle w,\pi(g)w\rangle$.
+For any fixed $C_0$ and any $1/h$-separated list $g_j$ in
+$B(1,C_0/\sqrt h)$,
+\[
+ \sum_j |f(g_j)|^{2m}\le C M^{4m} h^{d_m},
+       \qquad (d_1,d_2,d_3)=(2,1/2,0).                    \tag{48.1}
+\]
+The constant depends only on $C_0$, including for types on
+the walls. The same bounds hold for sample suprema in balls
+of radius $1/h$ about these points, with a change of constant.
+\end{theorem}
+
+\begin{proof}
+We use Fourier variables in traceless Hermitian matrices with
+trace inner product, writing $K=\sqrt h$. Let $\sigma$ be
+the law of $M_x=xH_{p,q}x^*$ under Haar measure.
+For the ordered eigenvalues of $Z$ write $R$ for the full
+spread and $b$ for the smaller adjacent difference. We claim
+\[
+             |\widehat\sigma(Z)|
+         \le \frac{C}{(1+R)(1+b)}.                        \tag{48.2}
+\]
+Indeed take types $(lp,lq)$ and evaluate their normalized
+characters at $\exp(iZ/(lh))$. They converge to this orbital
+transform up to Fourier sign by averaging the highest vector
+coefficient over $x$. In the tensor realization that coefficient
+is the product of the two diagonal entries for the first and
+dual last lines, raised to $lp,lq$ respectively. Its limit is
+$\exp(i\operatorname{tr}(Z M_x))$ by Taylor expansion.
+
+By duality assume $p\ge q$. Write $z_i$ for the three eigenvalues
+of the group element, $r=\max|z_i-z_j|$ and $s=\min_{i\ne j}|z_i-z_j|$.
+In the Weyl numerator with rows $(z_i^{lh+2},z_i^{lq+1},1)$,
+subtracting one of the closest rows from the other two bounds
+the determinant by $C(lh+2)(lq+1)sr$. Alternatively subtract
+just one row from the others and bound the first column
+differences by two, giving $C(lq+1)r$. The denominator has
+modulus at least $sr^2/2$ and the dimension is comparable to
+$(lh)^2(lq+1)$. Take the better estimate as $l\to\infty$,
+using also the unit bound and continuity at repeated eigenvalues.
+This proves (48.2).
+
+For every $A\ge1$ and every measurable $|a(x)|\le1$ we have
+\[
+ \int_{|Z|\le A}\left|\int a(x)e^{i\operatorname{tr}(ZM_x)}dx
+                    \right|^{2m}dZ
+ \le C_m
+ \begin{cases}
+ A^4&m=1,\\ A&m=2,\\ 1&m=3 .
+ \end{cases}                                             \tag{48.3}
+\]
+Majorize the ball by a constant times a Gaussian at scale $A$,
+expand the even power and integrate first in $Z$. The Gaussian
+transform is nonnegative, so replacing all amplitudes by one
+gives an upper bound. On the ordered eigenvalue plane the
+Weyl integration density is at most $C R^4 b^2\,dR\,db$ on
+each half with $0\le b\le R/2$. Thus use (48.2) to integrate
+\[
+ C_m\int_0^\infty e^{-cR^2/A^2}\frac{R^4}{(1+R)^{2m}}
+         \int_0^{R/2}\frac{b^2}{(1+b)^{2m}}\,db\,dR .
+\]
+The inner integral is $O(1+R)$ for $m=1$ and bounded for
+$m\ge2$. This gives (48.3).
+
+For bounded real $W$ define
+\[
+ a(x,W)=\overline{Dw(x)}\,
+     D\big(\pi(\exp(iW/K))w\big)(x)
+               \exp(-iK\operatorname{tr}(W M_x)).
+\]
+Every fixed order derivative in $W$ is bounded by $C M^2$
+on fixed balls. Here is the complex extension argument.
+Write $W=A+iB$ with $A,B$ Hermitian. In the first slot of
+the inner product defining the second coherent coefficient
+replace $\pi(x)v_0$ by the tensor obtained by acting on it
+by $\exp(-iW^*/K)$, using the defining and contragredient
+complex actions. This gives the holomorphic extension of
+that coefficient. The transformed tensor is a scalar times
+a unit highest translate. Indeed its first vector and last
+covector still pair to zero, so after normalization the
+corresponding two lines are orthogonal and extend to a special
+unitary frame. In the one-line cases complete the single line.
+
+The log norm of the transformed tensor is
+\[
+ -\frac pK(xe_1)^*B(xe_1)
+ +\frac qK(xe_3)^*B(xe_3)+O((p+q)/K^2)
+ =-K\operatorname{tr}(B M_x)+O(1).
+\]
+This follows by expanding the two single-factor norms on
+bounded complex balls. The last exponential in $a$ cancels
+this real growth exactly to bounded error. The definition of
+$M$ thus bounds the extended amplitude by $C M^2$, giving
+the derivative assertion by Cauchy's estimates.
+
+By the coherent isometry,
+\[
+             f(\exp(iZ/h))
+       =\int a(x,Z/K)e^{i\operatorname{tr}(ZM_x)}dx .
+\]
+Cut off the amplitude smoothly on a fixed larger $W$-ball
+and expand in Fourier series in a containing cube. Its
+coefficients in supremum norm over $x$ sum to $O(M^2)$ by
+integration by parts. Each mode contributes a unit phase
+times a transform in (48.3). The same applies after any
+fixed number of $Z$ derivatives since $M_x$ is bounded and
+amplitude derivatives come with factors $1/K$. By the triangle
+inequality, the integrals of the $2m$-th powers of these
+derivatives through order nine on $|Z|\le C' K$ are bounded
+by $C M^{4m} h^{d_m}$. The cutoff is chosen equal to one
+throughout that ball in the scaled variable.
+
+In these coordinates the list has separation bounded below
+and unit-scale neighborhoods have bounded overlap for large
+$h$. Local Sobolev embedding on fixed balls in dimension eight
+therefore bounds the sum of sample suprema to the indicated
+powers by these integrals. Increase the constant for the
+remaining bounded heights, using $M\ge1$.
+\end{proof}
+
+\section{Conditioning on a rare return at its original cost}\label{sec:condition}
+Let $\mu$ be any symmetric probability on a compact group,
+$L_\pi=I-\widehat\mu(\pi)$, and
+$p_n=e^{-n}\sum_{j\ge0}n^j\mu^{*j}/j!$ for real $n>0$.
+Use transforms integrating $\pi(g)$. We will condition on a
+coarse return before testing a finer one. The denominator in
+this conditioning can be exponentially small.
+
+\begin{lemma}\label{lem:bridge}
+Let $k$ be continuous, central, nonnegative and positive
+definite with $k(1)=1$. Put
+$\beta=k p_n/\int k\,dp_n$. In every finite dimensional
+unitary representation
+\[
+           0\le-\log\widehat\beta(\pi)\le n L_\pi.         \tag{49.1}
+\]
+For any unit $w$ and integer $m\ge1$ we thus have
+\[
+ \int | \langle w,\pi(g)w\rangle |^{2m}\,d\beta(g)
+             \ge e^{-2mn\langle w,L_\pi w\rangle}.
+\]
+\end{lemma}
+\begin{proof}
+Expand $k=\sum_\tau c_\tau\chi_\tau$ with $c_\tau\ge0$,
+$\sum c_\tau d_\tau=1$ and $c_\tau=c_{\bar\tau}$.
+Indeed decompose the cyclic unitary representation of $k$
+into irreducibles and average each summand under conjugation.
+The series is absolutely uniformly convergent.
+
+Take an eigenbasis $u_i$ of $L_\tau$, with eigenvalues
+$\lambda_i$, and write $V_i z=z\otimes u_i$.
+The matrix $\widehat\beta(\pi)$ is a convex mixture of
+\[
+           e^{n\lambda_i} V_i^*e^{-nL_{\pi\otimes\tau}}V_i ,
+\]
+with probabilities proportional to $c_\tau e^{-n\lambda_i}$.
+These are positive definite matrices with uniform bounds at fixed
+$n$, between $e^{-2n}I$ and $e^{2n}I$. The mixture is a contraction.
+By operator concavity of log, applied to the mixture and each
+isometric compression, its negative log is bounded above by
+the same average of
+$n(V_i^*L_{\pi\otimes\tau}V_i-\lambda_i I)$.
+For clarity the compression inequality follows by integrating
+the inverse inequality
+$(V^*AV+sI)^{-1}\le V^*(A+sI)^{-1}V$ for $s>0$, from the
+Schur complement. Mixtures use the isometry with square-root
+weights.
+
+In this last average each letter contributes
+$n\langle u_i,\tau(g)u_i\rangle (I-\pi(g))$ before integration.
+The average scalar coefficient is real and inversion invariant
+by conjugate pairing, also for self-dual types by taking the
+weighted trace. It is at most one. Symmetry replaces $\pi(g)$
+by $\operatorname{Re}\pi(g)$, so comparison term by term proves
+(49.1). In particular no penalty involving $\int k\,dp_n$ remains.
+Apply scalar Jensen to the log in the representation on
+$(w\otimes\bar w)^{\otimes m}$ and use
+$1-|z|^{2m}\le2m(1-\operatorname{Re}z)$.
+\end{proof}
+
+On $\SU(3)$ put $Q(X,n)=-\log p_n(B(1,e^{-X}))$.
+For any symmetric $\mu$ this differs by $O(1)$ from the cost
+of the most likely ball at the same radius. To check this, use
+$k_r$ equal to the autocorrelation of the $L^2$-normalized
+indicator of the identity ball of radius $2r$. It is central,
+nonnegative, positive definite, at most one, supported at
+radius $4r$ and bounded below absolutely through radius $r$
+by volume comparison. Its pairing with $p_n$ is maximized at
+the identity under translations, since both transforms are
+positive. Apply this at $r/4$ and cover any radius-$r$ ball
+by boundedly many balls of radius $r/4$. This also gives an
+$O(1)$ change in $Q$ under fixed radius factors.
+
+\begin{theorem}[Relative return at every time]\label{thm:ratio}
+Let $X=\log h$ and let $v$ be a unit eigenvector of $L_\pi$ at
+height $h\ge2$ of eigenvalue $b$. Put $A=\log(1/\|Dv\|_1)$.
+For every $n>0$, $0\le Y\le X$ and $m=1,2,3$, one has
+\[
+ Q(X,n)-Q(Y,n)
+ \le 2mnb + d_m X +8(X/2-Y)_+
+       + C(1+A+\sqrt{nbA}).                               \tag{49.2}
+\]
+In particular, if $\|Dv\|_1\ge1/X$ then at $Y=X/2$
+the right side for $m=3$ is
+$6nb+O(1+\log X+\sqrt{nb\log X})$.
+\end{theorem}
+
+\begin{proof}
+Take $u=D^*\operatorname{phase}(Dv)$, using zero at zeros,
+and set $w=e^{-sL_\pi}u/\|e^{-sL_\pi}u\|$ for $s>0$.
+The denominator is at least $\exp(-A-sb)$ by pairing with
+$v$. By log convexity of the denominator and $\|u\|\le1$,
+\[
+       \langle w,L_\pi w\rangle\le b+A/s,\qquad
+       \|Dw\|_\infty\le C\exp(A+sb).
+\]
+Indeed the negative log derivative is the energy, and
+$\|DD^*\|_{\infty\to\infty}\le C$ by the absolute kernel
+bound in \cite[Section 19]{AuditNew}. The heat operator
+intertwines with a probability average.
+
+If $Y\ge X/2$ use $k_{e^{-Y}}$ in (49.1).
+The unnormalized integral of $k_{e^{-Y}}|f|^{2m}$ is
+$\ge c\exp(-Q(Y,n)-2mn(b+A/s))$. On its support use a
+maximal $1/h$-separated list. Every covering ball has mass
+$\le C\exp(-Q(X,n))$. Estimate (48.1) bounds the sum of the
+suprema by $C \exp(4m(A+sb)+d_m X)$. Take logs and optimize
+over $s$, using the limiting choices when $A b=0$.
+If $Y<X/2$ compare $Q(Y,n)$ with $Q(X/2,n)$ by volume
+covering and the ball comparison. This proves (49.2).
+\end{proof}
+
+The two probabilities in (49.2) use exactly the same law and
+the same time. No independence between resolutions is postulated.
+In particular the ratio estimate does not require a bound on the
+cost of the coarse return.
+
+\section{An all-frequency criterion using two radii}\label{sec:two-radii}
+Now $p_n$ is the compound Poisson walk of mean $n$ with the
+original nine directions and signs. The time can be selected
+separately at each spacing and each frequency. Define
+\[
+ \mathcal R=\liminf_{t\downarrow0,\ X\ge t^{-1/9}}
+       \sup_{n>0}
+       \frac{[Q(X,n)-Q(X/2,n)-(\log X)^2]_+}{nt^2}.
+\]
+All radii and times in this definition are real.
+
+\begin{theorem}\label{thm:tworadii}
+With $a$ as in Section~\ref{sec:signed},
+\[
+                \boxed{a/2\le\mathcal R\le 6a.}             \tag{50.1}
+\]
+Thus $\mathcal R>0$ is equivalent to a uniform diffusive
+lower bound and $\mathcal R=\infty$ to operator norm
+diffusion. A bound $\mathcal R>24/7$ suffices for the exact
+fundamental gap. If $a<\infty$,
+\[
+       D_S(u)\le \min\{8,6+ua,5+2ua,4+6ua\}.
+                                                               \tag{50.2}
+\]
+In particular $D_S(7/16)>11/2$ suffices for the exact gap.
+\end{theorem}
+\begin{proof}
+For the lower bound let $0<B<a$ and set $n=8X/(Bt^2)$.
+The Fourier matrices of $p_n$ beyond a fixed finite set
+have norm at most $e^{-8X}$ eventually. Test with
+$k_{e^{-X}}$ of Section~\ref{sec:condition}. The sum of
+dimension-weighted character coefficients is one and each
+fixed coefficient is $O_B(e^{-8X})$ by support. Hence
+$Q(X,n)\ge8X-O_B(1)$, whereas $Q(X/2,n)\le4X+O(1)$
+by volume covering. Let $B$ increase to $a$. This also works
+for infinite $a$, and the case $a=0$ is automatic.
+
+For the reverse bound suppose $a<\infty$. A realizing
+sequence can be chosen with bottom vectors satisfying
+\[
+       X=\log h\ge t^{-1/9},\qquad \|Dv\|_1\ge1/X.         \tag{50.3}
+\]
+Here it is essential that selecting those vectors has a
+multiplicative loss tending to one. Choose a fixed floor $J$
+so the limiting rates of all fixed types above $J$ exceed
+$a+2$. At sufficiently small $t$, every type above that floor
+of rate at most $a+1$ satisfies $X\ge t^{-1/9}$ by
+\cite[Section 2]{SF}, by contradiction along bounded or
+escaping heights. Begin with a realizing sequence of bottom
+vectors. If the overlap condition fails, take $|Dv|$.
+This unit function costs at most the same energy by modulus
+contraction. Its squared mass through $J$ is $O_J(X^{-2})$
+by the fixed projection kernel. Its mass above $h^{7/8}$
+is $O(h^{-3/4})$ by the $2h$ horizontal derivative bound
+of \cite[Section 19]{AuditNew} and Casimir growth.
+Project away both tails and reset to a bottom vector in
+a surviving type of no larger quotient than the normalized
+projection. The sum of the two losses over every initial
+segment with input rates through $a+1$ is $O_J(t^{2/9})$,
+by backwards geometric growth of $X$ from its last value.
+Thus no first crossing above $a+1$ can occur at late indices.
+Strict height decrease forces termination, giving (50.3)
+and rates still tending to $a$.
+
+Apply (49.2) with $m=3$, $Y=X/2$ on this sequence. Uniformly
+in $n>0$ the error is bounded by
+$o(1)nb+(\log X)^2$ by the elementary product inequality,
+since $A\le\log X$. This proves the upper bound of (50.1).
+
+Finally the liminf of $Q(X,uX/t^2)/X$ as $t\downarrow0$,
+$X/(1+\log(1/t))\to\infty$ equals $D_S(u)$. The same
+positive trace comparison as in Section~\ref{sec:signed}
+applies to the Poisson matrices, with exactly the linear
+rates in place of the logarithmic ones. Apply (49.2) on
+(50.3) with $n=uX/t^2$ and $Y=X/2$, using the volume upper
+bound on the coarse cost. This gives $4+6ua$. Combine with
+Theorem~\ref{thm:balanced}. A competing sequence would have
+$a\le4/7$, proving the numerical tests by substitution.
+\end{proof}
+
+A failure therefore has a common pair of radii at each selected
+spacing with a restriction at \emph{every} Poisson time.
+An absolute lower bound on $Q(X,n)$ that is sublinear in $X$
+can still be paid entirely by $Q(X/2,n)$. Proving a sufficient
+increase between these two radii remains open.
+
+\section{From a coherent row to a band of positive traces}\label{sec:band}
+The conditioned walk in Section~\ref{sec:condition} has positive
+Fourier matrices in \emph{all} types. We can first pass from one
+row to a trace and then use neighboring traces. This saves a
+factor at both regular and singular weights.
+
+\begin{lemma}\label{lem:band}
+Let $\beta$ be a probability on $\SU(3)$ with positive
+semidefinite Fourier matrices, supported in $B(1,C_0/\sqrt h)$.
+Write
+\[
+ M=\beta(B(1,1/h)),\qquad
+ F_{r,s}=\int\frac{\chi_{r,s}}{d_{r,s}}\,d\beta .
+\]
+For $h=p+q\ge2$,
+\[
+ F_{p,q}^2\le C(1+\log h)\sqrt M,\qquad
+ F_{p,q}\le C_\delta\sqrt M\quad\text{if }\min(p,q)\ge\delta h .
+                                                               \tag{51.1}
+\]
+For a unit vector $w$ of this type and $H\ge1$,
+\[
+ \langle w,\widehat\beta(p,q)w\rangle
+ \le C\|Dw\|_\infty^2\big((1+H)^3 F_{p,q}+e^{-cH}\big).       \tag{51.2}
+\]
+The constants may depend on $C_0$.
+\end{lemma}
+\begin{proof}
+First
+\[
+ M\ge c h^{-8}\sum_{r+s\le20h}d_{r,s}^2 F_{r,s}.             \tag{51.3}
+\]
+Indeed use the bump of Section~\ref{sec:condition} at radius
+$\epsilon/h$ with $\epsilon$ small and fixed. On its support
+the real part of every normalized character in the sum is at
+least $1/2$ by the tensor realization. Thus the corresponding
+character coefficients are at least $c h^{-8}d_{r,s}$.
+All omitted terms contribute nonnegatively. In particular
+$M\gg h^{-8}$, so bounded heights cause no difficulty below.
+
+We claim for $L=r+s+2\le3h$ and $u=1+\min(r,s)$ that
+\[
+           F_{r,s}\ll (h/L)^4(L/u)^{3/2}\sqrt M .            \tag{51.4}
+\]
+Freeze $L$. Interpolate $d_{r,s}F_{r,s}/L^3$ as a real function
+$G$ of $x=((r+1)/L,(s+1)/L)$ by integrating the real part of
+the Weyl formula divided by $L^3$. More explicitly the numerator
+has rows
+$(e^{iL(x_1+x_2)\theta_j},e^{iLx_2\theta_j},1)$
+for the three small eigenangles $\theta_j$. The denominator
+before scaling is the ordinary Weyl denominator. On $[0,3]^2$
+the Hessian of this interpolation is bounded absolutely.
+
+To see this write $R$ for the full angle spread and $b$ for
+the closest gap, so $|\theta_j|\le R$. The denominator after
+scaling has modulus $\gg L^3 R^2 b$. For $LR\ge1$, a row
+differentiated $k$ times in $x$ is $O((LR)^k)$, and its
+difference from the closest other row is $O(Lb(LR)^k)$
+for that pair, by differentiation in the angle. Subtract the
+two closest rows before taking the two derivatives of the
+determinant. For $LR<1$ write $\theta_j=R z_j$ and expand in
+$LR$. All terms of degree below three vanish by alternation
+in the three $z_j$. The remainder after two $x$ derivatives
+is $O((LR)^3)$ also in $C^1$ in the $z_j$ on the unit cube.
+It vanishes at coincident $z_j$, giving the additional factor
+$b/R$. This proves the bound, with coinciding eigenangles
+handled by continuity of the divided differences.
+
+At the given lattice point put $g=G(x)\ge0$. For every
+$v\in L^{-1}\mathbb Z_{\ge0}^2$ with $|v|\le c_0\sqrt g$,
+the midpoint inequality gives
+\[
+ G(x+v)\ge \tfrac12(G(x)+G(x+2v))-C|v|^2\ge g/4 .
+\]
+Here $c_0$ is sufficiently small, $g\le1$, and the other
+endpoint is again a nonnegative character average times a
+positive factor. There are at least $c L^2g$ such increments.
+Their dimensions are at least $d_{r,s}$ and their heights are
+within (51.3). Thus $M\gg h^{-8}d_{r,s} L^5g^2$.
+Use $d_{r,s}\asymp L^2u$ to get (51.4), including the
+interior bound of (51.1).
+
+For the wall estimate assume $p\ge q$ by duality. Let $m_{r,s}$
+be the multiplicities in $(p,q)\otimes(q,p)$. By the proof of
+Theorem~\ref{thm:balanced} they are at most $q+1$. They vanish
+unless $|r-s|\le4q$. Indeed the product embeds in the tensor
+of $(p,0)\otimes(0,p)$ with $(q,0)\otimes(0,q)$. The former
+splits into $(\ell,\ell)$ for $0\le\ell\le p$ by the Pieri
+rule, and each of the remaining $2q$ fundamental or dual
+factors can change the difference by at most two. For every
+dyadic shell $N\le L<2N$ we have
+\[
+         \sum m_{r,s}d_{r,s}(L/u)^{3/2}
+            \ll(q+1)^2 N^4 .
+\]
+For $N>10(q+1)$ count $O(N(q+1))$ pairs, all with $u\gg N$.
+Otherwise for each $L$ sum $C(q+1)N^{7/2}u^{-1/2}$, with
+at most two occurrences per $u$. This gives $O((q+1)N^5)$
+on the shell, as required. By Cauchy--Schwarz and (51.4),
+\[
+ F_{p,q}^2\le\int |\chi_{p,q}/d_{p,q}|^2\,d\beta
+   =d_{p,q}^{-2}\sum m_{r,s}d_{r,s}F_{r,s}
+   \ll (1+\log h)\sqrt M .
+\]
+All output heights are at most $2h$.
+
+For (51.2) put $\xi_x=\pi(x)v_0$, $B=\widehat\beta(p,q)$,
+$d=d_{p,q}$ and
+\[
+ E(x,y)=p(1-|\langle xe_1,ye_1\rangle|^2)
+       +q(1-|\langle xe_3,ye_3\rangle|^2).
+\]
+The absolute coherent kernel is at most $e^{-E(x,y)/2}$
+by its product formula. The square root of $E$ obeys the
+triangle inequality by using distances of line projectors.
+Since $E(y,gy)\le C$ on the support,
+$|\langle\xi_x,B\xi_y\rangle|\le C e^{-cE(x,y)}$.
+The volume of $E(x,y)\le H$ in either variable is at most
+$C(1+H)^3/d$. Indeed condition first on the column with
+larger exponent, say the first. The probability of its
+required cap is at most $\min(1,H/p)^2$ by the uniform
+complex sphere law. For the third, projecting the target line
+vector to the orthogonal plane only decreases its norm, so
+the conditional probability is at most $\min(1,H/q)$,
+taken as one for $q=0$. The same estimate by shells bounds
+the integral of the exponential over $E>H$ by $Ce^{-c'H}/d$.
+
+Expand $w=\sqrt d\int Dw(x)\xi_x\,dx$ on both sides. On
+$E\le H$ positivity bounds the absolute kernel of $B$ by
+the mean of its two diagonal values, whose Haar average is
+$F_{p,q}$. On the complement apply the exponential estimate.
+The factor $d$ cancels, proving (51.2).
+\end{proof}
+
+\begin{theorem}\label{thm:four}
+In the notation of Theorem~\ref{thm:ratio}, at every $n>0$,
+\[
+ Q(X,n)-Q(X/2,n)\le
+  k nb+C\big(1+A+\sqrt{nbA}+\log(2+X+nb)\big),               \tag{51.5}
+\]
+where $k=4$ unconditionally and $k=2$ if
+$\min(p,q)\ge\delta h$, with constant then depending on
+$\delta$. In particular
+\[
+ \boxed{a/2\le\mathcal R\le4a},\qquad
+ D_S(u)\le\min(8,6+ua,5+2ua,4+4ua)\quad(a<\infty).
+\]
+Either $\mathcal R>16/7$ or $D_S(7/8)>6$ suffices for the
+eventual exact fundamental gap.
+\end{theorem}
+\begin{proof}
+Use the same $w,s$ and $\beta$ at $Y=X/2$ as in the proof
+of (49.2), so $M\le C\exp(Q(X/2,n)-Q(X,n))$. By (49.1)
+and scalar Jensen the left side of (51.2) is at least
+$e^{-n(b+A/s)}$. Take
+$H=C'(1+A+sb+n(b+A/s))$ with $C'$ sufficiently large.
+The exponential tail in (51.2) is absorbed by half the lower
+bound. By (51.1) and the bound on $\|Dw\|_\infty$ we obtain
+\[
+ Q(X,n)-Q(X/2,n)\le k n(b+A/s)
+   +O(1+A+sb+\log(2+X+H)).
+\]
+Balance $sb$ with $nA/s$, taking limits at zero. This proves
+(51.5). On (50.3) its error is bounded by
+$(\log X)^2+o(1)nb$ uniformly in $n$, since
+$\log(1+nb)\le nb/\log X+O(1+\log\log X)$ for large $X$.
+Now repeat Section~\ref{sec:two-radii}.
+\end{proof}
+
+\section{A shorter energy budget for every real spacing}\label{sec:two-updates}
+We improve the cutoff of \cite[Section 40]{SF} for the original
+nine directions. The quaternion component recursion used there
+comes from Yehuda \cite[Sections 3--5]{Yehuda}. We give a second
+update with the same degrees. If the first update nearly doubles
+the displacement twice, the second has cancellation. We choose
+one update simultaneously for all the multipliers needed later.
+
+\begin{theorem}\label{thm:new-range}
+Let $u=\log(1/t)$, let $\tau>1$ solve $\tau^3=\tau^2+\tau+1$ and put
+\[
+ \rho=80/21,\qquad \gamma=\log\rho/\log\tau,\qquad
+ \xi_1=\gamma-2=0.19486836\ldots .
+\]
+For every sufficiently small real $t>0$ and every type at
+height $h\ge\exp(140u^2)$, the original signed walk satisfies
+\[
+            I-S_{t,\pi}\ \ge\ \frac{c}{u^{\xi_1}\log h}I .
+                                                               \tag{52.1}
+\]
+On the sum through height $h_{\max}\ge1$ with
+$t^2 u^{\xi_1}\log h_{\max}\to0$, the gap is eventually exactly
+the one in Section~\ref{sec:signed}, with multiplicity eighteen.
+The norm diffusion limit also holds on these growing sums.
+\end{theorem}
+
+\paragraph{Two updates.}
+In a coordinate $\SU(2)$ use the three signed axes with angles
+$\theta,\phi,\theta$ of \cite[Section 9]{SF}. Write
+$S_i$ here for the sign automorphism fixing component $i$
+of a unit quaternion and negating the other two imaginary
+components. These act on words just by inverting letters.
+Index by the four-group with $S_0=1$, $a+b=c$ and $a,b,c$
+the three distinct nonzero indices. Use labels $a,b,c$ in
+order of increasing assigned degree, breaking ties once at
+the start and thereafter by transport. Put
+\[
+ F(q)=q S_c(q),\qquad
+ G(q)=S_a(q)^{-1}q S_c(q) S_b(q)^{-1}.
+\]
+In coordinates $q=(w,x,y,z)$ for these labels, put
+$s=w^2+x^2-y^2-z^2$. Direct multiplication gives the imaginary
+coordinates in a positive frame as
+\[
+ F:\ (2yz,-2xz,2wz),\qquad
+ G:\ (8(w^2+x^2)yz,4sxz,4swz).
+\]
+Reversing orientation just reverses the relevant cross-product
+signs. Thus for assigned degrees $A\le B\le C$ both give
+\[
+             (C,C+A,C+B)\quad\text{in labels }c,b,a.        \tag{52.2}
+\]
+In particular the next retained index is $a$ in the old labels.
+
+\paragraph{Energy of the choice.}
+Fix any unit vector $v$ in any unitary representation $\pi$.
+For any finite list of quaternions with the same degree pattern,
+form direct sums over the list and over $g$ in the four-group.
+Write $R_i$ for the shift by $i$ on the latter index. In each
+summand take
+\[
+ U_g=\pi(S_g(q)),\quad x_g=(U_g-I)v,\quad
+ y_g=(U_g^{-1}-I)v.
+\]
+Here $x,y$ now denote the direct sums of displacements. Set
+\[
+ E=\|x\|^2=\|y\|^2,\quad D=\|x+R_c y\|^2,\quad
+ V=E-D/10,\qquad 3E/5\le V\le E .
+\]
+Use primes for the $F$ update. We have
+\[
+ E'=4E-D,\qquad
+ \|x'-2x\|=\|y'-2R_c y\|=\sqrt D,\qquad
+ D'=\|R_a x'+y'\|^2 .
+\]
+Indeed $x'_g=x_g+U_g x_{g+c}$ and
+$y'_g=y_{g+c}+U_{g+c}^{-1}y_g$. The difference of the two
+summands in each formula has squared norm summing to $D$,
+by unitarity and the shift. Apply the parallelogram identity.
+
+Put $z_0=(x+R_c y)/2$ and $w_0=(x-R_c y)/2$. Denote by a
+subscript $-$ the projection to the negative space of $R_a$.
+Then $\|z_0\|=\sqrt D/2$ and
+\[
+           4\|(w_0)_-\|\le\sqrt{D'}+2\sqrt D
+\]
+by projecting $2(R_a x+R_c y)$. Telescope the two factors
+$S_a(q)^{-1}q$ and $S_c(q) S_b(q)^{-1}$ of $G$. The direct
+sum norms of their displacements are respectively
+$\|x-R_a x\|$ and $\|y-R_a y\|$, using $b+c=a$. Hence
+\[
+ \begin{aligned}
+ E_G&\le(\|x-R_a x\|+\|y-R_a y\|)^2\\
+    &\le16(\|(z_0)_-\|^2+\|(w_0)_-\|^2)\\
+    &\le4D+(2\sqrt D+\sqrt{D'})^2\le12D+2D'.
+ \end{aligned}
+\]
+The second line uses commutation of $R_c$ with the projection.
+Consequently
+\[
+        20V_F+V_G\le20(4E-D-D'/10)+12D+2D'=80V .          \tag{52.3}
+\]
+Select the smaller potential. The cost factor is at most $\rho$.
+The choice can depend on the vector and the degree pattern.
+Its validity needs no finite symmetry assumption on the vector.
+
+\paragraph{Building and tuning words.}
+In spin $j$ let $E_0(v)$ be the sum of the three squared
+letter displacements, taking one sign per axis. Start from
+the product of the three letters raised to a common power
+$M\in\{1,2,4,\ldots,256\}$. Its components equal the respective
+signed angles times $M$ with relative error $O(t)$ and degrees
+$(1,1,1)$. Include all these powers in the list in (52.3).
+To choose any prescribed output axis, transport the initial
+degree labels by a suitable permutation. This only changes
+the indexing of sign operations, even when the angles differ.
+The initial $E$ is $O(E_0(v))$ by telescoping. The successive
+smallest degrees by (52.2) are $1,1,2,4,7,13,\ldots$, growing
+comparably to $\tau^n$ after $n$ steps by the three-term
+recurrence. Thus the displacement for every selected block
+of smallest degree $d$ is at most
+$C d^{\gamma/2}\sqrt{E_0(v)}$. For degree one use a single
+powered letter.
+
+Here are the size estimates for $d=O(u)$. In the component
+formulas use ideal scalar factors $w=s=w^2+x^2=1$ and the
+ideal seed components. Each degree-$d$ expression has $d$
+leaves, $d-1$ binary nodes with absolute multipliers between
+two and eight, and at most $d$ unary nodes with multipliers
+between two and four. Indeed the retained component is followed
+by two of strictly larger degree. A unary node other than
+the root has a binary parent, and a binary parent has at most
+one unary child. Thus the ideal magnitude lies between
+$(1.9Mt)^d/2$ and $(64Mt)^d/8$ by the angle bounds of
+\cite[Section 13]{SF}. It is exactly $M^d$ times the untuned
+magnitude.
+
+The true scalar factors are $1+O(t^2)$ uniformly. Indeed
+if the retained component is at most $C t$ in magnitude and
+all components at most $4C t$, the output components are
+at most $4C t$ and the next retained component is a binary
+product of size at most $32C^2t^2$. The real part stays
+positive by continuity near identity. Take $C$ large for
+the seeds and then $t$ sufficiently small. The relative error
+in each component is therefore $O(dt)$ by multiplying node
+errors. For $d\ge2$ the next degree exceeds $d$ by at least
+$d/4$, since the successive maximal degrees at most double and
+the difference equals the preceding smallest degree. The ideal
+bounds show that the other components together cost $O(t)$
+relative to the leading one (use integrality through $d=4$).
+The logarithm thus has the prescribed leading axis up to
+relative vector error $O(dt)$, with sign selectable by inversion.
+
+Put $L=\exp(10u^2)$ and suppose $L<j\le L^{12}$. With a small
+fixed $\epsilon>0$ put
+\[
+             k=\left\lceil\frac{\log(j/\epsilon)}
+                                     {u-\log64}\right\rceil .
+\]
+Use sizes $1,2,4,7,\ldots$ through the largest initial sum at
+most $k$, then fill the remainder greedily. Each size occurs
+at most twice since consecutive sizes at most double. All
+subset sums from zero to $k$ occur, since each initial size
+is at most the preceding sum plus one, as is each extra size.
+Assemble blocks of these sizes $d_i$ in a binary commutator
+tree with leaf depths $\le\lceil\log_2(Z/d_i^{\gamma/4})\rceil$,
+$Z=\sum_i d_i^{\gamma/4}=O(k^{\gamma/4})$. Such a tree exists
+by the prefix inequality as in \cite[Section 20]{SF}. Assign
+perpendicular axes at sibling nodes to give the required
+parent axis. By telescoping on this outer tree the displacement
+is at most $C Z^2\sqrt{E_0(v)}$ for all multiplier choices.
+
+Every outer bracket doubles the product of its children's
+ideal lengths. Thus the untuned root length $A$ satisfies
+\[
+        (1.9t)^k/2\le A\le(64t)^k\le\epsilon/j,\qquad
+                         256^k A>\epsilon/j .
+\]
+The last inequality uses $(256\cdot1.9/64)^k\,64t/2>1$
+since $k\ge10u$. Eight independent subset choices realize
+every factor $2^l$ for $0\le l\le8k$ by setting $M$ on a
+block to two raised to the number of its selections. Tune
+to $[\epsilon/(2j),\epsilon/j]$. The component estimates
+and the bracket error multiplication of \cite[Section 13]{SF}
+cost relative error $O(kt)=o(1)$ in the root logarithm.
+Indeed each internal error costs a factor $1+O(t)$ in
+one plus relative error, in addition to the product of the
+corresponding bounds from the children.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:new-range}]
+Some axis has angular momentum norm on $v$ at least
+$j/\sqrt3$ by the Casimir. For that axis the tuned rotation
+moves $v$ by a fixed positive amount by the chord bound,
+since the generator is $2iJ_a$ and the logarithm error costs
+$O(\epsilon kt)$ in spin $j$. This gives
+$E_0(v)\gg k^{-\gamma}\gg u^{-\gamma}$ on the whole stopping
+band. Apply \cite[Section 16, (16.1)]{SF} above the band.
+The minimum in spin $j>L^{12}$ is therefore at least
+$c u^{2-\gamma}/\log j$. As in \cite[Section 13]{SF}, the
+sum of the three coordinate-pair Casimirs dominates a fixed
+multiple of the full Casimir by spanning, and each spin is
+$O(h)$. Thus on some pair a fixed portion of the mass has
+$j\gg h$, above the band when $h\ge\exp(140u^2)$. The fixed
+positive letter weights give (52.1).
+
+Below this height use \cite[Section 2]{SF}, since
+$140u^2=o(t^{-1/8})$. Thus every escaping sequence through
+the stated cutoff has rescaled energy tending to infinity.
+The finite-block split of Section~\ref{sec:signed} proves
+both conclusions on these sums.
+\end{proof}
+
+The exponent in (52.1) is smaller than the previous
+$\log4/\log\tau-2$. The energy comparison is on the same
+vector for every nested repetition. The factor two per stage
+of the subsequent spin descent still produces $\log h$.
+
+\section{Removing the spacing logarithm by averaging powers}\label{sec:fejer}
+A different recursion attains squared displacement of order
+the \emph{square of the degree}. It uses an ordinary signed
+power of an available letter about the largest component of the
+current quaternion. The choice of this power spends a summable
+error in energy. The commutator is centered so that its leading
+axis can be used again.
+
+\begin{theorem}\label{thm:remove-u}
+For all sufficiently small real $t>0$, $u=\log(1/t)$, the
+original walk satisfies
+\[
+ I-S_{t,\pi}\ge \frac{c}{\log h} I
+            \qquad(h\ge\exp(140u^2)).
+                                                               \tag{53.1}
+\]
+In particular its gap through $h_{\max}\ge1$ with
+$t^2\log h_{\max}\to0$ is eventually the exact fundamental
+gap with multiplicity eighteen, and at every fixed positive
+diffusive time the operator norm error there tends to zero.
+\end{theorem}
+
+\paragraph{A centered product.}
+Use the seeds of Section~\ref{sec:two-updates}, now with
+$M=2^l$, $0\le l\le J$, where $J$ is an absolute integer
+chosen below. Make two $F$ updates. The initial ordered
+degrees for the new recursion are $(a_0,b_0,c_0)=(2,3,4)$.
+At stage $n$ write $q=(w,x,y,z)$ in the current order and
+$T=\exp(\eta\,\mathbf i)$ about the $x$ axis. Here
+$\eta=m M\alpha_x$, where $\alpha_x$ is the original positive
+letter angle on this axis and $1\le m\le K_n=(n+2)^2$.
+Use the product
+\[
+                    q'=TqT^{-2}q^{-1}T .                     \tag{53.2}
+\]
+In the current right-handed frame its imaginary components are
+\[
+  \big((y^2+z^2)\sin4\eta,\ -2(xy+wz)\sin2\eta,\
+                       -2(xz-wy)\sin2\eta\big).
+\]
+This follows by quaternion multiplication. We may orient the
+axes afresh to keep the frame positive, since both signs are
+available. Thus the ordered degrees, in reversed labels, obey
+\[
+           (a_{n+1},b_{n+1},c_{n+1})=(b_n+1,c_n+1,2b_n+1).
+                                                               \tag{53.3}
+\]
+Indeed $a<b<c<2b$ and $c<a+b$ persist. The new margin
+$a'+b'-c'$ is $c-b+1$. More explicitly
+\[
+     b_{2l}+2=5\cdot2^l,\qquad b_{2l+1}+2=7\cdot2^l .
+\]
+Consequently $c_n-b_n$ and $a_n+b_n-c_n$ are both at least
+a fixed positive fraction of $c_n$. The smallest degrees
+$d_n=a_n=2,4,6,9,13,\ldots$ grow comparably to $2^{n/2}$
+and successive ratios are at most two.
+
+\paragraph{Common power selection.}
+Fix a unit vector $v$ in spin $j$. Let $D$ be the sum of
+the squared displacements for the three original letters.
+Track the same $m_n$ at each stage across all seed powers
+and all six initial labelings. Let $E_n$ be the sum of squared
+displacements of this list at stage $n$, so $E_0\le C_J D$.
+For any member write $Q=\pi_j(q)$ and $A$ for the represented
+$M$-th power of the corresponding letter, so $\pi_j(T)=A^m$.
+Removing the two exterior powers, then expanding $Q^{-1}v$,
+gives
+\[
+ \|(\pi_j(q')-I)v\|\le
+       \|(A^{-2m}-I)(Q^{-1}-I)v\|+4m\|(A-I)v\|.
+\]
+For $K=K_n$ choose $m$ with probabilities
+$p_m=2(1-m/(K+1))/K$ for $1\le m\le K$. For every unitary $A$,
+\[
+ \sum_{m=1}^K p_m (A^{-2m}-I)^*(A^{-2m}-I)
+             \ \le\ 2(1+1/K) I .
+\]
+Indeed the scalar Fej\'er kernel
+$1+2\sum_{m=1}^K(1-m/(K+1))\cos(m\theta)$ is nonnegative.
+Apply this inequality to the first terms on the direct sum.
+Some common choice then gives
+\[
+ \sqrt{E_{n+1}}\le\sqrt{2(1+1/K_n)}\sqrt{E_n}
+                              + C_J K_n\sqrt D .
+\]
+Since $\sum_n K_n^{-1}$ and $\sum_n 2^{-n/2}K_n$ converge,
+\[
+                 \sqrt{E_n}\le C'_J d_n\sqrt D .             \tag{53.4}
+\]
+Here $\|(Q^{-1}-I)v\|=\|(Q-I)v\|$. The Fej\'er bound needs
+no estimate on the three-letter energy of the displacement
+vector $(Q^{-1}-I)v$ itself.
+
+\paragraph{Uniform leading terms.}
+For the initial blocks use the ideal expressions of
+Section~\ref{sec:two-updates}. In (53.2) replace $w$ by one,
+the sines by their arguments, $y^2+z^2$ by $y^2$, and discard
+$xy,xz$ in the last two components. By (53.3) the resulting
+degree-$d$ magnitude equals $M^d$ times its value at $M=1$.
+There are absolute $0<l_0<1<L_0$ independent of $J$ and of
+all admissible $m_n$ for which the magnitude lies in
+$[(l_0 Mt)^d,(L_0 Mt)^d]$. Indeed divide the absolute log of
+the ratio to $(Mt)^d$ by $d$. Its maximum over the three
+components grows by at most $C\log(2K_n)/a_n$ at stage $n$,
+since a product adds degrees and the fresh angle brings one
+degree and a coefficient of magnitude between fixed positive
+bounds times $m_n$. The series converges.
+
+For fixed $J$ and $d_n=O(u)$ the relative errors of all the
+components are $O_J(d_n t)$. Here is an induction justifying
+the discarded terms. As long as the components are within
+a factor two of their ideal magnitudes, the ratios
+\[
+             |z/y|,\qquad |xy/z|,\qquad |xz/y|
+\]
+are $O_J(t)$, since their positive degree margins are
+$\gg c_n$ and the other factors are at most $\exp(O_J(c_n))$.
+Use integrality for bounded degrees. The scalar differs from
+one by $O_J(t^2)$, since the imaginary components are $O_J(t)$
+and the scalar is positive by continuity in (53.2). The sine
+errors are $O_J(K_n^2 t^2)=O_J(t)$ in relative size, since
+$n=O(\log u)$ here. Each retained product therefore incurs a
+relative factor $1+O_J(t)$ besides its children's errors.
+The ideal expression tree has $O(d)$ nodes as each new product
+adds an angle leaf and uses either one child or two counted
+with repetitions. Thus the resulting bound closes the induction
+for small $t$. The leading axis has relative vector error
+$O_J(d_n t)$ also in the logarithm, by the degree separation
+$b_n-a_n\gg c_n$ from (53.3).
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:remove-u}]
+Include degree one and use the complete subset construction of
+Section~\ref{sec:two-updates} for $1,2,4,6,9,\ldots$. The outer
+commutator tree now has weights $\sqrt{d_i}$ for block sizes
+$d_i$. Their sum is $O(\sqrt k)$ at total degree $k$, so by
+(53.4) its displacement costs $O_J(k)\sqrt D$. The untuned
+ideal root length lies between $(lt)^k$ and $(Lt)^k$ with
+absolute $l,L$ independent of $J$, enlarging $L>1$ to include
+the outer bracket factors. Fix $J$ with $2^J l/L>2$.
+
+On $\exp(10u^2)< j\le\exp(120u^2)$ take
+$k=\lceil\log(j/\epsilon)/(u-\log L)\rceil$ as before.
+The untuned length is at most $\epsilon/j$, and the largest
+tuned length exceeds it since $(2^J l/L)^k Lt>1$.
+Use $J$ independent subset choices, obtaining every dyadic
+multiplier through $2^{Jk}$. The same relative error and
+chord bounds as in the preceding section give $D\gg u^{-2}$.
+The spin descent (16.1) of \cite{SF} inserts the factor
+$u^2/\log j$ above this band. Applying the coordinate-pair
+and low-frequency arguments there as in the preceding section
+proves (53.1) and both spectral conclusions.
+\end{proof}
+
+In particular any bounded-rate escaping sequence has
+$\liminf t^2\log h>0$, and any zero-rate sequence has
+$t^2\log h\to\infty$. In the sparse measure problem of
+Section 44 one may likewise replace $YU^\xi$ by $Y$ in the
+lower bound on the defect, by the same smoothing and projection.
+
 \begin{thebibliography}{9}
 \raggedright
 \bibitem{SF} J. Gray, \emph{Spectral Faithfulness under Arithmetic Refinement},
 Sections 1--54, private research manuscript.
 \bibitem{ED} J. Gray, \emph{Escape and Diffusion},
-private research manuscript, Sections 2--3 and 10--11.
+private research manuscript, Sections 2--3 and 9--11.
 \bibitem{AP} J. Gray, \emph{Cubic Arithmetic and Physical Law},
 Section 208, two marked positions, source file
 \texttt{sections/eidetic-return.tex}.
@@ -4051,6 +5312,8 @@ consuming a mark, source \texttt{stahl-four/core.tex}.
 \bibitem{Code} \emph{Code Lattices and Auxiliary Forms},
 row and column distributions, (37)--(38).
 \bibitem{AuditNew} Independent proof review, \emph{Audit of Spectral Faithfulness},
-Sections 29 and 32--34, source file \texttt{AUDIT-Spectral-Faithfulness.tex}.
+Sections 19, 21 and 29--38, source file \texttt{AUDIT-Spectral-Faithfulness.tex}.
+\bibitem{Yehuda} G. Yehuda, \emph{Improved Almost laws for
+$\mathrm{SO}(3)$}, arXiv:2607.15811, Sections 3--5.
 \end{thebibliography}
 \end{document}

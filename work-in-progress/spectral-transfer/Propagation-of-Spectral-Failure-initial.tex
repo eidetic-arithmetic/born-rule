@@ -1,0 +1,1218 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\codim}{codim}
+\DeclareMathOperator{\gap}{gap}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\wh}{\widehat}
+\setlength{\emergencystretch}{2em}
+\title{Propagation of Spectral Failure\\[3pt]
+\large Word diameter, high frequencies and spectral independence}
+\author{Jason Gray}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a compact connected semisimple Lie group, the cost of a fixed fine word net
+is comparable to the reciprocal distance to the nearest nongenerating
+alphabet, even with unequal costs. This turns Varj\'u's question on comparison
+of all frequencies to a fixed finite list into a qualitative question about
+pairs. A single nonmeagre set of gapped pairs suffices for the comparison for
+every probability law. Unconditionally we obtain the comparison with one
+logarithm in every Lie type by splitting highest weights asymmetrically.
+We determine the critical negative moment of truncated gaps for Haar tuples
+and obtain all-frequency bounds in the presence of a diffuse component.
+For a coupling with any compact group we prove a two-sided estimate by the
+marginal gaps and the distance to graphs over common simple quotients.
+In particular algebraic independence is equivalent to spectral independence
+when one side is a connected compact semisimple Lie group.
+We classify spectral independence when one factor is compact abelian
+or connected compact Lie. For arbitrary compact factors, pairwise gaps and one abelian test
+control the joint gap with at most linear loss in the number of factors.
+The unconditional removal of the logarithm for arbitrary laws remains open.
+\end{abstract}
+
+\section{Which qualitative theorem would suffice?}
+Fix a nontrivial compact connected semisimple Lie group $G$, a bi-invariant
+Riemannian distance $d$, and Haar probability $m$. Constants may depend on
+these choices. Let $\HH$ consist of all proper closed subgroups of $G$.
+For an arbitrary Borel probability $\mu$ put
+\[
+ \Delta(\mu)^2=\inf_{H\in\HH}\int d(x,H)^2\,d\mu(x),\qquad
+ \E_\mu(v)=\tfrac12\int\|\pi(x)v-v\|^2\,d\mu(x).
+\]
+Write $g_{\F}(\mu)$ for the infimum of the energy on unit vectors in
+a nonempty collection $\F$ of nontrivial irreducible unitary types.
+Use $g_R$ for highest weights of norm at most $R$, and $g$ for all
+types. By Peter--Weyl $g$ is the gap at the top for the symmetrized walk on
+the orthogonal complement of constants. For the singular norm convention set
+\[
+ b_R(\mu)=1-\sup_{0<\|\lambda\|\le R}\|\wh\mu(\lambda)\|_{\rm op},
+ \qquad \wh\mu(\lambda)=\int\pi_\lambda(x)\,d\mu(x).
+\]
+Write $b$ for the same expression without cutoff. We use cutoffs large
+enough to include at least one nontrivial type.
+These distinctions matter even for finite laws. A pair has a gap here
+when $g$ for the uniform pair is positive. The uniform pair without inverses
+always has $b=0$, since its differences generate an abelian subgroup.
+A tuple generates when its subgroup is dense.
+
+\begin{theorem}[Qualitative and quantitative alternatives]\label{main}
+The following are equivalent.
+\begin{enumerate}
+\item Every generating pair has a gap.
+\item For some $k\ge2$, the gapped $k$-tuples form a nonmeagre set.
+\item For every Borel probability $\mu$, $g(\mu)\asymp_G\Delta(\mu)^2$.
+\item There are $c>0$ and $R_0<\infty$ depending only on $G$ such that
+for all $\mu$ and $R\ge R_0$, $b_R(\mu)\ge c\,b_{R_0}(\mu)$.
+\end{enumerate}
+If these assertions fail, for every $k\ge2$ a dense $G_\delta$ of
+generating $k$-tuples has zero gap.
+\end{theorem}
+
+Assertion 4 is the question following Theorem 6 of Varj\'u
+\cite{Varju}. For $\SU(2)$ the Baire dichotomy and its propagation to every
+tuple size are already in Pikhurko--Sakamoto \cite[\S4]{PS}.
+The issue here is the passage from a category assertion to a bound uniform
+over degenerating measures. The original example in \cite[\S7]{SF}
+used the geometry of a particular alphabet for this step. We will also prove
+unconditionally, for one fixed $R_0$ and $R\ge R_0$,
+\begin{equation}\label{intro}
+ \frac{c_G\Delta(\mu)^2}{\log(2+R)}
+ \ \le\ g_R(\mu)\ \le\ C_G\Delta(\mu)^2,\qquad
+ b_R(\mu)\ \ge\ \frac{c_G b_{R_0}(\mu)}{\log(2+R)} .
+\end{equation}
+
+The product problem leads to a different conclusion. In
+Section~\ref{ind} we prove a comparison without any frequency loss,
+even for an arbitrary compact second factor. The idea is to turn a
+nearly invariant matrix into an approximate transport of the infinitesimal
+generators. Its dimension on one side then drops to the dimension of a
+simple Lie algebra. Marginal gaps force exactly the same dimension on
+the other side, and the remaining obstruction can be read geometrically.
+
+\section{Uniform geometry of the nongenerating locus}
+
+\begin{lemma}[Isolation]\label{isolation}
+There is $\eta>0$ such that $\max_{x\in G} d(x,H)\ge\eta$ for
+all $H\in\HH$.
+\end{lemma}
+\begin{proof}
+Suppose $H_n\to G$ in Hausdorff distance. Passing to a subsequence their
+Lie algebras converge in one Grassmannian to $\mathfrak h$ of dimension
+strictly less than $\dim G$, by connectedness. The limit is $\Ad(G)$-invariant,
+by approximating each group element by elements of $H_n$. Thus it is an
+ideal. In $\g=\mathfrak h\oplus\mathfrak h^\perp$ both summands are commuting
+ideals. Eventually the Lie algebras are graphs of maps
+$T_n:\mathfrak h\to\mathfrak h^\perp$ tending to zero. The graph condition
+says $T_n$ is a Lie homomorphism. Since $\mathfrak h$ is perfect,
+expressing a basis as sums of brackets gives
+$\|T_n\|\le C\|T_n\|^2$, hence $T_n=0$ eventually.
+
+Pass to the image of $G$ under its adjoint action on $\mathfrak h^\perp$,
+a positive-dimensional connected compact semisimple group. The images of
+$H_n$ are finite groups becoming dense in Hausdorff distance. Take a
+nonidentity element $u_n$ of least distance from the identity in each such
+group. This distance tends to zero by packing. In a fixed sufficiently
+small identity neighborhood, conjugating $u_n$ by any element $y$ of
+the finite group in that neighborhood gives
+$d(yu_ny^{-1},u_n)<d(1,u_n)$, by exponential coordinates and
+$\|\Ad(y)-I\|<1/2$ after shrinking. Hence $y$ centralizes $u_n$.
+A limit of normalized logarithms of $u_n$ is therefore a unit vector
+fixed by an identity neighborhood and so central, a contradiction.
+\end{proof}
+
+\begin{lemma}[Linear control by one common stabilizer]\label{tube}
+In any fixed finite dimensional orthogonal or unitary representation $V$
+with no invariant vectors there are finitely many proper closed subgroups
+$H_i$ and a constant $C_V$ such that for every unit $v\in V$ one can
+choose a conjugate $H$ of some $H_i$ with
+\[
+ d(s,H)\le C_V\|sv-v\|\quad\text{for all }s\in G .
+\]
+\end{lemma}
+\begin{proof}
+For a fixed unit $u$, the orbit $Gu$ is an embedded compact submanifold.
+In a sufficiently small invariant tube its nearest point projection is
+equivariant and Lipschitz, by smoothness on a larger tube and compactness.
+For $v$ there, let $w$ be its projection. Then
+$\|sw-w\|\le C_u\|sv-v\|$. The orbit embedding $G/G_u\to V$ has
+Lipschitz inverse onto the quotient metric by the local immersion property
+and compactness off the diagonal. Thus $d(s,G_w)\le C'_u\|sw-w\|$ by
+conjugation. The unit sphere admits a finite cover by these tubes.
+\end{proof}
+
+\begin{proposition}[Finite tests]\label{finite}
+Every $H\in\HH$ lies in a conjugate of one of finitely many proper closed
+subgroups. For all sufficiently large fixed $R_0$,
+$g_{R_0}(\mu)\asymp_{G,R_0}\Delta(\mu)^2$ uniformly in $\mu$.
+\end{proposition}
+\begin{proof}
+The functions $d(\cdot,H)$ have oscillation at least $\eta$ and Lipschitz
+constant one. Their centered versions form a precompact family in $C(G)$,
+bounded away from zero in $L^2$ by compactness of the closure. By Peter--Weyl,
+orthogonal projection to one fixed finite sum of nontrivial coefficient
+spaces retains norm bounded below for the whole family (use a finite net).
+For left translations the projected vector is still $H$-fixed.
+Normalize it. Lemma~\ref{tube} gives the containment. The representation
+on this fixed sum is Lipschitz in operator norm, so every displacement of
+the normalized vector is at most $C d(s,H)$. Decomposing it proves the upper
+estimate. For the lower estimate apply Lemma~\ref{tube} to the fixed
+finite sum of types through $R_0$ and integrate.
+\end{proof}
+In particular $\Delta=0$ exactly when the support is contained in a
+proper closed subgroup, since the finite list and conjugation make the
+infimum a minimum.
+
+\section{A sharp diameter law with unequal costs}
+Let $S\subset G$ be any nonempty alphabet. Assign a finite strictly
+positive price $a_s$ to each letter and its formal inverse, adding prices
+along words. Let $T_\epsilon$ be the infimum of budgets for which the
+endpoints of words within budget form an $\epsilon$-net. Set
+\[
+ \delta_a=\inf_{H\in\HH}\sup_{s\in S}\frac{d(s,H)}{a_s}.
+\]
+Both quantities are extended nonnegative numbers.
+
+\begin{theorem}[Coarse word diameter]\label{diameter}
+For each fixed $0<\epsilon<\eta$, with the reciprocal conventions at
+zero and infinity,
+\[
+ \frac{\eta-\epsilon}{\delta_a}\le T_\epsilon\le
+ \frac{C_{G,\epsilon}}{\delta_a}.
+\]
+In particular for equal unit costs this is the reciprocal of the distance
+in the sup metric to the set of nongenerating alphabets, up to constants.
+\end{theorem}
+\begin{proof}
+For any $H$ a word of price $B$ is within
+$B\sup_s d(s,H)/a_s$ of $H$ by bi-invariance. Use Lemma~\ref{isolation}.
+Conversely let $0<B<T_\epsilon$ and consider
+\[
+ f(x)=\inf_w \big\{\epsilon\,{\rm price}(w)/B+d(x,w)\big\}.
+\]
+Include the empty word. Then $f$ vanishes at the identity, is
+$1$-Lipschitz, and takes a value at least $\epsilon$ where the net
+fails. Prepending a letter or its inverse shows
+$\|L_s f-f\|_\infty\le\epsilon a_s/B$. As in
+Proposition~\ref{finite}, centering and projecting retains a norm bounded
+below depending only on $G,\epsilon$. The projection commutes with
+translations. Apply Lemma~\ref{tube} to the normalized projection to
+obtain one $H$ with $d(s,H)\le C_{G,\epsilon}a_s/B$ for all $s$.
+Let $B$ tend up to $T_\epsilon$.
+\end{proof}
+
+The use of a fixed resolution is deliberate. For the circle, finite
+cyclic subgroups of increasing order already form fine nets, yet
+$\delta_a=0$ on each. More generally a compact connected Lie group with
+a torus quotient admits proper closed subgroups converging to the group
+by pulling back finite grids. Semisimplicity is precisely what allows this
+two-sided formula in the connected compact Lie setting.
+
+\begin{corollary}[Cheap words for a moving vector]\label{cheap}
+For $\Delta(\mu)>0$, any continuous unitary representation and unit vector
+$v$, endpoints of words over $\supp\mu$ with
+\[
+ \sum_{\text{letters }s}\|\pi(s)v-v\|
+ \ \le\ C_{G,\epsilon}\,\frac{\sqrt{\E_\mu(v)}+\zeta}{\Delta(\mu)}
+\]
+form an $\epsilon$-net for every $\zeta>0$ and $0<\epsilon<\eta$, with inverses allowed. Each of these words moves $v$
+by at most the displayed bound.
+\end{corollary}
+\begin{proof}
+Use $a_s=\|\pi(s)v-v\|+\zeta$, so
+$\Delta(\mu)\le\delta_a(\sqrt{2\E_\mu(v)}+\zeta)$ by integration.
+Enlarge the upper budget by a fixed factor and telescope.
+\end{proof}
+
+\section{Transferring a bad sequence}
+For a continuous isometric action and marked point $v$, the function
+$\ell_v(s)=d(sv,v)$ is symmetric and subadditive. The next observation
+uses just this fact.
+\begin{proposition}[The necessary and sufficient net condition]\label{net}
+On a compact metrizable group let $\ell_n$ be continuous nonnegative
+displacements as above. The following are equivalent.
+\begin{enumerate}
+\item For every $\epsilon>0$ and every $N$, some $n\ge N$ has
+$\{\ell_n<\epsilon\}$ an $\epsilon$-net.
+\item For a residual set of sequences $(x_i)\in G^\N$, some subsequence
+$n_j$ satisfies $\ell_{n_j}(x_i)\to0$ for every $i$.
+\end{enumerate}
+In this case the analogous assertion holds for all finite powers.
+If $S_n$ has a word net of mesh $r_n\to0$ and length $L_n$, it suffices
+that $L_n\sup_{S_n}\ell_n\to0$. With a Lipschitz constant $M_n$ for
+$\ell_n$, the uniform bound on the entire group is
+$L_n\sup_{S_n}\ell_n+M_nr_n$.
+\end{proposition}
+\begin{proof}
+For fixed $m,N$, the union over $n\ge N$ of the open constraints
+$\max_{i\le m}\ell_n(x_i)<1/m$ meets every open cylinder by choosing
+the mesh also smaller than the radii imposed by the cylinder.
+Intersect over $m,N$ and diagonalize. Conversely take a sequence from the
+asserted residual set in a cylinder whose first entries already form an
+$\epsilon$-net. The additional estimates follow by telescoping.
+\end{proof}
+For $G$ as in Section 1, generating pairs are open by Proposition~\ref{finite}
+and dense by the following argument. Approximate the first element by a
+generator of a maximal torus $T$, avoiding the countably many proper
+character kernels. Perturb the second element $y$ so that $\Ad(y)X$ has a
+nonzero projection on every complex root line for one regular
+$X\in\mathrm{Lie}(T)$. Each nonvanishing is open dense by analyticity and
+the derivative in a real root plane. The complexified algebra generated
+by $\mathrm{Lie}(T)$ and $\Ad(y)\mathrm{Lie}(T)$ contains all those lines by
+torus projection. Connectedness finishes the argument.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Assertion 1 implies 2 by the preceding paragraph. For the uniform
+$k$-tuple law, $g$ is upper semicontinuous as an infimum of continuous
+functions. Thus 2 supplies a nonempty open product patch on which
+$g\ge a>0$, by the closed level sets $g\ge1/n$.
+For any unit vector of a nontrivial irreducible representation,
+choose a word in each factor of the patch by Corollary~\ref{cheap},
+fixing a sufficiently small $\epsilon$ once and for all. Some endpoint
+moves the vector by at least $\sqrt{2a}$. Letting $\zeta\downarrow0$
+gives 3, the upper bound following already from Proposition~\ref{finite}.
+
+For $\nu=\check\mu*\mu$, where the check denotes inversion,
+\[
+ g_R(\nu)=1-(1-b_R(\mu))^2 \in [b_R(\mu),2b_R(\mu)].
+\]
+Apply 3 and Proposition~\ref{finite} to $\nu$ for 4.
+Conversely, for a generating pair use its symmetric law with half the mass
+replaced by holding. All multipliers are positive semidefinite so
+$b_R=g_R$, and the fixed finite list has strictly positive gap. Increase
+$R_0$ if needed and let $R\to\infty$. This proves 1. If 2 fails, the
+complement of the meagre $F_\sigma$ of gapped tuples is residual and
+contains a dense $G_\delta$ of generating tuples.
+\end{proof}
+
+More precisely, if $\Delta(\mu_n)>0$ and
+$g_\F(\mu_n)=o(\Delta(\mu_n)^2)$, choose irreducible witnesses with
+energy $o(\Delta(\mu_n)^2)$. They escape every bounded frequency by
+Lemma~\ref{tube}. Corollary~\ref{cheap} gives the net condition
+for every fixed mesh eventually, with this same list of witnesses.
+Thus Proposition~\ref{net} applies within the prescribed category of
+representations. In particular it applies to any continuous unitary
+action after removing its invariant subspace and using its occurring
+types. For $b$ the corresponding distance is to a coset:
+\[
+ D^2=\inf_{x,H}\int d(y,xH)^2\,d\mu(y),
+ \qquad D^2\le\Delta(\check\mu*\mu)^2\le4D^2 .
+\]
+The first inequality averages the centers, the second approximates both
+points by the same coset and uses bi-invariance.
+
+\section{One logarithm in every Lie type}\label{log}
+We prove \eqref{intro}. Varj\'u's Theorem 6 gives a power $A(G)$ of
+the logarithm, strictly larger than one in Table 1 of \cite{Varju}.
+Here the exponent is one even for measures varying with $R$. The
+asymmetric split for spins is in \cite[\S\S15--16]{SF}. What needs
+attention in higher rank is a uniform split at a wall and at central
+quotients.
+
+Pass to the simply connected compact cover, using the lifted metric and
+the positive definite norm on weights. For a dominant integral weight
+$\lambda$ let $V_\lambda$ have dimension $d_\lambda$ and Casimir
+$C(\lambda)=\|\lambda\|^2+2\langle\lambda,\rho\rangle$, with $\rho$
+the half sum of positive roots. We use the usual highest weight, Weyl
+dimension and Casimir formulas \cite{Knapp}. On the maximal component
+$V_\lambda\subset V_k\otimes V_l$ for $\lambda=k+l$ the split factors
+need not separately descend to $G$. Their conjugation representations
+always do since the central kernel acts by scalars.
+
+\begin{lemma}[One step]\label{step}
+Let $h=\|\lambda\|$ be sufficiently large and $x=\log h$. Given a unit
+vector $v\in V_\lambda$ there is a unit vector $v'$ in a nontrivial
+type on $G$ of norm at most $\sqrt h\,x^5$ with
+\[
+ \E_\mu(v')\le 2(1+C_G x^{-4})\E_\mu(v).
+\]
+\end{lemma}
+\begin{proof}
+In fundamental weight coordinates take $q=x^4$,
+$l_i=\lfloor\lambda_i/q\rfloor$, $k=\lambda-l$. The Weyl dimension
+product gives $d_l/d_k\le C/q$. Indeed every positive coroot is a
+nonnegative combination of simple coroots, so every factor of the
+ratio is at most one. Some coordinate is $\gg h$, and its simple
+coroot factor is $O(1/q)$.
+
+Write the isometric image of $v$ in the maximal component as a rectangular
+matrix $A$ in orthonormal bases, and $W=\sqrt{AA^*}$. The
+Hilbert--Schmidt norm of $W$ is one. For any $A,B$ of this size,
+\[
+ \|\sqrt{AA^*}-\sqrt{BB^*}\|_2^2+
+ \|\sqrt{A^*A}-\sqrt{B^*B}\|_2^2\le2\|A-B\|_2^2 .
+\]
+Indeed absolute value contracts Hilbert--Schmidt distance for self-adjoint
+matrices by expansion in the two eigenbases and
+$\big||a|-|b|\big|\le |a-b|$. Apply this to the self-adjoint
+off-diagonal dilations of $A,B$. The two-factor action sends $A$ to
+$U_k A U_l^{\mathsf T}$, and $W$ to $U_k WU_k^*$. Thus
+$\E_\mu(W)\le2\E_\mu(v)$ with the conjugation action. The scalar
+mass is $(\tr W)^2/d_k\le d_l/d_k$ by rank and Cauchy--Schwarz.
+Schur's lemma says this removes all invariant vectors.
+
+For the derivative bound rotate the two factors with velocities
+$X$ and $-(q-1)X$ respectively. The output $W$ still transforms by
+conjugation on the first factor. Divide the squared inequality by time
+squared and pass to the limit. Summing over an orthonormal Lie basis
+bounds the Casimir expectation of $W$ by
+\begin{align*}
+ 2\big[C(k)+(q-1)^2 C(l)-2(q-1)\langle k,l\rangle\big]
+ &=2\|k-(q-1)l\|^2+
+ 4\langle k+(q-1)^2l,\rho\rangle \\
+ &\ll_G q^2+qh .
+\end{align*}
+For the cross term, subtract the single Casimirs from
+$C(k+l)$ on the maximal component. The rounding error
+$\|\lambda-ql\|$ is $O_G(q)$ without any interior assumption.
+Thus the mass above $\sqrt h\,x^5$ is $O_G(x^{-6})$, by
+$C(\gamma)\ge\|\gamma\|^2$. Divide by the surviving squared norm
+and choose a nontrivial irreducible copy by averaging its energy.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{intro}]
+Stop below a large fixed $R_0$ containing the tests of
+Proposition~\ref{finite}. At each preterminal step
+$x_{i+1}\le x_i/2+5\log x_i\le3x_i/4$. Hence
+$\sum_i (x_i^{-4}+\log(x_i)/x_i)$ over preterminal indices is bounded,
+by comparison backwards from the last such index with a geometric
+progression. Consequently $x_i\le C2^{-i}x_0$ for preterminal $i$,
+using $1+10\log(x_i)/x_i\le\exp(10\log(x_i)/x_i)$.
+With $n$ steps, $x_{n-1}>\log R_0$ gives $2^n\ll\log h$ whenever
+$n>0$. The accumulated energy factor is $O_G(\log(2+h))$.
+Apply Proposition~\ref{finite}, then pass to $\check\mu*\mu$ for the
+singular norm assertion.
+\end{proof}
+
+\begin{corollary}[Uniform mixing at finite resolution]\label{mix}
+Let $D=\dim G$. For $0<r<1/2$ and a probability $\mu$ with $b_{R_0}>0$,
+$\mu^{*n}$ charges every ball of radius $r$ once
+$n\ge C_G\log^2(2/r)/b_{R_0}$. For the lazy symmetrization one may
+replace $b_{R_0}$ by $\Delta(\mu)^2$ of the original law.
+\end{corollary}
+\begin{proof}
+Take a smooth function $0\le f\le1$ supported in the identity ball of
+radius $r/4$ with integral $\gg r^D$ and $\|\nabla f\|_2^2\ll r^{D-2}$,
+by scaling a bump. Pair its convolution by $\mu^{*n}$ with a translate
+to the target. The constant contribution is $\gg r^{2D}$. With cutoff
+$R=C r^{-D-2}$ the high-frequency error is at most
+$R^{-2}\|\nabla f\|_2^2$ by the Casimir formula, small compared to the
+constant for large fixed $C$. The remaining error is at most
+$\exp(-n b_R)\|f\|_2^2$, also small by \eqref{intro}. A positive
+pairing forces a point inside the requested ball. The lazy assertion
+uses positivity of the multipliers as before.
+\end{proof}
+
+\section{Where failure forces entropy to disappear}\label{product}
+Let $p_i:G\to G_i$ denote the finitely many projections onto the
+adjoint simple factors of $G/Z(G)$, with quotient metrics. Let $N_r$
+count covering balls of radius $r$. The word theorem can be combined with
+the metric product theorem \emph{without} assuming stationarity of the
+witness or an arithmetic description of the letters.
+
+\begin{theorem}[A sparse projection at an intermediate scale]\label{sparse}
+Fix $s>0$. There are constants $a,\epsilon_*,\beta,c>0$, $\beta<1$,
+and $h_*$ depending only on $G,s$ with the following property.
+Let $v$ be a unit vector in a type of norm $h\ge h_*$. Put
+\[
+ A_a(v)=\{x:\|\pi(x)v-v\|\le a\},\qquad \delta=c/h.
+\]
+If $A_a(v)$ is an $\epsilon_*$-net, for some $i$ and some
+$\delta\le r\le\delta^\beta$ we have
+\[
+ N_r(p_i A_a(v))<r^{-s}.
+\]
+In fact for the scale obtained in the proof the bound is
+$\delta^\gamma r^{-s}$ for a fixed $\gamma>0$.
+\end{theorem}
+
+\begin{proof}
+Use He and de Saxc\'e \cite[Theorem 3.1]{HdS} with their
+$\kappa=s$, $\epsilon_0=1/2$. We spell out the version needed.
+In a connected perfect Lie group there is an identity neighborhood $U$
+and there are $\sigma>0$ and an integer $L$ such that for all small
+$\delta$, a symmetric set $B\subset U$ containing $1$ satisfies
+\[
+ B_G(1,\delta^{1/2})\subset B^L B_G(1,\delta)
+\]
+provided it escapes the $\delta^\sigma$-neighborhood of every proper
+closed connected subgroup and for each simple quotient
+$N_r(p_i B)\ge\delta^\sigma r^{-s}$ at every $r\ge\delta$.
+In our setting the adjoint projections suffice since any corresponding
+simple central cover projects $1$-Lipschitzly onto its adjoint quotient.
+Our Lie algebra is semisimple, hence perfect. Decreasing $\sigma$ if
+needed makes the hypotheses stronger, so take $\sigma<s$.
+
+Write $A=A_a(v)$ and take $B=A^2\cap U'$ with $U'$ a small symmetric
+identity neighborhood in $U$. Choose a generating pair inside $U'$.
+By Lemma~\ref{isolation} and Proposition~\ref{finite}, or just by the
+finite subgroup list, its maximum distance to any one proper subgroup
+is bounded below by a fixed positive number uniformly in the subgroup.
+Take $\epsilon_*$ so small that approximating the pair to that accuracy
+keeps both letters in $U'$ and preserves half the distance bound.
+Thus $B$ escapes as required. Cover $G$ by $J$ patches whose internal
+differences lie in $U'$. In each occupied patch fix $u\in A$ therein.
+The portion of $A$ in that patch lies in $uB$, so simultaneously for
+all $i,r$,
+\[
+ N_r(p_i A)\le J N_r(p_i B).
+\]
+
+Put $R_v=\sqrt{C(\lambda)}\asymp_G h$.
+The Casimir identity gives an orthonormal basis direction $Y$ with
+$\|d\pi(Y)v\|\ge R_v/\sqrt{\dim G}$, while
+$\|d\pi(Z)\|\le R_v$ for all unit $Z$.
+By the chord bound, $\exp(Y/R_v)$ moves $v$ by at least
+$b=2/(\pi\sqrt{\dim G})$. It lies inside the target ball for large $h$.
+Yet a point of $B^L B_G(1,\delta)$ moves $v$ by at most
+$2La+R_v\delta<b$ if $a,c$ are small enough.
+Thus a covering hypothesis fails. For large $h$,
+$J\delta^\sigma\le\delta^{\sigma/2}$. Take
+$\gamma=\sigma/2$ and $\beta=\gamma/s$, using $N_r\ge1$.
+\end{proof}
+
+\begin{theorem}[Expansion from a diffuse component]\label{frost}
+Suppose each marginal $(p_i)_*\mu$ dominates $m\nu_i$ as a measure,
+where $0<m\le1$ and each $\nu_i$ is a probability satisfying
+\[
+ \nu_i(B(x,r))\le K r^s\quad(0<r\le1),\qquad K\ge1,\qquad s>0 .
+\]
+There are $C,P,c>0$ depending only on $G,s$ such that
+\[
+ g(\mu)\ \ge\ c\min\{m,\ g_{C K^P}(\mu)\}
+ \ \ge\ c'\min\{m,\ \Delta(\mu)^2/\log(2K)\}.
+\]
+No independence of the marginals or common component is required.
+For fixed $K$, in particular, mass of order $\Delta(\mu)^2$ suffices
+for the all-frequency comparison.
+\end{theorem}
+\begin{proof}
+Assume $\Delta>0$, and consider a vector with
+$\E_\mu(v)<c_1\min(m,\Delta^2)$. For sufficiently small fixed $c_1$,
+Corollary~\ref{cheap} gives the net in Theorem~\ref{sparse}.
+Also $\mu(G\setminus A_a(v))\le2\E_\mu(v)/a^2<m/2$. Hence
+$\nu_i(p_i A_a(v))>1/2$ for every $i$, by domination on the complement
+of the compact projected set. This gives
+$N_r(p_i A_a(v))\ge(2K)^{-1}r^{-s}$ for $r\le1$.
+The stronger conclusion of Theorem~\ref{sparse} is impossible
+when $h\ge CK^P$ with $P=1/\gamma$ and $C$ sufficiently large.
+Use the finite tests for $g_{CK^P}\ll_G\Delta^2$ and
+\eqref{intro} for the other inequality.
+\end{proof}
+
+For the singular norm one can apply the theorem to $\check\mu*\mu$.
+The same $m,K,s$ work since convolution on the left averages translates
+of each component. For an example showing the subgroup-distance term, let $G$ be simple and let $\nu$ be Haar probability on
+a maximal torus. The law $(1-u)\nu+u m_G$, where $m_G$ denotes Haar on
+$G$, has fixed Frostman parameters and $g=u$, by testing a torus-fixed
+vector. Here $\Delta^2\asymp u$, by the finite tests. In the other
+direction, if a generating gapless law $\mu_0$ exists,
+$g((1-m)\mu_0+m m_G)=m$ with $\Delta$ bounded below as $m\downarrow0$.
+Thus discarding the dependence on mass entirely would settle the open
+alternative in Theorem~\ref{main}.
+
+\begin{corollary}[Arithmetic steps with shrinking noise]\label{noise}
+Suppose a law $\mu_t$ gives weight bounded below to each of a fixed
+finite list
+$\exp(tX_j+O(t^2))$ whose first derivatives span $\g$. Suppose the
+marginal condition above holds with $m\ge c_0 t^2$, $K\le t^{-B}$ for
+fixed $s,B,c_0>0$. Then $g(\mu_t)\gg t^2$. If the second moment of
+distance to $1$ is $O(t^2)$ this is a two-sided estimate.
+\end{corollary}
+\begin{proof}
+At every fixed degree $q\ge1$, nested Lie brackets of length $q$ in
+the list span $\g$, by induction using $[\g,\g]=\g$. Choose a basis
+at that degree. The corresponding nested group commutators have logarithms
+$t^q Y+O_q(t^{q+1})$ by the commutator expansion with remainder
+$O(\|V\|\|W\|(\|V\|+\|W\|))$ at each node. At degree one, products of
+bounded arcs cover the group by local coordinates and compact
+connectedness. Round their times to multiples of $t$ for a net of
+mesh $O(t)$ and length $O(1/t)$. For $q\ge2$, express the logarithm
+of a residual of size $O_q(t^{q-1})$ in the chosen degree-$q$ basis.
+Round to multiples of $t^q$. Powers of size $O_q(1/t)$ suffice, and
+the accumulated remainder is $O_q(t^q)$ since
+$t^{2q-2}\le t^q$. Thus for every fixed $q$ the mesh improves to
+$O_q(t^q)$ at total cost $O_q(1/t)$. Take $q>BP+1$. Through the
+cutoff $CK^P$ the representation error is $o(1)$. Some element moves
+each unit vector by at least one by Haar averaging, hence some letter
+by $\gg t$. Apply Theorem~\ref{frost}. A fixed type gives the upper bound.
+\end{proof}
+
+For instance in $\SU(3)$ add mass $t^2$ uniformly on an arc of length
+$t^B$ on a single nontrivial one-parameter subgroup through the identity.
+The arc may also carry a rescaled Cantor probability with a power bound.
+The first case has $K\ll t^{-B}$ and $s=1$ by local coordinates, the
+second $K\ll t^{-Bs}$ for the exponent of the original probability.
+Both give the diffusive gap. More generally any finite-band proof through
+$R(t)$ buys the same conclusion up to $K\le(R(t)/C)^{1/P}$. This
+allows exponentially thin noise whenever the finite band is exponentially
+large. A law supported on finitely many letters has no such component.
+
+\section{Common witnesses, Hausdorff dimension and packing}\label{dimension}
+For unit vectors in nontrivial types put
+\[
+ \Gamma=\{x:\|\pi_n(x)v_n-v_n\|\longrightarrow0\}.
+\]
+This is a Borel subgroup by continuity and telescoping.
+
+\begin{theorem}[Common witnesses force thinness]\label{thin}
+If $\Gamma$ is dense, there is a single simple projection $p_i$ for
+which every finite Cartesian power of $p_i\Gamma$ has Hausdorff dimension
+zero. In particular if $\Delta(\mu)>0$ and $g(\mu)=0$, then $\mu$ gives
+full mass to such a subgroup. In a simple group the subgroup itself and
+all its finite powers have Hausdorff dimension zero.
+\end{theorem}
+\begin{proof}
+The norms $h_n$ escape to infinity, since otherwise compactness of a
+fixed unit sphere yields a $\Gamma$-fixed and hence $G$-fixed unit
+vector. For each fixed $s>0$, a finite mesh in $\Gamma$ gives the
+required net eventually. Take a subsequence with the same index $i$
+in Theorem~\ref{sparse}. The sets
+$E_N=\bigcap_{n\ge N}A_a(v_n)$ cover $\Gamma$. Along the subsequence
+each $p_i E_N$ has covers at arbitrarily small radii $r$ by at most
+$r^{-s}$ balls. Its $k$-th Cartesian power thus has Hausdorff dimension
+at most $ks$ by common-scale covers, also true of $(p_i\Gamma)^k$ by
+the increasing union. Let $s\downarrow0$ through a sequence with
+constant $i$ by finiteness. For a simple group $p_i$ is a finite local
+isometry. For the assertion about $\mu$ choose witnesses with summable
+energies. Integration gives convergence $\mu$-almost everywhere and
+the support hypothesis implies density.
+\end{proof}
+
+The one-coordinate simple case also follows by combining de Saxc\'e's
+dimension dichotomy \cite{Borel} with Schur orthogonality. At frequency
+$h$ the set $A_{1/4}$ costs $O_G(h^{\dim G}/d_\lambda)$ balls at
+scale $1/h$, by thickening a separated list by $c/h$ and integrating
+the squared coefficient. Weyl's formula gives $d_\lambda\gg h$.
+A zero-dimensional set alone need not have zero-dimensional Cartesian
+square. Common scales and the projection assertion matter here.
+
+\begin{proposition}[A compact set of simultaneous witnesses]\label{cantor}
+If the alternatives of Theorem~\ref{main} fail, there exists a Cantor
+set $E\subset G$ of full packing dimension such that every distinct
+pair in $E$ generates and a single sequence of nontrivial irreducible
+unit vectors has displacement tending uniformly to zero on $E$.
+When $G$ is simple, $E$ has Hausdorff dimension zero.
+\end{proposition}
+\begin{proof}
+Start with witnesses for a generating gapless pair. The displacements
+tend pointwise to zero on the countable dense group generated by that
+pair. Construct nested levels of finitely many disjoint closed balls,
+beginning with one small ball. At stage $j$ choose $r_j\downarrow0$
+so small that in each previous interior one can pack at least
+$\max(2,r_j^{-\dim G+1/j})$ points separated by $4r_j$, by volume
+comparison. Perturb all points so every distinct pair generates,
+using the finite intersection of open dense conditions. Move them
+again into the countable group retaining separations $>3r_j$ and
+generation. Choose a later witness moving all centers by $<1/j$.
+Shrink the child balls about them to radii $<r_j/4$ so the bound holds
+throughout and every pair in distinct child balls generates.
+The limit has the required properties. In every relatively open part
+the upper box dimension is $\dim G$ from the descendant packings.
+In any countable cover of $E$, some relative closure contains a
+nonempty relatively open part by Baire. Closure preserves upper box
+dimension, giving full packing dimension by its countable-cover
+characterization \cite{Falconer}. Apply Theorem~\ref{thin}.
+\end{proof}
+
+In a simple group the gapless generating $k$-tuples, if present, have
+full packing dimension by residuality and Hausdorff dimension at least
+$\dim G$ by simultaneous conjugation of one such tuple (its stabilizer
+is the finite center). The sparse projection theorem does not bound the
+dimension of a union over uncountably many subsequences. In particular
+it does not settle the almost-everywhere conjecture.
+
+\section{Haar probabilities and a sharp inverse moment}\label{Haar}
+Write $c_*=\min_{H\in\HH}\codim_G H$ and $D=\dim G$.
+For a $k$-tuple $x$ abbreviate $g_R$ of the uniform law by $g_R(x)$
+and $g$ similarly.
+\begin{theorem}\label{tail}
+For independent Haar coordinates, $k\ge2$, set
+$p_*=(k-1)c_*/2$. For all $R\ge R_0$ and all sufficiently small $u>0$,
+\[
+ c u^{p_*}\le\Pr\{g_R(x)\le u\}
+ \le C\min\{1,(u\log(2+R))^{p_*}\}.
+\]
+Consequently $\mathbb E[g_R^{-p}]$ is finite precisely for $0<p<p_*$
+among positive orders $p$, and in that range it is
+$O_{G,k,p}((\log(2+R))^p)$.
+The same assertions hold for the singular gap $b_R$ for $k\ge3$ with
+$p_*=(k-2)c_*/2$.
+\end{theorem}
+\begin{proof}
+Equip $G^k$ with the sup metric. Its distance $r(x)$ to the
+nongenerating locus satisfies
+$r(x)/\sqrt k\le\Delta(x)\le r(x)$ by coordinatewise approximation.
+We show $\Pr\{r(x)<r\}\asymp_{G,k} r^{(k-1)c_*}$ for small $r$.
+
+For the upper bound use the finite subgroup list in
+Proposition~\ref{finite}. For each listed subgroup $H$ all conjugates
+of $H^k$ are covered by the image of the associated bundle
+$G\times_H H^k$ under simultaneous conjugation. This compact smooth
+manifold has dimension $D+(k-1)\dim H$. Cover it by coordinate balls
+of radius $r$ and use Lipschitz continuity and volume comparison for
+the images and their $r$-neighborhoods.
+
+For the lower bound take a subgroup of maximal proper dimension and
+replace it by its identity component $H$. Its Lie algebra $\mathfrak h$
+is self-normalizing. Indeed if the Lie normalizer strictly contained $\mathfrak h$ as a proper subalgebra, the group normalizer of $H$ would be closed of dimension greater than $\dim H$ and hence all of $G$. In this case $G/H$ would be
+positive-dimensional connected semisimple and the inverse image of a
+maximal torus would contradict maximality. Inside $H$ choose a generating
+pair. For clarity, the torus and generic conjugation argument for pairs
+above applies also to connected compact groups with center, since
+the first torus includes the connected center and the same perturbation
+supplies all semisimple roots. Complete to a tuple $x\in H^k$.
+At $[1,x]$ the bundle map is immersive. Indeed a horizontal tangent
+$Z\in\mathfrak h^\perp$ canceled by variations within $H^k$ would
+satisfy $(1-\Ad(x_i))Z\in\mathfrak h$ for each $i$. The left sides
+lie also in $\mathfrak h^\perp$, so $Z$ centralizes $H$ and is zero.
+The vertical derivative is injective. A small embedded patch therefore
+gives the matching lower volume bound by smooth coordinates.
+
+Now apply \eqref{intro} and integrate the tail. For $b_R$,
+$g_R(\check\mu*\mu)\asymp b_R$ and the pairwise differences
+$x_i^{-1}x_j$ include $y_j=x_1^{-1}x_j$ for $2\le j\le k$ and are
+words of length at most two in these. Telescoping compares the two
+energies in both directions up to constants depending only on $k$.
+The $y_j$ are independent Haar variables.
+\end{proof}
+
+For $\SU(2)$ we have $c_*=2$ by the cross product description of the Lie
+bracket. Thus Haar pairs have a finite negative moment of every order
+strictly below one at every sufficiently large finite cutoff, and the
+first inverse moment already diverges. For every $k$, positive lower
+bounds independent of $R$ on the whole of a patch would prove
+Theorem~\ref{main}'s open assertions. An upper bound on inverse moments
+uniform in $R$ for one positive order would prove an almost-everywhere
+gap by monotone convergence. The logarithm in our estimate leaves that
+question open.
+
+\section{Passing between groups and fields}\label{groups}
+
+\paragraph{Restriction and bounded products.}
+Suppose compact $G$ is covered by products of length at most $M$ from
+closed subgroups $H_i$, $1\le i\le q$. Write $P_i$ for averaging
+over $H_i$. For any unit vector orthogonal to the $G$-invariants,
+\[
+ 1\le 2M\max_i\|(I-P_i)v\|.
+\]
+Indeed telescope in a product, bounding each displacement by twice the
+noninvariant norm, then average over $G$. If
+$\mu\ge a_i\mu_i$ for laws on each subgroup with $a_i>0$, this gives
+\[
+ g_G(\mu)\ge (4M^2)^{-1}\min_i a_i g_{H_i}(\mu_i).
+\]
+Only the largest noninvariant component is used, so the domination
+conditions need not add up. For a probability supported on one
+subgroup $H$, in a class of $G$-types, the exact answer is the infimum
+over all their restricted constituents, including zero energy if a
+trivial type occurs. Each $H$-type occurs in some restriction by
+Peter--Weyl on $G$ and restriction of the uniformly dense coefficient
+algebra to $H$ (extend continuous functions first). Equivalently one
+may induce and take constituents by Frobenius reciprocity. But the
+full regular gap on $G$ for a law on a proper $H$ always vanishes,
+by functions on $G/H$. Extra generators can remove the obstruction.
+For example any gapless finite subset acquires a gap on adjoining a
+fixed gapped tuple with positive weights.
+
+\paragraph{Quotients and central isogenies.}
+For any compact quotient, pulling representations back shows that
+the upstairs gap is at most the projected gap. For finite central
+quotients of connected compact semisimple groups the reverse holds up
+to a universal constant. In any nontrivial type of dimension $d\ge2$,
+the unit projector $vv^*$ under conjugation has energy at most
+$2\E_\mu(v)$ since $1-|z|^2\le2(1-\Re z)$ for $|z|\le1$.
+Discarding its scalar part costs squared norm $1/d\le1/2$.
+Conjugation factors through the quotient, giving
+$g_{\rm downstairs}\le4 g_{\rm upstairs}$. This also transfers
+witnesses to an adjoint group without approximating a central phase.
+For an infinite kernel a counterexample to a reverse inequality uses Haar on one factor and the identity on another.
+
+\paragraph{A uniform arithmetic lower bound at finite frequency.}
+For fixed $n,k$, suppose a generating $k$-tuple in $\SU(n)$ has entries
+in a number field of degree at most $d$, of absolute logarithmic Weil
+height at most $H$. Then
+\[
+ g_R(x)\ge \frac{\exp(-C_{n,k} d(1+H))}{\log(2+R)}
+ \qquad (R\ge R_0).
+\]
+Indeed each of the fixed tests is realized in a fixed tensor power
+of the defining representation by highest weights. One may take
+a rational basis of its invariant subspace using a Young symmetrizer,
+with a fixed rational left inverse for the inclusion. Thus the matrix
+$I-\sum_i(\pi(x_i)+\pi(x_i^{-1}))/(2k)$ has determinant a fixed
+rational polynomial in the entries by the adjugate formula.
+It is nonzero by generation. Its height is $O_{n,k}(1+H)$ by
+the product formula and the triangle inequalities at all places.
+At the given embedding the absolute value is therefore
+$\ge\exp(-C_{n,k}d(1+H))$. Its real eigenvalues lie in $[0,2]$ by
+unitarity in the inherited metric, so this also bounds the least
+eigenvalue up to a fixed factor. Use the proof of \eqref{intro}.
+The algebraic gap theorems \cite{BdS,HdS} give positivity for fixed
+generators at infinite frequency. The estimate above tracks both
+parameters and degenerates at infinity.
+
+
+\section{Spectral independence with one semisimple Lie factor}\label{ind}
+There is a second use for the asymmetric argument. An arbitrarily large
+tensor obstruction between two groups can be carried by a representation
+of bounded dimension. The resulting theorem allows one factor to be
+an \emph{arbitrary compact group}. We use Radon probabilities and
+continuous representations. Write $g_G,g_K$ for the two marginal gaps
+of a coupling $\omega$ on $G\times K$. Give the trivial group gap $+\infty$.
+For the adjoint simple projections $p_i:G\to G_i$ define
+\[
+ \mathcal D(\omega)=
+ \inf_{\substack{i,\ \phi:K\twoheadrightarrow G_i\\
+                  \phi\ {\rm continuous\ homomorphism}}}
+ \int d_i(p_i(x),\phi(y))^2\,d\omega(x,y),
+ \qquad \inf\varnothing=+\infty .
+\]
+
+\begin{theorem}[Only simple quotient graphs cost extra]\label{joint}
+For every compact connected semisimple Lie group $G$ as above, every
+compact group $K$, and every coupling,
+\[
+ \boxed{\displaystyle
+ g_{G\times K}(\omega)\asymp_G
+ \min\{g_G,g_K,\mathcal D(\omega)\}.}
+\]
+The constants are independent of $K$. In particular the joint top gap
+is positive exactly when both marginal top gaps are positive and the
+support generates a dense subgroup of $G\times K$.
+\end{theorem}
+
+\begin{corollary}\label{independent}
+The groups $G,K$ are spectrally independent in the sense of
+Salehi Golsefidy, Mallahi-Karai and Mohammadi \cite{GMM} exactly when
+they have no nontrivial common compact quotient. In this case the joint
+singular gap is comparable, with constants depending only on $G$, to
+the smaller marginal singular gap.
+\end{corollary}
+\begin{proof}
+Any nontrivial compact quotient of $G$ is a positive-dimensional
+connected semisimple Lie group and has a further adjoint simple
+quotient, by the Lie ideal decomposition. Thus without a common
+quotient the infimum is empty. Apply Theorem~\ref{joint} to
+$\check\omega*\omega$, whose marginals are the corresponding
+difference laws. Conversely Haar on the fiber product over a common
+quotient has Haar marginals but is supported on a proper subgroup,
+as in \cite{GMM}.
+\end{proof}
+
+Theorem A of \cite{GMM} establishes spectral independence for
+non-locally-isomorphic compact open subgroups in almost simple real or
+$p$-adic groups. Their Appendix C shows the algebraic criterion fails
+for general compact groups. The present argument covers the connected
+compact semisimple real side paired with any compact group, as well as
+couplings between isomorphic Lie groups where graph obstructions really
+occur. It does not treat pairs of arbitrary profinite groups.
+
+\subsection{Reducing both dimensions}
+Use the complexified adjoint representations $D_i$ of $G$ on the
+simple ideals, irreducible of dimension $d_i=\dim G_i$. Let $V$ and
+$W$ be irreducibles of $G$ and $K$, respectively. Identify
+$V\otimes\overline W$ with matrices $A:W\to V$ and use
+Hilbert--Schmidt norms. Left and right translations act by
+$A\mapsto V(x)AW(y)^*$, writing the same symbols for the representations.
+Let $E=\E_\omega(A)$, $\|A\|_2=1$, and $a=\min(g_G,g_K)>0$.
+The square-root inequality in Lemma~\ref{step} and the marginal gaps
+give
+\begin{equation}\label{flat}
+ \left\|\sqrt{AA^*}-\frac{I_V}{\sqrt{\dim V}}\right\|_2^2
+ \le 4E/g_G ,
+\end{equation}
+and likewise on $W$ with $g_K$. Indeed the squared distance to scalar
+matrices is at most $2E/g_G$, and normalizing the positive scalar
+projection costs at most another factor of two. In particular
+$1-\dim W/\dim V\le4E/g_G$ by rank, and conversely with the roles
+reversed.
+
+\begin{lemma}\label{reduce}
+Suppose $V,W$ are nontrivial and $E/a$ is sufficiently small depending
+only on $G$. For some $i$ there are a $d_i$-dimensional irreducible
+$U$ of $K$ and a unit matrix $B$ in $D_i\otimes\overline U$
+with $\E_\omega(B)\le C_GE$.
+\end{lemma}
+\begin{proof}
+Put $d=\dim V$ and clip the singular values of $A$ at $1/\sqrt d$,
+calling the output $A_0$. This is equivariant and nonexpanding in
+Hilbert--Schmidt distance. It is the metric projection onto the closed
+convex operator norm ball, as seen in singular bases by discarding
+off-diagonal entries and clipping the diagonal. Thus
+$\E_\omega(A_0)\le E$ and $P=d A_0 A_0^*$ satisfies
+\[
+ 0\le P\le I,\qquad
+ d^{-1}\tr(I-P)\le 2\left\|\sqrt{AA^*}-I/\sqrt d\right\|_2
+ \le4\sqrt{E/a}.
+\]
+Choose any simple ideal acting nontrivially on $V$, and an orthonormal
+basis $X_1,\ldots,X_{d_i}$ of that ideal. Normalize
+$T_j=\mathrm i\,dV(X_j)/\sqrt{C_i(V)}$ by the positive partial Casimir.
+Then $\sum T_j^2=I$ and the $T_j$ transform as the orthogonal adjoint
+basis. Form the vector
+\[
+ F(A_0)=\sqrt d\sum_j X_j\otimes A_0^*T_j A_0
+ \quad\text{in }D_i\otimes\mathrm{End}(W).
+\]
+It is equivariant for the adjoint action on the first factor and
+conjugation on the second, by substitution of
+$\Ad(x^{-1})X_j$ in the $j$-th component.
+It has squared norm
+\[
+ d^{-1}\sum_j\tr(T_j P T_j P)
+ \ \ge\ 1-2d^{-1}\tr(I-P)
+\]
+by replacing both copies of $P$ successively by $I$ and using
+$T_j P T_j\le T_j^2$. On the clipped ball its Lipschitz constant
+is at most $2\sqrt{d_i}$ by expanding the two factors and using
+$\|T_j\|_{\rm op}\le1$. Therefore the energy of the normalized output
+is $O_G(E)$.
+
+Split $\mathrm{End}(W)$ orthogonally into irreducible copies and take
+one, denoted $\overline U$, whose normalized component has energy
+$\le C_GE$. Apply \eqref{flat} again. If $e=\dim U$ then
+$1-\min(e,d_i)/\max(e,d_i)\le 4C_GE/a$. For $E/a$ sufficiently
+small this forces $e=d_i$, by integrality and $d_i\le\dim G$.
+\end{proof}
+
+\subsection{Recognizing the compact image}
+\begin{lemma}\label{recognize}
+For the output in Lemma~\ref{reduce}, once $E/a$ is sufficiently
+small depending only on $G$, $U(K)$ is unitarily conjugate to
+$D_i(G)$.
+\end{lemma}
+\begin{proof}
+Argue along a putative contrary sequence with $E/a\to0$ and $i$
+fixed. By \eqref{flat}, all singular values of $B$ tend to
+$1/\sqrt{d_i}$. Its unitary polar factor $Q$ thus satisfies
+\[
+ \int\|D_i(x)-Q U(y)Q^*\|_2^2\,d\omega(x,y)\ll_G E .
+\]
+Indeed polar projection $B\mapsto B(B^*B)^{-1/2}$ is uniformly
+Lipschitz on this compact well-conditioned region by smoothness,
+and commutes with left and right unitaries.
+
+Write $S=D_i(G)$, $T=Q U(K)Q^*$. On $S$ let $f(s)$ be its
+Hilbert--Schmidt distance to $T$. Then
+$|f(D_i(x)s)-f(s)|\le\|D_i(x)-QU(y)Q^*\|_2$
+since left multiplication by $QU(y)Q^*$ preserves distance to $T$.
+Consequently the Haar variance of $f$ on $S$ is $O_G(E/a)$ by
+pullback to $G$. The same holds on $T$ for distance to $S$, by
+pullback to $K$. Both distance functions tend to zero uniformly. They are $1$-Lipschitz and vanish at the identity, and every fixed
+radius ball centered in any compact subgroup of $\mathrm U(d_i)$
+has Haar probability bounded below uniformly, by ambient packing
+and translation. Thus $T$ tends to $S$ in Hausdorff distance.
+
+For completeness the subgroup proximity step is as follows. On
+$\mathrm U(d_i)/S$ use an invariant Riemannian metric and basepoint
+$o$. The $T$-orbit of $o$ shrinks to $o$. The average squared distance
+to this orbit, using Haar on $T$, has all minimizers tending to $o$
+by uniform convergence to distance squared from $o$. In a fixed small
+coordinate ball it has positive definite Hessian for all sufficiently
+late indices, by smoothness near the diagonal and positive Hessian at
+$(o,o)$ in the first variable. Hence the global minimum is unique and
+$T$-fixed. Lift it via a local section to an element tending to $1$.
+Conjugation by the inverse places $T$ in $S$ while preserving the
+Hausdorff limit. Lemma~\ref{isolation} inside $S$ now forces equality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+Upper bounds by the marginals follow by pullback. For any quotient
+in $\mathcal D$, the normalized identity matrix between the two
+adjoint copies has energy at most $C_G$ times the graph integral,
+by smoothness. It belongs to a nontrivial product type.
+
+For the lower bound it suffices to test a unit vector in an
+irreducible product, both factors nontrivial, with $E/a$ sufficiently
+small. The case $a=0$ is automatic. Lemmas~\ref{reduce}
+and \ref{recognize} produce a continuous epimorphism
+$\phi:K\to G_i$ identifying $U$ with the adjoint representation
+pulled back by $\phi$. Thus for
+$\nu=(p_i,\phi)_*\omega$ on $G_i\times G_i$, a fixed nontrivial
+type has a vector of energy $\ll_G E$. Lemma~\ref{tube} gives
+a proper subgroup $H$ with $\int d(z,H)^2\,d\nu(z)\ll_G E$.
+If either projection of $H$ were proper, the upper finite test bound
+on that quotient would imply $a\ll_G E$, excluded by the threshold.
+Hence $H$ projects onto both factors. The subgroups obtained by
+intersecting with the individual factors are normal in those factors,
+so trivial by simplicity and absence of center (the full factor would
+force the whole product). Therefore $H$ is the graph of a continuous
+automorphism $\psi$ of $G_i$, by compactness. It is an isometry since
+automorphisms preserve the Killing form. Distance squared to this graph
+controls $d_i(p_i(x),\psi^{-1}\phi(y))^2$ up to a factor of two by
+the triangle inequality. This proves the comparison.
+
+Finally assume $a>0$ and $\mathcal D=0$. Fix $i$ along a sequence
+of epimorphisms with costs tending to zero. Their adjoint representations
+of $K$ are eventually all equivalent. Otherwise the normalized
+identity between two inequivalent late copies has arbitrarily small
+marginal energy by the triangle inequality, contradicting $g_K>0$
+since there is no intertwiner. After fixing one copy and taking a
+convergent subsequence of the unitary conjugators, the maps converge
+uniformly in the adjoint image, which realizes $G_i$ faithfully.
+The limit graph relation holds on the support by continuity, contradicting
+dense generation. Conversely failure of generation gives zero gap by
+functions on the homogeneous space.
+\end{proof}
+
+In particular for a product of compact connected semisimple Lie groups,
+the gap is comparable to the minimum of the gaps on all simple adjoint
+marginals and the squared distances to pairwise quotient graphs. Indeed
+iterate Theorem~\ref{joint}, using that commuting normal images generating
+a centerless simple group must consist of one full image and trivial
+others. For a central cover use the projector comparison in
+Section~\ref{groups}. Thus Theorem~\ref{main} for all adjoint simple
+groups is equivalent to its version for all connected compact
+semisimple groups. The pullback of any proper subgroup of a marginal
+or of a pair is proper, and with quotient metrics the distance to the
+inverse image equals distance downstairs.
+
+
+\section{Many compact factors reduce to pairs and characters}\label{many}
+For compact groups $K_1,\ldots,K_n$ and a joint law, let $u$ be the
+smallest marginal top gap on all sets of one or two coordinates.
+Let $w$ be the top gap after projecting to the product of the compact
+abelianizations (quotient by the closure of the commutator subgroup).
+Use $+\infty$ for the trivial group.
+
+\begin{theorem}[A linear loss in the number of factors]\label{pairwise}
+For $n\ge1$ and an absolute $c>0$, the joint gap satisfies
+\[
+ (c/n)\min\{w,u\}\le g_{\prod K_i}\le\min\{w,u\}.
+\]
+For the singular gaps the same holds up to absolute constants.
+In particular for perfect groups only pairwise tests are required.
+\end{theorem}
+\begin{proof}
+Use a unit vector of energy $E$ in a nontrivial irreducible tensor.
+If all factors are characters the lower bound follows from $w$.
+Otherwise let $r$ be the number of factors of dimension at least
+two. For any subset of these write the tensor as a matrix across the
+corresponding cut, including all characters on the complementary side.
+If the chosen side has dimension $d$ and the other $e$, then the first
+marginal square root has norm one, energy at most $2E$, and scalar
+mass at most $e/d$. It transforms by conjugation on the chosen side,
+eliminating the characters entirely. Thus when $d>e$ one can pass
+to a nontrivial irreducible on the chosen side with energy at most
+$2E/(1-e/d)$. If $r\le2$, take all $r$ and get $u\le4E$.
+The same argument with $r-1$ largest factors reduces every bounded
+$r>2$, since $e/d\le 2^{-(r-2)}$. Any surviving character-only
+tensor at this stage is controlled by the abelian test.
+
+For large $r$ take the
+$k=\lceil r/2+\log_2 r\rceil$ largest dimensions. Pairing each omitted
+nonlinear factor with a chosen one gives $e/d\le 2^{r-2k}\le r^{-2}$.
+The next tensor has at most $k$ nonlinear factors. Repeat on the new
+tensor. If $r_i$ are the successive large counts, then
+\[
+ r_{i+1}\le \tfrac12 r_i(1+C\log(r_i)/r_i)\le 3r_i/4.
+\]
+The sums of $\log(r_i)/r_i$ and $r_i^{-2}$ are bounded absolutely by
+backwards geometric growth. Therefore $s$ such steps cost at most
+$C2^s$ with $2^s\le C'r$, using the last large count. The bounded
+finish proves the claim. The upper bounds use pullback.
+Apply the top-gap result to the difference law for the last assertion.
+\end{proof}
+
+For example, Haar on $\{(x,y,z)\in(\mathbb Z/2)^3:x+y+z=0\}$
+has independent uniform pairs and a joint obstruction detected by
+$w$. Conversely a diagonal coupling in a nontrivial compact perfect group
+requires a pair test. The factor $n$ is a cost of the descent. Its
+necessity is open here.
+
+\section{Exactly when can two marginal gaps coexist with joint failure?}\label{central}
+For a compact group $L$ let $X(L)$ be its group of continuous circle
+characters. Bounded exponent means that there is one integer $m\ge1$
+with $\chi^m=1$ for every such character. The next criterion includes
+all pairs with one compact abelian factor or one connected compact Lie
+factor. It extends the example $\mathbb Z_p,\R/\mathbb Z$ of
+\cite[Appendix C]{GMM}.
+
+\begin{theorem}\label{classification}
+Let $L,K$ be compact groups. Suppose $S=L/Z(L)$ is a connected
+semisimple Lie group, possibly trivial. Then $L$ and $K$ are spectrally
+independent if and only if
+\begin{enumerate}
+\item they have no common nontrivial compact quotient, and
+\item at least one of $X(L),X(K)$ has bounded exponent.
+\end{enumerate}
+When these hold, every joint singular gap is at least a fixed positive
+multiple of the smaller marginal singular gap. When either fails,
+there is a symmetric coupling of Haar probabilities with zero top gap.
+If only the second fails, its support still generates densely.
+\end{theorem}
+
+\begin{proof}
+First, without either condition, write $w$ for the gap on the joint
+abelianization as in Section~\ref{many}. For the top gaps,
+\[
+ g_{L\times K}\asymp_S
+ \min\{g_L,g_K,w,\mathcal D_{S,K}\},
+\]
+where the last term uses the projected law, and is infinite if $S=1$.
+Indeed for an irreducible product of dimension $d>1$ replace a unit
+vector $v$ by $vv^*$ with conjugation action. Energy increases by at
+most a factor two since $1-|z|^2\le 2(1-\Re z)$ for a unitary
+coefficient $z$. This action factors through $S\times K$ by Schur's
+lemma. The squared norm outside invariants is $1-1/d\ge1/2$.
+Thus $g_{S\times K}\le 4\E_\omega(v)$. Use Theorem~\ref{joint}
+and $g_S\ge g_L$, or simply $g_K$ if $S=1$. The remaining types
+are exactly characters. The upper bounds are pullbacks.
+
+Under the first condition the graph test is empty. Suppose, exchanging
+the character groups if necessary, that $X(K)$ has least exponent $m$.
+Every prime dividing $m$ occurs as the order of a character of $K$,
+by minimality and taking powers. Hence $\chi^m$ is nontrivial for
+every nontrivial $\chi\in X(L)$, or there would be a common cyclic
+quotient of prime order. For any $\psi\in X(K)$,
+\[
+ m^2 \E_\omega(\chi\overline\psi)\ \ge\
+ \E_\omega((\chi\overline\psi)^m)=\E_{\omega_L}(\chi^m)\ge g_L,
+\]
+where energy denotes that of the unit scalar. If $\chi=1$ and
+$\psi\ne1$ use $g_K$ directly. This bounds $w$ as needed.
+Passing to the difference law gives the singular version.
+
+The fiber product Haar coupling handles a common quotient. The rest
+of the necessity proof works for \emph{any} two compact groups.
+For each group with unbounded character exponent we construct
+nontrivial characters $\chi_n$ and a sample of their joint Haar
+values using independent $U_n$ uniform on $[0,1)$. Their respective
+phases in turns will differ from $U_n$ by at most $2^{-n}$.
+
+If there is an infinite order character $\chi$, its image is the
+circle. Put $q_n=2^n$, $Q_0=1$, $Q_n=q_n Q_{n-1}$ and
+$x=\sum_{n\ge1}\lfloor q_n U_n\rfloor/Q_n$. This is uniform on
+$[0,1)$ by the partition into intervals of length $1/Q_n$ at level
+$n$. Sample $\chi_n=\chi^{Q_{n-1}}$ by the phase $\{Q_{n-1}x\}$.
+The asserted bound follows from the first remaining digit.
+
+Otherwise all characters are torsion. Given the previous finite list,
+their common kernel has finite index $M$. Choose $\chi_n$ of order
+at least $M2^n$. Its restriction to that kernel has order $q_n\ge2^n$,
+since passing to the quotient of the two images loses at most $M$.
+Conditional on the previous values the Haar phase is uniform on
+a coset of $q_n$ equally spaced points. Take the point of index
+$\lfloor q_n U_n\rfloor$ in increasing order starting at index zero.
+This gives the required bound and the correct joint laws by induction.
+
+Use the same uniforms for both groups. The resulting coupling of
+the countable character images lifts to the original groups by Haar
+averaging on each fiber. More explicitly average a continuous test
+function on $L\times K$ over the product of the two kernels. The
+result descends continuously to the image product, where integration
+against the coupling gives a positive normalized functional. Its
+Radon measure has Haar marginals by invariance. For the resulting
+characters $\chi_n,\psi_n$ we have
+$|\chi_n(x)\overline{\psi_n(y)}-1|\le 4\pi 2^{-n}$ almost surely.
+Inversion symmetrization preserves this bound, giving zero joint gap.
+A proper closed subgroup projecting onto both groups would produce
+a common nontrivial compact quotient by dividing out its intersections
+with the factors (the resulting graph is closed and hence continuous).
+This proves the last assertion.
+\end{proof}
+
+For example, every torus and every compact group with finite
+abelianization are spectrally independent. A torus of positive
+dimension and a group with infinite torsion character group of
+unbounded exponent are never spectrally independent, even when
+all finite collections of the latter characters see only finite
+quotients.
+\section{Audit of the nine-direction application}\label{audit}
+The following checks reconstruct the argument in \cite[\S7]{SF}.
+For a uniformly signed tuple let $D_k$ minimize maximum displacement
+over nontrivial types and unit vectors, using an infimum over the types.
+Then $D_k^2/(2k)\le g\le D_k^2/2$. Fixed positive weights give the
+same comparison with constants depending on their minimum. Upper
+semicontinuity of $g$ implies that a common lower bound $ct^2$ along
+all small rational $t$ extends to small real $t$ for continuous letters.
+Equivalently take the limit for every fixed vector before the infimum.
+No implication uses merely pointwise positivity.
+
+For each $i<j$ use
+$X=E_{ij}-E_{ji},\,\sqrt{-3}(E_{ij}+E_{ji}),\,
+\sqrt{-3}(E_{ii}-E_{jj})$ and their Cayley steps
+$(I-tX/2)^{-1}(I+tX/2)$. The original probabilities per pair are
+$3/14,1/14,1/21$, with equal sign splitting. The three coordinate
+$\SU(2)$ subgroups cover $\SU(3)$ by products of length at most five:
+three special unitary row eliminations give an upper triangular unitary,
+which is diagonal, and two pair diagonals implement the result. Thus a
+unit witness of energy $o(t^2)$ has noninvariant norm at least $1/10$
+on some pair. Each pair letter commutes with that pair's averaging
+projection. Discard the invariant part and normalize, increasing the energy of those three letters by at most a fixed factor. Projecting orthogonally to irreducible
+copies and averaging the sum of the three costs selects a single
+nontrivial copy retaining $o(t^2)$ energy. Identify the pair using
+the ordered coordinates. The pair can change with the spacing.
+
+Both alphabets span their Lie algebras at first order. In either group,
+$\Delta\asymp t$ by Proposition~\ref{finite}. On each fixed nontrivial
+type the sum of derivative squares is positive definite because a
+common derivative kernel would be invariant pointwise under the
+connected group. Taylor expansion is uniform on this finite list.
+The identity subgroup gives the upper bound. Hence failure implies
+residual gaplessness in both groups, including the common-vector
+statement of Proposition~\ref{net}. Directly each step equals
+$\exp(u_r X)$ with $u_r=2\arctan(rt/2)/r=t+O(t^3)$ for
+$r=1,\sqrt3$. Rounding bounded arcs gives mesh $O(t)$ for
+$O(1/t)$ letters, which move the selected vector by $o(1)$.
+Continuity in the group parameter holds separately at each index.
+No equicontinuity in the representation is needed.
+
+This audit finds no gap in that argument. The converse from failure
+somewhere in the full tuple space to failure on these exact Cayley
+letters remains unknown. Even residual gaplessness would coexist with
+gapped tuples in every open set. In $\SU(n)$ the algebraic points are
+dense by the Cayley chart in the unitary group followed by determinant
+normalization using an algebraic root, generation is open dense, and
+the algebraic theorem applies. Fixing such endpoints and taking
+near-identity $N$-th roots by bounded logarithms gives all-frequency
+gaps at least $c/N^2$ by telescoping and at most $C/N^2$ on a fixed
+type. Thus general category alone does not select the behavior of a
+specified family.
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BdS} Y. Benoist and N. de Saxc\'e,
+\emph{A spectral gap theorem in simple Lie groups},
+\href{https://arxiv.org/abs/1405.1808}{arXiv:1405.1808}.
+\bibitem{Borel} N. de Saxc\'e,
+\emph{Borelian subgroups of simple Lie groups},
+\href{https://arxiv.org/abs/1408.1579}{arXiv:1408.1579}.
+\bibitem{Falconer} K. Falconer,
+\emph{Fractal Geometry}, 3rd ed., Wiley, 2014.
+\bibitem{SF} J. Gray, \emph{Spectral Faithfulness under Arithmetic Refinement},
+research manuscript, December 2026, particularly \S\S7, 12, 15--16 and 41--42.
+\bibitem{HdS} W. He and N. de Saxc\'e,
+\emph{Sum-product for real Lie groups},
+\href{https://arxiv.org/abs/1806.06375}{arXiv:1806.06375}.
+\bibitem{Knapp} A. W. Knapp, \emph{Lie Groups Beyond an Introduction},
+2nd ed., Birkh\"auser, 2002.
+\bibitem{PS} O. Pikhurko and K. Sakamoto,
+\emph{A zero-one law for the spectral gap property of pairs in $\SU(2)$},
+\href{https://arxiv.org/abs/2603.17869}{arXiv:2603.17869}.
+\bibitem{GMM} A. Salehi Golsefidy, K. Mallahi-Karai and A. Mohammadi,
+\emph{Spectral Independence},
+\href{https://arxiv.org/abs/2404.10873}{arXiv:2404.10873}.
+\bibitem{Varju} P. P. Varj\'u, \emph{Random walks in compact groups},
+Doc. Math. 18 (2013), 1137--1175,
+\href{https://arxiv.org/abs/1209.1745}{arXiv:1209.1745}.
+\end{thebibliography}
+\end{document}

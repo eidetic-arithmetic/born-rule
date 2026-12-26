@@ -1188,8 +1188,288 @@ near-identity $N$-th roots by bounded logarithms gives all-frequency
 gaps at least $c/N^2$ by telescoping and at most $C/N^2$ on a fixed
 type. Thus general category alone does not select the behavior of a
 specified family.
+
+\section{One slow vector forces almost full spectral dimension}\label{flood}
+Let $G$ be compact connected with simple Lie algebra, of dimension $D$.
+For a law $\mu$ put $\rho=(\delta_1+(\mu+\check\mu)/2)/2$, and
+write $T$ for the lazy average. Define
+\[
+ N(R,b)=\sum_{0<\|\lambda\|\le R}d_\lambda\,
+     \operatorname{rank}{\bf1}_{[0,b]}(I-\wh\rho(\lambda)).
+\]
+This counts in Haar space, including the multiplicity from the other
+side. The number without the energy restriction has order $R^D$
+by the Weyl dimension formula and counting lattice points in the
+dominant cone. This section works directly on the full group. In
+particular the result for the original nine directions does not
+pass through a hypothesis about a single coordinate subgroup.
+
+\begin{theorem}\label{full}
+For every $0<\xi<1$ there are $a,c>0$, $C,h_0>1$, depending only
+on $G,\xi$, with the following property. Suppose a nontrivial type
+of norm $h\ge h_0$ has lazy bottom at most $b$, where
+$0<b\le c\Delta(\mu)^2$. Then for some $h^a\le R\le h$,
+\[
+                         N(R,Cb)\ge R^{D-\xi}.
+\]
+For a fixed signed family $\exp(tX_i+o(t))$ with spanning
+infinitesimal directions and weights bounded below, one may instead
+assume $b\le c$ and $h\ge t^{-C}$ for sufficiently small $t$,
+with constants also depending on the family.
+\end{theorem}
+
+In particular, on \emph{any} family with $\Delta>0$ a uniform bound
+$g(\mu)\gg\Delta^2$ is equivalent to the existence of some
+$\xi,b_0>0$ with $N(R,b_0\Delta^2)\ll R^{D-\xi}$ uniformly for
+$R\ge2$. Necessity follows by taking $b_0$ small. For sufficiency
+a failure sequence escapes all bounded types by Section 2. Apply
+Theorem~\ref{full} with a smaller exponent and $b=o(\Delta^2)$.
+The same argument for a spanning family shows that divergence of the
+rescaled minimum along all escaping types is equivalent to such a
+power saving at \emph{every} fixed threshold $K t^2$, with a common
+saving exponent for all $K$ (the implied constant may depend on $K$),
+provided the small and intermediate frequencies through every fixed
+power of $1/t$ have the divergence property. This proviso follows
+from the commutator construction in \cite[\S2]{SF}. For varying
+letters use $t^{-1}\log g_i(t)$ as the directions at each $t$.
+For clarity, for a residual of size $O(t^v)$, $v\ge1$, take
+$r=\lfloor v\rfloor+2$. Brackets of length $r$ in these directions
+contain a uniformly conditioned basis by perfectness and convergence.
+For coefficient $z=O(t^v)$ form its nested group commutator with
+each letter raised to the integer nearest $|z|^{1/r}/t$, reversing
+one sign if needed. The rounding error in the leading coefficient
+is $O(t^{v+1-v/r})$ and the Taylor error is $O(t^{v+v/r})$ since
+the first nonzero homogeneous term is the indicated bracket.
+Multiplying the basis corrections adds $O(t^{2v})$. Thus the new
+exponent is at least $v+1/r$ and cost is $O(t^{-2/3})$ per step.
+Through any fixed target exponent there are boundedly many steps.
+If $th$ is bounded below, a group element of size $O(1/h)$
+moving a given unit vector a fixed distance exists by the Casimir
+and the chord bound as in \cite[\S2]{SF}. Approximating it to
+$o(1/h)$ starting at $v=1$ forces energy $\gg t^{4/3}$ by
+telescoping. For $th$ small the same chord bound and spanning give
+$\gg t^2 h^2$.
+The forward direction gives a uniform bounded count for each $K$
+as $t\downarrow0$. The converse uses $C$ for the common exponent
+before selecting $K$.
+
+\subsection{Transverse tuples at a moving scale}
+Write $q(Y,m)=-\log\rho^{*2m}(B(1,e^{-Y}))$. We use the following
+form of the stabilizer comparison of Peng \cite{Peng}, giving details
+for varying laws. Throughout, a ball of radius $r$ about any group
+element has $2m$-step probability at most a constant times that of
+$B(1,4r)$. Indeed take the normalized Haar $L^2$ indicator of
+$B(1,2r)$. Its autocorrelation is bounded below on $B(1,r)$ by
+volume doubling. Pair its $m$-step average with the corresponding
+right translate, use Cauchy--Schwarz and use the support of the
+autocorrelation. The identity comparison up to this constant and
+radius enlargement also holds when the left time is increased to
+$2m'$ for $m'\ge m$, by contraction.
+
+\begin{lemma}\label{tuples}
+For any proper closed subgroup $H$, $m'\ge m\ge1$, and small $r$
+with $4r\le e^{-Y}$, we have
+\[
+ \rho^{*2m'}(H^{(r)})\le C\exp(-c\min\{m\Delta^2,q(Y,m)\})
+\]
+provided $r\le c e^{-Y}$. Here the superscript denotes a metric
+neighborhood. In the spanning case one can replace $m\Delta^2$
+by $m$ and $q(Y,m)$ by $(q(Y,m)-C_3\log(1/t))_+$, provided
+$r\le c t^{C}e^{-Y}$. The constants are uniform
+in the subgroup.
+\end{lemma}
+
+\begin{proof}
+Enlarge $H$ to a conjugate from the fixed finite list in Section 2.
+On $G/H$ take $b_*$ the normalized indicator of the ball of radius
+$2r$ at the basepoint. By the same overlap argument the left side
+is at most $C A^2$, $A=\|T^m b_*\|_2$ (pair at time $2m'$ and
+use contraction). The normalized $f=T^m b_*/A$ has energy
+$\le\log(1/A)/m$ by log convexity. We may suppose this is less
+than $c_0\Delta^2$ in the general case and $c_0$ in the spanning
+case, with $c_0$ as small as needed. Otherwise the result follows
+directly.
+
+We claim that for $D$ independent points of density $f^2$ the
+differential of the diagonal orbit map at identity has least
+singular value at least $\sigma$ with probability at least $c_1$,
+where $\sigma=c_2$ in the first case and $\sigma=c_2t^{C_2}$
+in the second. All constants are positive and independent of $f$.
+For $x=gH$ the squared norm of the differential on $V\in\g$
+is $\|\operatorname{proj}_{(\Ad(g)\mathfrak h)^\perp}V\|^2$
+in the normal homogeneous metric. For every $x$ and unit $V$
+there is a translate making this norm bounded below by a fixed
+constant: the intersection of all conjugate algebras is a proper
+ideal, hence zero, and compactness gives uniformity. A sufficiently
+fine fixed net of group elements works for all $x,V$. By
+Corollary~\ref{cheap} we can take such a net of bounded cardinality
+moving $f$ by at most $C\sqrt{c_0}$, approximating a fixed finer
+net and choosing $\zeta$ small there. The corollary applies also
+with a constant component. The energy of the original law is twice
+the lazy energy.
+
+For the spanning case the translations can be all words of bounded
+length in the letters. Indeed put
+$A_i(t)=(\Ad(g_{i,t}^{-1})-I)/t\to-\operatorname{ad}(X_i)$.
+The images of any unit $V$ under all products of length at most
+$D$ of the limiting operators, including the empty product, span
+$\g$: stabilization makes the span an ideal. Thus uniformly in $V$
+and $x$, one product has projection to $(\Ad(g)\mathfrak h)^\perp$
+bounded below, also for the perturbed operators by compactness.
+Expand that product. Some word $u$ of length at most $D$ has
+$\operatorname{Ad}(u^{-1})V$ projecting with norm at least $c t^D$.
+This says the differential at $ux$ has such a bound on $V$.
+Each word moves $f$ by $O(\sqrt{c_0})$ by the weight hypothesis.
+
+In either case the union of the inverse translates of the good set
+for fixed $V$ covers the quotient. The $L^1$ change in $f^2$ under
+each translate is at most twice the $L^2$ change in $f$. Thus a
+sample succeeds with fixed positive probability, by taking $c_0$
+small. For successive independent samples choose a unit $V$
+orthogonal to all previous selected rows of the differential.
+On success take the unit linear combination of the new block of
+rows attaining that norm on $V$. It has distance at least the
+stated lower bound from the previous span. After $D$ successes,
+the determinant lower bound and bounded operator norms give
+the asserted least singular value. One may make the choices by
+Gram--Schmidt in a fixed basis.
+
+Restrict $f^{\otimes D}$ to the good tuples. The cutoff is invariant
+under the diagonal action by invariance of the metric and orthogonality
+of $\Ad$. The restricted vector has norm squared at least $c_1$
+and energy at most $D^2\log(1/A)/m$ by telescoping. Its pairing
+with its $2m$-step diagonal average is at least $c A^{C}$ by Jensen
+and smallness of $c_0$. It is also a positive mixture of restricted
+products of normalized bumps, with mixing mass $A^{-D}$.
+A nonzero pairing of two such products requires a rotation taking
+a fixed good tuple in the first support to within $C r$ of a fixed
+tuple in the second. The set of such rotations lies in at most
+$C\sigma^{-D}$ balls of radius $Cr/\sigma$. Indeed the orbit map
+has the same least singular value everywhere by left translation,
+and uniformly bounded second derivatives in local coordinates.
+Taylor expansion gives a lower Lipschitz bound $\sigma/2$ at
+distances below $c\sigma$. Cover $G$ by that many patches of this
+diameter. The group ball comparison bounds the pairing by
+$C A^{-2D}\sigma^{-D} e^{-q(Y,m)}$.
+Combining the bounds proves the assertion with the stated logarithmic
+subtraction in the spanning case.
+\end{proof}
+
+\subsection{From small counts to flattening}
+\begin{proof}[Proof of Theorem~\ref{full}]
+Write $X=\log h$. All constants in this proof can depend on $\xi$.
+Choose $0<\gamma<\xi/(10D)$ and $0<\zeta<\xi/10$.
+We will use $m=\lceil u X/b\rceil$ with $u>0$ a fixed small
+constant determined below. Suppose for a contradiction that the
+claimed count fails throughout the indicated band with a large
+enough energy multiplier $C$. We claim
+\[
+                 q(Y,m)\ge\zeta Y\qquad (aX\le Y\le X/2).
+\]
+
+Indeed choose a smooth radial nonnegative unit $L^2$ bump in a
+coordinate ball of radius $3e^{-Y}$ on $G$, bounded below by
+$c e^{DY/2}$ on the concentric ball of radius $2e^{-Y}$.
+Its $L^1$ norm is $O(e^{-DY/2})$ and its derivatives of order $l$
+have $L^2$ norm $O_l(e^{lY})$ by scaling. Its pairing with its
+$2m$-step average is at least $c e^{-q(Y,m)}$. The squared mass
+above $R=\exp((1+\gamma)Y)$ is $\ll_l e^{-2l\gamma Y}$ by applying
+powers of the Casimir with even $l$. The spectral projection below
+$Cb$ through $R$, including the constants, has constant diagonal
+$1+N(R,Cb)$ by the commuting right action. Thus the pairing is
+at most
+\[
+ C_l e^{-2l\gamma Y}
+ + C' e^{-DY}(1+R^{D-\xi}) + e^{-2mCb}.
+\]
+Use $l$ large and $u C\ge1$ to get the conclusion, since
+$h^a\le R\le h$. We take $b$ small enough that $Cb\le 1/2$.
+
+Take $\delta=c_4/h$ with $c_4$ sufficiently small for the
+normalized group ball average $P_\delta$ to act within $1/2$ of
+identity in operator norm at the input type. This follows by the
+Casimir derivative bound. For each convolution power
+$\nu=\rho^{*m'}$, $m'\ge m$, and $r\in[\delta,\delta^{4a}]$, apply
+Lemma~\ref{tuples} with $Y=\tfrac13\log(1/r)$. For $a<1/10$ and
+large $X$ this lies in the indicated range. In the spanning case
+take the exponent in $h\ge t^{-C}$ large enough that the spatial
+condition and $C_3\log(1/t)\le\zeta Y/2$ hold. By taking the bound
+on $b/\Delta^2$ (or on $b$ for spanning steps) small enough relative
+to $u$, we get, for a fixed $\kappa>0$ independent of $a,u$,
+\[
+            (\nu*\nu)(H^{(r)})\le r^{\kappa}
+\]
+for every proper closed connected subgroup.
+
+Apply Benoist--de Saxc\'e \cite[Lemma 2.5]{BdS} to the symmetric
+probability $\nu$ with $\alpha=1/3$ and the above $\kappa$.
+The lemma supplies $\epsilon>0$ depending only on those exponents
+and $G$. We choose $a>0$ small enough that $4a\kappa<\epsilon$,
+so on $r>\delta^{4a}$ the required bound
+$\delta^{-\epsilon} r^\kappa$ is automatic. Whenever
+$\|\nu*P_\delta\|_2^2\ge \delta^{-1/3}$, the lemma gives
+\[
+ \|\nu^{*2}*P_\delta\|_2
+ \le C_G\|\nu^{*2}*P_\delta*P_\delta\|_2
+ \le C_G\delta^\epsilon\|\nu*P_\delta\|_2.
+\]
+Here $P_\delta$ is central. For the first inequality square both
+sides and integrate the respective autocorrelations against
+$\nu^{*4}$. The two-ball kernel is bounded by $C\delta^{-D}$ and
+supported at radius $2\delta$. The four-ball kernel is
+$\ge c\delta^{-D}$ throughout that ball by taking four short
+successive increments along a minimizing geodesic and allowing
+the first three to vary in balls of radius $\delta/20$.
+Thus from the trivial squared bound $O(\delta^{-D})$ a bounded
+number $k$ of doublings gives a squared norm below $\delta^{-1/3}$,
+and further doublings cannot increase it. Choose $k$ once using
+only $D,\epsilon$.
+
+But the initial slow eigenvector and Plancherel give at time $2^k m$
+a squared norm at least
+\[
+ \tfrac14 d_\lambda(1-b)^{2^{k+1}m}
+       \gg h \exp(-2^{k+2}m b)
+\]
+by the Weyl dimension formula. Choose $u$ so small that
+$2^{k+2}u<1/3$. This contradicts the upper bound for large $h$.
+The order of choices was $\xi$, then $\gamma,\zeta,\kappa$,
+then $\epsilon,a,k$, then $u$, then the large multiplier $C$
+and small threshold $c$, and finally the lower cutoff. In particular
+no flattening constant depends on the spacing or on $b$.
+\end{proof}
+
+\paragraph{For the original regulator.}
+Here $D=8$ and $\Delta\asymp t$. If uniform diffusive expansion
+fails there are $t_i\downarrow0$, $R_i\to\infty$ and $\eta_i\to0$
+such that in the original, nonlazy normalization
+\[
+ \sum_{1\le p+q\le R_i}d_{p,q}
+ \operatorname{rank}{\bf1}_{[0,\eta_i t_i^2]}
+       (I-\widehat\mu_{t_i}(p,q))\ge R_i^{8-o(1)} .
+\]
+Indeed take $\xi\downarrow0$ sufficiently slowly, absorb the
+fixed comparison of height norms and double the lazy threshold.
+Conversely these inequalities immediately imply failure.
+One may demand at least $R_i^{2-o(1)}$ distinct types each with
+at least $R_i^{3-o(1)}$ orthogonal slow directions, since
+$d_{p,q}\ll R_i^3$ and there are $O(R_i^2)$ types. To see this,
+if the original exponent deficit is $\delta_i$, discard ranks
+below $R_i^{3-2\delta_i}$, enlarging $\delta_i$ first so that
+$\delta_i\log R_i\to\infty$. The remaining terms give the claim
+by the maximum dimension bound.
+
+Thus proving even one fixed power saving on the \emph{aggregate}
+slow count at one sufficiently small fixed multiple of $t^2$ would
+settle the original lower bound. Section 39 of \cite{SF} gives a
+saving exponential in the square root of log height, which remains
+compatible with the necessary count here. A claim of a positive
+fraction of all modes would be stronger and does not follow.
 \begin{thebibliography}{99}
 \raggedright
+\bibitem{Peng} X. Peng, \emph{Exponential Separation, Local Spectral
+Gap and the Stuck--Zimmer Conjecture},
+\href{https://hexagonmath.org/pdf/2612.03170v1}{Hexagon 2612.03170v1}.
 \bibitem{BdS} Y. Benoist and N. de Saxc\'e,
 \emph{A spectral gap theorem in simple Lie groups},
 \href{https://arxiv.org/abs/1405.1808}{arXiv:1405.1808}.

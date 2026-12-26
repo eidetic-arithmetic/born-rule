@@ -9,7 +9,7 @@
 \newcommand{\SO}{\mathrm{SO}}
 \newcommand{\E}{\mathbb E}
 \setlength{\emergencystretch}{2em}
-\title{Escape and Diffusion\\ \large All-frequency comparison for algebraic rotations}
+\title{Escape and Diffusion\\ \large Spectral gaps and uniform escape from subgroups}
 \author{Jason Gray}
 \date{December 2026}
 \begin{document}
@@ -34,7 +34,7 @@ nongeneration up to a polynomial in the maximum entry degree and
 logarithmic height, independent of the number of gates.
 We obtain operator norm convergence of discrete powers to the
 limiting heat semigroup with arithmetic control on only a generating
-collection of pairs of axes.
+collection of pairs of axes. We prove an exact gap under angle subdivision. In dimension $D$ with simple Lie algebra we bound subgroup tube probabilities at radius $e^{-X}$ by $\exp(-cX^\beta)$ for some $\beta>1/(D+1)$ after order $X$ inverse low-frequency gaps. For the original walk at every small real spacing we obtain $\beta>1/2$.
 \end{abstract}
 
 \section{The comparison}
@@ -951,10 +951,1201 @@ $\lceil\exp(\log^2(1/t))\rceil$. Their entry degrees are bounded
 and logarithmic heights $O(\log^2(1/t))$. This changes no fixed-type
 Taylor coefficient to any finite order. The all-real result for
 the unchanged law does not follow from this rounding.
+
+\section{Two returns to the identity suffice}\label{two}
+We now remove the all-times angular hypothesis from the individual
+descent step. The question arose in \cite{After}. Its proposed test
+used a list of times and allowed a different bad axis at each time.
+One can use a single time and the identity alone, testing at two
+resolutions. More generally the times of the two tests can be chosen
+independently. We retain the costs to distinguish a long interval of
+bad times from a sparse exception.
+
+In this section let $\rho$ be a symmetric \emph{lazy} law on $\SU(2)$
+(mass at least $1/2$ at the identity), let $T$ denote its average
+in the representation in use and let $\lambda_j$ refer to this law.
+Use its projection for all group balls. Put
+\[
+ Q(Y,m)=-\log \rho^{*2m}(B(1,e^{-Y})),\qquad m\ge1 .
+\]
+Assume that for each unoriented axis some atom of mass at least $p_0>0$
+moves it by at least $\tau\in(0,1/2]$ in projective chordal distance.
+All constants below may depend on $p_0$, but not on $\tau$.
+The lazy three-axis walk of Section 4 satisfies this with $\tau=c t$
+by the chord formula, since some axis makes a sine at least
+$\sqrt{2/3}$ with the given one.
+
+\begin{lemma}[From one group return to every axis]\label{oneaxis}
+For $Y\ge C+\log(1/\tau)$ the probability that two independent
+$m$-step images of any fixed unoriented axis lie within $e^{-2Y}$
+of one another is at most $C\exp(-c Q(Y,m))$.
+\end{lemma}
+\begin{proof}
+This is a finite-scale version of the tensor and stabilizer argument
+of Peng \cite{Peng}. Write $r=e^{-2Y}$ and $b$ for the $L^2$-normalized
+indicator of the projective ball of radius $2r$ at the given axis,
+using invariant probability. If the collision probability is $u$,
+then $a^2=\|T^m b\|^2\ge c u$ by overlap and area doubling.
+For $f=T^m b/a$ the energy is at most $\log(1/a)/m$ by log convexity
+of moments of the positive contraction. If this last ratio exceeds
+a sufficiently small constant the result follows from
+$Q(Y,m)\le 2m\log 2$. Otherwise $f^2$ gives mass at most $3/4$ to
+every ball of radius $\tau/4$. Indeed an atom as in the hypothesis
+translates that ball off itself. The difference of the two $L^2$
+norms restricted to the translated ball would be at least
+$\sqrt{3/4}-1/2$, contradicting the energy estimate for that atom.
+
+Restrict $f\otimes f$ to pairs at mutual distance at least $\tau/4$,
+calling the result $w$. Its squared norm is at least $1/4$.
+The restriction commutes with diagonal rotations, so its energy
+under the diagonal walk $S$ is at most four times that of $f$ by
+telescoping the tensor. Jensen gives
+$\langle w,S^{2m}w\rangle\ge c a^C$ by decreasing the small
+constant above. On the other hand $w$ is a positive mixture of
+restricted pairs of bumps of total mixing mass $a^{-2}$. A nonzero
+pairing after rotation requires the two source centers (distance
+at least $\tau/8$ apart) to hit the two prescribed target balls
+of radius $4r$. Such rotations lie in at most four balls of radius
+$C r/\tau$. Indeed choose the two lift signs, compare any two
+solutions on the first vector and on the unit perpendicular
+component of the second, and complete by the cross product.
+An arbitrary ball of radius $R$ under $\rho^{*2m}$ has probability
+at most a fixed constant times that of the identity ball of radius $4R$: use the normalized
+indicator of a $2R$-ball in Haar space, whose autocorrelation dominates
+a fixed constant on the $R$-ball, and Cauchy--Schwarz on the two
+$m$-step averages. This argument gives the stated comparison up to
+an absolute constant, which suffices here. By increasing the constant
+in the lower bound on $Y$, $4Cr/\tau\le e^{-Y}$. Thus the pairing
+is at most $C a^{-4}e^{-Q(Y,m)}$. Comparing proves the claim.
+\end{proof}
+
+\begin{theorem}[Two resolutions, arbitrary clocks]\label{twoclock}
+There are $C,P>1$ such that the following holds. Write $X=\log j$,
+$0<\eta<1/10$ and let $L\ge10$,
+\[
+ C+\log(1/\tau)\le Y,\qquad
+ L+Y\le C^{-1}\eta^P X .
+\]
+If positive integers $m,n$ satisfy
+\[
+ Q(X/2,n)\ge \eta X,\qquad Q(Y,m)\ge C\eta^{-P}L ,
+\]
+then, for the coherent transform of Lemma~\ref{phase},
+\[
+ \left\|D\,{\bf1}_{[0,L/(100(m+n))]}(I-T_j)\right\|_{2\to1}
+ \le e^{-L/8}.
+\]
+\end{theorem}
+\begin{proof}
+Take any bounded function $u$ of supremum norm at most one,
+$a=D^*u$ and $b=T_j^m a$. As before $\|b\|\le1,\ \|Db\|_\infty\le2$.
+We claim the global log count for $b$ satisfies $B_*(L)\le\eta X/2$.
+
+For clarity here are the uniformity details. In Lemma~\ref{step}
+at threshold $l$ replace $HL$ in the error budget by $Y+l$ and
+take $M=\exp(C_4(Y+l))$. If the spatial log radius $\alpha X$
+is at most $C_1(Y+l)$ use subdivision. Otherwise the two commutator
+estimates and the internal counts are unchanged, with axis errors
+$\le e^{-2Y}/10$ and with $\exp(2Y)$ in the last preimage bound.
+Use time $m$ at \emph{every} call. The squared mean signal is at
+least $e^{-6l}$ since $|\langle w,T_j^m a\rangle|\ge e^{-3l}$ and
+$\|a\|\le1$. The discarded probability is below $e^{-7l}/4$ whenever
+$Q(Y,m)\ge C_2 l$ by Lemma~\ref{oneaxis}. Thus the same recurrence
+holds with absolute constants and additive cost $C_3(Y+l)$.
+
+For $F_i=B_{2^{-i-1}}$ take the least $k$ with
+$3\cdot2^{-k-1}\le\eta/8$. The weighted maximum of
+$W^{-i}F_i$ through $k$ as in Lemma~\ref{iterate} contracts by a
+fixed factor $\theta<1$ at the next threshold $12l$, with additive
+cost $C_4'(Y+l)$ since $F_0(l)\le C l$ by coherent compression.
+Choose $s=O(\log(2/\eta))$ making
+$W^k\theta^s(3X+O(1))\le\eta X/8$. The largest threshold is
+$12^sL$, and all additive costs together are at most
+$C_5 W^k12^s(Y+L)$. Both $W^k$ and $12^s$ are fixed powers of
+$1/\eta$ up to constants. Choose $P,C$ sufficiently large for all
+calls, including the outer covering cost $\eta X/8+O(1)$.
+This proves the claim.
+
+Write $\Pi$ for the displayed spectral projection. If
+$\|\Pi a\|>e^{-L/8}$, then
+$\langle b,T_j^{2n}b\rangle\ge e^{-L/2}$ by spectral resolution
+provided $L/(100(m+n))\le1/2$, which follows from the first return
+test and laziness. Hence the threshold set has $2n$-step mass
+$\ge e^{-L/2}/2$. But it has a cover by $\exp(\eta X/2)$ balls
+of radius $1/j$, each of mass at most $C e^{-\eta X}$ by the
+identity ball comparison above. This contradicts $L\ll\eta X$
+with small constant. Duality proves the assertion.
+\end{proof}
+
+\subsection{Persistence for the unchanged rotations}
+Use the lazy triple at the actual spacing $t$. Say that a sequence
+is slow if $t\downarrow0$, $j_0\to\infty$, and
+$\lambda_{j_0}\le K t^2$ for some fixed $K$. This includes the
+case obtained from bounded rescaled energies at escaping heights
+in the original nine-direction walk, by the coordinate Casimir
+argument of Section 4.
+
+\begin{corollary}\label{persist}
+For every $0<\epsilon<1$ there is $\beta>0$ such that a slow
+sequence forces scales $Z$ with $t^{-1/10}\le Z\le\log j_0$ on which
+\[
+ \rho^{*2m}(B(1,e^{-Z}))\ \ge\ \exp(-t^\beta Z)
+ \quad\text{for every integer }1\le m\le Z/t^{2-\epsilon}.
+\]
+In particular at every $Z'\in[t^{\beta/2} Z,Z]$ and every such
+time the same probability at radius $e^{-Z'}$ is at least
+$\exp(-t^{\beta/2}Z')$. All these returns use the same center.
+\end{corollary}
+\begin{proof}
+Fix a large integer $J$ depending on $K$. At each spin above
+$X=\log j>t^{-1/9}$ use Theorem~\ref{twoclock} with
+\[
+ \eta=t^d,\qquad Y=t^{2Pd}X,\qquad L=t^{4Pd}X,\qquad
+ m=n=\lceil X/t^{2-\epsilon}\rceil .
+\]
+Take $P>1$ as in that theorem and choose $d>0$ with
+$4Pd<\min(\epsilon,1/100)$. The spatial and logarithmic hypotheses
+hold for all sufficiently small $t$, and the spectral threshold
+divided by $t^2$ tends uniformly to infinity.
+If both tests succeed, unpowered descent as in Lemma~\ref{phase}
+discards at most $(J+1)^2 e^{-L/4}+C j^{-3/4}$.
+The sum is $o(1)$ even on arbitrarily long chains, since preterminal
+$X$ in reverse order dominate $t^{-1/9}(8/7)^i$. Thus all energies
+remain below $2Kt^2$ (enlarge $K$ if zero). Arrival at the entrance
+band is impossible for $J$ sufficiently large by the two estimates
+in Section 4 below $\log j=t^{-1/9}$, valid at real spacings.
+Here and throughout, passing from the signed average to its lazy
+version halves energies. Consequently some step has a failed test.
+It gives either $Q(X/2,m)<t^d X$ or $Q(Y,m)<C t^{3Pd}X$.
+
+For $k\le m$ a normalized indicator of a group ball of radius $2r$
+has squared norm under $T^k$ at least that under $T^m$, by contraction.
+Its autocorrelation dominates a constant on the $r$-ball and vanishes
+outside the $4r$-ball. Therefore
+$Q(U-\log4,k)\le Q(U,m)+O(1)$ at either failed scale $U$.
+Taking $Z=U-\log4$ proves the result, for example with $\beta=d/2$.
+\end{proof}
+
+At every such $Z'$ one can detect the failure on a large collection
+of actual word strings. In particular fix an integer $l$ between
+$t^{\beta/4}Z'$ and $Z'/t^{2-\epsilon}$ and a free pair of bounded
+words supplied by the strong Tits alternative. On the discrete
+group the largest atom of $\rho^{*2l}$ is at most $e^{-c l}$
+by the orbit comparison of Section 4 (the stabilizer here is
+trivial). Thus at least $\exp(c l-t^{\beta/2}Z')$ distinct group
+elements of word length at most $2l$ lie in this one ball. Also
+the probability of returning there cannot be accounted for by
+the stabilizer of any one axis, each of which has mass $\le e^{-c l}$
+by the cyclic comparison. These are genuine noncommuting returns
+at log precision per letter tending to infinity if, for example,
+$l=\lceil t^{\beta/4}Z'\rceil$. The quadratic specialization theorem
+does not prohibit them when $l^2$ is much larger than $Z'$.
+
+\newtheorem{proposition}[theorem]{Proposition}
+\section{Arbitrarily deep angle subdivisions and a one-parameter alternative}
+\label{roots}
+One can dispense entirely with an arithmetic hypothesis on the
+\emph{input} angle in a class of exact comparisons. Let
+$\theta(t)=2\arctan(\sqrt3 t/2)$ and
+$\phi(t)=2\arctan(t/2)$. On each coordinate pair keep only the two
+directions with eigenangle $\theta(t)$. Their axes in that rank-one
+subgroup are perpendicular. Write $g_{\rm pair}(x)$ for the gap
+of the signed uniform pair in $\SU(2)$ at common eigenangle $x$.
+Let $g_{>J}(x)$ denote the infimum restricted to spins greater
+than $J$. These are top gaps.
+
+\begin{theorem}[One endpoint controls all of its roots]\label{root}
+There is a constant $M$ and a fixed integer $J$ such that if
+$0<x<x_0$ and $g_{>J}(x)\ge M x^2$, then for \emph{every} positive
+integer $k$ the unmodified nine-direction walk at
+\[
+                  t=\frac{2}{\sqrt3}\tan\frac{x}{2k}
+\]
+has exact top gap
+\[
+    2\left[\frac3{14}(1-\cos\phi(t))+
+                 \frac5{42}(1-\cos\theta(t))\right].
+\]
+The only minimizing types are the defining and dual types.
+The endpoint hypothesis holds for all sufficiently small $x$ with
+projected entry degree and logarithmic height product
+$R_x=D_x(1+B_x)\le x^{-c}$ for a sufficiently small absolute $c>0$.
+For such endpoints shrinking to zero the convergence in
+Theorem~\ref{heat} holds uniformly in the choice of $k$.
+\end{theorem}
+\begin{proof}
+In any spin and on any unit vector the pair energy at $x$
+is at most $k^2$ times that at $x/k$, by telescoping on each
+axis. The coordinate Casimir argument in Section 4 gives absolute
+$c_1,c_2>0$ such that in any type of height $h$ every unit vector
+has norm squared at least $c_1$ in spins $\ge c_2 h$ for some
+coordinate pair. Hence for $h>J/c_2$ its energy is at least
+$c_3 M x^2/k^2$ by the two fixed positive weights. Choose $M$
+large enough to make this exceed $2t^2$ for all small $x$.
+By the proof of Theorem~\ref{heat} for a perpendicular pair,
+$g_{>J}(x)\ge M x^2$ for all sufficiently small arithmetic endpoints
+in the indicated range if $J$ is chosen sufficiently large: the
+small-angle lower bound grows at least linearly in spin after
+rescaling, and the remaining rescaled bound tends to infinity.
+Fix such a $J$. For the finitely many types through $J/c_2$
+use Taylor expansion and the Casimir minimum as in Section 4,
+decreasing $x_0$ once. No comparison of the two different angle
+functions under taking powers is required.
+
+For shrinking endpoints the same proof allows arbitrarily large
+$M$ with a corresponding fixed $J$, proving divergence on escaping
+types. The individually squared letters are controlled by the
+endpoint pair at $2x$, with at most a fixed power change of the
+arithmetic parameters. Choose $c$ small enough for both applications.
+The negative edge and the operator conclusions follow as before.
+\end{proof}
+
+For example, fix any sufficiently large integer $q$ and use
+$x=\theta(1/q)$. The formula holds on the whole infinite sequence
+indexed by $k$, even with $q$ fixed. The original aligned comparison
+in \cite[\S8]{SF} gave two-sided bounds for a broader class of
+fixed endpoints. The point here is exact identification, with
+no arithmetic cost in the subdivision order. To see concretely
+why testing input degree instead would miss examples, put
+$z=e^{2\mathrm i x}$ in $\mathbb Q(\sqrt{-3})$. It is of infinite
+order since $2\cos x$ is rational strictly between one and two.
+Some prime ideal valuation $v(z)$ is nonzero since the units of this
+imaginary quadratic field are finite. If $k$ is a prime not dividing
+$v(z)$, the element $e^{2\mathrm i x/k}$ generates an extension of
+degree at least $k$ over that field: any extended normalized valuation
+has ramification index divisible by $k$ by taking the $k$th power.
+Thus the projected cosine has degree at least $k/2$ over the rationals.
+The same construction with $q$ tending slowly to infinity and $k$
+arbitrarily large also applies to the discrete operator limit.
+It does not remove the denominator restriction for general rationals.
+
+\begin{proposition}[One angle parameter]\label{line}
+On the circle of eigenangles, the following assertions are equivalent.
+\begin{enumerate}
+\item Some nonmeagre set of angles has $g_{\rm pair}(x)>0$.
+\item $g_{\rm pair}(x)\gg x^2$ uniformly for all small positive $x$.
+\item Every irrational multiple of $\pi$ has positive pair gap.
+\end{enumerate}
+Any one suffices for the full all-real diffusive lower bound.
+If that lower bound fails, a residual set of angles has zero pair
+gap, and there is a single irrational angle whose entire rational
+affine orbit with nonzero rational slopes has zero pair gap.
+\end{proposition}
+\begin{proof}
+The closed level sets $g_{\rm pair}\ge 1/n$ show that the first
+condition supplies an interval with a common positive lower bound.
+For any sufficiently small $x$ a positive multiple $kx$ in that
+interval exists with $k=O(1/x)$. Telescope. Every irrational rotation
+has positive multiples in a fixed small interval away from zero,
+so the second condition implies the third by the same inequality.
+Irrational multiples are residual. To deduce the full group bound
+use the three coordinate subgroups and their bounded generation
+as in Section 4 or \cite[\S13]{Prop}. If the bound fails the
+complement of the gapped angles is residual. Its periodic lift to
+the line remains residual, as does the intersection of the inverse
+images under $x\mapsto r x+s\pi$ for all rational $r\ne0,s$.
+Intersect with the irrational multiples of $\pi$.
+\end{proof}
+The implication for the full group is one-way: the other directions
+could defeat every witness for the restricted pair. General Baire
+propagation in tuple space alone would not give the conclusion on
+this particular curve.
+
+\section{Accelerating the real-parameter return estimate}\label{accel}
+The comparison at two resolutions suggests measuring how a return
+changes when one doubles time but changes the log resolution only
+slightly. This gives an unconditional improvement over direct
+quadratic specialization. For the lazy triple of Section 8, put
+$U=1+\log(1/t)$.
+
+\begin{theorem}\label{acc}
+For absolute $c,\omega>0$ and $X\ge C U^2$,
+\[
+ \boxed{\displaystyle
+ Q(X,\lceil X\rceil)\ \ge\
+        c\sqrt X\left(\frac{\sqrt X}{U}\right)^\omega .}
+\]
+The same lower bound up to constants holds for minus the logarithm
+of the largest mass of a ball of radius $e^{-X}$ in the group or on
+the projective plane (any starting point) at time $2\lceil X\rceil$.
+In particular the gain in the exponent is strict for each fixed
+sufficiently small real spacing. No height is used.
+\end{theorem}
+
+We use the full-rank commutator construction of the concurrent
+audit \cite{Audit}. The change here is to compress a list carrying
+actual walk probability and charge its local multiplicity to
+\emph{the difference between two nearby collision entropies}.
+We give the details because replacing the latter by the entropy at
+half the log resolution would not prove the result.
+
+\begin{lemma}[Time and resolution inequality]\label{grow}
+Use the law of Section 8. For absolute $a_0>0$, $0<a<a_0$,
+$aX\ge C+\!C\log(1/\tau)$ and any integer $m\ge1$,
+\[
+ Q(aX/4,m)\le
+ C\left(1+Q(X,2m)-Q((1-40a)X,m)\right)
+\]
+with a possible increase of the additive constant inside parentheses.
+The constants depend only on $p_0$ and are independent of $a$.
+The atom hypothesis can be weakened to mass at least $p_0$ on
+rotations moving the specified axis by at least $\tau$, for each
+axis. Indeed in Lemma~\ref{oneaxis} all these rotations would
+displace the normalized function by a fixed amount.
+\end{lemma}
+\begin{proof}
+Let $d=e^{-X}$, $r=d^a$, $\nu=\rho^{*m}$ on $\SO(3)$,
+$E=Q(X,m)$, $E'=Q(X,2m)$, and $K=C_0+E'-E$ with an absolute
+constant $C_0$ chosen large. For any law $\gamma$ the probability
+that two samples have distance at most $s$ is comparable to
+$\sum p_i^2$ for the cell masses on a maximal $s$-net's Voronoi
+partition. Indeed each cell has boundedly many relevant neighbors
+and each cell can be subdivided into boundedly many sets of diameter
+at most $s$. The same proof allows changing $s$ by a fixed factor.
+For symmetric $\gamma$ the probability equals the return mass for
+$\gamma*\gamma$. Averaging translates or using the ball comparison
+in Section 8 shows $E'\ge E-O(1)$, so $K\ge1$.
+
+We first obtain a $d$-separated list $S$ of cell centers of
+diameter $\le1/4$, lying in a right translate $Q_0 z$ of a symmetric
+approximate group containing identity, such that
+\[
+ \nu(S^{(2d)})\ge e^{-O(K)},\qquad
+ N_d(Q_0^{100})\le e^{E+O(K)}.                                      \tag{10.1}
+\]
+Here $S^{(2d)}$ is the $2d$-neighborhood. Use cell masses $p_i$
+of $\nu$ and $b_i$ of $\nu*\nu$. Then $\sum b_i^2\asymp e^{-E'}$
+and every $b_i\le C e^{-E}$ by the translated ball comparison.
+The cells with $b_i\ge c e^{-E'}$ therefore carry total mass
+$\ge c'e^{E-E'}$ and number $O(e^{E'})$. In the pairs producing
+these cells discard inputs of mass above $e^{-E+C_1K}$, costing
+$O(e^{-C_1 K})$ by $\sum p_i^2\ll e^{-E}$. Also discard inputs of
+mass below $e^{-E-C_1K}$. For any fixed other input the acceptable
+cells lie in a union of $O(e^{E'})$ balls of radius $O(d)$, costing
+$O(e^{E'-E-C_1K})$ by packing. Take $C_1$ large. On the remaining
+centers there is thus a graph of at least $e^{2E-O(K)}$ pairs,
+both vertex counts at most $e^{E+O(K)}$, and products covered by
+$e^{E+O(K)}$ balls of radius $d$. As in Section 2, Tao's metric
+product theorem gives a surviving list in a right translate with
+at least $e^{E-O(K)}$ members and the indicated bound for powers.
+Each retained cell has mass at least $e^{-E-C_1K}$. Restrict to one
+of boundedly many patches of diameter $1/4$ to obtain (10.1).
+
+For every $s\ge d$ it follows that
+\[
+        \log N_s(S)\ge Q(\log(1/s),m)-O(K).                      \tag{10.2}
+\]
+In fact partition the neighborhood in (10.1) using enlarged cover
+balls, and use Cauchy--Schwarz on their masses and the collision
+comparison. In particular if $S$ has diameter below $r$ we are
+done. If all its differences $xy^{-1}$ of angle at least $r$
+have axes of sine separation less than $r$ from one fixed such
+axis $u$, all differences move $u$ by $O(r)$. For two independent
+samples in the neighborhood in (10.1), their relative rotation in
+that order does the same. By inversion symmetry this is an axis
+collision with probability at least $e^{-O(K)}$. Use
+Lemma~\ref{oneaxis} at $Y=aX/4$, since $O(r)\le\sqrt r$.
+This proves the inequality in this case as well, by monotonicity
+in resolution.
+
+Otherwise $Q_0^2$ contains rotations $A,B$ with angles in $[r,1/4]$
+and sine of axis separation at least $r$. Take a maximal
+$r$-separated sublist $Y_0$ of $S$ and denote its minimum pair
+distance by $\sigma$, treating the singleton case by (10.2).
+There is $h\in Q_0^2$ of angle $\sigma$. We recall the argument of
+\cite{Audit} that for each $x\in Q_0$ one of a bounded list of maps
+\[
+ F(x)=[x,h]p[x,h']p^{-1},\qquad h'=q h q^{-1},
+ \qquad q\in\{A,B\},\quad p\in\{1,A^{\pm1},B^{\pm1}\}^{4}
+\]
+has absolute Jacobian at least $c r^{20}$. Choose $q$ moving the
+axis of $h$ through sine at least $c r^2$ by the chord bound.
+In right trivialization the derivative is $D+O p D'$ with
+$D=I-xhx^{-1}$, $D'=I-xh'x^{-1}$ and $O=[x,h]$.
+Their two kernel axes $u,v$ for $D,D'$ make sine at least $c r^2$.
+Both rank-two matrices have the same positive singular values
+$s=2\sin(\sigma/2)$ twice. Expanding the determinant with $R=Op$
+gives
+\[
+ s^2(u^T R D'u+v^T R^T Dv).
+\]
+The two coefficient matrices in this linear functional are
+orthogonal since $u\perp Dv$, so its norm is at least $c r^5$.
+The listed $p$ span all matrices with coefficient cost $O(r^{-6})$:
+subtract inverses and divide by twice the angle sine for the two
+axis cross-product matrices. Orthogonalize at cost $O(r^{-2})$
+and take their commutator for the perpendicular at cost $O(r^{-3})$.
+Products of these matrices and the identity give all matrix units
+in that frame by the vector triple product formula. Left multiplication
+by $O$ preserves the estimate. This proves the asserted Jacobian
+bound.
+
+For a fixed such map and any ball of radius $d$ in the image,
+only boundedly many points assigned to it on a $d r^{-40}$-separated
+list can map into that ball. Indeed the least singular value is
+$\ge c r^{20}$ and second derivatives are bounded in uniform charts.
+Within $C d r^{-20}$ of each point there is a regular preimage of
+the ball center, by applying the inverse linear part to the Taylor
+remainder and contracting, since $d r^{-40}$ is small. These
+preimages are distinct for $aX$ large. Their number is bounded:
+in unit quaternion coordinates all word degrees are bounded,
+inversion is conjugation, and the sphere equation together with
+the three output coordinates orthogonal to a target lift have
+nonsingular Jacobian there. Use the affine B\'ezout bound on
+isolated solutions.
+
+Apply this to a maximal $d r^{-40}$-separated list in $Sz^{-1}$.
+By (10.2) all maps together require at least
+$\exp(Q((1-40a)X,m)-O(K))$ balls of radius $d$. Their images
+are in $Q_0^{90}\cap B(1,4\sigma)$ since commutators have angles
+at most $2\sigma$. Keep a constant fraction of $Y_0$ mutually
+$12\sigma$-separated by packing. The right translates of this
+intersection by the retained points lie in $Q_0^{91}z$ and are
+mutually more than $2d$ apart. By (10.1),
+\[
+ \log |Y_0|\le E-Q((1-40a)X,m)+O(K).
+\]
+Combine with (10.2) at $s=r$ to finish. All uses of $O(K)$ are
+independent of $a$.
+\end{proof}
+
+\subsection{Induction on time}
+Here is the numerical consequence in a form that allows other inputs.
+Suppose, for $0<\gamma<1$ and $X\ge X_0\ge 1$, that
+\[
+              Q(X,m)\ge c_0\min(m,X^\gamma)-C_0
+              \qquad(m\ge1).
+\]
+Suppose $X_0\ge 1+\log(1/\tau)$. For some $\omega>0$, depending only
+on $\gamma$ and $p_0$, and $X\ge C X_0$, we have
+\begin{equation}\label{accelerated}
+ Q(X,m)\gg\min\left(m,\ X^\gamma
+   \left(\frac{\min(m,X)}{X^\gamma X_0^{1-\gamma}}\right)^\omega
+               \right)
+\end{equation}
+for all sufficiently large $m$. The other constants can depend on
+$c_0,C_0,\gamma,p_0$. In particular the exponent at $m=\lceil X\rceil$
+improves from $\gamma$ to $\gamma+(1-\gamma)\omega$.
+
+To prove this, rewrite Lemma~\ref{grow} as
+\[
+ Q(X,2m)\ge Q((1-40a)X,m)+b Q(aX/4,m)-B
+\]
+with $b,B>0$ fixed. First choose $a$ sufficiently small that
+$(1-40a)^\gamma+b(a/4)^\gamma>1$; this is where independence of
+$a$ matters. Choose $\omega>0$ sufficiently small that, writing
+$\beta=\gamma+(1-\gamma)\omega$,
+\[
+       2^{-\omega}\big((1-40a)^\beta+b(a/4)^\beta\big)>1+\delta
+\]
+for some $\delta>0$. For the induction it suffices to bound $Q$ below
+by a small fixed multiple of
+\[
+ F(X,m)= X^{\gamma(1-\omega)}\min(m,X)^\omega
+                 /(C_*X_0)^{(1-\gamma)\omega}
+\]
+when $m\ge X^\gamma$ and $X\ge X_0$, taking $C_*$ large. Below this
+time the input already gives the required minimum. For
+$X_0\le X\le C_* X_0$ or $X^\gamma\le m\le 2X^\gamma$ the input
+gives the bound whenever $X^\gamma$ is above a fixed constant.
+We may increase $X_0$ by a fixed factor beforehand. Take the same
+small multiple in both base cases, independent of $C_*$. Induct at
+dyadic times $2m>2X^\gamma$ for $X>C_*X_0$. Both child scales
+are above $X_0$ and their times above their own base thresholds.
+For $s=1-40a,a/4$ we have
+$F(sX,m)\ge 2^{-\omega}s^\beta F(X,2m)$.
+The strict excess absorbs $B$ since at the start of this regime
+$F(X,2m)\ge (C_*X_0)^{\gamma(1-\omega)-(1-\gamma)\omega}$.
+Choose $\omega<\gamma$ and then $C_*$ sufficiently large.
+This proves the induction. Round an arbitrary time down to a dyadic
+one and use the identity ball comparison with its constant radius
+change, which costs $O(1)$ on the log scale by the cell argument.
+For times within a factor two of $X^\gamma$ use the input directly.
+This proves \eqref{accelerated}.
+
+\begin{proof}[Proof of Theorem~\ref{acc}]
+For the initial estimate we give the details since the field of the
+coefficients matters. For the real triple and $2m$-step returns of
+an unoriented axis within $\exp(-C(m+U)^2)$ stack all signed
+three-column equations as in Lemma~\ref{arith}. Regard them as
+polynomial rows in $t$ by clearing denominators. Degrees are $O(m)$
+and coefficient norms $\le e^{O(m)}$ in both embeddings of
+$\mathbb Q(\sqrt3)$. The field involution on the rotations is
+conjugation by the diagonal half-turn about the $y$ axis (the $x,z$
+angles reverse, the $y$ angle is unchanged). Each individual
+minor therefore changes by a fixed sign and is either integral or
+$\sqrt3$ times an integer polynomial. As in \cite{Audit}, apply
+the simultaneous real specialization theorem of \cite[\S4]{Spec}
+in one variable with requested log precision $2(m+U)$ to the
+integer polynomials. Before specialization every minor has size
+$\le e^{O(m)-C(m+U)^2}$ by the approximate kernel. Thus one nearby
+positive step makes all minors vanish. All retained strings then fix
+one common unoriented axis, so their probability is $\le e^{-cm}$
+by the discrete comparison of Lemma~\ref{arith}, also with holding.
+The same proof applies to two real rotations on perpendicular axes
+with the same Cayley parameter, including their squares, for which
+there is no field involution to handle.
+
+A return of the group implies an axis return. Take
+$m\le c'\sqrt X$ for $X\ge C'U^2$ with the constants adjusted to fit
+the radius. At later times use the identity ball comparison from
+Section 8 at the last such time, allowing a factor four in radius.
+Thus the numerical input holds with $\gamma=1/2$ and $X_0=C'U^2$.
+Apply \eqref{accelerated}. Arbitrary group centers follow by the
+translated ball comparison. For projective balls at time $2m$,
+two independent hits give a collision at twice the radius. Apply
+Lemma~\ref{oneaxis} with $Y=X/3$ and \eqref{accelerated} at $2m$.
+This proves all assertions.
+\end{proof}
+
+\begin{corollary}[Arbitrary dense rotation laws]\label{dense}
+For each symmetric probability on $\SO(3)$ generating densely
+and its lazy version, some $\epsilon,c>0$ give
+\[
+ \sup_{x,y\in\mathbb{RP}^2}
+ \Pr\{d(k_nx,y)\le e^{-n}\}\le \exp(-c n^{1/4+\epsilon})
+\]
+for large $n$, with $k_n$ the random product. The constants can
+be uniform on weakly compact families of such symmetric laws.
+\end{corollary}
+\begin{proof}
+For the lazy law the input with $\gamma=1/4$ comes from
+\cite[\S6]{Spec} as above. The moving mass hypothesis with uniform
+parameters follows by compactness of the laws and axes and continuity
+of the expected squared projective displacement, positive since a
+dense law cannot fix an axis. Apply \eqref{accelerated} and
+Lemma~\ref{oneaxis}.
+For the original symmetric law apply the lazy result to its square,
+which still generates densely by connectedness (even words have
+index at most two). If $T$ is the original average, then
+$\|T^n f\|\le\|((I+T^2)/2)^n f\|$ by $|x|\le(1+x^2)/2$.
+For $f$ a normalized indicator of a projective ball of radius
+$2e^{-n}$ at the source, a hit gives overlap bounded below with
+the analogous target indicator. The squared norm on the right
+is bounded by a return at radius $4e^{-n}$ after $2n$ lazy-square
+steps. The preceding proof allows this constant change of radius
+and time, or directly use \eqref{accelerated} at $X=n/3$.
+Taking square roots proves the corollary.
+\end{proof}
+
+The proof gains a power at fixed exponential resolution. It does
+not give linear decay in the logarithm of the return probability:
+the branch coefficient $b$ from the product theorem is small,
+and the strict induction inequality uses $\gamma<1$.
+
+\subsection{A shrinking spectral interval for the original walk}
+The result also applies when \emph{all but two} of the real
+directions have been replaced. Fix $p>0$. Let $\mu$ be any symmetric
+law on $\SU(3)$ containing the positive real Cayley rotations
+$A_{12}(s), A_{13}(t)$ of \cite[\S1]{SF} with masses at least $p$.
+Write $U=1+\max(\log(1/s),\log(1/t))$, with both steps positive and
+sufficiently small. Set $\gamma=1/2$ for $s=t$ and $1/3$ otherwise.
+Define for $X\ge C U^{1/\gamma}$ and $X^\gamma\le m\le 2X$,
+\[
+ L(X,m)=X^\gamma\max\left\{1,
+       \left(\frac{m}{X^\gamma U^{(1-\gamma)/\gamma}}\right)^\omega
+                                      \right\}.
+\]
+Here $\omega>0$ is sufficiently small and the constants can depend on $p$.
+
+\begin{theorem}\label{realrank}
+With the Hilbert--Schmidt metric on line projectors in $\mathbb{CP}^2$,
+\[
+ \sup_{x,y}\mu^{*2m}\{g:d(gx,y)\le e^{-X}\}\le \exp(-c L(X,m)).
+\]
+For an irreducible of height $h$ with $X=\log h\ge C U^{1/\gamma}$
+put $P=\widehat\mu$ in that representation and
+$\Pi={\bf1}_{[1-c_1 L(X,m)/m,1]}(|P|)$. Then
+\[
+              \sup_w\|\Pi w\|^2,\quad
+              \frac{\operatorname{rank}\Pi}{\dim P}
+                     \ \le\ \exp(-c_2 L(X,m)),
+\]
+where $\dim P$ denotes the dimension of its space and $w$ runs
+over unit translates of a highest weight vector.
+\end{theorem}
+\begin{proof}
+Take the lazy signed pair law $\nu$ on the squares in the real
+$\SO(3)$ subgroup. The two rotation angles are $4\arctan(s/2)$ and
+$4\arctan(t/2)$, so the moving mass condition holds with
+$\tau\gg\min(s,t)$. For equal steps we have just proved the
+input to \eqref{accelerated}. For distinct steps the same argument
+uses the two-variable theorem of \cite[\S4]{Spec} on the stacked
+three-column minors, with degree and logarithmic height $O(m)$
+and requested log precision $2(m+U)$. The sufficient return radius
+is now $\exp(-C(m+U)^3)$, yielding the input with $\gamma=1/3$.
+In both cases the base estimate and \eqref{accelerated} together
+give $Q(X,m)\gg L(X,m)$. These bounds persist up to constants
+when time and log resolution are changed by fixed factors, increasing
+the lower cutoff on $X$ as necessary, by using the minimum in
+\eqref{accelerated} and the input directly.
+
+For a complex line with unit vector $u+iv$ consider
+$M=uu^T+vv^T$. This is the real part of the line projector,
+has trace one and rank at most two. Some adjacent eigenvalue gap
+is at least $1/4$, so one extreme eigenline is isolated by that
+much. If a real rotation returns the complex line within $\delta$
+then it moves this unoriented real eigenline by at most $C\delta$.
+Indeed its rotated unit eigenvector has residual at most $\delta$
+for the old matrix, so the two complementary components have
+combined norm at most $4\delta$. Two independent hits of one
+complex ball by $\nu^{*2m}$ give a return under $\nu^{*4m}$.
+Apply Lemma~\ref{oneaxis} to the real eigenline with $Y=X/3$
+at time parameter $2m$. This proves the complex ball bound for
+$\nu$ with any fixed multiplier of the radius.
+
+For clarity we transfer this bound at the actual time $2m$.
+Let $T,S$ be the operators of $\mu,\nu$ on projective space.
+We have $\mu^{*2}\ge p^2\nu$ by using doubled and inverse letters,
+so $I-S\le p^{-2}(I-T^2)$ as forms. Write $b$ for the nonnegative
+unit $L^2$ indicator of the ball of radius $2e^{-X}$ about $x$.
+A target hit with probability $u_0$ gives $a=\|T^{2m}b\|\ge c u_0$
+by testing against the analogous target bump and using volume
+doubling. If $u_0>\exp(-\kappa L)$ then $f=T^{2m}b/a$ has
+$S$-energy $\le p^{-2}\log(1/a)/m$ by moment convexity for $T^2$.
+This is small for $\kappa$ small and $X$ large since $L\le m$.
+Jensen gives $\langle f,S^{2m}f\rangle\ge a^{C_p}$.
+Yet $f$ is a positive mixture of rotated bumps of total mixing
+mass $a^{-1}$, so the pairing is at most $a^{-2}\exp(-c L)$
+by the bound for $\nu$ at radius $4e^{-X}$. This is impossible
+for small enough $\kappa$.
+
+For the line $x$ of the more numerous tensor factors the coherent
+coefficient has modulus at most $\exp(-h\,d(gx,x)^2/8)$ by
+\cite[\S7]{Spec}. Apply the ball bound at log resolution $X/4$,
+using the fixed changes of scale allowed above. This gives
+\[
+ (1-c_1 L/m)^{2m}\|\Pi w\|^2
+ \le \langle w,P^{2m} w\rangle
+ \le e^{-c L}+\exp(-\sqrt h/8).
+\]
+Choose $c_1$ small and average the resulting bound over $w$ by
+Schur orthogonality.
+\end{proof}
+
+For the original law take $m=\lceil X\rceil$. At both spectral
+ends the width is now a small constant times
+$X^{-1/2}(\sqrt X/U)^\omega$, with fractional rank at most
+$\exp(-c\sqrt X(\sqrt X/U)^\omega)$. At $m$ near $\sqrt X$
+one recovers the fixed-width estimate of \cite[\S39]{SF}.
+The improved exponent is for a narrower window. Even this
+improvement remains sublinear in $X$. The full-dimension test in
+\cite[\S14]{Prop} would need a fixed power saving in $h$ at width
+comparable to $t^2$. At sufficiently high frequencies for fixed $t$
+the displayed improved window is itself smaller than $t^2$.
+
+
+\section{Uniform escape in every simple Lie type}\label{simple}
+Here we combine all three papers on a different problem. At
+resolution $e^{-X}$, how long must one run an arbitrary walk to
+make every proper subgroup tube unlikely? We allow the generating
+law to change with $X$, without a support bound or an arithmetic
+condition. We charge time in units of the inverse low-frequency gap.
+
+Let $G$ be compact connected with simple Lie algebra, $D=\dim G$,
+with a fixed bi-invariant Riemannian distance. Put
+\[
+ \Delta^2=\inf_{H<G}\int d(g,H)^2\,d\mu(g),\qquad
+ \rho=\tfrac12\delta_1+\tfrac14(\mu+\check\mu),
+\]
+with $H$ always proper and closed. We assume $\Delta>0$, equivalently
+dense generation by the support of the probability $\mu$, by
+\cite[\S2]{Prop}. Denote the $r$-neighborhood of a set by a superscript
+$(r)$.
+
+\begin{theorem}\label{simplelaw}
+There exist $\beta>1/(D+1)$ and $C,c>0$ depending only on the
+metric group such that, for $X\ge C$, $n\ge C X/\Delta^2$,
+\[
+ \boxed{\displaystyle
+ \sup_{H,x,y}\rho^{*n}\big((xHy)^{(e^{-X})}\big)
+                 \le \exp(-c X^\beta).}
+\]
+For symmetric $\mu$ one can replace $\rho$ by $\mu$ on replacing
+$\Delta$ by $\Delta(\mu^{*2})$ in the time bound. In particular the
+constants at linear time are uniform on weakly compact families
+of symmetric densely generating laws.
+\end{theorem}
+
+Two points matter. The power $1/(D+1)$ is what one obtains by
+specializing a pair modulo conjugation. The strict gain comes from
+a geometric argument which can take any positive sublinear power
+as input. We prove the gain first on one open rectangle of pairs.
+Transferring the result afterwards avoids any cost in the exponent
+from the distance to nongeneration.
+
+\subsection{Polynomial sampling by a bounded list of words}
+We work first in the adjoint group, in its orthogonal adjoint
+matrix realization. Fix a degree bound $k$. Write $V$ for the
+real restrictions to $G$ of polynomials of degree at most $k$
+in the matrix entries. Give $V$ its Haar norm.
+
+\begin{lemma}\label{sample}
+For a symmetric set $A$ containing identity and $0<r<c$, either
+$A\subset H^{(r)}$ for some $H$, or a bounded list $W$ of words
+of bounded length in $A$ satisfies
+\[
+          \sup_G |P|\le C r^{-C}\max_W |P| \qquad(P\in V).
+\]
+Bounds depend only on $G,k$. The same list works in each variable
+for functions separately in $V$, at a power cost per variable.
+\end{lemma}
+\begin{proof}
+In the orthogonal dual action on $V^*$ the evaluation $v$ at
+identity is cyclic, since all point evaluations span. For a proper
+subspace $E$ containing $v$, its orthogonal projection has distance
+bounded below from the commutant by compactness and cyclicity.
+Subtract its projection to the commutant and normalize in
+Hilbert--Schmidt norm. The common stabilizer lemma of
+\cite[\S2]{Prop}, applied to the orthogonal complement of the
+commutant under conjugation, shows that in the second case some
+$s\in A$ has $\|(I-P_E)sP_E\|_{\rm HS}\ge c r$. Indeed the
+squared displacement of the projection equals twice the square of
+this norm. Start with $v$. If selected evaluations have column
+least singular value $\lambda$ and span $E$, some selected column
+after translation by $s$ has distance at least $c r\lambda$ from
+$E$, by the Hilbert--Schmidt bound and the frame lower bound.
+Adjoin it. The column volume is multiplied by at least this
+distance, and all column norms are fixed, so the new least singular
+value is bounded below by a constant times $r$ times a fixed
+power of $\lambda$. In at most $\dim V$ steps this gives a basis
+at cost polynomial in $1/r$. Apply it to $P$, then iterate the
+one-variable conclusion.
+\end{proof}
+
+\subsection{A translation inside the commutator}
+Let $Q(X,m)$ now be the group return logarithm for a symmetric
+lazy law $\lambda$ on the adjoint group, as in Section 8.
+Assume $\Delta(\lambda)\ge\delta_0>0$. We claim that for
+$0<a<a_0$, $aX\ge C$,
+\begin{equation}\label{higher}
+ Q(X,2m)\ge Q((1-C_*a)X,m)+b Q(aX/4,m)-B ,
+\end{equation}
+where all constants are uniform in $a$ and may depend on $G,\delta_0$.
+We detail the geometric change from Lemma~\ref{grow}.
+
+Use $d=e^{-X},r=d^a$, and the notation $E,E',K$ of that proof.
+Its selection argument through (10.2) uses only doubling and
+bi-invariance. Take the fixed patch diameter small compared to the
+injectivity radius, and replace the power $100$ in (10.1) by any
+sufficiently large fixed power as allowed by the approximate group
+bound. Apply Lemma~\ref{sample} to $A=SS^{-1}$ with a fixed degree
+specified below. In the first case two independent $m$-step samples
+land in the selected neighborhood with probability at least
+$e^{-O(K)}$, and their difference belongs to $H^{(2r)}$.
+By \cite[\S14, transverse tuples lemma]{Prop} applied to $\lambda$
+(the lazification of the probability $2\lambda-\delta_1$),
+\[
+ e^{-O(K)}\le C\exp(-c\min(m\delta_0^2,Q(aX/4,m))).
+\]
+Since $Q\le 2m\log2$ this implies \eqref{higher}. Indeed
+$E\ge Q((1-C_*a)X,m)$, so the difference on the right of
+Lemma~\ref{grow} controls $K$ up to a constant.
+
+In the second case take a maximal $r$-separated sublist of $S$
+with minimum pair distance $\sigma$, and $h\in A$ at that distance
+from identity. A singleton is handled by (10.2). For
+$z,q_1,\ldots,q_D\in W$ consider the maps
+\[
+ F(x)=\prod_{i=1}^D [xz,q_i h q_i^{-1}]\,[xz,q_i h^{-1}q_i^{-1}].
+\]
+For each $x$ at least one of these boundedly many maps has
+absolute Jacobian at least $c r^{C_1}$. To see this, first allow
+the parameters to range over the whole group. Take $z=x^{-1}$.
+In right trivialization the derivative is now
+\[
+ \sum_i(2I-R_i-R_i^{-1}),\qquad R_i=\operatorname{Ad}(q_i h q_i^{-1}).
+\]
+All summands are positive semidefinite. Write $h=\exp(\sigma Z)$
+with $Z$ unit. The intersection of the centralizers in the Lie
+algebra of all conjugates of $Z$ is zero, since these conjugates
+span an ideal. At most $D$ choices reduce the intersection to zero.
+Uniformly in $Z$ one can therefore achieve
+$\sum_i\|[\operatorname{Ad}(q_i)Z,V]\|^2\ge c\|V\|^2$
+by compactness (maximize the least eigenvalue). For small fixed
+patch diameter the derivative is bounded below by $c\sigma^2 I$
+by Taylor expansion. The determinant in invariant frames is a
+polynomial of bounded degree in the matrix entries of the parameters:
+differentiate the word along the fixed Lie basis and translate
+back by the transpose. This fixes $k$ before choosing $W$.
+Lemma~\ref{sample} now gives the asserted lower bound.
+
+As in Lemma~\ref{grow}, a $d r^{-C_*}$-separated list assigned to
+one map with this Jacobian bound has bounded multiplicity over
+each $d$-ball, for $C_*>2C_1+2$ and $a_0$ small. For the algebraic
+detail, the adjoint group is the identity component of the
+orthogonal bracket automorphisms. The linearized equations there
+have tangent space of dimension $D$ because all derivations of a
+simple Lie algebra are inner. At a regular preimage of a fixed
+target add the word equations to the orthogonality and bracket
+equations. Some square subsystem in the ambient matrix coordinates
+has full rank. There are boundedly many subsystems, and each has
+boundedly many nonsingular solutions by B\'ezout. This justifies
+the same inverse function argument in any dimension.
+
+Apply these maps to a maximal such separated list in the translate
+of $S$ inside $Q_0$ from (10.1). The outputs lie in a fixed power
+of $Q_0$ since $A\subset Q_0^2$, and within $4D\sigma$ of identity.
+Translating by a sublist of the original coarse list separated by
+$12D\sigma$ retains a constant fraction by packing and gives
+disjoint copies at resolution $d$. Thus (10.1)--(10.2) give
+\[
+ Q(aX,m)+Q((1-C_*a)X,m)\le E+O(K).
+\]
+Absorb $K=C_0+E'-E$ as in Lemma~\ref{grow} to obtain
+\eqref{higher}. In particular no dimension-dependent fraction
+multiplies the nearby resolution term.
+
+\subsection{Specializing only the coordinates transverse to conjugation}
+There is a fixed open rectangle of pairs in the adjoint group,
+every pair in its closure generating densely, such that their lazy
+signed uniform laws satisfy
+\[
+ Q(X,m)\ge c\min(m,X^{1/(D+1)})-C
+\]
+uniformly for $X\ge C$. Here and below the rectangle can be shrunk.
+
+We record the coordinates explicitly. Use the compact form in a
+Chevalley basis, with spanning vectors $iH_j$ for simple coroots
+and $E_\alpha-E_{-\alpha},i(E_\alpha+E_{-\alpha})$ for positive
+roots, with the standard compatible signs. Each belongs to a root
+$\mathfrak{su}(2)$ and is conjugate there to its imaginary coroot.
+In the adjoint representation the eigenvalues are therefore
+imaginary integers, by the integral root pairings. The matrices
+in this basis have algebraic entries. These standard compact form
+facts follow from the Chevalley relations and the root
+$\mathfrak{sl}_2$ triples, see \cite{Lie}. Exponentiation at
+$2\arctan u$ has entries rational in $u$ over a fixed number field:
+use spectral interpolation and
+$e^{2i\arctan u}=(1+iu)/(1-iu)$. Multiplying these curves in basis
+order gives a chart at identity by the inverse function theorem.
+
+There are generating pairs in this chart. For example take a small
+element generating a dense cyclic subgroup of a maximal torus and
+another small element whose adjoint action sends one regular toral
+vector to a vector with nonzero components in every simple root
+plane. Such a perturbation exists by differentiating in the sum of
+one direction from each simple plane. The Lie algebra of the closure
+contains the torus and its translate. Projection by the torus action
+then gives the simple root planes, which generate with the torus.
+Generation is open by \cite[\S2]{Prop}. Hence one may take a pair
+with rational chart coordinates in $(-1,1)$. Its simultaneous
+conjugation orbit has dimension $D$ since the common centralizer
+has zero Lie algebra. Choose $D$ of the $2D$ chart directions
+complementary to this tangent space and freeze all remaining
+coordinates at their rational values. Conjugating this slice covers
+a neighborhood of the pair by the inverse function theorem.
+All slice parameters used may be kept a fixed positive distance
+from the boundary of a box consisting of generating pairs.
+
+For all $2m$-letter strings returning within $\exp(-C m^{D+1})$
+write the equations that their adjoint matrices equal identity.
+Conjugation preserves the return condition, so use just the slice.
+After clearing denominators the equations have degrees $O(m)$,
+coefficient norms at most $\exp(O(m))$ at every embedding, and
+values at most $\exp(O(m)-C m^{D+1})$. Denominators for these
+rational curves can be taken to be powers of $1+u^2$ times fixed
+constants. The real specialization theorem of \cite[\S4]{Spec}
+with $D$ variables and fixed precision makes every retained string
+the identity at one generating pair. Its generated group is not
+virtually solvable by connected simplicity and density. The strong
+Tits alternative and the free tree comparison in Section 4 on the
+discrete group give return at most $e^{-cm}$ there, uniformly
+in the pair. The labelled probabilities are unchanged. Taking
+$m\le c'X^{1/(D+1)}$ and using the later-time ball comparison proves
+the input.
+
+On this rectangle $\Delta$ for the lazy pair is uniformly bounded
+below by continuity and compactness. Apply \eqref{higher} and the
+numerical induction of Section 10 with $40$ replaced by $C_*$
+and $\gamma=1/(D+1)$. At time $2\lceil X\rceil$ this proves a
+group ball bound $\exp(-cX^\beta)$ for some $\beta>1/(D+1)$.
+The bound holds at arbitrary centers by the translated comparison
+and with any fixed radius multiplier. The same ball bound holds
+for pairs in an open rectangle of lifts to the original $G$, by
+projection with a fixed Lipschitz constant.
+
+\subsection{Paying the low-frequency cost only once}
+\begin{proof}[Proof of Theorem~\ref{simplelaw}]
+Let $T$ be convolution by $\rho$. For $m\ge X/\Delta^2$ take
+a normalized nonnegative Haar indicator $b$ of the ball at
+identity of radius $2e^{-X}$, $A=\|T^m b\|_2$ and $f=T^m b/A$.
+Then
+\[
+ e^{-Q(X,m)}\ll A^2,\qquad
+ \langle f,(I-T)f\rangle\le \log(1/A)/m ,
+\]
+where now $Q$ uses $\rho$. Suppose $A\ge\exp(-\kappa X^\beta)$.
+By the cheap word corollary of \cite[\S3]{Prop} with fixed net
+resolution inside the chosen rectangle, there is a pair in that
+rectangle each moving $f$ by at most
+$C\sqrt{\kappa X^\beta/(m\Delta^2)}$ (allow that much slack
+in the cost). For its lazy signed operator $S$ it follows that
+\[
+  \langle f,S^{2\lceil X\rceil} f\rangle
+       \ge \exp(-C'\kappa X^\beta)
+\]
+by Jensen. As $f$ is a positive mixture of translates of $b$
+of mass $A^{-1}$, the same pairing is at most
+$A^{-2}\exp(-cX^\beta)$ by the group ball estimate for that very
+pair. Choosing $\kappa$ sufficiently small is a contradiction.
+The case of zero energy also allows the indicated positive slack.
+Thus $Q(X,m)\gg X^\beta$.
+
+Apply the transverse tuples lemma of \cite[\S14]{Prop} with log
+resolution $X/2$ to get the bound for subgroup tubes at even
+times. To allow arbitrary translates, two independent hits force
+a return to a conjugate subgroup within twice the radius under the
+doubled law. This proves the first statement at all indicated times.
+
+For symmetric $\mu$ let $U$ be its average. Apply the first result
+to $\mu^{*2}$. On $G/H$ the $n$-step norm on any normalized ball
+indicator under $U$ is bounded by that under $((I+U^2)/2)^n$,
+by the scalar inequality used in Corollary~\ref{dense}. A hit
+gives overlap bounded below between translated indicators at
+twice the radius. Their doubling constants are uniform since the
+balls are projections of group balls with invariant quotient
+measure and the group balls have a uniform covering bound.
+The squared norm under the lazy square is at most a return to
+a conjugate subgroup tube at four times the radius. This proves
+the symmetric version. The support of the square still generates
+densely by the even word argument. Continuity of $\Delta$ follows
+from the finite list of subgroups up to enlargement in
+\cite[\S2]{Prop} and compactness of conjugation parameters.
+\end{proof}
+
+\begin{corollary}[Uniform spectral tails]\label{allrank}
+For any irreducible of highest weight norm $h$ sufficiently large
+put $X=\log h$ and $P=\widehat\rho$. With constants depending
+only on $G$ and the metric, let
+$\Pi={\bf1}_{[1-c_0\Delta^2 X^{\beta-1},1]}(P)$.
+Then
+\[
+ \max\left\{\frac{\operatorname{rank}\Pi}{\dim P},
+       \sup_w\|\Pi w\|^2\right\}\le \exp(-c_1 X^\beta),
+\]
+for unit highest weight translates $w$.
+\end{corollary}
+\begin{proof}
+Lift to the simply connected cover. In the tensor of fundamental
+representations with the highest weight multiplicities, the
+highest weight vector is the tensor of the corresponding highest
+vectors. Some multiplicity is at least $c h$. For that fundamental
+factor the modulus of the coefficient is at most
+$\exp(-c\,d(g,H)^2)$ with $H$ the stabilizer of the highest
+weight line, projected to $G$. Indeed the projective action descends
+as the center acts by scalars, and the orbit embedding of $G/H$
+has Lipschitz inverse by compactness and immersion. Use the identity
+for line projectors in Theorem~\ref{realrank} and the finite
+number of fundamental types. Thus the entire coefficient has
+modulus at most $\exp(-c\sqrt h)$ outside the $e^{-X/4}$-tube.
+Take $n=\lceil C X/\Delta^2\rceil$ in Theorem~\ref{simplelaw}.
+The $n$-th moment is at most $\exp(-c'X^\beta)$ and dominates
+$(1-c_0\Delta^2 X^{\beta-1})^n\|\Pi w\|^2$ by laziness. Take
+$c_0$ small and average as before.
+\end{proof}
+
+The time normalization in Theorem~\ref{simplelaw} is necessary
+already at a fixed target probability. For a family with
+$\Delta\to0$ the finite tests of \cite[\S2]{Prop} give a unit
+vector in a fixed bounded list of nontrivial representations
+with lazy energy $O(\Delta^2)$. Until time $o(\Delta^{-2})$
+its expected squared displacement tends to zero. The common
+stabilizer lemma puts probability tending to one in a tube of
+any fixed positive radius about one proper subgroup. This does
+not prove that the factor $X$ in the time is optimal. Linear
+growth of the return logarithm at this time would be much stronger
+than the sublinear power proved here.
+
+
+\subsection{No spacing loss in the one-parameter exponent}
+\begin{corollary}\label{originalpower}
+For the original nine directions, without holding, there are absolute
+$c,C>0$ and $\beta_1>1/2$ such that for every sufficiently small
+real $t>0$, $X\ge C$,
+\[
+ \sup_{H,x,y}\mu_t^{*n}\big((xHy)^{(e^{-X})}\big)
+       \le \exp(-c X^{\beta_1})\qquad(n\ge C X/t^2).
+\]
+For $X=\log h\ge C$ the projector estimate in
+Corollary~\ref{allrank} holds for $|\widehat\mu_t|$ with
+$\Delta^2 X^{\beta-1}$ replaced by $t^2 X^{\beta_1-1}$ and
+$\beta$ by $\beta_1$ in the conclusion. At much finer resolutions,
+$X\ge C U^2$, the original subgroup tube probability is already
+at most $\exp(-c\sqrt X(\sqrt X/U)^\omega)$ for $n\ge C X$.
+\end{corollary}
+\begin{proof}
+Use $\rho=(\delta_1+\mu_t^{*2})/2$. We have
+$\Delta(\mu_t^{*2})\asymp t$: the upper bound uses the identity
+subgroup, and the lower bound follows from the fixed finite
+representation tests in \cite[\S2]{Prop} by Taylor expansion
+since the doubled letters have fixed positive mass and the
+directions span. Repeat the preceding group ball argument at
+$m\ge X/t^2$. In place of cheap words from an open rectangle
+use the two real rotations squared, each raised to the same
+integer $k=O(1/t)$ so that $2k\phi(t)$ belongs to a fixed
+compact interval of small positive angles. Such $k$ exists
+by rounding. Each resulting letter moves $f$ by at most
+\[
+              C t^{-1}\sqrt{\log(1/A)/m}
+\]
+by its unpowered square's mass and telescoping. This pair lies in
+the real rotation subgroup and has equal Cayley parameters bounded
+above and below. Theorem~\ref{acc} and its proof for perpendicular
+pairs give the required lazy pair group ball bound with
+$\beta_1=(1+\omega)/2$. Indeed ambient balls meeting the subgroup
+cut out subsets of intrinsic balls with at most a fixed enlargement
+by the compact embedding. The Jensen argument therefore gives
+$Q(X,m)\gg X^{\beta_1}$. Transfer to arbitrary subgroup tubes
+and remove laziness as in Theorem~\ref{simplelaw}. The moment
+argument of Corollary~\ref{allrank} at an even time gives the
+absolute spectral statement.
+
+For the shorter time assertion, take $k=1$ and use the actual
+spacing in the same argument at $m\ge X$. The exponent is then
+$F=\sqrt X(\sqrt X/U)^\omega$. The spanning version of the
+transverse tuples lemma applies: the square law has the required
+doubled letters, and any extra mass only improves their individual
+displacement control. Its spatial hypothesis holds at the half
+log resolution for $X\ge C U^2$, and $F$ absorbs the logarithmic
+subtraction on increasing $C$. The same passage from the lazy
+square proves the result.
+\end{proof}
+
+A failure as in \cite[\S14]{Prop} would still be compatible with
+the fractional rank here. The power $X^{\beta_1}$ is smaller than
+a constant times $X$ asymptotically, and the width loses the
+factor $X^{1-\beta_1}$. To see the exact deficit, a bound with
+$\beta_1=1$ in the first assertion alone would give a fixed power
+saving in every type at a fixed multiple of $t^2$ by the same
+even moment proof. Summing and applying the full-dimension theorem
+would give the uniform diffusive gap.
+
+
+\subsection{One exceptional set for all algebraic-coefficient curves}
+A concurrent discriminant estimate in \cite{Persistent} gives a
+stronger starting power on a line. The important point is that
+compression improves even the power supplied by an optimal
+separation estimate for general lists of polynomials.
+
+\begin{theorem}\label{lineescape}
+There is a set $E\subset\mathbb R$ of Hausdorff dimension zero with
+the following simultaneous property. Fix $t\notin E$, a compact
+connected group with simple Lie algebra, and a symmetric probability
+$\mu$ containing finitely many positive-mass atoms generating densely,
+whose adjoint entries in some common basis are algebraic over
+$\mathbb Q(t)$.
+For some $\beta_2>2/3$ depending only on the group,
+\[
+ \sup_{H,x,y}\mu^{*n}((xHy)^{(e^{-n})})
+                    \le \exp(-c_\mu n^{\beta_2})
+\]
+for $n$ sufficiently large depending on the law and the indicated
+data. Arbitrary further symmetric noise is allowed. In
+Corollary~\ref{allrank} one may use $|\widehat\mu|$ and $\beta_2$,
+with law-dependent positive constants. This includes the original
+nine directions. Unlike Corollary~\ref{originalpower}, this is a
+fixed-parameter statement.
+\end{theorem}
+\begin{proof}
+We recall the metric argument of \cite{Persistent}. For a prescribed
+sequence of lists of $\le e^{O(l)}$ nonzero integer polynomials of
+degree and log coefficient norm $O(l)$, outside a dimension-zero
+set each absolute value at $t$ is at least $\exp(-C_t l^{3/2})$.
+Indeed let $P$ be a primitive irreducible factor with
+$w=\deg P+\log\|P\|_1$ and $H_P=\log^+(1/d(t,Z(P)))$.
+Outside such an exceptional set $H_P\ll_t\min(w^2,l)$ simultaneously:
+cover the roots of all irreducibles with $k-1<w\le k$ by disks
+of radius $e^{-Bk^2}$, and the roots of the list at $l$ by disks
+of radius $e^{-Bl}$. The respective counts are at most $e^{O(k^2)}$
+and $e^{O(l)}$. The union of the two limsup sets has dimension
+$O(1/B)$ by summation. Intersect over integer $B$ and include
+the countable exact roots, absorbing finitely many exceptional levels.
+
+The nonzero integer discriminant implies
+$\sum_{i<j}\log^+(1/|z_i-z_j|)\le Cw^2$ for roots $z_i$ of $P$,
+by bounding positive log distances using twice the product of
+the two maxima of one and the root moduli, and the Mahler measure
+bound. Thus at most $1+Cw/\sqrt s$ roots lie within $e^{-s}$
+of $t$ for $s\ge2$. Integrating the count through $H_P$ gives
+$-\log|P(t)|\le C(w+H_P+w\sqrt{H_P})\ll_t w\sqrt l$.
+The sum of factor weights including multiplicities is $O(l)$ by
+multiplicativity of Mahler measure and the coefficient bound
+$\|P\|_1\le2^{\deg P}M(P)$. This proves the list estimate.
+
+Take all finite alphabets of square matrices of every size
+over $\mathbb Q(T)$, with identity allowed. For each, list
+the nonzero numerators of determinants of all square submatrices
+of each word minus identity, after clearing denominators by a fixed
+integer polynomial to a power $O(l)$ at length $l$. Degrees and
+log coefficient norms are $O(l)$ by submultiplicativity, and
+there are at most $e^{O(l)}$ entries. Take the countable union
+of the dimension-zero exceptional sets. At a transcendental $t$
+outside this union every such nonzero minor has absolute value
+at least $\exp(-C_t l^{3/2})$, since clearing costs $e^{O_t(l)}$.
+The constants here may also depend on the formal alphabet.
+
+Here is why the minors handle arbitrary algebraic extensions.
+Given the selected generators and their inverses, let $K$ be the
+finite extension of $\mathbb Q(t)$ generated by their adjoint
+entries. Replace every scalar by its multiplication matrix in a
+fixed basis of $K/\mathbb Q(t)$. The resulting block alphabet is
+one of those above evaluated at $t$ by transcendence. A nonzero
+scalar entry of an evaluated word minus identity gives an
+invertible block. Its determinant is the product of its conjugates
+over $\mathbb Q(t)$, each bounded by $e^{O_t(l)}$ since the
+conjugate letters are fixed matrices. The chosen entry itself
+is therefore at least $\exp(-C'_t l^{3/2})$ in modulus. This
+bounds the distance of every nonidentity word from identity in
+the adjoint group by the same lower bound after changing constants.
+No regularity of the choice of algebraic branches in $t$ is needed.
+
+For the uniform lazy signed law on the selected alphabet the
+discrete return bound from Section 4 and the last separation
+give the input $Q(X,m)\ge c\min(m,X^{2/3})-C$ for $X$ large,
+with constants allowed to depend on the data. Work in the adjoint
+group. In \eqref{higher} one can keep $b,B$ independent of the
+distance to nongeneration if one allows the alternative
+\[
+                       Q(X,2m)\ge c m\Delta^2-C
+\]
+for this law. Indeed the only use of the lower bound on $\Delta$
+was in the subgroup case, where either $Q(aX/4,m)\ll K$ or
+$m\Delta^2\ll K$ with group constants by the transverse tuples
+lemma. In the latter case $E'\ge K-C_0$ suffices. This alternative
+closes the induction of Section 10 directly since its target
+$F(X,2m)$ is at most $2m$ above the base time. Choose the multiplier
+of $F$ small depending on the law and then increase the base scale
+to absorb additive constants. The strict gain in the exponent
+therefore depends only on the group.
+
+Apply this argument to the finite alphabet of all two-letter
+products from the selected atoms and their inverses. It generates
+densely by connectedness. The lazy square of $\mu$ dominates a
+positive multiple of its lazy signed law. The positive bump and
+Jensen comparison in Theorem~\ref{realrank}, now on the group,
+transfers the improved group ball estimate at time of order $X$
+to that lazy square. Equivalently use the proof of
+Theorem~\ref{simplelaw} with the fixed selected pair replaced by
+this finite alphabet: the energy comparison constant is the
+reciprocal of its dominated mass. At any fixed positive multiple
+of $X$ the same argument works by reducing the exponent's
+multiplicative constant. Passing to subgroup tubes and removing
+laziness as before proves the statement. The even moment proof
+gives the spectral conclusion.
+\end{proof}
+
+The exceptional set may be chosen to omit all real algebraic numbers. At such
+numbers the same nonzero entry bound follows directly with a
+linear exponent by the field norm and clearing fixed denominators.
+The argument concerns many simultaneous choices of the alphabet
+at a single parameter. It gives no uniformity as that parameter
+approaches the exceptional set.
+
 \section{Scope}
 For comparison the inverse-logarithmic estimate in \cite[\S40]{SF}
 works for every real parameter and gives the sharp range
-$t^2\log^{0.274934}(1/t)\log h_{\max}\to0$. The gain here uses
+$t^2\log^{0.274934}(1/t)\log h_{\max}\to0$. The all-frequency reciprocal result uses
 additional arithmetic information. In particular, an arbitrary
 rational approximation to a real parameter need not have a denominator
 within our budget at the accuracy required by the moving representation.
@@ -965,15 +2156,30 @@ loss but still needs the angular input. Uniform diffusive expansion
 for every small real spacing remains open. No inference about a four-dimensional
 mass gap is intended.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \raggedright
+\bibitem{Persistent} J. Gray, \emph{Persistent Angular Collisions and the Real Spacing Problem},
+\href{https://github.com/Jason1649/Math/blob/66f011288cc4dd2904b7bb615d103829c1a30f24/research/arithmetic-to-physics/purity-and-confinement/Persistent-Collisions.tex\#L788}{discriminant estimate and sharpness for polynomial lists}, December 2026.
+\bibitem{Lie} P. Etingof, \emph{Lie Groups and Lie Algebras II},
+MIT 18.755, Spring 2024, lectures on root systems and
+\href{https://live.ocw.mit.edu/courses/18-755-lie-groups-and-lie-algebras-ii-spring-2024/mit18_755_s24_lec15.pdf}{compact real forms}.
+\bibitem{Audit} J. Gray, \emph{Audit of Spectral Faithfulness},
+\href{https://github.com/Jason1649/Math/blob/824e23b4558f224f56245db4edaf618a25134b30/research/arithmetic-to-physics/purity-and-confinement/AUDIT-Spectral-Faithfulness.tex\#L445}{further research on unrestricted real spacings},
+especially the compression lemma and the global angular alternative,
+December 2026.
+\bibitem{After} J. Gray, \emph{After the reciprocal mesh},
+research handoff, 23 December 2026, especially the bad-time alternative.
+\bibitem{Peng} X. Peng, \emph{Exponential Separation, Local Spectral
+Gap and the Stuck--Zimmer Conjecture},
+\href{https://hexagonmath.org/pdf/2612.03170v1}{Hexagon 2612.03170v1},
+Section 3.
 \bibitem{B} E. Breuillard, \emph{A strong Tits alternative},
 \href{https://arxiv.org/abs/0804.1395}{arXiv:0804.1395}.
 \bibitem{BG} J. Bourgain and A. Gamburd,
 \emph{On the spectral gap for finitely-generated subgroups of $\SU(2)$},
 Invent. Math. 171 (2008), 83--121.
 \bibitem{Prop} J. Gray, \emph{Propagation of Spectral Failure},
-companion manuscript, December 2026, sections 2, 5 and 6.
+companion manuscript, December 2026, especially Sections 2--3 and 14.
 \bibitem{HdS} W. He and N. de Saxc\'e, \emph{Sum-product for real Lie groups},
 \href{https://arxiv.org/abs/1806.06375}{arXiv:1806.06375}.
 \bibitem{SF} J. Gray, \emph{Spectral Faithfulness under Arithmetic Refinement},
@@ -983,7 +2189,7 @@ research manuscript, December 2026, sections 1--2, 7, 21, 23, 37--43.
 December 2026. These sections use Sections 1--4 of the earlier version
 of the present paper, commit \texttt{47cee0cb2774}.
 \bibitem{Spec} J. Gray, \emph{Simultaneous Arithmetic Specialization},
-companion manuscript, December 2026, Section 6.
+companion manuscript, December 2026, Sections 4, 6 and 7.
 \bibitem{Tao} T. Tao, \emph{Product set estimates for non-commutative groups},
 \href{https://arxiv.org/abs/math/0601431v3}{arXiv:math/0601431v3},
 Theorem 6.10.

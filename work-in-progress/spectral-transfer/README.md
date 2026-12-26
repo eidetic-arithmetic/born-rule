@@ -1,6 +1,25 @@
 # Spectral Transfer
 
-**Research drafts — 23 December 2026.** Jason Gray. Four manuscripts extracted from the spectral-faithfulness program. The papers and source versions below are unchanged archival snapshots, not Lean certifications or refereed publications.
+**Research drafts — 23 December 2026.** Jason Gray. Four manuscripts extracted from the spectral-faithfulness program. The original papers and source versions are preserved alongside the later archival snapshots, not Lean certifications or refereed publications.
+
+## December 26 UTC research draft update (original December 23 UTC proofs)
+
+The [current Escape and Diffusion](Escape-and-Diffusion.pdf) and [current Propagation of Spectral Failure](Propagation-of-Spectral-Failure.pdf) are exact later source versions, with source pins below. The previous [Escape and Diffusion PDF](Escape-and-Diffusion-initial.pdf) and [TeX](Escape-and-Diffusion-initial.tex), and [Propagation PDF](Propagation-of-Spectral-Failure-initial.pdf) and [TeX](Propagation-of-Spectral-Failure-initial.tex) are retained unchanged; the exact earlier cited dependency is also unchanged.
+
+- Escape and Diffusion §§8–11 (last original research checkpoint December 23 21:13:52 UTC, `6ccc8eb074769912b4f654ca1790f8ef4dd0192c`): exact all-frequency gap for the stipulated arbitrarily deep subdivisions of the equal-angle reciprocal-mesh rotations; two-resolution return recurrence and subgroup-tube escape in every compact connected simple Lie type. Theorem 11.1 gives stretched-exponential tube escape for lazy symmetrized laws with exponent β>1/(D+1) at time at least CX/Δ². For the original signed nine directions, Corollary 11.4 gives β>1/2; for fixed densely generating algebraic-in-parameter alphabets, Theorem 11.5 gives β>2/3 off one Hausdorff-dimension-zero exceptional set across all finite extensions of Q(t). These do not control the least eigenvalue uniformly in height and every real spacing.
+- Propagation §§13–14 (last original research checkpoint December 23 21:11:58 UTC, `66f011288cc4dd2904b7bb615d103829c1a30f24`): in the stated setting a single very slow vector forces near-full aggregate spectral dimension at a lower height. A fixed power saving in the aggregate slow count at a sufficiently small fixed multiple of t² would settle the all-real lower bound; the known subpolynomial fractional saving does not.
+- The [new Persistent Collisions sequel](../persistent-collisions/) removes the spacing logarithm in its high-frequency bound but still has the log-height factor. The previous seven-page reciprocal-mesh audit should not be interpreted as a review of these later chapters.
+
+No fresh analytic or Lean proof audit, or PDF rebuild, is claimed for these added chapters.
+
+| File | Source Git blob | SHA-256 |
+| --- | --- | --- |
+| `Escape-and-Diffusion.pdf` | `928cbaba262009111665ed8ae41bf2923a04dea8` | `8d936881c02f78fa1266f1c5899f3dab219fcaea5eebe9e7d635bcf8f5a22d4c` |
+| `Escape-and-Diffusion.tex` | `74658bf49f1f15e20af50f80797994424994bb86` | `24c10cff89c0a63107c1eea3c3ea836a51c672a26f6dd80c65a1be9f17a19e4b` |
+| `Propagation-of-Spectral-Failure.pdf` | `afdb23ed7ee5019e1e158a579f6af9edcbc9640f` | `0b799b3e5a1530f92a5c8837772f9840cdee314e9a68d82bc4e2fa2585e42b3e` |
+| `Propagation-of-Spectral-Failure.tex` | `e0c8763fc6c214679f492426eb3de38db8b245a3` | `9447248decfb716229a706217c9f686436d5b0b66d4a5b9dad31cbfe6650eb3f` |
+
+The original source identities below describe the preserved initial snapshots, not the updated pairs.
 
 ## Where to start
 
@@ -44,4 +63,4 @@ The weighted algebraic-rotation comparison in Escape and Diffusion concerns SU(2
 
 ## Further research on arbitrary real spacing
 
-[Persistent Angular Collisions and the Real Spacing Problem](../persistent-collisions/) collects the continuation through §39 together with the extended audit through §34 and its exact cited earlier source. The all-real spacing problem remains open; the reciprocal-mesh manuscripts and original audit above are unchanged.
+[Persistent Angular Collisions and the Real Spacing Problem](../persistent-collisions/) collects the continuation through §53 together with the extended audit through §38 and its exact cited earlier source. The all-real spacing problem remains open; the previous reciprocal-mesh manuscripts and original audit remain preserved.

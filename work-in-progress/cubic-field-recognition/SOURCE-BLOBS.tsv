@@ -18,3 +18,11 @@ Source snapshot	Source path	Public relative path	Git blob SHA
 1d6246684c3ee89cd0e80c73101ff9559cce6614	research/arithmetic-to-physics/sections/recover.tex	sections/recover.tex	a7ed8987dab14f17443437dac9d9ef379b2e6bd6
 1d6246684c3ee89cd0e80c73101ff9559cce6614	research/arithmetic-to-physics/sections/relaxation.tex	sections/relaxation.tex	7513c082eca34cc0c8ba4afabbdf27234fe2f26b
 1d6246684c3ee89cd0e80c73101ff9559cce6614	research/arithmetic-to-physics/sections/synthesis.tex	sections/synthesis.tex	b823466811afa10fc5771ca54f48d0240b8391fa
+5d4b23dea4b188169d942820a78c306b69c1e422	research/arithmetic-to-physics/gate-next/2026-12-26-split-two.md	gate-next/2026-12-26-split-two.md	28354a5586f018e0e087cf1190b4a5d5c7e1bb62
+5d4b23dea4b188169d942820a78c306b69c1e422	research/arithmetic-to-physics/gate-next/check_split_two.py	gate-next/check_split_two.py	b4ee37c63370e591f934ef281e9cf26550ee7856
+5d4b23dea4b188169d942820a78c306b69c1e422	research/arithmetic-to-physics/gate-next/2026-12-26-primitive-rows.md	gate-next/2026-12-26-primitive-rows.md	26aed3d43ee7333036cef59195f0b6ded512df58
+5d4b23dea4b188169d942820a78c306b69c1e422	research/arithmetic-to-physics/gate-next/2026-12-26-six-upper.md	gate-next/2026-12-26-six-upper.md	15d5cb07074ce186413f2514baab86d8fb3ef344
+5d4b23dea4b188169d942820a78c306b69c1e422	research/arithmetic-to-physics/gate-next/check_six.py	gate-next/check_six.py	9fdbe0f4fc607ae78a1edfcbaf29ff9b16589b7a
+5d4b23dea4b188169d942820a78c306b69c1e422	research/arithmetic-to-physics/gate-next/2026-12-26-six-lower.md	gate-next/2026-12-26-six-lower.md	75a56f54586d33af58557c6366e9d3325dff8b43
+5d4b23dea4b188169d942820a78c306b69c1e422	research/arithmetic-to-physics/gate-next/2026-12-26-difference-gates.md	gate-next/2026-12-26-difference-gates.md	c3257bc3160d7a1cba8289257170bf65bf105d2c
+5d4b23dea4b188169d942820a78c306b69c1e422	research/arithmetic-to-physics/gate-next/check_difference_gates.py	gate-next/check_difference_gates.py	68df30ee2a1196242fd375b85b4688d84880f3db
