@@ -70279,9 +70279,9 @@ Use the same shape equation as
 \eqref{optreturnshapeAoutput}, with
 $N$ calculated as follows. In the
 potential part of \eqref{optreturnshapeJ}
-use $G=e^\sigma e^A$ in the twist
-and in $D_G$. Use the actual magnetic
-matrix above in the minimized term.
+use $G=e^\sigma e^A$ in the twist, replace
+$D_G$ by $e^\sigma D_G$ at this $G$, and use
+the new magnetic matrix in the minimum.
 Take twice the traceless gradient in
 $A$ at fixed $P,\sigma$. The kinetic
 part in $A$ is unchanged. In fact the
@@ -70364,4 +70364,4630 @@ their volume ratio at fixed base.
 The coefficient $1/9$ here belongs
 to the eleven-dimensional conformal
 formula.
+
+\section{The five responses have a common contraction domain}
+\label{optareamap}
+
+Use the norms of
+Sections~\ref{optgreen} and
+\ref{optreturnshapeinv}. For the scalar
+$\sigma$ use exactly the full norm
+$\mathcal Y$ of the matrix logarithm,
+now with scalar coefficients.
+Take the sum distance on
+\begin{equation}\label{optareabox}
+  \|P\|\le10^{-6},\qquad
+  \|A\|_{\mathcal Y}\le4\cdot10^{-6},\qquad
+  \|\sigma\|_{\mathcal Y}\le2.5\cdot10^{-7}.
+\end{equation}
+All artificial end traces are zero.
+At each input solve both field problems
+of Section~\ref{optareavary}. Use the
+horizontal triangular map and the
+shape map there. For $\sigma'$ apply
+the flat mixed inverse of
+Lemma~\ref{optreturnshapeinvlem} with
+ordinary source $S$ and flux
+$(I-C)\nabla_5\sigma$.
+
+\begin{lemma}\label{optareamaplem}
+The three outputs, with Lipschitz
+constants measured against the sum
+distance, satisfy
+\[
+\begin{array}{c|cc}
+   &\text{size at zero, below}&
+           \text{Lipschitz constant below}\\ \hline
+ P'&2\cdot10^{-8}&0.113\\
+ A'&2.77\cdot10^{-6}&0.015\\
+ \sigma'&1.4\cdot10^{-8}&0.014
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+\textbf{The magnetic representative.}
+In the adjusted coefficients the three
+vertical multipliers are now
+\[
+         e^{2\sigma/3},\qquad
+         e^{-\sigma/3}e^{-A},\qquad
+         e^{-4\sigma/3}.
+\]
+The sum of the log bounds including
+the horizontal exponents is below
+$6\cdot10^{-6}$. As in
+Lemma~\ref{optreturnshapeStartlem}
+this gives $\|W_G-I\|_{\mathcal A}<0.06201$,
+now with derivative bound
+$1.063\cdot4/3<1.42$. The inverse
+still costs at most $8.2$.
+For $U=B-B_*$ in the closed coframe
+we have
+\begin{align}
+   \operatorname{Lip}_{\mathcal L_4} U
+                &<4.7\cdot10^{-6},&
+   \|U\|_{\mathcal L_4}&<2.5\cdot10^{-11}.
+                                             \label{optareaU}
+\end{align}
+Indeed first compare with zero, using
+$8.2\cdot1.42(5.25\cdot10^{-6})$
+times $3.9\cdot10^{-7}+6\cdot10^{-16}$
+for the change. Then use
+$8.2\cdot1.42(4\cdot10^{-7})$ on
+differences. In the adjusted coframe we
+will use the bounds
+\[
+       b_+=3.71\cdot10^{-7},\qquad
+       b_-=6.1\cdot10^{-9},\qquad
+       b'=4.85\cdot10^{-6}
+\]
+for the field, its part with exactly
+one of the short horizontal legs and
+the Lipschitz constant of the entire
+field. These follow as in the proof of
+\eqref{optreturnshapeXilip}, using
+$1.025$ on the correction.
+
+\textbf{The wall.}
+The new gauge coefficient differs
+from the identity by less than $0.0051$
+and has Lipschitz constant below $1.006$
+in $\mathcal A$, since its non-warp
+log bound is below $1.1\cdot10^{-6}$.
+Use the projection in
+Lemma~\ref{optgaugeproject} and subtract
+the same constant vector
+as in that proof. This gives
+\[
+        \operatorname{Lip}_{\mathcal A}t<4.3,\qquad
+        \|t\|_{\mathcal A}<5.5\cdot10^{-6}.
+\]
+For the size use $4.3(\|r\|_{\mathcal A}
++\|\sigma\|_{\mathcal A}/3)+10^{-86}$
+by the first weight $K^{-1}e^{-r+\sigma/3}$.
+The estimate on differences follows
+using $4\cdot1.006(1.00501+5.5\cdot10^{-6})
+/(1-4\cdot0.0051)$.
+
+The wall data including their new
+factor have Lipschitz bound below
+$9\cdot10^{-7}$ after multiplying by
+$2T^2/L+L/2$. In the calculation of
+Section~\ref{optgaugesolve} take
+$B=5.5\cdot10^{-6}$ there and replace
+the exponential bound $(1-\delta)^{-1}$
+by $(1-1.1\cdot10^{-6})^{-1}$.
+The derivative of the log multiplier
+still costs at most one in the sum
+distance. Thus the old horizontal
+iteration including these wall changes,
+before the modified $\Xi_i$, costs
+less than $0.007$ in Lipschitz norm.
+
+\textbf{The vertical sources.}
+In the following estimates use
+$\mathcal L_2$ on the output.
+Write $a_F=3.574\cdot10^{-7}$.
+We obtain
+\begin{equation}\label{optareaSN}
+ \operatorname{Lip} N<5\cdot10^{-12},\qquad
+ \operatorname{Lip} S<5\cdot10^{-12},\qquad
+                    \|S(0)\|_{\mathcal L_2}<5\cdot10^{-18}.
+\end{equation}
+Here are details of the prices.
+For $N$ the two twist and magnetic
+derivative coefficients still have
+bounds $1.02$ on size and $2.1$ on
+derivative as in
+Lemma~\ref{optreturnshapeStartlem}.
+The extra factors are $e^\sigma$
+and $e^{-\sigma/3}$, respectively,
+on these coefficients. In $S$ the
+magnetic quadratic matrix after taking
+out $1/2$ has bounds $2.05,4.1$ by
+the same exponential estimates, since
+the two-leg block has multiplicity
+two and log derivative $4/3$ in
+absolute value. The twist coefficient
+has bounds $1.02,2.1$.
+
+For the displacement term the normalized
+squared lengths of the proof of
+Lemma~\ref{optreturnshapeStartlem}
+still differ from one by less than
+$0.0053$, with first and mixed second
+derivative bounds $1.02$. This uses
+$\|A\|_{\mathcal A}+\|\sigma\|_{\mathcal A}
+<5\cdot10^{-6}$. The outside multiplier
+$e^{p+\sigma}K^{5/2}$ and its first
+derivative are bounded by $1.02$.
+In the $I_v$ term the vertical squared
+numerator divided by the flat squared
+length and its derivative are bounded
+by $1.02$ as well. The binomial estimate
+at the end of Section~\ref{optreturnshapeStart}
+therefore bounds either displacement
+derivative by $10^{-14}$, with a factor
+eleven in the trace and twenty-two in
+the shape. Including the small curvature
+term $6kK e^p$ in the trace, the two
+total derivative bounds are at most
+\begin{align*}
+  &2.1(a_F^2+b_+^2)+2.04 b_+ b'+10^{-14},\\
+  &\tfrac12(2.1a_F^2+4.1 b_+^2+4.1 b_+ b')
+                                  +10^{-14}+25/\mathcal V .
+\end{align*}
+
+For $S(0)$ first use $K_0$ and $B_*$.
+There is only one periodic label.
+In \eqref{optvolstart} the magnetic
+minus twist part lies between $46000$
+and $47000$, while $45000<I_0(K_0)<47000$.
+Use the first line there and
+$J(K_0)>11627.8042-0.005\cdot11662.99$
+for the lower bounds. The connection
+shift costs less than $0.001$ as in
+Theorem~\ref{optvoltestthm}. The change
+back to $K$ in these coefficients costs
+less than $10^{-75}$ in the same
+rescaled units by \eqref{opttwotiny}
+and the binomial estimates just used.
+The change of field costs less than
+$10^{-21}$ in the unscaled source by
+$\|U(0)\|_{\mathcal L_4}<6\cdot10^{-16}$
+and the quadratic estimates above.
+Thus $(2001+25)/\mathcal V+10^{-21}$
+suffices. This proves \eqref{optareaSN}.
+
+For $A'$ the gradient prices in
+Lemma~\ref{optreturnshapeAmap} are
+unchanged. For $\sigma'$ use
+\[
+ T\operatorname{Lip}_{\mathcal L_4}
+        ((I-C)\nabla_5\sigma)
+ \le 1.01\cdot5\cdot10^{-7}
+                  +2(e^{10^{-6}}-1)<4\cdot10^{-6}.
+\]
+The two Lipschitz bounds in the table
+now follow from
+\begin{align*}
+  15(4.5\cdot10^{-5})+
+       0.61(4.21\cdot10^{-5}+5\cdot10^{-12}T^2)&<0.015,\\
+  15(4\cdot10^{-6})+
+       0.61(5\cdot10^{-12}T^2)&<0.014 .
+\end{align*}
+The first two outputs at zero are
+unchanged. For the last use
+$0.61 T^2(5\cdot10^{-18})$.
+
+\textbf{The horizontal return.}
+We bound the Lipschitz constants of
+the modified $\Xi_3\pm\Xi_4$ by
+$5\cdot10^{-12}$ and $5\cdot10^{-13}$
+respectively. In the calculation of
+\eqref{optreturnshapeXilip} the shape
+gradient bound is unchanged. For the
+additional area squares use coefficient
+$7a_i/18$, the two gradient slots
+together bounded by $5\cdot10^{-7}/T$
+with Lipschitz constant $2/T$.
+The term with $w_i$ is negligible by
+\eqref{opttwowarp}. Both kinds of
+gradient terms together cost at most
+$3\cdot10^{-5}/T^2$. The twist price
+is again $2.1 a_F^2$. The displacement
+price is bounded by $2\cdot10^6/\mathcal V$
+including the old terms, by the last
+calculation of
+Lemma~\ref{optreturnshapePmap} with
+the new multiplier $e^\sigma$.
+In the magnetic term the new coefficient
+bounds without the indicator are still
+$1.02,2.1$ by the three multipliers
+above and the horizontal log derivatives
+bounded by two. Use $b_\pm,b'$ and
+$j_+=2,j_-=1$ as before. The total
+for either sign is bounded by
+\[
+     \frac{3\cdot10^{-5}}{T^2}+2.1a_F^2+
+       \frac{2\cdot10^6}{\mathcal V}+
+        \tfrac{j_\pm}2(4.2 b_\pm^2+2.04 b_\pm b').
+\]
+Finally \eqref{optmaxsupply} and the
+two uses of the ratio give
+$0.007+3.84 T^2(6\cdot10^{-12})<0.113$,
+as asserted.
+\end{proof}
+
+\section{Five metric equations and outward area flux}
+\label{optareasolve}
+
+We can now solve the missing trace
+and the previous four equations on
+one geometry. In particular the new
+trace has an explicit boundary effect.
+
+\begin{theorem}\label{optareasolvethm}
+For each $0\le3k\mathcal V\le12$
+there is a unique simultaneous solution
+in \eqref{optareabox} of the following
+equations with the metric, frozen
+stress, field classes and end data of
+Section~\ref{optareavary}:
+\begin{enumerate}
+ \item both short horizontal null
+ equations and all three vertical null
+ equations, with the five corresponding
+ true wall conditions,
+ \item the source-free relative Maxwell
+ equation and stationarity for the
+ stated wall connection variations,
+ with finite field energies.
+\end{enumerate}
+It has the data symmetries and is
+smooth up to the true walls away from
+the artificial ends. It satisfies
+\begin{align}
+ \|P\|&<3.9\cdot10^{-7},&
+ \|A\|_{\mathcal Y}&<2.82\cdot10^{-6},\nonumber\\
+ \|\sigma\|_{\mathcal Y}&<6\cdot10^{-8},&
+ \|B-B_*\|_{\mathcal L_4}&<1.54\cdot10^{-11}.
+                                             \label{optareasize}
+\end{align}
+At the two artificial ends the total
+area flux in the outward convention obeys
+\begin{equation}\label{optareaout}
+         -\mathcal L_v/\bar w_v>83+6k\mathcal V .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The box has sum radius at most
+$5.25\cdot10^{-6}$. In each row of
+Lemma~\ref{optareamaplem}, adding the
+size at zero to the radius times the
+Lipschitz bound gives strictly less than
+the corresponding bound in
+\eqref{optareabox}. The complete space
+contraction has constant below $0.142$.
+The fixed point has sum norm below
+\[
+       (2\cdot10^{-8}+2.77\cdot10^{-6}
+                    +1.4\cdot10^{-8})/(1-0.142)
+                       <3.27\cdot10^{-6}.
+\]
+Substitution in the same three rows
+and \eqref{optareaU} proves
+\eqref{optareasize}. Conversely any
+solution in the box uses the unique
+finite-energy fields at its metric and
+solves each of the mixed inverse equations
+at that same input. This proves uniqueness
+and gives the symmetries by equivariance.
+
+We spell out the changes to the regularity
+proof of Theorem~\ref{optreturnshapejointthm}.
+Every periodic derivative of $\sigma$
+is bounded with full gradient in rectangle
+$L^4$ after decreasing the exponential
+weight. Its trace is bounded in
+$H^{1/2}$ in $s$. Multiplication by
+$e^{\sigma/3}$ in the two wall
+momentum equations therefore still gives
+$H^{1/2}$ Neumann data for $p,r$:
+the transverse components and the first
+weighted momentum of the wall gradient
+are Lipschitz by the first-order identities
+in Theorem~\ref{optgaugejoint}, using
+the changed matrix in both components.
+The new gradient products are in rectangle
+$L^2$, including their periodic derivatives.
+The same substitution $e^p$ and the ratio
+equation give local rectangle $W^{2,2}$
+for $P$ up to the walls. In the new
+divergence equation the two rectangle
+directions have the common coefficient
+$e^p$. Testing with $e^{-p}$ times a
+smooth test gives the Laplace equation
+with the homogeneous Neumann condition
+and a further $L^2$ product of first
+derivatives. This is the scalar case
+of the inverse coefficient argument for
+$A$, giving $W^{2,2}$ for both vertical
+unknowns with all periodic derivatives.
+
+The three new magnetic multipliers
+preserve the splitting by the wall normal
+leg. Thus the reflected Maxwell estimate
+in Theorem~\ref{optreturnshapejointthm}
+applies with precisely the same exponents.
+It gives $W^{1,q}$ for every finite $q$
+locally up to the walls. Returning
+to the rectangle equations now gives
+right sides in every finite $L^q$,
+with wall data improving as the traces
+do. The same H\"older and tangential
+differentiation steps, now including the
+scalar Neumann equation, give smoothness.
+
+Finally $\|H_v\|_{\rm op}\le|\sigma|
++\|A\|_{\rm Frob}/\sqrt2<2.06\cdot10^{-6}$.
+Use the last strain estimate of
+Theorem~\ref{optvoltestthm} with the
+additional $2|b|/3$ and with $e^b$
+in the winding multiplier. We obtain
+\begin{align}
+ \mathcal S_v
+   &<28792000\cdot2.88\cdot10^{-6}
+          +28753000\cdot2.06\cdot10^{-6}
+          +3.9\cdot10^{-7}+0.75<143 .
+                                            \label{optareaprice}
+\end{align}
+Indeed $(47000+0.001)
+\exp(6\cdot10^{-8}+7.5\cdot2.06\cdot10^{-6})
+-47000<0.75$. Apply \eqref{optvolineq}
+with $\mathcal P_v=\mathcal T_v=\mathcal D_v=0$.
+At the walls \eqref{optareawall} gives
+zero area flux, so the total is at the
+two ends. The total conormal flux is
+well defined by \eqref{optareatrace}
+tested for the boundary functional
+using the constant extension of one.
+This does not require bounded classical
+derivatives at the four corners.
+\end{proof}
+
+The negative outward derivative across
+the ends is a condition for continuation
+into the rest of the compact space.
+There are still independent equations
+for the other horizontal and mixed
+entries, the external block and the
+other wall variations. The tied warp
+has zero normal derivative at the walls,
+so the first horizontal junction still
+fails. Also the proof at the end of
+Section~\ref{optvoltest} still applies
+to the frozen Ward identity. In that
+proof the same bound on $G$ works with
+$2.06\cdot10^{-6}$ in place of
+$2\cdot10^{-6}$ and the wall gradient
+is bounded by $5.5\cdot10^{-6}$,
+giving $\omega_4<10^{-10}\omega_3$.
+The existence assertion here is for
+the five listed metric equations.
+
+\section{The two-circle area increases throughout the central half}
+\label{optarearise}
+
+The end flux could in principle
+reflect a change concentrated very
+close to the artificial ends. The
+relative class and the solved field
+allow a test at any interior section.
+Write $\overline{\sigma}(s)$ for the
+flat average over all remaining
+variables at fixed $s$.
+
+\begin{theorem}\label{optarearisethm}
+On the solution of
+Theorem~\ref{optareasolvethm},
+\begin{align}
+ \overline{\sigma}(s)&>
+                29(T^2-s^2)/\mathcal V
+                         &&(|s|\le0.999T),\nonumber\\
+ |\sigma-\overline{\sigma}|&<1.01\cdot10^{-10}
+                         &&(|s|<T).
+                                            \label{optarearisebound}
+\end{align}
+In particular at every point of
+$|x|\le0.02$, including both true
+walls, the optical circle area ratio
+$e^\sigma$ exceeds $1+10^{-10}$.
+The physical circle area ratio relative
+to the printed trial is $e^{7\sigma/9}$.
+\end{theorem}
+
+\begin{proof}
+\textbf{The period on a tent.}
+Use a continuous piecewise linear
+function $\psi$ zero at both ends
+and one at a prescribed $s_*$ in
+the interior, affine on each of the
+two subintervals. Its mean and variance
+are $1/2$ and $1/12$ independently of
+$s_*$. Repeat the two completed squares
+of Theorem~\ref{optvolgapthm} with
+weight $\psi$, using only $0\le\psi\le1$
+in the error $\delta$. The resulting
+linear term $\mathcal P_v(\psi)$
+is \eqref{optvolperiod} with the new
+weight inserted. The perpendicular
+part still vanishes since the dual
+has a first leg. For the parallel part
+we can subtract the constant $1/2$
+from the weight by the full relative
+condition. Thus
+\[
+       |\mathcal P_v(\psi)|
+          \le\mathcal V\cdot5.84\cdot10^{-9}
+             \frac{1.025\cdot1.54\cdot10^{-11}}{\sqrt{12}}
+                       <12.1 .
+\]
+We used the change from the closed to
+the unadjusted coframe, just the shear
+$a s E^2$ with $aT<0.02404$.
+This subtraction uses both the localized
+and the full cohomological information.
+
+By \eqref{optvolstart}, \eqref{optareaprice},
+$w_v>0.994$ and $k\ge0$, equation
+\eqref{optareatrace} now gives
+\begin{align*}
+ \mathcal V\int e^p(\partial_1\sigma)\psi'\,d\mu
+   &=\mathcal V\int S\psi\,d\mu\\
+   &>\tfrac{0.994}2(227.5-0.014-143)-0.27-12.1 .
+\end{align*}
+The cost of replacing $e^p$ by one
+on the left, when $|s_*|\le0.999T$,
+is at most
+\[
+   \mathcal V(3.91\cdot10^{-7})
+          \frac{1.2\cdot10^{-7}}{T\sqrt{T^2-s_*^2}}<0.11 .
+\]
+Here $\|\psi'\|_2=(T^2-s_*^2)^{-1/2}$.
+The remaining integral including its
+prefactor is exactly
+$\mathcal V\overline{\sigma}(s_*)/(T^2-s_*^2)$
+by the zero end traces. This proves
+the first bound.
+
+\textbf{From the section to each point.}
+The ordinary source of the scalar flat
+inverse satisfies
+$\|S\|_{\mathcal L_2}<2.14\cdot10^{-17}$
+by \eqref{optareaSN} and the fixed
+point bound. Put $r_L=L/T<0.0015$.
+Use the series of the proof of
+Lemma~\ref{optreturnshapeinvlem}.
+Subtracting the section mean deletes
+the term with both periodic label
+and wall frequency zero. The squared
+row bound after division by $T^4$
+from positive wall frequencies alone
+is at most
+\[
+   4\sum_{i,j\ge1}
+        ((\pi i/2)^2+(\pi j/r_L)^2)^{-2}
+           \le 2\sum_{j\ge1}(r_L/(\pi j))^3
+           <4r_L^3/\pi^3 .
+\]
+We bounded the decreasing sum in $i$
+by its integral starting at zero.
+For a nonzero periodic label the
+dimensionless mass $m_n=T\sqrt{\eta_n^2+
+|\xi_n|^2}$ exceeds $51$, using
+$2\pi T/Y>51$ when the two short
+frequencies vanish. The zero wall
+frequency contributes at most
+$2\sum_{i\ge1}((\pi i/2)^2+m_n^2)^{-2}
+\le m_n^{-3}$ by the same integral.
+Divide the row norm for such a label
+by its weight, at least $2.71$.
+The total ordinary-source oscillation
+is bounded by
+\[
+ T^2\|S\|_{\mathcal L_2}
+    \max\left\{\sqrt{4r_L^3/\pi^3},
+       \ \frac{\sqrt{51^{-3}+4r_L^3/\pi^3}}{2.71}\right\}
+                                  <9.83\cdot10^{-11}.
+\]
+For the flux $(I-C)\nabla_5\sigma$
+subtract the section mean at cost at
+most twice the supremum bound in
+\eqref{optreturnshapeinveq}. This adds
+at most $30\cdot3.91\cdot10^{-7}
+\cdot1.2\cdot10^{-7}<1.41\cdot10^{-12}$.
+Together these give the second bound.
+Use $T^2/\mathcal V>10^{-11}$ for the
+claim on the central half. The physical
+area uses the additional factor $u^{-2}$
+on the two-plane, giving the last
+statement.
+\end{proof}
+
+\section{The absolute external reading on the five-equation solution}
+\label{optareaexternal}
+
+A null equation is insensitive to a
+multiple of the spacetime metric. We
+now test the absolute source on the
+solution of Theorem~\ref{optareasolvethm}.
+As in Section~\ref{wardtransport} use one
+fourth of the external mixed trace after
+trace reversal. Retain the optical
+notation for $u$ here. Write $S_e$ for
+the regular source in this block other
+than the magnetic four-form, in
+gravitational units. Put
+\[
+          S_{\rm fr}=u^{11}D_G,\qquad f=9\log u .
+\]
+Indeed \eqref{optfrozenmixed} has zero
+full trace, and the displacements have
+no external components.
+
+\begin{theorem}\label{optareaexternalthm}
+Keep the metric of
+Theorem~\ref{optareasolvethm}. The
+external trace-reversed equation,
+even just integrated as below, requires
+\begin{equation}\label{optareaexternalprice}
+    \mathcal V\int K e^p u^{-2}
+                    (S_{\rm fr}-S_e)\,d\mu>1200
+\end{equation}
+for its relative Maxwell solution.
+The same conclusion holds for any
+magnetic field of no greater weighted
+energy than $B_*$. The subtraction
+in this test is the absolute frozen one.
+\end{theorem}
+
+\begin{proof}
+The external Ricci block in the physical
+metric is
+\[
+ R_e=u^2\left\{3k+\tfrac19
+                  (\Delta_h f-|df|_h^2)\right\}.
+\]
+This follows by conformal change, with
+the external Hessian of a basic function
+zero in the product. The magnetic
+contribution after trace reversal is
+$-u^8|B|_h^2/6$. Define
+\[
+     \mathcal R_e=
+          6\mathcal V K e^p u^{-2}
+                 (R_e+u^8|B|_h^2/6-S_{\rm fr}).
+\]
+In the geometry of \eqref{optareametric}
+one has the exact identity
+\begin{align}
+ \mathcal R_e/\mathcal V
+   ={}&18k K e^p+\tfrac23\operatorname{div}_5(C\nabla_5 f)
+        +\langle B,W_G B\rangle_0
+               -6e^{p+\sigma}K^{5/2}D_G .
+                                                \label{optareaexternalid}
+\end{align}
+Here the magnetic pairing is in the
+closed coframe. Indeed the derivative
+term uses $e^{-f}\sqrt{\det h}=K e^p$
+and the magnetic factor is
+$K e^p u^6=K^2 e^{p+2\sigma/3}$.
+
+Write $f=\tfrac32\log K+\sigma$.
+The integrated derivative term after
+multiplication by $\mathcal V$ is
+\[
+   \tfrac23\mathcal L_v-
+         \mathcal V\int\left\{g_0/K+|dK|_5^2/K^2\right\}\,d\mu .
+\]
+In fact $C$ is the identity on the
+artificial ends and $K$ has zero
+normal derivative at the two walls.
+Thus the total flux of $C\nabla_5\log K$
+is exactly that of $\nabla_5\log K$.
+Use \eqref{optareaout} for the first
+term.
+
+Replace the integrated magnetic quadratic
+by its upper bound at $B_*$, by minimality
+or by hypothesis. Its value at
+$P=A=\sigma=0$ is the integral of
+\[
+         |dK|_5^2/K^2+|\mathsf X|_0^2/K .
+\]
+The first term cancels exactly. The
+change of metric in the upper bound
+costs less than $141$ after multiplying
+by $\mathcal V$. Indeed $B_*$ has
+only horizontal and one-leg slots.
+The largest change in a log weight is
+bounded by
+$3.9\cdot10^{-7}+2\cdot10^{-6}
++6\cdot10^{-8}/3=2.41\cdot10^{-6}$
+for the one-leg slot and less for
+the horizontal one. Their combined
+reference size in these units is less
+than $58000000$ by \eqref{optvolsizes}
+and $|dK|_5<9\cdot10^{-9}$.
+
+For the remaining difference use
+\eqref{factorsource} to write
+\[
+ \frac{\mathcal V}K(|\mathsf X|_0^2-g_0)
+      =\frac2K(t d_*+t^2m_\parallel)<62000 ,
+             \qquad t=1+f_{\rm D}.
+\]
+Here $|K-t|<8\cdot10^{-8}$.
+Also $\mathcal V e^{p+\sigma} K^{5/2}D_G
+>11567$. Indeed $J(K)>11569$ by
+the derivative bounds of
+Theorem~\ref{frozenwindfit}. The
+factor in the squared lengths is
+bounded above by
+$e^{2.06\cdot10^{-6}}(1+7\cdot10^{-6})^2$
+and $p+\sigma>-4.5\cdot10^{-7}$.
+The curvature term costs less than
+$72.4$. In total
+\[
+       \int\mathcal R_e\,d\mu
+        <72.4-\tfrac23(0.994)83+141+62000
+                                     -6\cdot11567<-7200 .
+\]
+This proves \eqref{optareaexternalprice}.
+\end{proof}
+
+The proof uses only the regular external
+equation on the band, with the actual
+one-sided derivatives of its metric.
+In particular it has not imposed the
+trace-reversed external \emph{junction}.
+To see the size of that omission, the
+pure magnetic Yang--Mills wall stress
+has external entry $-\rho_w$ and full
+trace $-6\rho_w$. Its trace-reversed
+entry in ten wall dimensions with
+the junction coefficient $1/9$ is
+$-\rho_w/3$. The external mixed
+second fundamental form is
+$-u\,n(\log u)$, for $n$ the optical
+outward unit normal. Thus the required
+derivative is
+\[
+            n f=3 u^{-1}\kappa_{11}^2\rho_w ,
+\]
+whereas the five-equation solution has
+$n f=0$. The new flux in
+\eqref{optareaexternalid} would be
+positive. Its scale in the homogeneous
+comparison is $2\mathcal V H>7800$
+in the units of the last display of
+the proof. We next allow this response
+while keeping the area equation.
+
+\section{An independent scale for the external equation}
+\label{optexscale}
+
+We keep the five equations, including
+their true wall data, and now impose
+the external equation with its own
+junction. There is still a useful
+cancellation in the horizontal
+equations. It comes from using the
+\emph{absolute} equation to remove an
+entire Laplacian.
+
+Use $c$ in this section and the following
+ones for a common change of base scale,
+distinct from the longitudinal change in
+Section~\ref{optlongGauss}. Set
+\begin{align}
+ K_c=K e^{2c},\qquad w_c=w+c,\quad
+       w=\tfrac12\log K,\qquad
+ h=K_c m+G_{ab}e^a e^b,\qquad
+ u=K_c^{1/6}e^{\sigma/9}.
+                                              \label{optexmetric}
+\end{align}
+Here $P,A,\sigma,m,G$ and the adjusted
+circle forms have the meaning of
+Section~\ref{optareavary}. Set $c=0$
+at the artificial ends. Keep the
+original $B_*$, its relative class
+and the prescribed $j$ in the wall
+field. In all metric coefficients of
+the vertical, Maxwell and gauge equations
+of that section simply replace $K$ by $K_c$.
+In particular the three magnetic weights
+acquire the further multiplier
+$e^{(2j'-4)c}$ at vertical degree $j'$.
+Use $W_c$ for the actual magnetic
+matrix and $D_c$ for the displacement
+sum in this metric. Write $S_c$ for
+the right side of \eqref{optareatrace}
+with those substitutions.
+
+\subsection{The two scalar equations}
+
+The density for the vertical derivatives
+is still $C=e^p m^{-1}$. Equation
+\eqref{optareaexternalid} holds with
+$K_c,W_c,D_c$ and $f=3w_c+\sigma$.
+With the frozen source, the area and
+external equations are therefore exactly
+\begin{align}
+ -\operatorname{div}_5(C\nabla_5\sigma)&=S_c,
+           &-\operatorname{div}_5(C\nabla_5 w_c)&=E_c,\nonumber\\
+ E_c&=9k K_c e^p+\tfrac12\langle B,W_c B\rangle_0
+            -3 e^{p+\sigma} K_c^{5/2}D_c-\tfrac13 S_c .
+                                             \label{optexscalars}
+\end{align}
+The pairing here and below can equivalently
+be evaluated with the diagonal base slots
+of the magnetic matrix in the adjusted
+coframe. As before the metric in the
+external factor of the optical product
+has Ricci tensor $3k g_4$.
+
+For the wall field calculated with the
+new gauge matrix define the two positive
+or zero optical readings multiplied
+by $\sqrt{K_c}$:
+\begin{align*}
+ h_3&=\frac{LH}{K_c} e^{-p-r+\sigma/3}
+       \{(j+t_1)^2+t_2^2+e^{-p+r}t_4^2\},\\
+ h_4&=\frac{LH}{K_c} e^{-p-r+\sigma/3}
+                                      e^{-p+r}t_4^2 .
+\end{align*}
+The magnetic energy on that wall satisfies
+$h_3=2\sqrt{K_c}\,u^{-1}\kappa_{11}^2\rho_w$
+since every magnetic component contains
+the third leg. The three vertical
+conditions are still \eqref{optareawall}.
+Thus the external condition after
+Theorem~\ref{optareaexternalthm} gives
+$3\partial_{n_0} c=3h_3/2$.
+The two short horizontal conditions
+read
+$\partial_{n_0}\{c+(p+\varepsilon_i r)/2\}=h_i$.
+Equivalently,
+\begin{equation}\label{optexwall}
+   \partial_{n_0} c=h_3/2,\qquad
+   \partial_{n_0}p=h_4,\qquad
+   \partial_{n_0}r=h_3-h_4 .
+\end{equation}
+The main magnetic load in the product
+equation has moved into the new scalar
+condition.
+
+\subsection{Which magnetic squares remain horizontally?}
+
+In the adjusted coframe write $B_{\bar i}$
+for the part \emph{without} the $i$th
+base leg. Use $J_i(P,G;K_c)$ of
+\eqref{optreturnshapeXi} with $K_c$ in
+all its coefficients. Define
+\begin{align}
+ L_i={}&-6kK_c+
+       \frac{a_i}{2K_c}|\iota_{\partial_i}F_*|_{m,G}^2
+            -\tfrac{e^{-p}}2
+                   \langle B_{\bar i},W_c B_{\bar i}\rangle_0
+               +\tfrac13 e^{-p} S_c
+                                                       \nonumber\\
+       &+e^\sigma\left\{3 K_c^{5/2}D_c-
+                 \frac{J_i(P,G;K_c)}{K_c\mathcal V}\right\}
+                                                       \nonumber\\
+       &+a_i\left\{\tfrac14
+              \operatorname{tr}((e^{-A}\partial_i e^A)^2)
+            +\tfrac7{18}\sigma_i^2+2(w_c)_i^2
+                   -\tfrac23(w_c)_i\sigma_i\right\}.
+                                                \label{optexsource}
+\end{align}
+The pairing on the first line uses
+adjusted slots on both sides. In this
+notation the horizontal equations become
+\begin{align}
+ -\Delta_\parallel r
+       &=L_3-L_4+Dp\cdot Dr,\nonumber\\
+ -\Delta_5 p
+       &=(\partial_4^2-\partial_3^2)r+
+               L_3+L_4+|Dp|^2+\sum_{i=3,4} B_i(p,r).
+                                                 \label{optexpair}
+\end{align}
+The last terms are the geometric
+expressions in \eqref{opttwotrans}.
+
+Indeed in the required unit Ricci entry
+of $m$ in Lemma~\ref{opttwoequations},
+use $\Delta_m w_c=-e^{-p}E_c$ directly
+instead of expanding that Laplacian.
+The null magnetic contraction in
+direction $i$ is exactly $e^{-p}/2$
+times the $W_c$ square of all components
+\emph{containing} $i$. This follows
+from the same base inverse factors as
+in \eqref{optmaxprice}. The absolute
+equation subtracts that multiple of
+the complete square. The two projections
+are orthogonal in the magnetic pairing.
+This leaves precisely the negative
+complement on the first line of
+\eqref{optexsource}. The remaining terms
+are the two curvature contributions
+$3kK_c-9kK_c$, the twist, displacement
+and trace terms, and the first derivatives
+calculated in Section~\ref{optareavary}.
+Taking the difference and sum as in
+Lemma~\ref{opttwoequations} proves
+\eqref{optexpair} in both directions
+given \eqref{optexscalars}.
+
+The very large shared $345$ component
+has disappeared from both direct
+magnetic terms. It still occurs in
+the separate trace source $S_c$, whose
+coefficient and sign are fixed. This
+elimination uses the same $B$ for
+the absolute and directional tests.
+
+\section{The wall cancels the large initial external error}
+\label{optexstart}
+
+The scalar mixed inverse of
+Lemma~\ref{optreturnshapeinvlem}
+can accept the new boundary load.
+We give the iteration and first evaluate
+it at zero. Use the input box
+\begin{equation}\label{optexbox}
+  (P,A,\sigma)\ \text{in \eqref{optareabox}},
+         \qquad \|c\|_{\mathcal Y}\le2\cdot10^{-7}.
+\end{equation}
+Use the previous sum distance plus four
+times the $\mathcal Y$ distance in $c$.
+This factor pays for the largest new
+log derivative in the magnetic weights.
+
+\subsection{The map}
+
+Solve the relative field and the two
+projected wall problems at the input.
+Use the vertical and area solves of
+Section~\ref{optareamap} with the new
+coefficients. Use \eqref{optexpair}
+in the horizontal triangular iteration,
+again putting the updated ratio only
+in the leading linear term of the
+product equation. Use the two horizontal
+wall derivatives in \eqref{optexwall}.
+For $c'$ use the flat full inverse
+with ordinary source $E_c+\Delta_5 w$,
+flux $(I-C)\nabla_5(w+c)$ and surface
+load
+\[
+                    q=e^p h_3/2 .
+\]
+This is the weak equation of
+\eqref{optexscalars} at a fixed point
+because $w$ has zero normal derivative
+on the walls. On the two faces write
+$q_0,q_L$ for the values of $q$. Set
+\[
+          H_q=\{(l/L)q_L-(1-l/L)q_0\}E^5 .
+\]
+Add $H_q$ to the flux and
+$(q_0+q_L)/L$ to the ordinary source
+and remove the surface term. Integration
+in $l$ verifies the replacement without
+any differentiation in $s$ or a short
+periodic coordinate.
+
+We also have the embedding
+\begin{equation}\label{optexembed}
+                 \|v\|_{\mathcal X}\le3.2\|v\|_{\mathcal Y}.
+\end{equation}
+Indeed by the row estimate in
+Lemma~\ref{optmaxbridge} the Green
+term on a periodic coefficient is at
+most $\sqrt{1.2}\,T$ times the fourth
+norm of its full gradient. Sum and
+use $1+2\sqrt{1.2}<3.2$.
+
+\begin{lemma}\label{optexstartlem}
+At zero input
+\[
+            \|c'_0\|_{\mathcal Y}<9\cdot10^{-9},
+      \qquad \|P'_0\|<8\cdot10^{-8}.
+\]
+\end{lemma}
+
+\begin{proof}
+First evaluate $E_0+\Delta_5w+S_0/3$
+at zero in all four inputs. Here $S_0$
+denotes the actual source of the
+area equation at zero. Before restoring
+the relative correction, multiplication
+by $\mathcal V$ gives
+\begin{equation}\label{optexsmall}
+  9k\mathcal V K+
+     \frac{t d_*+t^2m_\parallel}{K}
+            -3\mathcal V K^{5/2}D_0^{\rm loc},
+                              \qquad t=1+f_{\rm D} ,
+\end{equation}
+where $D_0^{\rm loc}$ uses the printed
+adjusted displacements. This is the
+same cancellation with the horizontal
+field as in
+Theorem~\ref{optareaexternalthm},
+now pointwise.
+
+At $K_0$ in place of $K$ the middle
+term is between $30940$ and $31000$
+by $|K_0-t|<8\cdot10^{-8}$. The
+positive winding magnitude without
+the factor three is between $11560$
+and $11632$, using the length factor
+$(1\pm7\cdot10^{-6})$ on the unshifted
+lengths and the previous bounds on $J$.
+Thus \eqref{optexsmall} is between
+$-3960$ and $-3600$. Restoring $K$
+costs below $10^{-70}$ in $\mathcal A$
+by \eqref{opttwotiny} and the same power
+series as in \eqref{optareaSN}.
+Restoring $B$ costs below one in
+$\mathcal L_2$ using
+$\|U(0)\|_{\mathcal L_4}<6\cdot10^{-16}$
+and $\|W_G\|_{\mathcal A}<1.063$.
+
+For the wall contribution, replacing
+$j$ by $K_0$ and removing $t_i$ in
+the wall formulas would give
+$\mathcal V H K_0$ after multiplication
+by $\mathcal V$ and division of
+$q_0+q_L$ by $L$ with $K_0$ also in
+the denominator. This is between
+$3900$ and $3921$. The cost of these
+replacements is below $0.001$ in
+$\mathcal A$ by \eqref{optgaugenormal},
+\eqref{optgaugegrad} at zero and
+\eqref{opttwotiny}. Thus the sum
+before removing $S_0/3$ costs less
+than $330$ in rescaled $\mathcal L_2$.
+By \eqref{optareaSN},
+$\mathcal V\|S_0\|_{\mathcal L_2}/3<760$.
+The ordinary source in the scale step
+therefore costs less than $1200/\mathcal V$.
+The flux has fourth norm below
+$LH$, since the sum of the two wall
+norms of $q$ is at most $1.02 LH$
+and one may use the fourth norm
+$5^{-1/4}$ of each linear ramp.
+Hence
+\[
+      \|c'_0\|_{\mathcal Y}
+          \le0.61 T^2(1200/\mathcal V)+15 T LH
+                      <9\cdot10^{-9}.
+\]
+
+Finally compare the first horizontal
+output to its value in the five-equation
+map of Section~\ref{optareamap}.
+At zero input the fields are identical.
+On each axis the replacement of
+$\Delta_m w$ changes the bulk source
+by $-E_0-\Delta_5 w$. The two changes
+cancel in the ratio, including the
+wall difference. In the sum their
+combined change is $-2(E_0+\Delta_5w)$
+and the wall change is $-h_3$.
+Consequently the product output changes
+by \emph{exactly} $-2c'_0$.
+Use \eqref{optexembed} and
+$2\cdot10^{-8}+6.4(9\cdot10^{-9})<
+8\cdot10^{-8}$.
+\end{proof}
+
+\section{The cost of feeding the absolute equation back}
+\label{optexmap}
+
+All Lipschitz constants below use the
+distance of Section~\ref{optexstart}.
+We give explicit bounds because the
+short horizontal equation still lacks
+two elliptic directions.
+
+\begin{lemma}\label{optexmaplem}
+On \eqref{optexbox} the four output
+Lipschitz constants satisfy
+\[
+  \operatorname{Lip} P'<0.070,\qquad
+  \operatorname{Lip} A'<0.015,\qquad
+  \operatorname{Lip}\sigma'<0.014,\qquad
+  \operatorname{Lip} c'<0.016 .
+\]
+The last bound is in $\mathcal Y$,
+before the factor four on the output.
+\end{lemma}
+
+\begin{proof}
+\textbf{Field coefficients.}
+One has $\|K_c-1\|_{\mathcal A}<0.00502$.
+The log variation of the adjusted
+magnetic coefficients is below
+$7\cdot10^{-6}$ including $P,A,\sigma,c$,
+with derivative at most $4/3$ in the
+exponential majorant. In particular
+$\|W_c-I\|_{\mathcal A}<0.06201$
+and $\operatorname{Lip}W_c<1.42$ as
+in Section~\ref{optareamap}.
+In the closed coframe
+\begin{align}
+ \|B-B_*\|_{\mathcal L_4}&<2.85\cdot10^{-11},
+           &\operatorname{Lip}_{\mathcal L_4}B&<4.7\cdot10^{-6}
+                                              \label{optexmag}
+\end{align}
+by the same inverse bound and input
+size $6.05\cdot10^{-6}$. The adjusted
+field bounds $b_+,b_-,b'$ used in
+that section are unchanged.
+
+The wall weights have non-warp log
+bound $1.5\cdot10^{-6}$ relative to
+$K^{-1}$. Their log derivative in the
+fourth input costs only $1/2$.
+The projection argument gives
+$\|t\|_{\mathcal A}<6.5\cdot10^{-6}$
+and $\operatorname{Lip}_{\mathcal A}t<4.3$,
+using $4.3(10^{-6}+2.5\cdot10^{-7}/3+
+4\cdot10^{-7})+10^{-86}$ on size.
+On each wall
+\begin{equation}\label{optexwallbound}
+   \max\{\operatorname{Lip} h_4,\
+          \operatorname{Lip}(h_3-h_4),\
+          \operatorname{Lip}(2q)\}<12 LH
+\end{equation}
+in $\mathcal A$. Indeed all three outer
+factors after removing $LH$ have size
+and derivative below $1.01$ by their
+explicit exponents. The braces have
+size below $1.02$ and derivative below
+nine by the calculation in
+Section~\ref{optgaugesolve} with the
+new bound on $t$.
+
+\textbf{Three fully elliptic outputs.}
+The bounds on $\operatorname{Lip} N$ and
+$\operatorname{Lip} S_c$ in
+\eqref{optareaSN} still hold. Here are
+details of the additional variations.
+In the twist and magnetic terms of
+$N$ the new multiplier $e^{-2c}$ has
+log derivative cost $1/2$, so the
+coefficient bounds $1.02,2.1$ continue
+to hold. These prices apply also to
+the twist in $S_c$, and its two magnetic
+blocks have the same prices $2.05,4.1$
+as before. The normalized optical
+squared lengths still differ from one
+by less than $0.0053$ with first and
+mixed second derivatives bounded by
+$1.02$. For the new horizontal multiplier
+$e^{2c}$ these derivatives on unit
+inputs cost at most $1/2,1/4$ times
+the multiplier, respectively.
+Use $1.3$ instead of $1.02$ on the
+derivative of the outside
+$e^{p+\sigma}K_c^{5/2}$. The displacement
+bounds for either derivative still
+fit within $10^{-14}$ since
+\[
+  22(2.59\cdot10^{-17})
+   \frac{1.3\cdot1.02+1.02^2+6.5\cdot1.02^3/0.9947}
+        {0.9947^7}<10^{-14}.
+\]
+The curvature derivative in $S_c$
+is still bounded by $25/\mathcal V$.
+The vertical gradient coefficients
+have no $c$ dependence. Thus the
+two earlier output bounds for $A'$ and
+$\sigma'$ carry over.
+
+In $E_c$ the magnetic derivative
+is bounded using the closed coframe,
+giving
+\begin{align*}
+ \operatorname{Lip}_{\mathcal L_2} E_c
+ \le{}&\tfrac12(1.42(4\cdot10^{-7})^2+
+       2\cdot1.063(4\cdot10^{-7})(4.7\cdot10^{-6}))\\
+ &+10^{-14}+5\cdot10^{-12}/3<4\cdot10^{-12}.
+\end{align*}
+Here $10^{-14}$ covers the curvature
+and displacement derivatives together,
+using the same majorant with exponent
+$11/2$ in the denominator. For the
+scale flux use $T\|\nabla_5 w\|_{\mathcal L_4}
+<0.00030$ by \eqref{opttwowarp} and
+\eqref{opttwotiny}, using the stated
+$K_0$ derivative bound there.
+The ordinary source lift and the flux
+then satisfy
+\begin{align*}
+ \frac{T^2}L\operatorname{Lip}_{\mathcal L_2}(q_0+q_L)
+                       &<1.1\cdot10^{-6},\\
+ T\operatorname{Lip}_{\mathcal L_4}
+     ((I-C)\nabla_5(w+c)+H_q)
+   &\le 1.01(0.00030+4\cdot10^{-7})\\
+   &\quad +\tfrac12(e^{10^{-6}}-1)+12 TLH<0.000305 .
+\end{align*}
+By \eqref{optreturnshapeinveq} the total
+scale price is below
+$0.61(4\cdot10^{-12}T^2+1.1\cdot10^{-6})
++15\cdot0.000305<0.016$.
+
+\textbf{The two horizontal outputs.}
+We claim
+\begin{equation}\label{optexLlip}
+      \operatorname{Lip}_{\mathcal L_2}(L_3+L_4)<3.6\cdot10^{-12},
+  \qquad
+      \operatorname{Lip}_{\mathcal L_2}(L_3-L_4)<1.5\cdot10^{-13}.
+\end{equation}
+The sum alone uses
+$2e^{-p}S_c/3$. By the size at zero
+and Lipschitz bounds already proved,
+its cost is below $3.35\cdot10^{-12}$.
+
+For all the other terms we give the
+bounds for the two entries together.
+The complementary fields in the
+adjusted coframe satisfy
+$\|B_{\bar i}\|_{\mathcal L_4}<8.5\cdot10^{-9}$.
+Indeed the large $345$ part is gone,
+the other one-leg entries at $B_*$
+are bounded by $1.006|P_0|$ and the
+remaining horizontal slot uses
+$\partial_i K$ by \eqref{opttwotiny}.
+Add $1.025$ times the correction in
+\eqref{optexmag}. With $b_*=8.5\cdot10^{-9}$,
+the two complementary quadratic terms
+cost together at most
+\[
+        2.1b_*^2+2.04 b_* b'<9\cdot10^{-14}.
+\]
+The coefficients here are the magnetic
+weights with $e^p$ removed, of size
+below $1.02$ and derivative below
+$2.1$. Of the two twists only the $14$
+curvature can enter. Its size is
+bounded by $0.008\cdot8.3\cdot10^{-9}$
+by \eqref{optabsL}, giving derivative
+cost below $10^{-18}$.
+
+The displacement and curvature terms
+together cost less than $3\cdot10^6/\mathcal V$.
+For instance the two $J_i/K_c$ terms
+with their multiplier have combined
+price in rescaled units bounded by
+\[
+ \frac{(31105+15501)
+         (2+6.5\cdot1.02/0.9947)}
+      {0.9949^5\cdot0.9947^7(1-2\cdot10^{-6})}
+       < 6\cdot10^5 .
+\]
+Here the outside power of $K_c$ is
+$7/2$ so its log derivative in the
+weighted distance is at most $7/4$.
+The two scalar displacement terms cost
+less than $10^6$ in the same units using
+$6\cdot11628$ instead of the sum of
+the two directional values. The two
+curvature terms cost less than $100$.
+
+For the gradient terms take the two
+short slots together. After multiplication
+by $T$ their fourth norms for
+$A,\sigma,w_c$ are bounded by
+$8\cdot10^{-6},5\cdot10^{-7},
+5\cdot10^{-7}$, with respective
+Lipschitz bounds $2,2,1/2$.
+Use \eqref{opttwowarp} on the two
+short slots of $w$. Thus the total
+gradient derivative costs below
+$4\cdot10^{-5}/T^2$ by the product
+inequality with the $1.02,2.1$ bounds
+on coefficients and their derivatives.
+For example the shape term contributes
+at most $(2.1(8\cdot10^{-6})^2+
+4\cdot1.02(8\cdot10^{-6}))/(4T^2)$.
+Adding proves \eqref{optexLlip}.
+
+It remains to pay for the triangular
+solve. In \eqref{optexpair} the old
+terms containing derivatives of $w$
+outside $L_i$ are absent. For the
+gradient products and $B_i$ use
+Section~\ref{opttwosolve}, now with
+the two surface loads bounded by
+\eqref{optexwallbound}. After multiplying
+by $2T^2/L+L/2$ the surface Lipschitz
+costs are below $1.1\cdot10^{-6}$.
+By \eqref{optgreenratio}, \eqref{optmaxsupply}
+and the same two uses of the new
+ratio, the Lipschitz bound for $P'$
+is at most
+\[
+    3.2(3\cdot3.1+2\cdot4.1)10^{-6}
+                  +3.84T^2(3.9\cdot10^{-12})<0.070 .
+\]
+The rational checks are in
+\texttt{check\_vertical\_shape.py}.
+\end{proof}
+
+\section{Six equations with the absolute stress and both field solves}
+\label{optexsix}
+
+The earlier positive-curvature range
+was compatible with two short
+equations, then four, then five.
+In the last comparison the absolute
+external block failed by more than
+$1200$ even on the stationary magnetic
+field. The new scale and junction can
+absorb that failure for \emph{every}
+curvature in the range.
+
+\begin{theorem}\label{optexsixthm}
+For every $0\le3k\mathcal V\le12$
+there is a unique simultaneous solution
+in \eqref{optexbox} with the prescribed
+end data and finite field energies to
+\begin{enumerate}
+ \item the absolute trace-reversed
+ external equation and its junction,
+ \item the three vertical and the two
+ short horizontal null equations and
+ their true wall conditions,
+ \item the source-free relative Maxwell
+ equation and both wall connection
+ problems in the indicated class.
+\end{enumerate}
+The metric, field classes and absolute
+frozen prescription are as in
+Section~\ref{optexscale}. The solution
+has the data symmetries and is smooth
+up to the true walls away from the
+artificial ends. Its bounds are
+\begin{align}
+  \|P\|&<3.23\cdot10^{-7},&
+  \|A\|_{\mathcal Y}&<2.823\cdot10^{-6},\nonumber\\
+  \|\sigma\|_{\mathcal Y}&<6.3\cdot10^{-8},&
+  \|c\|_{\mathcal Y}&<6.5\cdot10^{-8},\nonumber\\
+  \|B-B_*\|_{\mathcal L_4}&<1.63\cdot10^{-11}.
+                                             \label{optexsixsize}
+\end{align}
+In particular the corresponding five
+internal trace-reversed bulk equations
+follow on these slots as well.
+\end{theorem}
+
+\begin{proof}
+On the complete space of
+Section~\ref{optexstart} add to the
+four bounds at zero their respective
+Lipschitz bounds times $6.05\cdot10^{-6}$.
+By Lemmas~\ref{optexstartlem} and
+\ref{optexmaplem} and the unchanged
+vertical zero inputs, each output is
+strictly inside its prescribed radius.
+The sum with the factor four on $c$
+has Lipschitz constant below
+\[
+        0.070+0.015+0.014+4\cdot0.016=0.163 .
+\]
+It follows that the unique fixed point
+has weighted norm below
+\[
+  \frac{8\cdot10^{-8}+2.77\cdot10^{-6}
+              +1.4\cdot10^{-8}+4\cdot9\cdot10^{-9}}
+              {1-0.163}<3.465\cdot10^{-6}.
+\]
+Substitute in the four output estimates
+and \eqref{optexmag}. The mixed equations
+hold weakly by the inverse construction.
+Conversely each field problem at fixed
+metric has a unique finite-energy
+solution by the same positive quadratic
+forms. The substitutions leading to
+\eqref{optexscalars} and \eqref{optexpair}
+are equivalences. Thus any simultaneous
+solution in these spaces is this fixed
+point. Equivariance gives the symmetries.
+
+For clarity, the boundary lift in
+Section~\ref{optexstart} is used in
+estimates only. For regularity return
+to the original scalar equations. The
+traces of $c$ have the same bounded
+$H^{1/2}$ property as those of $\sigma$,
+including periodic derivatives. In the
+wall calculation the additional factor
+$e^{-2c}$ preserves that property, so
+$h_3,h_4$ have this regularity as in
+Theorem~\ref{optareasolvethm}.
+The new terms in \eqref{optexpair} are
+in rectangle $L^2$ with all periodic
+derivatives, by the full fourth norm on
+the gradients of $c,\sigma,A$ and the
+field. Thus the same improvements for
+$e^p,r$ give rectangle $W^{2,2}$ locally
+up to the true walls. Both equations
+of \eqref{optexscalars} have the same
+rectangle coefficient $e^p$. Testing
+with its inverse gives two Laplace
+equations with $L^2$ sources and the
+indicated Neumann data in $H^{1/2}$.
+This yields the same local $W^{2,2}$
+regularity for $w_c,\sigma$ and again
+for $A$. The new weights preserve the
+normal-leg splitting used in the Maxwell
+reflection. The successive first-order
+and rectangle estimates in the proof
+of Theorem~\ref{optareasolvethm}
+therefore give the claimed smoothness.
+
+Finally the mixed external residual
+is zero. For an external unit timelike
+vector the external contraction of that
+residual is thus zero. The vanishing null
+residuals consequently give the asserted
+internal entries, with polarization for
+the vertical off-diagonal entry.
+\end{proof}
+
+The six equations leave the curvature
+undetermined on this band. In particular
+the positive end of the range does not
+supply a compact vacuum. Both the
+external and internal equations here
+use the same absolute prescription,
+including its lack of bulk conservation
+in the previous experiment. It is
+necessary to test conservation anew
+since the normal metric has now moved.
+
+\section{What survives the external response?}
+\label{optexconsequences}
+
+\begin{theorem}\label{optexkeeparea}
+For the six-equation solution the area
+flux and the log optical area satisfy
+\begin{align}
+  -\mathcal L_v/\bar w_v&>86+6k\mathcal V,\nonumber\\
+  \overline{\sigma}(s)&>30(T^2-s^2)/\mathcal V
+                            \qquad (|s|\le0.999T),\nonumber\\
+  \sigma&>10^{-10}\qquad (|x|\le0.02).
+                                              \label{optexcentral}
+\end{align}
+In this statement use the reference
+$K$ and move the scale change into
+the base metric and warp in
+\eqref{optvolmetric}.
+\end{theorem}
+
+\begin{proof}
+More explicitly take the base matrix in
+that formula to be $e^{2c}m$ and use
+$b=\sigma+3c$. The metric is unchanged,
+$w_v=e^{p+2c}/K>0.994$, and the area
+flux still uses $C\nabla_5\sigma$.
+The three log bounds for the base
+matrix, $G$ and warp change are
+$4.53\cdot10^{-7}$,
+$2.06\cdot10^{-6}$ and
+$2.58\cdot10^{-7}$ by \eqref{optexsixsize}.
+The new scale adds $4c$ to $C_X$
+and $-4c$ to $C_F$ in \eqref{optvolstrain}.
+Thus it costs no more than
+$4\cdot6.5\cdot10^{-8}\cdot47000$
+by the first line of \eqref{optvolstart}.
+The winding change costs less than
+$0.75$ using $2.58\cdot10^{-7}$
+for the outside log in the proof of
+\eqref{optareaprice}. As a result
+\begin{align*}
+ \mathcal S_v
+   &<28792000\cdot2.748\cdot10^{-6}
+     +28753000\cdot2.06\cdot10^{-6}
+     +3.23\cdot10^{-7}\\
+   &\qquad+4\cdot6.5\cdot10^{-8}\cdot47000+0.75<140 .
+\end{align*}
+This proves the flux assertion by
+\eqref{optvolineq}.
+
+Repeat the tent test of
+Theorem~\ref{optarearisethm}.
+The period remainder costs below
+$12.8$ using $1.63\cdot10^{-11}$.
+The flux coefficient error costs
+below $0.11$ using $3.24\cdot10^{-7}$
+and $1.26\cdot10^{-7}$. Thus the mean
+coefficient exceeds
+\[
+        \tfrac{0.994}2(227.5-0.014-140)
+                              -0.27-12.8-0.11>30 .
+\]
+For the oscillation in the same proof
+use $\|S_c\|_{\mathcal L_2}<2.24\cdot10^{-17}$
+by \eqref{optareaSN}, the scale estimates
+and $3.465\cdot10^{-6}$ on the sum norm.
+This gives $|\sigma-\overline{\sigma}|
+<1.06\cdot10^{-10}$, proving the
+interior assertion. The physical area
+ratio is now $e^{7\sigma/9-2c}$, so this
+last comparison concerns the optical area.
+\end{proof}
+
+\subsection{A necessary derivative of the marked volume}
+
+Write $\omega=h_3/\sqrt{K_c}$ on
+either true wall. The six-equation
+solution has
+\[
+      \xi=\omega/2,\qquad
+      \mathrm{II}=\tfrac{\omega}2(\mathsf P_1+\mathsf P_2)
+                   +\omega\mathsf P_3+
+                     \omega_4\mathsf P_4,\qquad
+            0\le\omega_4<10^{-10}\omega .
+\]
+These are \eqref{optexwall} and
+\eqref{optareawall}, using the gauge
+bound of Lemma~\ref{optexmaplem}.
+The first two readings are equal.
+The wall field requires the first
+to exceed $0.99\omega$ and the second
+to be less than $10^{-10}\omega$
+by \eqref{optgaugenormal} and the
+magnetic plane of \eqref{optgaugeF}.
+Thus neither of these two junctions
+holds.
+
+The two moment bounds of
+\eqref{optfrozenmom} still hold:
+$K_c b_3^2$ and $K_c$ both lie between
+$1.00339$ and $1.00501$, and the
+squared length ratio remains between
+$0.99998$ and $1.00503$ as at the end
+of Section~\ref{optvoltest}.
+Since the first and second directions
+miss the displacement vectors, the
+right hand side of
+\eqref{optfrozenwallid} is less than
+$(2+10^{-10}-3.05-0.46/2)\omega
+<-1.27\omega$. In particular the
+frozen bulk Ward identity still fails.
+
+There is a test even after changing
+all the tangent derivatives. Assume
+the same pointwise moment bounds and
+marked normal coordinates as in
+Theorem~\ref{optfrozenwall}. Suppose
+the full wall source is a simple
+magnetic plane containing the third
+unit line, with the ordinary junction
+and no further stress. The plane may
+tilt arbitrarily in the other tangent
+directions. Then conservation of
+\eqref{optfrozenmixed} on the interior
+side requires
+\begin{equation}\label{optexwardvol}
+   \xi<-1.4\omega,\qquad
+       n\log(u^{-9}\sqrt{\det h})<-0.9\omega,
+           \qquad\omega=2u^{-1}\kappa_{11}^2\rho_w>0 .
+\end{equation}
+Indeed $\mathrm{II}$ is $\omega$
+times the plane projection. Its trace
+is $2\omega$ and the weighted directional
+term after multiplication by thirteen
+is at least $3.05\omega$. The lapse
+coefficient is between $-0.75$ and
+$-0.46$, giving the first bound.
+Use $n f=3\omega/2$ from the external
+junction and
+$n\log\sqrt{\det h}=2\omega+\xi$
+for the second. The density derivative
+is taken in the coordinates used to
+prescribe the windings. A new normal
+marking can change the test.
+
+These conclusions separate two possible
+responses. An anisotropic base can
+repair the equality of the two wrong
+junctions. Conservation requires a further
+normal derivative of definite sign even
+when the full magnetic plane is allowed.
+
+\section{The Ricci tensor required on the five-dimensional base}
+\label{optbaseRic}
+
+We now test a direction which has
+not yet been varied in the simultaneous
+solutions. We first remove the choice
+of a diagonal base. An exact combination
+of three measurements does more than
+cancel the single Laplacian of
+Section~\ref{optexscale}. It gives
+the whole base Ricci tensor, with a
+nonnegative quadratic form for all
+the derivatives of the scalars and
+of the circle matrix.
+
+\subsection{An intrinsic choice of base metric}
+
+Use any invariant two-torus geometry
+with basic $u>0$ and vertical matrix
+$G$ in the prescribed circle units.
+Set $\sigma=\tfrac12\log\det G$,
+$f=9\log u$ and
+\[
+   w_c=(f-\sigma)/3,\qquad
+   K_c=e^{2w_c},\qquad
+   h=K_c m+G_{ab}e^a e^b .
+\]
+This \emph{defines} $m$ from the
+horizontal optical metric. In particular
+the relation between warp and volume
+that restricted the earlier metric
+ansatz imposes no restriction here.
+Let $F^a=de^a$. For a base vector $Y$
+write $Z=K_c^{-1/2}\widehat Y$ for
+the rescaled lift, so that
+$|Z|_h=|Y|_m$. Use $\mathcal B$ as
+in \eqref{optRic} and $R_e$ as in
+Section~\ref{optareaexternal}. Write
+$\mathcal B_V$ for the vertical trace
+in optical units. Let
+\begin{align}
+ \mathcal Q(Y)={}&\tfrac14\operatorname{tr}
+                    ((G^{-1}\partial_YG)^2)
+       +2(Yw_c)^2-\tfrac23(Yw_c)(Y\sigma)
+                       -\tfrac19(Y\sigma)^2 .
+                                              \label{optbaseQ}
+\end{align}
+
+\begin{theorem}\label{optbaseRicthm}
+One has
+\begin{align}
+ \operatorname{Ric}_m(Y,Y)
+   ={}& \mathcal Q(Y)
+      +\frac{1}{2K_c}\left\{
+       |\iota_Y F|_{m,G}^2-\tfrac13 |F|_{m,G}^2|Y|_m^2\right\}
+                                                       \nonumber\\
+   &+K_c\left\{\mathcal B(Z,Z)+
+       \left(\tfrac13\mathcal B_V+3u^{-2}R_e-4k\right)
+                                          |Y|_m^2\right\}.
+                                                \label{optbaseRicid}
+\end{align}
+The first term is nonnegative. It
+vanishes precisely when both $\partial_YG$
+and $Yf$ vanish.
+\end{theorem}
+
+\begin{proof}
+The horizontal formula of
+Lemma~\ref{optshortblocks} with base
+$K_c m$ gives
+\begin{align*}
+ K_c\mathcal B(Z,Z)
+  ={}&\operatorname{Ric}_m(Y,Y)
+        -\mathcal Q(Y)-\frac{|\iota_Y F|_{m,G}^2}{2K_c}
+                     -(3kK_c+\Delta_m w_c)|Y|_m^2 .
+\end{align*}
+In detail the two basic Hessians leave
+$3\nabla^2_{K_cm}w_c$. This cancels
+the Hessian in the conformal Ricci
+formula in dimension five. The scalar
+gradient norm terms cancel there as well.
+The remaining $-3(Yw_c)^2$ combines
+with $(Yf)^2/9$ and the negative matrix
+square to give $-\mathcal Q(Y)$.
+The two other identities are
+\[
+  K_c\mathcal B_V=-\Delta_m\sigma+
+          \frac{|F|_{m,G}^2}{2K_c}-6kK_c,\qquad
+  K_c u^{-2}R_e=3kK_c+\tfrac13\Delta_m w_c
+                                  +\tfrac19\Delta_m\sigma .
+\]
+They follow from the common divergence
+density of \eqref{optexscalars}. Combine
+the three equations. For the sign,
+the trace part of the matrix square
+alone supplies $(Y\sigma)^2/2$.
+Thus the scalar part after splitting
+off the traceless matrix is
+$2(Yw_c-Y\sigma/6)^2+(Y\sigma)^2/3$.
+\end{proof}
+
+\subsection{The algebraic part for the frozen prescription}
+
+For a base form $\beta$, with any
+Euclidean coefficient space, write
+\[
+ {\cal P}_a(\beta;Y)=|\iota_Y\beta|^2
+                                      -a|\beta|^2 |Y|^2
+\]
+using the current base metric.
+Let $B^{(j)}$ denote the adjusted
+components with $j$ vertical legs, with
+coefficient metric induced by $G^{-1}$.
+Use the same $D_c$ as before and put
+\[
+  V_j^h=v_j/|v_j|_h,\qquad
+     q_{j,V}=|(V_j^h)_{\rm vert}|_h^2 .
+\]
+In this formula and the winding sum $j$
+is a displacement label. Define the
+quadratic form $\mathcal P$ on the
+base by
+\begin{align}
+ \mathcal P(Y)={}&
+     \frac{\mathcal V}{2K_c}{\cal P}_{1/3}(F;Y)
+             -4k\mathcal V K_c |Y|_m^2
+                                                     \nonumber\\
+ &+\frac{\mathcal V}2 e^{2\sigma/3}
+     \sum_{j=0}^2 K_c^{j-2}
+           {\cal P}_{1-j/3}(B^{(j)};Y)
+                                                     \nonumber\\
+ &+\mathcal V K_c^{5/2} e^\sigma
+       \sum_j A_* |v_j|_h^{-11}
+       \left\{ (3-11q_{j,V}/3)|Y|_m^2
+                      -11 h(Z,V_j^h)^2\right\}.
+                                               \label{optbaseP}
+\end{align}
+Use $G$ on the two rows of $F$.
+In the equations with magnetic and
+frozen stress this gives
+$\mathcal V(\operatorname{Ric}_m-\mathcal Q)$.
+Indeed a vertical trace counts each
+magnetic square $j$ times. The external
+block subtracts the full square and
+the horizontal null reading restores
+the contraction. These operations give
+exactly the three coefficients $1-j/3$.
+The last line follows from
+\eqref{optfrozenmixed}, including the
+absolute external density. If the
+field depends on the circle coordinates,
+average the quadratic forms over those
+coordinates. In general denote by
+$\mathcal D(Y)$ the \emph{decrease} in
+the last line on using the actual regular
+sources other than the magnetic field,
+with the same combination as in
+\eqref{optbaseRicid}. Thus the equations
+require
+\begin{equation}\label{optbaseeq}
+   \mathcal V\operatorname{Ric}_m(Y,Y)
+        =\mathcal V\mathcal Q(Y)+\mathcal P(Y)-\mathcal D(Y).
+\end{equation}
+In particular $\mathcal D$ is not a
+null reading alone. A scalar stress can
+affect it through the external block.
+
+\section{The second base period and a signed magnetic test}
+\label{optbaseperiod}
+
+Return to the printed band, the adjusted
+connections, $0\le3k\mathcal V\le12$
+and $K_c=K e^{2c}$. Allow
+\begin{equation}\label{optbasebox}
+  \|M\|_{\rm op}\le10^{-6},\qquad
+  \|H_v\|_{\rm op}\le3\cdot10^{-6},\qquad
+  |c|\le10^{-6},\qquad
+       M=\log m,\quad H_v=\log G .
+\end{equation}
+This includes changes of all fifteen
+base entries. We will use no bounds
+on their derivatives. The test concerns
+$E^2=Y_{\rm per}\,dy$, where $Y_{\rm per}$
+denotes the printed length $Y$.
+In the estimates write $e_2$ for its
+flat dual vector. The displacements
+have no component in this direction.
+
+\subsection{The reference value}
+
+In the metric $m=I,G=I,c=0$ use $B_*$.
+Write $\mathcal P_*$ for \eqref{optbaseP}
+at these data, including the printed
+shifts. We claim
+\begin{equation}\label{optbaseinitial}
+                 \mathcal P_*(e_2)>3770 .
+\end{equation}
+Use $f_{\rm D}=t-1$ and set
+\[
+       T_{12}=\tfrac{\mathcal V}2
+                ((a+f_{\rm D}(a-\ell))^2+
+                          f_{\rm D}^2\ell^2d_w^2),
+       \qquad T_{14}=f_{\rm D}^2 M_3^0 .
+\]
+By \eqref{optabsL} the coefficient
+of $1/K$ from the twist and the
+one-leg field is
+\begin{equation}\label{optbasecoefficient}
+  \tfrac13\{2(T_{12}-M_v)-T_{14}
+        +M_3^0+t^2(M_5-2 M_4^0)\}>-15574 .
+\end{equation}
+Indeed $12$ is the only twist slot
+containing the direction, and the
+$235,125$ magnetic slots contain it,
+whereas $345,145$ miss it. Use
+$T_{12}>28743820$, $M_v<28774935$,
+$T_{14}<0.21$, $M_3^0>7802$,
+$M_5>7656$, $M_4^0<0.432$ and
+$1.00339<t<1.00501$. The only
+horizontal loss uses $\partial_2 K$
+and is below $10^{-60}$ by
+\eqref{opttwotiny}.
+
+Before the shifts, the displacement
+part is $3J-I_0/(3K)=J-2KJ'/3$.
+The shifts change it by less than
+$0.001$, by the second derivative and
+pair cancellation in the proof of
+Lemma~\ref{optflowwindbound} applied
+to the two vertical components together
+and to the scalar power $y^{-11/2}$.
+In detail the respective second derivatives
+of $q y^{-13/2}$ and $y^{-11/2}$ have
+bounds $200(7\cdot10^{-6})^2$ and
+$60(7\cdot10^{-6})^2$, before the
+factors $11/3$ and three. Now use
+$J>11569$, $-J'>11615$, $K>1.0034$
+and $4k\mathcal V K\le16\cdot1.005$.
+This proves \eqref{optbaseinitial}.
+
+\subsection{How little needs to be known about the field}
+
+Use $\chi_2$ for the orthogonal projection
+on flat base slots containing $E^2$.
+Replace $Y$ of \eqref{optvolperiod} by
+\[
+       Y_b=(\chi_2-2/3)
+               \left(K_0^{-1}(\mathsf X_0)_\perp+
+                              (\mathsf X_0)_\parallel\right).
+\]
+Suppose
+\begin{align}
+  \int\langle Y_b,\widehat X(B)-\mathsf X\rangle_0\,d\mu
+         &=0,& \|B-B_*\|_4&\le10^{-9}
+                                             \label{optbasehypB}
+\end{align}
+in the unadjusted pairing and the
+closed-coframe probability norm,
+respectively. The two conditions are
+different. The first fixes a single
+signed measurement and the second
+bounds fluctuations. In particular the
+norm is allowed to be much larger than
+in \eqref{optexsixsize}.
+
+\begin{lemma}\label{optbasemaglem}
+At the reference metric, replacing
+$B_*$ by any field satisfying
+\eqref{optbasehypB} decreases the
+flat average of $\mathcal P(e_2)$ by
+less than $240$. At every metric in
+\eqref{optbasebox} the source-free
+relative Maxwell solution satisfies
+\eqref{optbasehypB}.
+\end{lemma}
+
+\begin{proof}
+The functional with $Y_b$ is closed
+by the proof of Lemma~\ref{optvolclosed}.
+Taking the indicated slot projection
+does not introduce any $125$ coefficient
+in the second row or remove a first
+leg from a nonconstant dual term.
+Hence every relative representative
+obeys the first condition.
+
+At the reference metric expand the
+magnetic terms in \eqref{optbaseP}
+in the adjusted components of $U=B-B_*$.
+After removing $\mathcal V$, the linear
+coefficient on the one-leg part is
+$K^{-1}(\chi_2-2/3)\mathsf X$.
+Its difference from $Y_b$ is below
+$5\cdot10^{-16}$ by the last part of
+the proof of \eqref{optvoldualerr}.
+The signed measurement uses the
+unadjusted frame, costing an additional
+$7\cdot10^{-6}\cdot3.59\cdot10^{-7}$
+on the two-leg slot. The horizontal
+linear coefficient is below $10^{-80}$
+by the same missing second leg as in
+\eqref{optbaseinitial}. The absolute
+coefficients of all the quadratic
+terms, after removing $\mathcal V/2$,
+are at most one, since $K\ge1$.
+Thus with $z=1.025\cdot10^{-9}$,
+the total change is bounded by
+\[
+     \mathcal V\left\{
+       (6\cdot10^{-16}+7\cdot10^{-6}
+                      \cdot3.59\cdot10^{-7})z+z^2/2\right\}<240 .
+\]
+
+Finally the weighted Maxwell matrix
+at a general input acts on vertical
+degree $j$ in the adjusted coframe by
+\begin{equation}\label{optbaseW}
+     K^{j-2}
+        \exp\left\{d+(2j-4)c+2\sigma/3
+                    -M^{[4-j]}-H_v^{[j]}\right\},
+         \qquad d=\tfrac12\operatorname{tr} M .
+\end{equation}
+The additional exponent has norm at most
+$12.5\cdot10^{-6}$: in units of $10^{-6}$
+use $2.5+|2j-4|+2+(4-j)+3j$.
+By \eqref{optmaxW} the matrix in the
+closed coframe changes from its reference
+value by at most
+$1.062(e^{0.0000125}-1)<1.34\cdot10^{-5}$.
+The fourth-norm projection proof of
+Theorem~\ref{optmaxuni} applies without
+Fourier weights by Theorem~\ref{optmaxproj}.
+The inverse still costs below $8.2$,
+using the deviation $0.062+1.34\cdot10^{-5}$
+from the identity. Thus the field
+correction has fourth norm at most
+\[
+       6\cdot10^{-16}+8.2(1.34\cdot10^{-5})
+                        (4\cdot10^{-7})<5\cdot10^{-11}.
+\]
+As before one may average primitive
+variations on the two circles to check
+the unrestricted equation, and use
+strict positivity for uniqueness.
+\end{proof}
+
+\section{A positive Ricci demand with all fifteen base entries moving}
+\label{optbaseharm}
+
+Let $\alpha=E^2+d\phi$ minimize the
+ordinary $m$-norm squared in this
+class on the band. Thus it is harmonic
+with zero normal component on all
+four faces. Use the translation cover,
+so the cohomology class is defined
+even if an identification changes
+its sign. All quadratic statements
+are invariant under such a change.
+
+\begin{theorem}\label{optbaseharmthm}
+Assume \eqref{optbasebox} and
+\eqref{optbasehypB}. Write
+$Y_\alpha=m^{-1}\alpha$. Then
+\begin{align}
+     \int e^d\,\mathcal P(Y_\alpha)\,d\mu&>2600 .
+                                              \label{optbaseharmprice}
+\end{align}
+For the flat second vector expressed
+in the moving orthonormal frame one
+also has
+\begin{align}
+    \int e^{\theta d}\,
+        \mathcal P(m^{-1/2}e_2)\,d\mu&>2900
+                       \qquad (0\le\theta\le1).
+                                              \label{optbasefixedprice}
+\end{align}
+There is no smallness condition on
+any first or second derivative of
+the base metric, warp or circle matrix.
+\end{theorem}
+
+\begin{proof}
+Write $\epsilon=10^{-6}$ in this proof.
+Identify the base orthonormal coordinates
+with Euclidean ones by $Y\mapsto m^{1/2}Y$.
+First keep the vector $e_2$ fixed in
+those coordinates. Compare at the
+\emph{same} field $B$ to the reference
+metric of Lemma~\ref{optbasemaglem}.
+
+\textbf{Two quadratic form comparisons.}
+Absorb $e^{\theta d}$ into the squared
+coefficients of \eqref{optbaseP}.
+For the twist the transformation relative
+to the reference is
+\[
+      e^{\theta d/2-c}\exp((H_v-M^{[2]})/2).
+\]
+Its exponent has norm at most
+$4.75\epsilon$. On the magnetic block
+of degree $j$ the corresponding change
+has exponent
+\[
+   \theta d/2+(j-2)c+\sigma/3
+              -(M^{[4-j]}+H_v^{[j]})/2
+\]
+of norm at most $6.25\epsilon$, by
+the count in \eqref{optbaseW}.
+For a self-adjoint quadratic test $R$
+the cost of transforming a vector by
+$e^D$ is at most
+$\|R\|(e^{2\|D\|}-1)$ times its original
+squared norm. This follows by expanding
+$e^D-I$ on both sides and does not
+require commutation. The two tests
+on form slots have operator norms
+at most $2/3$ for the twist and one
+for the magnetic blocks. Their reference
+positive squares including $\mathcal V/2$
+are bounded by $28753000$ pointwise
+for the twist and by $30000000$ in
+probability $L^2$ for the field.
+For the latter, in the adjusted coframe
+\[
+    \|B\|_4\le
+        \sqrt{(3.59\cdot10^{-7})^2+(9\cdot10^{-9})^2}
+                  +1.025\cdot10^{-9}.
+\]
+The powers $K^{j-2}$ at the reference
+are at most one. Thus the two changes
+cost respectively less than $190$ and
+$380$ in average.
+
+\textbf{Displacements.}
+The comparison here starts at the
+shifted reference coframe. Each squared
+length changes by a factor between
+$e^{-3\epsilon}$ and $e^{3\epsilon}$,
+using $K_c m=K e^{2c}m$.
+The vertical fraction consequently
+changes by at most $e^{6\epsilon}-1$.
+The full coefficient of its bracket
+in \eqref{optbaseP} has log change
+bounded by $27\epsilon$, using
+$|d|\le2.5\epsilon$, $|\sigma|\le3\epsilon$
+and $|5c|\le5\epsilon$.
+The projection $h(Z,V_j^h)$ vanishes
+at the reference. Its absolute value
+is below $6\cdot10^{-7}$ after the
+change: the unit horizontal direction
+is $m^{-1/2}e_2$ and the original base
+vector of each displacement has second
+component zero. Thus the horizontal
+numerator costs at most
+$\|m^{1/2}-I\|$ times its Euclidean
+length, before normalization in $m$.
+Use the shifted scalar bound $11632$
+from Lemma~\ref{optexstartlem} and
+$|3-11q_{j,V}/3|\le3$. Including the
+curvature change, the total error here
+is less than two. This proves
+\eqref{optbasefixedprice}, since
+$3770-240-190-380-2>2900$.
+
+\textbf{The moving harmonic representative.}
+For one-forms on the flat band, let
+$\mathbb P$ be projection onto gradients
+without a trace requirement on the
+potential. Its probability fourth norm
+is at most three. Indeed double both
+intervals using even scalar extensions
+and the corresponding pullback of
+one-forms. Apply Theorem~\ref{optmaxproj}
+on the torus with $j=1$. The even
+primitive of the resulting projection
+restricts to a potential, and testing
+with all even extensions gives the
+projection on the band. Its second
+norm is at most one.
+
+The positive coefficient $J_m=e^d m^{-1}$
+has
+\[
+       \|J_m-I\|_\infty\le e^{2.5\epsilon}-1=:\delta_m ,
+\]
+since each eigenvalue of $dI-M$ is
+half the signed sum of five eigenvalues.
+The flat projection kills $E^2$, hence
+\[
+       d\phi=-\mathbb P\{(J_m-I)(E^2+d\phi)\}.
+\]
+This gives the unique minimizing gradient
+by the positive energy equation, and
+on $L^q$, $q=2,4$ gives norm at most
+$c_q\delta_m/(1-c_q\delta_m)$ with
+$c_2=1,c_4=3$. Consequently
+$v=m^{-1/2}\alpha-e_2$ has bounds
+\[
+          \|v\|_2<3.02\epsilon,\qquad
+          \|v\|_4<8.1\epsilon .
+\]
+
+The operator norm of the full form
+$e^d\mathcal P$ in orthonormal
+coordinates has second norm below
+$5\cdot10^7$. Indeed use the same
+positive squares as above multiplied
+by the exponential factors, $2/3$ on
+the twist, one on the magnetic part
+and $14$ times the changed displacement
+sum, adding at most $17$ for curvature.
+The change on replacing $e_2$ by
+$e_2+v$ costs at most
+\[
+        5\cdot10^7(2\|v\|_2+\|v\|_4^2)<310 .
+\]
+Together with
+$3770-240-190-380-2-310>2600$
+this proves \eqref{optbaseharmprice}.
+\end{proof}
+
+\section{The missing second direction forces a bulk or boundary change}
+\label{optbaseobstruction}
+
+The sign in Theorem~\ref{optbaseharmthm}
+has two applications. One uses the
+period in the moving metric and admits
+all base entries. The other needs no
+derivative information on the boundary
+but fixes one row of the base.
+
+\begin{theorem}\label{optbaseobstructionthm}
+Assume \eqref{optbasebox} and
+\eqref{optbasehypB}.
+\begin{enumerate}
+ \item Let the base harmonic representative
+ of Section~\ref{optbaseharm} obey the
+ integrated Bochner formula with the
+ ordinary face terms. If the equations
+ give \eqref{optbaseeq} on $Y_\alpha$,
+ then
+ \begin{align}
+  \int e^d\mathcal D(Y_\alpha)\,d\mu
+        -\mathcal V\int_{\partial}
+                       \mathrm{II}_m(Y_\alpha,Y_\alpha)\,dS_m
+   >{}&2600+\mathcal V\int e^d\big\{
+          |\nabla^m\alpha|_m^2+\mathcal Q(Y_\alpha)
+                                     \big\}\,d\mu .
+                                             \label{optbasebound}
+ \end{align}
+ Here $dS_m$ uses the actual base surface
+ measure divided by the flat band volume.
+ All faces are included.
+ \item Suppose instead that $m(e_2,\cdot)=E^2$
+ throughout the open band. If
+ \eqref{optbaseeq} holds on $e_2$ then
+ \begin{align}
+               \int\mathcal D(e_2)\,d\mu>2900 .
+                                              \label{optbasebulk}
+ \end{align}
+ This assertion uses no surface
+ measurements. Use an integrable source
+ change and smooth fields in the open
+ band, or the integrated identity on
+ regular transverse circles.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the first assertion the ordinary
+Bochner identity on the base gives
+\[
+ \int e^d\{\operatorname{Ric}_m(Y_\alpha,Y_\alpha)
+             +|\nabla^m\alpha|_m^2\}\,d\mu
+         =-\int_{\partial}\mathrm{II}_m(Y_\alpha,Y_\alpha)\,dS_m .
+\]
+The boundary sign follows from closedness
+and the vanishing normal component as in
+Theorem~\ref{optforms}. This version
+holds for example for a smooth metric
+and representative up to the faces
+and corners by integration by parts.
+It also suffices that the fields are
+smooth off the edges with integrable
+terms and the extra flux of
+$\nabla^m|\alpha|_m^2$ tends to zero
+on shrinking tubes about those edges.
+Substitute \eqref{optbaseeq} and use
+\eqref{optbaseharmprice}.
+
+For the second assertion $E^2$ is a
+closed unit one-form with geodesic
+dual $e_2$. In local flat coordinates
+the metric splits as $(E^2)^2+m_\perp$
+where the second block can depend on
+all five variables. Directly,
+\[
+     \operatorname{Ric}_m(e_2,e_2)
+       =-\partial_2^2 d-\tfrac14
+          \operatorname{tr}((m_\perp^{-1}\partial_2m_\perp)^2).
+\]
+Indeed $\nabla^m e_2$ has transverse
+matrix $m_\perp^{-1}\partial_2m_\perp/2$
+of trace $\partial_2 d$. Apply the
+geodesic congruence identity, or take
+the second Ricci entry in these
+coordinates. The derivative integrates
+to zero on the periodic variables
+with flat measure for each interior
+$s,l$, even if the flat second direction
+is a linear combination of periodic
+ones. The square is nonnegative.
+Integrate \eqref{optbaseeq} there first,
+using $\mathcal Q\ge0$, then on the
+rectangle. The sign persists under
+exhaustion of the open rectangle, and
+\eqref{optbasefixedprice} with $\theta=0$
+proves the bound.
+\end{proof}
+
+In particular consider the geometry
+of Theorem~\ref{optexsixthm}. Its
+second row is fixed, \eqref{optbasebox}
+holds by \eqref{optexsixsize}, and its
+field satisfies \eqref{optbasehypB}.
+The external and vertical trace
+equations hold. The second horizontal
+null equation therefore \emph{fails}
+with the frozen prescription. More
+precisely, keeping the other two
+readings unchanged would require the
+decrease in \eqref{optbasebulk} from
+that one horizontal reading. The same
+exclusion holds on every geometry in
+the second assertion with the frozen
+stress and the relative Maxwell field.
+The two previously solved short
+equations, the ratio and shear variations,
+the boundary data for $p,r$ and the
+projected gauge equations are unnecessary
+for this exclusion.
+
+When the base row can move,
+\eqref{optbasebound} leaves a possible
+source of the needed sign. In particular
+it would be wrong to use nonnegativity
+of the optical junction as nonnegativity
+of $\mathrm{II}_m$. In passing from
+$K_c m$ to $m$ a normal derivative of
+$w_c$ must be subtracted.
+
+\section{An ordinary energy equation with the magnetic charge subtracted}
+\label{optchargedbase}
+
+The six bulk equations solved in
+Theorem~\ref{optexsixthm} include the
+trace-reversed external equation.
+The \emph{ordinary} external equation
+asks a different question as long as
+any internal trace remains unresolved.
+Can the energy of the same state support
+the base, after paying for its measured
+magnetic charge? There is a scalar test
+with no internal pressure at all.
+In particular its derivation does not
+use the frozen equation of state.
+
+\subsection{Two cancellations}
+
+Use the geometry of Section~\ref{optbaseRic}
+and the splitting \eqref{optlongforms}
+of the internal four-form. Put
+\begin{align*}
+ q&=K_c e^{-\sigma/3},&
+ Y&=*_m B^{(0)},&
+ D&=G^{-1}dG-d\sigma\,\mathbf1,\\
+ \vartheta&=d\log q+Y/q,&
+ \eta&=\vartheta+\tfrac13d\sigma,&
+ Z_B&=Z .
+\end{align*}
+Thus $Y=-v$ in \eqref{optlongforms}.
+Take the invariant field first. With
+$\operatorname{div}$ on a one-form
+meaning divergence of the dual, define
+\begin{align}
+   \mathcal J_m
+       &:=*_m\big(dB^{(0)}+\textstyle\sum_a F^a\wedge X_a\big)
+        =\operatorname{div}_m Y+
+                     \textstyle\sum_a\langle F^a,*_m X_a\rangle_m ,
+                                                \label{optchargedsign}\\
+   \mathcal A
+       &:=\frac{1}{2K_c}
+               |F+e^{\sigma/3}G^{-1}*_m X|_{m,G}^2 .
+                                                \label{optchargedA}
+\end{align}
+The sign in the first line is the
+horizontal component of $dB$ in the
+base orientation. In particular it
+is zero in a source-free region.
+Changing the sign of the entire field
+in the test changes which sign of
+charge is being compared.
+
+Use the mixed external entry, or its
+four-direction average, of the physical
+Einstein tensor and denote it by $G_e$.
+Define the extra energy and the wall
+energy in gravitational units by
+\begin{align}
+ \rho&=-G_e-\tfrac14 u^8|B|_h^2,&
+ \varrho_w&=\operatorname{tr}B_w-(B_w)_e .
+                                                \label{optchargedread}
+\end{align}
+Here $B_w$ is the physical second
+fundamental form as in
+Section~\ref{optlongGauss}. These are
+geometric readings. Equating them to
+the prescribed extra bulk energy and
+$\kappa_{11}^2\rho_w$ requires just the
+ordinary external equation and its
+ordinary wall junction. An electric
+energy, if present, belongs to $\rho$.
+
+\begin{theorem}\label{optchargedidentity}
+With all traces of second fundamental
+forms taken in the outward convention,
+one has
+\begin{align}
+ R_m-\operatorname{div}_m\eta
+   ={}& \tfrac14 |D|_m^2+
+         \tfrac12|\vartheta|_m^2+\tfrac13|d\sigma|_m^2
+                              +\mathcal U_m ,
+                                                  \label{optchargedscalar}\\
+ \mathcal U_m
+   :={}& 2K_c u^{-2}\rho-\mathcal J_m/q-6kK_c
+                   +\mathcal A+\tfrac12 e^{-4\sigma/3}|Z_B|_m^2 ,
+                                                  \label{optchargedpotential}\\
+ 2H_m+\eta(n_m)
+   ={}& 2\sqrt{K_c}\,u^{-1}\varrho_w+Y(n_m)/q
+                             =:\mathcal S_m .
+                                                  \label{optchargedwall}
+\end{align}
+Here $|D|_m^2=m^{ij}\operatorname{tr}(D_iD_j)$,
+$H_m$ is the boundary trace in the
+five-dimensional metric and $n_m$ its
+unit normal. The last equality of
+geometric readings applies on any
+invariant face, including an artificial
+one.
+\end{theorem}
+
+\begin{proof}
+The conformal change from $g_4+h$
+to the physical metric gives
+\[
+ G_e=u^2\{-3k-\tfrac12 R_h-\Delta_h f
+                                      +\tfrac49|df|_h^2\}.
+\]
+In fact the external Ricci entry in
+optical units is $3k+\Delta_h f/9-|df|_h^2/9$.
+The scalar in the same units is
+$12k+R_h+20\Delta_h f/9-10|df|_h^2/9$.
+Write $\gamma=K_c m$. Tracing the two
+bundle formulas in the proof of
+Lemma~\ref{optshortblocks} gives
+\[
+ R_h=R_\gamma-\tfrac12|F|_{\gamma,G}^2
+         -2\Delta_\gamma\sigma-|d\sigma|_\gamma^2
+         -\tfrac14\operatorname{tr}_\gamma
+                                     ((G^{-1}dG)^2).
+\]
+Use
+\begin{align*}
+ K_c R_\gamma&=R_m-8\Delta_m w_c-12|dw_c|_m^2,\\
+ K_c\Delta_\gamma\sigma&=\Delta_m\sigma+
+                          3\langle dw_c,d\sigma\rangle_m,\\
+ K_c\Delta_h f&=\Delta_m f+|df|_m^2 .
+\end{align*}
+The last formula follows from
+$3w_c+\sigma=f$. Thus the Laplacians
+on the right of $-2K_c u^{-2}G_e$
+give just $-2\Delta_m w_c$. The remaining
+scalar derivatives give
+$-\operatorname{tr}_m\mathcal Q$ of
+\eqref{optbaseQ}, namely
+\[
+  -\tfrac14|D|_m^2-\tfrac12|d\log q|_m^2
+                                  -\tfrac13|d\sigma|_m^2 .
+\]
+Here $D_i$ is conjugate to a symmetric
+matrix by a common change of frame at
+the point. This proves the first
+cancellation without imposing any
+internal equation.
+
+Move the fluxes to the scalar curvature
+side of the energy comparison, writing
+$R_m$ as a sum. The magnetic energy
+contributes
+\[
+ \tfrac12 K_c u^6|B|_h^2
+   =\frac{|Y|_m^2}{2q^2}
+    +\frac{e^{2\sigma/3}}{2K_c}|X|_{m,G^{-1}}^2
+    +\tfrac12 e^{-4\sigma/3}|Z_B|_m^2 .
+\]
+The middle term together with
+$|F|_{m,G}^2/(2K_c)$ is
+$\mathcal A+(\operatorname{div}_m Y-\mathcal J_m)/q$.
+Now
+\[
+ \tfrac12|d\log q|_m^2+\tfrac1{2q^2}|Y|_m^2
+                      +q^{-1}\operatorname{div}_m Y
+    =\tfrac12|\vartheta|_m^2+\operatorname{div}_m(Y/q).
+\]
+Since $2dw_c=d\log q+d\sigma/3$ this
+is exactly \eqref{optchargedscalar}.
+
+For the wall let $n$ be the horizontal
+optical unit normal. Its projection is
+$K_c^{-1/2} n_m$. The internal optical
+trace is
+$K_c^{-1/2} H_m+4n w_c+n\sigma$.
+The physical wall trace has ten
+copies of the conformal normal term,
+the external entry just one. Hence
+\[
+ u^{-1}\varrho_w=K_c^{-1/2} H_m+
+                 4n w_c+n\sigma-n f
+                =K_c^{-1/2} H_m+n w_c ,
+\]
+which gives \eqref{optchargedwall}.
+\end{proof}
+
+For a field depending on the circle
+coordinates, take the fibre mean in
+$Y,X,Z_B,\mathcal J_m$ and use the mean
+of the \emph{full} reading \eqref{optchargedread}
+in $\rho$. Add
+$\tfrac12 K_c u^6\overline{|B-\bar B|_h^2}$
+to \eqref{optchargedpotential}. This
+is exact by orthogonality. Averaging
+commutes with $d$ and with horizontal
+projection in the invariant frame.
+
+In the source-free invariant magnetic
+Maxwell problem the component of
+$d(u^{-3}*_h B)=0$ with both vertical
+legs gives $d(q^{-2}Y)=0$. Indeed
+the multiplier of $Y$ before differentiation
+is $u^{-3}e^\sigma K_c^{-3/2}=q^{-2}$.
+Thus $\vartheta/q=q^{-2}Y-d(q^{-1})$
+is closed. Closedness is unnecessary
+for the theorem. At the old calibration
+$G=\mathbf1$, $K_c=K$, $B^{(0)}=-*_m dK$,
+one has $\vartheta=0$ regardless of the
+size of $dK$. The two large twist and
+one-leg squares have become one square
+of their sum. A core satisfying
+$2K_c u^{-2}\rho_{\rm core}=\mathcal J_m/q$
+contributes zero to this particular
+signed difference. This last condition
+is a matching requirement on the core.
+
+For comparison take a horizontal simple
+magnetic plane on a true wall with the
+full ordinary junction and no other
+wall stress. The optical second
+fundamental form is $\omega$ times its
+projection, with
+$\omega=2u^{-1}\varrho_w$, and
+$n f=3\omega/2$. Thus $n\sigma=0$ and
+on the four base tangents the shape
+operator of $m$ is
+$\sqrt{K_c}\,\omega(\Pi-\mathbf1/2)$,
+where $\Pi$ is the plane projection.
+Its trace vanishes even though
+\eqref{optchargedwall} retains the full
+energy. In particular a negative
+second-direction boundary term in
+\eqref{optbasebound} is quite possible.
+
+\section{What saturation would reconstruct}
+\label{optchargedyamabe}
+
+There is a topological test for
+\eqref{optchargedscalar} in which
+the weight is selected by the solution
+itself. The derivative cost of that
+choice can be paid explicitly.
+
+Let $M$ be the closed five-torus, or
+a product of circles and one or two
+closed intervals of total dimension
+five. In the latter cases use a smooth
+metric up to the faces and corners and
+assume each coordinate interval
+direction is orthogonal to its face
+there. More generally use any smooth
+coordinates on the double in which
+reflection across the cuts gives a
+continuous piecewise smooth metric
+on a five-torus. The two doublings
+in the rectangle case use independent
+reflections. Let
+\[
+  \mathscr E_m(t)=\int_M\{\tfrac{16}3 |dt|_m^2+R_m t^2\}\,dV_m
+                         +2\int_{\partial M} H_m t^2\,dS .
+\]
+Here and in this section $dS$ is the
+unscaled area measure of $m$. Define
+\begin{align}
+ \mathscr K(t)={}&3|dt|_m^2+
+         \tfrac12|t\vartheta-2dt|_m^2+
+         \tfrac13|t\,d\sigma-dt|_m^2
+                         +\tfrac14 t^2|D|_m^2 .
+                                                 \label{optchargedcost}
+\end{align}
+
+\begin{theorem}\label{optchargedtop}
+There is a nonzero nonnegative $H^1$
+test $t$, depending just on $m$, for
+which
+\begin{align}
+  \int_M \{\mathscr K(t)+\mathcal U_m t^2\}\,dV_m
+                +\int_{\partial M}\mathcal S_m t^2\,dS
+                 =\mathscr E_m(t)\le0 .
+                                                 \label{optchargedtest}
+\end{align}
+The equality holds for every $H^1$
+test for smooth one-sided data.
+One may use the invariant test for a
+finite isometry group preserving the
+reflection construction.
+
+If $\mathcal U_m\ge0$ and $\mathcal S_m\ge0$
+throughout, the metric $m$ is flat,
+all faces are totally geodesic,
+$G$ is constant in the fixed circle
+basis, $Y=-dq$, and
+$\mathcal U_m=\mathcal S_m=0$ on their
+respective domains. In particular if
+\begin{equation}\label{optchargedlower}
+              2K_c u^{-2}\rho-\mathcal J_m/q\ \ge\ 6kK_c
+\end{equation}
+and the face sign holds, then also
+$Z_B=0$, $F=-e^{\sigma/3}G^{-1}*_m X$
+and equality holds in \eqref{optchargedlower}.
+In the averaged version this last case
+forces $B=\bar B$.
+\end{theorem}
+
+\begin{proof}
+Integrate $\operatorname{div}_m\eta$
+against $t^2$. The face contribution
+is exactly the one in
+\eqref{optchargedwall}. The cross terms
+$-2t\langle dt,\vartheta+d\sigma/3\rangle_m$
+give \eqref{optchargedcost} since
+$16/3-2-1/3=3$. This proves the equality.
+
+Use \eqref{yamabetest} on the torus
+obtained by reflection. For clarity,
+the reflected coefficients are
+Lipschitz. On a fold the scalar measure
+has extra density twice the sum of
+the two outward traces. This follows
+from the normal derivative of the
+tangential trace in the scalar
+curvature, or the two one-sided
+divergence formulas. There is no
+edge measure. In the curvature
+divergence the vector densities are
+bounded and piecewise smooth, so
+the flux through a tube of radius
+$\delta$ around the edges is
+$O(\delta)$. Consequently on invariant
+tests the torus form is the number of
+copies times $\mathscr E_m$. The
+smoothing proof following
+\eqref{yamabetest} needs just the
+Lipschitz bound, uniform convergence
+and strong convergence of first
+derivatives in $L^2$, all obtained
+by convolution. Use the invariant
+first test there and restrict.
+
+Under the two signs, \eqref{optchargedcost}
+forces $dt=0$ and hence $t$ is a
+nonzero constant. All its other
+squares vanish. Thus $d\sigma=D=0$,
+$\vartheta=0$ and both potentials
+vanish. Now $R_m=0$ and $H_m=0$.
+To see the full rigidity, vary $m$
+by any smooth symmetric tensor $a$
+supported in the interior or, up to
+the interior of one face, with pure
+tangential components there. Small
+variations of either sign preserve
+the reflection condition. The lowest
+quotient of $\mathscr E$ by squared
+$L^2$ norm has a maximum of zero here
+and a simple constant first function.
+Its derivative is the derivative of
+$\mathscr E(1)$ divided by volume.
+Indeed the forms vary differentiably
+on the fixed $H^1$ space by the trace
+bound. Normalized nonnegative minimizers
+tend strongly in $H^1$ to the normalized
+constant as the variation tends to zero,
+by the gradient form at zero and
+compactness. Testing each quotient on
+the other's minimizer gives the
+derivative.
+
+The first variation of the scalar
+integral with the twice-trace term at
+$R_m=H_m=0$ is
+\[
+             -\int_M\langle\operatorname{Ric}_m,a\rangle_m\,dV_m
+             -\int_{\partial M}\langle\mathrm{II}_m,a_T\rangle_m\,dS .
+\]
+For example the divergence term from
+$\delta R$ is
+$(\operatorname{div}a)(n_m)-\partial_{n_m}
+\operatorname{tr}a$. In a normal frame
+at the face, for a purely tangential
+variation extended tangentially in
+the collar, this is
+$-\langle\mathrm{II}_m,a_T\rangle_m
+ -\partial_{n_m}\operatorname{tr}a$.
+The last derivative cancels $2\delta H_m$.
+Such extensions realize arbitrary
+tangential traces away from the edges.
+The two variations in succession give
+$\operatorname{Ric}_m=0$ and $\mathrm{II}_m=0$.
+
+Finally on the reflected torus the
+metric is piecewise smooth and Lipschitz.
+Its distributional Ricci tensor vanishes.
+Indeed at each open fold the singular
+tangential and normal entries are the
+sums of the outward second forms and
+their traces, as is seen in Gaussian
+coordinates, and the same bounded
+divergence argument excludes edge
+terms. Equivalently one may integrate
+the Bochner identity by approximation
+as follows. The five independent
+periods have weak harmonic one-form
+representatives, obtained by adding
+exact corrections to the coordinate
+forms. The corrections have $H^2$
+potentials by the difference quotient
+estimate for a Lipschitz uniformly
+elliptic divergence equation. For a
+smooth one-form the integrated Weitzenb\"ock
+formula passes from smooth convolutions
+of the metric to this metric. In the
+Ricci pairing integrate the derivatives
+of the connection by parts once, using
+strong $L^2$ convergence of the
+connections and the uniform Lipschitz
+bound. This pairing is zero in the
+limit since the distributional Ricci
+tensor vanishes, also against Lipschitz
+test densities by approximation.
+The resulting identity with just
+the covariant derivative on the
+curvature side extends by $H^1$
+density. All five forms are therefore
+parallel. Their pairwise products are
+constant and they are independent at
+each interior point, proving flatness.
+The final implications follow by the
+remaining squares in \eqref{optchargedpotential}.
+\end{proof}
+
+The sign required at a physical face
+is a comparison of its energy with a
+signed magnetic flux. For instance
+$B^{(0)}$ of zero tangential trace
+and positive wall energy give a strictly
+positive term. A source-free open band
+has two further, artificial, faces.
+One cannot silently assign them the
+same sign, even if all equations hold
+in the open band.
+
+\subsection{The charge left at equality}
+
+There is a final integral restriction
+in the stronger equality case.
+Substituting $Y=-dq$ and
+$*_m X=-e^{-\sigma/3}G F$ gives
+\[
+ \mathcal J_m=-\Delta_m q-e^{-\sigma/3}|F|_{m,G}^2,\qquad
+ n_m q=2q\sqrt{K_c}\,u^{-1}\varrho_w .
+\]
+In particular
+\[
+ \int_M \mathcal J_m\,dV_m+
+       2\int_{\partial M} q\sqrt{K_c}\,u^{-1}\varrho_w\,dS
+           =-e^{-\sigma/3}\int_M |F|_{m,G}^2\,dV_m .
+\]
+Nonnegativity of the left hand side
+forces $F=X=0$. If charge density and
+wall energy are separately nonnegative,
+both vanish, $q$ is constant by the
+Neumann identity and $B=0$. Thus
+even saturation on a closed source-free
+torus with nonzero twist is excluded
+under \eqref{optchargedlower}. A
+negative signed core or a negative
+energy changes this conclusion.
+
+\section{Testing the charged potential with just three signed means}
+\label{optchargedband}
+
+On the middle band the pointwise
+hypothesis \eqref{optchargedlower}
+is far from true. The frozen extra
+energy is negative everywhere. Even
+so, \emph{the entire combined form
+away from the artificial ends is
+strictly positive}. We will use a
+bulk flux measurement and one
+measurement from each wall. The
+weight is allowed to vary together
+with everything else.
+
+\subsection{Data that suffice}
+
+Keep \eqref{optbasebox} with
+$K_c=K e^{2c}$ and $0\le3k\mathcal V\le12$.
+Allow the adjusted connection to change,
+with $|\mathfrak a|_0\le7\cdot10^{-6}$
+as in \eqref{optvolbox}, and keep the
+coordinate displacements of
+\eqref{optfrozenmixed}. Use flat
+probability averages on the band
+and separately on each face. As
+before $d=\tfrac12\operatorname{tr} M$,
+and on a face $d_T$ denotes the log
+of the tangential volume density
+relative to the flat measure on that
+face. The two true walls are at
+$l=0,L$, $L<99$, and the two ends
+are at $s=\pm T$, $T<67300$.
+Use $\langle\ \rangle$ for the bulk
+average and subscripts for face
+averages.
+
+In the unadjusted frame of
+Lemma~\ref{optvolclosed} put
+\[
+       R_B=\widehat X(B)+*_0 F .
+\]
+Here the star uses the flat five-base,
+and one may use fibre means throughout.
+The two summands can be quite large.
+We ask for
+\begin{align}
+ \langle\langle P_0,R_B\rangle_0\rangle
+       &\ge |P_0|_0^2\langle1+f_{\rm D}\rangle ,
+        & \|R_B\|_2,\ \|F\|_2&\le4\cdot10^{-7}.
+                                               \label{optchargedmeans}
+\end{align}
+On each true wall let $\mathcal F$ be
+the magnetic two-form in the normalization
+of \eqref{optgaugeF}. Use the base
+tangential metric $m_T$ and put
+\[
+ h_w=\frac{LH}{K_c}e^{\sigma/3}|\mathcal F|_{m_T}^2 .
+\]
+This is $2\sqrt{K_c}\,u^{-1}\varrho_w$
+for its ordinary energy. Indeed the
+squared physical norm contributes
+$u^4 K_c^{-2}$, giving the prefactor
+above with the normalization fixed
+by \eqref{optexwall}. Only a lower
+bound by this contribution is needed.
+Use
+\begin{align}
+       \langle\mathcal F_{13}\rangle_w
+             \ge\langle j\rangle_w,\qquad
+                       \|\mathcal F_{13}\|_{2,w}\le 2 .
+                                                \label{optchargedwallmean}
+\end{align}
+
+For the printed connections
+the signed condition in \eqref{optchargedmeans} holds with
+equality on
+every relative representative. In
+fact $P_0$ is constant, with zero
+second-row $125$ component, so the
+three-form in the proof of
+Lemma~\ref{optvolclosed} is closed
+also with $P_0$ in place of its $Y$.
+Apply that proof and \eqref{factorsource}.
+A change of the two connections
+by one-forms of zero tangential
+trace on all faces also preserves the
+signed pairing with $*_0 F$ by Stokes.
+For the printed connections and
+relative Maxwell field the two norm
+bounds follow from \eqref{optvolsizes},
+Lemma~\ref{optbasemaglem} and
+$|\mathsf X+*_0F_*|_0=(1+f_{\rm D})|P_0|_0$.
+For example, passing from the closed
+to the unadjusted frame costs less
+than $1.1$ on the correction by
+$|as|\le0.025$. On the walls
+\eqref{optgaugeF} gives the required
+mean by the two zero end values.
+The norm bound holds for the
+energy minimizers on this class,
+even at the general metrics here.
+The weight of the actual wall
+action in flat measure is
+$e^{d_T+\sigma}u^{-6}
+ |\mathcal F|_{m_T}^2$ up to a
+common constant, by using four
+base and two circle directions in
+the internal wall volume. Its ratio
+to the flat square lies between
+$0.98$ and $1.02$ by \eqref{optbasebox}.
+Compare to the choice $\phi=0$
+with $j<1.00501$. None of these
+stationarity properties is needed
+once the measurements are specified.
+
+\subsection{The cost of weighting a signed observation}
+
+For any real $H^1$ function $z$, put
+\[
+    b=\langle z\rangle,\qquad
+    D_z=\|dz\|_2,\qquad \zeta=z-b.
+\]
+Then
+\begin{align}
+ \|\zeta\|_2&\le43000 D_z,&
+ \|\zeta\|_{2,w}&\le43100D_z,&
+ \|\zeta\|_{2,\rm end}&\le178000D_z .
+                                               \label{optchargedpoin}
+\end{align}
+Use the first nonconstant flat
+Neumann or periodic eigenvalue on
+the product, as $2T/\pi<43000$ and
+all remaining periods are below
+$8277$. For a face first average
+along its normal interval, then
+add at most the length of that
+interval times the derivative norm
+by the fundamental theorem and
+Cauchy--Schwarz.
+
+\begin{lemma}\label{optchargeddual}
+Under the conditions just given,
+\begin{align}
+ \mathcal V\left\langle e^d z^2
+       \big\{\mathcal A+\tfrac12 e^{-4\sigma/3}|Z_B|_m^2\big\}
+                       \right\rangle
+    &\ge15521 b^2-1.5\cdot10^6 |b|\|\zeta\|_2 ,
+                                                  \label{optchargedfluxprice}\\
+ \frac{\mathcal V}{L}
+          \sum_w\langle e^{d_T}h_w z^2\rangle_w
+    &\ge7828 b^2-32000|b|\max_w\|\zeta\|_{2,w} .
+                                                  \label{optchargedwallprice}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\textbf{The bulk pairing.}
+In the actual adjusted frame set
+$R=X+e^{-\sigma/3}G *_m F$ and
+$C=e^{d+2\sigma/3}G^{-1}e^{-M^{[3]}}/K_c$,
+with the two matrix factors acting
+on different slots. Then
+$e^d\mathcal A=\langle R,CR\rangle_0/2$.
+Use one fixed dual vector $bP_0$ on
+$z R$ to obtain
+\[
+ e^d z^2\mathcal A
+   \ge b z\langle P_0,R\rangle_0
+          -\tfrac12 b^2\langle P_0,C^{-1}P_0\rangle_0 .
+\]
+The choice to use $zR$ here, leaving
+the second factor of the linear
+term constant, will cost only a
+second moment of the field.
+
+Write $\epsilon=10^{-6}$. The
+operator bounds are
+\begin{align*}
+ C^{-1}&\le K e^{7.5\epsilon}\mathbf1,\\
+       \|e^{-\sigma/3}G *_m F-*_0 F\|_2
+                     &\le(e^{5.5\epsilon}-1)\|F\|_2 .
+\end{align*}
+Indeed $\|M^{[j]}-d\mathbf1\|\le2.5\epsilon$
+by the half-sum with signs in an
+eigenbasis. Both $H_v-2\sigma\mathbf1/3$
+and $H_v-\sigma\mathbf1/3$ cost at
+most $3\epsilon$ by the two eigenvalues.
+Use $|2c|\le2\epsilon$ for the first
+bound, and $*_m=*_0 e^{d-M^{[2]}}$
+on two-forms for the second.
+
+Replacing $X$ by $\widehat X(B)$
+costs at most
+$|bz||P_0|_0\,7\epsilon |Z_B|_0$.
+Use the second square on the left
+of \eqref{optchargedfluxprice}, whose
+coefficient in the flat norm is
+above $0.49$, to pay for this at
+cost below $0.00001 b^2$ after
+multiplication by $\mathcal V$.
+Now integrate, using the signed
+mean for the $b^2$ term and
+Cauchy--Schwarz for $b\zeta$.
+By Lemma~\ref{optabsslope} and
+\eqref{opttwotiny},
+$|1+f_{\rm D}-K|<8\cdot10^{-8}$.
+Before the two frame errors the
+coefficient of $b^2$ is at least
+\[
+   2h_*\{1.0034-1.6\cdot10^{-7}
+                   -1.005(e^{7.5\epsilon}-1)\} .
+\]
+Here $h_*>7738.73$ by the bounds
+on $d_*$ and $d_*-h_*$ in the same
+lemma. The star error on this
+coefficient costs at most
+$\mathcal V |P_0|_0(e^{5.5\epsilon}-1)
+\,4\cdot10^{-7}$. The full coefficient
+of $|b|\|\zeta\|_2$ costs at most
+$\mathcal V |P_0|_0 e^{5.5\epsilon}4\cdot10^{-7}$.
+Use $|P_0|_0<8.3\cdot10^{-9}$ to
+obtain the first inequality.
+
+\textbf{The two wall pairings.}
+In $e^{d_T}h_w/(LH)$ the inverse
+quadratic matrix on two-forms is
+bounded by $K e^{5\epsilon}\mathbf1$,
+using the four tangential eigenvalues
+and $|\sigma/3|\le\epsilon$.
+Pair $z\mathcal F$ with $b E^{13}$,
+with the factor two in the linear
+term. At either wall
+$|j-K|<5.5\cdot10^{-10}$ by
+\eqref{optgaugenormal}. Consequently
+the two contributions to the $b^2$
+coefficient together give at least
+\[
+    2\mathcal V H\{1.0034-1.1\cdot10^{-9}
+                        -1.005(e^{5\epsilon}-1)\}>7828 .
+\]
+The two remaining cross terms cost
+at most $8\mathcal V H|b|\max_w\|\zeta\|_{2,w}$
+by \eqref{optchargedwallmean}. Use
+$7801.57<2\mathcal V H<7801.58$.
+\end{proof}
+
+\section{A negative end reading is compulsory}
+\label{optchargedends}
+
+The next obstruction concerns one
+ordinary density, regardless of how
+all the pressures are chosen. Its
+conclusion is a condition on the
+continuation of a band. In particular
+mean-convexity of its ends by itself
+would be the wrong test.
+
+Use the reference extra energy
+$\rho_{\rm f}=-u^{11}\sum_j A_*|v_j|_h^{-11}$
+and define the reference potential
+$\mathcal U_{\rm f}$ by
+\eqref{optchargedpotential} with
+$\rho=\rho_{\rm f}$, $\mathcal J_m=0$.
+The magnetic field and geometry in
+this expression are the actual ones.
+Write $\mathcal U_m$ for the full
+reading, including the variance in
+the averaged case. In the two signed
+potential differences below use
+\begin{equation}\label{optchargedchanges}
+       \delta U=\mathcal U_m-\mathcal U_{\rm f},\qquad
+       \delta S_w=\mathcal S_m-h_w .
+\end{equation}
+For example with the ordinary energy
+equations, an invariant source-free
+field, no tangential $B^{(0)}$ on
+the true walls and the leading wall
+source, these are $2K_c u^{-2}(\rho-\rho_{\rm f})$
+and zero. A change of horizontal
+charge enters the first with
+coefficient $-1/q$.
+
+\begin{theorem}\label{optchargedendthm}
+Use the data of Section~\ref{optchargedband}.
+For every real $H^1$ test on the
+band,
+\begin{align}
+ &\mathcal V\left\langle e^d
+       \{3|dz|_m^2+\mathcal U_{\rm f} z^2\}\right\rangle
+    +\frac{\mathcal V}L\sum_w\langle e^{d_T}h_w z^2\rangle_w
+                                                    \nonumber\\
+ &\hspace{70pt}\ge142\langle z^2\rangle+
+                                   1.9\mathcal V D_z^2 .
+                                               \label{optchargedpositive}
+\end{align}
+Suppose in addition the base metric
+admits the reflections of
+Section~\ref{optchargedyamabe} and
+use smooth one-sided data. For a
+nonzero test selected by $m$,
+\begin{align}
+ &-\mathcal V\langle e^d\delta U z^2\rangle
+    -\frac{\mathcal V}L\sum_w
+                    \langle e^{d_T}\delta S_w z^2\rangle_w
+    -\frac{\mathcal V}{2T}
+       \sum_{\rm ends}\langle e^{d_T}\mathcal S_m z^2\rangle_{\rm end}
+                                                       \nonumber\\
+ &\hspace{70pt}\ge142\langle z^2\rangle+
+                                   1.9\mathcal V D_z^2 .
+                                               \label{optchargedcompulsion}
+\end{align}
+In particular if $\delta U,\delta S_w\ge0$
+then somewhere on at least one end
+\begin{equation}\label{optchargedpoint}
+            e^{d_T}\{2H_m+2 n_m w_c+Y(n_m)/q\}
+                           <-140T/\mathcal V .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The only negative terms left to
+estimate in \eqref{optchargedpositive}
+are bounded pointwise in magnitude by
+\begin{align*}
+ &2\mathcal V e^{d+\sigma} K_c^{5/2}
+         \sum_j A_*|v_j|_h^{-11}
+      +6k\mathcal V e^d K_c\\
+ &\quad\le
+  2(11627.8047-11615\cdot0.0034)
+       e^{27\epsilon}(1-7\epsilon)^{-11}
+          +24\cdot1.005 e^{4.5\epsilon}<23204 .
+\end{align*}
+Indeed the unshifted sum with its
+factor $\mathcal V K^{5/2}$ is $J(K)$,
+bounded by the derivative argument
+before \eqref{optvolsizes}, or
+directly by $J''<9300$ and
+$J'(1)<-11662.98$. A connection shift
+changes lengths by factors at least
+$1-7\epsilon$ before the remaining
+metric changes, by $K>1$.
+Use the displacement calculation in
+Theorem~\ref{optbaseharmthm} for the
+remaining log cost $27\epsilon$.
+No cancellation over opposite labels
+is used here.
+
+By Lemma~\ref{optchargeddual} the
+net mean coefficient is at least
+$15521+7828-23204=145$. The linear
+cost in $|b|D_z$ is at most
+\[
+        C_0=1.5\cdot10^6\cdot43000+32000\cdot43100 .
+\]
+Absorb it into $\mathcal V D_z^2$
+at cost $C_0^2 b^2/(4\mathcal V)<2.41 b^2$
+for $b\ne0$. The original gradient
+coefficient is at least
+$3e^{-3.5\epsilon}\mathcal V$.
+To account for the negative terms
+on $\zeta^2$ and replace $b^2$ by
+$\langle z^2\rangle$ on the right,
+use $(23204+142)\cdot43000^2<10^{-6}\mathcal V$.
+This proves \eqref{optchargedpositive}.
+
+Normalize the integrals of
+\eqref{optchargedtest} by the flat
+band volume and multiply by
+$\mathcal V$. Drop just the three
+additional nonnegative squares beyond
+$3|dz|_m^2$ in \eqref{optchargedcost}.
+This proves \eqref{optchargedcompulsion}.
+If \eqref{optchargedpoint} fails on
+both ends and the two changes are
+nonnegative, its left side in
+\eqref{optchargedcompulsion} is at
+most
+\[
+     140\{1.01 b^2+101\cdot178000^2 D_z^2\}
+\]
+by \eqref{optchargedpoin} and
+$\eta=2dw_c+Y/q$. This contradicts
+the lower bound. The numerical
+comparisons are included in
+\texttt{check\_vertical\_shape.py}.
+\end{proof}
+
+With the printed connections the
+relative Maxwell and wall solutions
+supply the signed means and size
+bounds. One still needs the ordinary
+external equation and its wall
+reading to set the two changes to
+zero with the frozen prescription.
+In particular the calculation does
+not impose a second external equation
+for free on the six-equation solution.
+
+There is no charge intrinsic to an
+artificial division in this argument.
+If one smoothly continues all the data
+$m,w_c,G,e^a,B$ through an end, the
+expression in braces in
+\eqref{optchargedpoint} on the adjacent
+piece has exactly the opposite sign.
+When applying the form on several
+pieces one must also use the same
+trace of the test on the shared face.
+The question on a compact filling is
+whether the omitted pieces can produce
+a sufficiently negative bulk or true
+wall contribution with that common
+trace.
+
+\section{Two measurements of the curvature on the entire array}
+\label{optwholeparallel}
+
+We now remove the artificial ends.
+A different comparison becomes possible.
+At the homogeneous stationary fit there
+are two determinations of the curvature
+which agree to high accuracy. How do
+they change when the same warp is
+localized in both? The first uses
+the four external and the two vertical
+directions together, recovering the
+parallel trace of I.43 in the variables
+of Section~\ref{optchargedbase}. The
+second stretches one marked circle.
+Both measurements can be made without
+estimating a derivative of the moving
+metric in the error terms.
+
+\subsection{A charged divergence and a matrix divergence}
+
+Work on the translation cover, with
+a smooth five-base $M$, possibly with
+true walls, and the geometry of
+Section~\ref{optbaseRic}. Use an invariant
+magnetic field with basic coefficients as in
+\eqref{optlongforms}. Use $T$ for
+all other stress in gravitational
+units and $T_w$ for the wall stress
+in junction units. In the following
+formulas $\rho$ and $\varrho_w$ refer
+to the prescribed energies. Use
+$\tau$ for the full mixed trace,
+$\tau_V$ for the vertical trace and
+$T^a{}_b$ for the mixed vertical
+block in the marked frame of the
+circle bundle. Define
+\begin{align*}
+  P_6(T)&=4\rho+2\tau/3-\tau_V,&
+  N_2(T)&=\rho+T^2{}_2 .
+\end{align*}
+Use the corresponding wall entries
+for $T_w$. In $N_2$ the superscript
+and subscript refer to the second
+\emph{circle}, even when the two
+circle generators are not orthogonal.
+Put
+\begin{align}
+ \mathcal M_2={}&
+    \frac1{2K_c}\left\{
+      e^{2\sigma/3}\langle (G^{-1}X)_2,X_2\rangle_m
+                -\langle F^2,(GF)_2\rangle_m\right\}
+                  +\tfrac12e^{-4\sigma/3}|Z_B|_m^2 .
+                                                 \label{optwholeM}
+\end{align}
+
+\begin{theorem}\label{optwholediv}
+The trace-reversed external equation
+and the vertical null trace equation
+imply
+\begin{align}
+ -\operatorname{div}_m(\vartheta/q)
+      =q^{-1}\left\{12 k K_c+\mathcal A+|\vartheta|_m^2+
+                   K_cu^{-2}P_6(T)-\mathcal J_m/q\right\}.
+                                                \label{optwhole6}
+\end{align}
+The second mixed diagonal entry of the
+vertical null equations gives
+\begin{align}
+ -\tfrac12\operatorname{div}_m(G^{-1}dG)^2{}_2
+      =3kK_c+\mathcal M_2+K_c u^{-2} N_2(T).
+                                                \label{optwhole2}
+\end{align}
+The corresponding junctions give
+\begin{align}
+ \vartheta(n_m)&=\sqrt{K_c}\,u^{-1}P_6(T_w)+Y(n_m)/q ,
+                                                \label{optwhole6w}\\
+ \tfrac12(G^{-1}\partial_{n_m}G)^2{}_2
+             &=\sqrt{K_c}\,u^{-1}N_2(T_w) .
+                                                \label{optwhole2w}
+\end{align}
+The two pairs of conclusions use no
+horizontal Einstein equation.
+\end{theorem}
+
+\begin{proof}
+Write $S_e=-\rho-\tau/9$. The
+trace-reversed external equation
+used in \eqref{optareaexternalid}
+gives
+\[
+ -\tfrac23\Delta_m f
+   =18k K_c+K_c u^6|B|_h^2-6K_c u^{-2}S_e .
+\]
+By the vertical matrix formula of
+Lemma~\ref{optshortblocks}, using
+$e^{-f}\sqrt{\det h}=K_c\sqrt{\det m}$
+in the invariant frame, the mixed
+vertical equation after multiplication
+by $K_c$ is
+\begin{align*}
+ -\tfrac12\operatorname{div}_m(G^{-1}dG)^a{}_b
+   ={}&3kK_c\delta^a_b+K_cu^{-2}(T^a{}_b+\rho\delta^a_b)\\
+    &+\frac{e^{2\sigma/3}\langle(G^{-1}X)_a,X_b\rangle_m
+               -\langle F^a,(GF)_b\rangle_m}{2K_c}
+                   +\tfrac12 e^{-4\sigma/3}|Z_B|_m^2\delta^a_b .
+\end{align*}
+Indeed on the two-leg term the mixed
+contraction is scalar in dimension
+two. Divergence is taken componentwise
+in the fixed translation basis. This
+proves \eqref{optwhole2}. The trace
+on the left is $-\Delta_m\sigma$.
+Subtract that trace from the external
+identity. On the left one gets
+$-\Delta_m\log q$. On the right
+the two-leg square cancels,
+$-6S_e-2\rho-\tau_V=P_6(T)$, and
+the remaining field and twist terms
+by \eqref{optchargedsign} are
+\[
+       |Y/q|_m^2+\mathcal A+
+                   q^{-1}\operatorname{div}_m Y-\mathcal J_m/q .
+\]
+Move the divergence to the left
+and use
+\[
+ -q\operatorname{div}_m(\vartheta/q)
+  =-\Delta_m\log q-q^{-1}\operatorname{div}_mY
+                      +|\vartheta|_m^2-|Y/q|_m^2 .
+\]
+This proves \eqref{optwhole6}.
+
+At the wall, the external and vertical
+minus external entries of the junction
+give
+\[
+ n_m f=\sqrt{K_c}\,u^{-1}(9\varrho_w+\tau_w),
+ \qquad
+ \tfrac12(G^{-1}\partial_{n_m}G)^a{}_b
+    =\sqrt{K_c}\,u^{-1}\big((T_w)^a{}_b+\varrho_w\delta^a_b\big).
+\]
+Take the same combination, using
+$\log q=2f/3-\sigma$.
+\end{proof}
+
+In particular a wrapped stress with
+mixed entry $-\rho_{\rm c}$ on the
+six parallel directions and zero on
+the five others has
+$P_6=2\rho_{\rm c}$ and $N_2=0$.
+It cancels against the signed source
+in \eqref{optwhole6} precisely at the
+calibration of Section~\ref{optchargedbase}.
+This statement permits either sign.
+A horizontal magnetic Yang--Mills
+wall has $\tau_w=-6\varrho_w$,
+$P_6=2\varrho_w$ and $N_2=0$.
+Thus the same wall energy visible in
+\eqref{optchargedwall} is present in
+\eqref{optwhole6w}. The bulk sources
+in the two scalar tests generally
+differ.
+
+\subsection{Two residuals and their signs}
+
+Use a full periodic base with
+$l\in[0,L]$ and the two true walls.
+Keep the flat averages, with no
+restriction on $x$. Denote
+$3k\mathcal V$ by $\Lambda$ in this
+calculation and put
+\[
+   D_6=\langle e^d K_c/q\rangle,\qquad
+   D_2=\langle e^d K_c\rangle .
+\]
+For each displacement use $v_j^a=e^a(v_j)$
+and set
+\[
+ r_j^h=\frac{\sum_a v_j^a(Gv_j)_a}{|v_j|_h^2},\qquad
+ s_j^h=\frac{v_j^2(Gv_j)_2}{|v_j|_h^2}.
+\]
+Here $v_j^2$ is the second component,
+and $G$ acts on the two vertical
+components. Define
+\begin{align}
+ J_6^h
+ &=\mathcal V e^{d+\sigma} K_c^{5/2}q^{-1}
+              \sum_j A_*|v_j|_h^{-11}(11r_j^h-6),\nonumber\\
+ J_2^h
+ &=11\mathcal V e^{d+\sigma} K_c^{5/2}
+                      \sum_j A_*|v_j|_h^{-11}s_j^h .
+                                                  \label{optwholewind}
+\end{align}
+At $m=G=\mathbf1,c=0$ with the
+unadjusted displacements these are
+$2J'(K)$ and $J_s(K)$ by
+\eqref{warpwindfit} and \eqref{optflowJ}.
+In fact $P_6$ on \eqref{optfrozenmixed}
+has coefficient $11r_j^h-6$ and
+$N_2$ has coefficient $-11s_j^h$.
+
+Take \eqref{optfrozenmixed}, the
+signed calibrated core and the
+horizontal wall as the comparison.
+Define two numbers by
+\begin{align}
+ \mathfrak R_6
+   ={}&4\Lambda D_6+\langle J_6^h\rangle+
+       \mathcal V\langle e^d(\mathcal A+|\vartheta|_m^2)/q\rangle
+             +\frac{\mathcal V}L
+                     \sum_w\langle e^{d_T} h_w/q\rangle_w ,
+                                                   \label{optwholeR6}\\
+ \mathfrak R_2
+   ={}&\Lambda D_2-\langle J_2^h\rangle+
+                        \mathcal V\langle e^d\mathcal M_2\rangle .
+                                                   \label{optwholeR2}
+\end{align}
+No field equation is implicit in
+these definitions. On solutions the
+exact signed comparisons are
+\begin{align}
+ -\mathfrak R_6={}&
+    \mathcal V\left\langle\frac{e^d}q
+      \left\{K_cu^{-2}P_6(T-T_{\rm f})-\mathcal J_m/q\right\}
+                                           \right\rangle\nonumber\\
+   &+\frac{\mathcal V}L\sum_w
+       \left\langle\frac{e^{d_T}}q
+          \{\sqrt{K_c}\,u^{-1}P_6(T_w)+Y(n_m)/q-h_w\}
+                                        \right\rangle_w ,\nonumber\\
+ -\mathfrak R_2={}&\mathcal V
+    \langle e^d K_cu^{-2}N_2(T-T_{\rm f})\rangle+
+       \frac{\mathcal V}L\sum_w
+          \langle e^{d_T}\sqrt{K_c}\,u^{-1}N_2(T_w)\rangle_w ,
+                                                   \label{optwholedeviate}
+\end{align}
+where $T_{\rm f}$ is just the frozen
+regular tensor. Integrate
+Theorem~\ref{optwholediv}, using all
+faces. In particular both numbers
+must vanish with the comparison data
+if $B^{(0)}$ has zero tangential trace
+on the walls. This conclusion needs
+the indicated equations on the whole
+regulated array. For actual excisions
+there are extra fluxes through the cuts.
+
+\section{Recovering the magnetic field through all the regulated cores}
+\label{optwholefield}
+
+Here are the global hypotheses for the
+comparison. Work with the full smooth
+regulated reference of
+Theorem~\ref{frozenwindfit} on the
+translation cover, equivalently on
+the interval with the two true walls
+and the reflected data. In particular
+$K$ has flat mean one. Use the printed
+adjusted connections $e_*^a$, and the
+physical metric with $m,G,c$ as in
+\eqref{optexmetric}, allowing the
+whole box \eqref{optbasebox} everywhere.
+Write $\epsilon=10^{-6}$.
+There is no hypothesis yet on their
+means. We use
+\[
+       x_K=K-1,\qquad t=1+f_{\rm D},\qquad
+       P_0=\mathsf X_0+L_0,\qquad
+       L=*_0 F_*=L_0+f_{\rm D}(P_0)_\perp
+\]
+in formulas for the two rows of
+three-forms, using $*_0$ on the
+flat base. Thus $\mathsf X+L=tP_0$.
+The length $L$ of the wall interval
+is distinguished by context.
+
+Prescribe the regulated Bianchi
+source of $B_*$, where
+$B_*^{(0)}=-*_0 dK$, $X(B_*)=\mathsf X$,
+$Z_{B_*}=0$. Fix the class by
+allowing changes in the $L^2$ closure
+of $d\alpha$ with zero tangential
+trace of the primitive at the two
+true walls. One may equivalently
+use the corresponding parity sector
+of exact changes on the reflected
+cover, by reflection of relative
+primitives and symmetrization.
+Use stationarity for this magnetic
+class in the quadratic form with
+momentum $u^{-3}*_h B$, with no
+extra Maxwell source. A regulated
+magnetic Bianchi source is entirely
+compatible with this problem.
+Take probability norms in the
+unwarped adjusted coframe. We
+first give the estimates that follow
+on the whole array.
+
+\begin{lemma}\label{optwholedatalem}
+One has
+\begin{align}
+ 0.0033<\|x_K\|_2&<0.00342,&
+ \|t-K\|_2&<6.5\cdot10^{-5},&
+ \|f_{\rm D}\|_2&<0.0034,\nonumber\\
+ |\langle x_K\rangle_w|&<4.2\cdot10^{-10},&
+ \|x_K\|_{2,w}&<0.00343 .
+                                              \label{optwholedata}
+\end{align}
+The stationary field exists, is
+unique in the indicated class, is
+invariant under both circle
+translations, and satisfies
+\begin{equation}\label{optwholemax}
+            \|B-B_*\|_2<5.5\cdot10^{-12}.
+\end{equation}
+For a constant pair $P$ of base
+three-forms with a fifth leg and zero second-row
+$125$ coefficient, and any smooth
+function $g$ of $x$ alone,
+\begin{align}
+ \left|\left\langle
+       \langle g P_\perp+P_\parallel, X(B)-\mathsf X\rangle_0
+                            \right\rangle\right|
+   \le 7\epsilon \|g P_\perp+P_\parallel\|_2\|B-B_*\|_2 .
+                                               \label{optwholeperiod}
+\end{align}
+Here $\parallel$ selects the first
+leg. The last estimate uses the
+class only.
+\end{lemma}
+
+\begin{proof}
+The full variance bounds are from
+Theorems~\ref{fitfree} and
+\ref{windallowance}. The Fourier
+estimate in the former gives also
+$\|f_{\rm D}\|_2\le\lambda X^2/\sqrt{11520}$
+and the true wall means. We detail
+a separate estimate on the difference
+$t-K$. By the calculation of
+\eqref{optmomentproject}, removing
+all modes except the pure $x$ modes
+costs at most
+\[
+        \frac{Y_{\rm per}}{2\pi}
+                    \sqrt{2.31\cdot10^{-15}}
+\]
+in the full second norm. Indeed any
+nonzero $u_{\rm coord},v,z$ frequency
+already costs its short frequency in
+the sheared coframe. Otherwise a
+nonzero $y$ frequency costs at least
+$2\pi/Y_{\rm per}$. Here $Y_{\rm per}$
+is the printed length $Y$. The mean
+profile differs from $t$ by at most
+\[
+        \frac{\lambda X^2}{8\pi^2\cdot13000}
+                            +\frac{1.2\cdot10^{-18}X^2}{48}.
+\]
+Use the tail of the cosine sum in
+Lemma~\ref{periodremainder} without
+any phase gain and the remaining
+mean-zero Poisson source as in
+Lemma~\ref{optabsslope}. The two
+bounds together give the claim.
+For each wall the trace estimate
+along the normal interval gives
+$\|x_K\|_{2,w}\le\|x_K\|_2+
+99\sqrt{2.31\cdot10^{-15}}$ by the
+full Dirichlet estimate used in
+\eqref{optmomentproject}.
+
+Let $\mathscr A=u^{-3}*_h$ now use
+the general metric. Minimize the
+positive magnetic quadratic form
+on the closed affine space. Its
+uniform equivalence to the reference
+norm gives existence and uniqueness,
+and translations give invariance.
+For the correction $U=B-B_*$,
+stationarity and Stokes imply
+\[
+ \int U\wedge\mathscr A U
+       =-\int U\wedge(\mathscr A B_*-d\chi-\Pi_0)
+\]
+where $\chi=K^{-1}e_*^1\wedge e_*^2$
+and $\Pi_0$ is the closed form of
+Lemma~\ref{periodremainder}. All
+integrals here can be divided by
+the same reference volume. There
+are no excision terms. With
+$\mathscr A_0$ the reference momentum,
+the algebraic formula \eqref{optmomentref}
+continues to hold through the
+regulated regions, since it uses
+the value and first derivative of
+$K$ only. Thus
+\[
+ \|\mathscr A_0 B_*-d\chi-\Pi_0\|_2
+     \le 8.3\cdot10^{-9}
+          \{6.5\cdot10^{-5}/0.987+10^{-5}\}.
+\]
+For the change use \eqref{optbaseW}
+in the adjusted frame. The lower
+coercivity bound is
+$1.005^{-2} e^{-12.5\epsilon}$
+and the change costs at most
+$0.987^{-2}(e^{12.5\epsilon}-1)
+\cdot3.63\cdot10^{-7}$ in the second
+norm by the full-array estimate
+on $B_*$ in \eqref{optmomentsmall}.
+Divide the combined cost by the
+coercivity bound. This proves
+\eqref{optwholemax}.
+
+Finally use the closed three-form
+in the proof of Lemma~\ref{optvolclosed}
+with $g P_\perp+P_\parallel$. The
+nonconstant part of its base dual
+already contains $dx$. The only
+unadjusted twist is in slot $12$.
+For uses here the three-forms have
+a fifth leg, so the zero $125$
+condition kills its product with
+the second-row dual. More generally
+the needed condition is
+$E^{12}\wedge *_0(g P_{\perp,2}+
+P_{\parallel,2})=0$. Stokes gives
+zero with $\widehat X$ in place
+of $X(B)$. The two-leg component
+of $U$ accounts for the bound on
+passing to the adjusted frame.
+\end{proof}
+
+The hypotheses in this section
+are stronger than prescribing a
+total magnetic charge. In particular
+the comparison uses the exact class
+through the cores. The form
+$\Pi_0$ has no reason to annihilate
+a change of relative period or an
+unspecified internal boundary term.
+
+\section{The price of changing the charged square on the whole torus}
+\label{optwholechargeprice}
+
+Separate the changes of the means
+from the cost of all spatial variation,
+in both residuals \eqref{optwholeR6}
+and \eqref{optwholeR2}. Use the
+translation marking of the frozen
+prescription throughout.
+
+Keep the hypotheses of
+Section~\ref{optwholefield}. Write
+$\xi=(M,H_v,c)$ and
+$\bar\xi=(\langle M\rangle,\langle H_v\rangle,\langle c\rangle)$.
+Use the linear operators on the
+two rows of three-forms
+\[
+ C_6=d-4c+\sigma-M^{[3]}-H_v,\qquad
+ Z_6=H_v-\sigma/3+M^{[3]}-d .
+\]
+Scalar terms multiply the identity.
+The norm bounds are $12.5\epsilon$
+and $5.5\epsilon$ by the signed
+eigenvalue counts in
+Lemma~\ref{optchargeddual}. Define
+the linear functional
+\begin{align}
+ a_6(\xi)=\tfrac{\mathcal V}2
+       \langle P_0,C_6 P_0\rangle_0+
+       \mathcal V\langle P_0,Z_6 L_0\rangle_0 .
+                                             \label{optwholeA6}
+\end{align}
+It is the derivative at homogeneous
+data of the charged square in
+\eqref{optwholeR6}, holding the fields
+fixed in the printed frame.
+
+\begin{lemma}\label{optwholeA6lem}
+Under the preceding hypotheses
+\begin{align}
+       \mathcal V\langle e^d\mathcal A/q\rangle
+                      &\ge 2h_*+a_6(\bar\xi)-0.090 .
+                                              \label{optwholeA6bound}
+\end{align}
+If $\langle\mathcal F_{13}\rangle_w\ge1$
+on each wall, one also has
+\begin{align}
+       \frac{\mathcal V}L\sum_w
+              \langle e^{d_T}h_w/q\rangle_w
+                      &\ge 2W_*-0.155 .
+                                              \label{optwholewallbound}
+\end{align}
+The wall hypothesis holds for the
+full redistribution $j$ and periodic
+changes \eqref{optgaugeF}. No wall
+minimization is needed.
+\end{lemma}
+
+\begin{proof}
+Use $L_F=*_0F_*$ here for the
+three-form pair denoted above by $L$.
+Put $U_X=X(B)-\mathsf X$. Then
+\[
+ e^d\mathcal A/q
+   =\frac1{2K^2}\langle R,e^{C_6}R\rangle_0,\qquad
+ R=tP_0+U_X+(e^{Z_6}-\mathbf1)L_F .
+\]
+Indeed $*_m F_*=e^{M^{[3]}-d}*_0 F_*$
+by complementary base eigenvalues.
+Test the square with $tP_0$ in the
+flat pairing, paying its inverse
+quadratic form. The lower bound is
+\begin{align*}
+  \frac{t^2}{2K^2}
+       \langle P_0,(2\mathbf1-e^{-C_6})P_0\rangle_0
+  +\frac{t}{K^2}\langle P_0,
+                U_X+(e^{Z_6}-\mathbf1)L_F\rangle_0 .
+\end{align*}
+
+Here are the errors including
+$\mathcal V$. Write
+$p_0=8.3\cdot10^{-9}$,
+$p_1=5.84\cdot10^{-9}$,
+$a_0=3.574\cdot10^{-7}$ and
+$\delta=6.5\cdot10^{-5}$ for upper
+bounds on $|P_0|_0$, $|(P_0)_\parallel|_0$,
+$|L_F|_0,|L_0|_0$, and $\|t-K\|_2$,
+respectively. For the longitudinal
+norm use \eqref{optmaxbzero}.
+Since both $t$ and $K$ have mean one,
+\[
+  \langle t^2/K^2\rangle
+    \ge 1+2\langle(t-K)(K^{-1}-1)\rangle
+    \ge 1-2\delta\cdot0.00342/0.987 .
+\]
+The loss on the constant term is
+below $0.0071$. In addition
+\begin{align*}
+  \|t^2/K^2-1\|_2&\le2.03\delta/0.987,&
+  \|t/K^2-1\|_2&<0.0036,&
+  t/K^2&<1.04 .
+\end{align*}
+Use $\|f_{\rm D}\|_\infty<0.008$
+and \eqref{optwholedata}.
+For the linear terms the change in
+passing to \eqref{optwholeA6} is at
+most
+\begin{align*}
+ &\tfrac{\mathcal V}2 p_0^2(12.5\epsilon)
+                    \,2.03\delta/0.987\\
+ &\qquad+\mathcal V p_0(5.5\epsilon)
+       \{0.0036 a_0+1.04\cdot0.0034p_0\}<0.0272 .
+\end{align*}
+This uses $L_F-L_0=f_{\rm D}(P_0)_\perp$.
+The total exponential remainder
+costs less than $0.00004$, using
+$\|e^A-\mathbf1-A\|\le0.501\|A\|^2$
+at these sizes.
+
+Finally, for $U_X$ use
+\eqref{optwholeperiod} with
+$P=P_0$, $g=1/t$. In the perpendicular
+part $|t/K^2-1/t|\le2.2|t-K|$.
+In the parallel part use
+$\|t/K^2-1\|_2<0.0036$.
+Consequently the absolute cost is
+below
+\[
+ \mathcal V(5.5\cdot10^{-12})
+    \{(2.2\delta+7.2\epsilon)p_0+0.0036 p_1\}<0.0553 .
+\]
+This proves \eqref{optwholeA6bound}.
+
+On a wall the integrand after
+removing $LH$ is
+$e^{d_T+2\sigma/3-4c}K^{-2}|\mathcal F|_{m_T}^2$.
+Its inverse matrix has norm at most
+$e^{8\epsilon}K^2$. Pair with $E^{13}$
+and use Cauchy--Schwarz. The ratio
+to $2W_*$ after adding the two
+contributions is at least
+\[
+       \frac{e^{-8\epsilon}}
+             {1+8.4\cdot10^{-10}+0.00343^2}
+\]
+by \eqref{optwholedata}. The mean
+condition uses the full normalization
+in \eqref{optgaugenormal} and zero
+integral of a periodic derivative.
+\end{proof}
+
+\section{A cancellation in the second magnetic pressure}
+\label{optwholecircle}
+
+The second circle has no unadjusted
+twist. Its adjusted twist is small,
+but dropping it here would change
+the answer at precisely the order
+we need. Let $P$ project onto the
+second row and put
+\[
+ B_X=d-2c+2\sigma/3-M^{[3]}-H_v,\qquad
+ B_F=d-2c-M^{[2]}+H_v .
+\]
+Define the second homogeneous
+derivative by
+\begin{align}
+     a_2(\xi)=\tfrac{\mathcal V}2
+          \langle P\mathsf X_0,B_X\mathsf X_0\rangle_0 .
+                                                   \label{optwholeA2}
+\end{align}
+There is no twist term in this
+derivative since $PF_0=0$, with
+$F_0$ here denoting the unadjusted
+curvature pair $*_0 L_0$.
+
+\begin{lemma}\label{optwholeA2lem}
+For the same data as
+Lemma~\ref{optwholeA6lem},
+\begin{equation}\label{optwholeA2bound}
+      \mathcal V\langle e^d\mathcal M_2\rangle
+                         <M_2+a_2(\bar\xi)+0.025 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a two-row form $S$ write
+$[S,B]=\langle P S,e^B S\rangle_0$.
+The exact integrand from
+\eqref{optwholeM} is
+\[
+   \frac{\mathcal V}{2K}\{[X(B),B_X]-[F_*,B_F]\}
+     +\tfrac{\mathcal V}2 e^{d-4\sigma/3}|Z_B|_m^2 .
+\]
+The projection need not commute
+with the matrix. For the estimates
+write $z=5.5\cdot10^{-12}$,
+$r=5.9\cdot10^{-9}$, $s_0=3.59\cdot10^{-7}$,
+and use $\delta,p_1,a_0$ from the
+proof of Lemma~\ref{optwholeA6lem}.
+Then
+\[
+ |P\mathsf X|_0,|P\mathsf X_0|_0\le r,\quad
+ |\mathsf X|_0,|\mathsf X_0|_0\le s_0,\quad
+ |PF_*|_0\le |f_{\rm D}|r .
+\]
+These follow from \eqref{optflowmasses},
+\eqref{factorsource} and the field
+estimate preceding \eqref{optmomentsmall}.
+In particular $|s_1|<4.4\cdot10^{-11}$.
+
+\textbf{The term without strain.}
+At $B_*$ it is
+\[
+           \frac{M_\perp(1-f_{\rm D}^2)+M_\parallel t^2}{K}.
+\]
+The subtracted square comes from
+$PF_*$. With $e=t-K$ this is exactly
+\begin{align*}
+ M_\perp(1-x_K)+M_\parallel(1+x_K)
+       -2 M_\perp x_K e/K+2 M_\parallel e
+                           -(M_\perp-M_\parallel)e^2/K .
+\end{align*}
+In particular there is no term in
+$x_K^2$. The mean is at most
+$M_2+2\cdot7813\cdot0.00342\delta/0.987
+ < M_2+0.0036$.
+
+For the cross term with $U_X$,
+apply \eqref{optwholeperiod} to
+$P\mathsf X_0$ with $g=1/t$.
+The two differences of coefficients
+are $1/K-1/t$ and $t/K-1$, with
+second norms below $1.04\delta$.
+Thus the price is at most
+$\mathcal V r z(1.04\delta+7.2\epsilon)<0.0011$.
+The quadratic cost including the
+two-leg term is below
+$\mathcal V z^2/(2\cdot0.987)<0.007$,
+since $\|U_X\|_2^2+\|Z_B\|_2^2\le z^2$
+and $e^{8.5\epsilon}<1/0.987$.
+
+\textbf{The terms with strain.}
+Both matrix logarithms have norm
+at most $b_0=12.5\epsilon$. The
+two exponential remainders cost at
+most
+\[
+ \frac{\mathcal V\,0.501 b_0^2}{2\cdot0.987}
+       \{(r+z)(s_0+z)+0.008r a_0\}<0.00004 .
+\]
+To subtract \eqref{optwholeA2}
+in the linear part, set
+$h_1=0.0034\cdot4.4\cdot10^{-11}$,
+$h_2=0.0034p_1$.
+These bound
+$\|P(\mathsf X-\mathsf X_0)\|_2$
+and $\|\mathsf X-\mathsf X_0\|_2$.
+Since $\|K^{-1}-1\|_2<0.0035$ the
+absolute error before multiplication
+by $\mathcal V/2$ is at most
+\begin{align*}
+  &b_0\left\{0.0035r^2+
+             \frac{(2r+z)(h_1+z)}{0.987}\right\}\\
+  &\quad+3\epsilon\left\{0.0035r s_0+
+             \frac{(h_1+z)(s_0+z)+r(h_2+z)}{0.987}\right\}\\
+  &\quad+\frac{b_0(0.008r)^2+
+                        3\epsilon\cdot0.0034r a_0}{0.987}.
+\end{align*}
+Indeed the first line uses the
+second diagonal block, the second
+uses the sole off-diagonal multiplier
+$-(H_v)_{21}$, and the last one
+bounds both contributions from the
+twist. In the last product use the
+second norm of $f_{\rm D}$ instead
+of the supremum. After multiplication
+the bound is less than $0.012$.
+Adding proves \eqref{optwholeA2bound}.
+\end{proof}
+
+\section{Two different effects of the same warp variance}
+\label{optwholewindprice}
+
+The accuracy of the homogeneous fit
+can hide a conflict. In the six
+parallel directions increasing the
+winding expression in
+\eqref{optwholewind} \emph{decreases}
+the curvature inferred from the
+equation. In the second circle an
+increase \emph{increases} that curvature.
+We compute the two changes without
+assuming stationarity of the homogeneous
+fit.
+
+\subsection{The two linear functionals}
+
+Use $j_6(\xi),j_2(\xi)$ for the
+derivatives of the two expressions
+in \eqref{optwholewind} at $K=1$,
+unadjusted displacements and
+$\xi=0$, in direction $\xi$. We
+describe them including all shear
+terms. Split a displacement into
+horizontal and vertical vectors
+$h_j,w_j$ in the unadjusted frame.
+In this proof write
+\begin{align*}
+ D&=K|h_j|^2+|w_j|^2,\quad
+ r=|w_j|^2/D,\qquad s=(w_j)_2^2/D,\\
+ a&=2c+M[h_j,h_j]/|h_j|^2,\qquad
+ b=H_v[w_j,w_j]/|w_j|^2,\qquad \beta=(1-r)a+rb .
+\end{align*}
+Zero components may use zero directional
+quotients. Put $d_6=d+3c+4\sigma/3$,
+$d_2=d+5c+\sigma$.
+At general $K$ the two derivatives
+have respective summands
+\begin{align}
+ &\mathcal V A_* K^{3/2}D^{-11/2}
+     \{(d_6-11\beta/2)(11r-6)+11r(1-r)(b-a)\},\nonumber\\
+ &11\mathcal V A_* K^{5/2}D^{-11/2}
+      \{s(d_2-13\beta/2)+(w_j)_2(H_v w_j)_2/D\}.
+                                                \label{optwholewindjet}
+\end{align}
+Indeed the first ratio $r$ differentiates
+to $r(1-r)(b-a)$. In the second
+numerator just one factor changes.
+Sum \eqref{optwholewindjet} at one
+to obtain $j_6,j_2$.
+
+\begin{lemma}\label{optwholewindlem}
+On the full array in the same box,
+with $v_K=\langle x_K^2\rangle$,
+\begin{align}
+ \langle J_6^h\rangle
+        &> 2J'(1)+17750 v_K+j_6(\bar\xi)-0.040 ,
+                                               \label{optwholewind6}\\
+ \langle J_2^h\rangle
+        &> J_s(1)+9250 v_K+j_2(\bar\xi)-0.007 .
+                                               \label{optwholewind2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\textbf{The unperturbed terms.}
+First omit both the strain and the
+connection adjustment. Throughout
+$0.987<K<1.005$,
+\[
+ J(K),\ J(K)/K<13000,\qquad J_s(K)<8700 .
+\]
+Use \eqref{warpwindfit} and
+\eqref{optflowJ}, bounding all
+denominators by the lower endpoint
+to the indicated power. Expand
+$2J'(K)$ about one using
+Theorem~\ref{frozenwindfit}. After
+the constant and linear terms the
+coefficient of $x_K^2$ is at least
+\[
+    18077.91-\tfrac{187137}3\cdot0.005
+                 -\tfrac{2.65\cdot10^8}{60}\cdot0.013^3>17750 .
+\]
+The fourth derivative of $J$ at
+one is negative and the fifth
+positive. For $J_s$ the Bernstein
+coefficients in the proof of
+Lemma~\ref{optflowwindbound} put the
+third derivative multiplier between
+$-120$ and $75$. After the first
+two terms its quadratic coefficient
+is bounded below by
+\[
+    21542/2-
+     \frac{8700}{6\cdot0.987^3}
+                \max(120\cdot0.005,75\cdot0.013)>9250 .
+\]
+This uses the sign of $x_K$ when
+estimating the Taylor remainder.
+In each case the linear term has
+zero mean.
+
+\textbf{Variation of the first derivatives.}
+We need only pay for replacing $K$
+by one in \eqref{optwholewindjet}.
+Use logarithmic differentiation in
+$K$, denoting this operation by a dot.
+Then $\dot r=-r(1-r)$,
+$|\dot\beta|\le1.5\epsilon$ and
+$|a|,|b|\le3\epsilon$.
+In the first line the braces have
+norm at most
+$(27\cdot6+11\cdot6/4)\epsilon=178.5\epsilon$.
+As a function of $r$ their derivative
+has magnitude at most
+$(33\cdot6+27\cdot11+66)\epsilon=561\epsilon$.
+The outside factor has absolute
+logarithmic derivative at most four.
+Consequently the first cost in
+flat mean is below
+\[
+ (4\cdot178.5+561/4)\epsilon
+                \cdot13000\cdot0.00342/0.987 .
+\]
+In the second line combine the
+denominator of $s$ or of the last
+product with $D^{-11/2}$. Again
+the absolute log derivative of the
+weight is at most four. The remaining
+factor $d_2-13\beta/2$ has norm at
+most $30\epsilon$ and dot derivative
+at most $9.75\epsilon$. For the mixed
+term use $3\epsilon\sqrt{s r}$, so
+the second cost is below
+\[
+ \big\{(4\cdot30+9.75)8700+
+                  12\sqrt{8700\cdot11\cdot13000}\big\}
+                   \epsilon\cdot0.00342/0.987 .
+\]
+Here Cauchy--Schwarz sums the mixed
+term and the last factor uses
+$\|x_K\|_1\le\|x_K\|_2$.
+The remaining terms are linear at
+constant reference data, hence
+depend just on $\bar\xi$.
+
+\textbf{The strain remainder.}
+For completeness, along $t'\xi$,
+$0\le t'\le1$, write $D(t')$ for
+the squared length and $A(t')$ for
+either numerator defining $r_j^h$
+or $s_j^h$. The squared length is
+a positive sum of exponentials with
+rates in $[-3\epsilon,3\epsilon]$.
+Thus $|D'/D|\le3\epsilon$ and
+$0\le(\log D)''\le9\epsilon^2$.
+Also $|A^{(i)}|/D\le1.001(3\epsilon)^i$
+for $i=0,1,2$, since the mixed
+numerator is bounded by operator
+norm on the two vertical components.
+The ratios therefore have first
+and second derivatives bounded by
+$6.1\epsilon,55\epsilon^2$.
+For the outside factor
+$e^{t'd_i}D(t')^{-11/2}$ use relative
+derivative bounds $27\epsilon,779\epsilon^2$.
+The second derivative of the whole
+summand is bounded by the positive
+outside weight, including the
+constant factors but leaving the
+eleven inside, times $15000\epsilon^2$.
+For instance use
+$11.1\cdot779+2\cdot27\cdot11\cdot6.1+
+11\cdot55<15000$. The first
+bracket $11r_j^h-6$ has magnitude
+at most six. Sum the outside weights
+using $13000 e^{27\epsilon}<13100$.
+
+\textbf{The adjustment.}
+Finally keep the strain fixed and
+replace $w_j$ by $w_j+t'\delta_j$
+where $|\delta_j|\le7\epsilon |h_j|$.
+Set $b_*=7\epsilon$. For both $D$
+and $A$, the absolute values of
+the first and second derivatives
+divided by the current $D$ are
+bounded by $1.02 b_*,2.1 b_*^2$.
+Indeed use $2\sqrt K|h_j||w_j+t'\delta_j|
+\le K|h_j|^2+|w_j+t'\delta_j|^2$
+and the strain factors $e^{\pm3\epsilon}$.
+The ratios have derivative bounds
+$2.05 b_*,8.5 b_*^2$. For the outside
+factor use $5.61 b_*,49 b_*^2$.
+Thus the second derivative multiplier
+is at most $1000 b_*^2$. The positive
+outside weights still sum to less
+than $13100$ by the relative first
+derivative bounds. At zero the
+linear terms cancel by simultaneous
+reversal of both vertical labels,
+valid also with a fixed nondiagonal
+$G$. This uses the full half class
+of Theorem~\ref{frozenwindfit}.
+The two Taylor costs together are
+at most
+\[
+     \tfrac{13100}2(15000\epsilon^2+1000 b_*^2)<0.00042 .
+\]
+Adding to the two separate first
+derivative costs proves the claims.
+\end{proof}
+
+\section{No common curvature at fixed mean logarithmic metric}
+\label{optwholeno}
+
+There is now a conflict on the full
+regulated array, without any cuts
+or artificial end conditions.
+It involves a very small part of
+the pressure. It persists for changes
+of all fifteen base entries, all three
+vertical entries and the warp. The
+following formulation includes the
+signed cost of moving their means.
+
+Use Sections~\ref{optwholefield}--\ref{optwholewindprice},
+including the wall means in
+Lemma~\ref{optwholeA6lem}. Write
+\[
+       b_6=a_6+j_6,\qquad b_2=a_2-j_2,\qquad
+       \gamma=D_6/D_2,\qquad
+       E_\vartheta=\mathcal V
+                 \langle e^d|\vartheta|_m^2/q\rangle .
+\]
+
+\begin{theorem}\label{optwholeconflict}
+For every $\Lambda=3k\mathcal V$,
+\begin{align}
+ \mathfrak R_6&>4\Lambda D_6+b_6(\bar\xi)
+                                  +E_\vartheta-47.010 ,
+                                                   \label{optwholelow6}\\
+ \mathfrak R_2&<\Lambda D_2+b_2(\bar\xi)-11.7947 .
+                                                   \label{optwholehigh2}
+\end{align}
+In particular
+\begin{align}
+ \mathfrak R_6-4\gamma\mathfrak R_2
+           -b_6(\bar\xi)+4\gamma b_2(\bar\xi)
+                          >0.168+E_\vartheta .
+                                                   \label{optwholeobstruction}
+\end{align}
+If $\bar\xi=0$, the equation
+$\mathfrak R_6=0$ requires
+$\Lambda<11.753$, whereas the equation
+$\mathfrak R_2=0$ requires
+$\Lambda>11.794$. No common curvature
+is possible.
+\end{theorem}
+
+\begin{proof}
+Insert Lemmas~\ref{optwholeA6lem},
+\ref{optwholeA2lem} and
+\ref{optwholewindlem} into
+\eqref{optwholeR6} and \eqref{optwholeR2}.
+For the first bound the constant
+after allowing all the errors exceeds
+\[
+    2(11639.531-11662.99)+17750(0.0033)^2
+                            -0.090-0.155-0.040 > -47.010 .
+\]
+Use $h_*+W_*>11639.531$ from
+Theorem~\ref{windallowance}. For the
+second bound the corresponding
+constant is below
+\[
+    7812.934-7824.660-9250(0.0033)^2
+                               +0.025+0.007<-11.7947 .
+\]
+The two positive coefficients
+$D_6,D_2$ obey
+\[
+   D_6=\langle e^{d+\sigma/3}\rangle\ge e^{-3.5\epsilon},
+       \qquad D_2\le e^{4.5\epsilon}\langle K\rangle
+                             =e^{4.5\epsilon}.
+\]
+Use the two inequalities separately
+or subtract $4\gamma$ times the second
+from the first. The gap exceeds
+$4e^{-8\epsilon}11.7947-47.010>0.168$.
+Rational checks in
+\texttt{check\_vertical\_shape.py}
+include the full magnetic comparison,
+the two Taylor estimates and the gap.
+\end{proof}
+
+\subsection{What is excluded, and what would repair it?}
+
+For the frozen regular stress, a
+signed calibrated wrapped density,
+a horizontal magnetic wall with
+the indicated mean on each face,
+and zero tangential horizontal
+magnetic four-form there, the
+two residuals must vanish on the
+equations of Theorem~\ref{optwholediv}.
+In particular at fixed mean logarithms
+these equations and their junctions,
+with the stationary relative field,
+are inconsistent. Even the horizontal
+Einstein equations, the ordinary
+external test of
+Theorem~\ref{optchargedtop} and the
+conservation test for the frozen
+stress are unnecessary for this
+implication. The same conclusion
+holds if only the signed readings
+in \eqref{optwholedeviate} are known
+to give $\mathfrak R_6-4\gamma
+\mathfrak R_2\le0.168$ and
+$b_6(\bar\xi)-4\gamma b_2(\bar\xi)\ge0$.
+
+If the two prescribed residuals
+are zero and the means are free,
+a necessary displacement satisfies
+\[
+       (4\gamma b_2-b_6)(\bar\xi)>0.168+E_\vartheta .
+\]
+This is one linear test at the
+measured ratio $\gamma$. It does
+not require the separate signs of
+the metric variations. Conversely
+\eqref{optwholedeviate} specifies
+one combination of true stresses
+to examine if the metric is known.
+A source localized on the scale of
+the core can matter in this comparison.
+The vanishing of its two costs was
+proved for a particular wrapped stress
+and charge matching, not deduced
+from the magnetic period.
+
+The small numbers here arise in a
+different way from the end reading of
+Section~\ref{optchargedends}. The
+linear effects of the long warp
+have zero mean on the complete
+array. The second magnetic pressure
+loses its quadratic change to the
+twist. The two winding readings both
+increase at quadratic order and
+enter their equations with opposite
+signs. This is why the homogeneous
+accuracy in \eqref{optflowstation}
+does not survive the full comparison.
+The result concerns the smooth
+regulated class with printed adjusted
+connections. Changing the mean
+moduli, changing those connections
+or the magnetic class, a Maxwell
+current and a different core law
+are separate possibilities. It
+would take an additional argument
+to exclude a compact interacting
+state.
+
+\section{Letting all the mean lengths and shears move}
+\label{optmeanstrategy}
+
+How much of \eqref{optwholeobstruction}
+can a change of the means absorb?
+The first circle and the off-diagonal
+equation see some of the most useful
+changes much more strongly than the
+second circle does. We will require
+the \emph{same} change in every
+equation. This permits us to remove
+the condition on the means throughout
+the metric box of Section~\ref{optwholefield}.
+
+\subsection{A matrix of measured residuals}
+
+Keep all the hypotheses of
+Theorem~\ref{optwholeconflict} except
+for any restriction on $\bar\xi$.
+Use $U=X(B)-\mathsf X$ in one-circle
+slots, $L_F=*_0F_*$, and put
+$B_L=-d-2c+M^{[3]}+H_v$. Thus
+$*_0 e^{B_F}=e^{B_L}*_0$ on the
+curvature pair by complementary
+eigenvalues. Define a matrix $\mathsf A$
+at each point by
+\begin{align}
+ \mathsf A_{ab}={}&\frac{\mathcal V}{2K}
+       \{\langle(e^{B_X}X(B))_a,X(B)_b\rangle_0
+            -\langle(L_F)_a,(e^{B_L} L_F)_b\rangle_0\}
+                                                        \nonumber\\
+  &+\tfrac{\mathcal V}2 e^{d-4\sigma/3}|Z_B|_m^2\delta_{ab}.
+                                             \label{optmeanA}
+\end{align}
+All row products use the indicated
+flat slots. The reversal of the two
+rows in the twist term is essential
+for a mixed entry. Set $\mathsf J_{ab}$
+equal to the second expression in
+\eqref{optwholewind} with $s_j^h$
+replaced by $v_j^a(Gv_j)_b/|v_j|_h^2$.
+Then
+\[
+     \mathsf R=\Lambda D_2\mathbf1+
+                       \langle\mathsf A-\mathsf J\rangle
+\]
+has $\mathsf R_{22}=\mathfrak R_2$.
+By the matrix equation in the proof
+of Theorem~\ref{optwholediv}, every
+entry of $-\mathsf R$ has the same
+source comparison as the second
+line of \eqref{optwholedeviate}, with
+$N_2(T)$ replaced by
+$\rho\delta^a_b+T^a{}_b$ and likewise
+at the wall.
+
+For any matrix $Q$ write
+$Q_D=Q_{11}-Q_{22}$ and
+$Q_S=(Q_{12}+Q_{21})/2$. Define
+\begin{align}
+ \alpha=0.000745,\quad \beta=-0.00364,\qquad
+       \mathsf L(Q)=\alpha Q_D+\beta Q_S .
+                                            \label{optmeanmult}
+\end{align}
+These are fixed rational numbers.
+Their purpose is to make the
+coefficients of the first vertical
+log length and the shear small in
+the combined test. No optimality
+is needed.
+
+At $K=t=1$, with the homogeneous
+field and unadjusted displacements,
+write $A^0,J^0$ for the two matrices
+at zero strain. Denote their first
+derivatives in the direction $\xi$
+by $a(\xi),j(\xi)$, calculated at
+fixed homogeneous field. Put
+$\mathsf b=a-j$, so $\mathsf b_{22}=b_2$.
+In particular
+\begin{align}
+ a_{ab}(\xi)=\tfrac{\mathcal V}2
+     \{\langle(B_X\mathsf X_0)_a,(\mathsf X_0)_b\rangle_0
+          -\langle(L_0)_a,(B_L L_0)_b\rangle_0\}.
+                                            \label{optmeanmagjet}
+\end{align}
+For $j_{ab}$ use the second line of
+\eqref{optwholewindjet}, replacing
+$s$ by $(w_j)_a(w_j)_b/D$ and its
+mixed numerator by $(w_j)_a(H_v w_j)_b$.
+Indices on these formulas are
+translation labels, distinct from
+the two directional quotients in
+that section.
+
+\subsection{Bounds on the homogeneous measurements}
+
+\begin{lemma}\label{optmeanfinite}
+Uniformly on the full box
+\eqref{optbasebox},
+\begin{align}
+ |4b_2(\xi)-b_6(\xi)+\mathsf L(\mathsf b(\xi))|
+                  &<0.269,& |b_2(\xi)|&<0.182,\nonumber\\
+ |\mathcal V\langle P_0,Z_6L_0\rangle_0|&<0.276 .
+                                                 \label{optmeansupport}
+\end{align}
+In the last line the brackets are
+the flat inner product at the point.
+The following numerical bounds also
+hold:
+\begin{align}
+ &\max_{a,b}|A^0_{ab}-J^0_{ab}
+                      +11.727\delta_{ab}|<0.01,\qquad
+      J^0_{11}<38617,\quad J^0_{22}<7825,\nonumber\\
+ &-26494<J_s'''(1)<-26491 .
+                                                 \label{optmeanmoment}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We give a finite rational enclosure,
+implemented in
+\texttt{check\_full\_array.py}. Scale
+the independent entries of $M,H_v,c$
+by $\epsilon,3\epsilon,\epsilon$,
+respectively. Each scaled coordinate
+has magnitude at most one by the
+operator norm bounds. It suffices to
+sum the absolute coefficients of
+each of the three linear forms in
+these nineteen coordinates.
+
+Use the printed lengths and the
+integer count in the proof of
+Lemma~\ref{windsignedfit}. The
+reference curvature has just
+$(L_0)_{1,345}=a$ with $a=4F_0/(XY)$.
+In slot order $345,235,145,125$ use
+\[
+   \mathsf X_0=
+    \begin{pmatrix}
+       -\ell & -\ell d_y & \ell d_x & s_3\\
+       \ell d_w & s_2 & s_1 & 0
+    \end{pmatrix}.
+\]
+See \eqref{optflowmasses},
+\eqref{optmaxbzero} and the
+$345$ periods at \eqref{optvperiod}. For the signs
+in the first row use the two-form
+in Section~\ref{optmomentrecover}
+before wedging with $dz$. Substitution
+of $du_{\rm coord}=E^3/U_0-3\alpha_{\rm sh}dx$,
+$dv=E^4/V+3\beta_{\rm sh}dy$ gives
+coefficients $(24\beta_{\rm sh}-4)/U_0$
+on $dy\wedge E^3$ and
+$(24\alpha_{\rm sh}-4)/V$ on
+$dx\wedge E^4$. The printed shears
+satisfy $3\beta_{\rm sh}=1/2-Yd_y/V$
+and $3\alpha_{\rm sh}=1/2+Xd_x/U_0$.
+Divide by the lengths and include
+the common magnetic factor to get
+$-\ell d_y$ and $\ell d_x$.
+For three-form slots $I,J$ in
+increasing order use
+\[
+ (M^{[3]})_{IJ}=
+    \sum_{i,j=1}^3(-1)^{i+j} M_{I_i J_j}
+                \mathbf1_{I\setminus I_i=J\setminus J_j} .
+\]
+
+For the winding entries sum with
+weight $\mathcal V d_j$ of
+\eqref{warpwindfit} at one. For a
+displacement $(u,v,z,p_1,p_2)$ in
+the three active base and two
+vertical coordinates form the
+six labels
+\[
+   (u^2,v^2,z^2,p_1^2,p_2^2,p_1p_2)/D,\qquad
+     D=u^2+v^2+z^2+p_1^2+p_2^2 .
+\]
+Independent base sign changes kill
+the other mixed terms. The constant,
+linear and quadratic moments in
+these labels suffice for
+\eqref{optwholewindjet} and its
+matrix version. For example if
+$z_i$ denote the six labels, the
+length derivative $\beta$ of
+\eqref{optwholewindjet} is the
+linear combination with coefficients
+\[
+ (2c+M_{33},2c+M_{44},2c+M_{55},
+                    (H_v)_{11},(H_v)_{22},2(H_v)_{12}) .
+\]
+This use of $\beta$ is local to the
+length formula. In $\mathsf L$ use
+the fixed multiplier \eqref{optmeanmult}.
+For the third derivative additionally
+sum $z_5(z_4+z_5)^i$ through $i=3$.
+Its polynomial multiplier after
+$11z_5$ is $-120+585r-877.5r^2+414.375r^3$,
+$r=z_4+z_5$, by
+Lemma~\ref{optflowwindbound}. Its
+absolute value is at most $120$.
+
+Here are details of precision and
+reproduction. Clear the rational
+coordinate denominators with their
+common multiple $S>10^{24}$. Use
+positive odd indices for $u,v,z,p_2$
+and both signs as permitted by the
+congruence for the other vertical
+index. This counts $384147$ groups
+of sixteen below radius $3600$.
+For squared integer length $N=S^2D$
+use the integer weight
+\[
+  \left\lfloor
+    \frac{16\cdot10^{55} S^{11}}
+              {N^5\lfloor\sqrt N\rfloor}
+  \right\rfloor ,
+\]
+round each label down in units
+of $2^{-88}$ and sum the products
+of the integers before rescaling.
+The factor after undoing the weight
+scale is $483840\pi^3\mathcal V$.
+The error on every truncated moment
+is below $10^{-12}$. Indeed the length
+rounding costs at most $4/S$
+relatively, the monomial error is
+below $100\cdot2^{-88}$ by degree
+at most four and label magnitudes
+at most one, and the integer weight
+floor loses at most one unit per
+group. The truncated mass is below
+$12000$. Use the interval for $\pi$
+of width $10^{-29}$ from
+\texttt{check\_wrapped\_pressure.py}.
+The remaining mass is below
+$0.000448$ by the same radius count
+as Lemma~\ref{windsignedfit}.
+
+On each scaled coordinate the
+absolute winding multipliers of
+$j_6$ and any $j_{ab}$ are bounded
+by $178.5\epsilon$ and $363\epsilon$
+by \eqref{optwholewindjet}. The
+combined multiplier costs less than
+$1640\epsilon$. For the truncated
+moment errors, expanding these
+polynomials in the six labels has
+sum of absolute coefficients below
+one, even in the combination.
+For example the length derivative
+costs at most $21\epsilon$ in this
+norm, $r$ costs two, and the new
+mixed numerator divided by $D$
+costs at most $6\epsilon$.
+The $\pi$ error in the magnetic
+coefficients is below $10^{-12}$
+even before the strain multipliers.
+Indeed each field entry is constant
+or proportional to $\pi^3$ with
+magnitude below $4\cdot10^{-7}$,
+and the products here use at most
+a few hundred terms with fixed
+integer or fractional coefficients.
+Thus an allowance of $10^{-6}$
+per scaled coefficient suffices.
+
+Before these allowances, upper
+bounds for the absolute coefficient
+sums in \eqref{optmeansupport} are
+$0.26830,0.18094,0.27497$, respectively.
+For the constant matrix comparison
+the three independent absolute
+errors before the tails are below
+$0.0002$ with the printed signs. The tail
+on each entry is below $11\cdot0.000448$.
+The third derivative at the
+truncation is between $-26492.92$
+and $-26492.91$ and the error is
+below $0.60$. These bounds prove
+the lemma.
+\end{proof}
+
+\section{Resolving the pressure by the long Fourier modes}
+\label{optmeanmodes}
+
+The field error in
+\eqref{optwholemax} came partly from
+a uniform Poincar\'e estimate on
+all transverse frequencies. Resolve
+the next longest period separately.
+
+\begin{lemma}\label{optmeanmodeslem}
+In the full-array comparison,
+\begin{align}
+ \|K-1\|_2>0.00336,\qquad
+ \|t-K\|_2<7\cdot10^{-6},\qquad
+                 \|B-B_*\|_2<4.9\cdot10^{-12}.
+                                               \label{optmeannew}
+\end{align}
+Moreover in \eqref{optwholewind2}
+one may replace $9250$ by $10675$.
+\end{lemma}
+
+\begin{proof}
+The part of $K$ outside its $x,y$
+modes has second norm below
+$1.51\cdot10^{-6}$ by
+\eqref{optmomentproject}. For the
+remaining frequencies $(n,m)$ with
+$m\ne0$ the $f_{\rm D}$ source
+drops out. The normalized source
+measure has Fourier coefficients
+of magnitude at most one, so the
+coefficients of $K$ are bounded by
+\[
+  \frac{\lambda Y_{\rm per}^2}{4\pi^2}
+           \frac1{m^2+(nY_{\rm per}/X)^2} .
+\]
+Here $\lambda$ is the magnetic
+constant of Section~\ref{trialresponse}.
+There is no effect of shear on the
+norms of pure $dx,dy$ covectors.
+For each $m$ bound the sum over
+$n$ of the square of the last
+fraction by its central term plus
+its integral, giving
+$|m|^{-4}+\pi X/(2Y_{\rm per}|m|^3)$.
+Consequently the second norm of
+this part is below
+\[
+ \frac{\lambda Y_{\rm per}^2}{4\pi^2}
+    \sqrt{2\{1.083+1.203\pi X/(2Y_{\rm per})\}} .
+\]
+For the pure $x$ projection $K_0$
+the proof of Lemma~\ref{opttwok}
+gives $|K_0-t|<4.4\cdot10^{-7}$
+everywhere by its absolute tail
+and Poisson bounds. Add the three
+errors in quadrature.
+
+For the lower bound the normalized
+source marginal is supported within
+$0.0001$ of $1/4$ modulo $1/2$, as
+in Lemma~\ref{optabsslope}. At
+frequency $4\pi n$ its cosine mean
+has magnitude at least
+$1-(4\pi n\cdot0.0001)^2/2$
+for $1\le n\le6$, by its common
+sign there. All six modes occur
+in $f_{\rm D}$ with the Poisson
+multipliers. Thus
+\[
+ \|K-1\|_2\ge
+  \frac{\lambda X^2}{8\pi^2}
+  \left\{\sum_{n=1}^6
+       \frac{(1-(4\pi n\cdot0.0001)^2/2)^2}{2n^4}\right\}^{1/2}
+                      -4.4\cdot10^{-7}>0.00336 .
+\]
+Use \eqref{optwholeperiod} as before
+and substitute the new $t-K$ bound
+in the momentum estimate of
+Lemma~\ref{optwholedatalem} to get
+the field size.
+
+For $J_s$ use the third derivative
+at one from \eqref{optmeanmoment}.
+The derivative of the cubic Bernstein
+polynomial in the proof of
+Lemma~\ref{optflowwindbound} is
+bounded in magnitude by $3(75+120)$
+by adjacent coefficient differences.
+The recurrence bounds the fourth
+multiplier by $7\cdot120+585/4<1000$.
+The new quadratic coefficient in
+the proof of Lemma~\ref{optwholewindlem}
+is therefore at least
+\[
+  21542/2-\tfrac{26494}6\cdot0.005
+      -\frac{1000\cdot8700}{24\cdot0.987^4}\cdot0.013^2>10675 .
+\]
+The other parts of the proof are
+unchanged.
+\end{proof}
+
+\subsection{Keeping the actual direction of the twist}
+
+\begin{lemma}\label{optmeannewprices}
+One can replace $0.090$ in
+\eqref{optwholeA6bound} by $0.050$
+and $0.025$ in \eqref{optwholeA2bound}
+by $0.009$.
+\end{lemma}
+
+\begin{proof}
+In the two proofs put
+$\delta=7\cdot10^{-6}$ and
+$z=4.9\cdot10^{-12}$. For the
+charged square, the error on the
+constant falls below $0.0008$ and
+the cross term with $U$ below $0.047$.
+In the linear terms use the last
+bound of \eqref{optmeansupport}
+directly on $Z_6L_0$, since this
+is a pointwise bound. Thus instead
+of $0.0272$ the cost is below
+\[
+ \tfrac{\mathcal V}2 p_0^2(12.5\epsilon)
+                  \,2.03\delta/0.987+0.0036\cdot0.276+
+ \mathcal V p_0^2(5.5\epsilon)\cdot1.04\cdot0.0034
+                    <0.0017 .
+\]
+Use the same exponential remainder.
+
+In the second entry, the first three
+costs without strain in the proof of
+Lemma~\ref{optwholeA2lem} are now
+below $0.00038$, $0.00019$ and
+$0.0055$. Keep $0.00004$ for the
+exponential remainders. The diagonal
+linear costs in that proof are below
+$0.00052$ by direct substitution.
+For the off-diagonal terms two flat
+products obey
+\[
+ \tfrac{\mathcal V}2
+ |\langle(\mathsf X_0)_1,(\mathsf X_0)_2\rangle_0|,
+ \quad
+ \tfrac{\mathcal V}2
+ |\langle(L_0)_1,(P_0)_{\perp,2}\rangle_0|<18000 .
+\]
+The first follows from
+\eqref{optmeanmoment} and the actual
+entries in its proof, and the second
+is $\mathcal V a\ell |d_w|/2$.
+Thus the off-diagonal linear cost is
+at most
+\begin{align*}
+ 3\epsilon\Big\{&0.0035\cdot18000+
+   \frac{\mathcal V}{2\cdot0.987}
+      \big((h_1+z)(s_0+z)+r(h_2+z)\big)\\
+   &+\frac{0.0034\cdot18000+
+         0.0034^2\mathcal V p_0 r/2}{0.987}\Big\}<0.0018 .
+\end{align*}
+The last line uses $L_F=L_0+
+f_{\rm D}(P_0)_\perp$ before bounding
+the product of its rows. Adding
+gives the asserted improvement.
+\end{proof}
 \end{document}
