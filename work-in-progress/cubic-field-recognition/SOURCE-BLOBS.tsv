@@ -100,3 +100,11 @@ fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-nex
 fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/four-or-six.md	gate-next/four-or-six.md	91cb3340c68515cbd6b811bd4abef00ead37796d
 fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/odd-relations.md	gate-next/odd-relations.md	d6c1976851d188daef56817c3b855b36270697f3
 fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/one-image-undecidable.md	gate-next/one-image-undecidable.md	913ce81dcf5558da57b95f243ee67e5212646ef2
+819a4e54b78d9cece8a2a90b58d3def70abfb1c3	research/arithmetic-to-physics/gate-next/all-directions.md	gate-next/all-directions.md	0414400437dedab4fcdab498d3611312faab1e2c
+819a4e54b78d9cece8a2a90b58d3def70abfb1c3	research/arithmetic-to-physics/gate-next/check_common_hyperplane.py	gate-next/check_common_hyperplane.py	b6414c19901033b5bd30291fed32abb85ff99bff
+819a4e54b78d9cece8a2a90b58d3def70abfb1c3	research/arithmetic-to-physics/gate-next/check_dual_cubic.py	gate-next/check_dual_cubic.py	eaa00b25d700849aef94af5034234276677c3d18
+819a4e54b78d9cece8a2a90b58d3def70abfb1c3	research/arithmetic-to-physics/gate-next/check_ten_counter.py	gate-next/check_ten_counter.py	f111968aba3731dedf0a6026e37cb9f8a9aa81b5
+819a4e54b78d9cece8a2a90b58d3def70abfb1c3	research/arithmetic-to-physics/gate-next/check_two_subtrees.py	gate-next/check_two_subtrees.py	d0e7cbe23ba3eab7f43105ff55e121996b772362
+819a4e54b78d9cece8a2a90b58d3def70abfb1c3	research/arithmetic-to-physics/gate-next/common-hyperplane-undecidable.md	gate-next/common-hyperplane-undecidable.md	b5395188ecd4b6bd06e633db38370cefb6b96465
+819a4e54b78d9cece8a2a90b58d3def70abfb1c3	research/arithmetic-to-physics/gate-next/ten-counter-hyperplane.md	gate-next/ten-counter-hyperplane.md	3a6948e8baaa7f2d0f4a987aa4851d2ea80e4013
+819a4e54b78d9cece8a2a90b58d3def70abfb1c3	research/arithmetic-to-physics/gate-next/two-subtrees.md	gate-next/two-subtrees.md	3656938a02af99db3bb872ecd5fef37f9b18d4bc
