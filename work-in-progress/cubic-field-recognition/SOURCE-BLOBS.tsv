@@ -38,3 +38,14 @@ Source snapshot	Source path	Public relative path	Git blob SHA
 14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/check_menus.py	gate-next/check_menus.py	ea2e568d0c1b436dddc5c4f130417a56f68b9908
 14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/check_three_orders.py	gate-next/check_three_orders.py	0a4b010072c18dcfa461f3e51bab776a8ba5fe3b
 14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/check_unit_return.py	gate-next/check_unit_return.py	7ba9b8433ca5e7f40368a0a08e3799dd49072c1a
+15439caa3ce46c05b8aee2bb0624b360ee34bfad	research/arithmetic-to-physics/gate-next/2026-12-26-all-paired.md	gate-next/2026-12-26-all-paired.md	15e9de0345396740bb1345f7640919d1dcf72de3
+15439caa3ce46c05b8aee2bb0624b360ee34bfad	research/arithmetic-to-physics/gate-next/2026-12-26-external-commuting.md	gate-next/2026-12-26-external-commuting.md	44db1be830639485d7b16e1909e6619d0652ea86
+15439caa3ce46c05b8aee2bb0624b360ee34bfad	research/arithmetic-to-physics/gate-next/2026-12-26-external.md	gate-next/2026-12-26-external.md	b214a0c10e6e3c0e33e0da76dc5cfe0e1b182d18
+15439caa3ce46c05b8aee2bb0624b360ee34bfad	research/arithmetic-to-physics/gate-next/2026-12-26-four-vector.md	gate-next/2026-12-26-four-vector.md	d2b868a36ce5429008ea9af029d1b3a4d78ee317
+15439caa3ce46c05b8aee2bb0624b360ee34bfad	research/arithmetic-to-physics/gate-next/2026-12-26-history.md	gate-next/2026-12-26-history.md	a1b0ac2a27a787027259abfd2835dc4d7cf36742
+15439caa3ce46c05b8aee2bb0624b360ee34bfad	research/arithmetic-to-physics/gate-next/2026-12-26-paired-decision.md	gate-next/2026-12-26-paired-decision.md	990128994e9f64624992b16100ce3472e767bc20
+15439caa3ce46c05b8aee2bb0624b360ee34bfad	research/arithmetic-to-physics/gate-next/2026-12-26-three-sharp.md	gate-next/2026-12-26-three-sharp.md	7c7e2eed8b06489f4d61319d9816b916d6705bf8
+15439caa3ce46c05b8aee2bb0624b360ee34bfad	research/arithmetic-to-physics/gate-next/2026-12-26-three-vector.md	gate-next/2026-12-26-three-vector.md	586ad599098ce17d5fc8b3fbb1dc09758a0f9803
+15439caa3ce46c05b8aee2bb0624b360ee34bfad	research/arithmetic-to-physics/gate-next/check_four_vector.py	gate-next/check_four_vector.py	56eeb8f37505e3988c117f07073162955cf12891
+15439caa3ce46c05b8aee2bb0624b360ee34bfad	research/arithmetic-to-physics/gate-next/check_history.py	gate-next/check_history.py	a2e465dd40b8a6acf068967cce8cadee1343887d
+15439caa3ce46c05b8aee2bb0624b360ee34bfad	research/arithmetic-to-physics/gate-next/check_three_vector.py	gate-next/check_three_vector.py	fe6e776b60791b8e545d05e5d5745c3e33e3b433

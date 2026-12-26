@@ -8299,7 +8299,7 @@ one can use the single test $h/U_h-1/U$ on $ur$ for $c_h-c$
 instead. No geometry-independent cost of shrinking the patch
 or sending a long period to infinity has been assumed.
 
-\section{A finite-cut calculation in the sector with $g=79968$}
+\section{A finite-cut calculation in the sector with \texorpdfstring{$g=79968$}{g=79968}}
 \label{specificsector}
 
 \subsection{The data and the measurement}
@@ -18875,4 +18875,2026 @@ from the odd and even parts under $V\mapsto JVJ$.
 Where the coefficients are nonzero the same polarization
 and localization determine the matrices.
 \end{proof}
+
+\section{Two changes of scale can test the product without a variance bound}
+\label{affine}
+
+The sign matters in a positive certificate. In the convention of
+\eqref{test} the quantity to bound \emph{below} is $M-Z$. A
+certificate for $Z-M\ge0$ permits the very deficit in question.
+There is a different way to test a deficit. Transport the
+\emph{differences} of cuts. This eliminates an arbitrary shared
+vector, even one much larger than the scale of the test.
+
+Return to the fixed open bounded interval $I$ of
+Section~\ref{radialcontact}. Write $p(f)=\int f$. Let $G_j$ be
+the real Gram forms of the physical outputs divided by $\sqrt{d_j}$,
+$d_j=Z_j-M_j\gg\epsilon_j^2$, on smooth real tests of compact
+support. Assume continuity of the bilinear forms for each $j$.
+The separated law to be tested is
+\begin{equation}\label{affsep}
+ G_j(f,g)=-p(f)p(g)+o(1)
+ \quad\text{for fixed tests in separated intervals.}
+\end{equation}
+It suffices to measure positive unit transitions, by linearity.
+No bound such as \eqref{radbound}, bound on distribution order
+uniform in $j$, or convergence on overlapping tests is assumed.
+
+For two distinct fixed centers $c_0,c_1$ write
+$A_i x=c_i+\lambda(x-c_i)$ and
+$A_{i\#}f=\lambda^{-1}f\circ A_i^{-1}$. The centers can both
+be outside $I$. The second measurement is
+\begin{equation}\label{affmove}
+ G_j(A_{i\#}f,A_{i\#}g)-\mu G_j(f,g)=o(1),
+ \qquad p(f)=p(g)=0,\quad i=0,1,
+\end{equation}
+for some common fixed $\mu>0$, when the tests and their images
+lie in $I$. Again every test is fixed before $j$ tends to infinity.
+Polarization permits measurement of squares alone.
+
+\begin{theorem}[The allowed powers of a difference]\label{affpowers}
+Fix any open interval $J$ with closure inside $I$.
+Choose a quadratic irrational $\lambda<1$ sufficiently close to
+one, depending only on the intervals and centers. If
+\eqref{affsep} and \eqref{affmove} hold then
+\[
+ \mu=\lambda^{-(2m+1)}
+ \quad\text{for some integer }m\ge0.
+\]
+For a single sequence of real numbers $b_j$, allowed to diverge,
+and all fixed tests in $J$,
+\begin{equation}\label{afflaw}
+ G_j(f,g)=b_j\int_J f^{(m)}g^{(m)}-p(f)p(g)+o(1),
+ \qquad
+ \liminf_j b_j\ \ge\
+ D_m(|J|),\quad D_m(s)=\frac{(m!)^2 s^{2m+1}}{(2m)!(2m+1)!}.
+\end{equation}
+Each power occurs. On all of $I$ the displayed formula without
+error defines positive forms satisfying both measurements exactly
+for any $b_j\ge D_m(|I|)$.
+\end{theorem}
+
+\begin{proof}
+We first justify the use of smooth tests of two variables for
+the \emph{errors}. A sequence of continuous bilinear forms
+tending to zero on fixed pairs on a test rectangle tends to
+zero on its smooth compactly supported joint tests. Indeed,
+restrict to slightly larger compact supports. At fixed first
+argument the uniform boundedness principle bounds all the forms
+by $n$ times the second $C^n$ norm for some $n$. The resulting
+closed sets of first arguments cover their Fr\'echet space.
+Subtract two elements of a set with interior and rescale. This
+bounds all forms by a constant times a product of two fixed
+$C^k$ norms. Expand the joint test in a rapidly converging
+Fourier series on a larger rectangle and multiply in each
+variable by a cutoff. The tails are uniformly small. A finite
+partition into rectangles handles any compact support in an
+open region where such tests are allowed. In particular the
+error in \eqref{affsep} tends to zero off the diagonal.
+
+Put $H_j(\theta,\psi)=G_j(\theta',\psi')$, and use the same
+letter for the distribution on joint tests. In coordinates
+$u=(x+y)/2$, $r=y-x$ the Jacobian has absolute value one. Write
+$A_i\Phi(x,y)=\Phi(A_i^{-1}x,A_i^{-1}y)$. Then
+\[
+ H_j(A_i\Phi)=\mu H_j(\Phi)+o(1),\qquad
+ H_j(\Phi)=o(1)\ \text{if }\partial_x\partial_y\Phi
+                   \text{ is supported off the diagonal}.
+\]
+For the latter assertion the integral of the mixed derivative
+is zero. The former uses the two derivatives to produce exactly
+the two density factors in \eqref{affmove}. We may symmetrize
+in $x,y$, so that all joint tests below are even in $r$.
+
+\smallskip\noindent
+\emph{Removing the center variable.}
+Use a fixed slightly enlarged interval about $J$ to allow
+two auxiliary bumps later, then several more concentric
+enlargements still compactly inside $I$. All the motions below
+fit for $\lambda$ close enough to one. Denote translation in
+$u$ by $T_s\Phi(u,r)=\Phi(u-s,r)$. Applying one motion and the
+inverse of the other gives translation by
+$t=(1-\lambda)|c_1-c_0|$. Conjugation by $A_0$ gives translation
+by $\lambda t$. Inverse relations follow by applying the
+forward relation to inverse images. The multipliers cancel, so
+both translations preserve $H_j$ up to $o(1)$.
+
+We claim that $H_j(\Phi)=o(1)$ whenever
+$P(r)=\int\Phi(u,r)\,du$ vanishes identically. Periodize $\Phi$
+in $u$ with period $t$. Its mean is zero. Solve
+\[
+ (1-T_{\lambda t})W=\sum_{n\in\mathbb Z} T_{nt}\Phi
+\]
+on this circle, with zero mean. For $k\ne0$ the Fourier divisor
+$1-e^{-2\pi i k\lambda}$ has modulus at least
+$C_\lambda/|k|$. Indeed evaluating the integral quadratic
+polynomial of $\lambda$ at the nearest rational with denominator
+$|k|$ gives magnitude at least $|k|^{-2}$, with bounded
+derivative near $\lambda$. Thus $W$ is smooth, also in $r$.
+Multiply it by a smooth bump about the midpoint of $J$ supported
+within $2t$ of that point, whose $t$-translates sum to one.
+Such a bump is obtained by dividing by the periodization of a
+positive bump on a full period. Call the lift $W_0$.
+Now $V=\Phi-(1-T_{\lambda t})W_0$ has zero periodization.
+Consequently
+\[
+ \Phi=(1-T_{\lambda t})W_0+(1-T_t)\sum_{n\ge0}T_{nt}V .
+\]
+The last sum is locally finite and vanishes to the right of
+the support by zero periodization. At each $r$ its support in
+$u$ lies in the convex hull of the support of $V$. For a square
+over a concentric interval the allowed $u$ at fixed $r$ form a
+centered interval. Thus at most $3t$ of extra room at either
+end is used, besides the bounded words in the original motions,
+each of length at most four. This proves the claim using two
+fixed smooth differences. No bound for $H_j$ on an infinite
+sequence of translated probes was used.
+
+\smallskip\noindent
+\emph{Removing the relative variable.}
+Take a smooth unit-integral bump $\rho(u)$ near the midpoint.
+The marginal of $(1-\mu^{-1}A_0)(\rho(u)b(r))$ is
+$b(r)-\beta b(r/\lambda)$, $\beta=\lambda/\mu$. Near zero solve
+\[
+ b(r)-\beta b(r/\lambda)=P(r).
+\]
+On even Taylor monomials $r^{2k}$ the divisor is
+$1-\lambda^{1-2k}/\mu$. Suppose for now that any coefficient
+with zero divisor vanishes. Divide the Taylor polynomial through
+degree $2K$ term by term, taking $K$ large enough to pass any
+exceptional index and to have $\lambda^{2K+2}<\beta$. For the
+even remainder $R=O(r^{2K+2})$ a solution is
+\[
+ -\sum_{n\ge1}\beta^{-n}R(\lambda^n r).
+\]
+Taylor's estimate through order $2K+2$, and the chain rule
+above that order, give convergence with every derivative on a
+fixed small neighborhood. Cut $b$ off there. Subtract
+$(1-\mu^{-1}A_0)(\rho b)$ from $\Phi$. The new marginal is zero
+near zero. A further cutoff in $r$ equal to one near zero splits
+the residual into a test with identically zero marginal and a
+test off the diagonal. Each gives $o(1)$, as does the term
+subtracted by the motion relation. This proves $H_j(\Phi)=o(1)$
+under the stated condition on the coefficient.
+
+\smallskip\noindent
+\emph{Testing the exceptional coefficient.}
+At $k=0$ take the symmetrization of $\theta(x)\psi(y)$ with
+$\int\theta=1$ and $\psi=1$ around the support interval of
+$\theta$. Its marginal at zero is one, yet
+$G_j(\theta',\psi')=o(1)$ by separation, splitting $\psi'$
+on the two sides if needed. Subtracting a multiple of this
+test therefore removes the exception at $k=0$. If all tests
+give $o(1)$ we have a contradiction. For two separated unit
+bumps $f,g$, $f-g$ has a compactly supported primitive and
+\[
+ G_j(f-g,f-g)=G_j(f+g,f+g)-4G_j(f,g)\ge4-o(1).
+\]
+
+The remaining possibility is $\mu=\lambda^{1-2k}$, $k\ge1$.
+On a product test,
+$(-1)^k P^{(2k)}(0)=\int\theta^{(k)}\psi^{(k)}$, by writing
+$P(r)=\int\theta(x)\psi(x+r)\,dx$ and integrating by parts.
+Fix one square test in $J$ with this moment one, and call its
+$H_j$ value $b_j$. Subtracting the corresponding multiple of
+this \emph{fixed test} gives \eqref{afflaw} on zero-integral
+tests, with $m=k-1$. For arbitrary tests in $J$ subtract their
+masses times two different unit bumps, one on either side of
+$J$ in the auxiliary interval. The three extra pairings are
+separated and their derivative products vanish. Restoring them
+by \eqref{affsep} gives exactly the term $-p(f)p(g)$.
+
+Finally on $(a,b)$ the squared dual norm of $p$ for the norm
+$\|f^{(m)}\|_2$ on compactly supported smooth functions is
+$D_m(b-a)$. The representing function in the completion is
+$w=((x-a)(b-x))^m/(2m)!$. It has the required zero boundary
+jets through order $m-1$ and $(-1)^m w^{(2m)}=1$, including the
+case $m=0$ with $w=1$. Integrate $w$ to obtain the formula.
+Positivity on every fixed square gives the lower bound by taking
+the supremum after the lower limit. The same norm calculation
+proves sufficiency on $I$, and a change of variable gives the
+claimed power.
+\end{proof}
+
+If the measurement is available along quadratic irrational
+$\lambda\uparrow1$ with $\mu=\lambda^{2h}$ for a fixed real
+$h$, then $h=-m-1/2$ and \eqref{afflaw} holds throughout $I$.
+Exhaust $I$ by nested intervals, keeping the same square test
+for $b_j$. With \eqref{radbound} only $m=0$ is possible, by
+testing oscillatory zero-integral functions. The coefficient
+in \eqref{contactprice} is then constant on each limit.
+
+In particular unit-preserving isometric transport of differences
+($\mu=1$) excludes \eqref{affsep}. Even for an unknown multiplier,
+transport on \emph{all} tests would force $\mu=1$ by a separated
+unit pair. These conclusions require an identification of the
+transported insertions. For example a modular unitary fixing the
+state could implement the indicated dilation of half-lines, yet
+the charge assigned to the dilated profile might use a different
+dressing. A common additive vector times $p(f)$ cancels in
+\eqref{affmove}. Errors in the remaining vectors of order
+$o(\sqrt{d_j})$ need not imply the required $o(d_j)$ error in
+physical squares if the normalized norms diverge. The theorem
+specifies the accuracy of the comparison that must actually be
+derived.
+
+\subsection{How accurately can the modular group move the differences?}
+\label{modtransport}
+
+For a half-line dilation centered at zero, take successive images of a unit transition supported in
+$(\lambda L,L)$ by $f(x)\mapsto\lambda^{-1}f(x/\lambda)$,
+$0<\lambda<1$. The tests are separated and one dilation step
+moves their supporting intervals. This is the modular motion
+in the example of Section~\ref{modinc}. A stronger requirement would
+move the actual difference outputs on the same state. We can allow
+any contractions in that test, even different ones at every step.
+
+\begin{theorem}[Accumulated error of transport]\label{modcost}
+Suppose $v_0,\ldots,v_n$ in a real Hilbert space satisfy
+$(v_i,v_j)\le-\delta$ for $i\ne j$, with $\delta>0$. Put
+$y_j=v_{j+1}-v_j$, $H_n=\sum_{k=1}^n k^{-1}$. For any contractions
+$V_j$,
+\begin{equation}\label{moderror}
+ E_n=\|y_0\|^2+\sum_{j=0}^{n-2}\|y_{j+1}-V_jy_j\|^2
+        \ \ge\ \tfrac12\delta H_n^2 .
+\end{equation}
+The leading constant is sharp for Gram data, even with one unitary
+shift at every step.
+
+For a positive nondecreasing function $B$ on $[1,\infty)$, a
+\emph{single infinite family} satisfying the same mixed bound can
+have $E_n=O(\delta H_n^2 B(H_n))$ for every $n$ precisely when
+\begin{equation}\label{modthreshold}
+                         \int_1^\infty\frac{dt}{tB(t)}<\infty .
+\end{equation}
+Sufficiency again allows exact mixed entries $-\delta$ and one shift.
+\end{theorem}
+
+\begin{proof}
+Set $A_j=\|v_j\|^2+\delta$ and $N_j=\|y_j\|^2$. Positivity tested
+with weights $1/A_j$ gives $\delta\sum 1/A_j\le1$. Since
+$N_j\ge A_j+A_{j+1}$,
+\[
+ \sum_{j=0}^{n-1}\frac1{N_j}\le
+       \frac14\sum_{j=0}^{n-1}(A_j^{-1}+A_{j+1}^{-1})
+       \le\frac1{2\delta}.
+\]
+Let $b_1=\|y_0\|$ and $b_k=\|y_{k-1}-V_{k-2}y_{k-2}\|$ for
+$2\le k\le n$. Then $\sqrt{N_{k-1}}\le\sum_{i=1}^k b_i$.
+For $s_k=k^{-1}\sum_{i=1}^k b_i$ and $s_0=0$ one has
+$2b_ks_k\ge(k+1)s_k^2-(k-1)s_{k-1}^2$. Sum and apply
+Cauchy--Schwarz to obtain the discrete Hardy estimate
+\[
+ \sum_{k=1}^n N_{k-1}/k^2\le\sum_{k=1}^n s_k^2\le4E_n .
+\]
+Cauchy--Schwarz applied to $H_n$ now gives \eqref{moderror}.
+
+For sharpness take a bilateral orthonormal sequence $e_j$ with
+$Ve_j=e_{j+1}$. For any positive $A_j$ with
+$\delta\sum_j1/A_j=1$ on the range in use, put
+\[
+ w=\sum_j\sqrt{\delta/A_j}\,e_j,\qquad
+ v_j=\sqrt{A_j}\,e_j-\sqrt\delta\,w .
+\]
+This realizes the Gram $\operatorname{diag}(A_j)-\delta{\bf1}{\bf1}^T$
+on finite tests. Writing $r_j=\sqrt{A_{j+1}}-\sqrt{A_j}$ gives
+$\|y_{j+1}-Vy_j\|^2=r_j^2+r_{j+1}^2$.
+For $0\le j\le n$ choose $A_j=\delta H_{n+1}(j+1)$. Then
+$E_n=\delta H_{n+1}(H_n/2+O(1))$ by
+$(\sqrt{k+1}-\sqrt{k})^2=1/(4k)+O(k^{-2})$.
+
+For one infinite family group the indices $k$ by
+$2^m\le H_k<2^{m+1}$. The harmonic sum on this block is at least
+$2^m-1$. Apply Cauchy--Schwarz there and the Hardy estimate up to
+the end of the block. The assumed bound for $E_n$ gives
+\[
+ \sum_{k\ \mathrm{in\ block}}N_{k-1}^{-1}
+        \ \ge\ \frac{c}{\delta B(2^{m+1})}\qquad(m\ge1)
+\]
+for a fixed $c>0$. Summability proves \eqref{modthreshold}.
+
+Conversely we may minorize $B$ by a positive nondecreasing $b$
+with $b(t)/t$ nonincreasing and the same integral finite.
+Indeed set $u_0=B(1)$ and $u_{m+1}=\min(2u_m,B(2^{m+1}))$.
+Then $1/u_{m+1}\le 1/(2u_m)+1/B(2^{m+1})$ gives
+$\sum 1/u_m<\infty$. Interpolate linearly in logarithms with
+$b(1)=u_0$ and $b(2^{m+1})=u_m$. In the shift construction use
+\[
+                 A_{k-1}=C\delta k H_k b(H_k),\qquad k\ge1.
+\]
+The normalizing $C$ is finite by comparing the reciprocal sum to
+the integral on the mesh $H_k-H_{k-1}=1/k$.
+Since $A_k/A_{k-1}=1+O(1/k)$, one has
+$r_{k-1}^2=O(\delta H_k b(H_k)/k)$. Summation gives the desired
+bound.
+\end{proof}
+
+In particular the growth $(\log n)^2\log\log n$ still fails for one
+infinite family. Every power $1+\epsilon$ in place of the first
+power on the last factor suffices at the level of Gram data.
+In the fixed-family limit of Section~\ref{radialcontact} only
+\eqref{moderror} is needed. One may take $\delta=d-o_n(d)$
+before division by $\sqrt d$. Exact modular transport of the
+differences with bounded normalized initial square would already
+contradict this estimate by taking $n$ large and fixed. A common
+interior added to all insertions cancels in the test. The inclusion
+alone supplies no such transport assertion.
+
+\section{What a half-sided modular inclusion determines}
+\label{modinc}
+Can the modular group of a collar, a state change by its Connes cocycle
+and monotonicity of relative entropy fix the missing sign in I.122?
+Here is a test with strict entropy loss. We keep even the full real
+Gram of the differences fixed. Oddness in this test refers to an
+internal grading. We specify below which locality properties hold.
+
+\begin{theorem}[Both signs on one standard inclusion]\label{modsigns}
+For $L>0$ there is a decreasing family of half-line algebras $M_r$
+with vacuum $\Omega$, grading and positive-energy translations $U$.
+Every $M_b\subset M_r$ for $r<b$ is a proper standard half-sided
+modular inclusion, with cyclicity for the ordinary relative commutant.
+For any $a>L$ and either sign there are sixteen bounded self-adjoint
+odd insertions $Q_j^\pm(f)$, real linear on real smooth compact tests,
+with
+\[
+ Q_j^\pm(f)\in M_r\quad(\operatorname{supp} f\subset(r,\infty)),
+ \qquad Q_j^\pm(T_s f)=U(s)Q_j^\pm(f)U(-s),\qquad
+ T_s f(x)=f(x-s).
+\]
+For tests in any one interval of length $L$,
+\begin{equation}\label{modpair}
+ \operatorname{Re}\langle Q_j^\pm(f)\Omega,Q_k^\pm(g)\Omega\rangle
+   =\delta_{jk}\left(a\int fg\ \pm\int f\int g\right).
+\end{equation}
+The minus sign is impossible at $a=L$ with this translation vacuum.
+
+On the collar $(0,L)$ one common nontrivial Connes cocycle dresses
+both families, preserving \eqref{modpair} in the changed state.
+The relative entropy of the changed state against the vacuum drops
+strictly under restriction from $M_0$ to $M_L$.
+\end{theorem}
+
+\begin{proof}
+Use seventeen independent real chiral vacuum fermions, indexed by
+$0,\ldots,16$. In antisymmetric Fock space over
+$L^2(\mathbb R_+,dp;\mathbb C^{17})$ set
+\[
+ \widehat h(p)=\int e^{ipx}h(x)\,dx,\qquad
+ \psi_j(h)=a^*(e_j\widehat h/\sqrt\pi)+a(e_j\widehat h/\sqrt\pi).
+\]
+For real $h$ the half anticommutator is the ordinary real $L^2$
+pairing with the species delta. Work on total even Fock space,
+taking the von Neumann algebras of even products supported in the
+indicated intervals. Write $M_r$ for the right half-line algebra.
+Disjoint interval algebras commute. The internal grading changes
+the signs of species $1,\ldots,16$. The second quantizations of
+$e^{isp}$ and $\xi(p)\mapsto e^{v/2}\xi(e^vp)$ give translation
+$U(s)=e^{isP}$ and dilation $D(v)$.
+
+Every open interval is cyclic. Indeed the complex span of its
+one-particle smears is dense. Against an orthogonal vector, the
+pairing with a translated test inside the interval vanishes for
+small translations. This pairing is continuous on the closed upper
+half-plane and analytic inside, so reflection gives vanishing for all
+translations. Fourier uniqueness and a nonzero compact test in each
+species give the assertion. Products then give all even wedges by
+induction on particle number. This proves separation on half-lines
+by the opposite interval and cyclicity for $M_b'\cap M_r$ by
+$(r,b)$. That interval contains noncommuting even products, proving
+properness.
+
+For clarity the modular formula is
+\[
+ \Delta_r^{it}=U(r)D(-2\pi t)U(-r).
+\]
+At $r=0$ the two-point function with the second smear dilated by
+$D(2\pi z)$ continues to $0<\operatorname{Im}z<1$ as
+\[
+ \frac{i e^{\pi z}}{\pi}
+   \int\!\!\int\frac{h(x)k(y)}{e^{2\pi z}y-x}\,dx\,dy
+\]
+for equal species and smooth tests in the positive half-line.
+The lower boundary uses $+i0$. The upper uses $-i0$ and the opposite
+numerator, precisely the reversed product. The smooth Cauchy
+integrals are bounded up to both edges and decay at either real
+infinity. Wick expansion gives the KMS identity on even monomials,
+since the two blocks have even lengths and the number of crossing
+contractions is even. KMS uniqueness gives the formula, first at
+zero and then by translation. Thus $t\le0$ sends $M_b$ into itself
+under the modular action of $M_r$ for $b>r$. The modular groups
+recover the given translations by composing opposite dilations.
+
+\smallskip
+\noindent\emph{Producing the two spectra.}
+Put $h(x)=\sqrt\pi e^{-x}{\bf1}_{x>0}$ and
+$B_j=i\psi_j(h)\psi_0(h)$ for $1\le j\le16$.
+These bounded odd operators have mutually orthogonal vacuum
+translation spaces. The spectral density of $B_j\Omega$ at $p>0$
+is
+\[
+ w(p)=\int_0^p\frac{du}{(1+u^2)(1+(p-u)^2)}
+     =\frac{2(\log(1+p^2)+p\arctan p)}{p(p^2+4)}.
+\]
+For a distance $d_0\ge3L$ to be fixed below use the even multipliers
+\begin{align*}
+ m_-(p)&=2L-2\sin(Lp)/p,\\
+ m_+(p)&=(2L+2\sin(Lp)/p)
+       \left(1-L^{-1}\int_{d_0}^{d_0+L}\cos(sp)\,ds\right).
+\end{align*}
+Both are positive off zero with quadratic zeros there. On
+$|x|<d_0-L$ their inverse Fourier transforms are
+$2L\delta_0\pm{\bf1}_{|x|<L}$, since the extra translates start
+at distance $d_0-L$.
+
+For either choice $m$ there is a real causal filter $f\mapsto F_f$
+with $F_f\in L^1$, commuting with translations, such that
+\[
+ w(p)|\widehat F_f(p)|^2=m(p)|\widehat f(p)|^2/\pi\qquad(p>0).
+\]
+Here causal means preserving each right half-line of support.
+Indeed set
+\[
+ R(p)=\frac{m(p)}{\pi w(|p|)|p|\sqrt{1+p^2}},\qquad
+ R_\infty=\frac{2L}{\pi^2}.
+\]
+The logarithm of $R/R_\infty$ is in $H^1(\mathbb R)$.
+At zero the quotient extends smoothly and positively since
+$w(p)=p+O(p^3)$ on the right. At infinity the displayed formulas
+give $O(\log |p|/|p|)$ for the logarithm and its first derivative.
+Its inverse Fourier transform $\ell$ is real even and in $L^1$ by
+weighted Cauchy--Schwarz. The convolution exponential
+\[
+ A=\sqrt{R_\infty}\sum_{n\ge0}
+       \frac{({\bf1}_{x>0}\ell)^{*n}}{n!}
+\]
+starts at $\delta_0$, converges in finite measures and satisfies
+$|\widehat A|^2=R$. With $k(x)={\bf1}_{x>0}/\sqrt{\pi x}$ take
+\[
+ F_f=A*(e^{-x}k)*\big(k*(f'+f'')\big).
+\]
+The last parenthesis decays as $O(x^{-3/2})$ since its input has
+zero integral. This gives the asserted integrability and support.
+The multiplier after $\widehat A$ is
+$(-ip)^{1/2}(1-ip)^{1/2}$ by the Laplace integral.
+The norm integral
+\[
+ R_j^\pm(f)=\int F_f(s)\,U(s)B_jU(-s)\,ds
+\]
+therefore gives bounded operators with the required half-line
+localization. Their real vacuum Gram is the Fourier multiplier $m$
+by polarization, using $1/\pi$ on positive frequencies.
+
+\smallskip
+\noindent\emph{The sharp range.}
+For real finite coefficients $c_0,\ldots,c_n$ with $c_0\ne0$ write
+$S=\sum c_i^2$ and $H=\sum_{i<n}c_ic_{i+1}$. Set
+$d_0=(n+3)L$ to keep the extra translates beyond all shifts used.
+Put
+\[
+ Q_j^\pm(f)=(S+H)^{-1/2}\sum_{i=0}^n c_i R_j^\pm(T_{iL}f).
+\]
+On $|x|<L$ only equal shifts contribute the delta. The two adjacent
+offsets supply the two halves of the constant kernel, each with
+coefficient $\pm H$ before normalization. Thus
+$a=2LS/(S+H)$. The ratio $H/S$ covers $(-1,1)$ by interpolating
+from $(1,0,\ldots,0)$ to equal entries or alternating signs and
+letting $n$ grow.
+
+At the negative endpoint $a=L$ the vector map extends continuously
+on each compact interval in $L^2$ by finite subdivision. Every
+length $L$ indicator then maps to zero. Integrating its translates
+against $f'(s)\,ds$ kills $f-T_Lf$. This forces all outputs to be
+$U(L)$-invariant. Only the vacuum is invariant, by absolute
+continuity on positive particle sectors. Oddness gives a
+contradiction.
+
+\smallskip
+\noindent\emph{Changing the state.}
+Choose a nonnegative real smooth unit $L^2$ test $g$ compactly
+supported in $(L+1,L+2)$. Set
+$W=\psi_1(g)\cdots\psi_{16}(g)$ and $\Psi=W\Omega$.
+This grading-preserving unitary lies in every $M_r$ for $r\le L$.
+Writing $\sigma_t^r$ for the vacuum modular action there, the
+Connes cocycle is given by the unitary formula in
+\href{https://arxiv.org/pdf/1903.07508\#page=7}{Hollands (3.22)--(3.23)},
+\[
+ u_{r,t}=(D\omega_\Psi:D\omega_\Omega)_t
+           =W\sigma_t^r(W^*).
+\]
+For fixed $r<0$ take $t$ large enough to dilate the support of $g$
+about $r$ into $(r,0)$. Then $\sigma_t^r(W^*)$ commutes with
+$M_0$, so the actual cocycle action on all the collar insertions
+is $Q\mapsto WQW^*$. This preserves their products in $\Psi$.
+Conjugating the net and translations by $W$ preserves covariance,
+and leaves every $M_s$ with $s\le L$ unchanged.
+
+In fact the action changes every nonzero collar insertion.
+Conjugation reflects the $g$ component in each of the sixteen
+species. Write $F$ for the combined filter output in that insertion.
+It cannot vanish throughout $(-\infty,L)$ since all positive shifts
+start at $L$ or later and the filter admits a causal inverse on
+distributions with support bounded below. Indeed invert $A$ by
+negating the exponent and inverting the prefactor, then use
+$k*(e^{-x}k)$ for the remaining inverse.
+The change is a nonzero multiple of
+$i\psi_j(g)\psi_0(\int F(s)\langle g,T_s h\rangle T_s h\,ds)$.
+The overlap is positive for $s<L$ and convolution by $h$ is
+injective by applying $1+\partial_x$.
+
+Finally the unitary perturbation formula for Araki relative entropy,
+\href{https://arxiv.org/pdf/1911.10136\#page=7}{Panebianco (13)}, gives
+\[
+ S_r=S(\omega_\Psi\Vert\omega_\Omega)_{M_r}
+       =-\langle\Psi,\log\Delta_r\,\Psi\rangle,\qquad
+ S_0-S_L=2\pi L\langle\Psi,P\Psi\rangle>0 .
+\]
+Indeed differentiate the displayed cocycle in $\Psi$ at zero and
+multiply by $-i$. The smooth finite-particle vector lies in both
+generator domains and $U(r)D(v)U(-r)=U((1-e^v)r)D(v)$.
+\end{proof}
+
+The real pairings are expectations of half anticommutators.
+On disjoint unit transitions they immediately preclude graded
+locality of the insertions. Ordinary commutation for disjoint tests
+is impossible too. For a narrow unit bump $f$ put $\xi=Q_j^\pm(f)\Omega$.
+The function $\langle\xi,e^{izP}\xi\rangle$ is continuous on the closed
+upper half-plane and analytic inside. On an open interval of separated
+translates in the collar, commutation would make it real and hence
+constant at $\pm1$. Reflection would give the same value at zero,
+contrary to \eqref{modpair}. The ambient interval net is ordinary
+local and the insertions extend down a half-line.
+The examples change the choice of insertion while keeping the
+inclusion, states, cocycles, entropy loss and all real difference
+pairings on the collar fixed. Neither the bare variation in I.122
+nor a supersymmetry relation identifying an odd square with a
+translation generator follows from these modular data.
+
+There is a reason for passing to the even subnet. In the full
+fermion net on the full Fock space the ordinary relative commutant
+of the right half-lines at $0,b$ has no odd part for fermion parity.
+An odd element would anticommute with a field to the left of zero
+and commute with one to the right of $b$. Take two smooth
+nonnegative nonzero tests of one species supported in $(-2,-1)$
+and $(1,2)$ and dilate both by a common factor tending to infinity.
+The product of the two fields converges weakly to its nonzero
+vacuum expectation times the identity. Indeed the two-point
+integral above at real time zero is nonzero for these disjoint
+supports by the same Fourier formula. Each one-particle dilation
+is weakly null by translation in log momentum, so all other
+contractions against fixed finite wedges vanish. Anticommuting
+with the product therefore forces the odd element to vanish.
+The relative commutant applied to the vacuum stays in even Fock
+space, whereas the intervening interval in the graded commutant
+is cyclic on the whole space.
+
+\section{How much can a common invisible subspace hide?}
+\label{onesided}
+
+The separated tests can be used with only one side of the Ward
+error. A single positive reference on the cut labels suffices
+to compare \emph{all} their differences simultaneously. This
+changes the dimension count in Sections~\ref{wholebudget}
+and~\ref{softtest}.
+
+Let $V$ have as columns the $n\ge2$ realified outputs
+$v_i=q_i\Omega$, in physical units. Use
+\begin{equation}\label{negupper}
+ G=V^*V,\qquad G_{ij}\le-\xi\quad(i\ne j),\qquad \xi>0 .
+\end{equation}
+For example $\xi=d-\eta$ if $d=Z-M>\eta$ and the real
+separated products are at most $M-Z+\eta$. For a real matrix
+$B$ with $n$ rows $b_i^t$ and $\sum_i b_i=0$, $VB$ lists the
+differences to be charged. An invisible space can be chosen
+after seeing every column.
+
+\begin{theorem}[One simplex below the whole Gram]\label{onesimplex}
+There is a positive probability vector $p$ such that
+\begin{equation}\label{simplexmin}
+ G\ \ge\ \xi\left(\operatorname{diag}(1/p_i)-{\bf1}{\bf1}^t\right).
+\end{equation}
+For every $B$ as above and integer $k\ge0$ put
+\[
+ A_k(B)=\min_Q\sum_{i=1}^n\|Qb_i\|,
+\]
+where $Q$ ranges over orthogonal projections of codimension
+at most $k$ in the space of column coefficients. Then
+\begin{equation}\label{bestloss}
+ \inf_{V,L}\|(1-P_L)VB\|_{\rm HS}^2=\xi A_k(B)^2 .
+\end{equation}
+The infimum is over all realizations of \eqref{negupper} and
+all real spaces $L$ of dimension at most $k$. It is unchanged
+if all off-diagonal entries must equal $-\xi$.
+\end{theorem}
+\begin{proof}
+Minimize $p^t Gp$ on the probability simplex. On the support
+$(Gp)_i=p^t Gp\ge0$ by variation of two entries. At a missing
+index $(Gp)_i\le-\xi$ would allow a strict decrease. Thus
+$p>0$ and $Gp\ge0$. For $x_i=p_i z_i$ the exact identity
+\[
+ x^t Gx=\sum_i p_i(Gp)_i z_i^2+
+         \sum_{i<j}(-G_{ij})p_i p_j(z_i-z_j)^2
+\]
+gives \eqref{simplexmin} by the variance formula. The right
+side of \eqref{simplexmin} itself is a Gram, realized by
+$\sqrt\xi(e_i/\sqrt{p_i}-\sqrt p)$ with entrywise square root.
+
+For fixed $V$, minimizing the squared residual over $L$ is
+equivalent to minimizing $\|VBQ\|_{\rm HS}^2$ over the indicated
+$Q$. Indeed project onto the kernel of $P_LVB$ in one direction,
+and discard the image of $VB(1-Q)$ in the other. Now
+\[
+ \|VBQ\|_{\rm HS}^2\ge
+ \xi\sum_i\frac{\|Qb_i\|^2}{p_i}
+          \ge \xi\left(\sum_i\|Qb_i\|\right)^2 .
+\]
+Use a minimizing $Q$ and the displayed simplex realization with
+$p_i$ proportional to $\|Qb_i\|$, approximating zero weights
+by positive ones. If all these norms vanish any $p$ works.
+\end{proof}
+
+In particular $V$ is one-to-one on the mass-zero hyperplane.
+The comparison pays for every lost dimension. It also gives
+a test of incompatible experiments on the same cuts. If the
+measured squared outputs of several differences $x$ are at
+most $b(x)$, then the convex constraints
+$\xi\sum x_i^2/p_i\le b(x)$ must have one common solution.
+For these upper tests alone the simplex realizes every such
+solution.
+
+
+\subsection{The cost of a closed list}
+
+We need an extremal fact about a vibrating string on a cycle.
+Both its point masses and the lengths between them may vary.
+
+\begin{theorem}[Partial spectrum of a weighted cycle]\label{cyclestring}
+Let $p_i,q_i>0$ on $N\ge2$ cyclic labels, with
+$\sum_i p_i=\sum_i q_i=1$. Write $W=\operatorname{diag}p_i$,
+$(Du)_i=u_{i+1}-u_i$ cyclically and
+$L=D^t\operatorname{diag}(1/q_i)D$.
+Order the generalized eigenvalues of $(L,W)$ as
+$0=\lambda_0<\lambda_1\le\cdots\le\lambda_{N-1}$. For
+$2\le h\le N$ one has
+\begin{equation}\label{stringineq}
+                 \sum_{j=0}^{h-1}\lambda_j\ \ge\ 2h^3 .
+\end{equation}
+There is equality precisely for $h=N$ and both lists uniform.
+\end{theorem}
+
+\begin{proof}
+The normalization at zero of the polynomial
+\[
+ P_N(z)=-\left(\prod_i q_i\right)\det(L-zW)
+        =z\prod_{j=1}^{N-1}(1-z/\lambda_j)
+\]
+follows by expansion in principal minors. Each principal
+cofactor of $L$ is $1/\prod_i q_i$, since removing one edge
+gives a tree and $\sum q_i=1$. Equivalently, apply Cauchy--Binet
+to the incidence matrix with one column deleted.
+
+Reverse the sign of just one endpoint in the closing difference
+and form $L_-$ with this modified $D$. All proper principal
+minors agree with those of $L$. Deleting a vertex breaks the
+cycle and one may change vertex signs along each remaining path.
+The full determinant becomes $4/\prod_i q_i$, since the modified
+difference matrix has determinant of absolute value two.
+This also works for the two parallel edges when $N=2$.
+Consequently $P_N-4$ has all roots positive and real, by the
+positive definite generalized eigenproblem for $L_-$.
+
+The derivative has simple roots. A multiple derivative root
+of a real-rooted polynomial must be a root of that polynomial
+by Rolle's theorem with multiplicities, and the two polynomials
+have the same derivative and no common root. The successive
+critical values of $P_N$ therefore alternate
+$\ge4,\le0,\ge4,\ldots$ by interlacing with the roots of both
+polynomials. In particular each odd-numbered gap between
+consecutive roots, counting the first gap from zero, contains
+a value at least four. This last condition survives truncation to
+\[
+           P(z)=z\prod_{j=1}^{h-1}(1-z/\lambda_j),
+\]
+since throughout the open gaps retained the removed factors
+are positive and at most one. For $h<N$ the first maximum
+is strictly greater than four.
+
+Minimize $S=\sum_{j=1}^{h-1}a_j$ among polynomials
+$P(z)=z\prod_{j=1}^{h-1}(1-z/a_j)$ with positive ordered $a_j$
+and with these odd-gap maxima at least four.
+The first gap requires $a_1\ge4$, so nonempty sublevel sets
+are compact by continuity of the maxima. Only even gaps can
+collapse. There are no triple roots, all derivative roots are
+simple, and the critical values alternate as above.
+If one critical value at $c$ is strict, perturb by
+\[
+                P_e(z)=P(z)+e\, z^2 P'(z)/(z-c)
+\]
+for small $e>0$. This is a polynomial with $P_e'(0)=1$ and
+$P_e(0)=0$. At all other critical points of $P$ the sample
+values are unchanged. The nearby maxima of $P_e$ are at
+least these samples and the nearby minima at most these
+samples. The strict value stays strict by continuity. Thus
+the critical values satisfy the same inequalities. Following
+the monotone intervals from zero through the last extremum
+and on to infinity gives the required positive roots, counting
+a tangent zero twice. The odd-gap condition still holds.
+But the leading two coefficients give
+\[
+                  S_e=S-\frac{e(S+hc)}{1+he}<S .
+\]
+Hence at every minimum all the critical values alternate
+exactly between four and zero.
+
+Now $P(4-P)$ is divisible by $(P')^2$. Comparing leading
+terms and the zero at the origin gives
+\[
+                 P(4-P)=z(b-z)(P')^2/h^2 .
+\]
+The linear term gives $b=4h^2$. The term of degree $2h-1$
+gives $2S=b+2(h-1)S/h$, hence $S=2h^3$. This also proves
+strictness for $h<N$. For $h=N$ the sum is the trace
+$\sum_i(p_i^{-1}+p_{i+1}^{-1})/q_i$. Cauchy--Schwarz
+bounds it below by the square of
+$\sum_i\sqrt{p_i^{-1}+p_{i+1}^{-1}}\ge\sqrt2\sum_i p_i^{-1/2}
+\ge\sqrt2 N^{3/2}$, with equality exactly as stated.
+\end{proof}
+
+\begin{lemma}[A shortest polygon with fixed second moment]\label{polysimplex}
+For $n$ points $x_i$ in $\mathbb R^r$, $1\le r<n$, with
+$\sum_i x_i=0$, $\sum_i x_i x_i^t=I_r$, let
+$T=\sum_i |x_{i+1}-x_i|$ in cyclic order. Then
+\begin{equation}\label{polycycle}
+                         nT^2\ge2(r+1)^3.
+\end{equation}
+Equality requires and suffices that there be $r+1$ consecutive
+equal-sized blocks, constant on each block, at the vertices of
+a regular simplex with the stated normalization.
+\end{lemma}
+\begin{proof}
+Collapse consecutive coincident points, including across the
+seam. On the remaining $N$ vertices let $p_i$ be block sizes
+divided by $n$, $y_i=\sqrt n\,x_i$ on the block, and
+$q_i=|y_{i+1}-y_i|/(\sqrt n T)$. The constant column and the
+$r$ coordinate columns of $y$ are $W$-orthonormal. Thus
+$N\ge r+1$ and the variational trace inequality gives
+\[
+ nT^2=\sum_i |y_{i+1}-y_i|^2/q_i
+ \ \ge\ \sum_{j=0}^{r}\lambda_j\ \ge\ 2(r+1)^3.
+\]
+In equality $N=r+1$ and both lists are uniform. The indicated
+columns form a complete orthonormal basis in the weighted space.
+This gives the regular simplex and also proves the converse.
+\end{proof}
+
+
+\subsection{Almost all the accessible modes must be soft}
+
+Let $B_p$ list the $n-1$ consecutive differences, and $B_c$
+include also the difference closing the cycle, hence the single
+spanning comparison. Write $r=n-1-k>0$. At $k=0$ one has
+\[
+ A_0(B_p)=2+(n-2)\sqrt2,\qquad A_0(B_c)=n\sqrt2 .
+\]
+At general $k$ the following estimates hold.
+\begin{align}
+ \frac{2(r+1)^3}{n}\ \le\ A_k(B_c)^2
+    &\le\frac{2(r+1)^2}{\lfloor n/(r+1)\rfloor},\label{closedrank}\\
+ \frac{2r^3}{n-1}\ \le\ A_k(B_p)^2
+    &\le\frac{(2+(r-1)\sqrt2)^2}{\lfloor(n-1)/r\rfloor}.
+                                                   \label{openrank}
+\end{align}
+The cycle bound is exact whenever $r+1$ divides $n$, and both
+squares are asymptotic to $2n^2$ when $k=o(n)$.
+
+\begin{proof}
+For the cycle the $b_i$ are perpendicular to $\mathbf1$. Intersect
+the range of $Q$ with that hyperplane, retain an $r$-plane, and
+adjoin the constant direction. This cannot increase the cost.
+In orthonormal coordinates the projections of the $n$ unit
+vectors onto the $r$-plane are points $x_i$ as in
+Lemma~\ref{polysimplex}. Conversely every such list occurs.
+The objective is precisely the length $T$. For an upper bound
+take $r+1$ consecutive groups of sizes differing by at most one.
+Project onto the group-constant space and remove its constant
+direction to get the $r$-plane. Between groups of sizes $a,b$
+the distance is $\sqrt{1/a+1/b}$.
+
+For the path choose $Q$ of rank $r$ in $\mathbb R^{n-1}$. The
+corresponding $n-1$ points have $\sum x_i x_i^t=I_r$, with
+no centering condition. The polygon goes from zero through
+these points in order and back to zero. Remove the zero vertex
+and project perpendicular to the sum of the points onto
+$r-1$ dimensions. Length cannot increase. This proves the
+lower bound by the lemma for $r\ge2$. For $r=1$ use twice the
+largest absolute coordinate, giving even $4/(n-1)$ for the
+squared length. For the upper bound use $r$ consecutive groups
+of $q=\lfloor(n-1)/r\rfloor$ equal points, the $j$th group
+at $e_j/\sqrt q$, with remaining points at zero at the end.
+The assertions for $k=o(n)$ follow using $A_k\le A_0$.
+\end{proof}
+
+For the positive energy operator $K$ of Section~\ref{softtest}
+take $B=B_p$ or $B_c$, $Y=VB$, and
+$\mathcal E=\|K^{1/2}Y\|_{\rm HS}^2<\infty$.
+If $\lambda_i$ are the variational levels there, with $\lambda_0=0$,
+then
+\begin{equation}\label{softall}
+ \mathcal E\ \ge\ \xi\sum_{k=0}^{n-2}
+                (\lambda_{k+1}-\lambda_k) A_k(B)^2 .
+\end{equation}
+Indeed diagonalize the form of $K$ compressed to the
+$(n-1)$-dimensional range of $Y$. In the eigenbasis in increasing
+order each tail of the squared row norms of $Y$ costs at least
+$\xi A_k(B)^2$ by \eqref{bestloss}. Use the variational
+principle on the individual eigenvalues and sum by parts.
+
+In particular for $\Lambda>0$ the number $k$ of compressed
+eigenvalues at most $\Lambda$ satisfies
+\[
+ n-1-k\ \le\
+      \left(\frac{n\mathcal E}{2\xi\Lambda}\right)^{1/3}.
+\]
+Use the tail above $\Lambda$ directly. The low subspace projects
+injectively onto the spectral space of $K$ below or at $\Lambda$.
+For $\xi$ comparable to $d$ and $\mathcal E=o(n^2 d)$ at fixed
+energy scale, only $o(n)$ dimensions can be missing. In the
+fixed-family limit of Section~\ref{threeprofiles}, if instead
+$\mathcal E=o(d)$ for each fixed $n$, \emph{every} one of the
+$n-1$ consecutive differences belongs to a common subspace
+with maximal Rayleigh quotient tending to zero, by the same
+bound applied to the last compressed eigenvalue. This last
+assertion concerns the compressed form. The differences can
+still have spectral tails.
+
+Similarly the radiative estimate in Section~\ref{wholebudget}
+can now use $\xi A_k(B_p)^2$ on the left of the residual
+dimension bound, even under \eqref{negupper} alone in place of
+the two-sided product bound. Project the same decomposition
+away from $L$ and use \eqref{bestloss} before applying the
+signed estimate. At bounded normalized radiative cost and
+$o(d)$ residual squared error off $L$, the dimension needed
+is at least $n-1-O(n^{1/3})$ for $\xi$ comparable to $d$.
+
+
+\subsection{An exact certificate for a measured return}\label{cyclesos}
+
+There is a short, noncommutative certificate at $k=0$ for the
+cycle. It distinguishes an operator identity, an equation on
+one prepared vector and a scalar measurement. In the following
+calculation all products through the tested degree are defined
+with finite moments. Let $n\ge3$, $q_{n+1}=q_1$,
+$D_i=q_{i+1}-q_i$, $C_{ij}=(q_iq_j+q_jq_i)/2$, and let $M_0$
+be a Hermitian insertion with $\langle M_0\rangle=M-Z=-d$.
+It may be scalar. Put $c_{ij}=6$ on cycle edges and four on the
+other pairs. The free polynomial identity is
+\begin{align*}
+ \sum_i D_i^*D_i+2n^2(M_0+\eta I)
+ &=2\Big(\sum_i q_i\Big)^*\Big(\sum_i q_i\Big)\\
+ &\quad+\sum_{i<j}c_{ij}(M_0+\eta I-C_{ij}).
+\end{align*}
+Expand using degree two at every vertex and $\sum c_{ij}=2n^2$.
+Nonnegative expectations of the pair terms give
+$S=\sum_i\|D_i\Omega\|^2\ge2n^2(d-\eta)$.
+
+Let a common return $R$ and an orthogonal projection $P$ give
+the outputs $t_i\Omega=PRD_i\Omega$ in the measured tangent
+space. If the sum $B$ of their squared norms is at most $b$,
+then
+\[
+ \begin{array}{ll}
+ S-B\le\ell &\Longrightarrow\quad b+\ell\ge2n^2(d-\eta),\\[2pt]
+ B\ge\kappa S,\quad 0\le\kappa\le1
+       &\Longrightarrow\quad b\ge2\kappa n^2(d-\eta).
+ \end{array}
+\]
+Both are sharp for the measured data. For $d>\eta$ use the
+uniform simplex in Theorem~\ref{onesimplex}, and a return into
+an even copy of its span by an isometry times $\sqrt\kappa$,
+with $P$ the identity there. Then $B=\kappa S$ and
+$\ell=(1-\kappa)S$.
+
+For rational inputs \href{https://github.com/Jason1649/Math/blob/main/research/arithmetic-to-physics/de-sitter-witnesses/check_return_sos.py}{\texttt{check\_return\_sos.py}}
+checks the ordered word coefficients through degree six.
+For $u_i=RD_i$, $s_i=Pu_i$ it uses
+\[
+ s_i^*s_i-u_i^*Pu_i=u_i^*(P^2-P)u_i,\qquad
+ t_i^*t_i-s_i^*s_i=\operatorname{Re}((t_i+s_i)^*(t_i-s_i)).
+\]
+The first vanishes as an operator and the second in expectation
+by the vector equation. The fraction version in the script
+uses the bound on each difference separately. No cyclic
+identification of words is made.
+
+For example, take $\Omega$ orthogonal to the odd copy of
+$\mathbb R^3$ containing $v_i=3e_i-\mathbf1$, set
+$q_i=|v_i\rangle\langle\Omega|+|\Omega\rangle\langle v_i|$,
+and take $P$ to remove just $\Omega$ in this factor.
+Then $\langle q_1Pq_1\rangle=6$ while $\langle Pq_1^2\rangle=0$.
+With $d=16/5$, $\eta=1/5$ and half-amplitude return this gives
+$B=27/2$, $S-B=81/2$. If $\Pi$ is parity on this factor,
+adjoin a graded spin space and take sixteen total odd
+generators $\Pi\otimes\gamma_a$ with Hermitian Clifford
+matrices. They satisfy the supersymmetry relations with $H=I$,
+zero central terms and zero Gauss generators, leaving every
+collar moment above unchanged. This assignment deliberately
+leaves the relation between a total generator and the
+physical current unspecified. Those relations, or direct
+measurements of the return and the Ward terms, have to do
+substantive work. Positivity of a vector state supplies
+neither a trace nor an unconditional finite rational certificate
+for arbitrary missing relations.
+
+\section{A conserved return and the mixed product}
+\label{conservedreturn}
+
+Suppose the global algebra suggested for I.(126) really acts
+on the same physical space as the two insertions. Then there
+is an even experiment which can read the missing product at
+strictly separated times. A single conserved odd operation
+suffices. Its square need only be known on the intermediate
+channel. This is a restriction on a physical representation,
+independent of the value of the local Ward flux.
+
+Keep the normalization of Section~\ref{state}. Let the prepared
+unit vector $\Omega$ be even, $H\Omega=E_0\Omega$, and put
+$K=H-E_0$. Write $v_i=q_i\Omega$ for the outputs of the Hermitian
+odd pulses. Take a self-adjoint odd $S$ commuting strongly with
+$H$. On the cyclic spectral spaces of the $v_i$ suppose
+\[
+                      S^2=K+\delta
+\]
+with one known real number $\delta$. For a fixed central matrix
+$\{Q_a,Q_b\}=2\delta_{ab}H+Z_{ab}$ a unit real combination
+$S=\xi^aQ_a$ has $\delta=E_0+\xi^tZ\xi/2$ there.
+An operator central charge with different eigenvalues on the
+outputs requires sector resolution or its own insertion.
+Assume $v_i\in\operatorname{Dom}S$ and use the inner product
+linear in its second argument. Define
+\[
+ C_{ij}(t)=\langle v_i,e^{-itK}v_j\rangle,\qquad
+ L_{ij}(t)=\langle S v_i,e^{-itK}S v_j\rangle .
+\]
+The latter is a correlation of two ordered even operations.
+When both orders are defined, put $A=\{S,q\}$, $B=i[S,q]$. Then $Sq=(A-i B)/2$.
+The two Hermitian observables here require relative phase.
+Alternatively, put each conserved $S$ at an independent time
+after its $q$ on the ket branch and use the reversed order on
+the bra. It is unchanged by any such delay. This uses the actual
+operator on the intermediate states, including the reference.
+It does not require an equal-time product of local densities.
+Retain the vacuum component or restore it from one-point data.
+
+\begin{theorem}[A positive-time reading]\label{positivetime}
+One has $L_{ij}=(i\partial_t+\delta)C_{ij}$. Suppose on an open
+interval $J\subset(0,\infty)$ the real part of $C_{ij}$ is
+constant, equal to its value $c_{ij}$ at zero. If $\delta\ne0$,
+every real $p\in C_c^\infty(J)$ of integral one gives
+\[
+ c_{ij}=\delta^{-2}\int_J
+   \big(\delta p\,\operatorname{Re}L_{ij}
+                       -p'\operatorname{Im}L_{ij}\big)\,dt .
+\]
+If the real part of $C_{ij}$ is within $\eta$ of $c_{ij}$ there, the error
+is bounded by $\eta\|p+\delta^{-2}p''\|_1$.
+A uniform complex error $e$ in the measured $L$ or its
+differential identity costs at most
+$e(|\delta|^{-1}\|p\|_1+\delta^{-2}\|p'\|_1)$ more.
+With two returns of shifts $\delta_1\ne\delta_2$ on the same
+channel one has, even without the constancy condition,
+\[
+ C_{ij}(t)=(L^{(1)}_{ij}(t)-L^{(2)}_{ij}(t))/(\delta_1-\delta_2).
+\]
+\end{theorem}
+\begin{proof}
+The complex spectral measure between $v_i$ and $v_j$ acquires the
+multiplier $\omega+\delta$ between $Sv_i$ and $Sv_j$. The
+absolute first moment is finite by the domain hypothesis and
+$\omega+\delta\ge0$ on this measure. This proves the first
+identity. Applying $-i\partial_t+\delta$ gives
+$(\partial_t^2+\delta^2)\operatorname{Re}C
+=\delta\operatorname{Re}L+\partial_t\operatorname{Im}L$
+in distributions. Move both derivatives to $p$. Subtraction
+proves the two-return formula.
+\end{proof}
+
+The conservation argument following I.(126) gives the
+constancy on a window before the outer transition can signal
+to the inner test, when it applies to the complete insertions.
+It requires no evaluation of the constant. Indeed vary only
+the time of the outer pulse. Its derivative inserts the
+spatial current against the outer cutoff derivative, whose
+graded bracket with the inner pulse vanishes throughout the
+window. This must hold all the way to zero relative delay.
+For a stationary prepared vector the two choices of which
+pulse to delay differ by reversal of time. A causal statement
+about differences alone does not give this premise.
+For the two-return formula one can instead take the limit
+$t\downarrow0$ by strong continuity on the smeared vectors.
+The result minus $F_i$ measures $E_i$ of Section~\ref{state}.
+An error $o(d)$ on a deficit link must hold \emph{after}
+division by the shifts and differentiation of the pulse.
+For a rescaled unit bump of width $T$ the factors in the
+two errors have orders $1+(\delta T)^{-2}$ and
+$|\delta|^{-1}+\delta^{-2}/T$. No uniform conclusion at
+small $\delta T$ follows.
+
+\subsection{A ground state and the zero modes}
+
+For $K\ge0$ and $\delta\ge0$ another reading is possible.
+Let $P_0$ project onto $\ker K$ and set $P_*=P_0$ if
+$\delta=0$, $P_*=0$ otherwise. Then
+\[
+ \langle v_i,v_j\rangle
+ =\langle P_*v_i,P_*v_j\rangle+
+   \int_{0^+}^\infty e^{-\delta t}
+      \langle S v_i,e^{-tK}S v_j\rangle\,dt .
+\]
+Indeed integrate $(\omega+\delta)e^{-t(\omega+\delta)}$
+in the spectral theorem, first on squares and then polarize.
+The Euclidean transfer must be that of this very preparation.
+The formula holds for every real combination $v$ of outputs.
+For a square, omitting $0<t<a$ costs at most
+$a(\langle v,Kv\rangle+\delta\|v\|^2)$ in form notation.
+Section~\ref{threeprofiles} bounds the first sum over differences
+by three time profiles when its assumptions hold. Omitting
+$t>b$ loses exactly
+$\langle (1-P_*)v,e^{-b(K+\delta)}(1-P_*)v\rangle$.
+A gapless preparation needs a low-frequency estimate here.
+For $\delta>0$ one can absorb a fractional loss
+$e^{-b\delta}$ into a bound on the unknown square.
+
+In the unbroken case $S\Omega=0$, $S^2=K$, the ordered operation
+on the prepared vector equals the anticommutator. There is then
+a static test which needs no ground-state inverse or gap.
+Let $D_j=q_{j+1}-q_j$, $y_j=D_j\Omega$. Let the constrained
+joint second variation for a list of shape directions and even
+state variations $z$ have the normalization
+\[
+ a^t A a+2\operatorname{Re}\langle z,Ya\rangle+
+                                      \|K^{1/2}z\|^2 .
+\]
+For the $j$th column write $Y_j=\{S,D_j\}\Omega+r_j$.
+This is a comparison with a measured even insertion. In
+particular $r_j$ includes projection, contact and subtraction
+errors. Suppose the trials with spectral truncations of
+$K^{-1}Y_j$ off the kernel are admissible. Stability implies
+\[
+ \left(\sum_j\|(1-P_0)y_j\|^2\right)^{1/2}
+ \le \sqrt{\operatorname{tr}A}
+       +\left(\sum_j\|K^{-1/2}(1-P_0)r_j\|^2\right)^{1/2}.
+\]
+Indeed minimize on each spectral interval $[a,b]\subset(0,\infty)$
+in one column and exhaust the spectrum. The intervening return
+is $S K^{-1/2}$ off the kernel, an odd isometry preserving
+energy. The list triangle inequality gives the claim.
+If the comparison holds only in one band, put that band on
+every state output in this argument.
+
+Here is a finite consequence. Suppose the separated real products
+of $n\ge3$ cuts differ from $-d$ by at most $\eta<d$.
+For $w_i=1$ at the endpoints and $w_i=2$ in the interior,
+positivity applied with coefficients $\sqrt{w_i}$ gives
+\[
+ \sum_i w_i\|v_i\|^2\ge
+ (d-\eta)\left((\sum_i\sqrt{w_i})^2-\sum_i w_i\right).
+\]
+Adding the adjacent cross terms in the difference squares gives
+\[
+ \sqrt{d-\eta}\,[2+(n-2)\sqrt2]
+ \le\left(\sum_j\|P_0 y_j\|^2+
+ \left[\sqrt{\operatorname{tr} A}
+     +\left(\sum_j\|K^{-1/2}(1-P_0)r_j\|^2\right)^{1/2}
+ \right]^2\right)^{1/2}.
+\]
+A bounded number of zero modes with arbitrarily large amplitudes
+can instead be removed by the dimension argument of
+Theorem~\ref{onesimplex}, replacing the left side squared by
+$(d-\eta)A_k(B_p)^2$ and dropping the zero-mode
+term on the right, for $\eta<d$ and real zero-mode
+dimension $k$ on the accessible odd space.
+
+This does not imply an instability from the superalgebra alone.
+For example a deformation $H(a)=(S+\sum_j a_jD_j)^2$ gives
+precisely this mixed variation at zero in the coefficient of
+the quadratic term of the normalized energy. It also gives
+$A_{ij}=\operatorname{Re}\langle y_i,y_j\rangle$.
+The direct contact pays the whole susceptibility. A comparison
+with physical shape stiffness must independently bound that
+contact. Neither a local gauge constraint annihilating every
+physical vector nor a lapse direction removed by that constraint
+provides the experiment.
+
+The zero-mode exception is real. On a graded Clifford space
+at $K=0$, take $S=0$, $q_i=\Psi(v_i)$ for real vectors
+$v_i=\sqrt{nd}(e_i-\mathbf1/n)$ and the half anticommutator
+$(v_i,v_j)I$. Every prepared even vector has separated entries
+$-d$ and all the returned products vanish. One may adjoin
+massive supersymmetric multiplets with all the conserved
+charges. The example concerns the algebra and constancy in
+time. It provides no compact gravitational realization.
+
+\subsection{Broken supersymmetry with only even preparations}
+\label{evenmultiplet}
+
+The ordered operation in Theorem~\ref{positivetime} contains
+more information than an anticommutator when $S\Omega\ne0$.
+There is nevertheless a way to use only anticommutators,
+testing several even preparations. A small first moment
+\emph{increases} the required static stiffness. One exceptional
+Clifford sector will be essential.
+
+Let $K\ge0$ and let $N\ge2$ be even. Suppose $N$ conserved
+self-adjoint odd operators obey on the tested spaces
+\[
+       \{S_a,S_b\}=2\delta_{ab}(K+\delta),\qquad \delta>0 .
+\]
+Here $\delta$ is the common shift on both initial and
+intermediate states. Take a finite graded invariant ground
+multiplet $\mathcal G\subset\ker K$ containing the even unit
+vector $\Omega$. The span of all charge words on $\Omega$
+works since the normalized charges satisfy Clifford relations.
+Use an orthonormal basis of $\mathcal G_+$ containing $\Omega$.
+Require the even preparations in this basis and the indicated
+shape directions to be physically accessible. No stability
+of the odd ground partners is needed. The norm of a column
+map out of this basis is Hilbert--Schmidt, with \emph{sum}
+over preparations, without dividing by their number.
+
+Write $P=\mathbf1_{(0,\infty)}(K)$, $\gamma_a=S_a(K+\delta)^{-1/2}$
+on $P\mathcal H$ and $\beta_a=S_a/\sqrt\delta$ on $\mathcal G$.
+On maps $X:\mathcal G\to P\mathcal H$ use the commuting
+self-adjoint involutions
+\[
+ T_a X=\gamma_a X\beta_a,\qquad
+ T=N^{-1}\sum_a T_a,\quad
+ P_{\rm ex}=\mathbf1_{\{1\}}(T^2),\quad c_N=4(N-1)/N^2 .
+\]
+Each $T_a$ interchanges the two input parities, extending maps
+by zero on the other parity. $T^2$ preserves them. All these
+maps commute with left spectral projections of $K$. Put
+$D_j=q_{j+1}-q_j$ and $X_{j,\pm}=P D_j|_{\mathcal G_\pm}$.
+Take common domains for the products on $\mathcal G$.
+For the anticommutator columns set
+$W_{aj}=P\{S_a,D_j\}|_{\mathcal G_+}$.
+
+\begin{theorem}[Static cost on the even multiplet]
+\label{evencost}
+The following estimate allows a zero lower spectral edge.
+\[
+ \frac1N\sum_{a,j}\|K^{-1/2}W_{aj}\|_{\rm HS}^2
+ \ \ge\ c_N\sum_j
+   \|(1+\delta/K)^{1/2}(1-P_{\rm ex})X_{j,+}\|_{\rm HS}^2 .
+\]
+Inverse powers are on the strictly positive spectrum, with
+infinite norms allowed. In particular suppose the Clifford
+volume elements
+$i^{N/2}\gamma_1\cdots\gamma_N$ and
+$i^{N/2}\beta_1\cdots\beta_N$ agree with physical parity
+up to the \emph{same} overall sign on the tested positive
+multiplets and on $\mathcal G$. Then $P_{\rm ex}X_{j,+}=0$.
+For the original preparation alone on the right put
+\[
+ L=\sum_j\|P D_j\Omega\|^2,\qquad
+ B=\sum_j\|K^{1/2}D_j\Omega\|^2.
+\]
+For $0<B<\infty$ the left side is then at least
+$c_N(L+\delta L^2/B)$.
+\end{theorem}
+\begin{proof}
+Two Clifford signs cancel on exchanging $T_a,T_b$.
+The eigenvalues of $T$ have the form $1-2k/N$ for
+$0\le k\le N$. Thus $1-T^2\ge c_N(1-P_{\rm ex})$.
+On a spectral fibre of energy $\omega>0$ put
+$r=\sqrt{\omega+\delta}$ and $s=\sqrt\delta$. Suppress $j$.
+Left multiplication by $\gamma_a$ sends $W_a$ to
+$r X_++s T_a X_-$. Consequently
+\[
+ \frac1N\sum_a\|W_a\|_{\rm HS}^2
+ =r^2\langle X_+,(1-T^2)X_+\rangle_{\rm HS}
+                 +\|s X_-+r T X_+\|_{\rm HS}^2 .
+\]
+Divide by $\omega$ and integrate, first on compact spectral
+intervals away from zero. The exceptional joint signs are all
+positive or all negative. On both, $\prod_a T_a=+1$ since $N$
+is even. This product acts by the two Clifford volume elements
+on the two sides. Under the stated parity hypothesis it is
+$-1$ on every odd map, proving the assertion. Retain only
+$\Omega$ in each squared norm on the right. Cauchy--Schwarz
+with weights $\omega$ and $1/\omega$ gives $L^2/B$.
+\end{proof}
+
+For clarity, the measured implication uses the second variation
+above for each prepared even basis vector $u$. In the column
+labelled $(a,j)$ write the projected physical mixed derivative
+as $Y_{aj}u=W_{aj}u+R_{aj}u$, and let $A^{(u)}_{aj,aj}$
+be its direct shape cost. Define
+\[
+ \mathcal A=N^{-1}\sum_{u,a,j}A^{(u)}_{aj,aj},\qquad
+ \mathcal R^2=N^{-1}\sum_{a,j}\|K^{-1/2}R_{aj}\|_{\rm HS}^2.
+\]
+The same truncated trials and triangle inequality now force
+\[
+     (\sqrt{\mathcal A}+\mathcal R)^2
+                  \ge c_N(L+\delta L^2/B).
+\]
+Only individual shape and state planes need be admissible.
+When the first moment measurement of Section~\ref{threeprofiles}
+is an upper bound, insert it in the denominator. No odd
+post-return energy estimate is required. If the odd kernel
+has real dimension at most $k$ on the accessible outputs and
+the one-sided $n$-cut hypothesis holds with $\eta<d$, one
+can use $L\ge(d-\eta)A_k(B_p)^2$.
+For $k=o(n)$, $d-\eta$ comparable to $d$, a bound $B\le C n^\alpha d$ with
+$\alpha<2$ and $\delta$ bounded below in the same energy units,
+this requires a budget at least of order $n^{4-\alpha}d$
+for large $n$. With fixed-family matching take the weak
+background limit first. The constants do not identify
+$\{S_a,D_j\}$ with available shape insertions. That is an
+independent Ward and domain test. If the parity comparison
+fails, retain the displayed exceptional projection. The
+unprojected $L$ need no longer give any lower bound.
+
+\paragraph{A lost sector with the exact time plateau.}
+Here is an obstruction to dropping the parity hypothesis,
+even if all the even partners are available and $B$ is
+arbitrarily small. Let $\mathcal G$ be a graded Clifford
+module of $N$ generators $\beta_a$ with volume element equal
+to parity. Take the positive space to be a copy with reversed
+grading tensored with mean-zero $L^2$ on a circle of length
+$2\pi$, with probability measure. On Fourier modes $k\ne0$
+put $K=v|k|$ for $v>0$. Take $S_a=\sqrt\delta\,\beta_a$
+on $\mathcal G$ and $S_a=\sqrt{K+\delta}\,\beta_a$ on the
+positive space. For smooth real unit-integral bumps $f_i$
+in separated arcs put $b_i=\sqrt d(f_i-1)$. Define $q_i$
+by a ground-to-positive block and its adjoint, with that block
+\[
+ u\longmapsto
+ \begin{cases}
+ u\otimes b_i & (u\in\mathcal G_+),\\
+ -u\otimes\sqrt{(K+\delta)/\delta}\,b_i
+                                & (u\in\mathcal G_-).
+ \end{cases}
+\]
+These bounded odd Hermitian operations satisfy
+$\{S_a,q_i\}u=0$ on every even ground vector. The two
+terms cancel with the displayed square root. Yet for any
+unit such vector the real product at relative time $t$ is
+$(b_i,\cos(tK)b_j)$. The cosine is the average of the two
+translations by $\pm vt$, so this is $-d$ for distinct arcs
+before their separation is crossed. The difference moment
+$B$ tends to zero with $v$ for every fixed family. There is
+no odd zero-mode output. The ordered operations $S_aq_i$
+still give Theorem~\ref{positivetime}. One can therefore
+lose the entire signal in replacing the ordered measurement
+by the anticommutator. The example imposes the supersymmetry
+algebra and the time plateau, without a point-local compact
+stress or a full gravitational gluing law.
+
+\subsection{Cancelling the odd partner using even preparations}
+\label{evenwalk}
+
+A shorter experiment uses only one even preparation for each
+pair of conserved charges, plus the last vector if it is new.
+Suppose $N=2m$, $K\ge0$, and the conserved self-adjoint odd
+operators on the tested spaces obey
+\[
+ \{S_a,S_b\}=2\delta_{ab}(K+\delta),\qquad \delta>0 .
+\]
+The common shift is needed on the initial and intermediate
+spaces. Let $P=\mathbf1_{(0,\infty)}(K)$, and write
+$\beta_a=S_a/\sqrt\delta$ on the ground states,
+$\gamma_a=S_a(K+\delta)^{-1/2}$ on the positive spectrum.
+These are two sets of Clifford generators. Form the sequence
+of even ground vectors
+\[
+ u_0=\Omega,\qquad
+ u_j=\beta_{2j}\beta_{2j-1}u_{j-1}\quad(1\le j\le m).
+\]
+Require physical access to these preparations. No odd
+ground preparation is requested. Take $D$ to be a Hermitian
+odd difference of cuts, with all the following products
+defined. Set $X u=P D u$, $W_a u=P\{S_a,D\}u$, and
+$U=\gamma_N\cdots\gamma_1$.
+
+\begin{theorem}[The cost of returning with the other sign]
+\label{walkcost}
+Inverse powers are on the positive spectrum, with infinite
+norms allowed. Then
+\[
+ \sum_{a=1}^N\|K^{-1/2}W_a u_{\lfloor a/2\rfloor}\|^2
+ \ge \frac1N
+ \|(1+\delta/K)^{1/2}(X u_m-U X\Omega)\|^2 .
+\]
+Suppose $i^m\beta_1\cdots\beta_N$ on $\Omega$ and
+$i^m\gamma_1\cdots\gamma_N$ on $X\Omega$ have opposite
+eigenvalues. This holds if both volume elements agree with
+physical parity up to the same sign there. Then $u_m$ is
+$\Omega$ up to phase, and the right side equals
+$4\|(1+\delta/K)^{1/2}X\Omega\|^2/N$.
+\end{theorem}
+\begin{proof}
+In each pair the unwanted input agrees exactly, since
+$\beta_{2j}u_j=\beta_{2j-1}u_{j-1}$. Thus
+\[
+ W_{2j}u_j-W_{2j-1}u_{j-1}
+ =\sqrt{K+\delta}\,\gamma_{2j}
+    (X u_j-\gamma_{2j}\gamma_{2j-1}X u_{j-1}).
+\]
+Apply $K^{-1/2}$ on a compact positive spectral interval.
+Multiply on the left by $\gamma_{2j}$ and then by all
+subsequent pairs in their sequence order. The right sides
+telescope. The squared norm of the sum of the $N$ left
+terms is bounded by $N$ times their sum of squared norms,
+since the Clifford factors are unitary. Exhaust the positive
+spectrum. Reversing the $N$ generators gives the same
+phase on both sides, so opposite volume signs give exactly
+the factor four.
+\end{proof}
+
+For a list $D_l=q_{l+1}-q_l$ with that sign comparison, put
+$L=\sum_l\|P D_l\Omega\|^2$ and
+$B=\sum_l\|K^{1/2}D_l\Omega\|^2$. For $0<B<\infty$ the
+sum of the right sides is at least
+\[
+                         \frac4N(L+\delta L^2/B)
+\]
+by Cauchy--Schwarz in the spectral measure summed over $l$.
+The upper bound on $B$ from Section~\ref{threeprofiles} now
+works in the direction needed for an instability test.
+For each $(a,l)$ at the indicated preparation, let
+$Y_{al}=W_{a,l}u_{\lfloor a/2\rfloor}+R_{al}$ be the
+positive-spectrum part of an actual even mixed shape
+variation. With the static normalization and admissible
+truncated trials above, let $\mathcal A$ be the sum of
+the direct diagonal costs of these shape directions and put
+$\mathcal R^2=\sum_{a,l}\|K^{-1/2}R_{al}\|^2$.
+Stability requires
+\[
+          (\sqrt{\mathcal A}+\mathcal R)^2
+                     \ge\frac4N(L+\delta L^2/B).
+\]
+No preparation of the odd partner, phase comparison between
+the different measured columns, or bound on the energy after
+the return enters this inequality. The charge rotations
+specifying the even inputs and the common physical mixed
+variation do matter. Small $B$ increases the required cost.
+
+At $N=16$ this uses eight even preparations for a fixed
+initial volume sign. If the odd kernel has real dimension
+at most $k$ on the accessible outputs, one can insert
+$L\ge(d-\eta)A_k(B_p)^2$ under the separated
+hypotheses of Section~\ref{onesided}. At $k=o(n)$, $d-\eta$ comparable to $d$,
+$B\le C n^\alpha d$ for $\alpha<2$ and $\delta$ bounded
+below in the same units, the required budget grows at
+least as $n^{4-\alpha}d$ for large $n$. With fixed-family
+matching take the weak background limit first. Equal signs
+instead leave an escape, as the reversed-grading example
+shows.
+
+\subsection{One preparation or two}\label{pairreturns}
+
+For some preparations even the sequence of rotations can be
+dispensed with. In the equal-shift setting, suppose $\Omega$
+is a simultaneous eigenvector of the commuting involutions
+$i\beta_{2j-1}\beta_{2j}$, with signs $\sigma_j$. This is a
+choice of a fermionic occupation basis for the conserved
+charges. Put $C_j=i\gamma_{2j-1}\gamma_{2j}$. Then
+\begin{equation}\label{purecost}
+ \sum_a\|K^{-1/2}W_a\Omega\|^2
+ \ \ge\ 2\sum_j\|(1+\delta/K)^{1/2}
+        \mathbf1_{\{C_j=-\sigma_j\}}X\Omega\|^2 .
+\end{equation}
+Indeed $(\beta_{2j}+i\sigma_j\beta_{2j-1})\Omega=0$.
+Combine the corresponding two columns with these coefficients.
+The odd input disappears and the squared Clifford multiplier
+on the output is $2(1-\sigma_j C_j)$. The squared norm of
+the combination costs at most twice the two squared norms.
+Opposite volume signs force at least one sign mismatch on
+each simultaneous eigenspace of the output. Thus one even
+preparation gives the lower bound $2(L+\delta L^2/B)$ on
+summing over differences under that sign hypothesis. This
+requires control of the initial occupation signs, stronger
+than knowing their product.
+
+A different test works even when the volume signs allow the
+escape. Choose two conserved odd real combinations $A,B_0$
+whose squares on the ground multiplet are one and which
+anticommute there. On a reducing positive spectral channel let
+\[
+ A^2=a,\qquad B_0^2=b,\qquad \{A,B_0\}=2c ,
+\]
+with $a,b,c$ real scalar functions of the energy and any
+resolved central labels. Use $P$ for the projection to this
+channel and $W_F=P\{F,D\}$, $X=PD$ on the ground multiplet.
+Prepare $\Omega$ and $u=B_0 A\Omega$. Then
+\begin{equation}\label{centralmismatch}
+ \sum_{F=A,B_0}\left(
+      \|K^{-1/2}W_F\Omega\|^2+\|K^{-1/2}W_F u\|^2\right)
+ \ \ge\ \int_{\omega>0}
+  \frac{(a-b)^2+4c^2}{2\omega(a+b)}
+                 \,d\nu_{X\Omega} ,
+\end{equation}
+where $\nu$ denotes the joint spectral measure and the
+integrand is zero at $a+b=0$.
+On a spectral fibre write $x=X\Omega$, $y=Xu$. The two
+differences $W_{B_0}u-W_A\Omega$, $-W_{B_0}\Omega-W_Au$
+are $B_0 y-Ax$ and $-B_0 x-Ay$, respectively. Their summed
+squared norm is
+\[
+ (a+b)(\|x\|^2+\|y\|^2)
+       +2\operatorname{Re}\langle y,[A,B_0]x\rangle .
+\]
+The squared commutator norm on $x$ is
+$4(ab-c^2)\|x\|^2$. Minimize the display over $y$ and bound
+each difference square above by twice the two squares.
+Dividing by energy proves \eqref{centralmismatch}.
+
+Thus a nonzero splitting of the two squared charges relative
+to their ground normalization can detect the hidden channel.
+If the numerator divided by $2(a+b)$ stays above $g>0$ down
+to energy zero, the lower bound summed over differences in
+that band is at least $gL^2/B$ using the band values. For
+a band $(0,\Lambda]$ the full positive norm sum loses at
+most $B/\Lambda$ on restriction. However if the same two
+central shifts $\delta_1,\delta_2>0$ hold on input and output
+in a diagonal basis, then $a=1+\omega/\delta_1$,
+$b=1+\omega/\delta_2$, $c=0$. The integrand is only
+$O(\omega)$ at low energy. Simply choosing unequal shifts
+in one sector does not furnish the inverse-energy bound.
+
+\section{A sharp energy threshold for positive position measurements}
+\label{positionbudget}
+
+Here we can exclude a whole class of spatial insertions without
+a spectral gap, volume-sign measurement or upper bound on the
+energy of an excited core. The class has an operational definition.
+The location of the conserved charge is read by one positive
+measurement, with the same bins on both sides of the charge.
+The measurement may be unsharp and the effects need not commute.
+We will also test precisely which conclusion requires positivity
+of that measurement.
+
+Take a stationary even unit vector $\Omega$, $K=H-E_0\ge0$,
+and an odd self-adjoint $S$ with $S^2=K$. Thus $S\Omega=0$.
+Use $n\ge3$ ordered cuts and $y_j=v_{j+1}-v_j$ cyclically.
+The first $n-1$ bins measure the successive annuli. Bin $n$
+is all that remains. Suppose even effects $F_j\ge0$ satisfy
+$\sum_j F_j=I$. For a real nonzero conversion $\alpha$ put
+\begin{equation}\label{positionlaw}
+ y_j=T F_j\Omega,\qquad
+ T=\tfrac{\alpha}{2}S\,\phi(K).
+\end{equation}
+Use $\phi=1$ for instantaneous insertion. For a real smooth
+compactly supported time profile $f$ of integral one use
+$\phi(\omega)=\widehat f(\tau\omega)$ with
+$\widehat f(s)=\int e^{ist}f(t)\,dt$ and $\tau>0$.
+This is the action of the time average of
+$\alpha\{S,F_j\}/2$ on the prepared vector. Equivalently
+average the bounded effect first. The time evolution of the
+effect includes its reference. The last equality in
+\eqref{positionlaw} follows from the others since $T\Omega=0$.
+An arbitrary vector common to all $v_i$ has canceled.
+
+\begin{theorem}[Testing the existence of the bins]\label{bintest}
+For given odd outputs $y_j$ summing to zero, \eqref{positionlaw}
+is realizable on this graded Hilbert space precisely as follows.
+Each $y_j$ must have an even preimage under $T$. Write $z_j$
+for its minimum-norm preimage and $Z$ for the matrix of these
+columns. For some probability vector $p$ one must have
+\begin{equation}\label{bincov}
+                 Z^*Z\le\operatorname{diag}p-pp^* .
+\end{equation}
+This is a complex Gram test, with no trace or choice of a
+classical probability space in the input.
+\end{theorem}
+\begin{proof}
+The minimum-norm preimages belong to $(\ker T)^\perp$,
+are orthogonal to $\Omega$ and sum to zero. If the bins
+exist, put $p_j=\langle\Omega,F_j\Omega\rangle$.
+The map $u\mapsto(F_j^{1/2}u)_j$ is an isometry. Compressing
+a diagonal scalar multiplier with entries $a_j$ shows that
+$\|\sum a_j F_j\Omega\|^2\le\sum p_j|a_j|^2$.
+Remove its $\Omega$ component and project onto $(\ker T)^\perp$
+to get \eqref{bincov}.
+
+Conversely zero weights force $z_j=0$ there. At every positive
+weight put $u_j=p_j\Omega+z_j$ and take the rank-one effect
+$|u_j\rangle\langle u_j|/p_j$. These map $\Omega$ to $u_j$.
+Their sum is
+$|\Omega\rangle\langle\Omega|+\sum_{p_j>0}|z_j\rangle
+\langle z_j|/p_j\le I$, by conjugating \eqref{bincov} on
+positive weights with $\operatorname{diag}(p_j^{-1/2})$.
+Add the unused positive operator to any one bin. It annihilates
+$\Omega$ and preserves grading. This constructs the required
+effects, including the domain condition on their vacuum columns.
+\end{proof}
+
+
+\begin{theorem}[The first moment and the time scale]\label{positionthreshold}
+Assume \eqref{positionlaw} and \eqref{negupper}. For
+$|\phi|\le1$ the cyclic first moment satisfies
+\begin{equation}\label{quarticener}
+             \mathcal E_c=\sum_j\|K^{1/2}y_j\|^2
+                   \ \ge\ 24 n^4 \xi^2/\alpha^2 .
+\end{equation}
+For time averaging as above put $M_f=\max_{s\ge0}s|\widehat f(s)|^2$
+and $\ell_n=4\sin^2(\pi\lfloor n/2\rfloor/n)$. Then
+\begin{equation}\label{timecut}
+                   \xi\ \le\
+         \frac{\alpha^2 M_f}{4\tau n^2\ell_n} .
+\end{equation}
+The first bound is sharp for instantaneous measurements, the
+second for the indicated time average. Sharpness concerns the
+algebra and the measurement of the differences, with a common
+interior free.
+\end{theorem}
+\begin{proof}
+Write $B=B_c$, $Y=VB$ and $G_c=\operatorname{Re}Y^*Y$.
+Average $G_c$ over cyclic simultaneous shifts of both indices
+to obtain $\bar G_c$. By \eqref{simplexmin} and
+$\sum_i1/p_i\ge n^2$ for any positive probability vector,
+\begin{equation}\label{circlow}
+                 \bar G_c\ge n\xi B^tB .
+\end{equation}
+Here the probability in \eqref{simplexmin} may differ from
+the bin weights $p_j=\langle\Omega,F_j\Omega\rangle$.
+
+For the moment estimate assume it is finite. The columns
+$F_j\Omega/\sqrt{p_j}$ at positive weights define a contraction
+from the coefficient space by the compression calculation above.
+Zero weights give zero columns. For each $y_l$ apply the
+adjoint contraction to $T^*y_l$, and sum over $l$. It follows that
+\[
+ \frac{\alpha^2}{4}\mathcal E_c\ge
+ \sum_{j,l}\frac{|(G_c)_{jl}|^2}{p_j}
+       \ge \left(\sum_j\|(G_c)_{j,\cdot}\|_2\right)^2
+       \ge n\|\bar G_c\|_{\rm HS}^2 .
+\]
+A zero row over zero contributes zero. The last inequality
+uses convexity and equality of row norms after averaging.
+Since the square trace increases in positive order and
+$\operatorname{tr}((B^t B)^2)=6n$, \eqref{quarticener} follows.
+
+For a time average $\|T\|^2\le\alpha^2 M_f/(4\tau)$.
+By Theorem~\ref{bintest},
+$G_c\le\|T\|^2(\operatorname{diag}p-pp^t)$. Cyclic averaging
+bounds the right side by $\|T\|^2/n$ times the projection off
+constants, since the average outer product dominates the outer
+product of the average. Compare \eqref{circlow} at the top
+Fourier mode of $B^tB$, of eigenvalue $\ell_n$.
+
+For sharpness of the moment bound take even and odd copies of
+$\mathbb C^n$. Let $\Omega=\mathbf1/\sqrt n$ in the even copy,
+take coordinate bins there, and set the even-to-odd block of
+$S$ to $2n\sqrt\xi\,B/\alpha$, with its adjoint in the other
+block. Use $K=S^2$. This gives
+$y_j=\sqrt{n\xi}(e_{j+1}-e_j)$ with the cyclic convention,
+so use $v_i=\sqrt{n\xi}(e_i-\mathbf1/n)$ in the odd copy.
+All off-diagonal entries are $-\xi$, and direct substitution
+gives equality. For the time bound use the same target vectors
+at equality in \eqref{timecut}, and pair their odd span with
+an orthogonal even copy perpendicular to $\Omega$. Take $S$
+to interchange the copies times $\sqrt{s_*/\tau}$, where
+$s_*>0$ maximizes the expression for $M_f$, and set $S\Omega=0$.
+The minimum preimage Gram is then
+$n\xi B^tB/(\alpha^2 M_f/(4\tau))$. It obeys \eqref{bincov}
+for uniform bin probabilities, so the effects exist. In either
+construction add one common odd operator to place $v_1$,
+and form the remaining charges by adding the successive
+anticommutators. A Hermitian odd operator with any specified
+odd vacuum column $v$ is
+$|v\rangle\langle\Omega|+|\Omega\rangle\langle v|$.
+For the time experiment the multiplier is nonzero on the
+chosen output band, so the common column can also be prepared
+before averaging.
+\end{proof}
+
+
+\subsection{One signed insertion is enough}\label{signbin}
+
+There is a robust version requiring no positive bins. In the
+stationary representation let $S$ be conserved with
+$S^2=K+\delta$ on the relevant intermediate states and
+$\|S\Omega\|=\sqrt\delta$ for $\delta\ge0$. Let $F_j$,
+$1\le j<n$, be bounded even operations giving the consecutive
+differences by the time average of $\alpha\{S,F_j\}/2$
+on $\Omega$, followed by a common contraction, up to output
+errors $e_j$. A common additive interior again drops out.
+For a real nonnegative smooth probability profile put
+\[
+ F=\sum_{j=1}^{n-1}(-1)^j F_j,\qquad
+ C_\Omega=\|F\Omega\|,\qquad C_S=\|F S\Omega\| .
+\]
+On a stationary vector the action of the time average on
+any such column is multiplication by $\widehat f(\tau K)$.
+Then \eqref{negupper} gives
+\begin{equation}\label{onealternate}
+ 2(n-1)\sqrt\xi
+ \le \frac{|\alpha|}2
+       \left(C_\Omega\sqrt{\delta+M_f/\tau}+C_S\right)
+      +\left\|\sum_{j<n}(-1)^j e_j\right\| .
+\end{equation}
+Indeed the coefficients on the cut labels of the alternating
+path sum have zero total and absolute sum $2(n-1)$. Apply
+\eqref{simplexmin} and weighted Cauchy--Schwarz. On the
+representation side commute the conserved $S$ through the
+time filter. Use $|\widehat f|\le1$ for the term acting on
+the odd input, and $(\omega+\delta)|\widehat f(\tau\omega)|^2
+\le\delta+M_f/\tau$ for the other. This proof only needs
+the two indicated column norms and the signed calibration.
+In particular for effects summing to at most one,
+$-I\le F\le I$ and $C_\Omega\le1$, $C_S\le\sqrt\delta$.
+
+
+For the reference array of Theorem~\ref{logE} set
+$\alpha^2=c_i\epsilon/V_5$, with $c_i$ bounded above, and
+use $\tau=c r/n$ in physical time, for fixed $c>0$ small
+enough for the time windows. Assume
+\[
+           r V_5/\log(2+m)\longrightarrow\infty .
+\]
+On a compulsory deficit link $d\gtrsim\epsilon/\log(2+m)$,
+so $\alpha^2/(\tau d)\to0$ at each fixed $n$. With $\delta=0$
+and $C_\Omega$ bounded for this one fixed family, the
+one-sided law with $\xi$ comparable to $d$ is impossible
+already for one pair if the signed error is $o(\sqrt d)$.
+For a sequence with $\delta>0$, bounded
+$\alpha^2\delta/d$, and effects summing to at most one, it
+is impossible for every fixed family. First fix $n$, divide
+\eqref{onealternate} by $\sqrt d$ and take the weak limit,
+then take $n$ large. There is no interchange with a sequence
+of narrowing transitions.
+
+In particular the positive location hypothesis is dispensable
+for the unbroken conclusion on fixed profiles. The symmetrized
+position trace in I.129 is not positive in general. For three
+equal nonzero singular values in the argument of its spherical
+average a radial test is read as $h(t)+t h'(t)$, negative
+on part of a steep positive cutoff. But for a fixed smooth
+rescaled profile the absolute value is bounded by
+$\sup_t|h(t)+t h'(t)|$, even for arbitrarily large position coordinates in that one-image problem. Thus the ordering
+of Section~\ref{microII} has the required column bound on
+each fixed profile. Neither the distinct ordering of
+Section~\ref{orderingII} nor a general dressed gravitational
+insertion is identified with it. In particular one needs
+a stationary unbroken state or control of the broken input,
+the physical clock conversion and a fit of the measured
+\emph{differences} to the anticommutator. The local Ward
+flux alone supplies none of the three.
+
+\section{The three-form alone determines the inverse odd pairing}
+\label{formonly}
+
+One might try to fix the missing contact by assuming the
+gravitino variation also holds to first order in every
+off-shell velocity. There is a shorter list of tests. Use
+the first variation of the \emph{spatial three-form}, commute
+two bosonic coordinate operations, and ask only which spinor
+components of the even algebra can have a second response.
+The argument even allows smearing just the spatial four-form.
+It gives different conclusions before and after a positive
+physical reduction.
+
+\subsection{What is required of the operations}
+
+Work on a free chart of a ten-dimensional slice, with the
+spinor conventions of Section~\ref{stressward}. Use arbitrary
+compactly supported real spinor labels $\eta,\theta$ with
+commuting components. For $i=1,\ldots,10$ put $D_i=\Gamma_0\gamma_i$
+and $w_i=D_i\psi_i$ without summation. For a three-element
+subset $I$ write $\gamma_I$ in increasing order, and let
+$s_I$ be its incidence column in $\mathbb R^{10}$. Set
+\begin{equation}\label{tripleentry}
+ A_I w=\gamma_I\sum_{i\in I} w_i,\qquad
+ A_v=\sum_I v^I A_I .
+\end{equation}
+In fact for $I=\{i,j,k\}$ in order the expression is
+$-\Gamma_0(\gamma_{ij}\psi_k+\gamma_{jk}\psi_i+
+\gamma_{ki}\psi_j)$. This is exactly the linear coefficient
+for the three-form in Section~\ref{stressward}, with the
+factorial in its form pairing.
+
+Take 120 even coordinate smears $Q_a$ of the potential, with
+frozen densities. Write $A_a=A_{v_a(x)}$ using orthonormal
+components in a common slice measure. Require $v_a(x)$ to
+form a smooth basis throughout the chart. The tests can be
+made invariant under $C\mapsto C+d\Lambda$. Indeed a constant
+coordinate three-vector density is a divergence of a linear
+antisymmetric four-vector density. On a smaller chart one
+may take the latter to be $x\wedge v/7$, since the divergence
+of $x\wedge v$ in ten dimensions is $7v$. Cut off before
+taking the divergence. Then $Q_a$ pairs with the spatial
+field strength after one integration by parts. All spinor
+tests will live strictly in the smaller chart. This argument
+removes a form gauge choice. Diffeomorphism invariance of
+a physical location is an additional question.
+
+Here are two settings for the calculation. We identify the
+minimal algebra used in each.
+
+\paragraph{Hamiltonian fields.}
+Use an even graded Poisson bracket, complexified, at a bosonic
+point before first-class reduction. Write $O_j$ for terms
+of degree at least $j$ in odd variables. With
+$X_a=\{Q_a,\cdot\}$ and odd generators $S_\eta$, require
+\begin{equation}\label{formfirst}
+ \{Q_a,Q_b\}=O_4,\qquad
+ X_a S_\eta=-i\int\eta^t A_a w+O_3 .
+\end{equation}
+The second relation must hold through one $X_b$ derivative
+at linear odd order, with the coefficients fixed at body
+order under $X_b$. This holds for the displayed leading
+transformation as a law in a neighborhood with commuting
+configuration coordinates and frame determined by the metric.
+Extra odd variables and their mixed brackets are allowed.
+Write
+\[
+ M=i\{w,w^t\}_{\rm body},\qquad
+ \mathcal H_{\eta\theta}=\{S_\eta,S_\theta\}/(2i).
+\]
+We spell out the phase convention. In I.79 the physical
+Dirac bracket in canonical field units is
+$-i\mathsf H^{-1}$, and its quantized anticommutator is
+$\mathsf H^{-1}$. Passing from physical odd fields and
+parameters to the formal transformation in
+Section~\ref{stressward} multiplies both by $e^{-i\pi/4}$,
+with the Majorana transpose bilinear. Thus a bosonic
+variation in physical variables carries $-i$, whereas the
+linear parameter shift of the odd field is unchanged.
+For an odd constant $\epsilon$, the action
+$\{\,\cdot\,,\epsilon S_\eta\}$ gives
+$\epsilon X_a S_\eta$ on $Q_a$ and
+$-\epsilon\{\psi,S_\eta\}$ on $\psi$. These conventions
+keep the factor $i$ converting the inverse to field units
+explicit.
+
+\paragraph{Operations on a positive space.}
+Alternatively take commuting Hermitian $Q_a$, Hermitian
+odd $\mathcal S_\eta$, and $X_a=-i[Q_a,\cdot]$ on a common
+invariant word domain containing the prepared unit vector.
+Require $X_a\mathcal S_\eta=\int\eta^t A_a w$ exactly there
+with Hermitian odd entries $w_i$, and fixed numerical
+coefficients. It suffices to have these identities through
+one further coordinate operation. The $w_i$ can themselves
+be defined from the responses since the triples span the
+slot space and $\gamma_I$ is invertible. Set
+\[
+ M=\langle\{w,w^t\}_+\rangle,\qquad
+ \mathcal H_{\eta\theta}=
+                 \{\mathcal S_\eta,\mathcal S_\theta\}_+/2 .
+\]
+Take expectations after differentiation. In both settings
+assume distributional kernels for the pairings.
+
+\paragraph{The only second-response hypothesis.}
+In the respective body or expectation require
+\begin{equation}\label{spinlapse}
+              X_a X_b\mathcal H_{\eta\theta}
+                        =h_{ab}(\eta^t\theta)
+\end{equation}
+for scalar distributions $h_{ab}$. They can be unknown.
+For example this follows when the even algebra is lapse
+times an arbitrary Hamiltonian, with lapse proportional
+to $\eta^t\theta$, plus terms with vanishing double coordinate
+response. A spatial diffeomorphism or form gauge generator
+has the latter property if its action on each $Q_a$ is
+a function of configuration alone through one coordinate
+derivative. The same applies to terms affine in the conjugate
+momenta with configuration coefficients in canonical variables.
+Derivative-of-parameter and other terms must be checked
+in this test. A commutator known only on one classical
+solution does not determine its derivative.
+
+
+\begin{theorem}[The inverse from form smears]\label{inversebyform}
+In either setting the first hypotheses alone force
+$X_a X_b S_\eta=O_3$ in the Hamiltonian calculation and
+$X_a X_b\mathcal S_\eta=0$ in the operator calculation.
+With \eqref{spinlapse}, even for an initially nonlocal kernel,
+one scalar distribution $c$ locally on the chart gives
+\begin{align}
+ M_{ij}&=c\,(\delta_{ij}-1/9)I_{32},&
+ B_{ij}&=c\,(\delta_{ij}I_{32}-\gamma_i\gamma_j/9),
+                                                    \label{forminverse}\\
+ h_{ab}&=2c\,\langle v_a,v_b\rangle .                 \label{formnorm}
+\end{align}
+Here the kernels act by multiplication, $B$ uses the original
+$\psi$ slots, and $1/9$ in $M$ occurs in \emph{every} entry.
+Thus on a positive space $c=0$ and all the first response
+columns annihilate the preparation. Before reduction a
+single absolute electric kinetic normalization determines $c$.
+\end{theorem}
+\begin{proof}
+We give the finite linear algebra explicitly. The accompanying
+\texttt{check\_three\_form.py} uses integer entries and row
+reduction in two small prime fields.
+
+\paragraph{Eliminating the mixed action.}
+Let $P_b$ be $X_b w$, taking its linear part in the first
+setting. By Jacobi,
+\[
+                       A_a P_b=A_b P_a .
+\]
+In the first setting the possible fourth-order term contributes
+at earliest in degree three. This calculation uses only
+\eqref{formfirst}, including the one derivative specified
+there. The coefficients in the equation for $P_b$ are
+multipliers. Change basis in \emph{both} labels pointwise to
+the triples. For the resulting slots write
+$P_{i,J}=\gamma_J U_{i,J}$. The equations reduce to
+\begin{equation}\label{triplejacobi}
+ \sum_{i\in I}U_{i,J}
+      -(-1)^{9-|I\cap J|}\sum_{j\in J}U_{j,I}=0 .
+\end{equation}
+Indeed this is the exchange sign for $\gamma_I,\gamma_J$.
+On seven indices the 595 rows for unordered pairs of distinct
+triples have rank 245 modulo 5, the number of columns. A
+reproducible elimination is given below. Thus every column
+vanishes in characteristic zero. Any slot and any triple
+lie together in seven indices. This proves the first assertion,
+including for distributional $P_b$.
+
+\paragraph{The observed linear map.}
+By the product rule the second response now has kernel
+\begin{equation}\label{threeobserve}
+ \mathcal L_{ab}(M)(x,y)
+  =\tfrac12\big(A_a(x)M(x,y)A_b(y)^t
+                  +A_b(x)M(x,y)A_a(y)^t\big).
+\end{equation}
+In the classical convention the two first variations contribute
+$(-i)^2$ and $\{w,w^t\}_{\rm body}=-iM$. The other two
+terms vanish on the body. In the operator convention this is
+the anticommutator product rule. We show first that at $x=y$
+the numerical linear map is injective on \emph{all} matrices,
+and the inverse image of scalar spinor matrices is the line
+in \eqref{forminverse}.
+
+Change to triple labels at this point. Split any matrix in
+the ten slots times the spin space into pieces of full transpose
+sign $\sigma=\pm1$. The map respects this split. A basis of
+the spin matrices is given by the 1024 spatial Clifford
+monomials $\gamma_T$, since the trace pairing separates them.
+Write a piece as $\sum_T R_T\otimes\gamma_T$ in slot-first
+order. With $\epsilon_j=(-1)^{j(j-1)/2}$ we have
+$R_T^t=\sigma\epsilon_{|T|}R_T$. For fixed $I,J$ the first
+term of \eqref{threeobserve} for this monomial is
+\[
+          (s_I^t R_T s_J)\,\gamma_I\gamma_T\gamma_J^t .
+\]
+The other term is $\sigma$ times its transpose. Distinct $T$
+give distinct monomials up to sign. Therefore the requirement
+that the results be scalar imposes exactly the rows
+\begin{equation}\label{triplerows}
+    s_I^t R_T s_J=0
+    \quad\text{if }l=|I\mathbin{\triangle}J\mathbin{\triangle}T|>0,
+                      \quad \epsilon_l=\sigma ,
+\end{equation}
+with both conditions required. The ranks depend only on
+$|T|$. Here are lower bounds by reduction modulo 17.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ |T|&0&1&2&3&4&5&6&7&8&9&10\\ \hline
+ \sigma=+1&54&55&45&45&55&55&45&45&55&55&45\\
+ \sigma=-1&45&45&55&55&45&45&55&55&45&45&55
+\end{array}
+\]
+For clarity, the following algorithm specifies both finite
+rank calculations. In \eqref{triplejacobi} use columns $(i,J)$.
+In \eqref{triplerows} take the first $|T|$ indices for $T$ and
+enumerate all $I\le J$ including equality. Start each row
+at zero. For each $i\in I,j\in J$ add one in column $(i,j)$
+if $i<j$, and add $\sigma\epsilon_{|T|}$ in column $(j,i)$
+if $i>j$. For $i=j$ add one in column $(i,i)$ only in
+the symmetric slot case. For either calculation use
+\begin{verbatim}
+pivots = empty dictionary
+for row in rows:
+    while row has a nonzero entry modulo the prime:
+        k = first nonzero column in lexicographic order
+        if k is absent from pivots:
+            pivots[k] = row / row[k] modulo the prime
+            break
+        row = row - row[k] * pivots[k] modulo the prime
+return number of pivots
+\end{verbatim}
+Each pivot count witnesses a minor nonzero over the integers.
+The column counts are 55 or 45. Only the symmetric scalar
+piece can remain. There $R_\varnothing=I-\mathbf1\mathbf1^t/9$
+solves the rows, since the nontrivial condition occurs for
+$|I\cap J|=1$. Its image on equal triples is twice the spinor
+identity and on distinct triples is zero. This proves both
+claims, including injectivity before the scalar projection.
+
+\paragraph{The distributional conclusion.}
+For any fixed point the full-rank minor stays invertible
+on a small product neighborhood of the point with itself.
+Thus the full map has a smooth left inverse there. Apply it to
+\eqref{spinlapse}, whose kernel is the pushforward of $h_{ab}$
+along the diagonal, with no normal derivative. The product
+with the left inverse uses just its restriction to the
+diagonal, even when $h_{ab}$ is a distribution. This shows
+that $M$ is multiplication there. The scalar classification,
+now in the common pointwise frame, gives \eqref{forminverse}
+and \eqref{formnorm}. For pairs of more distant points
+one can either require the same tests on disjoint patches
+with independent smears, or work entirely on a single
+sufficiently small chart. In the former case take separate
+sets of 120 smears supported near the two points. In
+\eqref{threeobserve} just the first term remains there,
+and the stacked $A_a$ have full column rank, giving zero
+kernel between the patches.
+
+Finally $D_i^t=D_i$, $D_iD_j=\gamma_i\gamma_j$ convert
+the $w$ slots back to $B$. The slot matrix in $M$ has
+eigenvalues $1$ and $-1/9$. Positivity in both eigenspaces
+forces $c$ to vanish on all squares and hence identically
+by polarization. Vanishing of the resulting squares on the
+prepared vector gives the operator conclusion.
+\end{proof}
+
+
+In particular the local assertion of the theorem needs only
+one basis on a sufficiently small chart. To conclude global
+absence of a kernel between separated free charts one needs
+the disjoint-patch tests in the proof. At transmitting seams a
+bounded extension on bulk $L^2$ is fixed by density when all
+free pairs are covered. A separate space of sheet variables
+requires its own tests.
+
+For the absolute normalization, in the conventions of
+Section~\ref{stressward} the lapse in $\mathcal H$ is
+$\eta^t\theta/2$. For example the metric variation
+$2u_{ij}D_j\psi_i$ paired with the shift
+$\mathcal K_{il}D_l\theta/2$ gives
+$(u,\mathcal K)\eta^t\theta$ after symmetrizing spinors.
+Unit proper lapse gives $2(u,\mathcal K)$. With
+$E=\iota_n G$ the electric three-form, the proper-time
+kinetic density $|E|^2/(4\kappa_{11}^2)$ gives momentum
+$E/(2\kappa_{11}^2)$ per volume, up to a configuration
+shift. Thus the quadratic Hamiltonian in this momentum
+has Hessian $2\kappa_{11}^2$ in the form norm. Comparing
+with \eqref{formnorm} sets $c=\kappa_{11}^2/2$.
+The canonical rescaling of I.79 multiplies the odd pairing
+by $2/\kappa_{11}^2$, giving exactly $\mathsf H^{-1}$.
+This calibration uses the ordinary lapse and kinetic
+hypotheses only for the absolute factor.
+
+\subsection{A finite sign test without the rank calculations}
+\label{finitesignform}
+
+The failure on a positive space is visible in one table.
+Take constant triple coefficients as in \eqref{tripleentry},
+and the same spatial test in each of the 32 spin directions.
+Let $M$ be the positive real Gram of the $w$ columns with
+the anticommutator normalization. Put
+$H_{ij}=\operatorname{tr}(M_{ij})/32$. For two triples
+meeting in exactly one index write $J_{IJ}=\gamma_I\gamma_J^t$.
+This is a symmetric traceless orthogonal matrix of grade four.
+Use the real measured spinor matrix $R_{IJ}$ of the second
+response in the two form directions. Allow
+$R_{IJ}=\mathcal L_{IJ}(M)+E_{IJ}$, so the error includes any
+second action on the odd generator and any lost intermediate
+states. Then, averaging uniformly over ordered pairs with
+$|I\cap J|=1$,
+\begin{equation}\label{signav}
+ \frac{\operatorname{tr}H+8\mathbf1^t H\mathbf1}{90}
+     =\mathbb E_{I,J}\frac1{32}
+           \operatorname{tr}\big(J_{IJ}^t(R_{IJ}-E_{IJ})\big).
+\end{equation}
+Indeed orthogonality cancels the two Clifford factors in
+the trace of the first term of \eqref{threeobserve}. Symmetry
+of $J_{IJ}$ treats the other term identically. This leaves
+$s_I^t Hs_J$. Of its nine entries one is diagonal, uniform
+over ten slots, and eight are uniformly distributed over
+the 90 ordered off-diagonal slots. This proves the identity.
+
+In particular if $R_{IJ}$ is scalar to operator norm error
+$\rho$ and $\|E_{IJ}\|\le e$, one has
+$\operatorname{tr}H\le90(\rho+e)$. At zero error this
+already kills the responses for this table. The coefficient
+of $\operatorname{tr}H$ in the average is sharp, since the
+positive matrix $H$ can annihilate $\mathbf1$. This is a
+test of the specified finite readings even when one has
+no right to take localized high-frequency limits.
+
+There is a dimensional reason this works. In $D\ge5$ spatial
+slots the same count gives
+\[
+ \frac{(D-9)\operatorname{tr}H+8\mathbf1^t H\mathbf1}{D(D-1)} .
+\]
+In just nine slots the trace term is lost. Indeed
+$(I-\mathbf1\mathbf1^t/9)\otimes I_{32}$ on those slots
+is positive and gives scalar responses in all triple pairs.
+Thus dropping a direction in a boundary experiment can
+change the conclusion even before projecting spinors.
+
+This argument addresses a possible reconstruction of the
+physical algebra. If the unprojected transformation rule
+and a commuting family of physical form smears were available
+with the indicated domains, the scalar second-response law
+would force triviality there. Nontriviality must show up in a
+failed equality or domain in that experiment. Before positive
+reduction the same calculation instead determines the signed
+pairing to be reduced. A local gauge transformation need not
+itself be a Hermitian operation on the constrained space.
 \end{document}
