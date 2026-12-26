@@ -90,3 +90,13 @@ Source snapshot	Source path	Public relative path	Git blob SHA
 18732d6e387aba63164cdbca12144ac2569bd4f2	research/arithmetic-to-physics/gate-next/relative-powers.md	gate-next/relative-powers.md	9e417ccb3c57797f947320d97592750c5927d236
 18732d6e387aba63164cdbca12144ac2569bd4f2	research/arithmetic-to-physics/gate-next/separate-images.md	gate-next/separate-images.md	abfe26e98cee0b1c0fc71686823657ead71314d1
 18732d6e387aba63164cdbca12144ac2569bd4f2	research/arithmetic-to-physics/gate-next/shared-kernel.md	gate-next/shared-kernel.md	f9867dc18d774a299f7c2d705a9e201a6c189312
+fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/check_five_or_six.py	gate-next/check_five_or_six.py	1011c15082bfd0d38da4a037332e9d12d3185256
+fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/check_four_at_two.py	gate-next/check_four_at_two.py	5fe3c5b459567caa902076601e7f95aff7918953
+fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/check_four_or_six.py	gate-next/check_four_or_six.py	a5c862346af821220c9789e337de469e4c00dbab
+fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/check_odd_relations.py	gate-next/check_odd_relations.py	cfe9448e6775714ef352fa81613fb046e4b889b2
+fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/check_one_image_undecidable.py	gate-next/check_one_image_undecidable.py	1679deb26358782fef8ec51bfe1c7ad268fbd436
+fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/five-or-six.md	gate-next/five-or-six.md	dc897526ca1aefcc4ac422eaae899c2c33da53ee
+fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/four-at-two.md	gate-next/four-at-two.md	cb4928476ce9fbce8d41a980d346e87ca4bceeb7
+fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/four-or-six.md	gate-next/four-or-six.md	91cb3340c68515cbd6b811bd4abef00ead37796d
+fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/odd-relations.md	gate-next/odd-relations.md	d6c1976851d188daef56817c3b855b36270697f3
+fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-next/one-image-undecidable.md	gate-next/one-image-undecidable.md	913ce81dcf5558da57b95f243ee67e5212646ef2
