@@ -1,4 +1,4 @@
-"""The homogeneous stretch and its local variation in II §§183–201."""
+"""The homogeneous stretch and its local variation in II §§183–220."""
 
 from fractions import Fraction as Q
 from math import ceil, isqrt, prod
@@ -189,7 +189,7 @@ def horizontal():
     j, dj = intervals[0], linear(intervals, [-2, Q(13, 2)])
     show("horizontal J_v", j)
     show("horizontal derivative", dj)
-    assert j[1] < 15501 and dj[1] < 3673
+    assert Q("15500.01") < j[0] < j[1] < 15501 and 3600 < dj[0] < dj[1] < 3673
     assert Q("1.005")**9*15501**2 < 16000**2
     for pi in (PI, PI+Q("1e-29")):
         q = (2*pi)**3
@@ -201,7 +201,7 @@ def horizontal():
         assert base > Q("15478.28")
         assert VOLUME*ell**2/2 < 28775000
         assert VOLUME*(ell*SHEAR)**2/2 < 11
-        assert base+VOLUME*(ell*SHEAR)**2/2 > Q("15488.77")
+        assert Q("15488.77") < base+VOLUME*(ell*SHEAR)**2/2 < Q("15488.781")
         assert 23290 < base+VOLUME*(ell**2*(DY**2+SHEAR**2)+s2**2)/2 < 23291
         assert VOLUME*ell**2*(1+SHEAR**2)/2 < 28775000
     a, d = Q(".04"), Q(".0001")
@@ -438,6 +438,361 @@ def wall_solution():
         print("after wall response, fourth deficit above", float(gap))
 
 
+def coupled():
+    T, L = Q(".04")*X, Z/2
+    A = T*T/VOLUME
+    assert A < Q("1.006e-11") and 2*PI*T/max(U, V) > 2000
+    assert Q(".10")*X/(4*(PI+Q("1e-29"))) > 13000
+    assert Q("1.28e-13")*X**2/(8*PI**2*13000)+Q("1.2e-18")*X**2/48 < Q("5e-7")
+    assert Q(".362")*Q(".04")**2 < Q(".00058")
+    assert 2*PI*Q(".99")*Q(".2099")*X/Y > 265
+    assert 2*100*81*10**15/Q("2.71")**257 < Q("1e-90")
+    assert Q(".00058")/T < Q("9e-9")
+    assert 40 < (Q("15488.77")+23290*Q(".00339")-15523)/Q("1.005")
+    assert Q("15488.781")+23291*Q(".00501")+1+12*Q("1.005")**2-15500 < 130
+    assert 15501+3673*Q(".005")+128000*Q(".005")**2+Q(".002") < 15523
+    assert 3600-128000*Q(".005") > 0
+
+    d, a, e, h = map(Q, ("1e-6", ".00501", ".0052", "7e-6"))
+    assert (1+a)/(1-d)-1+2*h+h*h < e
+    assert (31105+15501)/((1-a)**5*(1-e)**7*(1-d)) < 50000
+    den = Q("6.5")*Q("1.006")/(1-e)
+    assert 50000*(1+den) < 500000 and 50000*(Q("4.5")/(1-a)+den) < 10**6
+    assert VOLUME*Q("9e-9")**2*2/(1-a)**2/(1-2*d) < 10**5
+    assert (4*28775000/(1-2*d)+8000+500000)/(1-a)+10**5 < 120000000
+    assert (8000+500000)/(1-a)+10**5 < 10**6
+    C = Q("8.1e-8")
+    assert (2*T*T/L+L/2)*L*Q("8.66e-18")*(1+a)**2/(1-a)/(1-d) < C
+    assert (4*d+d*d)/(1-d) < Q("4.1e-6")
+    cr = Q("3.2")*(10**6*A+C+2*d)
+    c = 2*cr+Q("3.2")*(120000000*A+C+2*d+2*Q(".00030")+2*Q("4.1e-6"))+Q("1e-68")
+    assert cr < Q(".00004") and c < Q(".006")
+
+    P, F0 = A/2, Q("2.2e-14")
+    assert Q("5.026e-12") < P < Q("5.027e-12")
+    assert 7804*A+C < Q("1.6e-7") and 260*A < Q("2.62e-9")
+    for x, B, bound in ((42*P+F0, Q("1.6e-7"), Q("6.2e-9")),
+                        (260*P, Q("2.62e-9"), Q("3.5e-9"))):
+        assert bound > x and (bound-x)**2 > x*B+x*x/2
+    first, err, er = map(Q, ("1.6e-8", "1e-10", "6.5e-13"))
+    assert 2*Q("6.2e-9")+Q("3.5e-9")+Q("1e-55") < first < (1-c)*d
+    assert Q("1e-55")+Q(".006")*first/(1-Q(".006")) < err
+    assert Q("1e-55")+Q(".00004")*first/(1-Q(".006")) < er
+    assert 40*P-err/2 > Q("1.5e-10") and 64*P-F0-err/2 > Q("2.7e-10")
+    assert 24*P-F0-er > Q("1.19e-10") and 172*P+F0+err/2 < Q("1e-9")
+    print("ratio and pair contraction bounds", float(cr), float(c))
+
+
+def projected_gauge():
+    T, L = X/25, Z/2
+    A = T*T/VOLUME
+    P, e = A/2, Q("2.2e-14")+Q("7e-13")
+    inner = 24*P*(1-Q(2, 40)**2)-e
+    outer = 42*P*(1-Q(39, 40)**2)+e
+    assert inner > Q("1.19e-10") and outer < Q("1.13e-11")
+    gap = ((Q("1.19e-10")-Q("1.13e-11"))*(1-Q("1e-9"))-Q("2e-88"))/(1+Q("4.2e-10"))
+    assert gap > Q("1.06e-10") > 2*Q("1.01")*Q("5.2e-11")
+    d, a, B, Dt = map(Q, ("1e-6", ".00501", "4.4e-6", "4.3"))
+    D = 1+a+B
+    assert 1/(1-a)/(1-d)-1 < Q(".0051")
+    assert 4*max(Q("1.01"), Q("1.006")*D)/(1-4*Q(".0051")) < Dt
+    assert Dt*(42*P+e)+Q("1e-86") < Q("1e-9")
+    square = D**2+2*B**2/(1-d)
+    lip = 2*D*Dt+(4*B*Dt+2*B**2)/(1-d)
+    C = Q("8.2e-7")
+    assert (2*T*T/L+L/2)*L*Q("8.66e-18")/(1-a)/(1-d)*(square+lip) < C
+    cr = Q("3.2")*(10**6*A+C+2*d)
+    c = 2*cr+Q("3.2")*(120000000*A+C+2*d+2*Q(".00030")+2*Q("4.1e-6"))+Q("1e-68")
+    assert cr < Q(".000042") and c < Q(".006")
+    assert Q("1e-55")+Q(".000042")*Q("1.6e-8")/(1-Q(".006")) < Q("7e-13")
+    print("wall current gap and new contraction bounds", float(gap), float(cr), float(c))
+
+
+def absolute_normal():
+    T, k, f = X/25, Q("1.005"), Q(".00501")
+    for pi in (PI, PI+Q("1e-29")):
+        q = (2*pi)**3
+        ell, a = 8*q/(U*V*F*Z), 4*F/(X*Y)
+        s1 = 2*q/(3*X*V*W*Z)-ell*SHEAR*DX
+        s2 = 2*q/(3*Y*U*W*Z)+ell*SHEAR*DY
+        s3 = q*79966/(X*Y*F*Z)-ell*DX*DY
+        mv = VOLUME*ell**2*(1+SHEAR**2)/2
+        m3, m4, m5 = [VOLUME*x/2 for x in
+                       (s2*s2+(ell*DY)**2, s1*s1+(ell*DX)**2, s3*s3)]
+        d = mv+m3-VOLUME*a*ell/2
+        h = (mv+m3+m4+m5+VOLUME*(a*a-2*a*ell)/2)/2
+        assert Q("23290.78") < d < Q("23290.80")
+        assert Q("15552.0470") < d-h < Q("15552.0471")
+        assert Q("3900.78893") < VOLUME*2*q/(3*Z*X**2*U**2) < 3901
+        assert 28774000 < mv < 28775000 and 0 < m3*f**2+m4*(1+f)**2 < 1
+        assert 28750000 < VOLUME*(a-f*abs(a-ell))**2/2+(1-f)**2*m5
+        assert VOLUME*((a+f*abs(a-ell))**2+(f*ell*SHEAR)**2)/2+(1+f)**2*m5 < 28753000
+        assert 0 < d-2*h*(1+f) < d-2*h*(1-f) < 7900
+    assert Q("11627.8047")+Q("11662.99")-Q("23290.78") < Q(".02")
+    b = Q(".005")
+    assert Q("9177.61")-18079*b-187138*b**2/2-1110475*b**3/6-265000000*b**4/24 > 9000
+    assert Q("15552.0471")-Q("3900.78893")-Q("11627.8042") < Q("23.454")
+    assert Q(".02")-9000*Q(".0034") < -30*k*k
+    assert Q("23.454")+Q(".02")*Q(".0034")-4500*Q(".0034")**2/k**2 < Q("23.403")
+    assert 1-(2*Q(22, 7)*Q(".0401"))**2/2 > Q(".95")
+    assert (Q("1.28e-13")*X**2/(8*PI**2*Q(".95")*13000**2)
+            +Q("1.2e-18")*X**2/48 < Q("7.1e-8"))
+
+    p, r, e = map(Q, ("2e-9", "2.2e-10", "6e-9"))
+    assert 40000*p+4000*r+3*10**7*e**2/(1-e) < Q(".00009")
+    assert 7900*Q("7.1e-8") < Q(".00057")
+    assert 60*12000*Q("7e-6")**2/2 < Q(".00003")
+    b = p+Q("5.5")*(p+r)
+    assert k*(Q(".00003")+12001*b/(1-b)) < Q(".00025")
+    assert 3901*k*k*((r+2*p+Q("3.1e-9"))/(1-Q("1e-8"))+Q("1e-17")) < Q(".00004")
+    assert VOLUME*Q("8.1e-9")*Q("9e-9")**2/(4*(1-p)) < Q(".00009")
+    assert 20*VOLUME*Q("1.62e-8")**2/T**2*k/(1-e)/4 < Q(".00014")
+    assert 24*p/(1-p) < Q("1e-7")
+    assert sum(map(Q, (".00009", ".00057", ".00025", ".00004", ".00009", ".00014",
+                       "1e-60", "1e-7"))) < Q(".0016")
+    assert Q(".18065")*(Q(".038")**2-Q(".006")**2) > Q(".000254")
+    assert 30*Q(".000254")-2*Q(".0016") > Q(".0044")
+    assert 44 < (Q("15488.77")+23290*Q(".00339")-15523)/k
+    assert Q("15488.781")+23291*f+1+12*k**2-15500 < 119
+    P = T*T/(2*VOLUME)
+    err = Q("2.2e-14")+Q("1e-10")
+    assert 280*P+err < p and 42*P+Q("2.2e-14")+Q("7e-13") < r
+    assert Q("1.6e-8")/(1-Q(".006")) < Q("1.62e-8")
+    inner = (112*P*(1-Q(6, 40)**2)-err)/k**2
+    outer = 280*P*(1-Q(40**3-38**3, 3*2*40**2))+err
+    assert inner > Q("4.458e-10") and outer < Q("1.693e-10")
+    gap = Q(".0044")+28760000*(Q("4.458e-10")-Q("1.693e-10"))
+    assert gap > Q(".0123") > 28760000*Q("4e-10")
+    assert (Q("23.403")+Q(".0016")-28760000*Q("4.458e-10"))/2 < Q("11.696")
+    print("central and outer weighted product, joint curvature gap above",
+          float(inner), float(outer), float(gap))
+
+
+def transported_normal():
+    T = X/25
+    for pi in (PI, PI+Q("1e-29")):
+        q = (2*pi)**3
+        ell = 8*q/(U*V*F*Z)
+        assert min(2*q/(3*X*V*W*Z)-ell*SHEAR*DX,
+                   q*79966/(X*Y*F*Z)-ell*DX*DY) > Q("4e-11")
+    assert 3*10**10*Q("7e-6")*Q("1e-90")/T/Q("4e-11") < Q("1e-65")
+    P = T**2/(2*VOLUME)
+    lo, hi = Q("3.412e-10"), Q("1.298e-10")
+    assert 88*P*(1-Q(2, 40)**2)-Q("1e-10") > lo
+    assert 238*P*(1-Q(395, 400)**2)+Q("1e-10") < hi
+    for tol, target in ((Q("1e-65"), Q("2.1e-10")), (Q("1.01e-10"), 0)):
+        assert (1+lo)*(1-tol)-(1+tol)/(1-hi) > target
+    assert Q("1.28e-13")*X**2/(8*PI**2*Q(".95")*13000**2) < Q("2.86e-11")
+    assert 23290*X**2/VOLUME*Q(".00339")*(Q(".038")**2-Q(".006")**2) > Q("6.984e-10")
+    assert Q(".181")*Q(".04")**2 < Q(".00029")
+    price = (Q("6.984e-10")/Q("1.005")-Q("7.1e-8")*Q(".00029")
+             -2*Q("2.86e-11")-Q("2e-14"))
+    assert price > Q("6.16e-10")
+    assert (Q("6.16e-10")-Q("2e-16"))/Q("1.005")**2-2*Q(".00029")*Q("4e-9") > Q("6.05e-10")
+    assert Q("1.2770e-13")*X**2/96+Q("7.1e-8") < Q(".0038")
+    b = Q(".0038")
+    assert Q("9177.66")+18079*b+187138*b**2/2+1110475*b**3/6+265000000*b**4/24 < 9300
+    assert Q("23290.80")-Q("11627.8042")-Q("11662.98") < Q(".02")
+    assert Q(".02")+9300*(1+b)*b < 36
+    gap = 28760000*Q("6.05e-10")-36*Q(".00029")-2*Q(".0016")
+    assert gap > Q(".0037") > 28760000*Q("1.28e-10")
+    print("transported ratio, curvature gap above", float(price), float(gap))
+
+
+def relative_field():
+    T, L = X/25, Z/2
+    a = 4*F/(X*Y)
+    h = Q("7e-6")
+    assert a*T < Q(".02404") and (1+a*T+h)*(1+h) < Q("1.025")
+    assert Q("1.025")**2/(1-Q(".00501"))**2/(1-Q("1e-6")) < Q("1.062")
+    assert Q("5.4")/(1-Q("5.4")*Q(".062")) < Q("8.2")
+    assert (Q("3.59e-7")+Q("9e-9"))*Q("1.025") < Q("3.9e-7")
+    assert Q("8.2")*Q("1.062")*Q("4e-7") < Q("3.6e-6")
+    f = Q(".00381")
+    osc = 23291*X*X/VOLUME*f*Q(".04")**2+2*Q("2.86e-11")+Q("7.1e-8")*Q(".00029")
+    assert osc < Q("1.1e-9")
+    for pi in (PI, PI+Q("1e-29")):
+        q = (2*pi)**3
+        ell = 8*q/(U*V*F*Z)
+        s1 = 2*q/(3*X*V*W*Z)-ell*SHEAR*DX
+        s2 = 2*q/(3*Y*U*W*Z)+ell*SHEAR*DY
+        s3 = q*79966/(X*Y*F*Z)-ell*DX*DY
+        assert s1**2+s3**2+(ell*DX)**2 < Q("5.84e-9")**2
+        assert (1+Q("7.1e-8"))*T*f*(ell*DY*s1+abs(ell*SHEAR)*s3+s2*ell*DX) < Q("3.24e-16")
+    assert Q("1.1e-9")*Q("5.84e-9")+Q("1e-90") < Q("7e-18")
+    sig = Q("3.24e-16")
+    init = sig+Q("8.2")*(Q("7e-18")+Q(".062")*sig)
+    assert init < Q("6e-16")
+    assert 2*Q("1.00501")*Q("8.66e-18")*L**2/3 < Q("6e-14")
+    assert 322*T*T/(2*VOLUME)+Q("4.4e-14") < Q("1.8e-9")
+    assert (1+f)*Q("5.84e-9")*Q("1.81e-9")*Q("1.025") < Q("1.2e-17")
+    first = init+Q("8.2")*Q("1.2e-17")+Q("3.6e-6")*Q("1.2e-13")
+    assert first < Q("6.6e-16")
+    print("full relative Maxwell error costs", float(init), float(first))
+
+
+def joint_field():
+    T, d = X/25, Q("1e-6")
+    A = T*T/VOLUME
+    assert 1/(1-Q(".00501"))**2/(1-2*d) < Q("1.011")
+    assert Q("1.025")*(Q("6e-16")+Q("3.6e-6")*d) < Q("4e-12")
+    assert 2*(Q("7802.02")+(1+Q(".00381"))**2*Q(".432"))/VOLUME < Q("6e-9")**2
+    am, ap, G = Q("8e-9"), Q("8e-7"), Q("3.84")*T*T
+    for j, b, price in ((1, Q("6e-9"), am), (2, Q("3.7e-7"), ap)):
+        assert Q("1.011")*Q("1.025")*j*(b+Q("4e-12")) < price
+    assert Q("3.6e-6")+2*Q("4e-12") < Q("3.61e-6")
+    cr = Q(".000042")+G*am*Q("3.61e-6")
+    c = Q(".006")+G*(2*am+ap)*Q("3.61e-6")
+    assert cr < Q(".00055") and c < Q(".058")
+    b, a, C = Q("1.6e-8"), Q("1.8e-9"), Q("8.2e-7")
+    er = Q("1e-55")+Q("3.2")*((10**6*A+C)*a+b*b)
+    e = 2*er+Q("3.2")*((120000000*A+C)*a+(b+Q(".00060")+2*Q("4.1e-6"))*b)+Q("1e-68")
+    assert er < Q("6.4e-14") and e < Q("3.83e-11")
+    rdef = Q("6.4e-14")+G*am*Q("6.6e-16")
+    defect = Q("3.83e-11")+G*(2*am+ap)*Q("6.6e-16")
+    assert rdef < Q("1.56e-13") and defect < Q("4.77e-11")
+    assert b+defect+c*(d+b) < d
+    err = Q("5.2e-11")
+    assert Q("4.77e-11")/(1-Q(".058")) < err
+    assert Q("1.56e-13")+Q(".00055")*err < Q("2e-13")
+    assert Q("6.6e-16")+Q("3.6e-6")*err < Q("9e-16")
+    print("joint-field contraction, pair and ratio defects", float(c), float(defect), float(rdef))
+
+
+def relaxed_normal():
+    assert Q("1.062")*Q("4e-9")/(1-Q("4e-9")) < Q("4.4e-9")
+    assert ((Q("1.063")*Q("2.1e-9")+Q("4.4e-9"))*Q("3.9e-7")
+            +Q("1e-60") < Q("4e-15"))
+    assert (Q("1e-7")*Q("5.84e-9")+Q("1.004")*(Q("7e-6")*Q("5.84e-9")
+            +Q(".02404")*Q("3.6e-7")*DX)+Q("1e-60") < Q("5.5e-14"))
+    assert Q("4e-15")+Q("1.063")*Q("5.5e-14") < Q("6.5e-14")
+    assert Q("1.1e-9")+Q("1.001")*Q("4e-9")/(1-Q("4e-9")) < Q("5.3e-9")
+    assert VOLUME*Q("5.3e-9")*Q("5.84e-9")**2/2 < Q(".000042")
+    assert Q("4.4e-9")/(1-Q(".063"))*(Q("3.9e-7")+Q("6e-16"))+Q("6e-16") < Q("2.5e-15")
+    assert Q("4.48")**2 > 20
+    for b, price in ((Q("5e-13"), Q(".00075")), (Q("2.5e-15"), Q(".00005"))):
+        loss = Q(".000042")+VOLUME/2*Q("6.5e-14")*Q("4.48")*b+VOLUME/4*22*b*b
+        assert loss < price
+        print("relaxed magnetic price below", float(loss), "for rms", float(b))
+
+
+def ward_moments(order=2):
+    """Flat half-class moments aligned with the wall normal in II."""
+    sums = [0]*(1+order)
+    count = 0
+    axes = [axis(length, 1) for length in (U, V, Z)]
+    for n in range(1, 2*ceil((RADIUS+1)/W)+2, 2):
+        for m in range(-80, 81):
+            if (m-n) % 12:
+                continue
+            ts = floor(SCALE * ((F*m/12 + SHEAR*W*n/2)**2+(W*n/2)**2))
+            if ts >= CUTOFF:
+                continue
+            for u, _ in axes[0]:
+                if ts+u >= CUTOFF:
+                    break
+                for v, _ in axes[1]:
+                    t = ts+u+v
+                    if t >= CUTOFF:
+                        break
+                    for z, _ in axes[2]:
+                        p = t+z
+                        if p >= CUTOFF:
+                            break
+                        count += 16
+                        w = UNIT*SCALE**6*z//(p**6*isqrt(SCALE*p))
+                        sums[0] += 16*(w*u//p)
+                        for i in range(1, order+1):
+                            sums[i] += 16*w
+                            w = w*z//p
+    tail = Q(11, 6*RADIUS**6)*prod(Q(1, RADIUS)+2/length for length in (U, V, F, W, Z))
+    tol = Q(1, 10**10)
+    factor = 483840*PI**3*VOLUME
+    return [(factor*Q(t, UNIT)*(1-tol),
+             factor*(Q(t+order*count, UNIT)+tail)*(1+tol)) for t in sums]
+
+
+def normal_ward():
+    values = ward_moments(26)
+    normal_jets(values)
+    r3, r5 = [(13*a/values[1][1], 13*b/values[1][0]) for a,b in (values[0], values[2])]
+    assert Q("3.16497") < r3[0] < r3[1] < Q("3.16499")
+    assert Q("3.59777") < r5[0] < r5[1] < Q("3.59779")
+    show("normal mixed moment", r3)
+    show("normal self moment", r5)
+    for pair, lower, upper in ((linear(values, [143, -22]), 40610, 40612),
+                               (linear(values[1:], [-33, 143]), 20838, 20839)):
+        show("separated Hessian", pair)
+        assert lower < pair[0] <= pair[1] < upper
+    h = Q("7e-6")
+    assert 1-2*h > Q(".99998") and Q("1.005")*Q("1.000003")+2*h+h*h < Q("1.00503")
+    for bounds, lo, hi in ((r3, "3.05", "3.30"), (r5, "3.46", "3.75")):
+        assert bounds[0]*Q("1.00339")*Q(".99998")**7/Q("1.00503")**8 > Q(lo)
+        assert bounds[1]*Q("1.00501")*Q("1.00503")**7/Q(".99998")**8 < Q(hi)
+    assert (Q("3.05")-2-Q(".19"))/Q(".75") > Q("1.14")
+    assert (Q("3.30")-2+Q(".19"))/Q(".46") < Q("3.24")
+
+
+def normal_jets(values):
+    """A(1-R²) = F''(R)/R, with M_1 through M_26."""
+    from math import comb
+    m = values[1:]
+    N = len(m)-1
+    assert N == 25
+    a = []
+    c = Q(1)
+    for k in range(N):
+        c *= Q(11+2*k, 2*(k+1))
+        a.append(linear([linear(m[k:k+2], [-4*k-6, 4*k+26])], [(k+1)*c]))
+    c *= Q(11+2*N, 2*(N+1))
+    def tail(d, j):
+        ratio = d*Q(2*N+13, 2*(N+1-j))*Q(4*N+30, 4*N+26)
+        assert 0 <= ratio < 1
+        return ((N+1)*c*(4*N+26)*m[-1][1]*prod(range(N-j+1, N+1))
+                *d**(N-j)/(1-ratio))
+
+    def jet(r, i):
+        s = 1-r*r
+        def dj(j):
+            t = tail(abs(s), j)
+            lo, hi = linear(a[j:], [s**(k-j)*prod(range(k-j+1, k+1))
+                                     for k in range(j, N)])
+            return lo-t, hi+t
+        if i == 2:
+            return linear([dj(0)], [r])
+        if i == 3:
+            return linear([dj(0), dj(1)], [1, -2*r*r])
+        assert i == 4
+        return linear([dj(1), dj(2)], [-6*r, 4*r**3])
+
+    for r, i, lo, hi in (("1", 3, 116448, 116450), ("1", 4, -766422, -766394),
+                         (".874958", 2, -1, 0), (".874962", 2, 0, 1),
+                         (".875", 2, "8.44", "9.03"), (".875", 3, 217168, 217180),
+                         (".875", 4, -775624, -775372), ("1.2", 3, 1577, 1904),
+                         (".86", 2, -3336, -3334)):
+        bounds = jet(Q(r), i)
+        show(f"normal order {i} at {r}", bounds)
+        assert Q(lo) < bounds[0] <= bounds[1] < Q(hi)
+    for v, w, z, price in ((Q(20839), 116448, 766394, Q(".00163")),
+                            (Q("9.03"), 217168, 775372, 32000000)):
+        assert (w*w/v+z)/(2*v*v) > price
+    H = [linear(a[k+1:k+3], [-(4*k+6)*(k+1), 4*(k+1)*(k+2)]) for k in range(N-1)]
+    n = len(H)-1
+    for h, end in ((Q("-.44"), Q("1.2")), (Q(".36"), Q(".8"))):
+        t = 6*tail(abs(h), 1)+4*(1+abs(h))*tail(abs(h), 2)
+        # Upper Bernstein coefficients for H(ht) including the omitted series.
+        upper = [linear(H[:i+1], [h**j*Q(comb(i, j), comb(n, j))
+                                  for j in range(i+1)])[1]+t for i in range(n+1)]
+        assert max(upper) < (-300000 if h < 0 else -608000)
+        # Multiply by the lower chord of sqrt(1-ht).
+        chord = [Q(n+1-i, n+1)*x+Q(i, n+1)*end*y
+                 for i, (x, y) in enumerate(zip(upper+[0], [0]+upper))]
+        print("fourth derivative below", float(max(chord)))
+        assert max(chord) < -360000
+    assert 360000*Q(".1")**4/16 == Q("2.25")
+    assert 3334*Q(".03")**2/4 > Q(".75")
+
+
 if __name__ == "__main__":
     magnetic()
     wind()
@@ -452,3 +807,11 @@ if __name__ == "__main__":
     transport()
     short_difference()
     wall_solution()
+    coupled()
+    projected_gauge()
+    absolute_normal()
+    transported_normal()
+    relative_field()
+    joint_field()
+    relaxed_normal()
+    normal_ward()

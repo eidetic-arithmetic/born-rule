@@ -108,3 +108,11 @@ fb9f9178b60ba58577a49976c20d8db55713df13	research/arithmetic-to-physics/gate-nex
 819a4e54b78d9cece8a2a90b58d3def70abfb1c3	research/arithmetic-to-physics/gate-next/common-hyperplane-undecidable.md	gate-next/common-hyperplane-undecidable.md	b5395188ecd4b6bd06e633db38370cefb6b96465
 819a4e54b78d9cece8a2a90b58d3def70abfb1c3	research/arithmetic-to-physics/gate-next/ten-counter-hyperplane.md	gate-next/ten-counter-hyperplane.md	3a6948e8baaa7f2d0f4a987aa4851d2ea80e4013
 819a4e54b78d9cece8a2a90b58d3def70abfb1c3	research/arithmetic-to-physics/gate-next/two-subtrees.md	gate-next/two-subtrees.md	3656938a02af99db3bb872ecd5fef37f9b18d4bc
+a4ef9a0ccba50b4703186802d6ab6147781b07ed	research/arithmetic-to-physics/gate-next/check_one_on_ten.py	gate-next/check_one_on_ten.py	c59276a3a303b76198bdb1595213eeee13ea1f01
+a4ef9a0ccba50b4703186802d6ab6147781b07ed	research/arithmetic-to-physics/gate-next/check_one_slot.py	gate-next/check_one_slot.py	dc18a19dda8a7d980aecc9762b821ec39e345aba
+a4ef9a0ccba50b4703186802d6ab6147781b07ed	research/arithmetic-to-physics/gate-next/check_ten_one.py	gate-next/check_ten_one.py	43130e9161097ebb6d21cce80fc08ffd75580998
+a4ef9a0ccba50b4703186802d6ab6147781b07ed	research/arithmetic-to-physics/gate-next/one-on-ten.md	gate-next/one-on-ten.md	367b1b0416f17df469450eb583549f1e526c52a4
+a4ef9a0ccba50b4703186802d6ab6147781b07ed	research/arithmetic-to-physics/gate-next/one-slot-hyperplane.md	gate-next/one-slot-hyperplane.md	7b928881f9fd0218d02393c8946fad22851eb924
+a4ef9a0ccba50b4703186802d6ab6147781b07ed	research/arithmetic-to-physics/gate-next/one-slot-interpolation.md	gate-next/one-slot-interpolation.md	a2f153d03c9bbd8d375aab28d16e8203c398afa2
+a4ef9a0ccba50b4703186802d6ab6147781b07ed	research/arithmetic-to-physics/gate-next/ten-counter-one-entry.md	gate-next/ten-counter-one-entry.md	5abce9a9c0bb418561ca36a2db718c9d0f9d98c5
+a4ef9a0ccba50b4703186802d6ab6147781b07ed	research/arithmetic-to-physics/gate-next/weighted-contacts.md	gate-next/weighted-contacts.md	96c6e7cab6c7b5fa5c54a7e609055e01d7724986
