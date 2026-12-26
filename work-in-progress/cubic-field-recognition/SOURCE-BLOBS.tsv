@@ -26,3 +26,15 @@ Source snapshot	Source path	Public relative path	Git blob SHA
 5d4b23dea4b188169d942820a78c306b69c1e422	research/arithmetic-to-physics/gate-next/2026-12-26-six-lower.md	gate-next/2026-12-26-six-lower.md	75a56f54586d33af58557c6366e9d3325dff8b43
 5d4b23dea4b188169d942820a78c306b69c1e422	research/arithmetic-to-physics/gate-next/2026-12-26-difference-gates.md	gate-next/2026-12-26-difference-gates.md	c3257bc3160d7a1cba8289257170bf65bf105d2c
 5d4b23dea4b188169d942820a78c306b69c1e422	research/arithmetic-to-physics/gate-next/check_difference_gates.py	gate-next/check_difference_gates.py	68df30ee2a1196242fd375b85b4688d84880f3db
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/2026-12-26-all-menus.md	gate-next/2026-12-26-all-menus.md	ddbe81cb6900ab1e5c658cadb09a2e44d6ffb4ab
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/2026-12-26-commuting.md	gate-next/2026-12-26-commuting.md	a4b99ceacb58fc7be4c2f3a9ca88d10faa741dff
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/2026-12-26-invisible-labels.md	gate-next/2026-12-26-invisible-labels.md	1360579a6644d1458497cbf77af00cf864f9c8aa
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/2026-12-26-joint-primes.md	gate-next/2026-12-26-joint-primes.md	e5fe1aa4795e45312bdb169b2783eaacec404a87
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/2026-12-26-menu-examples.md	gate-next/2026-12-26-menu-examples.md	cf9204117ea04b19d832d4889af42da0f958cc98
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/2026-12-26-three-orders.md	gate-next/2026-12-26-three-orders.md	478b1ee0432f3d819ebb017dd92f425fd89a35b3
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/2026-12-26-three-test.md	gate-next/2026-12-26-three-test.md	fd5b5cdb814a681658161605a3b097e981175f55
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/2026-12-26-unit-return.md	gate-next/2026-12-26-unit-return.md	15473f12717dba86638ce97b5666c580880da262
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/check_layers.py	gate-next/check_layers.py	6e131c9b4615f50074d6d6f90fbb7eff8a415a9d
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/check_menus.py	gate-next/check_menus.py	ea2e568d0c1b436dddc5c4f130417a56f68b9908
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/check_three_orders.py	gate-next/check_three_orders.py	0a4b010072c18dcfa461f3e51bab776a8ba5fe3b
+14d4cf83792073c86fa94f1c0b28b3d5bb182447	research/arithmetic-to-physics/gate-next/check_unit_return.py	gate-next/check_unit_return.py	7ba9b8433ca5e7f40368a0a08e3799dd49072c1a
