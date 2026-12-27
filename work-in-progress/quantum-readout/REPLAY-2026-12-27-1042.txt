@@ -1,0 +1,28 @@
+Chain: 510 short strings, gap and no-click tests. Plateau bias 0.714285481
+Difference walk: 513 two-site return amplitudes and monotonicity checked
+Strings: both inverse formulas, static lift and ordered commutators checked
+Half-line: 120 chain and time combinations, largest relative slope error 3.24e-09
+Heat: 1152 kernel inequalities and 32 normalized derivatives checked
+Boundary: 55 rational basis rotations, 10 phase triangles, minimum sampled four-arm success 0.47601661
+Register: five quaternary levels on 256 cells, at most 16 entries per level pair
+Thermal calibration: 216 cuts, 72 noncommuting form perturbations
+Two-port Gram control: 20 trajectories, longest 1722 queries
+Optical modes: 108 density settings on 6 balls and 3 cyclic lamp quotients, max regularization discrepancy 8.9e-16
+Spin boxes: 401 rational letters, 32 pulse grids, 18 rows, minimum gap 0.9875511, 48 boundary filters
+Radial: 16 focus heights, 48 mass constraints (peak 2Gm/r 0.02047), 20 entropy dilations
+Phases: 40 rational bounds, 14 exact laws through Jacobi deletion, 4 joint Gram corrections
+Circuit: 27 dominated Schur lifts, protected powers and time-one errors
+Quartic: 160 rational slack blocks, 34 spectral moments, two opposite revivals at T=0.3811178340
+Jitter: 6 clustered lists, 18 exact product gaps, 6 complete phase laws
+Spectral lift: 3 accepted scales, largest revival residual 1.06e-10, 64 sparse Walsh counters
+Resonance: 12 pulsed comparisons including an exact grid alias
+CAR: 21 scalar effects, range [0.002930, 0.997502]. Fixed extra delay 0.02, final sampled speed error 2.13e-15
+Scalar: nine Dirichlet and image propagations agree, range [0.012223, 0.987642]
+Algebra: angles, heralded pointers and 39 self-commutators checked
+Tree: 32 coordinates, 3 addresses, all transport equations hold including the terminal row
+Tree: 512 coordinates, 15 addresses, all transport equations hold including the terminal row
+Tree: 8192 coordinates, 63 addresses, all transport equations hold including the terminal row
+Search: 1 bits, index 0, width 10, 1540 coordinates, full answer in output pad 0.99978700
+Routed tree: 1 bits, index 0, success 0.99949333, wrong-terminal mass 1.76e-33
+Search: 1 bits, index 1, width 10, 1540 coordinates, full answer in output pad 0.99962305
+Routed tree: 1 bits, index 1, success 0.99949333, wrong-terminal mass 4.77e-33

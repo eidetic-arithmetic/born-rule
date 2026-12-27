@@ -716,6 +716,638 @@ def tree_packet(m, count, width):
           f"wrong-terminal mass {leakage:.2e}")
 
 
+def cubic_graph(radius=None, period=None):
+    """Actual small Dirichlet balls or finite cyclic lamplighter quotients.
+
+    A relation testing a ball of radius <= 6 has length <= 13. In each
+    periodic coordinate a nonempty word after cancellations, with even
+    counts of every label, would have to visit alternating distinct
+    positions at least four times cyclically. Each trip costs >= 4 shifts.
+    Hence only the separate lamp coordinates matter for these tests.
+    """
+    assert (radius is None) != (period is None)
+    assert radius is None or 1 <= radius <= 6
+    root = (0, frozenset())
+    order = [root]
+    indices = {root: 0}
+    distances = [0]
+    edges = []
+    for i, (x, lamps) in enumerate(order):
+        left = x-1 if period is None else (x-1) % period
+        right = x+1 if period is None else (x+1) % period
+        for y in ((left, lamps), (right, lamps), (x, lamps ^ {x})):
+            if y not in indices:
+                if distances[i] == radius:
+                    continue
+                indices[y] = len(order)
+                order.append(y)
+                distances.append(distances[i]+1)
+            edges.append((i, indices[y]))
+    walk = np.zeros((len(order), len(order)))
+    for i, j in edges:
+        walk[i, j] = 1/3
+    close(walk, walk.T)
+    assert np.count_nonzero(walk[0]) == 3
+    if period is not None:
+        assert len(order) == period * 2**period
+        close(walk.sum(axis=1), 1)
+    return walk
+
+
+def optical_modes():
+    """Compare direct four-port occupation with the calibrated regular formula."""
+    from scipy.optimize import brentq
+    balls = [cubic_graph(radius=r) for r in range(1, 7)]
+    quotients = [cubic_graph(period=p) for p in range(4, 7)]
+    counts = 0
+    worst = 0
+    prior = {}
+    for index, walk in enumerate(balls + quotients):
+        x, vectors = np.linalg.eigh(walk)
+        reference = vectors[0]**2
+        mode = walk[:, 0].copy()
+        mode[0] += 2
+        close(mode @ mode, 4 + 1/3)
+        mode /= norm(mode)
+        weights = (vectors.T @ mode)**2
+        if index >= len(balls):
+            close(x[-1], 1)
+            for k in range(4 + index - len(balls)):
+                close(reference @ x**k, np.linalg.matrix_power(balls[-1], k)[0, 0])
+        for beta, density in product((0.2, 1.0, 4.0, 20.0), (0.5, 1, 2)):
+            def defect(offset):
+                return reference @ (1/np.expm1(beta*(x[-1] - x + offset))) - density
+
+            offset = brentq(defect, 1e-14, 10/beta, xtol=1e-18)
+            if index < len(balls):
+                assert x[-1] + offset > prior.get((beta, density), 0)
+                prior[beta, density] = x[-1] + offset
+            t = x[-1] + offset
+            y = x[-1] - x + offset
+            occupied = 1/np.expm1(beta*y)
+            close(reference @ occupied, density)
+            exact = 1/(1 + weights @ occupied)
+            moment = density*(2+t)**2 - reference @ ((4+t+x)*y*occupied)
+            regular = 1/(1 + moment/(4 + 1/3))
+            close(exact, regular)
+            worst = max(worst, abs(exact - regular))
+            counts += 1
+    print(f"Optical modes: {counts} density settings on 6 balls and 3 cyclic "
+          f"lamp quotients, max regularization discrepancy {worst:.2g}")
+
+def gapped_boxes():
+    """Rational endpoint cover, blank clock, row spectrum and Gaussian filter."""
+    from scipy.special import erfc
+
+    def amplitude(j):
+        t = Q(j, 1000)
+        return (1-t*t)/(1+t*t), 2*t/(1+t*t)
+
+    a = Q(1, 5)
+    delta = a/2
+    alphabet = [(amplitude(j), amplitude(j+4)) for j in range(230, 631)]
+    low, high = zip(*[(p[1]**2, q[1]**2) for p, q in alphabet])
+    slopes = [r-l for l, r in zip(low, high)]
+    xi = max(slopes)/(4*delta*(1-delta))
+    assert 0 < xi < Q(1, 4)
+    assert min(low) > delta and max(high) < 1-delta
+    assert all(sum(x*x for x in col) == 1 for pair in alphabet for col in pair)
+    left = [l+a*h for l, h in zip(low, slopes)]
+    right = [l+(1-a)*h for l, h in zip(low, slopes)]
+    assert left[0] < a < 1-a < right[-1]
+    assert all(left[j] < left[j+1] < right[j] < right[j+1]
+               for j in range(len(left)-1))
+    for n in range(1, 33):
+        pulses = np.zeros((2, 2*n+1), dtype=bool)
+        pulses[0, 0] = pulses[1, -1] = True
+        collisions = []
+        for t in range(4*n+1):
+            collisions += [(int(i)-n, t-2*n) for i in np.flatnonzero(pulses.all(axis=0))]
+            pulses[0, 1:] = pulses[0, :-1].copy()
+            pulses[1, :-1] = pulses[1, 1:].copy()
+            pulses[0, 0] = pulses[1, -1] = False
+        assert collisions == [(0, -n)]
+    worst_gap = 1.0
+    trials = 0
+    for target, length in product((Q(5, 7), Q(2, 5), Q(13, 19)), range(2, 8)):
+        residual, word = target, []
+        for i in range(length):
+            j = max(h for h, l in enumerate(left) if l <= residual)
+            residual = (residual-low[j])/slopes[j]
+            assert a <= residual <= 1-a
+            word.append(j)
+        reading = Q(0)
+        for j in reversed(word):
+            reading = low[j]+slopes[j]*reading
+        assert 0 < target-reading < max(slopes)**length
+        strings = list(product((0, 1), repeat=length))
+        psi = []
+        hamiltonian = np.zeros((2**length, 2**length))
+        for row, x in enumerate(strings):
+            weight = Q(1)
+            for i, j in enumerate(word):
+                neighbor = x[i+1] if i+1 < length else 0
+                weight *= alphabet[j][neighbor][x[i]]
+                if x[i] == 0:
+                    h = [alphabet[j][neighbor][u] *
+                         (alphabet[word[i-1]][u][x[i-1]] if i else 1)
+                         for u in (0, 1)]
+                    denom = h[0]**2+h[1]**2
+                    indices = [row, row+2**(length-i-1)]
+                    for b, c in product((0, 1), repeat=2):
+                        entry = int(b == c)-h[b]*h[c]/denom
+                        assert b == c or entry <= 0
+                        hamiltonian[indices[b], indices[c]] += float(entry)
+            psi.append(weight)
+        assert sum(v*v for v in psi) == 1
+        assert sum(v*v for x, v in zip(strings, psi) if x[0]) == reading
+        close(hamiltonian @ np.array(psi, dtype=float), 0)
+        eigen = np.linalg.eigvalsh(hamiltonian)
+        close(eigen[0], 0)
+        assert eigen[1] >= float(1-2*xi)-1e-10
+        worst_gap = min(worst_gap, eigen[1])
+        trials += 1
+
+    rng = np.random.default_rng(61439)
+    nodes, weights = roots_legendre(320)
+    for _ in range(16):
+        matrix = rng.normal(size=(4, 4)) + 1j*rng.normal(size=(4, 4))
+        matrix = (matrix+matrix.T.conj())/5
+        a = np.diag([0, 0, 1, 1])
+        b = np.kron(np.eye(2), [[0, 1], [1, 0]])
+        e, u = np.linalg.eigh(matrix)
+        gaps = e[1:]-e[0]
+        coeff = (u[:, 0].conj() @ a @ u[:, 1:]) * (u[:, 1:].conj().T @ b @ u[:, 0])
+        exact = -2*(coeff/gaps).real.sum()
+        for scale in (0.2, 1.0, 4.0):
+            t = 8*np.sqrt(scale)*(1+nodes)
+            z = np.exp(1j*np.outer(t, gaps))
+            commutator = 2*((z-z.conj()) @ coeff).imag
+            estimate = -4*np.sqrt(scale)*weights @ (erfc(t/(2*np.sqrt(scale)))*commutator)
+            close(estimate, -2*((1-np.exp(-scale*gaps**2))*coeff/gaps).real.sum())
+            assert abs(estimate-exact) <= 2*np.exp(-scale*gaps[0]**2)/gaps[0] + 1e-10
+    print(f"Spin boxes: {len(alphabet)} rational letters, 32 pulse grids, {trials} rows, "
+          f"minimum gap {worst_gap:.7f}, 48 boundary filters")
+
+def radial_checks():
+    """Probe cone heights, real scalar constraints and the entropy dilation."""
+    from scipy.integrate import solve_ivp
+
+    def quadrature(n, a, b):
+        x, w = roots_legendre(n)
+        return (a+b+(b-a)*x)/2, (b-a)*w/2
+
+    def chi(x):
+        return np.exp(-1/((x-.5)*(1-x)))
+
+    grid, weights = quadrature(192, .5, 1.)
+    factor = weights @ (grid * chi(grid))
+    total = 0
+    peak = Q(5, 7)
+    for j in range(1, 17):
+        length = 2.**-j
+        tau, wt = quadrature(128, length/2, length)
+        height = float(peak)*length
+        total += wt @ (tau*height/length**2 * chi(tau/length))/factor
+        close(total, float(peak)*(1-length))
+
+    # Integrate each annulus in its own radius units. Use a C2 quintic
+    # for the finite check instead of the smooth cutoff in the proof.
+    x, w = quadrature(80, .5, 1.)
+    t, v = quadrature(48, 0., 1.)
+    compactness = []
+    for speed in (0., .25, 1.):
+        mass = 0
+        for j in range(15, -1, -1):
+            scale = 2.**-j
+            change = .02/(1+j)
+
+            def gradient(r):
+                u = 2*r-1
+                return -60*change*u**2*(1-u)**2
+
+            def damping(r):
+                return 4*np.pi*r*gradient(r)**2
+
+            def source(r):
+                return 2*np.pi*r**2*(1+speed**2)*gradient(r)**2
+
+            def equation(r, y):
+                # Independent density formula, with P proportional to U'.
+                dr = gradient(r)
+                return 2*np.pi*r**2*((speed*dr)**2+(1-2*y/r)*dr**2)
+
+            start = mass/scale
+            path = solve_ivp(equation, (.5, 1.), [start], method="DOP853",
+                             t_eval=np.linspace(.5, 1., 65), atol=2e-14, rtol=1e-12)
+            assert path.success and np.diff(path.y[0]).min() > -1e-11
+            compactness.append(np.max(2*path.y[0]/path.t))
+            tail = (1-x)*(damping(x[:, None]+(1-x[:, None])*t) @ v)
+            answer = start*np.exp(-w @ damping(x)) + w @ (source(x)*np.exp(-tail))
+            close(path.y[0, -1], answer, 1e-11)
+            assert 0 <= answer-start <= w @ source(x)+2e-12
+            mass = answer*scale
+    assert max(compactness) < .1
+    y, v = quadrature(128, 0., 1.)
+    limiting = 4*np.pi**2*float(peak)**2/3
+    for k in range(1, 21):
+        radius = 2.**-k
+        copies = 4**k
+        field = float(peak)*np.exp(-(radius*y)**2)
+        grad = -2*radius*y*field
+        entropy = 4*np.pi**2*radius**2 * (v @ (y**2*(
+            radius**2*(1-y**2)*grad**2/2 + field**2)))
+        scaled_field = np.sqrt(copies)*radius*field
+        scaled_gradient = np.sqrt(copies)*radius**2*grad
+        scaled = 4*np.pi**2*(v @ (y**2*((1-y**2)*scaled_gradient**2/2 + scaled_field**2)))
+        close(copies*entropy, scaled)
+    close(scaled, limiting)
+    print(f"Radial: 16 focus heights, 48 mass constraints (peak 2Gm/r "
+          f"{max(compactness):.5f}), 20 entropy dilations")
+
+def ordered_phases():
+    """Exact residue moments, Jacobi stripping, and the phase correction."""
+    from math import comb, factorial
+    from scipy.linalg import qr
+
+    for r in range(1, 41):
+        d, n = 2*r+1, 256*r
+        ratio = 10 * 2**r * Q(15*n, 4)**d * Q(3, 5)**(n-d) / factorial(d)
+        assert ratio < 1
+
+    def stripped(weights, t, r):
+        # Use unnormalized integer weights for exact rational arithmetic.
+        total = sum(weights.values())
+        moments = [Q(sum(x**k*w for x, w in weights.items()), total)
+                   for k in range(2*r+2)]
+        jacobi = []
+        resolvent = sum(w/(t+x) for x, w in weights.items()) / total
+        path = [resolvent]
+        while len(moments) >= 4:
+            a = moments[1]
+            b2 = moments[2]-a*a
+            assert b2 > 0
+            jacobi.append((a, b2))
+            # Coefficients of 1/(sum m_k z^k) = 1-a z-b^2 z^2 M_tail(z).
+            inv = [Q(1)]
+            for k in range(1, len(moments)):
+                inv.append(-sum(inv[h]*moments[k-h] for h in range(k)))
+            moments = [-v/b2 for v in inv[2:]]
+            assert moments[0] == 1
+            resolvent = (t+a-1/resolvent)/b2
+            path.append(resolvent)
+        return jacobi, moments[1], path
+
+    for r in (1, 2, 3):
+        d, n, size = 2*r+1, 256*r, 2**r
+        digits = [1]
+        for _ in range(n):
+            padded = [0]*3 + digits + [0]*3
+            digits = [sum(padded[k:k+4]) for k in range(len(digits)+3)]
+        assert sum(digits) == 4**n
+        for j in range(size):
+            weights = {}
+            residue = (3-j) % 4
+            for ell in range(d+1):
+                c = comb(d, ell) * (size + j*(-1)**(d-ell))
+                for k in range(residue, len(digits), 4):
+                    x = n+k+4*ell
+                    weights[x] = weights.get(x, 0)+c*digits[k]
+            total = sum(weights.values())
+            assert total == size*2**d * 4**(n-1)
+            assert all(n <= x <= 5*n and x % 4 == residue for x in weights)
+            high = Q(sum(x**d*w for x, w in weights.items()), total)
+            jacobi, mean, path = stripped(weights, Q(0), r)
+            other = stripped(weights, Q(5, 2), r)[-1]
+            if j:
+                assert jacobi == old_jacobi
+                assert high-old_high == Q(2**d*factorial(d), size)
+                assert mean > old_mean
+                assert all(a > b > 0 for a, b in zip(old_path, path+other))
+            old_jacobi, old_mean, old_path, old_high = jacobi, mean, path+other, high
+
+    rng = np.random.default_rng(20261227)
+    for size in (2, 3, 4, 5):
+        phases = np.array(list(product((1, 1j, -1, -1j), repeat=size)))
+        count = len(phases)
+        rows, cols = np.triu_indices(size, 1)
+
+        def coordinates(gram):
+            z = gram[:, rows, cols].T
+            return np.vstack((np.ones(count), z.real, z.imag))
+
+        ideal = coordinates(phases.conj()[:, :, None]*phases[:, None, :])
+        dim = 1 + size*(size-1)
+        assert np.linalg.matrix_rank(ideal) == dim
+        target = np.eye(dim)[0]
+        close(ideal.mean(axis=1), target)
+        pivots = qr(ideal, mode="economic", pivoting=True)[2][:dim]
+        # Perturb in phase and in a direction outside the nominal modes.
+        noise = rng.standard_normal((count, size, 3, 2))
+        actual = 1e-6*(noise[..., 0]+1j*noise[..., 1])
+        actual[:, :, 0] += phases
+        actual /= norm(actual, axis=2, keepdims=True)
+        gram = actual.conj() @ actual.transpose(0, 2, 1)
+        matrix = coordinates(gram)
+        p = np.full(count, 1/count)
+        p[pivots] += np.linalg.solve(matrix[:, pivots], target-matrix @ p)
+        assert p.min() > 0
+        close(np.einsum("i,ijk->jk", p, gram), np.eye(size))
+    print("Phases: 40 rational bounds, 14 exact laws through Jacobi deletion, "
+          "4 joint Gram corrections")
+
+
+def gate_lift():
+    """Check the Schur lifts of a sparse circuit on every candidate count."""
+    from scipy.linalg import expm
+
+    r = 3
+    core = r+2
+    # w0=y0+y1, w1=2y0-w0, w2=w1/2, w3=w0+w1.
+    depend = np.array([[0., 0, 0, 0], [-1, 0, 0, 0],
+                       [0, .5, 0, 0], [1, 1, 0, 0]])
+    source = np.zeros((4, core))
+    source[:2, r:] = [[1, 1], [2, 0]]
+    gate = np.eye(4)-depend
+    outputs = np.linalg.solve(gate, source)
+    links = (np.eye(core)-.5*np.eye(core, k=1))[:r]
+    common = links.T @ links
+    e = np.eye(core)[:, 0]
+    zero = np.eye(core+4)[:, :core]
+    for s in range(3):
+        active = np.diag([0, 1, int(s < 1), int(s < 2)])
+        ideal = common + outputs.T @ active @ outputs
+        previous = np.inf
+        for penalty in (10, 100, 1000):
+            cost = penalty*gate.T @ gate + active
+            minimum = np.linalg.solve(cost, penalty*gate.T @ source)
+            reduced = (common + penalty*source.T @ (source-gate @ minimum))
+            gap = norm(reduced-ideal, 2)
+            assert gap < previous and np.linalg.eigvalsh(ideal-reduced).min() > -1e-10
+            previous = gap
+            for scale in (.25, .125, .0625):
+                residual = np.hstack((-source, gate/scale))
+                h = zero @ common @ zero.T + penalty*residual.T @ residual
+                h[core:, core:] += active/scale**2
+                lift = np.vstack((np.eye(core), scale*minimum))
+                close(h @ lift, zero @ reduced, 1e-9)
+                close(np.linalg.matrix_power(h, r) @ (zero @ e),
+                      zero @ np.linalg.matrix_power(ideal, r) @ e)
+                err = norm(expm(-1j*h) @ zero-zero @ expm(-1j*reduced), 2)
+                assert err <= (2+norm(reduced, 2))*norm(lift-zero, 2)+1e-9
+    print("Circuit: 27 dominated Schur lifts, protected powers and time-one errors")
+
+def quartic_revivals():
+    """Cross-check the time scale from both normalized laws against rational rows."""
+    from math import comb, isqrt
+    from scipy.special import ellipk
+
+    def birth(n):
+        return (4*n+1)*(4*n+2)**2*(4*n+3)
+
+    def death(n):
+        return (4*n-1)*(4*n)**2*(4*n+1)
+
+    def mass(n):
+        return Q(comb(2*n, n)**2, 16**n*(4*n+1))
+
+    def length(n):
+        den = 200*(n+1)**3
+        return Q(isqrt(4*den**2//(n+1)), den)
+
+    for n in range(160):
+        assert mass(n)*birth(n) == mass(n+1)*death(n+1)
+        assert abs(length(n)**2-Q(4, n+1)) < Q(1, 10*(n+1)**3)
+        slack = length(n)**2-length(n+1)**2-mass(n)
+        assert Q(4, 5*(n+1)**2) <= slack <= Q(5, (n+1)**2)
+        assert mass(n)+slack+length(n+1)**2 == length(n)**2
+
+    # This integer similarity transform calculates the exact moment at site zero.
+    column = [1]+[0]*18
+    moments = []
+    for order in range(17):
+        moments.append(column[0])
+        column = [(birth(j)+death(j))*entry
+                  - birth(j)*(column[j+1] if j+1 < len(column) else 0)
+                  - death(j)*column[j-1] for j, entry in enumerate(column)]
+    assert moments[:3] == [1, 12, 3024]
+    assert (moments[2]+2*moments[1])//2+1 == 1525
+    elliptic = ellipk(.5)
+    scale = (elliptic/np.pi)**4
+    phase = []
+    for parity in (0, 1):
+        support = np.arange(2-parity, 160, 2)
+        w = 4*np.pi/elliptic**2 * (support*np.pi/np.sinh(support*np.pi))
+        if parity == 0:
+            support = np.r_[0, support]
+            w = np.r_[np.pi/elliptic**2, w]
+        energies = support.astype(float)**4/scale
+        for h, moment in enumerate(moments):
+            close((w @ energies**h)/float(moment), 1, 2e-12)
+        phase.append(w @ np.exp(-1j*np.pi*scale*energies))
+        close(phase[-1], (-1)**parity)
+    hadamard = np.array([[1, 1, 1, 1], [1, 1, -1, -1],
+                         [1, -1, 1, -1], [1, -1, -1, 1]])/2
+    for index, value in enumerate(phase):
+        result = hadamard @ np.diag([1, 1, value, value]) @ hadamard[:, 0]
+        close(result, np.eye(4)[index])
+    print(f"Quartic: 160 rational slack blocks, 34 spectral moments, "
+          f"two opposite revivals at T={np.pi*scale:.10f}")
+
+def clustered_lines():
+    """Exact product gaps, fourth-root phases and extremely flat shared moments."""
+    from math import factorial, prod
+
+    def convolve(mu, nu, factor):
+        answer = {}
+        for x, p in mu.items():
+            for y, q in nu.items():
+                answer[x+factor*y] = answer.get(x+factor*y, 0)+p*q
+        return answer
+
+    tables = 0
+    for r, groups in ((1, 1), (1, 5), (2, 1), (2, 3), (3, 2), (4, 4)):
+        b = 2*r
+        length = (groups+4)*r-1
+        d = 2*length+1
+        points = [136*b*l*l+2*j-j%2 for l in range(groups+1)
+                  for j in range(b if l else 4*b)]
+        assert len(points) == d+1
+        weights = [Q(1, prod(abs(u-v) for v in points if v != u)) for u in points]
+        z = sum(weights[::2])
+        assert z == sum(weights[1::2])
+        for l in range(1, groups+1):
+            for j in range(b):
+                assert weights[(3+l)*b+j]*2**(5*b)*l**(6*b) <= weights[j]
+        laws = [{points[j]: weights[j]/z for j in range(c, d+1, 2)}
+                for c in (0, 1)]
+        for c, law in enumerate(laws):
+            assert sum(law.values()) == 1
+            assert all(u % 4 == c for u in law)
+            assert sum(w*u**b for u, w in law.items()) <= (16*b)**b
+        for order in range(d+1):
+            difference = sum((-1)**(j+1)*u**order*weights[j] for j, u in enumerate(points))
+            assert difference == int(order == d)
+        for shift in (128*b, 512*b, 10**6):
+            def gap(t):
+                return 1/(z*prod(u+t for u in points))
+
+            actual = sum((-1)**j*weights[j]/(shift+u) for j, u in enumerate(points))/z
+            assert actual == gap(shift)
+            assert gap(Q(shift+24*b, 32)) > 4**(4*b)*gap(Q(shift, 2))
+        # Taylor bound for every clock width assigned this group count.
+        spectral_max = 8000*b*groups**2
+        assert Q(spectral_max, 2**18*groups)**length * 4**length <= factorial(length)
+        if (r, groups) in ((1, 1), (2, 1)):
+            prev = None
+            for i in range(2**r):
+                a, c = (3-i) % 2, ((3-i)//2) % 2
+                bias = {x: w*Q(i if j else 2**r-i, 2**r)
+                        for j, law in enumerate(laws) for x, w in law.items() if j == 0 or i}
+                distribution = convolve(convolve(laws[a], laws[c], 2), bias, 32)
+                assert sum(distribution.values()) == 1
+                assert all(x % 4 == a+2*c for x in distribution)
+                first_b = sum(w*(128*b+x)**b for x, w in distribution.items())
+                assert first_b <= (688*b)**b
+                low = sum(w*(128*b+x)**(d-1) for x, w in distribution.items())
+                high = sum(w*(128*b+x)**d for x, w in distribution.items())
+                resolvent = sum(w/(128*b+x) for x, w in distribution.items())
+                if prev is not None:
+                    assert low == prev[0] and high > prev[1] and resolvent < prev[2]
+                prev = low, high, resolvent
+                tables += 1
+    print(f"Jitter: 6 clustered lists, 18 exact product gaps, {tables} complete phase laws")
+
+def spectral_lift():
+    """Restore old eigenvalues and one dark mode after simultaneous lattice rounding."""
+    rng = np.random.default_rng(73019)
+    low_dim, free_dim = 6, 10
+    # Five prescribed eigenvalues and one invisible eigenvector.
+    root = np.eye(low_dim)[:, 0]
+    eigenvalues = np.pi*np.array([1., 3., 5., 7., 9.])
+    basis = np.eye(low_dim)
+    basis[:5, :5] = np.linalg.qr(rng.standard_normal((5, 5)))[0]
+    old = basis @ np.diag(np.r_[eigenvalues, 2*np.pi+.3]) @ basis.T
+    hidden = 1
+    cap = 34.
+    k = cap*np.eye(5)-old[1:, 1:]
+    # Inverse with off-diagonal block of full column rank.
+    inverse = np.block([[k, 3*np.eye(5)], [3*np.eye(5), np.diag([7., 9., 13., 18., 22.])]])
+    d = np.linalg.inv(inverse)
+    assert np.linalg.eigvalsh(d)[0] > 0
+    fixed = old.copy()
+    fixed[1:, 1:] = cap*np.eye(5)
+    b = np.zeros((low_dim, free_dim))
+    b[1:, :5] = np.eye(5)
+    close(fixed-b @ inverse @ b.T, old)
+    init = np.r_[root, np.zeros(free_dim)]
+    size = len(init)
+    errors = []
+    accepted = []
+    for n in (350, 700, 1050, 1400):
+        def lifted(block):
+            return np.block([[fixed, n*b], [n*b.T, n*n*block]])
+
+        spectrum = np.linalg.eigvalsh(lifted(d))
+        target = (2*np.rint((spectrum[low_dim:]/np.pi-1)/2)+1)*np.pi
+        assert np.diff(target).min() > 0
+        prescribed = np.delete(np.arange(size), hidden)
+        values = np.r_[eigenvalues, target]
+        current = d.copy()
+        for step in range(12):
+            eig, vectors = np.linalg.eigh(lifted(current))
+            residual = np.r_[eig[prescribed]-values, vectors[0, hidden]]
+            low = vectors[low_dim:, :]
+            derivatives = [np.outer(low[:, j], low[:, j]) for j in prescribed]
+            # Derivative of the signed, normalized eigenvector overlap.
+            direction = low[:, prescribed] @ (
+                vectors[0, prescribed]/(eig[hidden]-eig[prescribed]))
+            tangent = np.outer(direction, low[:, hidden])
+            derivatives.append((tangent+tangent.T)/2)
+            jacobian = n*n*np.reshape(derivatives, (size, -1))
+            scales = norm(jacobian, axis=1)
+            rhs = residual/scales
+            change, _, rank, _ = np.linalg.lstsq(jacobian/scales[:, None], rhs, rcond=None)
+            assert rank == size
+            if norm(residual, np.inf) < 5e-9:
+                break
+            update = change.reshape(current.shape)
+            current -= (update+update.T)/2
+        assert norm(residual, np.inf) < 5e-9 and eig[0] > 0
+        motion = vectors @ (np.exp(-1j*eig)*vectors[0, :])
+        errors.append(norm(motion+init))
+        assert errors[-1] < 1e-8
+        assert abs(np.sum(1/eig)-np.trace(np.linalg.inv(old))) < .01
+
+        # Test the actual, untuned principal block landing separately.
+        stiff = np.linalg.inv(inverse-.05*np.eye(free_dim))
+        if np.linalg.eigvalsh(stiff-current)[0] <= 0:
+            # The first rounding need not preserve order. A larger n is essential.
+            assert n == 350
+            continue
+        accepted.append(n)
+        schur = fixed-b @ np.linalg.inv(stiff) @ b.T
+        lift = np.vstack((np.eye(low_dim), -np.linalg.solve(stiff, b.T)/n))
+        close(lifted(stiff) @ lift, np.vstack((schur, np.zeros((free_dim, low_dim)))), 1e-9)
+        lam, vec = np.linalg.eigh(lifted(stiff))
+        direct = norm(vec @ (np.exp(-1j*lam)*vec[0, :])+init)
+        assert direct <= norm(schur-old, 2)+(2+norm(schur, 2))*norm(np.linalg.inv(stiff) @ b.T, 2)/n
+
+    assert len(accepted) >= 3
+    # Every factor of the address rotation mixes at most four neighbors.
+    walsh = np.array([[1, 1, 1, 1], [1, -1, 1, -1],
+                      [1, 1, -1, -1], [1, -1, -1, 1]])/2
+    changes = [np.eye(64)]
+    for j in range(3):
+        block = np.kron(np.eye(4**j), np.kron(walsh, np.eye(4**(2-j))))
+        assert (np.count_nonzero(block, axis=1) == 4).all()
+        changes.append(block @ changes[-1])
+    for s in range(64):
+        phase = np.array([(-1)**((i & s).bit_count()) for i in range(64)])
+        answer = changes[-1].T @ (phase[:, None]*changes[-1])
+        assert np.array_equal(answer, np.eye(64)[np.arange(64) ^ s])
+    print(f"Spectral lift: {len(accepted)} accepted scales, largest revival residual "
+          f"{max(errors):.3g}, 64 sparse Walsh counters")
+
+def resonant_trials():
+    """Finite slow, fast, and aliased spectra under the repeated pulse schedule."""
+    count = 0
+    for b, g in ((1/16, 2), (1/32, 4)):
+        for scale in (1024, 2048, 4096):
+            duration = b/g
+            steps = int(np.ceil(duration*scale**2))
+            dt = duration/steps
+            angle = g*dt
+            alias = 2*np.pi/dt
+            # An exactly aliased mode with a uniformly bounded scaled fourth moment.
+            for resonant in (False, True):
+                frequencies = np.array([0 if resonant else scale, scale/2,
+                                        1.25*scale, 2.5*scale, alias])
+                site = np.array([1., .0002, .0003, .0001, (scale/alias)**2])
+                site /= norm(site)
+                assert norm((frequencies/scale)**2*site) < 2
+                start = np.eye(len(site)+1)[0]
+                port = np.r_[0, site]
+                rotate = (np.eye(len(start))
+                          - 2*np.sin(angle/2)**2*(np.outer(start, start)+np.outer(port, port))
+                          + np.sin(angle)*(np.outer(port, start)-np.outer(start, port)))
+                step = np.exp(-1j*dt*np.r_[0, frequencies])[:, None]*rotate
+                close(step.conj().T @ step, np.eye(len(site)+1))
+                for j in np.unique(np.linspace(0, steps, 47).astype(int)):
+                    vector = np.linalg.matrix_power(step, j) @ start
+                    close(norm(vector), 1, 2e-9)
+                    assert norm(vector[1:]) <= 2*b
+                    assert norm(frequencies*vector[1:]) <= 4*g
+                    assert abs(vector[0]-1) <= 3*b**2
+                    assert abs(vector[-1])*alias <= 2*b
+                root = abs(port @ vector)
+                if resonant:
+                    assert root >= b/2
+                else:
+                    assert root <= 4*g/scale
+                count += 1
+    print(f"Resonance: {count} pulsed comparisons including an exact grid alias")
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--full", action="store_true", help="also test both designs on all two-bit searches")
@@ -729,6 +1361,15 @@ def main():
     register_basis()
     comparison_estimates()
     query_overlaps()
+    optical_modes()
+    gapped_boxes()
+    radial_checks()
+    ordered_phases()
+    gate_lift()
+    quartic_revivals()
+    clustered_lines()
+    spectral_lift()
+    resonant_trials()
     car_and_speed()
     scalar_packet()
     projections()

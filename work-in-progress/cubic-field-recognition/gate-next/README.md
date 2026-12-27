@@ -195,3 +195,43 @@ Six exact checkers: [single cubes](check_single_cubes.py), [disjoint total](chec
 Jason Gray and Nick Etz · source `b71a940e35119edcd0ad578a45dc7c83e4923d1b`. [Unary phases](unary-orders.md), [plane phase](plane-phase.md), [arbitrary multipliers](unary-skew.md), [pairs](unary-pairs.md), [density](unary-density.md), [Markov bridge argument](unary-bridges.md), [two slot multipliers](unary-slots.md), and [unary exchanges](unary-exchanges.md) strengthen the exact one-operated-total theorem. **Arbitrary finite products of unary disjoint differences with independent slot multipliers and arbitrary multiplicities suffice in every vector dimension**. Fixed finite commuting unary counters follow, with no restriction on mixed spectator changes. Bounded unary exchanges also suffice when the memory is an arbitrary function of the counts of the two unary types, given bounded individual-choice degree. Every non-Born law would have a full-degree balanced slice somewhere in its future histories. All remain under the specified cubic integer gate, zero, simultaneous equality, interchange and single-total conventions; unrestricted one-total uniqueness without any spectator condition is not established. Five exact new verifier scripts accompany these notes; prior finite check replay above concerns only the earlier package. No fresh all-circuit or Lean proof audit asserted.
 
 **Fresh finite replay after this continuation:** all five new assertion-enabled checks passed. Plane phase: 120 large-height corner inequalities, 223/87,718 normalized nonzero vectors; skew: seven rows and degrees [6,6,5,5]; bridges: (1,296 paths, 2,184 changed preparations, 3,920 nonzero bridge differences); slot comparison: 194 rows, 183 columns, rank 179, 29 pairings; exchange: 117 matching-endpoint paths, 230 rows, 171 columns, specialized ranks [171,171]. This tests finite calculations and does not audit the all-circuit proof.
+
+
+## Scalar single-total preparations, 27 December 2026 UTC (10:42:08 source pin)
+
+Jason Gray and Nick Etz, research notes with OpenAI Codex assistance. Exact source pin `528505190a3273b96715814a7986933d5d4a7eae`. [Active pairings](active-pairings.md) and [anchored frontiers](anchored-frontiers.md) prepare a deficit under arbitrary companion labels; [modular deficits](modular-deficits.md) prescribe residues away from the exceptional norm-three prime; [generating pairs](generating-pairs.md) find a deficient member and partners generating the full ideal; [negative generating pairs](negative-generating-pairs.md) force a strictly deficient operated total on a generating pair. [Disjoint pair trials](disjoint-pair-trials.md) approach the infimum on independent scaled prescribed pairs. This reduces the single-total Born-law problem to a sharper one-sided inequality; that inequality itself, unrestricted history-dependent Born law and physical derivation remain open. Four exact checkers passed freshly; no full proof or Lean audit.
+
+**check_generating_pairs**
+
+```
+normalization certificates 1299
+unit multiples at the exceptional prime 98
+partner tests 192
+```
+
+**check_negative_generating_pairs**
+
+```
+pairs in the field of order eight 64
+finite-field suitability tests 4950
+two-family counts 9752
+two signed certificates, 1000 induction levels and all unary targets through 99
+```
+
+**check_modular_deficits**
+
+```
+modulus, primitive pairs, maximum distance 2 63 6
+modulus, primitive pairs, maximum distance 4 4032 11
+modulus, primitive pairs, maximum distance 5 15624 12
+catalogue tests 5240
+count configurations 9072
+```
+
+**check_disjoint_pair_trials**
+
+```
+729 conjugations and norms, 27 boxes, maximum coefficient bound 17
+longest of 300 exact divisions to a generator 8
+four mixed returns and all 6561 corners of a ternary unary cube
+```
