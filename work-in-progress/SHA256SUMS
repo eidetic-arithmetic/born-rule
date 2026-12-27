@@ -245,7 +245,7 @@ ac7019740e6d88ec67259a9b75721e5c2fddf99166885f0e7e59f14f5d5c4dff  ./cubic-field-
 ec68ad8f3f6a687502f7e05b7af6f94daf07e0568d9ff1b9ca2704e5761424d2  ./cubic-field-recognition/gate-next/partial-fitting.md
 d458bea2bbb5ee971502d77f35a8fc4c26a058c018ed42f3c2483f490d202a23  ./cubic-field-recognition/gate-next/partial-orbits.md
 09dad2bb9c01b7160002cc800ec8dad637772bfec5e130665e4f2f1e26b819da  ./cubic-field-recognition/gate-next/rank-one-lines.md
-0b95a30313955dbea1825fc2bf6963e89e9bb9e1c39eb074cd61957102e5e08c  ./cubic-field-recognition/gate-next/README.md
+166d69ea3aa1e58da43767530595ee123aa63779b9c3257f853df7d0c4166e0a  ./cubic-field-recognition/gate-next/README.md
 d4e741a131df6b0c312daad77c2b55c00c0f42c36e6c39a0653f1b693090a2e1  ./cubic-field-recognition/gate-next/relative-aggregate.md
 e69fde8dd3d13ab10d6f5e295f2db5162ccd80ea68ec4c2b66a577b95f711689  ./cubic-field-recognition/gate-next/relative-powers.md
 28bb744ef30ec52c4172df90138ffb4436854958514a4458818efd287abb8b41  ./cubic-field-recognition/gate-next/relative.md
@@ -278,7 +278,7 @@ f22376ac2b2039b11ace9677ec3a3057f54edf44f491e6f5ddc7e281935a8b33  ./cubic-field-
 217fb58ce27a88e0fdd65ef2be994c2b3c0143f1aac0cece9dfbb797383162ce  ./cubic-field-recognition/sections/recover.tex
 8fe693343dd0b12c781355d5dd9a59f2a6f0ae604b287b757dd8350c642083d8  ./cubic-field-recognition/sections/relaxation.tex
 1727ee557934b43b84aea988700fb93509725cfb900a9cfc50c1253ee93aa4e0  ./cubic-field-recognition/sections/synthesis.tex
-fdeeb754810f7079fc3f2cc857950a51ae877a83f3ec304bf8ebf418e14a14c5  ./cubic-field-recognition/SHA256SUMS
+f59e7a6417781385d2e0f741b1d0e9681ba7d6608327513b40bd2b0ec8509e61  ./cubic-field-recognition/SHA256SUMS
 14b439de63e6b57b6c5792381b4db9be9d573139ce2de46b390c64334aa16fa8  ./cubic-field-recognition/SOURCE-BLOBS.tsv
 3aff609fc512dcda905e4f6cd831d49d7ecaf8797eac542eefe3765b2a3e743a  ./de-sitter-witnesses/casimir.py
 a9eae3c0c87d4a61288f7d0a881cfac7bb394ef233b048d991182a749d2e844b  ./de-sitter-witnesses/check_bulk.py
