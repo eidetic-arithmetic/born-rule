@@ -1,6 +1,8 @@
 # Sharp universal minimum output count for fixed integer Born gates
 
-**Latest (26 December 2026 UTC):** [the output theorem](four-or-six.md#the-output-theorem) excludes five as a minimum; the possible scalar minima are 3, 4, 6. [Eighth continuation and replay](#eighth-public-continuation--26-december-2026-utc-through-184129).
+**Latest output-count result (26 December 2026 UTC):** [the output theorem](four-or-six.md#the-output-theorem) excludes five as a minimum; the possible scalar minima are 3, 4, 6. [Eighth continuation and replay](#eighth-public-continuation--26-december-2026-utc-through-184129).
+
+**[New circuit-memory and combined conservation proofs, 27 December UTC](#tenth-public-continuation--27-december-2026-utc-through-014510).**
 
 **Public research draft — 26 December 2026 UTC.** Jason Gray. Original proofs from 26 December UTC. The results concern the scalar list axioms and coordinate-root row experiments in the [earlier minimum-output manuscript](../minimum-output-gate/Minimum-Output-Gate-for-the-Born-Rule.pdf) ([exact source](../minimum-output-gate/Minimum-Output-Gate-for-the-Born-Rule.tex)). They do not add physical axioms or derive those axioms from nature. The new proofs are not independently referee-reviewed or Lean-formalized.
 
@@ -144,3 +146,23 @@ These are research drafts about stipulated mathematical list experiments, not de
 The exact [one-entry construction](one-slot-hyperplane.md) and [contact interpolation](one-slot-interpolation.md) are sharpened in [ten counters, one variable entry](ten-counter-one-entry.md) and [one varying occurrence on ten counters](one-on-ten.md) (original source note checkpoint `68924d03d8`). The stipulated external-return integer-gate **list-law existence problem** is claimed co-r.e.-complete with a single varying mixed map occurrence, coefficient one, on ten counters; there is a common moving hyperplane and complementary kernel over a quadratic field, fixed integral lattice return, and opposite spectral radii. With one fixed positive metric preserved by relative maps at each contracting place the dimension is twenty. The [weighted contact lemma](weighted-contacts.md) supplies a separate operator proof allowing a positive algebraic reflection weight. This sharpens the previous four-varying-matrix ten-counter construction, not a claim about arbitrary physical gate measurements or the Born-rule derivation. The distinct fixed mixed cubic order three-output candidate reduction remains a candidate parametrization and does not decide three versus four.
 
 Fresh assertion-enabled Python checks passed: [one slot](check_one_slot.py) (16 finite lifts, 64 coefficient pairs, 4,032 differences, 15 contact patterns), [ten one](check_ten_one.py) (207 contact patterns, 64 coefficient pairs, dihedral similarities), [one on ten](check_one_on_ten.py) (207 patterns, 99 completed rows, inverse bound 4; exact quadratic actions and symbolic quotient). All eight new source files exactly match source snapshot `a4ef9a0ccba50b4703186802d6ab6147781b07ed`. See [source registry](../SOURCE-BLOBS.tsv) and [checksums](../SHA256SUMS). No full independent written-proof audit, Lean proof, or physical interpretation established.
+
+## Tenth public continuation — 27 December 2026 UTC through 01:45:10
+
+**Public research drafts, 27 December UTC.** Original source `36426f0cbaee9494e1382649cd82dfae30f4f10d` (02:42:22 UTC), with the precise development checkpoints below. These are mathematical classifications of specified gates and list/circuit axioms, not additional physical assumptions or a proof of those assumptions. The original Lean certificate does not formalize them.
+
+| Original date UTC, source commit | New written proof |
+| --- | --- |
+| 01:34:42, `f5730a39ad2288c3c051e1b8ca119e30e1518d03` | [Aggregate conservation](aggregate-conservation.md): for repeatable substitutions with disjoint commutation and splittable labels, testing an operated total plus a parallel combined split total forces preservation of every untouched probability; either inequality direction suffices with the single total tested. Under bounded arities and finite-list size the imperfect equality tests give a sharp $1/\log(1/\epsilon)$ spectator-probability stability order, not a full quantitative distance to Born. The note constructs a counterexample with only the single test even for two-slot unitaries. |
+| 01:43:47, `1e1fd5e555a297a4e76d86e9640bb4e03ef9563d` | [Causal histories](causal-histories.md): for the specified cubic three-output gate and histories identified only by interchanging adjacent independent operations, equal simultaneous labels and one aggregate conservation test force vector Born. Matrix histories are classified by compatible Hermitian forms. From a single identity matrix, two independent density matrices remain, one per first input slot; a comparison of $d^2-1$ probabilities at one common final list forces equality. |
+| 01:45:10, `79432ef94db2fe129e3a0f10cdc3924a7a1d37f1` | [Menu duplicates](menu-duplicates.md): finite mixed cubic scalar menus have the same forcing classification even with circuit memory. The duplicate-column/deterministic-list dichotomy uses tests A and B1; the actual forcing equivalence requires exclusion of A and **full** B with a mixed row. For infinite menus with a mixed row, finite forcing submenu or a counterlaw on the descendants of (1). |
+
+All mathematical source dependencies explicitly linked or imported by these notes/checkers were verified already-public and source-matched: [all paired](2026-12-26-all-paired.md), [three vector](2026-12-26-three-vector.md), [three sharp](2026-12-26-three-sharp.md), [one identity](2026-12-26-one-identity.md), [all menus](2026-12-26-all-menus.md), `check_identity.py`, `check_three_vector.py`, `check_menus.py`. The exact original note headers also link a private working handoff; that navigation document is not published. The mathematical statements, proofs and executable dependencies are included.
+
+### Fresh finite replay
+
+- [check_aggregate.py](check_aggregate.py): 2,044 exact binary pair and 210 exact unitary pair tests.
+- [check_causal_histories.py](check_causal_histories.py): scalar twins, minors and both common-final-list experiments in dimensions 1–12.
+- [check_menu_duplicates.py](check_menu_duplicates.py): eight exact pure-word duplicate forests and the mixed B example.
+
+The tests do not replace the all-circuit or infinite-menu proofs. Exact source hashes in [SOURCE-BLOBS.tsv](../SOURCE-BLOBS.tsv). No unpublished three-output arithmetic frontier, private handoff or imported material is included. The fixed-order scalar 3-vs-4 minimum criterion is unresolved.

@@ -617,6 +617,78 @@ def check_transport_moments():
     assert exp_upper(5*EPS)*exp_upper(EPS)*exp_upper(2*EPS)/(3*Q(".987"))<Q(".34")
 
 
+def check_speed_change():
+    """Stationary estimate, bias from the start, and rate of the process."""
+    k, h = Q(".987"), Q("1.005")
+    g = exp_upper(3*EPS)
+    assert 1+9*EPS-1/(h*g)<Q(".014")
+    assert g/k-1+9*EPS<Q(".014")
+    assert h*exp_upper(4*EPS)/k<Q("1.02")
+    assert exp_upper(8*EPS)/k*Q("2.31e-15") < Q("2.35e-15")
+    assert Q("2.35")/(3*Q("2.31")) < Q(".34")
+    assert (g-1)/k < Q("3.25")*EPS
+    assert h*exp_upper(2*EPS)*(exp_upper(2*EPS)-1)/k < Q("3.25")*EPS
+    assert h*exp_upper(2*EPS)/k**2 < Q("1.05")
+    assert 2**2*(16**2+44**2) < (16*Q("6.5"))**2
+    assert Q("4.9")<16*Q("1.05") and 7<Q("2.65")**2
+    assert Q("1.016")*(13*Q("2.65")+16)/2<26
+    assert 2*Q("1.02")+Q(".028")*3<Q("2.13")
+    assert Q(".028")*3*Q("1.02")<Q(".086")
+
+    def root(n):
+        return Q(isqrt(n.numerator*10**60//n.denominator)+1,10**30)
+
+    def price(p,q):
+        return (Q("6.5")*EPS*root(11630*p)
+                +Q("1.05")*root(Q(426000000,4)*q*Q("4.7e-15")))**2
+
+    bias = 26*price(Q(78),Q(13))
+    assert bias < Q(".00205")
+    u, v = Q(9), Q("4.5")
+    emin = Q(".985")
+    price1 = price(u/emin**10,(u-1)/(v*emin**9))
+    price2 = price(u*(u+1)/emin**11,(u-1)*u/(v*emin**10))
+    law = (Q("2.13")*price1+Q(".086")*price2)/2
+    assert law < Q(".000017")
+    assert Q("1.02")*Q(".0041")+Q(".00205")+Q(".000017")<Q(".0063")
+    print("Optical generator, bias",float(bias),"speed cost",float(law))
+
+
+def check_closed_row():
+    """Projection onto the unadjusted closed circle and the short-fiber remainder."""
+    k, h, w = map(Q, (".987","1.005",".0034"))
+    p,r,s,a,z = map(Q, ("8.3e-9","5.9e-9","3.59e-7","3.574e-7","5.4e-12"))
+    b, eta = Q("7.5")*EPS, 7*EPS
+    L,X0 = fields(PI_HI)
+    assert max(U,V,Z)/(2*PI)<32
+    assert sum(t*t for t in X0[0][:-1])*Q("1.008")**2<Q("5.9e-9")**2
+    assert abs(X0[0][-1]) < s
+    ref = VOLUME/2*r*z*(Q("1.04")*eta+Q("7.2")*EPS+(exp_upper(b)-1)/k)
+    horizontal = VOLUME/2*eta*z*exp_upper(Q("8.5")*EPS)*Q("4.82e-8")/k**2
+    deviation = Q(".0035")*s+(Q("5.9e-9")+z+(exp_upper(b)-1)*(s+z))/k
+    vertical = VOLUME/2*eta*z*deviation
+    # Pay for all derivatives out of the reserved curvature square.
+    coeff = Q("4.001")*32*s*z
+    quadratic = Q(".0007")
+    assert (Q(".00074")-Q(".000031"))/h>quadratic
+    price = VOLUME/2*coeff**2/(4*quadratic)
+
+    h1,h2 = w*Q("4.4e-11"),w*Q("5.84e-9")
+    diag = VOLUME/2*b*(Q(".0035")*r*r+(2*r*h1+(w*r)**2)/k)
+    off = 3*EPS*(Q(".0035")*18000+VOLUME/2*(h1*s+r*h2)/k
+                 +(w*18000+w*w*VOLUME*p*r/2)/k)
+    constant = Q(".00038")+diag+off+Q(".00004")
+    print("Closed row", *(float(x) for x in (ref,horizontal,deviation,vertical,price,diag,off,constant)))
+    print("Closed row net price",float((ref+horizontal+vertical+constant)*Q("4.001")+price))
+    assert ref<Q(".000159") and horizontal<Q(".000422")
+    assert deviation<Q("7.25e-9") and vertical<Q(".000062")
+    assert price<Q(".000000005")
+    assert diag<Q(".000210") and off<Q(".000493") and constant<Q(".001123")
+    assert Q("4.001")*sum(map(Q,(".001123",".000159",".000422",".000062")))+price<Q(".0071")
+    assert Q(".0153")+Q("4.001")*Q(".0095")-Q(".0071")>Q(".0462")
+    assert Q(".0462")+Q(".0069")-Q(".0053")>=Q(".0478")
+
+
 def main():
     first,second,third,third_error,mr = angular_moments()
     test_axes(first,second)
@@ -631,6 +703,8 @@ def main():
     check_harmonic_response()
     check_transport_geometry()
     check_transport_moments()
+    check_speed_change()
+    check_closed_row()
 
 
 if __name__ == "__main__":
