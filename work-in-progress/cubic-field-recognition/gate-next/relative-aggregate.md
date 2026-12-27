@@ -1,5 +1,7 @@
 # Stability from one relative comparison
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 27 December 2026 · [The experiment with individual comparisons](relative.md#the-experiment-and-the-bounds) · [One combined total](aggregate-conservation.md#what-to-measure) · [Checks](check_relative_aggregate.py)
 
 Take the [standard gate](2026-12-26-three-sharp.md#the-gate-and-its-minimum) on the vector lattice $\mathcal O^d$. Use the notation of [the relative theorem](relative.md#the-experiment-and-the-bounds), in particular $|x|=\|\tau x\|$. Use actual lists on the descendants of any one nonzero preparation, with the usual probability, permutation and zero conventions. For every triple of distinct positions, allowing fresh zeros, ask just that

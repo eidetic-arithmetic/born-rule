@@ -1,5 +1,7 @@
 # Tomography from one identity with the sharp leading cost
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Standard three-output gate](2026-12-26-three-sharp.md#the-gate-and-its-minimum) · [Coordinate-root experiment](2026-12-26-three-vector.md#exactly-how-many-applications-identify-the-state-from-the-final-list) · [Exact checks](check_identity.py)
 
 ## The bound

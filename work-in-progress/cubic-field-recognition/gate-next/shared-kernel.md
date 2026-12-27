@@ -1,5 +1,7 @@
 # A convolution test for mixed maps with a common kernel
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [The functional criterion](nonquadratic-images.md#an-exact-criterion-with-one-nonperiodic-hyperplane) · [Six counters](#a-complete-family-on-six-integer-counters) · [Noncommuting maps](#a-noncommuting-family) · [Checks](check_shared_kernel.py)
 
 ## The test on the group of relative maps

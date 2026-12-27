@@ -1,5 +1,7 @@
 # A finite decision for commuting gates with arbitrary return
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Handoff](HANDOFF-2026-12-26.md) · [Mixed-path theorem](2026-12-26-external.md#the-part-of-the-law-forced-by-infinitely-many-mixed-outputs) · [Conserved forms](2026-12-26-commuting.md#all-the-data-from-one-specified-start)
 
 ## Decision theorem

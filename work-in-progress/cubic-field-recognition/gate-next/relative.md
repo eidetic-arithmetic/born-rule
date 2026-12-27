@@ -1,5 +1,7 @@
 # A sharp relative stability theorem for the Born law
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 27 December 2026 · [The gate and exact theorem](2026-12-26-three-sharp.md#the-gate-and-its-minimum) · [Absolute errors](stability.md#the-test-and-the-answer) · [Circuit checks](check_relative.py)
 
 An arbitrarily small **absolute** error allows a probability arbitrarily close to the opposite of the Born reading on two scalar entries. With **relative** errors on the full list comparisons the worst error on $n\ge2$ entries is

@@ -1,5 +1,7 @@
 # A gate for the zeros of a two-sided recurrence
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Spectral theorem](hyperplane-spectrum.md#the-spectral-test) · [Exact matrices on nine counters](check_integer_orbits.py) · [Effective zero sets](../../../ops/repo-map-2026-12/literature-and-priority/dossiers/skolem-decision.md#the-first-week-of-statements-and-the-first-proof-records)
 
 ## The line test is decidable

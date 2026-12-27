@@ -1,5 +1,7 @@
 # A Born law with no individually sufficient mixed map
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Hyperbolic return theorem](2026-12-26-hyperbolic.md#decision-and-arithmetic-criterion) · [Exact checker](check_hyperbolic_examples.py)
 
 There is a paired gate on six integer counters whose unique list law is the complex two-coordinate Born rule. The pure return and mixed maps do not all commute. The determinant of every mixed map is a power of two in absolute value and the return is unimodular. Every mixed map fails the local copying test on some label. At the common prime two no label fails the test for all maps at once.

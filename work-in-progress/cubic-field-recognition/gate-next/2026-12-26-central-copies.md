@@ -1,5 +1,7 @@
 # When one occurrence can copy itself
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Central powers and existence](2026-12-26-central.md#the-result) · [One form throughout the history](2026-12-26-history.md#the-history-theorem)
 
 ## A criterion for a prescribed list

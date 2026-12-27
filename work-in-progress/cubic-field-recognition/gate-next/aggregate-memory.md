@@ -1,5 +1,7 @@
 # One noisy total when histories need not agree
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 27 December 2026 · [One total on actual lists](relative-aggregate.md) · [Circuit conventions](causal-histories.md#experiment-and-result) · [Checks](check_aggregate_memory.py)
 
 The collision circuit on an orbit of signed permutations returns to its starting list. An apparatus remembering its history can change the readings there. Run **two** such circuits on disjoint lists. Their repetition counts are two independent coordinates. The comparison of three paths in this grid controls the drift even if the two lists form a tiny part of the whole probability space.

@@ -1,5 +1,7 @@
 # One four-output gate for every complex dimension
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Paths and pure returns](2026-12-26-external.md) · [List conventions](2026-12-26-all-paired.md#the-gate-and-the-criterion) · [Integer checks](check_four_vector.py)
 
 ## The experiment

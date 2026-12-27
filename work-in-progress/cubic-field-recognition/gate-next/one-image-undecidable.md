@@ -1,5 +1,7 @@
 # Undecidability with one mixed image and one kernel
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [The parity lemma](odd-relations.md#an-undecidable-parity-of-products) · [Similarity convolution](shared-kernel.md#the-test-on-the-group-of-relative-maps) · [List balances](2026-12-26-ranks.md#the-certificate-and-the-representation) · [Exact checks](check_one_image_undecidable.py)
 
 ## One fixed lattice of possible mixed outputs

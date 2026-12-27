@@ -1,5 +1,7 @@
 # Ten counters, one variable entry and one common hyperplane
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 [Operator on three subspaces](one-slot-interpolation.md#the-setting) · [Arithmetic construction](one-slot-hyperplane.md#the-theorem) · [Exact checks](check_ten_one.py)
 
 ## The strengthened theorem

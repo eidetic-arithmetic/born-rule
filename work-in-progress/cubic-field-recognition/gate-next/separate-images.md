@@ -1,5 +1,7 @@
 # Separate mixed readings by restricting the inputs
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [The moving hyperplane](hyperplane-spectrum.md#the-spectral-test) · [All integer-time contacts](integer-orbit-tests.md#contact-equations-when-the-intersection-dimension-changes) · [The rank construction](one-hyperplane.md#get-a-whole-hyperplane-at-one-rank)
 
 ## A decision in arbitrary image dimension

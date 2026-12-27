@@ -1,5 +1,7 @@
 # One mixed map with a hyperplane image
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Line images](rank-one-lines.md#which-laws-exist) · [Ranked readings](2026-12-26-ranks.md#the-certificate-and-the-representation) · [A check on twelve counters](check_one_hyperplane.py)
 
 ## A decision including singular returns to the image

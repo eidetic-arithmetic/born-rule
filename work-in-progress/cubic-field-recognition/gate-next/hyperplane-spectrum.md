@@ -1,5 +1,7 @@
 # Which moving hyperplanes can keep a surplus?
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [One mixed hyperplane](one-hyperplane.md#a-decision-including-singular-returns-to-the-image) · [Line images](rank-one-lines.md#which-laws-exist) · [The full path sum](forward-images.md#collect-all-paths-before-taking-the-limit)
 
 ## The spectral test

@@ -1,5 +1,7 @@
 # When conservation of a combined probability protects every other outcome
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 27 December 2026 · [The list axioms](2026-12-26-all-paired.md#the-gate-and-the-criterion) · [Three outputs](2026-12-26-three-vector.md#one-gate) · [Exact checks](check_aggregate.py) · [Handoff](HANDOFF-2026-12-26.md)
 
 A gate changes a block of a probability list. Measure only the total probability on its outputs. In the second experiment run the gate alongside a split of one more entry, and measure only the total on **all** the outputs together. There is no need to compare any individual untouched outcome, even in the second experiment.

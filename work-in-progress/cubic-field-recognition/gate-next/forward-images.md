@@ -1,5 +1,7 @@
 # A quadratic obstruction from a family of singular images
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [The list axioms](2026-12-26-all-paired.md#the-gate-and-the-criterion) · [Ranks from balances](2026-12-26-ranks.md#the-certificate-and-the-representation) · [Place tests](2026-12-26-periodic-places.md#what-the-tests-mean)
 
 ## Which quotient must occur

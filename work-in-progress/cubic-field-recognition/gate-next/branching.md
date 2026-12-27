@@ -1,5 +1,7 @@
 # A copy can use a singular branch for the leading term
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Local notation](partial-fitting.md#decision-on-the-unit-summands) · [Inverse paths and orbit obstructions](partial-orbits.md) · [Checks](check_partial_orbits.py)
 
 ## A finite branching test

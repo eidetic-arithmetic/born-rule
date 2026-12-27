@@ -1,5 +1,7 @@
 # A finite joint-prime criterion for two-input gates with no zero entries
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Three-output theorem](2026-12-26-three-test.md) · [Difference-output criterion](2026-12-26-difference-gates.md) · [An example missed by single-prime tests](2026-12-26-difference-gates.md#an-example-where-every-single-prime-passes)
 
 ## The criterion

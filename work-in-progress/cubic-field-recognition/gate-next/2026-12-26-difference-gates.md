@@ -1,5 +1,7 @@
 # Which symmetric pairs with difference outputs force Born?
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Earlier minimum-output paper](../minimum-output-gate/Minimum-Output-Gate-for-the-Born-Rule.tex#L91-L123) · [Original list argument](../sections/onegate.tex#L61-L116)
 
 ## The criterion

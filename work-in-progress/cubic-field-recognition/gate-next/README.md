@@ -1,5 +1,7 @@
 # Sharp universal minimum output count for fixed integer Born gates
 
+**Attribution edition (27 December 2026 UTC): Jason Gray and Nick Etz, Eidetic Arithmetic research programme.** Current manuscript copies carry this visible credit; the mathematics, acknowledgments and independent-review labels are unchanged. The exact prior source edition remains at public commit `6f52fb89edaa1d87c451022b27d90b41f774c352`. Source Git identities and historical source checksums below (or in SOURCE-BLOBS.tsv) describe those original bytes, not the credit-only editions. See [credit-edition ledger](../../ATTRIBUTION-EDITION.tsv) and current checksum manifests. Where an existing PDF is present, its title-page header and author metadata were amended without replacing the historical byline or rebuilding the mathematical pages.
+
 **Latest output-count result (26 December 2026 UTC):** [the output theorem](four-or-six.md#the-output-theorem) excludes five as a minimum; the possible scalar minima are 3, 4, 6. [Eighth continuation and replay](#eighth-public-continuation--26-december-2026-utc-through-184129).
 
 **[New circuit-memory and combined conservation proofs, 27 December UTC](#tenth-public-continuation--27-december-2026-utc-through-014510).**

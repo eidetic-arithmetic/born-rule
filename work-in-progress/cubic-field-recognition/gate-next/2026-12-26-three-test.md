@@ -1,5 +1,7 @@
 # A finite test for every three-output Born gate
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Experiments](../minimum-output-gate/Minimum-Output-Gate-for-the-Born-Rule.tex#L91-L123) · [Difference gates](2026-12-26-difference-gates.md) · [Three primitive rows](2026-12-26-primitive-rows.md)
 
 ## Classification of individual gates

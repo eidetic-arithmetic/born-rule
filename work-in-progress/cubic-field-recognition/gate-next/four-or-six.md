@@ -1,5 +1,7 @@
 # Five is never the minimum
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [The test at two](four-at-two.md#a-test-modulo-four) · [The five-output construction](five-or-six.md#the-classification) · [Three outputs](2026-12-26-three-orders.md#the-order-criterion) · [Checks](check_four_or_six.py)
 
 ## The output theorem

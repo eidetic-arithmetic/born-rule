@@ -1,5 +1,7 @@
 # An annulus of possible roots for the law on a shared image
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Nonquadratic surplus criterion](nonquadratic-images.md#an-exact-criterion-with-one-nonperiodic-hyperplane) · [Similarities](shared-kernel.md#the-test-on-the-group-of-relative-maps) · [Checks](check_relative_powers.py)
 
 ## An exact test when the relative maps change shape

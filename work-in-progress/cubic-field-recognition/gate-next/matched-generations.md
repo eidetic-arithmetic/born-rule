@@ -1,5 +1,7 @@
 # Sharp Born stability from a combined total, even with circuit memory
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 [Original relative theorem](relative.md#the-experiment-and-the-bounds) · [Subsequent aggregate theorem](relative-aggregate.md#a-comparison-at-the-first-repeated-remainder) · [History convention](causal-histories.md#experiment-and-result)
 
 The combined test gives the same sharp total variation bound as the full comparisons. Two steps close the questions left in [db2b7f0](https://github.com/Jason1649/Math/commit/db2b7f0da2fddec05e0ccf6380b0065a57a5c8d1). First split **both** entries for the same number of generations. A change in a spectator is multiplied by the number of generations, while the error in comparing the two families of leaves is charged only once. Second, build a sequence of intermediate sizes **from the smaller scales upwards**. After each stage keep the total of the completed part and distribute it in Born proportions for bookkeeping. This avoids summing a worst-case cumulative error over all cutoffs.

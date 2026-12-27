@@ -1,5 +1,7 @@
 # Three outputs on the standard vector lattice and a unary obstruction
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Sum-zero lattice and coordinate experiments](2026-12-26-three-vector.md) · [Four-output construction](2026-12-26-four-vector.md) · [Scalar difference gate](2026-12-26-difference-gates.md#the-criterion) · [Handoff](HANDOFF-2026-12-26.md)
 
 ## The gate and its minimum

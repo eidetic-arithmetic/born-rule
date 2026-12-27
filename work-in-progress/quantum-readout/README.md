@@ -1,5 +1,7 @@
 # A finite game at the end of a chain
 
+**Attribution edition (27 December 2026 UTC): Jason Gray and Nick Etz, Eidetic Arithmetic research programme.** Current manuscript copies carry this visible credit; the mathematics, acknowledgments and independent-review labels are unchanged. The exact prior source edition remains at public commit `6f52fb89edaa1d87c451022b27d90b41f774c352`. Source Git identities and historical source checksums below (or in SOURCE-BLOBS.tsv) describe those original bytes, not the credit-only editions. See [credit-edition ledger](../ATTRIBUTION-EDITION.tsv) and current checksum manifests. Where an existing PDF is present, its title-page header and author metadata were amended without replacing the historical byline or rebuilding the mathematical pages.
+
 **Public research draft — 27 December 2026 UTC.** Jason Gray mathematics programme. This is a mathematical analysis of quantum observables, computability and effective reporting, not an experimentally realizable halting oracle, a physical universal impossibility theorem, or part of the Born-rule Lean formalization.
 
 [Exact LaTeX source](One-Game-and-a-Detector.tex) · [Source provenance](SOURCE-BLOBS.tsv) · [Checksums](SHA256SUMS). Source snapshot `efda039a7376c42c8fdf0dda249317fec3a9b50c` at 04:42:12 UTC, latest endpoint continuation `83184634fc`. A compiled PDF and independent executable checker did not exist at the source pin; no fresh analytic audit or compilation is claimed.

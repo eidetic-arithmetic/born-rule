@@ -1,5 +1,7 @@
 # All the integral directions of a three-output gate occur
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [The fixed-order cubic](dual-cubic.md#from-six-coefficients-to-three-integers) · [The probability criterion](2026-12-26-three-test.md#classification-of-individual-gates) · [Exact checks](check_dual_cubic.py)
 
 ## Realization theorem

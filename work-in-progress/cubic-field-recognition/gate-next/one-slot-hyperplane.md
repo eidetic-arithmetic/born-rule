@@ -1,5 +1,7 @@
 # A single varying mixed entry on a common moving hyperplane
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 [Operator construction](one-slot-interpolation.md#the-setting) · [List problem](odd-relations.md#one-variable-matrix) · [Checks](check_one_slot.py)
 
 ## The theorem

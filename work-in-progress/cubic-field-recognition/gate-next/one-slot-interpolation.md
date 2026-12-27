@@ -1,5 +1,7 @@
 # One variable summand and intersecting contact sets
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 [Realization on a common hyperplane](one-slot-hyperplane.md#the-theorem) · [Checks](check_one_slot.py)
 
 ## The setting

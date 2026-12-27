@@ -1,5 +1,7 @@
 # Three outputs suffice in every complex dimension, and two cannot suffice
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Four outputs and a finite experiment](2026-12-26-four-vector.md) · [Scalar three-output theorem](2026-12-26-three-test.md#classification-of-individual-gates) · [Checks](check_three_vector.py)
 
 ## One gate

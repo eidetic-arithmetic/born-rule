@@ -1,5 +1,7 @@
 # A finite decision for every paired integer gate
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [The list theorem](2026-12-26-all-paired.md#the-gate-and-the-criterion) · [Handoff](HANDOFF-2026-12-26.md)
 
 **Theorem.** Given a nonempty finite list $\mathcal P$ of integer matrices on $\mathbb Z^n$, $n>0$, and a member $U$, one can decide which of the following holds for

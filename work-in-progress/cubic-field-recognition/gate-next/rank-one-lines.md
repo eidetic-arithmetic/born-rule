@@ -1,5 +1,7 @@
 # When every mixed map has image a line
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Ranks from list probabilities](2026-12-26-ranks.md#the-certificate-and-the-representation) · [Existence with an invertible mixed map](2026-12-26-noncentral-existence.md#the-decision) · [Example checks](check_rank_one_lines.py)
 
 ## Which laws exist

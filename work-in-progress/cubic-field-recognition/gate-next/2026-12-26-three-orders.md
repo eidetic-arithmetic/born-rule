@@ -1,5 +1,7 @@
 # Three outputs and generators of the cubic codifferent
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Gate-level probability test](2026-12-26-three-test.md#classification-of-individual-gates) · [The split-two obstruction](2026-12-26-split-two.md#the-result)
 
 ## The order criterion

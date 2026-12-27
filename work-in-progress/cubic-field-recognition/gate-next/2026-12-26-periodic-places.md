@@ -1,5 +1,7 @@
 # The places that support a periodic return
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Finite reproduction](2026-12-26-periodic.md#the-criterion) · [Earlier decision by invariant quotients](2026-12-26-paired-decision.md#removing-one-layer-at-a-time)
 
 ## The quotient test

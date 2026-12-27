@@ -1,5 +1,7 @@
 # A primitive five-output gate over the order of discriminant minus 431
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [The split-two order](2026-12-26-split-two.md#an-exact-minimum-at-discriminant-minus-431) · [Exact checks](check_five_example.py)
 
 Let $y^3-y+8=0$, $z=(y^2-y)/2$, and $\mathcal O=\mathbb Z+\mathbb Zy+\mathbb Zz$. This is the maximal order of discriminant $-431$ in which two splits completely. Write $\sigma$ for the real embedding and $\tau$ for a nonreal embedding.

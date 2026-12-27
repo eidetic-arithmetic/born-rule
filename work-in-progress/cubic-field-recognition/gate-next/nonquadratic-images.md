@@ -1,5 +1,7 @@
 # The sum can be quadratic when neither term is
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Separating the terms](separate-images.md#a-finite-certificate-for-several-mixed-maps) · [A moving hyperplane](hyperplane-spectrum.md#the-spectral-test) · [Checks](check_nonquadratic_images.py)
 
 ## An exact criterion with one nonperiodic hyperplane

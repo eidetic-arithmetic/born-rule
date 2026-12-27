@@ -1,5 +1,7 @@
 # Persistent Angular Collisions and the Real Spacing Problem
 
+**Attribution edition (27 December 2026 UTC): Jason Gray and Nick Etz, Eidetic Arithmetic research programme.** Current manuscript copies carry this visible credit; the mathematics, acknowledgments and independent-review labels are unchanged. The exact prior source edition remains at public commit `6f52fb89edaa1d87c451022b27d90b41f774c352`. Source Git identities and historical source checksums below (or in SOURCE-BLOBS.tsv) describe those original bytes, not the credit-only editions. See [credit-edition ledger](../ATTRIBUTION-EDITION.tsv) and current checksum manifests. Where an existing PDF is present, its title-page header and author metadata were amended without replacing the historical byline or rebuilding the mathematical pages.
+
 **Public research draft — December 26, 2026 UTC.** Jason Gray. New manuscript research: December 25–26 UTC. **The unrestricted all-real all-frequency gap is still open.** Not a certificate of Yang–Mills mass gap.
 
 - [Current manuscript, §§1–53](Persistent-Collisions.pdf) · [Exact TeX](Persistent-Collisions.tex).

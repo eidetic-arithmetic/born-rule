@@ -1,5 +1,7 @@
 # One varying occurrence on ten counters
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 There are two independent operator proofs at this dimension. The [five-subspace proof](ten-counter-one-entry.md#five-subspaces) uses the arithmetic of the contracting unit to realize two character blocks. Here the operator lemma allows any positive algebraic reflection multiplier. It only requires incidence for the completed rows.
 
 26 December 2026 · [Weighted contact lemma](weighted-contacts.md#what-can-be-rounded) · [Earlier one-entry theorem](one-slot-hyperplane.md#the-theorem) · [Earlier ten-counter theorem](ten-counter-hyperplane.md#the-theorem) · [Checks](check_one_on_ten.py)

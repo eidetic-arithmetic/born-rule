@@ -1,5 +1,7 @@
 # Ten counters suffice for one moving hyperplane and one kernel
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [List gate and parity reduction](odd-relations.md#one-variable-matrix) · [Functional criterion](nonquadratic-images.md#an-exact-criterion-with-one-nonperiodic-hyperplane) · [Checks](check_ten_counter.py)
 
 ## The theorem

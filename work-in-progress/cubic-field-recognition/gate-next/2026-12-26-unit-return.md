@@ -1,5 +1,7 @@
 # What a reversible integer return can hide
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Original field recovery](../sections/recover.tex#L48) · [The relative cubic norm](../sections/minimum-gate.tex#L1) · [Quartic examples and checks](check_unit_return.py)
 
 ## Cubic or quartic

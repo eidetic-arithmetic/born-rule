@@ -1,5 +1,7 @@
 # Which Born experiments survive small errors?
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 27 December 2026 · [Exact vector and matrix theorem](2026-12-26-three-sharp.md#the-gate-and-its-minimum) · [Aggregate tests](aggregate-conservation.md#what-to-measure) · [Checks](check_stability.py)
 
 The vector Born law is unique. Even so, on two inputs of nearly equal marked size one can give the first probability exactly one with arbitrarily small conservation errors. In the scalar experiment a family of starts has uniform stability **if and only if it contains just finitely many projective tuples** over the cubic field. For vectors the precise replacement is a finite cover by linear spaces with proportional Gram matrices.

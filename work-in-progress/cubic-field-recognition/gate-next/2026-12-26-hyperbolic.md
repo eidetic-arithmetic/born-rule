@@ -1,5 +1,7 @@
 # A finite decision for a hyperbolic return
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [General central powers](2026-12-26-central.md#the-result) · [Copying one label](2026-12-26-central-copies.md#global-uniqueness-with-quadratic-readings-available)
 
 ## Decision and arithmetic criterion

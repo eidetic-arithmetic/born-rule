@@ -1,5 +1,7 @@
 # Recovering the field after removing the invisible labels
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Field and probability handoff](HANDOFF-2026-12-26.md) · [The cubic and quartic alternatives](2026-12-26-unit-return.md#cubic-or-quartic)
 
 ## An extremal minimum suffices

@@ -1,5 +1,7 @@
 # Copying with a hyperbolic lattice automorphism
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Arbitrary return, mixed-path theorem](2026-12-26-external.md#the-part-of-the-law-forced-by-infinitely-many-mixed-outputs) · [Earlier central-power criterion](2026-12-26-ties.md#classification-for-central-powers)
 
 ## An exact uniqueness decision without commutation

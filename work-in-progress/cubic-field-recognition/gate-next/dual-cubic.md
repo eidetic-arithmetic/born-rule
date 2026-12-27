@@ -1,5 +1,7 @@
 # One ternary cubic and a unique order for three outputs
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Order and Gram criterion](2026-12-26-three-orders.md#the-order-criterion) · [Every pair of directions](all-directions.md#realization-theorem) · [Checks](check_dual_cubic.py)
 
 ## From six coefficients to three integers

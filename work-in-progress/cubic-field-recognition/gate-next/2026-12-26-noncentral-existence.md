@@ -1,5 +1,7 @@
 # Existence with a hyperbolic return and one invertible mixed map
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Ranks from finite balances](2026-12-26-ranks.md#the-certificate-and-the-representation) · [The uniqueness test for automorphisms](2026-12-26-noncentral.md#an-exact-uniqueness-decision-without-commutation) · [Places for central powers](2026-12-26-central.md#the-result)
 
 ## The decision

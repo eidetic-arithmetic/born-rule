@@ -1,5 +1,7 @@
 # The three-output Born law when the apparatus remembers the circuit
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 27 December 2026 · [The integer gate](2026-12-26-three-sharp.md#the-gate-and-its-minimum) · [Combined totals](aggregate-conservation.md#what-to-measure) · [One identity](2026-12-26-one-identity.md#the-bound) · [Exact checks](check_causal_histories.py) · [Handoff](HANDOFF-2026-12-26.md)
 
 Two preparations may end with the very same list and have different readings. Suppose only that interchanging independent operations has no effect and that two equal labels **present together** have equal probabilities. A single aggregate conservation test still forces the vector Born law at every circuit. Matrix labels exhibit the limit of this conclusion. From one identity matrix there are exactly two independently selectable density matrices, one per choice of first input slot. One comparison on a shared final list identifies the two.

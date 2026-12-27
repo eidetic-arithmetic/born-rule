@@ -1,5 +1,7 @@
 # Which noncommuting gates force the probabilities?
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Field and probability handoff](HANDOFF-2026-12-26.md) · [The question about histories](../../cubic-transfers/Handoff-2026-12-26.md#look-for-two-probability-laws-in-what-survives-every-circuit)
 
 The eventual-space conjecture in the handoff holds. A second law on actual lists is always detected by two conserved forms on one rational invariant space. The substitutions may be singular. Even a rule on the descendants of just one starting list gives the starting probabilities by a conserved quadratic form, provided every gate must preserve the operated mass, including when all of its outputs are zero.

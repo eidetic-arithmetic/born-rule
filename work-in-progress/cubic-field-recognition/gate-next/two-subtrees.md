@@ -1,5 +1,7 @@
 # Two subtrees suffice when one local direction contracts
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [The gate and its probabilities](2026-12-26-external.md#the-part-of-the-law-forced-by-infinitely-many-mixed-outputs) · [Unit spaces](partial-fitting.md#decision-on-the-unit-summands) · [Checks](check_two_subtrees.py)
 
 ## The decision

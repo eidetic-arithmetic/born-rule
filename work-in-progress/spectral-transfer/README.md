@@ -1,5 +1,7 @@
 # Spectral Transfer
 
+**Attribution edition (27 December 2026 UTC): Jason Gray and Nick Etz, Eidetic Arithmetic research programme.** Current manuscript copies carry this visible credit; the mathematics, acknowledgments and independent-review labels are unchanged. The exact prior source edition remains at public commit `6f52fb89edaa1d87c451022b27d90b41f774c352`. Source Git identities and historical source checksums below (or in SOURCE-BLOBS.tsv) describe those original bytes, not the credit-only editions. See [credit-edition ledger](../ATTRIBUTION-EDITION.tsv) and current checksum manifests. Where an existing PDF is present, its title-page header and author metadata were amended without replacing the historical byline or rebuilding the mathematical pages.
+
 **Research drafts — 23 December 2026.** Jason Gray. Four manuscripts extracted from the spectral-faithfulness program. The original papers and source versions are preserved alongside the later archival snapshots, not Lean certifications or refereed publications.
 
 ## December 26 UTC research draft update (original December 23 UTC proofs)

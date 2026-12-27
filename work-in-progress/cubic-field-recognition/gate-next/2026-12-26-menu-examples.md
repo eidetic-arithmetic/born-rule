@@ -1,5 +1,7 @@
 # Separate obstructions and a connected three-input gate
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [The menu theorem](2026-12-26-all-menus.md#a-decision-procedure) · [Exact arithmetic](check_menus.py)
 
 Let $\theta^3=2$ and work over $\mathbb Z[\theta]$. Write an element by its three coordinates on $1,\theta,\theta^2$. For any such element $s=(a,b,c)$, the quantity $\nu(s)=|\tau s|^2$ is the real embedding of its cubic adjugate

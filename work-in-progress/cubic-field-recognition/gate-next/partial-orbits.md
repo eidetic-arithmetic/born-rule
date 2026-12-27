@@ -1,5 +1,7 @@
 # When mixed maps exchange unit and contracting directions
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Decision with invariant summands](partial-fitting.md#decision-on-the-unit-summands) · [Existence](2026-12-26-noncentral-existence.md#the-decision) · [Exact checks](check_partial_orbits.py)
 
 Use the lattice, gate, notation and [list axioms](2026-12-26-all-paired.md#the-gate-and-the-criterion) of the linked decision. Suppose $U$ is nonsingular and hyperbolic and at least one mixed letter is invertible over $\mathbb Q$. Impose **neither** of the two local invariance hypotheses. We give finite sufficient tests in each direction. A pair of gates below has the same conserved ray and opposite answers to uniqueness.

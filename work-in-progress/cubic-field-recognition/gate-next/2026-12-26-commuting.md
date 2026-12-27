@@ -1,5 +1,7 @@
 # What one commuting integer gate determines on every list
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Handoff](HANDOFF-2026-12-26.md) · [Paired gate and conserved readings](2026-12-26-invisible-labels.md#an-extremal-minimum-suffices)
 
 ## The experiment

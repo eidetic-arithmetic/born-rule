@@ -1,5 +1,7 @@
 # Existence of a list law is undecidable on sixteen counters
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [List axioms](2026-12-26-all-paired.md#the-gate-and-the-criterion) · [Ranks from balances](2026-12-26-ranks.md#the-certificate-and-the-representation) · [Quadratic sums with nonquadratic terms](nonquadratic-images.md#an-exact-criterion-with-one-nonperiodic-hyperplane) · [Exact checks](check_odd_relations.py)
 
 ## One variable matrix

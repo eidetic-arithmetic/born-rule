@@ -1,5 +1,7 @@
 # Contact interpolation with unequal weights
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Realization on ten counters](one-on-ten.md#the-result) · [Isometric version](one-slot-interpolation.md#the-setting) · [Checks](check_one_on_ten.py)
 
 ## What can be rounded

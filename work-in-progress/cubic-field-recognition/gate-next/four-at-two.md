@@ -1,5 +1,7 @@
 # The exact obstruction at two through five outputs
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 **Global conclusion.** The [trace and lattice construction](five-or-six.md#the-classification) and then the [joint rotation theorem](four-or-six.md#the-output-theorem) give four outputs for every passing order. Failure gives exactly six.
 
 26 December 2026 · [The scalar residue obstruction](2026-12-26-six-lower.md) · [Six outputs](2026-12-26-six-upper.md#the-result) · [The difference criterion](2026-12-26-difference-gates.md#the-criterion) · [Finite checks](check_four_at_two.py)

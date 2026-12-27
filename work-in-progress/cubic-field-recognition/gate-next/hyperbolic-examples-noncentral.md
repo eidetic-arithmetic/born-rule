@@ -1,5 +1,7 @@
 # An eight-output Born gate with no central return power
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Hyperbolic uniqueness theorem](2026-12-26-noncentral.md#an-exact-uniqueness-decision-without-commutation) · [Exact checker](check_hyperbolic_noncentral.py)
 
 Three mixed maps and a pure return on six integer counters force the two-coordinate Born law on all actual lists. Every positive power of the return fails to commute with each mixed map. No word containing a mixed letter equals a pure return power, even allowing inverse pure steps.

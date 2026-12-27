@@ -1,5 +1,7 @@
 # Undecidability on a common moving hyperplane
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [The list criterion](nonquadratic-images.md#an-exact-criterion-with-one-nonperiodic-hyperplane) · [The parity reduction](odd-relations.md#an-undecidable-parity-of-products) · [Finite checks](check_common_hyperplane.py)
 
 ## Result

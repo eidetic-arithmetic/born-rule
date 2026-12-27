@@ -1,5 +1,7 @@
 # A ten-output gate forcing the Born law
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [Hyperbolic return theorem](2026-12-26-hyperbolic.md#decision-and-arithmetic-criterion) · [Exact checker](check_hyperbolic_small.py) · [Two-component line coverage](hyperbolic-examples.md#the-local-directions-at-two)
 
 Four mixed maps and a pure return on six integer counters force a unique Born law on actual lists. Every mixed map has even determinant and the return is unimodular. Each mixed map has a bad local direction, but the return rotates the three residue lines at the prime where the main mixed map becomes singular. The pure return does not commute with that mixed map.

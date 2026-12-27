@@ -1,5 +1,7 @@
 # Which cubic orders require six outputs?
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 26 December 2026 · [The local test](four-at-two.md#a-test-modulo-four) · [The odd-discriminant case](2026-12-26-odd.md#the-gate) · [The general menu test](2026-12-26-all-menus.md#a-decision-procedure) · [Checks](check_five_or_six.py)
 
 ## The classification

@@ -1,5 +1,7 @@
 # Every forcing cubic menu works with circuit memory
 
+**Eidetic Arithmetic research programme: Jason Gray and Nick Etz.**
+
 27 December 2026 · [The arithmetic tests](2026-12-26-all-menus.md#a-decision-procedure) · [The circuit model](causal-histories.md#experiment-and-result) · [Exact checks](check_menu_duplicates.py) · [Handoff](HANDOFF-2026-12-26.md)
 
 Does the classification of scalar probability gates change when the apparatus can remember the whole circuit, subject only to interchanging independent operations? It does not. The key is a separate dichotomy at the single input $(1)$. Either some finite circuit duplicates every surviving output or there is a deterministic rule on every descendant. This dichotomy also applies to menus without mixing.
