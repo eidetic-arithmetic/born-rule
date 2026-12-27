@@ -1,2 +1,5 @@
 Source snapshot	Source path	Public relative path	Git blob SHA
 efda039a7376c42c8fdf0dda249317fec3a9b50c	research/arithmetic-to-physics/quantum-readout/One-Game-and-a-Detector.tex	One-Game-and-a-Detector.tex	1d788eba362199b6fe9be4cfb597bf8623ecc07f
+25748f58a23ec076830c06a9d3981af0fd1a87bb	research/arithmetic-to-physics/quantum-readout/check_readout.py	check_readout.py	0e61dad6a41cf0d3d76cca2ed1237946779a3c28
+25748f58a23ec076830c06a9d3981af0fd1a87bb	research/arithmetic-to-physics/quantum-readout/Schmidt-Mass.md	Schmidt-Mass.md	6bc2eb56af92a9e281df02f7834a314757ca436b
+25748f58a23ec076830c06a9d3981af0fd1a87bb	research/arithmetic-to-physics/quantum-readout/One-Game-and-a-Detector.tex	One-Game-and-a-Detector.tex	387b85b1adaf002a4429ad7ab035532e91728ba4

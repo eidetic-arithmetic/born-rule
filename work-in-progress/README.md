@@ -13,7 +13,7 @@ Jason Gray.
 | [undecidable-quantum-dynamics](undecidable-quantum-dynamics/) | Positive matrix dynamics versus finite quantum dynamics |
 | [ppt-entanglement-notes](ppt-entanglement-notes/) | Notes on how long and how wide PPT entanglement can be, including [singular rank strata and the matching proofs](ppt-entanglement-notes/notes/ppt-singular-continuation.md) |
 | [quantum-gravity-from-finite-capacity](quantum-gravity-from-finite-capacity/) | Paper 23 of the Math repository, with its Lean |
-| [de-sitter-witnesses](de-sitter-witnesses/) | **Draft:** The Arithmetic of de Sitter Witnesses and [The Compact Charged State](de-sitter-witnesses/compact-charged-state/); conditional model bounds, current comparisons, dressing/radial response thresholds and matched magnetic scalar stress/core-domain tests (862-page source sequel through §371, including conditional regulated pressure obstructions, varying scalar trace, free form and ghost projection, nonlinear warp and a two-endpoint quadratic reference), not an M-theory realization. |
+| [de-sitter-witnesses](de-sitter-witnesses/) | **Draft:** The Arithmetic of de Sitter Witnesses and [The Compact Charged State](de-sitter-witnesses/compact-charged-state/); conditional model bounds, current comparisons, dressing/radial response thresholds and matched magnetic scalar stress/core-domain tests (1,017-page source sequel through §469, including conditional regulated pressure obstructions, varying scalar trace, free form and ghost projection, nonlinear warp and a two-endpoint quadratic reference), not an M-theory realization. |
 | [spectral-faithfulness](spectral-faithfulness/) | **Draft:** Spectral Faithfulness under Arithmetic Refinement; all-frequency reciprocal-mesh gap argument for the original SU(3) walk, with uniform arbitrary-spacing question still open. |
 | [spectral-transfer](spectral-transfer/) | **Drafts:** Four spectral-comparison manuscripts, pinned dependency, earlier context and independent reciprocal-mesh audit. |
 | [persistent-collisions](persistent-collisions/) | **Research drafts:** Persistent Angular Collisions and extended Spectral Faithfulness audit; conditional all-real gap reductions, common spectral edge, two loop clocks and obstructions to energy charging, all-real high-frequency lower bound c/log h and growing-cutoff exact gap, not an unrestricted all-real theorem. |
@@ -24,7 +24,7 @@ Jason Gray.
 
 | [quantum-readout](quantum-readout/) | Exact detector models of a noncomputable game value; computable finite prefixes and finite-report obstruction, endpoint and finite-action limits. No operational halting oracle or general physical no-go. |
 
-**27 December UTC continuation:** compact-state §§1–423 and sharp relative Born stability; see the linked folder guides for conditional scope.
+**27 December UTC continuation:** compact-state §§1–469, sharp relative Born stability and one-total uniqueness for fixed finite commuting counter histories, with the expanded quantum detector and conditional exact-algebra digit access; see the linked folder guides for exact hypotheses and unresolved physical realization. [Source and joint-credit records for this continuation](SOURCE-CREDIT-2026-12-27-0642.tsv).
 
 See also the [critical Ising correlation amplitude sequel](https://github.com/eidetic-arithmetic/infinite-randomness-quantum-ising-criticality/tree/main/research-drafts/critical-correlation-amplitudes) in the dedicated Ising repository.
 

@@ -1,4 +1,4 @@
-"""Geometry bounds and an exact two-channel check for II §§420–423.
+"""Geometry bounds and an exact two-channel check for II §§420–423 and §428.
 
 Run python3 -B check_tube_response.py. Matrix identities use SymPy over Q[i].
 Only the last printed diagnostics use decimal approximations.
@@ -44,6 +44,27 @@ def positive(a):
     assert a[0, 0] >= 0 and a[1, 1] >= 0 and a.det().simplify() >= 0
 
 
+def check_deletion(k, dk, v, dv, direct):
+    # Compare inverses after deleting a complex direction in the accretive pencil.
+    vi = clean(v.inv())
+    a, da = clean(k+vi), clean(dk-vi*dv*vi)
+    j = herm(a)
+    positive(j-da.H*j.inv()*da)
+    full = clean(a.inv())
+    frame = Matrix([1, 2-I])
+    compressed = clean(frame*(frame.H*a*frame).inv()*frame.H)
+    z = clean(full-compressed)
+    assert z.rank() == 1
+    equal(frame.H*a*z, zeros(1, 2))
+    for r in (full, compressed):
+        equal(herm(r), r.H*j*r)
+    positive(j.inv()-z.H*j*z)
+    error = (z*da).trace().expand().simplify()
+    assert (error*error.conjugate()).expand().simplify() <= 1
+    # The term independent of the sign cancels in the endpoint difference.
+    assert ((full*da).trace()+(vi*dv).trace()-direct).simplify() == 0
+
+
 def check_channels(scale):
     c = Matrix([[1, 0, 0], [0, 1, 1]])
     # Singular real part. The imaginary coupling also sees its null direction.
@@ -63,6 +84,7 @@ def check_channels(scale):
         direct = (total.inv()*dtotal-inv*dm).trace()
         reduced = (a.inv()*(dv*k+v*dk)).trace()
         assert (direct-reduced).simplify() == 0
+        check_deletion(k, dk, v, dv, direct)
         data.append((k, dk, a, direct))
     (km, dkm, am, minus), (kp, dkp, ap, plus) = data
     assert (ap*am.inv()).det().simplify() == (ap.det()/am.det()).simplify()
