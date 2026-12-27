@@ -11,3 +11,5 @@ The question is which finite experimental readings force a common clock or geome
 - [Pentagon and exchange arity](sections/arity.tex) recover the lattice arity and integral cone with explicit exchange graph assumptions.
 
 The proofs retain exact source citations. They do not identify physical seconds, observed Lorentz signature or gravitational dynamics without additional input. Original filenames and prior credit retained. No private research handoff included.
+
+**Fresh finite replay:** all seven exact Python checkers ran with assertions enabled and passed. Adaptive comparison separates determinants 14 and 15 at the fourth repeat (earlier readings 2,56,110), Hall deficits at least 5,11,23,47; agreement recovers rank 3 and checks depths through d=12; arity verifies 20 rules, 100 hidden quotients and 4,579 descents; cuts check 61 intervals and weighted/exchange cases; reversible gates pass two-, three-, and four-label examples; layer primitive residue checks through p=69; returns recover inverted tick tags, a noncommutative six-tag group and up to twenty satellite laps. No full proof or Lean replay.

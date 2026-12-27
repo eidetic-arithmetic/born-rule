@@ -258,7 +258,7 @@ ec68ad8f3f6a687502f7e05b7af6f94daf07e0568d9ff1b9ca2704e5761424d2  ./cubic-field-
 d458bea2bbb5ee971502d77f35a8fc4c26a058c018ed42f3c2483f490d202a23  ./cubic-field-recognition/gate-next/partial-orbits.md
 286ed2964f0a699795e959c06dea240c818ad6a74ee830a2c33dc807f373f43a  ./cubic-field-recognition/gate-next/plane-phase.md
 09dad2bb9c01b7160002cc800ec8dad637772bfec5e130665e4f2f1e26b819da  ./cubic-field-recognition/gate-next/rank-one-lines.md
-0aee1bd37b3e7470f36e784c72c3a47f96f041590f2733e08879197173ea55cc  ./cubic-field-recognition/gate-next/README.md
+8de0e5d2f4f79d39f4a344e8249ed262820d7d5c60c26b08ada43dbcef01d291  ./cubic-field-recognition/gate-next/README.md
 d4e741a131df6b0c312daad77c2b55c00c0f42c36e6c39a0653f1b693090a2e1  ./cubic-field-recognition/gate-next/relative-aggregate.md
 e69fde8dd3d13ab10d6f5e295f2db5162ccd80ea68ec4c2b66a577b95f711689  ./cubic-field-recognition/gate-next/relative-powers.md
 28bb744ef30ec52c4172df90138ffb4436854958514a4458818efd287abb8b41  ./cubic-field-recognition/gate-next/relative.md
@@ -297,7 +297,7 @@ f22376ac2b2039b11ace9677ec3a3057f54edf44f491e6f5ddc7e281935a8b33  ./cubic-field-
 217fb58ce27a88e0fdd65ef2be994c2b3c0143f1aac0cece9dfbb797383162ce  ./cubic-field-recognition/sections/recover.tex
 8fe693343dd0b12c781355d5dd9a59f2a6f0ae604b287b757dd8350c642083d8  ./cubic-field-recognition/sections/relaxation.tex
 1727ee557934b43b84aea988700fb93509725cfb900a9cfc50c1253ee93aa4e0  ./cubic-field-recognition/sections/synthesis.tex
-61501c5d24471579554c4ad9c2ad2dc06e63ae26359192afccfad8d7fcd912ac  ./cubic-field-recognition/SHA256SUMS
+2d2620fa529215e52acd650e3f7fd39e503fe499eea9d987b184249a6f935f60  ./cubic-field-recognition/SHA256SUMS
 e95326bc2dad18333c05db2375c6734e2ca8819642dbdaf0d2821ab00356729e  ./cubic-field-recognition/SOURCE-BLOBS.tsv
 3aff609fc512dcda905e4f6cd831d49d7ecaf8797eac542eefe3765b2a3e743a  ./de-sitter-witnesses/casimir.py
 a9eae3c0c87d4a61288f7d0a881cfac7bb394ef233b048d991182a749d2e844b  ./de-sitter-witnesses/check_bulk.py
@@ -410,7 +410,7 @@ f68ffb020690e182b7db768d68c031b80c87fb8cd1f2f5859f6ade7ee2e474bb  ./kibble-zurek
 87cadfeb71cd46762de1f798849837da09565aa0e08e4f67276d321430e61897  ./operational-spacetime/check_gates.py
 d67572064f7197fcde036eb574567e4b823cb8b8b5111075d827fd50c61f23ba  ./operational-spacetime/check_layers.py
 960ad551e97a4c5efe60eac1e323294a072e1acd40528e4d2072177cffd320db  ./operational-spacetime/check_returns.py
-714ff98109f5b82e6316ecb766313c4c945d1263c85724d732848636430ce48a  ./operational-spacetime/README.md
+b53ed205c27da4b064a75eed15461fa0625a04551faa3ef8d693e597358e5fa8  ./operational-spacetime/README.md
 7823d232bc72bb65c57f82f66b1f65af910f9c081b44128a6766e5ba48f6eb70  ./operational-spacetime/references.tex
 c0aba5348a7691f858c55ff143ca51ee9e8a207a74754c5bef0abd3ef10fe290  ./operational-spacetime/sections/adaptation.tex
 6aa157cac542b9e180719923935db08c056fb6115654e7df58716df3aa3a67cf  ./operational-spacetime/sections/agreement.tex
@@ -424,7 +424,7 @@ c88668df0b7117609708933bf5589b75d815415afc03fa709713a1cd65343e1a  ./operational-
 406a291f0149574304dbf853771bf4981b8c5cb342125cbe3e06e89f5727e3df  ./operational-spacetime/sections/relations.tex
 219de8790d38dbb3cab3390d486b3067670b79dfbcd37f85ebb7ae82ad4c50bd  ./operational-spacetime/sections/relay.tex
 0d92992bcf4dc7c75529e7f47a451331242cda603d6ffd5c5355489f29b0dd8c  ./operational-spacetime/sections/returns.tex
-97268521cf5b736a88beee7d71ac205b0ac646eece9578141ae8f8ded0e89486  ./operational-spacetime/SHA256SUMS
+ea5dde2114477b9b0030be80eb91ad780fadcf20a23e8f4fdaa2beceb2c74e8d  ./operational-spacetime/SHA256SUMS
 7b59c2b6fc7c100e985875bb6755a1800dc059e48695aaefd1c547ad39c38120  ./operational-spacetime/SOURCE-BLOBS.tsv
 f2903ec8c9ae3d7255c171ad1aaa394db01f4056f7f795476de6818342ae156b  ./operational-spacetime/What-Makes-Time-Necessary.tex
 45c7bdf12b482e334259986230f659349a36049ffb67a68ce03a6c2ab804f091  ./persistent-collisions/AUDIT-Spectral-Faithfulness-cited-source.tex
