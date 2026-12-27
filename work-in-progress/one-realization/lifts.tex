@@ -1,0 +1,233 @@
+\section{How much freedom is in the single list?}\label{sec:lifts}
+
+The preceding calculation would be misleading if no array
+realized curvature, or if treating its entries as the variables
+led to fewer equations than varying the observed fields.
+The next two results test this. Use an observer with $h_o=I$
+and retain the fixed price of $W$ in the star operation. Then
+$\gamma$ is the skew part of $\operatorname{tl}\,p(Z^{-1}\dd Z)$.
+The remaining output rows form a matrix $Q_0$, so that
+\[
+               \Psi=\begin{pmatrix}\chi\\ Z\\ Q_0\end{pmatrix}.
+\]
+We call the array regular if the matrix
+\begin{equation}\label{eq:L}
+    L_0=(Q_0,\partial_0 Q_0,\partial_1 Q_0,\partial_2 Q_0,
+                                   \partial_3 Q_0)
+\end{equation}
+has full column rank at the anchor. This is an open condition.
+
+\begin{theorem}[Local realization and variations]\label{th:real}
+Give any smooth coframe, any $\mathfrak g$ connection and any
+smooth signal with $\chi=\psi^*$ and $\chi\psi<1$ at a point.
+On a neighborhood they occur together in one regular list satisfying
+\eqref{eq:frame}--\eqref{eq:marked} and \eqref{eq:joint}. The same
+holds for analytic data and, with the corresponding ordered
+constant terms, for formal data over $F$. In the last case all
+the rows can be taken over $F$ with its ordinary output price.
+
+At every regular list, arbitrary first variations of these
+observations lift locally to first variations of the list
+preserving the isometry and the two causal tests to first order.
+The lift does not enlarge supports or differentiate the requested
+variations.
+\end{theorem}
+\begin{proof}
+Put $\beta=\delta^{-1}E\otimes I_W+I_2\otimes\pi A$.
+Choose the marked block $Z=\lambda I$ for a small positive
+rational $\lambda$, using the input price on this output
+block. In passing to ordinary output prices we can always
+resolve this block by a fixed injective code and read it by
+a fixed left inverse. Equivalently take any constant invertible
+matrix $Z$ over $F$ of sufficiently small norm. Its derivative
+vanishes. Then
+\[
+      D=I-\psi\chi-Z^*Z>0,\qquad D_0=D(0),\qquad
+      P=(D_0^{-1}D)^{1/2}
+\]
+are defined near the anchor. The series at identity gives
+$P^*D_0P=D$, including formally. To put $Q_0=UP$ it suffices
+to construct
+\[
+ U^*U=D_0,\qquad U^*\dd U=\alpha
+  :=P^{-*}(\beta-\psi\,\dd\chi-P^*D_0\dd P)P^{-1}.
+\]
+This target is skew by differentiating $D=P^*D_0P$.
+
+Here are details ensuring the arithmetic and rank claims.
+Use a constant rectangular $J$ with $J^*J=D_0$, available over
+$F$ by the same resolution into squares. For each member $V$
+of a basis of the skew operators in $D_0$, and for each
+coordinate $x^i$, take the two Cayley paths
+\[
+ g_\pm=(I\pm c x^i V/2)(I\mp c x^i V/2)^{-1}.
+\]
+All $g_\pm$ preserve $D_0$, and $g_\pm^*D_0\dd g_\pm=\pm c\,L_{Vi}$,
+where $L_{Vi}$ is the same for both signs since the paths are
+commuting inverses. At zero $L_{Vi}=D_0 V\,\dd x^i$. These
+forms are a basis near zero. Write $\alpha=\sum a_{Vi}L_{Vi}$
+with real coefficients, rational series in the formal case.
+Their constant terms are independent of $c$.
+
+For $M_0$ pairs use blocks $Jg_\pm$ with squared scalar weights
+$1/(4M_0)\pm a_{Vi}/(2c)$. Choose a large rational $c$ to
+make the weights positive at zero. Use the remaining half for
+the five blocks
+\[
+         (1,x^0,x^1,x^2,x^3)^t\otimes J
+                            \big/\sqrt{1+\sum_i (x^i)^2}.
+\]
+Each positive weight $f$ is a square or, arithmetically, a sum
+of at most four squares. Represent $f(0)$ and multiply the
+coefficients by the series $\sqrt{f/f(0)}$. Stack the blocks
+with these scalar multipliers. Their squared weights sum to one,
+so the terms differentiating the multipliers cancel. The five
+extra blocks contribute no skew derivative. This gives exactly
+$U^*U=D_0$ and $U^*\dd U=\alpha$. The same five blocks supply
+the rank in \eqref{eq:L} at zero, also after multiplication by $P$.
+
+For the infinitesimal assertion let $\dot\psi=u$, $\dot\chi=u^*$
+and $\dot\beta_i=C_i$ be the requested changes. Keep $Z$ fixed.
+Solve algebraically for $V_0=\dot Q_0$ by
+\[
+    V_0^* Q_0=-u\chi,\qquad
+    V_0^*\partial_i Q_0=C_i/2-u\partial_i\chi .
+\]
+A fixed nonsingular minor of $L_0$ suffices locally. Now
+$\dot\Psi^*\Psi=0$ and $\dot\Psi^*\partial_i\Psi=C_i/2$.
+Differentiating the adjoint of the first identity gives
+$\Psi^*\partial_i\dot\Psi=C_i/2$ as $C_i$ is skew. This is
+a tangent to the isometries and yields the requested variation
+even with the mark present. Restrict $C_i$ to the displayed
+coframe and connection summands for tangency to the full test.
+\end{proof}
+
+In particular it is incorrect to infer a differential field law
+from positivity, agreement of cones, or from using the same array
+for the three readings. Arbitrary smooth off-shell jets already
+occur. The regularity assertion concerns infinitesimal variations,
+which suffice for first derivatives of a functional. An exact
+lifting result for finite changes follows next.
+
+\subsection{Counting the underlying records}\label{sec:records}
+
+Use a good odd prime split in $F$ and set
+\[
+ \mathcal R=\Fp[t,x^1,x^2,x^3]/(t^p,(x^1)^p,(x^2)^p,(x^3)^p).
+\]
+Ordinary differentiation is well defined. The split coefficient
+ring of $F$ is two copies with the involution interchanging them.
+Thus the first component of $\Psi$ and that of its adjoint,
+written $\Omega$, are independently specifiable. The other
+components are then determined by transposition with the prices.
+Work on the first component. Write
+\[
+          \Psi=(\chi^t,Z^t,Q_0^t)^t,\qquad
+          \Omega=(\psi,Z',Y_0) .
+\]
+Here $Z'$ is the corresponding block of the adjoint, not a
+derivative. In computing $\gamma$ use both $Z$ and $Z'$.
+All reductions avoid the fixed denominators and preserve the
+ranks used in the linear projections. One may split a larger
+fixed field of matrix coordinates when convenient.
+
+The same formulas also work with the
+\secsrc{source-bridge}{101}{auxiliary exterior words}. Adjoin
+a finite even number of anticommuting labels. The top row
+and its reflected column have odd entries and all other rows
+and columns have even entries. Products are in the order
+displayed. We specify only the two displayed independent arrays.
+To restore the other components, conjugation interchanges the
+two factors and reverses product order. This is a formal extension
+of the two split arrays,
+with no positivity claim for odd scalars. Write $\mathcal R_0$
+for the even coefficient ring, equal to $\mathcal R$ for ordinary
+records. It is local in both cases and $\psi\chi$ has even entries.
+
+\begin{theorem}[Equal fibres, including after a cut]\label{th:uniform}
+Use $N\ge5m$ remaining rows and require a specified $5m$-row
+minor of $L_0$ to be invertible. For each choice of $Z,Z',Q_0$
+passing these tests and invertibility of both marks, every
+$\psi,\chi,\beta$ of the indicated types is obtained by precisely
+\[
+                |\mathcal R_0|^{m(N-5m)}
+\]
+choices of the remaining rows of the adjoint. The count is
+independent of the readings. In particular this holds on
+restriction to \eqref{eq:orthogonal} with $R=0$.
+
+There is a version fixing actual early rows. Use $N\ge6m$ and
+ask that a specified $m$-column minor of $Y_0$ outside the
+selected rows of $L_0$ be invertible. This changes the displayed
+number by a constant factor. Put $p=2j-1$. Keep all raw entries
+and all observed entries through time degree $j-1$ fixed at
+any feasible values. Then all extensions of $\psi,\chi,\beta$
+have equally many raw realizations. Translation of these later
+entries lifts to an action by translations on the raw completions
+of a fixed prefix.
+\end{theorem}
+\begin{proof}
+The equations $\Omega\Psi=I$ and
+$\Omega\,\dd\Psi=\beta+\gamma\otimes I_W$ are exactly
+\begin{equation}\label{eq:rows}
+ \begin{split}
+   Y_0 Q_0&=I-\psi\chi-Z' Z,\\
+   Y_0\partial_i Q_0&=\beta_i+\gamma_i\otimes I_W
+                           -\psi\partial_i\chi-Z'\partial_i Z .
+ \end{split}
+\end{equation}
+These determine the indicated columns of $Y_0$ after free
+choice of all the others. The optional minor is in the free
+columns, changing the number by
+$|\GL_m(\mathcal R_0)|/|\mathcal R_0|^{m^2}$. These are nonempty
+charts. For example take the five blocks $I,tI,x^1I,x^2I,x^3I$
+on the selected rows of $Q_0$. In the ordered construction one
+can reserve an additional small constant invertible block before
+forming $D$, leaving the rank proof intact. Reorder the rows so
+the indicated minors are the ones used.
+
+Now let $u,v,C_i$ be changes of $\psi,\chi,\beta_i$ in $(t^j)$.
+Keep $Z,Z'$ fixed. Write $\Delta\Psi=(v^t,0,U^t)^t$ and
+$\Delta\Omega=(u,0,V)$. Use the extra minor to solve
+$Y_0 U=-\psi v$, supported on those rows. This gives
+$\Omega\Delta\Psi=0$. Use the first minor to solve
+\begin{equation}\label{eq:lifted}
+  VQ_0=-u\chi,\qquad
+  V\partial_i Q_0=C_i-u\partial_i\chi+(\partial_i\Omega)\Delta\Psi ,
+\end{equation}
+supported on the selected columns. All changes start in $(t^j)$.
+By differentiation
+$\Omega\partial_i\Delta\Psi=-(\partial_i\Omega)\Delta\Psi$.
+A product of two changes, even with one derivative, is zero
+since $t^{2j-1}=0$. Thus \eqref{eq:lifted} gives an \emph{exact}
+change of the required values. The coefficients in this linear
+solution depend on the raw entries and their first derivatives.
+They change by at most terms in $(t^{j-1})$ under another such
+lift, hence the change in the solution is zero. The lifts add
+and negation gives an inverse. This proves the equal-size
+assertion by a bijection.
+\end{proof}
+
+Keeping the raw prefix alone would be a mistake. A time derivative
+can see the next raw coefficient. The proof keeps also the
+observed overlap prefix, which is measured on the two sides of
+that cut. Conversely fixing \emph{only} the observed prefix
+already gives uniform fibres by the first part. The stronger
+version permits the observer to remember individual earlier rows.
+
+One can use an oriented coframe section for a given metric near a
+fixed corner. For instance in orthonormal coordinates take the
+series square root of $\eta^{-1}g$ at identity by successive
+lifting, using division by two. Over $F$ one can instead use the
+rational Hermitian basis of \cref{th:exchange}, with its constant
+Gram in place of $\eta$. Every coframe at the same corner and
+metric differs by a unique orthogonal change equal to identity
+there. These changes have a unique spin lift at identity, also
+over the local rings. Indeed the derivative of the two-sided
+determinant action of the two split $\SL_2$ factors is injective
+by testing all matrix units, hence an isomorphism in dimension
+six. Lift one nilpotent layer at a time. Thus using a section, or
+summing over these frames while transforming the signal, differs
+by a field-independent multiplicity. This statement concerns the
+observed fields. In a fixed observer's list a passive boost also
+changes $h_o$ as in Proposition~\ref{pr:vertical}.

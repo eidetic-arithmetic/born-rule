@@ -1,0 +1,161 @@
+\section{A causal algebra for the interacting histories}\label{sec:trees}
+
+The causal form changes with the solution. We show that
+the various forms are the derivatives of one law of response.
+We give the all-order result on formal families, which avoids
+assuming a smooth quotient of the complete space of solutions.
+For the matter controls on a small laboratory it computes
+the Taylor coefficients of the actual nonlinear experiment.
+
+\subsection{Every order of an intervention}
+
+Let $F$ be a smooth invariant local integral with compact
+support in a fixed interior region for histories near $Y$.
+This includes \cref{cor:nonlinearprobe}. Use the equation
+$\mathfrak E(Y_z)=z F'(Y_z)$ and keep the solution equal
+to the original one before the intervention. A prime here
+denotes a variational density. Then for $Y_z=Y+\sum z^n u_n$
+one has, in a choice of gauge at each order,
+\begin{equation}\label{eq:trees}
+          u_n=G^+\left([z^{n-1}]F'(Y_z)-B_n\right),
+                               \qquad B_1=0 ,
+\end{equation}
+with \eqref{eq:lowervertices} for higher orders.
+Indeed the right side inside the parentheses is closed by
+the Noether identity for the modified density and the vanishing
+of all preceding residuals. It is supported to the future of
+a compact set. Thus the construction works to every order by
+\cref{th:wave}. Two solutions in different gauges can be matched
+successively. After matching lower orders the difference is
+a one-sided homogeneous solution at the background, hence
+gauge, removable by a frame and coordinate change of the
+current order. The advanced formula uses $G^-$ instead.
+Iteration is a sum over trees of measured interaction
+coefficients and causal propagation. Products of smooth
+functions suffice. No singular kernels have been multiplied
+at coincident events.
+
+On a regular patch, \cref{th:controls} has a useful formal
+consequence. A prescribed outgoing formal solution differing
+at each order by spacelike compact entries from the incoming
+solution can be matched to any fixed order by successive
+controls with strengths $z,z^2,\ldots$, modulo spacelike
+compact gauge. After matching through $n-1$, the order
+$n$ difference is a homogeneous linearized solution.
+Adding $z^n F_V$ to the control changes that coefficient by
+$G f_V$. Choose it by \cref{th:controls}. For any finite
+number of orders use the finitely many supports and their
+common causal comparison region. This says nothing about
+a common support or convergence as the order increases.
+
+\subsection{The Poisson identity with all gauge terms}
+
+Start with the compact local invariant readings just used,
+and take finite sums, products and the operation
+\begin{equation}\label{eq:poisson}
+               \{F,H\}(Y)=\langle F'_Y,G_Y H'_Y\rangle .
+\end{equation}
+For precision use Taylor expressions near the given solution,
+evaluated on solutions with coefficients in arbitrary finite
+real local commutative algebras with nilpotent maximal ideal
+and residue field $\R$. These include ordinary finite Taylor
+expansions in any number of parameters, and allow one extra
+square-zero variable. Smooth coefficients are evaluated by
+their finite Taylor formulas. Identify expressions agreeing
+on all such solutions. Take them invariant under the
+corresponding changes of frames and coordinates near the
+identity. Use fixed local field charts for off-shell extensions.
+
+\begin{theorem}[Nonlinear causal bracket]\label{th:poisson}
+Equation \eqref{eq:poisson} is a well-defined Poisson bracket
+on the algebra so generated. It is independent of the
+admissible gauge, and vanishes between spacelike separated
+local readings. At zeroth order on the regular patches the
+differentials of the original matter controls already give
+the whole physical test space. The bracket with $F_V$ in
+the second position differentiates the outgoing observation
+in the scattering experiment of \cref{th:steer}.
+\end{theorem}
+
+\begin{proof}
+We include the details needed to justify the formal
+differentiations. In one fixed field chart take
+$P_{\rm g}=P+\widehat T^*Q\widehat T$, undoing the
+congruence in \cref{th:wave} in both terms. Extend the gauge
+coefficients smoothly off shell or freeze them in that chart.
+For an operator change $\Delta$ with nilpotent coefficients
+the causal inverse is the finite series
+\[
+         G^\pm_{\rm new}=\sum_{j\ge0}G^\pm(-\Delta G^\pm)^j .
+\]
+All iterations on the retarded side have a common past
+bound and similarly on the advanced side. The same formula
+works for the gauge-parameter operator. On a solution over
+the finite algebra, \eqref{eq:complex} and the proof of
+\cref{th:wave} hold coefficient by coefficient. In particular
+the causal difference applied to a closed probe is tangent
+to the equations. An invariant functional has closed
+differential there, by testing infinitesimal gauge changes.
+Changing an extension by a function zero on formal solutions
+changes its differential by zero on this tangent, as seen
+by adjoining an independent square-zero variable. This gives
+independence of representatives and gauge invariance, since
+on transported solutions the causal problems are transported
+too, up to the gauge fixing. For infinitesimal transport the
+coefficient supports remain inside the background causal
+bounds.
+
+We justify closure of the class used in this calculation.
+Every directional derivative is taken on smooth entries.
+For a local integral, leaving any one direction open in
+any derivative gives a smooth compact test by transfer of
+derivatives. This property persists under products and
+\eqref{eq:poisson}. Indeed differentiate each causal chain
+using
+\[
+                 \delta G^\pm=-G^\pm(\delta P_{\rm g})G^\pm .
+\]
+An open slot on an end functional has the property by
+induction. At an internal differential vertex, move the
+chain on its left to the other side with the opposite
+causal prescription. The two resulting smooth sections
+overlap only in the causal diamond between the compact
+end supports, so ordinary transfer at this vertex leaves
+a compact smooth test. This proves the assertion also
+with any fixed number of other differentiations. In
+particular all expressions at each stage have compact
+support bounds for the next stage, and the second functional
+derivatives are symmetric by differentiation of the
+finite series.
+
+Skew symmetry follows by causal transposition and the product
+rule gives the derivation law. To verify Jacobi put
+$f=F'$, $h=H'$, $j=J'$ for three such functionals. In the
+cyclic sum of $D\{F,H\}(Gj)$ the second derivatives of the
+functionals cancel by symmetry and skew transposition of $G$.
+Between the two closed end tests the derivative of
+$\widehat T^*Q\widehat T$ in $\delta G^\pm$ contributes
+zero. Each of its terms has a gauge condition on at least
+one outer response, which vanishes by \cref{th:wave}.
+The derivative of the true Hessian gives the symmetric
+third action variation $T_3$. The contributions left are
+the cyclic sum of
+\[
+        -T_3(Gj,G^-f,G^+h)+T_3(Gj,G^+f,G^-h).
+\]
+Upon expanding $Gj=G^+j-G^-j$, terms with each assignment
+of signs cancel in pairs by symmetry. Each term has both
+a future and a past bound, justifying symmetry by compact
+overlap. This proves Jacobi. The other assertions follow
+from causal support and \cref{th:controls,th:steer}.
+\end{proof}
+
+For comparison, the inverse relation of Peierls and the
+formal symplectic form in
+\href{https://arxiv.org/pdf/1402.1282}{Khavkine, Section III}
+uses global conditions on parametrization and recognition
+of gauge. Here \cref{th:separation,th:quotresponse} identify
+the relevant support quotients for these particular fields.
+We have worked with smooth inputs to causal operators.
+Neither a quantum product at a coincident point nor a
+radiative subtraction follows from the tree calculation.

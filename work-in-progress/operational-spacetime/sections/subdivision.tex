@@ -1,0 +1,229 @@
+\section{Measuring an interval by its weakest step}
+\label{sec:subdivision}
+
+We next remove the calibrated counts themselves. First we
+need a fact about spacetime volume under subdivision. The
+dimension $n\ge2$ can now be arbitrary. Continue with a
+smooth spacetime and work locally, inside a sufficiently
+small convex normal diamond with compact closure in a
+larger such patch. Write $\tau$ for true time separation
+in the proof. For a timelike interval define
+\begin{align*}
+ c_n&=\frac{|B^{n-1}_2|}{n\,2^{n-1}},&
+ s_n&=(V/c_n)^{1/n},\\
+ A_n&=\frac{1}{24(n+1)}
+           \left(P+\frac{\mathcal R}{n+2}g\right),&
+ m_k(p,q)&=\max_{p=p_0\ll\cdots\ll p_k=q}
+           \min_i s_n(p_{i-1},p_i).
+\end{align*}
+Here $B^{n-1}_2$ is the spatial Euclidean unit ball.
+Maxima exist by compactness on causal chains. Chains
+with a null or zero step give zero and can be discarded.
+
+\begin{theorem}[The best minimum in a subdivision]
+\label{thm:maxsubdivision}
+Let $\gamma$ be the unit speed geodesic of length $L$
+from $p$ to $q$. Then
+\begin{equation}\label{eq:maxsubdivision}
+ k m_k(p,q)
+   = L+\frac{L^2}{k^2}\int_0^L
+      A_n(\dot\gamma,\dot\gamma)\,dt +O_{p,q}(k^{-4}).
+\end{equation}
+Both even orders occur. No causal regularity of the
+subdivisions, such as a bound on boost relative to the
+central geodesic, has to be imposed.
+\end{theorem}
+
+In particular the largest possible minimum \emph{volume}
+$M_k=c_n m_k^n$ satisfies $M_k/M_{2k}\to 2^n$. The
+$k^{-2}$ coefficient samples more than the curvature at
+one end. It reads an integral along the maximizing
+geodesic. Two subdivision depths cancel this term. The
+question of finding a subdivision with every step above
+threshold uses just a directed path of specified length.
+For the use of single-interval volume distance in the flat
+causal set model see \cite[Section~2]{rideout}.
+
+\subsection{Control close to the light cone}
+
+\begin{lemma}\label{lem:tilteddiamond}
+For any timelike step of chart size $h$ and proper
+length $\ell$, uniformly in its direction,
+\[
+                 s_n=\ell(1+O(h^2)).
+\]
+For unit tangents $U$ in a compact set the more precise
+formula, with integration along the unit speed leg, is
+\[
+       s_n=\ell+\ell^2\int_{\rm leg} A_n(U,U)\,d\tau
+                                     +O(\ell^5).
+\]
+\end{lemma}
+\begin{proof}
+\claim{Arbitrary boosts.}
+Use a smooth orthonormal frame on a slightly larger patch.
+In the first endpoint's normal chart choose the pure boost
+$B$ taking the rest axis to the step direction and rescale
+by the map $z\mapsto\exp_p(\ell Bz)$. Here $p$ denotes
+the first endpoint of this step. On a fixed large ball
+$\ell\|B\|\le C h$ by the bounded inverse normal charts
+and the size of the time column. In the pulled-back
+metric divided by $\ell^2$, the endpoints are $0,e_0$.
+On this ball the metric is Minkowskian to $O(h^2)$
+in $C^1$, uniformly even as $h/\ell$ diverges.
+
+To verify this last estimate, parallel translate the
+initial ordinary frame along each radial segment.
+Curvature components in these frames and their first
+derivatives in the unscaled normal position are bounded,
+by smoothness on a compact set. In the translated
+boosted frame for the scaled metric the four-index
+curvature is multiplied by $\ell^2$ and acted on by
+two copies of $\bigwedge^2 B$. The singular values
+of a boost are $b,1,\ldots,1,b^{-1}$, $b\ge1$, so
+$\|\bigwedge^2 B\|\le b$. Differentiation of the ordinary
+components in $z$ costs at most $C\ell b$. Thus the
+coefficients of the radial Jacobi equation on $0\le r\le1$
+and their $z$ derivatives are $O(h^2)$ in the perturbation
+of $J''=0$. With $J(0)=0$, $J'(0)=w$, integrating twice
+gives $J(1)=w+O(h^2)|w|$ and the same error for the first
+derivatives of the matrix in $z$. Its Gram matrix is the
+claimed normal metric.
+
+For clarity the whole interval stays in this chart at
+bounded $z$. On the Euclidean sphere of radius four a
+point in the future of $0$ has time at least $4/\sqrt2$
+by normal coordinates. It cannot precede $e_0$. Indeed
+the joining geodesic stays in the enlarged scaled ball,
+where time is strictly increasing on future curves.
+For this containment, the geodesic equation has acceleration
+$O(h^2)$ for bounded speeds. Initial velocities in a fixed
+small ball about the chord give endpoints within $O(h^2)$
+of the corresponding flat endpoints. The endpoint map
+covers the target by the fixed point theorem applied to
+the chord velocity minus this continuous error. Use,
+for example, a scaled ball of radius $20$ and velocities
+of norm at most six from $e_0$. Uniqueness in the original
+normal patch identifies this geodesic. Every other point
+of the interval is joined to $0$ inside the interval,
+so exit across that sphere is impossible. Now squeezing
+between flat cones of speeds $1\pm C h^2$ and using the
+volume Jacobian proves the uniform estimate.
+
+\claim{Bounded boosts.}
+The computation of \cref{lem:diamondtime} in dimension
+$n$ adds $P(U,U)\ell^2/12$ in relative volume from the
+moving cap. For the Jacobian the flat means of $t^2$
+and $r^2$, divided by $\ell^2$, are
+\[
+ \frac14+\frac1{2(n+1)(n+2)},\qquad
+ \frac{n(n-1)}{4(n+1)(n+2)}
+\]
+by integration of the two cones. Insert the angular
+mean $(\mathcal R+P(U,U))/(n-1)$ in the spatial term.
+The result for the root is $\ell(1+\ell^2 A_n(U,U)
++O(\ell^3))$. Evaluating at the midpoint changes no
+displayed coefficient.
+
+At fixed midpoint and tangent the normalized volume
+$V/|\ell|^n$ is smooth and even near zero for endpoints
+at parameters $\pm\ell/2$. Here is a way to see smoothness
+despite the tips. Use initial normal coordinates scaled
+by signed $\ell$, with the frame parallel along the axis.
+In the scaled variables $0\le t\le1$ the first radius is
+$t$. The other has the form $(1-t)b(t,n',\ell)$ in
+spatial direction $n'$. Substitute $r=(1-t)b$ into the
+scaled squared separation from $e_0$ and divide by
+$(1-t)^2$. The quotient is smooth by second-order
+vanishing at coincidence, and equals $b^2-1$ at
+$\ell=0$. The implicit function theorem gives the
+smooth root near one and a smooth switching time near
+$1/2$. Integrating the smooth volume density separately
+on the two pieces proves smoothness. Reversal exchanges
+the endpoints. Thus the next relative error after the
+midpoint term is $O(\ell^4)$. The midpoint integration
+rule for $A_n$ now gives the second assertion.
+\end{proof}
+
+\subsection{Where can a winning subdivision go?}
+
+\begin{proof}[Proof of \cref{thm:maxsubdivision}]
+Put $a=L/k$. For a lower bound subdivide $\gamma$ into
+equal integrals of the positive density
+$1+a^2 A_n(\dot\gamma,\dot\gamma)$. The lengths are
+$a+O(k^{-3})$. By \cref{lem:tilteddiamond} each clock
+reading differs from its integral by $O(k^{-5})$.
+This gives the asserted right side as a lower bound
+to the stated accuracy.
+
+Extend the central geodesic a little into the past
+to $p'$. The function $t=\tau(p',\cdot)-\tau(p',p)$
+is smooth on the whole closed interval and has future
+unit vector field $V_0=-\nabla t$. For a maximizing
+subdivision write $D_i$ for increments of $t$,
+$h_i$ for chart sizes, $\ell_i$ for proper lengths
+and $m=m_k$. We have
+\[
+ \sum D_i=L,\qquad h_i\le C D_i,\qquad
+ D_i\ge\ell_i\ge m/(1+C h_i^2).
+\]
+Indeed $dt$ is uniformly positive on future causal
+vectors of unit chart norm. First $\sum h_i^2=O(1)$,
+so $m\le L/(k-O(1))$. Thus
+$\sum(m-D_i)_+=O(k^{-1})$. Since $km\ge L-O(k^{-2})$,
+also $\sum(D_i-m)_+=O(k^{-1})$, proving $D_i=O(k^{-1})$
+for every leg. Repeat with $\sum h_i^2=O(k^{-1})$.
+This yields
+\[
+ m=a+O(k^{-3}),\qquad \sum_i|\ell_i-a|=O(k^{-2}),
+ \qquad E=L-\sum_i\ell_i=O(k^{-2}).
+\]
+For the middle assertion the total shortfall below $m$
+is $O(k^{-2})$ and $\sum\ell_i\le L$. In particular all
+legs have $\ell_i\asymp k^{-1}$, so their geodesic unit
+tangents are bounded, by the normal chart and bounded
+parallel transport along short segments.
+
+Join the subdivision by its geodesic legs to a curve
+$\beta$ parametrized by $t$. Write
+$\beta'=V_0+w$, $w\perp V_0$. Since the length element
+is $(1-|w|_g^2)^{1/2}dt$, we have
+$\int |w|_g^2\,dt\le2E$. The ordinary coordinate distance
+of $\beta$ to $\gamma$ at equal $t$ is $O(\sqrt E)$ by
+the Lipschitz bound on $V_0$ and Gronwall's inequality.
+The integral of $A_n$ on the unit tangents of $\beta$
+with proper length measure therefore differs from its
+central value by $O(\sqrt E)$. Indeed $d\tau/dt$ is
+bounded below on the compact range of unit tangents,
+and the integrand in $t$ is Lipschitz there in position
+and $w$.
+
+Sum the second estimate of \cref{lem:tilteddiamond}.
+Replacing $\ell_i^2$ by $a^2$ in the integral terms
+costs at most $C k^{-2}\sum|\ell_i-a|$. We obtain
+\[
+ k m \le L-E+a^2\int_\gamma A_n(\dot\gamma,\dot\gamma)\,dt
+                +O(k^{-2}\sqrt E+k^{-4}).
+\]
+Completing the square in $\sqrt E$ proves the upper
+bound. Comparison with the lower bound gives the
+additional estimate $E=O(k^{-4})$ for every maximizer.
+Thus every maximizing polygon follows the central
+geodesic to chart error $O(k^{-2})$ at equal $t$.
+\end{proof}
+
+\begin{example}[Both corrections occur]\label{ex:static}
+Use the product of a time line with the unit round
+three-sphere and take endpoints at rest. At fixed
+coordinate time gap $h$ the largest possible volume
+is the rest volume. Each spatial section is contained
+in the smaller of the two spatial balls from the ends,
+and concentric balls attain that bound. Some gap is at
+most $L/k$, so the equal rest subdivision wins. Using
+$8\pi\int_0^{h/2}\int_0^t\sin^2 r\,dr\,dt$ gives
+\[
+ k m_k=L\left(1-\frac{(L/k)^2}{120}
+                   +\frac{(L/k)^4}{22400}
+                   +O(k^{-6})\right).
+\]
+\end{example}

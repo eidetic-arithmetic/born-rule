@@ -1,0 +1,210 @@
+\section{One fermionic transition that sources the geometry}\label{sec:excess}
+
+The single column inverse was proved for an ordinary
+nonzero signal. In a fermionic interpretation the expectation
+of an odd operator in a state of definite parity vanishes.
+We now identify exactly what the nonzero column can be in
+the packet algebra of \cref{th:car}. It will be a transition
+between two preparations. We prove both that its probabilities
+are the ones used in the inverse and that the same two
+preparations source the coupled equations, with a sharp
+cost for the reference. A simultaneous realization of the
+phase of perturbations will then use the same transition.
+
+\subsection{Matching the unit of charge}
+
+Write $\mathcal H=\mathcal H_\Sigma$ and use the convention
+that the inner product is linear in the second argument.
+The self-adjoint charge of the one-packet motion
+$\exp(t\pi X)$ in angular units is $-i\pi X$. Here $\pi X$
+denotes the word representation of $X$, and the $\pi$ in
+$2\pi$ denotes the circular constant. In the action units of
+\cref{th:phase} the integrated gauge source on a slice,
+converted to angular units, is
+\begin{equation}\label{eq:unitmatch}
+       2\pi\lambda\,(\psi,\pi X\psi)_\Sigma
+         =(z,-i\pi X z)_\Sigma,\qquad
+       z=\sqrt c\,\psi,\qquad c=2\pi i\lambda=12\pi\sqrt3 .
+\end{equation}
+The equality can be tested with arbitrary spatial weight
+and a local generator. It uniquely fixes the positive
+conversion of the single packet price when the charge of
+a write is its generator and there is some nonzero current.
+The same conversion gives
+$2\pi\int T_{00}^{\rm signal}=(z,H z)$ on the free flat
+branch by \eqref{eq:wavepair} or the first-order equation.
+This is a matching of the current to the action phase and
+the existing representation. The absolute unit of action
+still matters.
+
+\subsection{A sharp result at an arbitrary reference}
+
+Let $Q$ be any orthogonal projection on the packet space.
+It can be the filled projection in a stationary reference.
+Transport it by the very same Weyl equation as the column.
+Adjoin the one blank position to form
+$\widehat{\mathcal H}=\C\oplus\mathcal H$, with identity
+transport on the blank. This uses the permission to keep
+an output slot apart from the propagating ones. The blank
+carries no spacetime stress or internal current.
+
+\begin{theorem}[Relative occupation, minimal change and exact source]\label{th:excess}
+Suppose $\|z\|_\Sigma<1$. There are two pure occupation
+preparations $\Omega_0,\Omega_1$ over the reference $Q$ with
+one more occupied position in the second. For any physical
+packet $f$,
+\begin{align}
+        (\Omega_0,a(0\oplus f)\Omega_1)&=(f,z)_\Sigma ,
+                                                        \label{eq:matrixelement}\\
+        \gamma_1-\gamma_0&=|z\rangle\langle z| .         \label{eq:difference}
+\end{align}
+Here $\gamma_j$ are their physical one-packet density
+operators. Among all physical reference preparations
+$0\le\gamma_0\le Q$ admitting \eqref{eq:difference}, the
+one constructed has the largest $\gamma_0$ in operator order.
+In particular the least change $Q-\gamma_0$ has rank at
+most one. Keeping $Q$ exactly is possible if and only if
+$Qz=0$.
+
+With the conversion \eqref{eq:unitmatch}, the differences
+of the two current and stress expectations are exactly the
+signal sources of \cref{eq:yangmills,eq:einstein} at every
+station. The statement holds on the same development with
+all its backreaction, in the sense of these relative
+expectations. Every smooth solution has such a realization
+locally. No vacuum projection has to be chosen in order to
+specify the difference.
+\end{theorem}
+
+\begin{proof}
+For a state on the packet algebra define $\gamma$ by
+$\langle c(g)a(f)\rangle=(f,\gamma g)$. Positivity and the
+anticommutation relations imply $0\le\gamma\le I$ by
+testing with $f=g$. An orthogonal projection describes an
+occupation preparation by filling its range and leaving
+its kernel empty. In finite dimensions this is the unit
+wedge of an orthonormal basis of the range. In infinite
+dimensions the finite changes of occupation in a basis
+adapted to the two subspaces give a Hilbert representation
+with the indicated reference vector. Equivalently take the
+limits of these expectations on finite mode polynomials.
+Inserting or removing a packet has norm at most its one-packet
+norm, so approximation in an adapted basis gives the same
+state for all packets. The vacuum line in this representation
+is determined by the empty and filled conditions, and finite
+changes span. Any commuting projection is therefore zero
+or identity. This is the occupation construction used in
+\secsrc{sea-pump}{43}{the charged sea}.
+
+Put $a_0=(1-\|z\|^2)^{1/2}$, $w=Qz$, $u=(I-Q)z$, and set
+\begin{equation}\label{eq:graph}
+ r(z)=(a_0,z),\qquad
+ V_0=\{(- (z,y)/a_0,\ y): y\in Q\mathcal H\},\qquad
+ V_1=V_0\oplus\C r(z).
+\end{equation}
+The graph is closed and $r$ is unit and orthogonal to it.
+Only one direction in $Q\mathcal H$ can tilt into the blank.
+Thus the graph preparation is a finite-dimensional rotation
+of the original one, even over an infinite sea. Fill $V_0$
+and take $\Omega_1=c(r)\Omega_0$. The anticommutator and
+$a(r)\Omega_0=0$ give \eqref{eq:matrixelement}. Orthogonal
+projection onto $V_1$ adds $|r\rangle\langle r|$ and
+compression to the physical positions gives
+\eqref{eq:difference}. In particular the excess of the two
+occupation probabilities in a unit packet is itself the
+positive price of a single transition to the reference line.
+This last experiment includes access to that line.
+
+To see the optimum write $D=Q-\gamma_0\ge0$, supported
+on $Q\mathcal H$. In the two subspaces the upper bound
+$\gamma_1\le I$ reads
+\[
+ \begin{pmatrix}
+ D-|w\rangle\langle w|&-|w\rangle\langle u|\\
+ -|u\rangle\langle w|&I-|u\rangle\langle u|
+ \end{pmatrix}\ \ge0 .
+\]
+The bottom right is strictly positive. Its Schur complement
+gives the exact condition
+\begin{equation}\label{eq:hole}
+                 D\ \ge\ \frac{|w\rangle\langle w|}{1-\|u\|^2}.
+\end{equation}
+For the graph, physical compression of the projection onto
+$V_0$ on $Q\mathcal H$ is
+$(I+|w\rangle\langle w|/a_0^2)^{-1}$. Thus equality holds,
+because $a_0^2+\|w\|^2=1-\|u\|^2$. This also proves the
+assertion for fixed $Q$. Arbitrary signals with negative
+frequency components cannot simply be placed as a positive
+excess on top of a sea already filling those modes.
+
+By \eqref{eq:green} all the constructions commute with
+transport to another Cauchy surface. In particular the
+difference of the spacetime two-point kernels, with both
+arguments transported from the initial packets, is exactly
+\[
+                         c\,\psi(x)\psi(y)^* .
+\]
+This follows first after smearing both entries with smooth
+tests by \eqref{eq:difference} and then as a smooth kernel.
+Use the corresponding spin pairing on the second entry.
+Divide by $c$ for the physical column normalization.
+Apply the gauge matrix and clock contraction of
+\eqref{eq:yangmills} and take the diagonal. Apply also the
+symmetrized difference of the two covariant derivatives
+and coframe contraction of \cref{pr:four} before taking
+the diagonal. The results are exactly
+$\lambda\rho\,\psi^* C^\nu\pi X\psi$ and
+$T^{\rm signal}_{\mu\nu}$. These are subtracted two-point
+expectations. The subtraction is made \emph{before}
+coincidence, so no individual singular expectation has
+been assigned a finite value. The gauge stress, metric and
+Weyl transport in this calculation are those of $Y$.
+Consequently $Y$ with these two states solves the relative
+source equations exactly.
+
+The transition kernel gives the ray measurements
+\eqref{eq:ray} by concentrating smooth receiving packets
+at a point and taking ratios. In a local normal price frame,
+use a common bump times each receiver column, with the
+same normalized shrinking support. The leading factor
+from its integral cancels between numerator and the sum
+over a basis. Smoothness and $\psi\ne0$ give the limit.
+Finally on a sufficiently small Cauchy ball about any
+regular event the integral of the smooth normal price
+is as small as desired. Restrict to its domain of
+dependence, or extend the packet with a smooth cutoff on
+a slightly larger ball and restrict the experiment to the
+smaller diamond. Uniqueness gives the original signal there.
+This completes the proof.
+\end{proof}
+
+\paragraph{The size and the meaning of the comparison.}
+On a complete slice a positive rank-one excess for one pair
+is impossible when $\|z\|^2>1$, by the occupation bound.
+If a sum of independent comparisons is allowed, at least
+$\lceil\|z\|^2\rceil$ are needed for the full two-point
+difference when $z\ne0$, by testing the normalized $z$.
+This number suffices for finite $\|z\|$. Split $z$ by the
+square root of the number of comparisons and add their
+differences. At the equality endpoint use a unit $z$ with
+$V_0=Q\mathcal H\cap z^\perp$ in the physical positions
+and $V_1=V_0\oplus\C z$. This concerns adding current and
+stress readings. A single fermion mode never receives
+occupation larger than one.
+
+The comparison is covariant. The column, the reference
+projector and all receiving packets must be transported
+under a frame change together. The individual preparations
+need not be invariant under a change of charged frame while
+the receiver is held fixed. On the material patch the frame
+can be selected by \cref{th:one}. If the apparatus lacks
+the prescribed common phase or charge reference some of
+the interference readings will be unavailable.
+
+There is a crucial distinction between the two algebras.
+An individual $a(f)$ cannot be translated by a nonzero
+scalar. Its square is zero while $(a(f)+bI)^2$ is not
+for $b\ne0$. Thus one cannot apply \eqref{eq:displace}
+as a translation of that operator. We next realize the
+displacements of the \emph{preparation} using only even
+packet operations and the measured neutral response.

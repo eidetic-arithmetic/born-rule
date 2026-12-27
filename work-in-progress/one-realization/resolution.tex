@@ -1,0 +1,182 @@
+\section{Which resolutions and which quantum records survive?}\label{sec:scale}
+
+The issue raised by
+\prior{continuation-selected-renormalization/Potts-chain.md}{23}{least
+stable memory} and
+\prior{continuation-selected-renormalization/Autonomy.md}{5}{physical
+transitions} is whether the same operation can serve all later
+questions. A map returning a single answer at one scale is
+insufficient. We derive an order of resolutions for the very
+coefficient box in the count. We then give the optimal quantum
+transition for one explicit class of later questions, including
+the cost of preserving everything that those questions can
+detect on inputs entangled with another laboratory.
+
+\subsection{A resolution forced by changes of address}
+
+Consider an ordinary scalar entry of $\mathcal R$ before
+assigning it to a particular field position. An observer
+identifies some records. Require indistinguishability to
+survive addition of any common entry, multiplication by any
+one address variable, and each elementary change of address
+$x_i\mapsto x_i+c x_j$ for $i\ne j$, $c\in\Fp$, including
+time among the indices. These are changes of the coordinate
+description, carrying the clock components along. They are
+not isometries of a fixed array of metric entries.
+
+\begin{theorem}[No other scalar cuts]\label{th:cuts}
+Every such identification is equality modulo a power of
+$\mathfrak m$. Conversely all those powers work. At a given
+limit on the number of scalar messages the finest such
+identification is unique. For equality through degree $k$,
+the largest set of multipliers on which the top pairing can
+be read without any missing coefficient is exactly $J_k$
+of \cref{sec:count}.
+\end{theorem}
+\begin{proof}
+The class of zero is an additive subgroup by translation
+invariance, hence an $\Fp$-space since $p$ is prime. The
+multiplication test makes it an ideal $I$. Apart from the
+zero ideal let $a$ be its least occurring degree. Its leading
+terms of degree $a$ form a nonzero invariant subspace of the
+homogeneous component of the truncated polynomial ring.
+
+On each monomial the degree in the shear parameter is at
+most $p-1$. Interpolation on the $p$ values therefore gives
+invariance under $x_i\partial_j$ for every $i\ne j$. In the
+subspace choose a nonzero polynomial whose \emph{least}
+monomial in lexicographic order is largest possible. Every
+$x_i\partial_j$ with $i<j$ kills it, as all surviving terms
+would increase. For a fixed ordered pair the nonzero images
+of distinct monomials are distinct up to their coefficients.
+Thus every occurring monomial with positive exponent at $j$
+has exponent $p-1$ at every earlier $i$. There is only one
+such monomial of the given degree. From it transfer exponents
+one unit at a time from surplus to deficient positions using
+the other operators. All intermediate exponents stay between
+zero and $p-1$ and all coefficients used are nonzero. This
+generates every monomial of degree $a$.
+
+Multiplication by the variables now gives all later leading
+spaces. Descending from the top degree shows $I=\mathfrak m^a$,
+with no assumption that $I$ was homogeneous. The converse
+and the budget assertion follow because these ideals form
+a chain. Finally a multiplier $v$ is usable on the quotient
+exactly when $\T(vI)=0$. Since $I$ is an ideal and the top
+pairing is perfect this means $vI=0$, as required.
+\end{proof}
+
+For auxiliary words apply this comparison to each scalar
+coefficient with the same instrument. A budget through degree
+$k<p$ requires $p^{d_k}$ scalar messages per entry. The field
+test with the corresponding dual instructions needs two further
+orders of neutral entries and one further order of signal.
+Both differences are sharp even at flat vacuum. Changes of
+$t^{k+2}$ in one spatial metric or potential entry and of
+$t^{k+1}$ in a signal entry are detected by the time blocks
+in \cref{th:cauchy}. This explains the unequal jet lengths
+in the surviving record. If only coordinate multiplications
+are permitted, anisotropic monomial ideals can also survive.
+If all derivatives are further allowed as operations on
+hidden entries, every nonzero stable ideal contains a unit by
+differentiating a least-degree term. Resolution depends on
+the future operations.
+
+\subsection{The least memory after losing the names of refinements}
+
+Write $X_k$ for the pointed solutions in \cref{th:orbit} at
+one good prime. Let $\mathcal H_k$ be the complex list space
+with orthonormal basis $X_k$. For $l>k$, $p>l+3$, write
+$\pi_{lk}:X_l\to X_k$ for restriction and
+$m_{lk}=p^{h(b_l-b_k)}$ for the common number of refinements.
+After the cut the separate names within each fibre are unavailable.
+Allow every later effect invariant under independent permutations
+of these names. This assumption concerns the questions which
+may still be asked. It permits interference involving whole
+fibres. An input to the cut can be any state on $\mathcal H_l$.
+No freely retained reference to the discarded name is provided
+to the encoder or decoder.
+
+\begin{theorem}[One coherent space and one extra label per beginning]\label{th:memory}
+Let $D_k=|X_k|$. Define the isometry
+\begin{equation}\label{eq:inclusion}
+ J_{lk}|x\rangle=m_{lk}^{-1/2}\sum_{\pi_{lk}y=x}|y\rangle .
+\end{equation}
+The minimum Hilbert space dimension of an exact record for all
+the later questions is $2D_k$. It is $D_k$ on inputs in the
+range of $J_{lk}$. A single family of trace-preserving channels
+attains the unrestricted minimum at every strict cut, with
+exact composition across intermediate cuts. All its finite
+maps admit the gate implementation of \cref{sec:execute}.
+Even for uniform absolute probability error $\epsilon$ on each
+possible event of a single complete identifying measurement,
+the unrestricted dimension is at least $(1-\epsilon)2D_k$.
+\end{theorem}
+\begin{proof}
+Let $P_x$ be the diagonal projection to the indicated fibre
+and $Q_x=P_x-J_{lk}|x\rangle\langle x|J_{lk}^*$.
+In a block between distinct fibres all entries of an invariant
+matrix are equal, by the independent permutations. Within one
+block the diagonal entries are equal and so are the off-diagonal
+ones. Thus the whole invariant algebra consists of
+\begin{equation}\label{eq:latealgebra}
+       J_{lk} B J_{lk}^*+\sum_{x\in X_k} e_x Q_x ,
+       \qquad B\in\End(\mathcal H_k),\quad e_x\in\C.
+\end{equation}
+In particular one may distinguish perfectly the $D_k$
+orthogonal uniform vectors and any one unit vector in each
+of the $D_k$ nonzero contrast spaces $Q_x\mathcal H_l$.
+The distinguishing projectors form a single allowed measurement.
+For $2D_k$ equiprobable inputs, every measurement after encoding
+in dimension $s$ has mean success at most $s/(2D_k)$ by bounding
+each density matrix by identity and summing the effect traces.
+This proves the lower bounds, also on the uniform subspace
+by its own orthogonal basis.
+
+Represent the memory by a positive matrix $R$ on the coherent
+part and nonnegative weights $q_y$ on a second, classical copy
+of the labels. Their traces sum to one. At the first cut put
+$q=0$. Use the following channel at every stage:
+\begin{equation}\label{eq:flow}
+  R'=J_{lk}^*R J_{lk},\qquad
+  q'_x=\sum_{\pi_{lk}y=x}q_y+\tr(Q_x R).
+\end{equation}
+It is completely positive and trace preserving, since the
+orthogonal complement of the uniform subspace is the sum
+of the $Q_x$. If the input space is represented by a direct
+sum, first dephase its classical block and the off-block
+entries. The trace against $(B,(e_x))$ yields exactly the
+required expectations of \eqref{eq:latealgebra}. The same
+formula with partial traces works on joint inputs. In Kraus
+form use $J_{lk}^*$, rows $\langle y|Q_x$ sent to label $x$
+and the deterministic classical updates. They have rational
+entries since $b_l-b_k$ is even. Their stack is an isometry.
+
+For $a>l>k$ the equal fibres give $J_{al}J_{lk}=J_{ak}$,
+and the two successive losses telescope by
+\[
+ Q^{ak}_x=\sum_{\pi_{lk}y=x} Q^{al}_y+
+                         J_{al}Q^{lk}_xJ_{al}^* .
+\]
+This proves composition. In particular the same earlier record
+is obtained whether or not an intermediate handover occurred.
+The statement on the range uses just $J_{lk}^*$ there.
+\end{proof}
+
+The uniform direction is forced among positive unit vectors
+unchanged by within-fibre permutations. On that direction
+refinement and forgetting are inverse isometrically. On
+arbitrary inputs the inverse is genuinely absent. Distinct
+orthogonal contrast vectors of one fibre give the very same
+record. Any decoder followed by a measurement that tells those
+two original states apart must err with probability at least
+one half on one of them. Keeping only the classical coarse
+label also fails, since it discards the relative phase of two
+uniform fibres. The count fixes the conditional sizes. It does
+not require a physical instrument to forget all the names.
+
+This is a renormalization by resolution of the local field
+record. It gives an exact algebra of later questions about
+the same interacting solutions and a channel implementing the
+change. A momentum shell, a preferred state and a subtraction
+prescription for quantum loops are additional information.

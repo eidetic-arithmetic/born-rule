@@ -1,5 +1,15 @@
 # What Makes Time and Spacetime Necessary?
 
+**Updated public research draft, 27 December 2026 UTC. Jason Gray and Nick Etz, assisted by OpenAI Astra and OpenAI Codex.** Source pin `528505190a3273b96715814a7986933d5d4a7eae` (10:42:08 UTC). [Full source](What-Makes-Time-Necessary.tex) · [exact source manifest](SOURCE-BLOBS-2026-12-27-1042.tsv) · [fresh finite replay](../REPLAY-2026-12-27-1042.md). All 44 section sources, references and original checkers retained. No new compile or Lean verification asserted.
+
+The new [proper cone observer metric](sections/observer.tex) has nondegenerate local Lorentz signature at every interior observer even on a convex cone with corners; observer-independent metric occurs precisely on Lorentz cones, under the order-interval duration construction. [Sharp finite observer test](sections/finite-observers.tex) needs max(2,d−1) additional small independent rest changes in spatial dimension d≥2, where reversal is tested on all triangles by a limiting test at each setting. [One bit](sections/onebit.tex), [detour stability](sections/detour-stability.tex), [inverse loops](sections/inverse-loop.tex), [diamond designs](sections/diamond-designs.tex), [moving chains](sections/moving.tex), and [subdivision](sections/subdivision.tex) strengthen operational reconstruction and curvature comparisons. Eight selected exact/numerical replay scripts passed freshly. These remain theorems about specified mathematical promises, not observed physical seconds, actual spacetime or gravitational dynamics.
+
+## Previous edition
+
+[Source and guide through twelve sections](https://github.com/eidetic-arithmetic/born-rule/tree/0bfc9d58258380a314e20ad36e580d0777a8bb47/work-in-progress/operational-spacetime) are preserved at the earlier immutable public commit. Its original manifest and checksums refer only to that snapshot.
+
+# What Makes Time and Spacetime Necessary?
+
 **Public research draft, 27 December 2026 UTC.** Jason Gray and Nick Etz, assisted by OpenAI Astra and OpenAI Codex. Source pin `b71a940e35119edcd0ad578a45dc7c83e4923d1b`. [Manuscript](What-Makes-Time-Necessary.tex) · [source manifest](SOURCE-BLOBS.tsv) · [checksums](SHA256SUMS). Source-only, with all twelve sections, bibliography and seven original checkers, no new compile or formal proof claimed.
 
 The question is which finite experimental readings force a common clock or geometry when neither is supplied. The possible systems and admissible comparisons are explicit mathematical promises, not derived laws of physical spacetime.

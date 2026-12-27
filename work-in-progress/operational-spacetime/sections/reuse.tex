@@ -1,0 +1,86 @@
+\section{The price of keeping a specimen}\label{sec:reuse}
+
+In the time pair of \cref{thm:fourbits}, suppose the
+unknown event is either $0$ or $J$. Can one equality bit
+per comparison actually distinguish them? Use a single
+large setting $k$, with no labelled or specially biased
+reference. Only tickets from this one unknown pair of
+banks may be compared. The intervention to price is
+keeping a ticket long enough to compare it again.
+
+A batch uses $b$ fresh tickets, $2\le b\le r$, and may
+return the entire equality partition. The batches have
+independent preparations and their names are unrelated.
+The size of the next batch can depend on past replies.
+Charge the worst-case number of fresh tickets.
+
+\begin{theorem}[Interpolation by batch size]\label{thm:batch}
+For all sufficiently large $k$ and $0<\delta<1/4$, the
+price of worst-case error at most $\delta$ is
+\[
+     \Theta\left(\left(k^2+\frac{k^4}{r}\right)
+                               \log(1/\delta)\right)
+\]
+uniformly in $r\ge2$. Without a batch bound, restricting
+each ticket to one comparison costs order
+$k^4\log(1/\delta)$. Two comparisons per ticket suffice
+for the optimal order $k^2\log(1/\delta)$.
+\end{theorem}
+\begin{proof}
+For calculation label the two banks by signs $X=\pm1$.
+The null law is fair exactly. Under the alternative the
+mean, by the estimate in \cref{lem:pool}, is
+\[
+ \theta=\frac{(k+1)^2-k^2}{(k+1)^2+k^2}
+                        +O(k^{-3/2})=1/k+O(k^{-3/2}).
+\]
+The partition gives all $b$ signs up to simultaneous
+negation. Equivalently symmetrize the product law by an
+independent fair choice of the common sign. The likelihood
+ratio against fair signs is
+\[
+       \tfrac12\left(\prod_i(1+\theta X_i)
+                         +\prod_i(1-\theta X_i)\right).
+\]
+Squaring and averaging against fair signs gives chi-squared
+divergence
+\[
+          \tfrac12\big((1+\theta^2)^b+
+                             (1-\theta^2)^b\big)-1 .
+\]
+For $b\le k^2$ this is $O(b^2/k^4)$ by the binomial
+expansion. Relative entropy is no larger. For every
+$b$ the labelled experiment bounds relative entropy by
+$O(b/k^2)$. Thus per ticket it is at most a constant
+times $\min(r/k^4,1/k^2)$. Sum conditional divergences
+over batches and apply the decision bound in
+\cref{prop:sample}. This proves the lower bound, even
+with adaptive batch size.
+
+Set $b=\min(r,k^2)$. The partition gives
+$Y=\sum_{i<j}X_iX_j$. Its mean is zero or
+$\binom b2\theta^2$ and its variance is $O(b^2+b^3\theta^2)$,
+since only overlapping pairs can have nonzero covariance.
+Average $O(k^4/b^2)$ independent batches to obtain
+constant error below $1/4$ by Chebyshev's inequality,
+using a threshold between zero and a known lower bound
+on the alternative mean. A majority over
+$O(\log(1/\delta))$ such groups proves the upper bound.
+
+With only one use, each match consumes two fresh tickets,
+as in batches of size two. For two uses compare consecutive
+members of an arbitrarily long batch along a path.
+Equality or inequality propagates the first sign through
+the path up to the one common flip. Thus the entire
+partition is already known, at degree at most two.
+\end{proof}
+
+This is a sampling result for a specified physical
+distinction. Randomizing the name independently for
+\emph{each ticket} before any comparison destroys the
+bias. Supplying a labelled reference changes the lower
+bound. Keeping one classical sign for several tests
+also changes the experiment in the returned-mask example
+of \cite{receipts}, where a temporal product cancels
+the mask. Here the gain comes from measuring many pair
+products of independent tickets through a path.

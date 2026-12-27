@@ -1,0 +1,263 @@
+\section{Keeping the answer through a nonlinear experiment}\label{sec:action}
+
+The count of successful histories and the phase of a history
+answer different questions. We now keep the response instead
+of discarding it after a zero test. We prove an exact gluing
+law, including the phase, for actual coupled developments. We
+then determine its infinitesimal displacement experiments
+without choosing independent commutators for different fields.
+
+\subsection{The phase on an ordered succession of pulses}
+
+Work in the regular laboratory of \cref{th:steer} with the
+same intrinsic conventions. Use early and late spacelike
+cuts surrounding the controls in the interior. All controls
+and differences considered must fit in a common such
+experiment. Use sufficiently small controls to preserve the
+chart and the required causal separations. Integrate in
+the material coordinates of the representative. A cut can
+also be specified by a spacelike graph in those coordinates.
+The data must agree on a lateral collar during the action
+comparison, or the comparison region must extend over the
+full affected part of the cuts. We take the real representative
+of the density, using the antisymmetrized derivative in
+\eqref{eq:green}. Subtracting a fixed divergence on all arms
+will be accounted for below.
+
+Let $F$ denote the integral of the control density, including
+its strength. Write $R_F Y$ for the actual solution with
+the given input before the intervention, and $S_FY$ for
+the outgoing solution of the original law. Write $L$ for
+the integral of the unmodified density between the chosen
+cuts and take
+\begin{equation}\label{eq:phaseaction}
+              I_F(Y)=(L-F)(R_FY)-L(Y).
+\end{equation}
+The integrands are subtracted before integrating if needed.
+Define the transformation of a history with a phase answer
+by
+\begin{equation}\label{eq:liftact}
+        U_F|Y\rangle=
+              e^{-2\pi i I_F(Y)}|S_FY\rangle .
+\end{equation}
+Kets here are distinguishable addresses of histories.
+Logical sums over them use the list price. The transformation
+is an isometry between the spaces on its domain and range
+since the scattering map is reversible. On a varying domain
+it is a partial isometry. Identities of products are on the
+common domain where all the indicated experiments exist.
+
+\begin{theorem}[Exact causal factorization and the surface primitive]\label{th:action}
+Suppose a common spacelike cut places the support of $B$
+strictly earlier and the support of $A$ strictly later.
+A third control $H$ may extend across the cut. Then
+\begin{equation}\label{eq:relative}
+      U_{A+H+B}=U_{A+H}\,U_H^{-1}\,U_{H+B}.
+\end{equation}
+In particular time-separated experiments compose with no
+extra phase. When cuts are available in both orders, the
+operators commute for $H=0$. Changing the late cut, or
+changing the common density by a divergence, gives only a
+common change of phase convention of the kets.
+
+Let $\Theta$ be the boundary one-form at the late cut
+obtained by first variation of $L$. On physical variations
+with no lateral terms,
+\begin{equation}\label{eq:primitive}
+            d I_F=S_F^*\Theta-\Theta,\qquad d\Theta=b_t .
+\end{equation}
+If $V$ denotes a unit-strength potential, the infinitesimal
+action on the answer is
+\begin{equation}\label{eq:inftylift}
+     \left.\partial_s I_{sF_V}(Y)\right|_{s=0}
+                 =\Theta_Y(G f_V)-F_V(Y)
+\end{equation}
+with the linearized solution taken in the same representative.
+\end{theorem}
+
+\begin{proof}
+Put $Y_2=S_H^{-1} S_{H+B}Y$. The histories
+$R_{H+B}Y$ and $R_HY_2$ have the same final data, hence
+coincide back to the cut by uniqueness since $B$ has ended.
+The histories $R_HY_2$ and $R_{A+H}Y_2$ coincide forward
+to the cut since $A$ has not started. The first and last
+therefore glue to $R_{A+H+B}Y$, including all derivatives
+in a collar. Intrinsic coordinate and frame choices agree
+where histories agree. The evaluations of $L-H$ on the
+middle history cancel on the two sides, giving
+\[
+       I_{A+H+B}(Y)=I_{H+B}(Y)-I_H(Y_2)+I_{A+H}(Y_2).
+\]
+This is an equality in real action units, before exponentiation.
+It proves \eqref{eq:relative}. Extending the late cut adds
+an integral $J(S_FY)-J(Y)$ of the unperturbed density on
+the added slab. A common divergence gives a boundary
+difference of exactly the same form, since the solutions
+agree initially. Such a difference conjugates every operator
+by the same diagonal phase. For the same reason a compact
+field change equal to identity outside the intervening region,
+applied as a change of variables in the entire varied action,
+leaves \eqref{eq:liftact} unchanged.
+
+For a history $Z$ between fixed cuts, first variation by
+integration by parts is
+\[
+       dL_Z(u)=\langle \mathfrak E(Z),u\rangle
+                         +\Theta_+(u)-\Theta_-(u).
+\]
+This holds for the curvature term with second derivatives
+as well, allowing boundary first derivatives. The pulse
+has no boundary contribution. In \eqref{eq:phaseaction}
+the bulk terms vanish on the two solutions and the early
+terms cancel. This gives the first formula of
+\eqref{eq:primitive}. Alternating the second variation of
+the last display at a solution gives the difference of
+$d\Theta$ on the cuts equal to the integral of
+$(u,Pv)-(Pu,v)$. By \cref{cor:boundary} this is also the
+difference of $b_t$. Take arbitrary variations vanishing
+near the early cut with any prescribed jets at the later
+one. Thus the two expressions agree there. This argument
+also applies in variable frame conventions by pulling
+the one-form back to the chosen section. Finally vary the
+strength with fixed incoming solution. The explicit action
+change is $-F_V(Y)$ and the late boundary change is the
+outgoing variation of \cref{th:steer}, giving
+\eqref{eq:inftylift}.
+\end{proof}
+
+In particular the action supplies the lift of the scattering
+map preserving the connection with potential $\Theta$ in
+these units. A separate choice of a phase for each control
+could violate \eqref{eq:relative}. Compare the causal relation
+in
+\href{https://arxiv.org/pdf/2008.02034}{Buchholz and Fredenhagen,
+Sections 5--6}. Their Fock result for a scalar problem with
+quadratic perturbations would not give a representation of
+the present interacting gauge theory in a vacuum Hilbert
+space. Here we have proved the action lift directly.
+
+\subsection{Why a half of the alternating answer occurs}
+
+At a fixed solution choose any finite list of controls.
+Let $a=G f$, $b=G j$ denote the corresponding outgoing
+variations modulo gauge. Use $\Omega=b_t$ on these variations,
+so by \cref{th:quotresponse}
+\begin{equation}\label{eq:orderecho}
+ \begin{split}
+         r(f,j)&=-\langle f,G^+ j\rangle ,\\
+         r(f,j)-r(j,f)&=\Omega(a,b).
+ \end{split}
+\end{equation}
+The first number is the change of the negative control
+reading $-F$ when the other intervention is present with
+fixed past. The second is a difference of the two possible
+orders of preparation and reading. It is insensitive to
+all choices of representatives, by causal transposition
+and \eqref{eq:causaliso}. The first number separately need
+not vanish for an equation term.
+
+\begin{theorem}[The tangent answer and its multiplication law]\label{th:weyl}
+Calibrate the answer against the same pulse on the unchanged
+history. Up to a common phase convention on the tangent
+addresses, the mixed Taylor response in pulse strength and
+incoming change $z$ is exactly $\Omega(a,z)/2$.
+The resulting operations on these addresses obey
+\begin{align}
+  W(a)|z\rangle&=e^{-i\pi\Omega(a,z)}|z+a\rangle ,\label{eq:displace}\\
+  W(a)W(b)&=e^{-i\pi\Omega(a,b)} W(a+b),
+                 \qquad W(a)^*=W(-a).\label{eq:weylproduct}
+\end{align}
+In particular the commutator phase around the two orders is
+$e^{-2\pi i\Omega(a,b)}$. These statements hold on the
+\emph{coupled} solution space of the linearized equations.
+The central response is zero for spacelike separated probes.
+\end{theorem}
+\begin{proof}
+In a chart of late boundary data change the phase convention
+by a linear and a quadratic function to make $\Theta_Y=0$
+and remove the symmetric part of its derivative at $Y$.
+This is possible directly on the boundary jets since adding
+a differential changes precisely those two entries. Thus
+$D\Theta_Y(z)(a)=\Omega(z,a)/2$ by \eqref{eq:primitive}.
+It suffices to do this on any finite list of directions.
+For a family $Y_s$ of solutions with derivative $z$, use
+\eqref{eq:inftylift} to get
+\begin{align*}
+ \left.\partial_s\partial_\epsilon
+     \big(I_{\epsilon F}(Y_s)-I_{\epsilon F}(Y)\big)
+                                              \right|_{0,0}
+  &=\tfrac12\Omega(z,a)-\langle f,z\rangle\\
+  &=\tfrac12\Omega(a,z).
+\end{align*}
+The last step follows from the same Green calculation as
+\cref{th:quotresponse}, with any homogeneous $z$. The
+local families needed for this derivative exist by
+\cref{cor:borel}. First-order changes of the outgoing address
+add by linearity. Thus reading this mixed coefficient in
+the units of \cref{th:phase} gives \eqref{eq:displace}.
+The multiplication law follows by adding the two responses
+on the consecutive addresses.
+
+Equivalently, without changing boundary coordinates, record
+$r(f,j)$ and reverse the two inputs. Subtract their average
+from the first answer. This keeps the part which changes
+under loss of the order, exactly $\Omega(a,b)/2$ by
+\eqref{eq:orderecho}. The two calculations agree, including
+the factor of two.
+\end{proof}
+
+\subsection{The finite instruction before taking a real phase}
+
+For $m$ independent tangent addresses take rational coefficients
+in their basis. At a rational approximation to the measured
+alternating matrix $\Omega$ impose alternation exactly by
+filling just one triangle. Reduce these data at a good prime.
+On the address register and the answer of \eqref{eq:query}
+use only
+\begin{equation}\label{eq:fpweyl}
+       |z,b\rangle\longmapsto
+       |z+a,\ b+\overline{\Omega(a,z)/2}\rangle .
+\end{equation}
+This is a permutation. Multiplication gives
+\eqref{eq:weylproduct} with the scalar there replaced by
+the answer translation $T_{\overline{\Omega(a,b)/2}}$.
+It is an exact identity over the finite alphabet, before
+choosing a ray or an ordered limit. On the answer prepared
+by \cref{th:phase} its response converges to the indicated
+phase. The same holds simultaneously for any finite number
+of words and their polarized Born comparisons. Take finite
+rational accuracy first, choose a prime with the required
+denominators and size next, and then improve the accuracy.
+For one fixed real finite experiment coincident addresses
+can be kept coincident throughout, by preserving the finite
+rational linear relations on the inputs. Distinct addresses
+stay distinct at sufficiently accurate resolution and after
+excluding finitely many primes at each stage. Thus \(m\)
+does not have to be the total dimension of the phase space.
+We ask only about the finite list being compared.
+
+The measured entries here use the same real unit for summing
+the local density and for the boundary form. On a chart this
+is realized by summing the densities with rational coordinate
+cell volumes and taking the limit, as for durations in
+\cref{sec:inverse}. For a smooth compact integrand on a box
+the error is bounded by its volume times the mesh diameter
+times a gradient bound, plus the volume times the maximum
+input error. One can include a partition of unity. The
+derivative coefficient experiments supply the needed local
+operator entries by \cref{th:high}. The finite top trace used
+to transfer derivatives is \emph{not} a real spacetime
+integral. Here a laboratory compares many stations and
+adds the individual changes in a calibrated volume unit.
+
+There are two further limitations. The tangent answer is
+a Taylor coefficient. It does not result from merely taking
+a fixed phase measurement at a vanishingly small displacement.
+One needs the mixed comparison, or the two ordered responses.
+Also the action on distinct orthogonal addresses, extended
+by counting measure to any desired set, need not be continuous
+in the displacement. A regular state will require an additional
+test. Formula \eqref{eq:liftact} is a phase lift of nonlinear
+classical dynamics, often called prequantization. It alone
+does not give an interacting vacuum or quantize the individual
+spinor as a commuting field.

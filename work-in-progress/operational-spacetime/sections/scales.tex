@@ -1,0 +1,205 @@
+\section{A finite detour protocol with a bias bound}
+\label{sec:scales}
+
+A geometric conclusion from a finite success frequency
+needs a quantitative hypothesis. Suppose, for a fixed
+nonnegative overhead $H$, that
+\begin{equation}\label{eq:overhead}
+ 0\le T(z)-\sigma(z)\le H,\qquad
+ \lambda\,\dist(x,\ker s)\le s(x)\le\Lambda\|x\|_2 .
+\end{equation}
+The first bound holds on the integer tasks, the others
+on their real span with $0<\lambda\le\Lambda$. Euclidean
+norm in this display is on the \emph{input counters},
+not an asserted travel metric. The second pair always
+exists in finite dimension but its values need to be
+controlled for explicit error bars. Use exact sums of
+the leg prices in this section.
+
+Draw $A,B$ independently and uniformly with
+$\|A\|_2,\|B\|_2\le M l$ and $R(A),R(B)\le l$.
+Prepare their two far versions by the uniform cell
+correction of \cref{cor:onepass} with multiplier $q$.
+Use this rule also for the pooled bit of
+\cref{thm:onebit}. The ball cutoff on counters replaces
+the earlier box simply to reduce bias from redundant
+labels. It can be tested by an integer square comparison.
+
+\begin{theorem}[A simultaneous error budget]\label{thm:finitescale}
+Take $M\ge\max(1,2/\lambda)$ and let
+\[
+\begin{aligned}
+ \eta&=\frac{H+(1+\Lambda)\sqrt p}{l}\le 1/5,\\
+ D&=2p\eta+1-\left(1-(\lambda M)^{-2}\right)^{(p-d)/2},\\
+ I&=\int_0^1 \min(2,10\eta/r)\,d(r^d),\qquad
+ E_*=4D+2I+4d/q.
+\end{aligned}
+\]
+The finite versions of $m_2,m_\times$ each have absolute
+bias at most $E_*$. The fraction below any radial threshold
+$a\in(0,1)$ has bias at most $D+2d\eta$. The pooled
+probability has bias at most
+$(E_*+D+2d\eta)/3$. One may maximize these explicit
+bounds over $1\le d\le p$ without first finding $d$.
+For fixed parameters use $M\asymp\sqrt l$ and $q\asymp l$
+to obtain $O(1/l)$ bias for $d\ge2$ and
+$O((1+\log l)/l)$ for $d=1$.
+\end{theorem}
+
+\begin{proof}
+\claim{Discretization and hidden directions.}
+Enlarge each accepted lattice point divided by $l$ to
+its half-open cube of side $1/l$ with that point as
+lower corner. Uniform volume in the union realizes both
+the sampled point and its far version by flooring at
+the two resolutions. The union lies between the
+$(1-\eta)$ and $(1+\eta)$ dilates of
+\[
+             \{x:\|x\|_2\le M,\ s(x)\le1\}
+\]
+by the rounding error $\sqrt p/l$ and
+\eqref{eq:overhead}. The normalized uniform measures
+therefore differ in total variation by at most
+$1-((1-\eta)/(1+\eta))^p\le2p\eta$.
+
+Identify $V$ with the orthogonal complement of $\ker s$
+in the count space. Over each $x\in K$ the relative
+volume of the kernel fibre of the displayed set,
+compared with its volume at zero, is
+$(1-\|x\|_2^2/M^2)^{(p-d)/2}$, also valid for $p=d$.
+It lies between the power in the formula for $D$ and
+one since $\|x\|_2\le1/\lambda$. Normalization thus
+costs at most the remaining term of $D$ in total
+variation. Couple each projected sample with a
+uniform point of $K$ to agree except with probability
+at most $D$. For the radial test, rounding can then
+matter only within $\eta$ of its threshold. The radial
+density on $[0,1]$ is at most $d$.
+
+\claim{Rounding the excess.}
+On successful coupling call the two projected points
+$x,y$. In units of $l$ the three prices forming the
+detour excess differ in total from the continuous
+expression
+$\sigma(x)+\sigma(q y-x)-\sigma(q y)$ by at most
+$(3H+8\Lambda\sqrt p)/l\le8\eta$.
+Here $\sigma$ is $2\Lambda$-Lipschitz and the far
+request has rounding error at most $\sqrt p$ in the
+original counters, independent of $q$. The normalizing
+denominator differs from $s(x)$ by at most $\eta$.
+Since the finite ratio lies in $[0,2]$, the error in
+its value is at most $\min(2,10\eta/s(x))$, including
+the fair convention at zero. Its mean contribution is
+at most $I$. If $d\ge2$, $I\le10\eta d/(d-1)$. For
+$d=1$ it equals $10\eta(1+\log(1/(5\eta)))$.
+
+\claim{A finite far distance, even at corners.}
+For uniform $y\in K$ and fixed $x\in K$ the remainder
+\[
+      \sigma(q y-x)-\sigma(q y)+p(y)^t x
+\]
+is nonnegative by convexity. Integrating on line segments
+expresses its mean as the integral over $0\le t\le1$
+of the mean of $(p(y)-p(y-tx/q))^t x$. This is justified
+by absolute continuity on almost every parallel line.
+Every supporting covector has absolute pairing at most
+$2s(x)$ with $x$. The relative volume of the symmetric
+difference of $K$ and $K-tx/q$ is at most
+$2d\,t s(x)/q$, since their intersection contains
+$(1-t s(x)/q)K$. Thus the mean absolute remainder
+is at most $2d\,s(x)^2/q$. Division by $s(x)$ costs
+no singular factor in this estimate.
+
+For either product of two signs, failure of at least one
+coupling contributes at most $4D$. Otherwise compare
+the two products of conditional means by telescoping,
+with each factor bounded by one. The preceding two
+bounds contribute at most $2I+4d/q$. The pooling
+formula gives the last assertion.
+\end{proof}
+
+\subsection{Which errors are real?}
+
+Even for the line at unit price, two independent uniform
+points in $[-1,1]$ and a far multiplier $q$ give a mean
+product in the same roles of $1-1/(6q)$. Indeed the
+far point falls strictly between zero and the near point
+after amplification with probability $1/(4q)$. Conditional
+on this event the sign mean is uniform on $[-1,1]$.
+Off it the mean has modulus one. Thus an error of order
+$1/q$ really occurs before any lattice rounding.
+
+For a lattice example take $T(z)=\|z\|_\infty+h$ off
+zero, with fixed positive integer $h$. At each fixed
+$l>h$ let $q$ tend to infinity with the cell correction.
+In the interior of the accepted cube the far direction
+selects one signed maximal coordinate, uniformly by
+symmetry up to a boundary error $O_d(1/l)$. More
+explicitly, the far input before amplification is
+uniform on $[-(l-h),l-h+1)^d$ for integer $l$ and a
+nonbinding cutoff. Its law differs from uniform volume
+on the centered cube of radius $l-h$ by $O_d(1/l)$
+when $l\ge2h$. Ties have zero volume. The limiting mean
+product differs by $O_d(1/l)$ from
+\[
+       \frac1d\,\mathbb E
+                 \frac{\|A\|_2^2}{(\|A\|_\infty+h)^2}.
+\]
+On the line this expectation is the average of
+$j^2/(j+h)^2$ over $j=|A|$. The deficit from one has
+order $(h/l)\log(l/h)$ for fixed $h$ as $l$ grows,
+by the harmonic sum.
+
+For $d\ge2$ replace the near lattice average by the
+continuous average on the same centered cube, again
+at cost $O_d(1/l)$ uniformly for $l\ge2h$. Indeed
+on a cell at radius $j\ge2$ the integrand oscillates by
+$O_d(1/j)$, and there are $O_d(j^{d-1})$ such cells.
+The continuous value is
+\[
+         \frac{d+2}{3d}\int_0^1
+                \left(\frac{r}{r+h/(l-h)}\right)^2d(r^d).
+\]
+It falls below the infinite-scale answer by at least
+$c_d h/l$ just on $1/2\le r\le1$. Choose $h$ a sufficiently
+large fixed integer compared with the dimensional error
+constant. This proves that the order in $l$ in the
+theorem cannot in general be improved for this protocol.
+
+\subsection{From a finite frequency to a conclusion}
+
+With $N$ independent trials of the pooled bit write
+$\widehat P$ for the yes frequency and $B$ for the
+pooled bias bound of \cref{thm:finitescale}. With
+probability at least $1-\gamma$, the limiting excess
+of \cref{thm:onebit} is at most
+\[
+      b=\widehat P-\frac{367}{576}+B+
+                          \sqrt{\frac{\log(1/\gamma)}{2N}}
+\]
+by the bounded-variable tail inequality. On this event,
+$b<17/2304$ forces three effective space dimensions,
+and \cref{thm:detstab} applies with $e=3b$ when positive.
+If the upper bound is negative the data are incompatible
+with the hypotheses on this confidence event.
+
+There is a sharp sampling cost even for the ideal limiting
+bit. At known dimension three, distinguishing
+$\mathcal A=0$ from $\mathcal A\ge a$ with fixed worst-case
+error below $1/2$ costs
+\[
+                 \Theta\big(a^{-4}\log^2(1/a)\big)
+                              \qquad(a\downarrow0)
+\]
+independent such bits. Indeed \cref{thm:detstab} gives
+a separation at least a constant times $a^2/\log(1/a)$
+in success probabilities. Its cap examples with
+$e$ a sufficiently large constant times that quantity
+give alternatives of error at least $a$ with at most
+that order of separation. The null probability lies
+strictly between zero and one. Bernoulli relative entropy
+is therefore at most a constant times the squared
+separation for these alternatives. The decision bound
+of \cref{prop:sample} and averaging with the exponential
+tail bound give the two directions. This counts only
+published bits, and charges no internal request search.

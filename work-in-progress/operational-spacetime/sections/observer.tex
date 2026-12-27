@@ -1,0 +1,227 @@
+\section{An observer metric on every proper cone}\label{sec:observer}
+
+The second derivative has a stronger meaning than
+a test for a quadratic law. A cone with corners also
+gives a nondegenerate form with one time direction at
+\emph{every} interior observer. In general the form
+depends on the observer. We give a quantitative result
+to separate this dependence from degeneracy.
+
+In this section let $\mathcal C$ be any closed convex
+cone with interior and no line in a real vector space
+of dimension $n\ge2$. Use $W,\mathcal T$ of
+\cref{eq:proper} with any interior reference $o$.
+The preceding differentiability proof applies in full.
+Indeed take the time coordinate from a strictly positive
+dual functional and use $o$ as time axis. Such a
+functional exists by separation and compactness on
+the unit sphere. Addition of sufficiently much $o$
+takes every vector into the cone. The resulting
+frontier is a finite nonnegative sublinear function
+with definite round-trip norm.
+
+For an interior $y$ put
+\[
+ \begin{aligned}
+ S_y&=\{\lambda\in\mathcal C^*:\lambda(y)=1\},&
+ M_y(z)&=\max_{\lambda\in S_y}|\lambda(z)|
+               =\min\{a\ge0:-ay\le z\le ay\},\\
+ \alpha_y&=D\log\mathcal T(y),&
+ H_y&=-D^2\mathcal T(y)/\mathcal T(y).
+ \end{aligned}
+\]
+The order is that of the cone. The base $S_y$ is
+compact and $M_y$ is a norm. By monotonicity of $W$
+and homogeneity, $\alpha_y\in S_y$ and $H_y y=0$.
+The normalization of volume and choice of rest unit
+drop out of both tensors.
+
+\begin{theorem}[Local signature without a quadratic frontier]
+\label{thm:obsmetric}
+For every $z$ with $\alpha_y(z)=0$,
+\begin{equation}\label{eq:observerbound}
+         c_n M_y(z)^2\ \le\ H_y(z,z)\
+                      \le (n-1)M_y(z)^2 ,
+\end{equation}
+where $c_n>0$ depends only on the dimension. The
+upper constant is sharp. Thus
+\[
+ \begin{aligned}
+ g_y&=\tfrac12 D^2(\mathcal T^2)(y)
+        =\mathcal T(y)^2(\alpha_y\otimes\alpha_y-H_y),\\
+ h_y&=-D^2\log\mathcal T(y)
+        =\alpha_y\otimes\alpha_y+H_y
+ \end{aligned}
+\]
+have signatures $(1,n-1)$ and $(n,0)$ respectively.
+The duration is strictly superadditive for nonparallel
+interior displacements. The first form is independent
+of the observer exactly for a Lorentz cone.
+\end{theorem}
+\begin{proof}
+\claim{The upper bound and an interior covector.}
+Use the splitting with time axis $y$ and spatial
+hyperplane $\ker\alpha_y$. Write the frontier there
+as $\sigma_y(z)=\max_{\lambda\in S_y}(-\lambda(z))$.
+Its gradients applied to $z$ are bounded in modulus
+by $M_y(z)$. Their mean is zero on this plane by
+\cref{thm:countgerm}. The formula with opposite slopes
+gives the upper estimate. For equality take
+$\sigma(x)=\|x\|_\infty$ on $\R^{n-1}$ at rest.
+Every active slope has absolute value one on
+$z=(1,\ldots,1)$.
+
+In fact
+\begin{equation}\label{eq:clocksupport}
+           n\alpha_y(w)\ge M_y(w)
+                         \quad (w\in\mathcal C).
+\end{equation}
+For $w\ne0$, the difference body $I(y)-I(y)$ is
+the order interval $[-y,y]$ by central symmetry.
+Thus each chord of $I(y)$ parallel to $w$ has length
+at most $1/M_y(w)$ in units of $w$. Adding $[0,\tau w]$
+as an ordinary segment to the interval lengthens all
+those chords by $\tau$, so volume increases by a factor
+at least $1+\tau M_y(w)$. The sum lies in $I(y+\tau w)$.
+Differentiate at zero from the right to obtain
+\eqref{eq:clocksupport}.
+
+\claim{Choose a section that has to move.}
+Scale $z$ so $M_y(z)=1$. Choose $\lambda\in S_y$
+attaining the maximum in absolute value, and set
+$\beta=(\alpha_y+\lambda)/2$. Then
+$|\beta(z)|=1/2$ and
+$\beta(w)\ge M_y(w)/(2n)$ on the cone. Put
+\[
+     y_\pm=y\pm\epsilon z,\quad W_\pm=W(y_\pm),\quad
+     L_\pm=\beta(y_\pm),\qquad 0<\epsilon<1/2 .
+\]
+Use height $\beta$ to slice the two intervals, with
+the same transverse volume in both so that integrating
+area over height gives volume. Let $Q_\pm(u)$ be
+the height cutting off a lower volume fraction $u$,
+$0<u<1$. The areas $A_\pm$ at these heights are
+positive and continuous on the open range, by convexity
+and Brunn--Minkowski on parallel sections. Write
+$v_\pm=Q_\pm'=W_\pm/A_\pm$. Symmetry gives
+$Q_\pm(1/2)=L_\pm/2$.
+
+There is a fixed $u_0=(8n)^{-n}$ such that
+\begin{equation}\label{eq:anchorquantile}
+      Q_+(u_0)-Q_-(u_0)=O(\epsilon^2),\qquad
+      Q_+(1/2)-Q_-(1/2)=\epsilon\beta(z).
+\end{equation}
+Indeed at heights at most $1/(4n)$ every cone point
+$w$ satisfies $w\le y/2\le y_\pm$. The lower caps
+of both intervals coincide there and have volume
+$C r^n$ through height $r$, by dilation. The constant
+is the volume of the full cone truncated at height one.
+Since $W_\pm\le C L_\pm^n$ both $u_0$ quantiles lie
+in these caps. Their heights are $(u_0 W_\pm/C)^{1/n}$.
+The first derivatives of $W_\pm$ at zero vanish
+because $\alpha_y(z)=0$. This proves the assertion.
+
+\claim{A second-order penalty for moving the median.}
+For $u_0\le u\le1/2$ we have $v_\pm\le 2/u_0$.
+Indeed at least one side of the slice has all areas
+at most its own by concavity of the $(n-1)$st root
+of area. That side has volume at least $u_0 W_\pm$
+and height at most two. This proves the bound.
+
+Take the midpoints of the two slices with the same
+quantile. They lie in $I(y)$ at strictly increasing
+height $(Q_++Q_-)/2$. Transverse Brunn--Minkowski
+gives at least $\sqrt{A_+ A_-}$ area at that height.
+Consequently
+\begin{align*}
+ \frac{W(y)}{\sqrt{W_+ W_-}}
+     &\ge\int_0^1\frac{v_++v_-}{2\sqrt{v_+v_-}}\,du\\
+     &\ge 1+\frac{u_0^2}{32}
+                    \int_{u_0}^{1/2}(v_+-v_-)^2\,du .
+\end{align*}
+The last bound uses
+$2\sqrt{ab}(\sqrt a+\sqrt b)^2\le32/u_0^2$
+on this range. By Cauchy--Schwarz and
+\eqref{eq:anchorquantile}, the last integral divided
+by $\epsilon^2$ has lower limit at least $1/4$.
+The left side equals
+$1+n H_y(z,z)\epsilon^2/2+o(\epsilon^2)$.
+Thus $c_n=u_0^2/(64n)$ suffices.
+
+The signatures follow by splitting off $y$.
+Along a segment between nonparallel interior points
+the direction is never radial. The duration has
+strictly negative second derivative there, giving
+strict superadditivity by homogeneity. If $g_y$ is
+constant, evaluating it twice on $y$ gives
+$\mathcal T(y)^2$ by homogeneity. Apply
+\cref{thm:countgerm} for the final equivalence.
+\end{proof}
+
+\subsection{How far apart are clock directions?}
+
+\begin{corollary}[Complete distance from order comparisons]
+\label{cor:observercomplete}
+Use $h_y$ as a continuous field of scalar products and
+measure distance by the infimum of lengths of piecewise
+$C^1$ paths in the interior. Then, uniformly in the
+cone,
+\begin{equation}\label{eq:clockmetric}
+            d_h(y,w)\asymp_n
+   \max_{0\ne\lambda\in\mathcal C^*}
+                       \left|\log\frac{\lambda(w)}{\lambda(y)}\right|.
+\end{equation}
+The metric is complete. The unit observer surface is
+also complete in its intrinsic length metric, a direct
+factor of the open cone with this metric tensor.
+\end{corollary}
+\begin{proof}
+The expression on the right is the Thompson distance.
+It is the least $r$ with $e^{-r}y\le w\le e^r y$.
+By \cref{eq:observerbound} and the splitting
+$z=\alpha_y(z)y+z_0$, the norm of $z$ for $h_y$ is
+comparable to $M_y(z)$ with dimensional constants,
+since $|\alpha_y(z)|\le M_y(z)$ and
+$M_y(z_0)\le 2M_y(z)$. Integrating along any path
+bounds the absolute change of each $\log\lambda$
+by a constant times its length. On the straight
+path $(1-t)y+t w$ the corresponding derivative is
+\[
+         \frac{r-1}{1+t(r-1)},\qquad
+                          r=\frac{\lambda(w)}{\lambda(y)} .
+\]
+This increases with $r$. The maximum absolute value
+at any $t$ is bounded by the sum of the absolute values
+at the two extreme ratios. Integrating gives at most
+twice the right side of \eqref{eq:clockmetric} before
+the dimensional comparison. Closed order bounds
+$e^{-r}y\le w\le e^r y$ are compact subsets of the
+interior and the metrics induce the ordinary topology
+there. This proves completeness.
+
+Writing $y=e^t u$ with $\mathcal T(u)=1$ gives
+$h_y(dy,dy)=dt^2+h_u(du,du)$, since
+$\alpha_u(du)=0$ on the surface and $H_u u=0$.
+In particular normalization to duration one cannot
+increase length. The unit surface is closed, so it
+is complete in the induced length metric.
+\end{proof}
+
+\claim{A cone whose observers disagree.}
+Take the positive orthant in $n$ dimensions with
+reference $(1,\ldots,1)$. Intervals are boxes and
+$\mathcal T(y)=(\prod_i y_i)^{1/n}$. Thus
+\[
+      h_y(dy,dy)=\frac1n\sum_i(dy_i/y_i)^2.
+\]
+The unit observer surface is Euclidean in the logarithms.
+For $n\ge3$ the cone is not Lorentzian. Indeed at
+$y=(a,a,a^{-2},1,\ldots,1)$, the two reciprocal
+readings from the reference in \cref{cor:recobserver}
+are the averages of $y_i$ and $1/y_i$, unequal for
+$a>1$. On a Lorentz cone the unit observer metric
+is instead the hyperboloid metric. The local signature
+test by itself cannot distinguish these geometries.
+The counting proof supplies continuous tensors. A
+classical differentiable connection on a general
+observer space would require additional regularity.

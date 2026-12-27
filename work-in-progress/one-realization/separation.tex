@@ -1,0 +1,347 @@
+\section{What all compact measurements miss}\label{sec:separate}
+
+There are two global issues with \eqref{eq:peierls}. Could
+a physical change be invisible to all compact probes? Can
+a compact failure of the gauge identity be corrected with
+compact support? Both questions have exact answers. We adapt
+the idea of testing against exactly closed currents in
+\prior{de-sitter-witnesses/The-Compact-Charged-State.tex}{25348}{The
+Compact Charged State}. The first row of our gauge map is a
+symmetric derivative. It needs an additional variable before
+one can use transport. We give the argument on the spacetime
+itself. It does not require a constant dimension of the local
+symmetry spaces.
+
+\subsection{A finite extension of the gauge parameters}
+
+Here and below $K^*$ on compact duals is the formal transpose,
+including the density, so a definite fibre metric is unnecessary.
+We use the following more general fact. Let $K$ be a smooth
+linear differential operator on bundles of finite rank.
+Suppose on small balls there is a lift $z=Jw$ of the parameter
+$w$ to a finite bundle, with a projection $\pi z=w$, such that
+\begin{equation}\label{eq:prolong}
+                        \nabla' Jw=L K w
+\end{equation}
+for some smooth connection $\nabla'$ and differential operators
+$J,L$. The projection is algebraic. Assume $Jw$ depends locally
+and linearly on $w$ by a fixed formula on these balls. For
+statements about the dimension and continuation of a kernel
+assume a common lift and connection on the domain.
+
+For the $K$ of \cref{th:wave} take
+\[
+       z=(v_\nu,\ \nabla_{[\mu}v_{\nu]},\ e).
+\]
+The rank is $4+6+12=22$. Indeed write $h=\mathcal L_v g$
+and $b_{\mu\nu}=\nabla_{[\mu}v_{\nu]}$. Then
+$\nabla_\mu v_\nu=b_{\mu\nu}+h_{\mu\nu}/2$.
+To see that all derivatives of $b$ are determined, put
+$S_{ijk}=\nabla_i\nabla_j v_k$ and
+$R_{ijk}=S_{ijk}-S_{jik}$, algebraic in $v$ by curvature.
+Cycling $\nabla_i h_{jk}=S_{ijk}+S_{ikj}$ gives
+\[
+   2 S_{ijk}=\nabla_i h_{jk}+\nabla_j h_{ik}-\nabla_k h_{ij}
+                           +R_{ijk}-R_{ikj}-R_{jki}.
+\]
+Finally $\mathcal D e=a-\iota_v\mathcal F$. Moving the
+algebraic terms in $z$ to the left gives \eqref{eq:prolong}.
+The additional spin component of $Kw$ is available for tests.
+We have not dropped it from the equation $Kw=y$.
+
+\begin{theorem}[Two exact separation statements]\label{th:separation}
+On any open domain for an operator with \eqref{eq:prolong},
+\begin{align}
+ \{y\in\Gamma:\ \langle f,y\rangle=0\,
+                  \text{ for all }f\in\Gamma_c,\ K^*f=0\}
+       &=K\Gamma,                                           \label{eq:sep}\\
+ \{b\in\Gamma_c:\ \langle b,w\rangle=0\
+                   \text{ for all }w\in\Gamma,\ Kw=0\}
+       &=K^*\Gamma_c .                                      \label{eq:sepdual}
+\end{align}
+For inputs supported in any fixed compact set the preimage
+in \eqref{eq:sepdual} can be chosen linearly and continuously,
+with support in another fixed compact set. With a common lift
+on a connected domain the kernel is finite dimensional, and
+restriction to any nonempty open subset is injective.
+\end{theorem}
+\begin{proof}
+The last assertion follows from uniqueness of parallel
+transport of $Jw$. We prove both range statements without
+assuming closed range.
+
+\paragraph{A local reconstruction.}
+On a small convex coordinate ball $U$ with a chosen trivialization,
+write $A(x,y)$ for transport from $y$ to $x$ along the straight
+segment, and take $\chi\ge0$ smooth compactly supported in $U$
+of integral one in these coordinates. Integrating along the
+segment and averaging gives
+\[
+ z=Bz+R\nabla'z,\qquad Bz(x)=\int_U\chi(y)A(x,y)z(y)\,\dd y ,
+\]
+\[
+ R\alpha(x)=\int_U\chi(y)\int_0^1
+           A(x,y+s(x-y))\,\alpha_{y+s(x-y)}(x-y)\,\dd s\,\dd y .
+\]
+The transpose $R^*$ takes smooth compact tests to smooth compact
+tests continuously. For $s\le1/2$ change the $y$ variable to
+$y+s(x-y)$ and for $s\ge1/2$ change the $x$ variable instead.
+Both inverse Jacobians are bounded, and the resulting smooth
+integrands with every derivative have compactly controlled
+support. In particular the support is within the convex hull
+of the averaging and testing supports.
+
+Let $B_0$ be the same average with $A=I$. By shrinking $U$,
+$D=B-B_0$ has norm less than $1/2$ on continuous sections of
+the closed ball in the supremum norm. Take the trivialization
+on a neighborhood of that closure. The inverse of $I-D$ is
+identity plus a smooth kernel supported in the second variable
+on $\operatorname{supp}\chi$. Indeed in $D^m$, $m\ge2$, the
+two outside kernels absorb derivatives in the two free variables
+while the $m-2$ middle factors give geometric decay. The formula
+therefore applies also to smooth sections on the open ball,
+since the input of each kernel is sampled on a compact subset.
+In particular the transpose preserves smooth compact tests.
+From $z=(I-D)^{-1}(R\nabla' z+B_0z)$ and the projection we get
+\begin{equation}\label{eq:localreconstruction}
+                 w|_U=U_1(Kw)+U_0 c_U .
+\end{equation}
+Here $c_U=\int\chi z$ is a vector of constants. The columns
+of $U_0$ are smooth, and $U_1^*$ takes compact smooth tests to
+compact smooth tests, with the same continuity and support
+properties. We used only differentiations in $L$ in addition
+to the operators above.
+
+\paragraph{Gluing.}
+On a locally finite cover by these balls use the right side
+of \eqref{eq:localreconstruction} with $Kw$ replaced by $y$
+as a candidate $w_U$. Impose $K w_U=y$ on each ball and
+$w_U=w_V$ on each overlap. Test every equation by every
+smooth compact dual section in its domain. After transfer
+these scalar equations have the form
+\begin{equation}\label{eq:linrows}
+                   l_i(c)=\langle f_i,y\rangle .
+\end{equation}
+Each row $l_i$ involves finitely many constants and $f_i$ is a
+global smooth compact test, by extension by zero. Each equation
+holds on every $y=Kw$ with the constants supplied by $Jw$.
+
+A finite relation $\sum_i t_i l_i=0$ therefore gives
+$K^*\sum_i t_i f_i=0$. If $y$ satisfies the annihilator
+condition in \eqref{eq:sep}, all such relations hold on
+the right sides. These values define a linear functional
+on the span of the rows in the algebraic direct sum of the
+dual spaces of the constants. Extend the functional to the
+direct sum by extending a basis. Its coordinates are precisely
+a simultaneous assignment of all the $c_U$. Hence the candidates
+glue and solve the equation everywhere. This proves
+\eqref{eq:sep}.
+
+\paragraph{The compact transpose.}
+Test \eqref{eq:localreconstruction} against a compact $b$ via
+a partition of unity. This gives
+\[
+           \langle b,w\rangle=\langle f_b,Kw\rangle+l_b(c)
+\]
+on actual inputs, with $l_b$ a finite row and $f_b$ a smooth
+compact test. If $b$ kills $\ker K$, then $l_b$ kills every
+solution of the homogeneous rows $l_i(c)=0$. Indeed those
+constants give a global $w$ in the kernel by the same gluing,
+and the displayed partition formula holds on those candidates.
+Thus $l_b$ lies in the span of the $l_i$. Otherwise a linear
+functional on the direct sum could kill their span and be
+nonzero on $l_b$. Writing $l_b=\sum_i t_i l_i$ and using
+\eqref{eq:linrows} gives $b=K^*(f_b+\sum_i t_i f_i)$.
+For a fixed compact set of input supports, $l_b$ ranges in a
+fixed finite-dimensional coordinate space. Choose in advance
+a basis of its intersection with the row span and a finite
+expression for each basis vector. This gives the asserted
+continuous choice and compact support bound. The reverse
+inclusions in both statements are integration by parts.
+\end{proof}
+
+On a connected domain with common lift the compact choice
+can be made into one continuous linear map on the constrained
+test space. Fix compact columns dual to a basis of $\ker K$,
+possible by finite dimension. Split an input by a locally
+finite partition with compact supports. From each piece
+subtract its moments times the corresponding columns and use
+the fixed-support result. The subtractions sum to zero on
+eligible inputs. The sum of the preimages is locally a finite
+sum as a map on each space of inputs with fixed compact support.
+The same formula on all inputs inverts up to the finite
+moment projection.
+
+\subsection{The two quotients and the role of spatial infinity}
+
+Assume the connected spacetime of \cref{th:wave}. Use a Cauchy
+time function with range $\R$ and a smooth $\theta$ equal to
+zero before one slice and one after a later slice. Its
+transition meets spacelike compact sets in relatively compact
+sets. Write $\mathfrak s=\ker K$ on smooth gauge parameters.
+This is the Lie algebra of simultaneous infinitesimal symmetries
+of the solution and has dimension at most 22.
+
+\begin{theorem}[Full detection modulo smooth gauge]\label{th:quotresponse}
+The causal difference induces an isomorphism
+\begin{equation}\label{eq:causaliso}
+  \frac{\ker K^*|_{\Gamma_c}}{P\Gamma_c}
+      \ \xrightarrow{\ G\ }\,
+  \frac{\ker P|_{\Gamma_{\rm sc}}}{K\Gamma_{\rm sc}} .
+\end{equation}
+The radical of \eqref{eq:peierls} on this quotient corresponds
+exactly to
+\begin{equation}\label{eq:endker}
+       \frac{\{w\in\Gamma: Kw\in\Gamma_{\rm sc}\}}
+                         {\Gamma_{\rm sc}+\mathfrak s} .
+\end{equation}
+Thus, allowing all smooth changes whose \emph{action} has
+spacelike compact support gives a nondegenerate pairing on the
+remaining perturbations. For two compact closed probes one has
+\[
+                    b_t(Gf,Gj)=-\langle f,Gj\rangle
+\]
+on any Cauchy slice, using the original Hessian with its
+density as in \eqref{eq:greenb}.
+\end{theorem}
+\begin{proof}
+For the first statement compare
+\href{https://arxiv.org/pdf/1205.3484}{Hack and Schenkel,
+Theorem 5.2}. We give the argument to keep the support
+conditions visible. If $f=Pw$ with $w$ compact, the two
+causal solutions differ from $w$ by causal gauge changes
+by \cref{th:wave}. Hence $Gf$ is spacelike compact gauge.
+Conversely if $Gf=Kw$ with $w$ spacelike compact, then
+\[
+         G^+ f-K(\theta w)=G^- f+K((1-\theta)w)
+\]
+has compact support by the two time bounds. Applying $P$
+gives $f$. If $Pu=0$ and $u$ is spacelike compact, take
+$f=P(\theta u)$, a compact closed probe since the commutator
+is supported in the transition. Its two causal solutions
+may be taken to be $\theta u$ and $-(1-\theta)u$ up to
+causal gauge changes, proving surjectivity.
+
+A class in the radical gives $Gf$ invisible to every compact
+closed probe by skew symmetry. By \eqref{eq:sep} this is
+precisely $Gf=Kw$ with $w$ smooth and no restriction on the
+support of $w$. Quotienting by spacelike compact parameters
+and the global kernel gives \eqref{eq:endker}. Finally
+$P(G^+ f)=f$ and $P(Gj)=0$. Integrate the identity following
+\eqref{eq:greenb} from the past to a slice later than both
+sources. The value is $-\langle f,Gj\rangle$ for the ordered
+arguments $G^+f,Gj$. On that slice $G^+f=Gf$.
+Conservation gives the value on every slice.
+\end{proof}
+
+When a Cauchy surface is compact the radical is zero already
+in \eqref{eq:causaliso}. It also vanishes for the flat empty
+solution on Minkowski space. Outside $|\mathbf x|\le R+|t|$
+a parameter in the numerator is an ordinary Killing field
+and a constant internal transformation. That exterior is
+connected, and the Killing field is affine by the transport
+formula. Subtract its global extension and the internal
+constant. The remainder is spacelike compact. In contrast
+on flat $\R_t\times\R_x\times\mathbb T^2$ an internal parameter
+constant at both ends of the line with distinct limiting
+values has spacelike compact action. No one global constant
+can be subtracted to make the parameter spacelike compact.
+The distinction in \eqref{eq:endker} cannot in general be
+removed. A laboratory keeping boundary frames may wish to
+retain these changes as additional labels.
+
+\subsection{The precise obstruction to a sourced solution}
+
+A useful comparison is
+\href{https://arxiv.org/pdf/2306.07715}{Hintz, Theorem 1.1
+and Theorem 3.4}, on the linearized vacuum Einstein equation.
+We prove the smooth result for the coupled system, without
+solving a separate elliptic system on a Cauchy surface.
+
+\begin{theorem}[All source obstructions are simultaneous charges]\label{th:charges}
+For smooth spacelike compact sources the following map is an
+isomorphism onto the full dual of the symmetry space:
+\begin{equation}\label{eq:chargeiso}
+ \frac{\ker K^*|_{\Gamma_{\rm sc}}}{P\Gamma_{\rm sc}}
+     \longrightarrow \mathfrak s^\vee,\qquad
+ [f]\longmapsto
+       \left(w\longmapsto\langle K^*(\theta f),w\rangle\right) .
+\end{equation}
+It is independent of the transition and uses a compact
+integrand. On a noncompact connected Cauchy surface, if
+spatial support of the solution is unrestricted, every
+smooth $f$ satisfying $K^*f=0$ admits a smooth solution
+of $Pu=f$, even without support assumptions on $f$.
+\end{theorem}
+\begin{proof}
+The charge pairs $[K^*,\theta]f$ with $w$. Changing the
+transition between fixed time bounds adds $K^*$ of a
+compact section. Transitions between other Cauchy slices
+give the same argument, since the part of $J(C)$ between
+any finite set of such slices is relatively compact.
+If $f=Pu$ with $u$ spacelike compact then
+$\theta f-P(\theta u)$ is compact, proving necessity.
+
+Conversely suppose the charges vanish. By \eqref{eq:sepdual}
+there is a compact $b$ with $K^*b=K^*(\theta f)$. Write
+\begin{equation}\label{eq:cutsolve}
+       u=G^+(\theta f-b)+G^-((1-\theta)f+b).
+\end{equation}
+The two arguments are separately closed. They have the
+required one-sided supports. Thus $Pu=f$ and $u$ is spacelike
+compact by \cref{th:wave}. The construction can be made
+linear by the final observation after \cref{th:separation}.
+
+For surjectivity choose any compact $q$ representing the
+desired functional on $\mathfrak s$. Use the causal inverses
+$E^\pm$ of $D^*=(\widehat T K)^*$ and put
+$f=\widehat T^*(E^+-E^-)q$. This is closed and spacelike
+compact. Now $\theta f-\widehat T^* E^+ q$ is compact,
+so the charge equals the restriction of
+$K^*\widehat T^* E^+ q=q$ to the symmetry space.
+
+\paragraph{Unrestricted spatial support.}
+Use a product by Cauchy time and put the transition inside
+$(-1,1)$. We solve $K^*b=[K^*,\theta]f$ with
+$\operatorname{supp}b\subset[-2,2]\times\Sigma$, allowing
+unbounded spatial support. This suffices in \eqref{eq:cutsolve}.
+Causal inversion with just a lower or upper time bound follows
+by solving on each compact domain of dependence and using
+uniqueness on overlaps.
+
+Exhaust $\Sigma$ by nested compact regions $C_n$ inside the
+interiors of their successors, starting with $C_0=\varnothing$,
+so that no component of $\Sigma\setminus C_n$ is relatively
+compact. One may take regular compact sublevels of a smooth
+proper exhaustion, filling the relatively compact complementary
+components at each stage. There are finitely many such components
+at a stage by compactness of the smooth boundary and connectedness.
+Split the right side by a locally finite spatial partition into
+compact pieces $q$ in $(-2,2)\times V$ for components $V$
+of $\Sigma\setminus C_n$, with $n$ tending to infinity outside
+finite sets of pieces. This can be done in successive bounded
+annuli with overlap, subdividing by the components.
+
+In such a component choose a nonempty successor component
+$V'\subset V$ outside $C_{n+1}$. Match the moments of $q$
+on the local kernel of $K$ in $(-2,2)\times V$ by a compact
+$q'$ in $(-1,1)\times V'$. This is possible by finite dimension
+and injective restriction in \cref{th:separation}. Apply
+\eqref{eq:sepdual} in $(-2,2)\times V$ to $q-q'$ and extend
+the compact preimage by zero. Repeat with $q'$ in $V'$.
+The series telescopes on every compact set. The preimages,
+including the sum over the original pieces, are locally finite
+even across the time edges, since only finitely many stages
+visit any given compact spatial set. This proves the required
+support and smoothness, hence the theorem.
+\end{proof}
+
+In \eqref{eq:chargeiso} the only tests involve simultaneous
+stabilizers of metric, connection \emph{and} signal. For
+example a Killing field moving a charged background need not
+be such a stabilizer, and an internal change compensating its
+motion can be essential. In the pure metric vacuum sector
+$K^*$ is minus twice divergence in our pairing. The charge is
+then the usual Killing flux times the corresponding convention
+factor. The proof concerns smooth sources. It does not give
+a finite regularity estimate from the compact right inverse.

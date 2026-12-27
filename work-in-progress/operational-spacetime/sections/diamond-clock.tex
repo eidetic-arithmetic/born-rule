@@ -1,0 +1,162 @@
+\section{Timing a curved interval by counting it}
+\label{sec:diamondclock}
+
+In \cref{sec:boosts} even a flat service had nontrivial
+holonomy. We now ask for transport \emph{between events}.
+Take a smooth four-dimensional Lorentzian limit in a small
+causally convex, convex normal patch. Assume comparisons
+of timelike precedence and counts proportional in the limit
+to spacetime volume, with one constant throughout. This
+is a physical hypothesis. In particular the existence of
+such a continuum limit is extra to all the arithmetic
+theorems. Take the refinement limit first. Equivalently
+for the finite configurations below we can allow relative
+count errors $o(\eps^2)$ at size $\eps$. The instrument
+uses just the volume $V(p,q)$ of the interval. Disjoint
+repetitions with additive counts would allow ratios to
+be read by comparisons alone.
+
+Use the convention of the null experiment
+\cite{nullphysics}, changing the sign of the earlier
+time-positive metric. Put $q(X)=-g(X,X)$,
+$\mathbf R(X,Y)=[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}$,
+$R(X,Y,Z,W)=g(\mathbf R(X,Y)W,Z)$,
+$P=\operatorname{Ric}$ and $\mathcal R=\tr_g P$.
+Work in volume units and set
+\[
+ s(p,q)=(24 V(p,q)/\pi)^{1/4},\qquad
+ A=\frac{P}{120}+\frac{\mathcal R}{720}g .
+\]
+An unknown constant factor in the counts chooses the
+common length unit. The letter $q$ also denotes an event
+when used as an endpoint. No value of proper time or of
+$A$ is supplied.
+
+\subsection{The first correction and a serial reading}
+
+\begin{lemma}[The small diamond]\label{lem:diamondtime}
+For the geodesic starting at $p$ with future unit tangent
+$U$ and proper length $L$, one has
+\[
+       s(p,\exp_p LU)=L\big(1+L^2 A_p(U,U)+O(L^3)\big)
+\]
+uniformly on compact sets of initial unit vectors.
+\end{lemma}
+\begin{proof}
+This is the fourth root of the small-diamond formula
+\cite[eqs.~(14), (23)]{gibbonsdiamond}. Here is the
+calculation with the base point at the first event.
+In normal coordinates, the signed squared separation
+of $X$ and $Y$ of size $O(L)$ is
+\begin{equation}\label{eq:signedchord}
+    g(Y-X,Y-X)-R(X,Y,X,Y)/3+O(L^5).
+\end{equation}
+Indeed the metric on a vector $H$ at $Z$ differs from
+the flat one by $-R(H,Z,H,Z)/3+O(|H|^2|Z|^3)$.
+Use this in the energy of the straight chord on unit
+parameter time. Replacing the chord by the actual
+geodesic changes position and velocity by $O(L^3)$.
+The flat first variation vanishes, as in the chain
+experiment \cite{chainphysics}.
+
+Write $X=tU+r n$ with $n$ spatial unit, $Y=LU$.
+The future boundary from the origin is $r=t$.
+The past boundary from $Y$ is
+\[
+ r=(L-t)\big(1+L^2R(n,U,n,U)/6+O(L^3)\big).
+\]
+For uniformity up to the tip, the remainder in
+\eqref{eq:signedchord} is $O(r^2L^3)$ here. It and
+its first spatial derivative vanish on the axis by
+radial geodesy and first variation, and its second
+derivatives are $O(L^3)$ by Taylor's theorem. The
+switch of boundaries moves by $O(L^3)$, giving only
+$O(L^8)$ error in volume if the two integrals are
+split at $L/2$.
+
+The flat volume is $\pi L^4/24$. Varying the upper
+half's radius cubed and averaging over $n$ adds
+$L^2 P(U,U)/12$ in relative volume. The Jacobian
+$1-P(X,X)/6+O(L^3)$ contributes
+$-L^2(P(U,U)/20+\mathcal R/180)$, since the flat
+means of $t^2,r^2$ are $4L^2/15,L^2/10$ and the
+spatial trace is $\mathcal R+P(U,U)$. Taking the
+fourth root proves the claim.
+\end{proof}
+
+Suppose first that we can recognize and follow timelike
+geodesic rays from $o$ without a clock on them. Mark
+$p_X$ on the ray of $X=aU$ by $s(o,p_X)=a\eps$ with
+$a>0$. Small marks are unique by strict inclusion and
+continuity. Write $Y=bV$, $Z=Y-X$, and require $Z$
+future timelike. The leading coefficient of
+$s(p_X,p_Y)^2$ is
+\[
+ q(Z)=a^2+b^2-2ab c,\qquad c=-g(U,V).
+\]
+Here and below the leading coefficient is taken after
+division by $\eps^2$. Taking sufficiently separated
+levels gives this reading for any two rays. Thus all
+tangent Gram data can be obtained with the same type of
+clock, before measuring any fourth-order effect. With a
+spanning family this determines a frame up to an overall
+Lorentz transformation.
+
+\begin{theorem}[Secants timed by their own volumes]
+\label{thm:diamondsecants}
+The coefficients in
+$s(p_X,p_Y)^2=\eps^2 q(Z)+\eps^4 K(X,Y)+O(\eps^5)$
+satisfy
+\begin{align}
+ K(X,Y)={}&R(X,Y,X,Y)/3 \notag\\
+ &+2\big[g(Z,Y)A(Y,Y)-g(Z,X)A(X,X)
+                  -g(Z,Z)A(Z,Z)\big]. \label{eq:diamondsecant}
+\end{align}
+Together they determine the entire algebraic curvature
+tensor. In particular $K(U,2U)=-12A(U,U)$.
+\end{theorem}
+\begin{proof}
+The actual normal position of $p_X$ is
+$\eps X(1-\eps^2 A(X,X))+O(\eps^4)$. Insert the two
+positions into \eqref{eq:signedchord} and reverse its
+sign. Squaring the volume clock of the resulting chord
+adds $2q(Z)A(Z,Z)$ at order four. Its base point has
+moved by $O(\eps)$, which affects only higher orders.
+
+On one ray the formula gives the stated serial reading.
+By polynomial continuation and polarization these
+readings determine $A$, hence $\mathcal R=72\tr_g A$
+and $P$. Removing the three corrections gives sectional
+numerators on an open set and thus on every pair.
+To see uniqueness, if the sectional polynomial vanishes,
+polarization in $X$ and then $Y$ makes the tensor
+alternating also under exchange of the second and fourth
+slots. Together with its pair antisymmetries this makes
+it a four-form. Bianchi sets it to zero.
+\end{proof}
+
+\claim{Which holonomy is this?}
+If the transport of the instrument is Levi-Civita,
+the recovered tensor predicts the leading loop operator.
+For example go from $0$ to $\eps(X+Y)$ along coordinate
+edges in normal coordinates, first in $X$ then in $Y$
+or in the other order. For future timelike $X,Y$ both
+trips go to the future. Let their transports be $D_{XY}$
+and $D_{YX}$. At the common destination compare the
+two carried frames. Then
+\[
+ D_{YX}^{-1}D_{XY}=I-\eps^2\mathbf R(X,Y)+O(\eps^3).
+\]
+Indeed the connection vanishes at the origin and the
+oriented integral of its linear term is
+$\eps^2(\partial_X\Gamma_Y-\partial_Y\Gamma_X)$.
+The equation for a parallel vector uses the negative
+of that integral. For unit vectors the difference
+\[
+ -g(D_{YX}X,D_{XY}Y)+g(D_{YX}X,D_{YX}Y)
+       =\eps^2 R(X,Y,X,Y)+O(\eps^3)
+\]
+is a difference of relative rates. The inverse map in
+the proof entails no travel into the past. A record
+carried by an independent connection can have a
+different holonomy with exactly the same counts.

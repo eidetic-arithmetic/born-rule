@@ -1,0 +1,213 @@
+\section{When finite commands force a light cone}
+\label{sec:front}
+
+The first space in this experiment is the span of report
+distinctions. The growing subspace $D$ of \cref{thm:cocycle}
+is smaller whenever some of those distinctions have
+only bounded range after removing the date.
+The compact group acts on $D$ by restriction. Subtract
+the drift $tv$ of \cref{thm:velocity} in the complementary
+directions.
+
+\begin{theorem}[Transitive holonomy]\label{thm:ballfront}
+If $d=\dim D>0$ and the closed linear return group acts
+transitively on its unit sphere, the attainable velocities
+are precisely $v$ plus a closed ball of some radius $r>0$
+in $D$. Thus the cone of limits of scaled date and record,
+after removing the drift, is
+\begin{equation}\label{eq:rawcone}
+                 t\ge0,\qquad t^2-\|x\|^2/r^2\ge0
+                                      \quad (x\in D).
+\end{equation}
+Both the subspace and the transitivity test are decidable
+from finite algebraic transport data. The radius is
+determined by the commands. No deadline-to-loss comparison
+is required.
+
+For $d\ge2$ the transitivity assumption is sharp for a
+conclusion from the group alone. For every nontransitive
+closed subgroup of $O(d)$ generated topologically by
+finitely many elements there is a one-station system
+with exactly that group, $D=\R^d$, and a velocity
+region that is not any ellipsoid.
+\end{theorem}
+\begin{proof}
+By compactness take a point of $C-v$ of largest norm
+$r$. Its orbit is the full sphere of that radius,
+and convexity supplies the entire ball. The span forces
+$r>0$. Every point of the cone at positive date occurs
+in the limit by \cref{thm:velocity} and rounding the date.
+At zero the linear bound forces zero displacement.
+For decidability use \cref{thm:cocycle} and the compact
+closure calculation in \cref{thm:steer}, now on the
+restricted short return maps.
+
+For sharpness use date one for every command. Take the
+specified generators with zero shifts, and add pure
+translations by a basis of unit vectors and their negatives.
+The action is realized by \cref{thm:agreement} and the
+clock reports length alone. The region is the convex
+hull of the finitely many group orbits of these vectors.
+Indeed all normalized words lie in that hull by the
+composition rule, and repeated translations, invariance
+and convexity give the reverse inclusion. The hull is
+full dimensional and centered by symmetry. Its extreme
+points belong to the compact union of the orbits, hence
+have norm one. If it were an ellipsoid it would have
+to be the entire unit ball. Finitely many disjoint
+closed orbits cannot cover a connected sphere unless
+one orbit already equals it. This is a contradiction.
+\end{proof}
+
+The criterion is sufficient on a given system. A failure
+of transitivity by itself does not prove that its specific
+velocity body has a particular shape.
+
+\subsection{How to read the speed}
+
+The radius can be taken as the limiting maximum of
+$\|\operatorname{proj}_D b(X)\|/t$ at any late tag.
+A useful alternative works without transitivity. For
+any linear test $\xi$ on $E$, the support function
+$h_C(\xi)=\max_{x\in C}\xi(x)$ satisfies
+\begin{equation}\label{eq:bellman}
+ h_C(\xi)=\inf_{\phi_i\in C(K,\R)}
+     \max_{\substack{e:i\to j\\g\in K}}
+     \frac{\xi(g b_e)+\phi_j(g R_e)-\phi_i(g)}{t_e}.
+\end{equation}
+For a unit linear test along $D$ in the transitive
+case this value is $r$.
+
+To prove the formula, use the maximum on the right
+as a speed bound and sum along a path. The potential
+terms telescope to a bounded difference, giving
+$h_C(\xi)$ as a lower bound on the infimum.
+Conversely choose $a>h_C(\xi)$. At $(i,g)$ maximize
+$\xi(g b(X))-a t(X)$ over all finite paths starting at
+$i$, including the empty path. This gives a continuous
+function $\phi_i(g)$. Indeed each such path can be
+closed to a root return by fixed connectors of bounded
+time and shift. Their linear parts are in $K$, and
+$C$ is $K$-invariant. Hence the maximum normalized
+linear reading on paths and $g$ is eventually less
+than $(h_C(\xi)+a)/2$ by \cref{thm:velocity}. Only
+finitely many paths need be considered since the edge
+prices are positive. Taking a first step in this
+maximization gives
+$\phi_i(g)\ge\xi(g b_e)-a t_e+\phi_j(gR_e)$.
+Let $a$ decrease to the support value.
+
+With algebraic data this also gives convergent upper
+certificates. Polynomial potentials with rational
+coefficients are uniformly dense on the compact matrix
+set $K$, and strict inequalities on it can be checked
+by real quantifier elimination. For lower certificates
+in the transitive case we give explicit steering bounds
+next.
+
+\subsection{How far short of the sphere at a finite date?}
+
+Let $L(\eta)$ be a date sufficient to carry any unit
+direction of $D$ within chord distance $\eta$ of any
+other by the rotation of some root return of at most
+that date. Compactness and transitivity make this
+finite for every $\eta>0$. For algebraic data, one
+can find such a menu by enumeration and testing a
+finite covering condition on pairs of unit vectors.
+
+\begin{theorem}[Filling rate and a sharp example]\label{thm:fill}
+In \cref{thm:ballfront}, for $0<\eta\le1/2$ the
+Hausdorff error of \eqref{eq:velocityset}, uniformly
+in the late tag, is at most
+\[
+               C_0\left(\eta+\frac{1+L(\eta)}{t}\right)
+\]
+with a constant depending only on the system.
+For each $d\ge3$ there is an example with five unit-date
+commands and algebraic isometric data in dimension $d$
+for which the error is of exact order $(\log t)/t$.
+\end{theorem}
+\begin{proof}
+Write $b_D$ for projection and $L=L(\eta)$. For any
+nonempty return $X$ of date $n$, steer before each
+copy so its growing shift lies within angle measured
+by chord $\eta$ of one fixed unit direction. The gain
+in that direction per repetition is at least
+$(1-\eta^2/2)|b_D(X)|-BL$. Taking a limit gives
+\begin{equation}\label{eq:certspeed}
+        (1-\eta^2/2)|b_D(X)|-B L\le r(n+L).
+\end{equation}
+Taking the positive part of the left side divided
+by $n+L$ gives lower certificates for $r$, converging
+by first taking long blocks and then small $\eta$.
+This is also the required outer bound since the
+complementary displacement after drift is bounded.
+
+For each integer $n\ge1$ there is a root block of date
+in $[n,n+C_1]$ with projected norm at least $rn-C_1$,
+for a fixed $C_1$. Take arbitrarily long returns
+approaching speed $r$, and split them as soon as a
+piece has time at least $n$, leaving a last remainder
+of time less than $n$. At least one possible full
+piece has projected norm per time at least $r$,
+since the norms bound that of the whole by addition
+and only finitely many full pieces are possible for
+fixed $n$. Use the fixed connectors to close it.
+These rotate the main shift without changing its
+projected norm and cost bounded time and error.
+
+Every point of the radius $r$ ball is a convex
+combination of two antipodal points with weights
+$\lambda,1-\lambda$. Reserve $T_0+2(C_1+L)$ dates.
+Split the rest in these proportions, rounding down.
+Use the preceding blocks at these two sizes, skipping
+a zero size. Before each steer its projected direction
+within $\eta$ of the required one, with no condition
+if the shift is zero. Block norms differ from $r$
+times their target sizes by $O(1+L+t\eta^2)$ by
+\eqref{eq:certspeed} and the lower construction.
+Directional error costs $O(t\eta)$.
+Finish with a return giving the prescribed clock label,
+of date between $T_0$ and $T_0+2(C_1+L)+2$. The stated
+bound follows after division by $t$. If the reserve
+exceeds $t$, increase the constant using bounded speeds.
+
+For the example use the two rotations in
+\cref{prop:fewsteer} (the second is the cyclic coordinate
+permutation), their inverses, all with zero shift, and
+one unit translation. Take the translation in the first
+coordinate. Each command takes one date. The group moves
+the translation direction densely over the sphere, so
+$r=1$ by the triangle inequality and repetition. The
+triple argument of \cref{thm:steererror} gives
+$L(\eta)=O_d(1+\log(1/\eta))$. Use $\eta=1/t$.
+
+For the reverse let $\delta_t$ be the Hausdorff error.
+For each unit $u$ a word of length $t$ must have projection
+at least $(1-\delta_t)t$ along $u$. It contains at most
+$t\delta_t$ rotation letters. At least one of its unit
+translation directions has dot product with $u$ at least
+$1-\delta_t$. All such directions come from words on
+four letters of length at most $\lfloor t\delta_t\rfloor$.
+Their caps of chord radius $\sqrt{2\delta_t}$ must cover
+the sphere. Thus
+\[
+              1\le C_d 4^{t\delta_t}\delta_t^{(d-1)/2}.
+\]
+Together with the upper bound this forces
+$t\delta_t\gg_d\log t$.
+\end{proof}
+
+This is a cone of reachable reports under composition.
+The further identification of a report with the place
+where a signal can be intercepted is a physical premise.
+It is falsifiable, for example by comparing the observed
+deadline cone with \eqref{eq:rawcone}. No independent
+supplies of a rotating control at zero time, of continuous
+intermediate commands, or of arbitrary initial directions
+were used in the filling proof. For comparison,
+\cite{tg9} recovers short-time velocities from a
+continuous splitting law. The joint spectra in \cite{js}
+concern projections in reductive groups. Here the
+displacement is an affine shift in a long discrete word,
+with its final time tag prescribed.

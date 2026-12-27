@@ -1,0 +1,127 @@
+\section{How many changes of observer force a common metric?}
+\label{sec:changes}
+
+The last inequality of \cref{eq:twovariances} is sharp
+at a single observer even with maximum norm deadlines.
+Measure its loss of equality as the observer moves.
+This tests a different part of the geometry from the
+synchronization of distant clocks.
+
+Use one reference $o$ and write $E=\ker\alpha_o$,
+$d=\dim E>0$. Regard
+\[
+        R_y(z)=d\,\operatorname{Var}_{\mu_y}
+                  \left(\frac{\lambda(z)}{\lambda(y)}\right)
+                    -H_y(z,z)
+\]
+as a quadratic form on $E$. It is nonnegative, since
+both terms ignore addition of multiples of $y$ to $z$.
+For $y$ near $o$, $E$ is still a complement of the
+time axis through $y$. Use any fixed basis of $E$
+to take the trace, meaning the sum on those basis
+vectors. Whether it is zero, or of a given little-oh
+order, is basis independent.
+
+\begin{theorem}[Sharp number of directions]\label{thm:directions}
+A Lorentz cone has $R_y=0$ at every observer. Conversely
+suppose $R_o=0$. If $d-1$ independent directions $a$
+in $E$ each satisfy
+\begin{equation}\label{eq:movingtest}
+         \liminf_{t\downarrow0}
+                     t^{-2}\tr R_{o+t a}=0 ,
+\end{equation}
+the cone is Lorentzian. This is sharp for $d\ge2$.
+For any subspace of dimension at most $d-2$ the
+test can hold there even with exact equality at
+every observer in its span with $o$, while the cone
+is nonquadratic.
+\end{theorem}
+\begin{proof}
+For a Lorentz cone the mean convention at each interior
+direction gives a Euclidean norm after a boost and
+rescaling. In particular it gives the upper equality of
+\cref{eq:twovariances}. Conversely the reference test
+makes the initial price a norm $s$. Let $L\subset E^*$
+be its symmetric dual ball. Use the splitting along
+$y=o+t a$ and the \emph{fixed} complementary space $E$.
+Then
+\[
+     \sigma_t(x)=\max_{p\in L}\frac{p^t x}{1-t p^t a},
+     \qquad \bar p_t^t x=-\alpha_y(x).
+\]
+The second identity follows by differentiating the
+normalized duration in this chart. Let
+\[
+     r_t(x)=\tfrac12\big(\sigma_t(x)-\sigma_t(-x)\big)
+                                          -\bar p_t^t x .
+\]
+For small $t$ the half round-trip norms $s_t$ are
+uniformly comparable to a fixed Euclidean norm, and
+their cone laws in angular coordinates have densities
+bounded above and below. The opposite-slope identity
+in \cref{thm:logbridge}, with the mean removed, gives
+\begin{equation}\label{eq:observergrad}
+     R_{o+t a}(z)=2d\,\mathbb E
+                           \big[(D r_t(U)^t z)^2\big].
+\end{equation}
+Indeed the covector of the active support evaluated
+on $E$ is the negative price gradient. Projecting onto
+$\ker\alpha_y$ subtracts its mean and does not
+change the covariance or $H_y$. Thus $\tr R$ controls
+the spherical integral of $|\nabla r_t|^2$, using
+the full homogeneous gradient. This also controls
+the integral of $r_t^2$ by Euler's identity.
+
+At every differentiability point $x$ of $s$,
+\begin{equation}\label{eq:changeofslope}
+      \lim_{t\to0}r_t(x)/t
+         =s(x)D s(x)^t a-H_o(a,x).
+\end{equation}
+In the support maximum the optimizers at zero are
+the unique opposite pair $D s(x),-D s(x)$ for $x,-x$.
+The first variation follows by sandwiching between
+the old and the new optimizers, which converge by
+compactness. The derivative of $-\alpha_y(x)$ is
+$h_o(a,x)=H_o(a,x)$ by \cref{thm:obsmetric}.
+
+For each tested $a$ take a sequence realizing the
+zero lower limit. Equations \eqref{eq:observergrad}
+and \eqref{eq:changeofslope} imply
+\[
+           D_a\big(s(x)^2-H_o(x,x)\big)=0
+                                       \quad\text{a.e.}
+\]
+by Fatou's lemma and homogeneity. This locally
+Lipschitz difference is constant along lines in that
+direction, by integration on almost every line and
+continuity on all lines. Hence it factors through
+a space of dimension at most one. An even homogeneous
+function of degree two there is quadratic. This proves
+the conclusion, including the vacuous direction test
+in dimension one.
+
+For sharpness choose a direct sum $E=A\oplus B$ with
+$A$ the tested subspace and $\dim B\ge2$. Use
+\[
+                   s(x)^2=|x_A|^2+\|x_B\|_\infty^2 .
+\]
+It is a norm by the ordinary plane triangle inequality
+on the two nonnegative components. The parallelogram
+law fails on $B$. But every Lorentz boost in time
+and $A$ preserves the full cone, since it preserves
+$t^2-|x_A|^2$ and fixes $x_B$. Together with positive
+dilations these transformations take $o$ to every
+interior observer in the indicated subspace.
+An automorphism multiplies $W$ by its absolute
+determinant and carries the centered intervals to
+each other. Thus the equality of the two forms up
+to factor $d$ at $o$ transports exactly to all those
+observers.
+\end{proof}
+
+The count here prices independent directions, with
+a limiting family of variance and curvature readings
+along each. This is different from the finite set
+of individual agreement readings in \cref{thm:binary}.
+It is also different from testing one specified equivalence
+between two physically separated laboratories.

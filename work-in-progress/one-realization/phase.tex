@@ -1,0 +1,143 @@
+\section{When the answer retains a phase}\label{sec:phase}
+
+The difference query makes sense even without reading its
+answer in the position basis. Consecutive differences add on
+the same answer label. We ask what happens if the answer is
+kept coherent for a later comparison with a blank arm. In this
+section and the next ones all units refer to \eqref{eq:law}.
+A common rescaling of that density preserves the positive
+set in \cref{th:select}. It changes the units in this experiment.
+
+\subsection{A finite price comparison}
+
+The reset in \eqref{eq:twoaddress} could be any unit vector
+in $Z_0$. Reuse the cyclic mark of the multiplier. Compare a
+third of an answer unit to a third turn by the one price
+\begin{equation}\label{eq:least}
+                 \|(T_{\overline{1/3}}-\omega I)w\|^2 .
+\end{equation}
+A bar on a rational address in this section means reduction
+modulo the current prime. Use the same mark $\omega$ as in
+\eqref{eq:blank}. This test can also be used on density
+matrices by averaging.
+
+\begin{theorem}[A forced real character in the chosen unit]\label{th:phase}
+At every good prime $p\equiv1\bmod 3$ the price has a unique
+minimizing ray even among all answers. It belongs to $Z_0$
+and simultaneously minimizes $\|(T_1-I)w\|^2$ there.
+Its response to addition of any rational $r$ is
+\begin{equation}\label{eq:phasefinite}
+             \xi_p(r)=\exp(2\pi i\,\bar r/p).
+\end{equation}
+Among limits for all fixed rational changes that are
+continuous at zero in the ordinary metric, the only possible
+answer is
+\[
+                        \xi(r)=\exp(-2\pi i r).
+\]
+Such a limit occurs precisely along sequences tending to
+infinity with $p\equiv1\bmod d$ eventually for each fixed
+positive integer $d$. There are such sequences among the
+good split primes.
+
+The same conclusions about the limit hold if the price
+exceeds its minimum by $o(p^{-2})$. Without selecting the reset beyond $Z_0$, every character
+$\exp(2\pi i c r)$, $c\in\R$, can occur on these very sequences.
+\end{theorem}
+\begin{proof}
+The orthogonal basis $w_j(b)=p^{-1/2}\exp(-2\pi i j b/p)$
+diagonalizes the answer shift, with eigenvalues
+$\exp(2\pi i j/p)$ for $T_1$. At address $\overline{1/3}$
+the eigenvalues are the same roots permuted. The nearest to
+$\omega$ has index the nearest integer to $2p/3$, exactly
+$(1+2p)/3=\overline{1/3}$. Hence $j=1$ is forced. For
+the unit shift excluding the constant gives minimum
+$4\sin^2(\pi/p)$ exactly on $j=\pm1$. In \eqref{eq:least}
+the two least prices are $4\sin^2(\pi/(3p))$ and
+$4\sin^2(2\pi/(3p))$ with gap asymptotic to
+$4\pi^2/(3p^2)$. Thus the weakened test places weight
+$1-o(1)$ on $j=1$, too. By
+diagonalization this bounds the response error uniformly
+on all addresses, including for mixed preparations.
+
+A pointwise limit on $\Q$ is a character, since each addition
+identity holds eventually. Continuity at zero gives a continuous
+extension to $\R$, of the form $\exp(2\pi i c r)$. At $1$ the
+limit is one, so $c$ is an integer. At $1/d$ write
+\[
+              d\,\overline{1/d}=1+j p,\qquad 0\le j<d .
+\]
+Then $jp\equiv-1\bmod d$. Every possible limit is a primitive
+$d$th root of unity. Hence $c$ is coprime to every $d$,
+so $c=\pm1$. The limit at $1/3$ fixes $-1$. For each $d$
+the finitely many candidate roots are separated. Thus
+$j\equiv-1\bmod d$ eventually, equivalently $p\equiv1\bmod d$.
+Conversely whenever the denominator of $r$ divides $p-1$,
+one has the exact identity
+\begin{equation}\label{eq:phasebound}
+             \xi_p(r)=e^{-2\pi i r} e^{2\pi i r/p}.
+\end{equation}
+For existence take increasing primes splitting completely in
+the compositum of the fixed required field and the cyclotomic
+field of order $n!$, successively for $n=3,4,\ldots$. Exclude
+the finite bad set at each step.
+
+Finally take $c=l+\theta$ with $l\in\Z$, $0\le\theta<1$.
+Choose $D_p\mid p-1$ eventually divisible by every fixed
+positive integer, growing slowly enough that $D_p=o(p)$.
+For example use the largest factorial dividing $p-1$ below
+$\sqrt p$. Choose a nonzero $j_p$ in $[1,p-1]$ congruent to
+$-l$ modulo $D_p$ with $j_p/p\to\theta$. The response for
+$w_{j_p}$ is $\xi_p(j_p r)$. Applying \eqref{eq:phasebound}
+gives the stated limit. Each of these resets works equally
+well in \cref{th:query}.
+\end{proof}
+
+\subsection{Making the reference with the cubic gate}
+
+There is no need to supply a clock containing a primitive
+$p$th root of unity. Start with the list
+\[
+      u(b)=\omega^{\lfloor 3b/p+1/2\rfloor},\qquad
+              0\le b<p,
+\]
+subtract its mean, and apply repeatedly the same addition
+of two alternatives
+\[
+          M=\tfrac12(I+\bar\omega T_{\overline{1/3}}).
+\]
+All entries belong to $F$. This is constructive interference
+between the two arms of \eqref{eq:least}. The normalized
+mean-subtracted list has squared overlap at least $1/4$ with
+$w_1$. Indeed every entry before subtraction differs in angle
+from the desired one by at most $\pi/3$, subtraction leaves
+that component unchanged, and the norm only decreases.
+
+The two largest singular values of $M$ are $\cos(\pi/(3p))$
+and $\cos(2\pi/(3p))$. Their ratio, smaller over larger, is
+at most $\exp(-c_1/p^2)$ for some absolute $c_1>0$ by the
+Taylor expansion and strict separation. The larger is at least
+$\exp(-c_2/p^2)$ for another absolute constant. After $m$
+uses the normalized squared weight off the desired ray is
+at most $4\exp(-2c_1m/p^2)$. The undivided price fraction is
+at least $\exp(-2c_2m/p^2)/4$. Thus $m=O(p^2\log(1/\epsilon))$
+suffices for squared error $\epsilon$ with at worst polynomial
+loss in $\epsilon$ for this filtering. In particular take
+$\epsilon=o(p^{-2})$. Even this loss can be avoided in the
+successful-path bound of \cref{sec:execute} if one computes
+the final list first and synthesizes it as a single column.
+This latter statement is about price, with unrestricted width.
+The exact finite arithmetic retains the whole answer
+register. Diagonalizing it is a calculation of its response.
+
+\paragraph{Two different limits.}
+For every fixed finite set of words with rational arguments the
+factor in \eqref{eq:phasebound} differs from one by at most
+$2\pi|r|/p$. Hence products and coherent comparisons have
+the stated limit. An increasing menu may use the same proof
+if all its denominators divide $p-1$ and the sum of absolute
+phase arguments on every path is $o(p)$, with bounded total
+absolute coefficients or a corresponding operator norm bound.
+Taking every split prime in order is unnecessary. Taking a
+large prime without regard to the denominators can leave
+incompatible answers even on a small menu.

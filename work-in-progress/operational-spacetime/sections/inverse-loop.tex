@@ -1,0 +1,196 @@
+\section{Reconstructing the metric from scalar holonomy}
+\label{sec:invloop}
+
+Reverse the preceding calculation. There are no measured
+angles, directions, relative clock speeds, dimensions,
+leg times or lengths of observer changes. We can label
+a perturbation of rest by a list of rational commands.
+The only reading is a scalar around an observer triangle.
+Can even the ruler in the input counters be inferred?
+
+\subsection{What is supplied to the inverse}
+
+Use $p$ counters and a rest label $o$. The observer
+addressed by $x$ is the ray of $o+x$, so rational
+mixing in the input has a specified meaning. There is
+a known neighbourhood of zero in which these commands
+work. Any finite list of counter patterns used below
+may be scaled down to fit it. No information from the
+failure boundary will be used.
+
+For identification the class consists of the canonical
+comparisons of \cref{prop:natural} for an unknown
+Lorentz form pulled back to the labels, with the rest
+unit fixed. Equivalently the hidden linear realization,
+in rest coordinates, is
+\begin{equation}\label{eq:hiddenlab}
+          (t,x)\longmapsto(t+\beta(x),A x),\qquad
+                g(t,x)=(t+\beta(x))^2-H(x,x),
+                \quad H=A^t A .
+\end{equation}
+Here $\beta$ is linear and $A$ has rank $d$, onto
+the hidden space. This representation is just completion
+of the square for the unknown coefficients. We allow
+redundant counters and even a counter which changes only
+the time component. The addresses specify a linear
+synchronization convention. If the address were instead
+a fixed slack after first arrival, shifting one-way times
+by a linear form would be invisible and this description
+would not apply.
+
+Ask for the normalized trace $\tr O/d$ around the
+triangle with rays $o,o+x,o+y$. A repeated circuit is
+allowed. We take the reply to be one for empty
+spatial frames if rank zero is admitted. Traces for
+positive rank can for instance be read by
+\cref{eq:holtrace} with locally certified transfers.
+In that protocol an out-and-back word of length two
+already gives $d^{-3}$ as its unnormalized product mean.
+Below we can learn $d$ even if given only normalized
+traces.
+
+\begin{theorem}[A scalar loop inverse]\label{thm:invloop}
+Suppose $d\ge2$, initially unknown. In $O(pd)$ exact
+scalar readings one recovers $\beta,H,d$, hence the
+entire normalized form, its null space in the sense
+of its radical, and the canonical transport up to a
+choice of frame. Only one doubled triangle is needed.
+At fixed rank $d$ every such procedure in the worst
+case needs at least
+\[
+                          p+pd-d(d-1)/2
+\]
+real readings. The upper bound also gives a terminating
+test to detect rank at most one, where every loop is
+trivial and no scale or tilt can be recovered from
+these traces alone.
+\end{theorem}
+
+\subsection{A line read at four positions}
+
+For a nontrivial loop write $h=1-\tr O/d$ and
+$h_2=1-\tr O^2/d$. By the one-plane property,
+\[
+        k=d h=4\sin^2(\theta/2)=4-h_2/h .
+\]
+Thus one double use gives $d=k/h$. For all subsequent
+nontrivial triangles use the scalar
+$S=\sqrt{4/k-1}=\cot(|\theta|/2)$. There is no choice
+of sign of a rotation axis in this operation.
+
+Fix $x,y$ with independent spatial images. Denote
+\[
+ T_x=\sqrt{(1+\beta(x))^2-H(x,x)},\quad
+ D_x=1+\beta(x)+T_x,\quad
+ Z^2=H(x,x)H(y,y)-H(x,y)^2 .
+\]
+These are hidden quantities. For the triangle on
+$\tau x,y$ with $\tau>0$ small, normalize the two
+rays by $T_{\tau x},T_y$. In \cref{eq:wigner} the
+area factor becomes $\sqrt\Delta=\tau Z/(T_{\tau x}T_y)$.
+The numerator of the cotangent is
+$L=(D_{\tau x}D_y-\tau H(x,y))/(T_{\tau x}T_y)$.
+Consequently
+\begin{equation}\label{eq:chartrec}
+  S_\tau=\frac{D_y}{Z}
+       \left(q+\beta(x)+\sqrt{(q+\beta(x))^2-H(x,x)}\right)
+                                      -\frac{H(x,y)}{Z},
+                         \qquad q=1/\tau .
+\end{equation}
+The timelike promise makes this strictly increasing
+in $q$. Solve the equation instead for the commanded
+quantity $q$. It has the rational form
+\begin{equation}\label{eq:fourfit}
+ q=a S_\tau+b+\frac{c}{S_\tau+e},
+ \quad a=\frac{Z}{2D_y}>0,\quad
+ e=\frac{H(x,y)}Z,\quad
+ b=ae-\beta(x),\quad c=\frac{H(x,x)}{4a}>0 .
+\end{equation}
+Four distinct positions, for example
+$\tau=1,1/2,1/3,1/4$ in a sufficiently small chart,
+determine this function. The difference of two fits
+has numerator of degree at most three, and a nonzero
+residue prevents cancellation of the pole. Equivalently
+solve the four linear equations for a quadratic
+numerator and monic linear denominator. We obtain
+\[
+                  \beta(x)=ae-b,\qquad H(x,x)=4ac .
+\]
+Thus a guard $y$ of unknown speed and angle suffices.
+
+\subsection{Finding the guards and the rank}
+
+\begin{proof}[Proof of \cref{thm:invloop}]
+Zero trace deficit means spatial dependence, including
+a vanishing input, by \cref{eq:wigner}. For $p\ge2$
+try the pairs
+\[
+   X(t)=(1,t,\ldots,t^{p-1}),\quad Y(t)=X'(t)
+\]
+at $2p-3$ distinct rational values, scaling the vectors
+into the allowed chart. If the hidden rank is at least
+two, two components of $A X(t)$ are linearly independent
+polynomials. Their Wronskian is nonzero by differentiating
+their ratio. Its degree is at most $2p-4$, since the
+top degrees cancel if both are $p-1$. Hence at least
+one tried pair is independent. If none is, rank is
+at most one. This case also covers $p\le1$ without
+a test. No nontrivial proper rotation occurs in these
+ranks.
+
+Keep one independent pair $x_*,y_*$. A request $z$
+with nonzero spatial image is independent of at least
+one guard. Try both as needed and apply \eqref{eq:fourfit}
+to recover its diagonal and tilt. If both comparisons
+are trivial, $A z=0$. Recover its tilt by subtracting
+the tilt of $x_*$ from that of $x_*+z$, using $y_*$
+as guard. A common small scaling of the finite input
+patterns ensures all sums used are permitted. This
+procedure uses boundedly many readings per requested
+diagonal and tilt.
+
+Go through the counter basis, keeping a list with
+independent images. Read each diagonal and take sums
+with retained vectors to polarize. A Schur complement
+determines whether to add the new vector, or gives
+its coordinates in the existing span. There are at
+most $d$ additions. Thus $O(pd)$ readings recover
+every entry. The Gram factor $A$ is unique up to an
+orthogonal map on its image. The radical consists
+exactly of $A x=0$, $t=-\beta(x)$.
+Forward substitution now gives every comparison.
+
+For the lower bound restrict to an open parameter
+patch with the first $d$ images independent and
+the whole specified small command range timelike.
+The first Gram block has $d(d+1)/2$ parameters,
+the other columns $d(p-d)$, and the tilt another
+$p$. Each scalar response for fixed commands is smooth
+on this patch by the boost formula, including at zero
+deficit. The same holds for repeated words. On any
+current positive-dimensional smooth patch the next
+query is fixed by the preceding transcript. Its answer
+can be chosen to leave a smooth patch of codimension
+at most one, by taking a regular point if the response
+varies, and otherwise keeping a connected patch.
+After fewer than the displayed number there remain
+distinct parameters with the same transcript. This
+argument allows adaptive real calculations between
+the readings.
+\end{proof}
+
+There is also a compatibility test without a prior
+metric promise. Fit the same finite data, rejecting
+inconsistent ranks, forbidden poles, negative Gram
+minors or invalid time orientations. The resulting
+form explains a full table exactly when substitution
+in the triangle formula gives its entries everywhere
+on the query domain and the repeated values agree.
+This last condition can be falsified by one further
+mismatch. No finite interpolation forces an unrestricted
+black box to agree off the tested list. Likewise traces
+of single triangles can certify compatibility of
+scalar replies while leaving the actions of untested
+devices undetermined. Mixed words as in
+\cref{thm:loopread} test an actual common choice of
+frames.

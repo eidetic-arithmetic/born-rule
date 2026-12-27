@@ -1,0 +1,163 @@
+\section{A single clock counts possible meetings}\label{sec:meetings}
+
+One can hide the individual journeys as well as the
+directions. Ask how many intermediate stops and delays
+would still have let a traveller meet a deadline. Even
+the deadline will be specified by a comparison at home.
+In this experiment a count is an observable in its own
+right. It does not require an interpretation of a lattice
+point as a physically occurring event.
+
+\subsection{The experiment}
+
+Use the signed tasks of \cref{sec:delivery}. For a target
+$X$ and an intermediate task $Z$, the extra time of
+stopping there is
+\[
+           E_X(Z)=T(Z)+T(X-Z)-T(X).
+\]
+It is the difference between two closed trips using
+the same return from $X$. Assume exact sums of leg
+times for now. At size $l$ take $X$ by rounding $lx$
+in the input counters and give the traveller $w\ge0$
+additional time per unit of size. Count the pairs $(Z,j)$
+with $Z$ integral in the counter ball of radius $Ml$
+and $j$ a nonnegative integer such that
+$E_X(Z)+j\le\lfloor lw\rfloor$. Thus the instrument reads
+\begin{equation}\label{eq:meetings}
+ N_{l,M}(x,w)=\sum_{\|Z\|_2\le Ml}
+         \big(1+\lfloor lw\rfloor-E_X(Z)\big)_+ .
+\end{equation}
+It can be built by finitely many comparison tests since
+$E_X\ge0$. It can instead disclose just the count.
+Rounding in $x$ or comparing two choices of $w$ does
+not move the cutoff. Only integer scripts and rational
+slack choices are needed for a dense table.
+
+As in \cref{sec:detour}, let $V$ be the quotient by
+the zero directions of $s$. Put $d=\dim V$, $n=d+1$,
+and consider the closed future cone and its intervals
+\[
+ \mathcal C=\{(t,x)\in\R\times V:t\ge\sigma(x)\},\quad
+ I(y)=\mathcal C\cap(y-\mathcal C),\quad
+ W(y)=|I(y)|.
+\]
+The rest vector is $o=(1,0)$. Use one Lebesgue measure
+throughout. Its scale will cancel. The cone is full
+dimensional and pointed because $s$ is a norm here.
+Closed intervals are compact. Indeed a sequence in
+a bounded family of intervals escaping to infinity
+would after normalization give opposite nonzero
+directions in the cone.
+
+\begin{theorem}[Dimension and duration from closed counts]
+\label{thm:meeting}
+The following limit and normalization use no chosen
+basis of the quotient.
+\begin{align}
+ B(x,w)&=\lim_{M\to\infty}\lim_{l\to\infty}
+       \frac{N_{l,M}(x,w)}{N_{l,M}(0,1)}
+        =\frac{W((\sigma(x)+w,x))}{W(o)}, \label{eq:countlimit}\\
+ B(0,2)&=2^n,\qquad
+ \mathcal T(y)=\left(W(y)/W(o)\right)^{1/n}.
+                   \label{eq:proper}
+\end{align}
+The conclusion holds also for sublinear errors uniform
+on each scaled box, with the individual extra times
+clipped at zero. The function $\mathcal T$ on the cone
+is continuous, homogeneous, superadditive, positive in
+the interior and zero on the boundary. For a Lorentz
+cone it is precisely the proper duration in units of
+the rest tick, so
+\begin{equation}\label{eq:lorentzmeet}
+           B(x,w)^{2/n}=w^2+2w s(x).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Apply \cref{lem:fekete} uniformly on the box. After
+dividing \eqref{eq:meetings} by $l^{p+1}$ for $p$
+input counters one gets a Riemann sum for the integral
+over the radius $M$ ball upstairs of
+\[
+         \big(\sigma(x)+w-\sigma(z)-\sigma(x-z)\big)_+ .
+\]
+The integrand factors through $V$ with compact support
+there, since
+$\sigma(z)+\sigma(x-z)\ge2s(z)-\sigma(-x)$.
+In the orthogonal splitting on the counters the fibre
+weights over any fixed bounded part of $V$, divided by
+the central fibre weight, tend uniformly to one.
+The common factor cancels between the two counts.
+The remaining integral in $V$ is exactly the volume
+in \eqref{eq:countlimit}, by integrating out the
+possible intermediate time. This proof includes zero
+kernel and even the case where all directions cost zero
+in the limit, giving $B(x,w)=w$ in the latter case.
+
+The integral proves continuity. Scaling gives the
+rest formula. The midpoint of an interior displacement
+is interior to its interval, and on the boundary a
+supporting functional of the cone confines the whole
+interval to its zero hyperplane. Finally
+$I(y_1)+I(y_2)\subset I(y_1+y_2)$, so Brunn--Minkowski
+gives superadditivity. For a Lorentz cone, shear
+$t$ by the linear offset and use orthonormal spatial
+coordinates. A determinant-one boost in the plane
+through the time axis and the spatial displacement
+takes an interior endpoint to rest at
+$\sqrt{(t-\ell(x))^2-s(x)^2}$. Scaling the rest
+interval proves the formula, also on the boundary
+by continuity. This last conversion is the usual
+Minkowski diamond calculation \cite[Lemma 2.2]{diamond}.
+\end{proof}
+
+\claim{How fast does the count converge?}
+Under \eqref{eq:overhead} with exact leg sums, for
+$x,w$ in a fixed compact range and $M,l$ sufficiently
+large, the ratio in \eqref{eq:countlimit} has error
+$O(1/l+1/M^2)$ for fixed system parameters. To check
+this, tile the accepted counter ball by cubes of side
+$1/l$ as in \cref{thm:finitescale}. Rounding, overhead
+and the extra integer endpoint change the normalized
+integrand by $O(1/l)$. Both the cubes with nonzero
+values and the support of the true integrand project
+into one fixed ball in $V$. Over it the inner and outer
+counter radii $M\pm\sqrt p/l$ give fibre weights,
+relative to the central one at radius $M$, of
+$1+O(1/(Ml)+1/M^2)$. Divide by that weight before
+taking the ratio. The denominator is bounded away
+from zero. For the full-rank case the $M$ error
+vanishes beyond a fixed cutoff. Mere subadditivity
+is used for the ordered limits, with no such rate.
+
+\subsection{An arithmetic implementation}
+
+In the traceless three-task mesh write
+\[
+      X(a,b,c)=\begin{pmatrix}a&b+i\sqrt3\,c\\
+                             b-i\sqrt3\,c&-a\end{pmatrix},
+              \qquad J=I_2 .
+\]
+The off-diagonal belongs to the Eisenstein lattice.
+Test whether $kJ+X$ is future in the exchange order.
+The earliest integer $k$ is $\lceil\sqrt{a^2+b^2+3c^2}\rceil$.
+The test follows either from saturation of the order
+or directly from the two-by-two positivity criterion.
+At any endpoint $kJ+X$ with $k\ge T(X)$, take slack
+$k-T(X)$ in the finite count. With the cutoff inactive
+it counts exactly the mesh interval. For each $Z$ the
+allowed intermediate dates run from $T(Z)$ through
+$k-T(X-Z)$. Sending the repetition factor to infinity
+therefore gives the same duration as the positive
+square root of the determinant. The rest volume in
+these coordinates is $\pi/(24\sqrt3)$, since
+$W(o)=|K|/(2^d(d+1))$. The full Eisenstein Hermitian
+lattice has four times this density, by diagonal parity
+and the off-diagonal index two. Neither the raw lattice
+count nor probing one fixed interval is a continuum
+volume measurement.
+
+This example recovers the counted clock from arithmetic
+\cite{countedarith,clock}. The more general question is
+whether such counts alone could have forced the order
+and the metric without knowing any matrix model.

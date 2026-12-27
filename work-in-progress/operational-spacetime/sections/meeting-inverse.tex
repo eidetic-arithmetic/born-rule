@@ -1,0 +1,177 @@
+\section{The inverse from a small change of destination}
+\label{sec:meetinverse}
+
+Suppose the apparatus publishes only the counts
+\eqref{eq:meetings}. It withholds the time of even a
+single leg. There is a direct inverse with a useful
+second derivative. We take $d>0$ since the rest ratio
+already detects the trivial quotient.
+
+\begin{theorem}[Recover all closed times from a germ]
+\label{thm:countgerm}
+For each request $x$ the normalized counts satisfy
+\begin{equation}\label{eq:countgerm}
+      B(hx,1)^{1/n}
+       =1+h\,m(x)-\tfrac12 h^2\,H(x,x)+o(h^2)
+                                       \quad(h\downarrow0).
+\end{equation}
+With $p(U)=D\sigma(U)$, $\bar p=\mathbb E p(U)$ and
+$P(U)=p(U)-\bar p$ for cone measure on the round-trip
+sphere, the coefficients are
+\begin{align}
+ m(x)&=\sigma(x)-\bar p^t x,\label{eq:countm}\\
+ H(x,x)&=-d\,\mathbb E\big[(P(U)^t x)(P(-U)^t x)\big].
+                                             \label{eq:countH}
+\end{align}
+In particular the first coefficient alone recovers
+the effective quotient, its norm and every limiting
+closed-trip cost. It is exactly the conditional mean
+of the distant detour \eqref{eq:detinverse}. One
+wait setting suffices if $n$ is known. With unknown
+$n$ use also the rest comparison in \eqref{eq:proper}.
+
+On the open cone $\mathcal T$ is $C^2$, even when
+the frontier is polyhedral. At rest its derivative
+is $dt-\bar p^t dx$ and its negative Hessian on
+spatial inputs is $H$. The following are equivalent.
+\begin{enumerate}
+\item The cone is Lorentzian.
+\item For every $x$, $B(hx,1)^{2/n}=1+2h s(x)+o(h^2)$
+as $h\downarrow0$, where $s(x)=(m(x)+m(-x))/2$.
+\item $\mathcal T^2$ is a quadratic form on the cone.
+\end{enumerate}
+Here a test for every $x$ can be made on a dense set.
+\end{theorem}
+\begin{proof}
+\claim{Differentiate without differentiating the slope.}
+In time and counter coordinates use product Lebesgue
+measure. Then
+\[
+        W(t,x)=\int (t-\sigma(z)-\sigma(x-z))_+\,dz .
+\]
+For $t>\sigma(x)$ the integration region
+$A(t,x)=\{z:\sigma(z)+\sigma(x-z)<t\}$ is bounded,
+convex and contains zero. The equality set is its
+boundary, by taking segments to zero. Thus differentiation
+under the integral and the change $z\mapsto x-z$ give
+\[
+        W_t=|A(t,x)|,\qquad
+        \nabla_x W=-\int_{A(t,x)}p(z)\,dz .
+\]
+Indeed $\sigma$ is Lipschitz and differentiable almost
+everywhere and the supports are locally uniformly bounded.
+Crucially the last integrand is now independent of $x$.
+
+Take $t=1$ and write the boundary along $U$ as $rU$.
+Then $r=1/2+O(|x|)$ by the Lipschitz bound and
+\[
+             r\sigma(U)+\sigma(x-rU)=1,\qquad
+             2r=1-p(-U)^t x+o(|x|)
+\]
+at every differentiability direction of $\sigma$ at
+$-U$. This follows by factoring out $r$ in the second
+term. The error divided by $|x|$ is uniformly bounded,
+so integrating against cone measure gives the full
+derivative of the gradient at rest. In detail, since
+$W(o)=|K|/(2^d n)$, radial integration gives
+\[
+ \frac{\nabla_x W(1,x)}{W(o)}
+       =-n\,\mathbb E[p(U)(2r)^d]
+       =-n\bar p+nd\,\mathbb E[p(U)p(-U)^t]x+o(|x|).
+\]
+The matrix is symmetric by reversal. Taking the
+$n$th root gives the derivatives of $\mathcal T$
+claimed above. Homogeneity determines time derivatives
+and the mixed terms, since the Hessian kills the
+radial vector. More explicitly use
+$\mathcal T(t,x)=t\mathcal T(1,x/t)$ near rest.
+
+\claim{Continuity at every observer.}
+Take any interior $y=(t_0,x_0)$ as time axis, keeping
+the old spatial hyperplane. Let $L$ be the compact
+set of supporting linear prices, so
+$\sigma(x)=\max_{\lambda\in L}\lambda^t x$. In the
+coordinates $a y+(0,z)$ the same cone is the epigraph
+of
+\[
+        \sigma_y(z)=\max_{\lambda\in L}
+                    \frac{\lambda^t z}{t_0-\lambda^t x_0}.
+\]
+The denominators are locally uniformly positive. The
+same calculation therefore gives second derivatives
+at $y$ after normalizing by $\mathcal T(y)$. These
+derivatives vary continuously with $y$. Indeed the
+prices converge uniformly on compact sets as the axis
+varies. At each common differentiability direction
+along a convergent sequence the gradients converge by
+passing to the limit in the support inequalities and
+using uniqueness. They are locally bounded and the
+exceptional directions form a surface null set.
+In a fixed Euclidean sphere parameter the cone densities
+are proportional to $s_y(\theta)^{-d}$, with
+$s_y$ the new half round-trip norm, locally uniformly
+bounded away from zero on that sphere. Dominated
+convergence in both moments and the continuous
+coordinate changes give $C^2$.
+
+\claim{Invert the count.}
+Take the expansion along $(\sigma(x),x)$ at $o$.
+The Hessian kills $o$, giving \eqref{eq:countgerm}.
+The even part of $m$ is $s$, whose zero set is precisely
+the kernel in the input counters. Sums of $m$ around
+closed trips are the sums of $\sigma$. Conversely any
+linear offset added to the price cancels inside the
+limiting count, so the ambiguity is exact.
+For the second test the linear terms require $m=s$,
+and the quadratic terms then require $s(x)^2=H(x,x)$.
+Thus the odd part is linear and the square of the norm
+is quadratic. This gives the Lorentz form and its
+duration by \cref{thm:anchor,thm:meeting}. Conversely
+the Lorentz formula gives the expansion with zero
+remainder. Finally, if $\mathcal T^2$ is quadratic,
+it is positive in the interior and zero on the boundary.
+After completing the square in $t$ its two roots on
+the line through $(0,x)$ are $\sigma(x)$ and
+$-\sigma(-x)$ by homogeneity of the quadratic polynomial.
+They are distinct for $x\ne0$ in $V$. This again gives
+a linear odd part and a quadratic norm square.
+\end{proof}
+
+\subsection{Clock-rate comparisons with one reference}
+
+There is also a reciprocal calibration with one fixed
+observer. Call $y$ a unit observer if $\mathcal T(y)=1$
+in the open cone. Its infinitesimal reading of a change
+$z$ is $D\mathcal T(y)[z]$. All these derivatives are
+obtained from the same counts. First use $m$ to choose
+a clock convention, then
+$\mathcal T(t,x)=B(x,t-m(x))^{1/n}$ in that convention.
+
+\begin{corollary}[One reference observer]\label{cor:recobserver}
+The cone is Lorentzian exactly when
+\[
+                 D\mathcal T(y)[o]=D\mathcal T(o)[y]
+\]
+for every unit observer $y$. Equivalently the same
+statement holds with any one fixed unit observer in
+place of $o$.
+\end{corollary}
+\begin{proof}
+The quadratic law implies the symmetry by polarization.
+Conversely use the splitting $t o+z$ with
+$D\mathcal T(o)[z]=0$. Homogeneity extends the assumption
+to
+$\partial_t(\mathcal T(t o+z)^2)=2t$ throughout the
+open cone. Hence $\mathcal T^2=t^2+q(z)$ on every
+line section. Every $z$ occurs for large enough $t$.
+The function $q$ is homogeneous of degree two and
+twice differentiable at zero. Taylor expansion there
+forces it to equal its quadratic term everywhere.
+Apply \cref{thm:countgerm}. This proof uses no special
+feature of the chosen interior direction.
+\end{proof}
+
+The derivative in this corollary concerns a change of
+endpoint in a counted order. Treating it as the reading
+of a physical clock carried by an observer is an
+additional calibration.

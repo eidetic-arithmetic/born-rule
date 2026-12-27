@@ -223,3 +223,32 @@ bounded below by a positive constant by its limit and the
 $p=1$ term at each fixed $a$. For $a=1$ both counts are
 two. This proves the ratio assertion.
 \end{proof}
+
+\subsection{How large must the adaptive repetition be?}
+
+\begin{corollary}\label{cor:polysize}
+With first report $k=\kappa(2H)$ the second repetition in
+\cref{thm:read} can be found with $n=O(k^2)$ and computation
+polynomial in the \emph{value} of $k$.
+\end{corollary}
+\begin{proof}
+Keep only candidates which actually have first report $k$.
+For $a\ge2$ the coefficients $c_a$ have a positive lower
+bound by their limit and the term $p=1$. Apply
+\cref{thm:allshapes} to the doubled forms. It follows
+that $D=O(k)$ for every retained form, absorbing the
+bounded exceptions since $k\ge1$. Thus
+\[
+       \frac{\kappa(nH')}{c_\infty n^2}=D'+O(k/\sqrt n)
+\]
+uniformly on this list. Once $n$ exceeds a sufficiently
+large constant times $k^2$, the error is below $1/2$.
+Different integers cannot then have a common report.
+Test successive $n$ for separation as before. This
+requires no explicit constant. The initial bounds on the
+entries and the bound on $n$ are polynomial in $k$.
+So are the number of candidates and the sizes of the
+coordinate boxes containing their integral intervals.
+Enumeration and bipartite matching therefore suffice in
+polynomial time in that parameter.
+\end{proof}

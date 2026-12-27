@@ -1,0 +1,117 @@
+\section{Removing copies of a physical history}\label{sec:quotient}
+
+Were a different spatial chart or a new internal label counted
+as a different solution, the price of retaining a gravitational
+history could depend on a bookkeeping decision. We keep one
+pointed observer, meaning position, first coordinate frame
+and internal frame at the anchor. Higher choices of coordinates
+and internal frame are unmarked. We give a count on this
+quotient, including the cost of those choices.
+
+Let $n=k+2$, $p>n+1$, still at a good split prime, and write
+$d_j=\binom{j+4}{4}$ for the four-coordinate monomial count.
+Keep all metric and gauge entries through degree $n$ and the
+two signals through $n-1$, with $g(0)=\eta$ and the coframe
+section understood. Allow the controls again. The change of
+coordinates is tangent to identity at the anchor, and the
+internal change is identity there. Use their jets through
+$n+1$. In the split description the internal group is the
+determinant-kernel group on the three and the two over the
+residue field. Equivalently take good primes splitting all
+the fixed matrix coordinates. The action uses the spin
+compensation for the coframe section. The lift equal to
+identity at the anchor is unique by the argument following
+\cref{th:uniform}. The gauge action through the stated orders
+is well defined since the transformation formulas require
+at most one derivative of a change. Equations through $k$
+are preserved, as follows from covariance or by transforming
+their full formal expressions before truncation.
+
+\begin{theorem}[Pointed solution count]\label{th:orbit}
+The changes act freely on the entire chart. Each orbit has
+exactly one representative in geodesic normal coordinates
+with radial internal transport,
+\[
+             g_{\mu\nu}(x)x^\nu=\eta_{\mu\nu}x^\nu,\qquad
+                         x^\mu A_\mu(x)=0 .
+\]
+The positive positions modulo these changes have cardinality
+$p^{h b_k}$, where
+\begin{equation}\label{eq:based}
+ b_k=f_k-16c_{k+3}+28
+     =42c_{k+2}+222c_{k+1}-16c_k-16c_{k+3}+22 .
+\end{equation}
+At every lower order the projections are onto with constant
+fibre size. A sum over raw records induces the same relative
+weights on this quotient as a sum over representatives.
+\end{theorem}
+\begin{proof}
+Use homogeneous corrections successively. At degree $r$
+in the metric, $1\le r\le n$, a coordinate correction of
+degree $r+1$ with lowered vector $v$ changes its contraction
+with $x$ by
+\[
+       x^\nu(\partial_\mu v_\nu+\partial_\nu v_\mu)
+            =\partial_\mu(x^\nu v_\nu)+r v_\mu .
+\]
+Contract again to recover $2(r+1)x^\nu v_\nu$. This map on
+homogeneous vector polynomials of degree $r+1$ is invertible,
+giving exactly one correction to the normal condition.
+The same condition makes the radial curves geodesics, by
+differentiating the two contractions in the Christoffel
+formula. For the internal correction of degree $r+1$,
+$0\le r\le n$, the added term in the radial contraction is
+$(r+1)$ times the Lie algebra coefficient. Thus that correction
+also exists and is unique. Lie algebra coefficients are
+independent at each layer. For example exponentiate a homogeneous
+correction through the required order using denominators below
+$p$, or lift the determinant equation one layer at a time.
+This proves both normalization and freeness, including for
+even exterior coefficients.
+
+Here is a count independent of the radial description. Every
+unrestricted history can be put in Gaussian time and temporal
+gauge by a unique based change which is identity on the whole
+initial slice. For the formal statement, at degree $r$ in the
+metric the linear correction to the four time entries is
+\[
+       (2\partial_t v_0,\quad
+                     \partial_t v_i+\partial_i v_0) .
+\]
+Prescribe zero initial values and integrate the first equation
+and then the other three. For the connection integrate the
+time component for each internal generator with the same
+zero initial value. The metric starts with $r=1$ and the
+connection with $r=0$. At each order lower corrections are
+known and the coordinate correction precedes the internal
+one. This defines bijections between the Gaussian slice and
+all histories with any prescribed admissible controls. In
+particular the unrestricted count adds $16d_n-4$ free
+coordinates per parity component, the four metric constants
+already fixed.
+
+The based changes have $4(d_{n+1}-5)$ coordinate and
+$12(d_{n+1}-1)$ internal coefficients per parity component.
+Subtracting these in the exponent gives
+$f_k+16d_n-4-16d_{n+1}+32=b_k$ by
+$d_{n+1}-d_n=c_{n+1}$. Every coefficient choice used in
+the counting and normalizations projects onto the earlier
+ones. For any lower orbit, multiply its size by the number
+of unrestricted extensions of a single member and divide
+by the common higher orbit size. This proves constant
+multiplicity, namely $p^{h(b_l-b_k)}$ from order $l$ to
+$k<l$ with $p>l+3$. The raw multiplicities are independent
+of the unrestricted history by \cref{th:uniform,th:select}.
+\end{proof}
+
+In the ordinary case $b_0=994$ and the leading coefficient
+of $b_k$ in units of $k^3/6$ is $232$. The contributions
+from the metric, gauge potential and Weyl signal are
+$12-4-4=4$, $72-12-12=48$ and $180$. This is an initial-data
+count. The first two include both positions and rates. In
+particular neither a longitudinal gauge polarization nor a
+third propagating metric polarization is needed to explain
+the count. The anchored frames matter. Allowing their constant
+rotations as unobserved changes could introduce stabilizers.
+No division by the order of a group with variable stabilizers
+has been made.

@@ -1,0 +1,254 @@
+\section{One moving list}\label{sec:overlap}
+
+We now change what can be compared. A single station can display
+a charge and a clock. To compare stations we permit a coherent
+price reading with one input from each. Only the first derivative
+of this comparison and the response of one output row will be
+needed. We first work on a smooth patch of stations, of unspecified
+dimension. The local formulas are rational operations on jets.
+\Cref{sec:lifts} gives the arithmetic version and tests whether the
+use of one array constrains its possible histories.
+
+\subsection{The record and the observer}
+
+Write $d=\dim_F W=45$, $m=2d$. Work on the actual signal
+$S=F^2\otimes W$, with its extension to complex numbers when
+taking real derivatives. Write $*$ for adjoint in the fixed
+price of $W$, ordinary on the two copies and output lists.
+Use one rectangular list of $m$ columns $\Psi(x)$ with
+\begin{equation}\label{eq:frame}
+          \Psi^*\Psi=H_o=h_o\otimes I_W,\qquad
+          h_o>0,\quad\det h_o=1 .
+\end{equation}
+This is the insertion comparison at coincidence with a specified
+unit. The reference $h_o$ is the price used by an observer.
+For the arithmetic construction take $h_o=I$ and its
+determinant-one transforms. One cannot put an arbitrary rational
+reference into this form over $F$. For instance two is not
+a norm from $\Q(\sqrt{-3})$, since it is inert, so the
+determinant of $\diag(1,2)$ cannot be removed by congruence
+over this field. A marked square
+block $Z$ of the rows is invertible. One further output has
+unit coordinate vector $w$. Read its reflected column and row
+\begin{equation}\label{eq:reset}
+          \psi=H_o^{-1}\Psi^*w,\qquad
+          \chi=w^*\Psi H_o^{-1}.
+\end{equation}
+In the complex reading $\chi=\psi^*$. At a split prime the two
+are independent coordinates of the same record. The column is
+obtained by returning the unit output through the price adjoint.
+Here $\Psi H_o^{-1}\Psi^*$ is an orthogonal projection, so
+$\chi H_o\psi\le1$. This bound matters for a unit reset.
+
+A varying name for the two copies must not create a clock
+increment. Use the following reference computed from the marked
+rows. Write $p(D)=\tr_W(D)/d$ for the normalized partial trace
+retaining the copy indices and $\operatorname{tl}$ for removal
+of the scalar part of a two by two matrix. Set
+\begin{align}
+ \gamma_0&=\operatorname{tl}\,p(Z^{-1}\dd Z),\nonumber\\
+ \gamma&=\gamma_0+\tfrac12 h_o^{-1}
+            (\dd h_o-\gamma_0^*h_o-h_o\gamma_0),\label{eq:gamma}\\
+ \beta&=H_o^{-1}\Psi^*\dd\Psi-\gamma\otimes I_W .\label{eq:beta}
+\end{align}
+One is comparing with the change of labels that would match
+the marked outputs to first order. Keep its traceless copy
+part and correct the symmetric part to respect their price.
+The correction is uniquely determined if it is required to
+be self-adjoint in $h_o$. The trace of $\gamma$ is zero by
+$\det h_o=1$. In particular $\beta$ is skew adjoint in $H_o$.
+The mark is an instrument setting. There is no independent
+matrix of links in \eqref{eq:gamma}.
+
+Choose the orientation $\operatorname{Im}\omega<0$ and put
+$\delta=\omega-\bar\omega=-i\sqrt3$. Use the Hermitian reading
+\begin{equation}\label{eq:marked}
+       M=\delta H_o\beta,\qquad E=p(M).
+\end{equation}
+It is an ordinary list difference. Indeed in the second entry of
+$\Psi(x)^*\Psi(y)$ compare columns after applying
+$I-\gamma_x(y-x)\otimes I_W$ to first order.
+Add $\omega$ times that overlap to its adjoint. The derivative
+is precisely $M$, since the two first changes are negatives of
+one another. The sum itself follows by subtracting the two
+separate prices from the price of the coherent sum with relative
+mark $\omega$, then polarizing. All the trace averages are
+rational linear combinations of these readings. In particular
+$E$ is the part of $M$ seen by the common clock. Projection onto
+the insertion commutant in the trace pairing gives exactly
+$E\otimes I_W$ in these coordinates.
+
+\begin{proposition}[Which labels can be changed locally?]\label{pr:vertical}
+Under $\Psi\mapsto\Psi D$ with $D=b\otimes u$, $b\in\SL_2(\C)$
+and $u$ the word action of any price symmetry in $H$, one has
+\[
+ \begin{split}
+ h_o'&=b^*h_o b,\qquad \psi'=D^{-1}\psi,
+      \qquad \chi'=\chi D^{-*},\\
+ \beta'&=D^{-1}\beta D+I_2\otimes u^{-1}\dd u,\\
+ E'&=b^* E b+\delta h_o'\,\tr(u^{-1}\dd u)/d .
+ \end{split}
+\]
+Thus the largest connected internal relabelling group leaving
+every clock reading unchanged under arbitrary local use is
+exactly $G$ of \eqref{eq:group}.
+\end{proposition}
+\begin{proof}
+Replace $Z$ by $ZD$. In $p((ZD)^{-1}\dd(ZD))$ the internal
+logarithmic derivative contributes only a scalar matrix, removed
+by $\operatorname{tl}$. The spin contribution $b^{-1}\dd b$
+has trace zero, so $\gamma_0$ transforms as a connection on
+the copies. The parenthesis in \eqref{eq:gamma} transforms by
+congruence. Hence $\gamma'=b^{-1}\gamma b+b^{-1}\dd b$ and
+substitution proves the formulas. Infinitesimally the last
+term in $E'$ vanishes exactly by \eqref{eq:onepulse}. The
+computation in \cref{th:sense} or the same subset sum on
+\cref{th:words} identifies its kernel. Conversely arbitrary
+first derivatives in that kernel preserve the reading.
+\end{proof}
+
+This also explains the choice of operations in \cref{th:min}.
+They give exactly the connected group invisible to the new clock.
+The word representation of a local label is used throughout.
+A rotation allowed to act independently on three families would
+be a different experiment. Also, a boost changes the reference
+price $h_o$. Treating it as an isometry of a fixed positive frame
+would give an incorrect covariance law.
+
+\subsection{The full comparison and its shadow on the clock}
+
+Write $\langle D\rangle=\tr_S D/m$. Extend the squared interval
+of the clock to one quadratic reading on the full Hermitian
+list. Require it unchanged by the following elementary controls.
+In observer units normalize each of the four elementary readings
+to its orthogonal projection $P_i$. For each member $\eta$ of
+an $F$ basis of pairs and its multiple by $\sqrt{-3}$ take
+the Cayley changes generated by
+\begin{equation}\label{eq:control}
+               P_i\otimes(U_\eta-U_\eta^*) .
+\end{equation}
+This is an insertion and removal conditioned on one clock
+reading. The extension is unique. With
+$N=H_o^{-1}M$ it is
+\begin{equation}\label{eq:Q}
+                    Q(M)=2\langle N\rangle^2-\langle N^2\rangle .
+\end{equation}
+Here is why these controls suffice. In observer coordinates
+their closure contains $\SU(S)$. To see this, complexify the
+Lie algebra of the closure, using derivatives of Cayley
+changes at zero. Since the $P_i$ span and multiplication of
+$\eta$ by $\sqrt{-3}$ separates insertion from removal after
+complexification, the algebra contains $I,\sigma_1,\sigma_2,
+\sigma_3$ tensored with each generator $X=U_\eta$ or $U_\eta^*$.
+If the three Pauli matrices tensored with a word $Y$ occur,
+bracketing with $I\otimes X$ gives each tensored with $[X,Y]$.
+Bracketing instead with distinct Pauli indices gives the third
+index tensored with $XY+YX$ up to a nonzero factor. This proves
+inductively that all three indices occur with all nonempty words.
+Their span is the full matrix algebra by \cref{th:insertion},
+since the nonempty words span a nonzero ideal. Brackets with
+equal Pauli indices now give $I\otimes\mathfrak{sl}(W)$.
+Together these spaces are $\mathfrak{sl}(S)$. The actual
+changes are unitary, with determinant one by pairing the
+opposite eigenvalues of the off-diagonal skew generator.
+Equality of dimensions and connectedness prove the claim.
+
+Therefore after diagonalization only the two symmetric quadratics
+in the eigenvalues are available. On $M=P\otimes I_W$ the
+answer must be $\det P$ for every two by two Hermitian $P$.
+The cases $P=h_o$ and a rank-one projection in observer units
+fix both coefficients. Conversely \eqref{eq:Q} restricts to
+$\det(h_o^{-1}P)=\det P$. This also proves uniqueness over the
+arithmetic field by density. Invariance under the controlled
+insertions is stronger than invariance under label changes
+in $G$. The controlled operations are comparison procedures.
+They are not new local gauge identifications.
+
+Let $\mathfrak g$ denote the Lie algebra of $G$. A bare change
+of internal labels adds $\delta H_o(I_2\otimes\pi\xi)$ to $M$
+for $\xi\in\mathfrak g$. Call these the vertical changes.
+In the positive trace pairing $\langle N_1N_2\rangle$ on
+self-adjoint operators in $H_o$, split
+\begin{equation}\label{eq:orthogonal}
+ N=(h_o^{-1}E)\otimes I_W+\delta I_2\otimes\pi A+R .
+\end{equation}
+Take the orthogonal components on the clock, the vertical
+changes, and their common orthogonal complement respectively.
+The first two spaces are orthogonal by \eqref{eq:onepulse}.
+The vertical representation is faithful. Consequently $A$ is
+uniquely read and under a change $a$ of internal labels obeys
+$A'=a^{-1}A a+a^{-1}\dd a$. Write
+\begin{equation}\label{eq:B}
+ \mathcal B(X,Y)=-\frac1{45}\tr_W(\pi X\,\pi Y)
+               =-\frac4{15}\tr_5(XY).
+\end{equation}
+To check the coefficient, sum the pair squares on a traceless
+diagonal. They give three times the sum of the five squares,
+and the missing-letter squares add another copy. There are
+three families. Polarize and use unitary diagonalization.
+In particular $\mathcal B$ is positive on the compact real
+algebra and invariant under $G$.
+
+\begin{theorem}[Coincidence of the two causal tests]\label{th:coframe}
+Use the following local conditions on the measured first changes.
+\begin{enumerate}
+\item Each of the four spanning elementary prices occurs as
+$E(v)$ for some station velocity $v$. A velocity whose entire
+first change is vertical is zero as a motion of stations.
+\item Whenever $E(v)$ is future null or zero, some internal
+relabelling makes the full squared reading nonnegative.
+\end{enumerate}
+Then the station patch has exactly four dimensions, $E$ is a
+coframe, and $R=0$. The entire joint interval, including the
+cost of internal relabellings, is
+\begin{equation}\label{eq:joint}
+ \widehat g(v,\xi)=
+ \underbrace{\det E(v)}_{g(v,v)}
+       -3\mathcal B(A(v)+\xi,A(v)+\xi).
+\end{equation}
+The choice making the reading largest is unique. It transports
+the labels by $-A(v)$. The clock and the optimized full comparison
+agree on all velocities, including the time orientation. Conversely
+a coframe and zero residual satisfy both conditions.
+\end{theorem}
+\begin{proof}
+By orthogonality and zero traces,
+\[
+ Q\big(M(v)+\delta H_o(I_2\otimes\pi\xi)\big)
+ =\det E(v)-3\mathcal B(A(v)+\xi,A(v)+\xi)-\langle R(v)^2\rangle .
+\]
+The last term subtracted is a sum of squares, strictly positive
+unless $R(v)=0$. The unique maximizing $\xi$ is as stated.
+In particular $R$ vanishes on the kernel of $E$ and on a
+preimage of each spanning null reading. These vectors together
+span all velocities. The first condition now gives injectivity
+as well as surjectivity. The sign of $\langle N\rangle$ on
+causal vectors gives exactly the sign of
+$\tr_2(h_o^{-1}E)/2$, independent of $\xi$. The converse
+follows from the same formula.
+\end{proof}
+
+Equivalently, the second test need only be made on four lifts
+and a basis of the zero readings. A strictly positive clock
+reading always conceals sufficiently small errors in its full
+lift. A null reading cannot. All inequalities here are imposed
+on the ordered experiment before reduction to finite rings.
+With the hypotheses one obtains a metric on a local principal
+$G$ bundle. In a section extended by a group coordinate $a$,
+replace $\xi$ by $\dd a\,a^{-1}$ in \eqref{eq:joint}. This
+is the usual invariant metric with a connection, derived here
+from the single price derivative. The bracket of the maximizing
+lifts has vertical difference $-\mathcal F$, where
+$\mathcal F=\dd A+A\wedge A$. A new gauge potential cannot be
+added without changing a first comparison.
+
+There is no dimensionless gauge parameter per simple factor
+in \eqref{eq:joint}. For example, on the usual Hermitian
+generators normalized by $\tr(t^2)=1/2$ in the special unitary
+blocks, and on $Y=\diag(-1/3,-1/3,-1/3,1/2,1/2)$, the three
+values of $3\mathcal B(it,it)$ are $2/5,2/5,2/3$ respectively.
+Different prices on the sectors before extending the clock,
+or $k$ uses of the indicated interference difference per
+increment, need not give the same relation to the gravitational
+unit. The latter replace $3$ by $3k^2$ at a fixed clock unit.
+These comparisons concern the input scale of a classical law.

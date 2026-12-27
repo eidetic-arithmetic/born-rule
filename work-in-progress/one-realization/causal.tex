@@ -1,0 +1,177 @@
+\section{The causal response with matter present}\label{sec:causal}
+
+A quadratic form on gravitational histories has a large kernel
+even before field dynamics is considered. Propagating all its
+entries by treating them as independent waves could give an
+arbitrary answer. We now work on a smooth, oriented and
+time-oriented globally hyperbolic development with the spin
+and internal bundles carrying the records. This may be a
+small globally hyperbolic neighborhood in \cref{th:cauchy}.
+No analytic or symmetry hypothesis will be used in the
+response theorem. The choice of a development and global
+causal conditions are required for this question.
+
+In this section take ordinary complex signals with their real
+adjoints, allowing all families to be occupied. Use the
+\emph{real} Hessian $P$ of \cref{cor:boundary}. For differential
+formulas identify duals by the volume density, the metric and
+$\mathcal K$ on neutral variables, and the real part of the
+natural pairing on spinors. A chiral equation takes values
+in the dual spin bundle. Pairings of compactly overlapping
+supports are denoted by $\langle\, ,\,\rangle$. Let $K$
+be the infinitesimal coordinate and internal frame changes
+on the perturbations. Use a gauge compensation so its first
+two components are
+\[
+        K(v,e)_{\rm neutral}=
+                (\mathcal L_v g,\ \iota_v\mathcal F+\mathcal D e).
+\]
+The spin entry is linear in $v,\nabla v,e$, with smooth
+coefficients. The Noether identities in \cref{th:cauchy},
+linearized on the solution, give
+\begin{equation}\label{eq:complex}
+                         PK=0,\qquad K^*P=0 .
+\end{equation}
+The first follows also by differentiating a family of
+equivalent solutions. Write $c$ for compact support and
+$\mathrm{sc}$ for support contained in the causal hull $J(C)$
+of a compact set $C$. Denote smooth sections by $\Gamma$,
+with the relevant bundle specified by the operator.
+
+\subsection{Cancelling the mixed derivative}
+
+\begin{theorem}[Causal solution of the measured Hessian]\label{th:wave}
+An algebraic modification of harmonic and Lorenz gauge gives
+a formally self-adjoint operator $P_{\rm g}$ with unique
+retarded and advanced inverses $G^+,G^-$. Their responses to
+compact $f$ with $K^*f=0$ solve $Pu=f$ and are independent
+of the admissible gauge fixing up to addition of $K(v,e)$.
+In particular
+\begin{equation}\label{eq:peierls}
+  \sigma(f,j)=\langle f,Gj\rangle,\qquad G=G^+-G^-,
+                    \qquad K^*f=K^*j=0
+\end{equation}
+is well defined, alternating and zero on spacelike separated
+supports. It vanishes if either argument is $P$ applied to
+a compact perturbation.
+\end{theorem}
+
+\begin{proof}
+Use a symmetric moving frame to identify the spin bundles.
+Let $h=\dot g$ be the covariant metric change, $a=\dot A$,
+$\xi=\dot\psi$, $W=C^\mu D_\mu$. With $H=\operatorname{div}h-
+\dd\tr_g h/2$, set
+\[
+                T(h,a)=(H,\mathcal D^\mu a_\mu).
+\]
+In the indicated frame
+\begin{align}
+ \delta(W\psi)&=W\xi-\tfrac12 h^{\mu\nu}E_\mu D_\nu\psi
+       +C^\mu\pi(a_\mu)\psi \notag\\
+   &\hspace{1cm}
+       +\tfrac14 C(\dd\tr_g h-\operatorname{div}h)\psi .
+                                                       \label{eq:dotweyl}
+\end{align}
+Indeed in a parallel frame at a point the change of
+$\varpi_\mu$ is $-\tfrac12(\nabla_a h_{\mu b})L^{ab}$,
+as one sees by substituting in \eqref{eq:spinlift}.
+The contraction of $C^\mu L^{ab}$ with $\nabla_a h_{\mu b}$
+uses only $\tfrac12(g^{\mu a}C^b-g^{\mu b}C^a)$, since the
+other term is alternating in $\mu,a,b$. This gives precisely
+the last term of \eqref{eq:dotweyl}.
+
+Make the invertible algebraic change
+\[
+                   \zeta=\xi+\tfrac18(\tr_g h)\psi .
+\]
+Now the derivative of $h$ remaining in the spin equation is
+$-C(H)\psi/4$. Carry the change by congruence on the Hessian,
+and in $K$ as a change of its output variables. Write $LT+B$
+for the resulting neutral-to-spin block, with $L,B$ algebraic.
+The map $L$ includes the real Hessian factor $2\lambda$ on
+the Weyl equation in these pairings. The reverse block is
+$T^*L^*+B^*$. The change can add at most first derivatives
+to the neutral block.
+
+For the unmodified gauges let $Q=\diag(-I,I)$ on the two
+outputs of $T$. The second-order neutral terms of
+$P+T^*QT$, extending $T$ by zero on the spin entry, are
+\[
+       \tfrac12\Box\left(h-\tfrac12 g\tr_g h\right),
+                      \qquad -\Box_{\mathcal D} a .
+\]
+In fact the second derivative terms in the variation of
+$-\Ein$ are the first wave block plus
+$-\nabla_{(\mu}H_{\nu)}+g_{\mu\nu}\operatorname{div}H/2$,
+the latter equal to the adjoint harmonic correction before
+cancellation. Varying $-\mathcal D_\mu\mathcal F^{\mu\nu}$
+adds a gradient of the divergence to the negative wave
+operator. These are the signs for covariant coordinates
+in \eqref{eq:law}. Neither the gauge stress nor the signal
+stress contributes a second derivative.
+
+Now set
+\begin{equation}\label{eq:gaugefix}
+         \widehat T=T-Q^{-1}L^*\mathrm{pr}_{\zeta},
+              \qquad P_{\rm g}=P+\widehat T^*Q\widehat T .
+\end{equation}
+Expansion cancels $LT$ and $T^*L^*$ exactly. Both mixed
+blocks are algebraic. The pure spin block changes by a
+term of order zero. This is important when $\psi\ne0$.
+Squaring just the uncorrected Weyl row could introduce
+second derivatives of $h$.
+
+Take a block diagonal operator $R$ which inverts the
+algebraic wave coefficients on the neutral positions and
+has the opposite chiral first-order symbol on the spin
+positions, with the inverse of the factor $2\lambda$
+in the proper order. Such an operator is given by the
+adjugate Clifford matrices and the induced connection.
+Then both $P_{\rm g}R$ and $RP_{\rm g}$ have wave principal
+symbol times identity by the Clifford relations. The
+off-diagonal terms have order at most one. The ordinary
+Cauchy theorem for normally hyperbolic systems supplies
+their two causal inverses. We use, for example,
+\href{https://arxiv.org/abs/0806.1036}{B\"ar, Ginoux and Pf\"affle,
+Chapter 3}. Apply $R$ to the inverse for $P_{\rm g}R$
+to get a causal right inverse for $P_{\rm g}$. A homogeneous
+remainder with zero past or zero future is killed by
+$RP_{\rm g}$, hence zero by Cauchy uniqueness. This gives
+the left inverse as well. The construction works by the
+same uniqueness for sources supported in $J^+(C)$ with
+the retarded prescription or $J^-(C)$ with the advanced one,
+using compact truncations on bounded time slabs.
+
+The operator on gauge parameters
+\[
+                            D=\widehat T K
+\]
+also has wave principal symbol. The harmonic and internal
+divergences give the diagonal wave operators. The compensated
+internal field variation uses $v$ without derivatives, and
+the algebraic change in the gauge sees at most first derivatives
+of the parameters. Its formal adjoint therefore has causal
+inverses too. By \eqref{eq:complex},
+\[
+                   K^*P_{\rm g}=D^*Q\widehat T .
+\]
+For $K^*f=0$, uniqueness for $D^*$ gives
+$\widehat T G^\pm f=0$ and hence $P G^\pm f=f$.
+Any other causal solution with the same time prescription
+differs by $u$ with $Pu=0$. Solve $Dz=\widehat T u$ with
+that prescription. Then $u-Kz$ is a causal homogeneous
+solution of $P_{\rm g}$ with zero past or future, hence zero.
+This proves gauge independence, including comparison with
+any other choice admitting such causal solutions.
+Finally $(G^+)^*=G^-$ on compact tests by integration by
+parts on their compact causal intersection. The support
+property and \eqref{eq:complex} now give all assertions
+of \eqref{eq:peierls}.
+\end{proof}
+
+In particular none of this requires squaring a chiral field
+into an independent field of the opposite handedness. The
+opposite symbol is used to solve an equation. The solutions
+belong to the original bundle. Nor does a real alternating
+form on \emph{classical} complex waves assert their quantum
+statistics.

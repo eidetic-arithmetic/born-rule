@@ -1,0 +1,251 @@
+\section{One endpoint and one repeated output}\label{sec:endpoint}
+
+The question is how the signal can enter the very comparison
+that detects curvature. We use the change in volume of a list
+of endpoints. In the same experiment record the number of
+repetitions, measured with the reflected output of that step.
+This adds a single coordinate. The mixed part of its Jacobian
+will remove an undesired lower-order term. Neither the scalar
+curvature nor a derivative of the source is entered as a reading.
+
+\subsection{How to repeat a step}
+
+Use the following continuation of the earlier loss of order.
+When replacing two successive differentiations $XY$ by a first
+change $b(X,Y)$, require the remainder to be insensitive to
+their order. When differentiating a paired price, allow either
+member to change and add the two answers. Explicitly,
+\[
+ \begin{split}
+  XY-b(X,Y)&=YX-b(Y,X),\\
+  X\widehat g(Y,Z)&=\widehat g(b(X,Y),Z)+\widehat g(Y,b(X,Z)).
+ \end{split}
+\]
+These are the \secsrc{price-stream}{20}{two prediction tests}
+on the joint space. They force its Levi-Civita connection.
+Indeed the two equations determine all lowered entries by
+cycling the letters and adding with signs. The homogeneous
+difference is symmetric on the first two letters and alternating
+on the last two, hence zero by reversing three letters in
+the two ways. Apply the same tests on the base, or project
+the joint prediction on horizontal lifts. These agree by the
+Koszul formula since the vertical bracket has zero horizontal
+pairing. Continue a step by keeping its velocity parallel.
+Write $\widehat{\exp}$ for the resulting endpoint and $\nabla$
+for the base connection.
+
+On the signal carry the insertion operations with the internal
+labels at the maximizing lift. Carry each price $E(v)$ when
+$v$ is parallel on the base. This also carries the insertion
+adjoints, since any transported timelike price has the same
+adjoint on the word factor. Require no scalar phase shift in
+the comparison of all columns, as in \eqref{eq:onepulse}.
+This determines the transport. After the internal change is
+removed, the remaining generator commutes with the insertion
+algebra and so acts on the two copies alone. It is traceless by
+the phase requirement. For the traceless two by two generator
+$\varpi_\mu$, price transport says
+\begin{equation}\label{eq:spinlift}
+ \partial_\mu E_\nu-\Gamma^\lambda_{\mu\nu}E_\lambda
+       =\varpi_\mu^*E_\nu+E_\nu\varpi_\mu ,
+                  \qquad E_\nu=E(\partial_\nu).
+\end{equation}
+The left side is infinitesimally determinant preserving by
+metric compatibility. The spin covering in \cref{sec:relay}
+gives a unique solution. Without the trace test an arbitrary
+imaginary scalar could be added. Hence, suppressing identities
+on tensor factors, put
+\begin{equation}\label{eq:weyltransport}
+ \begin{split}
+ D_\mu\psi&=\partial_\mu\psi+(\varpi_\mu+\pi A_\mu)\psi,\\
+ D_\mu\chi&=\partial_\mu\chi+\chi(\varpi_\mu^*-\pi A_\mu),\\
+ C^\mu&=g^{\mu\nu}E_\nu .
+ \end{split}
+\end{equation}
+Here the observer's mark $\gamma$ in \eqref{eq:gamma} serves to
+read the coframe. Transport of the resulting prices is what
+determines $\varpi$. Equating the two in general would impose
+an extra field equation.
+
+In oriented orthonormal coordinates write
+$E(v)=v^0 I-\sum_{a=1}^3 v^a\sigma_a$ with the three Pauli
+matrices. Then $(C^\mu)=(I,\sigma_1,\sigma_2,\sigma_3)$ and
+$\det(C^\mu k_\mu)=g^{\mu\nu}k_\mu k_\nu$. We use the one
+orientation of the table throughout. Reversing that convention
+conjugates the spin choice. There is no independent handedness
+setting for each charge.
+
+\subsection{The measured map}
+
+Fix a joint point over $x$. Let $v$ be a joint velocity and $u$
+its projection to the base. Let $y$ be the base endpoint of
+$\widehat{\exp}(v)$. Use the first comparison of
+\eqref{eq:marked} at that endpoint, taking its odd part in $v$.
+More explicitly compare $\Psi(x)$ with $\Psi(y)$ on columns
+carried forward by $\gamma$ and $A$ along the projected path.
+If $T_{xy}$ denotes this reference transport, put
+\[
+  L_x(v)=p\big(\omega\Psi(x)^*\Psi(y)T_{xy}
+                         +(\omega\Psi(x)^*\Psi(y)T_{xy})^*\big),
+  \qquad P_x(v)=\tfrac12(L_x(v)-L_x(-v)).
+\]
+Here $-v$ uses its own endpoint. The internal derivative subtracted
+by $T_{xy}$ has zero partial trace. Hence
+\begin{equation}\label{eq:oddclock}
+                    P_x(v)=E(u)+O(|v|^3).
+\end{equation}
+This observation eliminates the need to control the second
+derivative of any particular lifting list.
+
+For the reflected output at $y$, use price transport
+\eqref{eq:weyltransport} back to $x$ on the base path, indicated
+by a superscript $\parallel$. Form the following real signed
+reading, with one blank as the unit,
+\begin{equation}\label{eq:blank}
+ a(v)=1+\omega\chi_x P_x(v)\psi_y^\parallel
+               +\bar\omega\chi_y^\parallel P_x(v)\psi_x .
+\end{equation}
+The increment is the cross term in the price of
+$\psi_x+\omega\psi_y^\parallel$ with the signed clock reading
+$P_x(v)$. Use differences of positive lists for signed prices.
+At a split prime use the two components in the given order.
+Both transports in this experiment have already been determined.
+Only base transport of the output is used, even when the step
+also changes the internal label.
+
+Repeat the step $s$ times, keeping the initial velocity parallel
+and adding $s$ copies of the \emph{same} measured output. The
+map of preparation to outcome is
+\begin{equation}\label{eq:endpoint}
+                 \Phi(v,s)=(\widehat{\exp}(sv),s\,a(v)).
+\end{equation}
+Take the Jacobian at $(v,1)$ in joint volume and one copy unit
+on the last coordinate. Its sign is positive near zero, fixed
+by the blank. Equivalently square the volume using the paired
+price on the images of a basis and take the root with constant
+one. This uses determinants and list comparisons. For the
+quadratic answer in $v$, only the cubic jet of the endpoint
+and the quadratic jet of the record are needed. Taylor expanding
+the parallel step determines these by divisions by two and three.
+In this jet the dependence on $s$ can be interpolated from
+$0,1,2,3$ repetitions. Thus a continuously variable number of
+copies is unnecessary.
+
+Use the ratio to the empty reference in which the base is
+fixed flat, with its constant clock, zero signal and no coupling
+between base and internal motion. The reference keeps the
+intrinsic metric $q=-3\mathcal B$ on the same internal group.
+For each $v$ use its orthogonal vertical part in this product
+reference. Take the quadratic term of the ratio and close its
+two indices using one inverse joint price. This is one cycle
+on all directions. A linear closure unchanged by interchanging
+two factors has to be trace up to a common scale. Moving
+$E_{ii}$ past $E_{ij}$ for $i\ne j$ kills off-diagonal units
+and moving $E_{ij}$ past $E_{ji}$ equates the diagonal ones.
+Use $-6$ as a common scale, which has no effect on a zero test.
+Multiply by base volume $\rho=\sqrt{-\det g}$ in oriented
+orthonormal units. This is the only density made from the metric
+alone with its value prescribed at the unit, by a change of basis.
+
+\begin{theorem}[A joint density from replication]\label{th:endpoint}
+The one Jacobian comparison gives, modulo a divergence,
+\begin{equation}\label{eq:law}
+     \mathcal L=\rho\left(
+        R_g+\tfrac34\mathcal B(\mathcal F_{\mu\nu},\mathcal F^{\mu\nu})
+              +6\delta\,\chi C^\mu D_\mu\psi\right).
+\end{equation}
+All coefficients, including the source conversion, are fixed
+once the indicated single-copy and phase readings are used.
+If the empty reference is omitted, the additional term is
+$-75\rho/4$. The calculation holds as an identity of jets and
+after good reduction, with the divergence invisible on the
+four-variable box.
+\end{theorem}
+\begin{proof}
+In parallel coordinates let $J_v$ be the differential of the
+exponential at $v$. The radial identity $J_v v=v$ follows by
+rescaling the initial velocity. Thus the determinant at $s=1$
+is exactly
+\[
+    \det\begin{pmatrix}J_v&v\\ \dd a_v&a(v)\end{pmatrix}
+               =\det J_v\big(a(v)-\dd a_v(v)\big).
+\]
+This identity is responsible for the coupling. Writing
+$a=1+a_1+a_2+\cdots$ in homogeneous degrees gives
+$1-a_2+O(|v|^3)$ in the second factor. In particular the
+entire linear current has cancelled. By \eqref{eq:oddclock}
+and first transport of the reset,
+\[
+ a_2(v)=\omega\,\chi E(u)D_u\psi+
+                   \bar\omega\,(D_u\chi)E(u)\psi .
+\]
+It vanishes in purely vertical directions.
+
+Use curvature $R(X,Y)=[\nabla_X,\nabla_Y]-\nabla_{[X,Y]}$,
+and likewise on the joint space. A Jacobi variation with
+initial displacement zero and initial derivative $z$ starts
+in parallel coordinates as
+$s z-s^3\widehat R(z,v)v/6$ by its second-order equation.
+At $s=1$ this gives
+$J_v z=z-\widehat R(z,v)v/6+O(|v|^3)|z|$.
+Consequently $\det J_v=1-\widehat{\Ric}(v,v)/6+O(|v|^3)$.
+Division by the reference adds back the intrinsic vertical
+Ricci term divided by six. It would be incorrect to subtract
+the vertical restriction of the joint Ricci tensor, which sees
+mixed curvatures.
+
+The signed trace of this difference gives
+\[
+ R_{\widehat g}-R_q
+         =R_g-\tfrac14 q(\mathcal F_{\mu\nu},\mathcal F^{\mu\nu}).
+\]
+For completeness, the vertical part of the covariant derivative
+of two horizontal lifts is $L_XY=-\mathcal F(X,Y)/2$ by the
+bracket and the price rule. The mixed horizontal derivative
+is its negative adjoint, and the fibre is totally geodesic
+since $q$ is constant and invariant. In the sectional contraction
+on two horizontal arguments the corrections to the base are
+$-3q(L_XY,L_XY)$, one copy from the iterated derivative and
+two from the bracket. In a mixed plane with vertical argument
+$U$ the correction is $g(L_X^*U,L_X^*U)$. These follow by
+substituting the two derivatives in the curvature commutator,
+or by the \secsrc{closed-word}{49}{joint trace calculation}.
+Tracing the mixed term in both orders returns two copies of
+the signed square of $L$. This leaves minus one copy, as claimed.
+
+The horizontal trace of $a_2$ is
+$\omega\chi C^\mu D_\mu\psi+\bar\omega(D_\mu\chi)C^\mu\psi$.
+Equation \eqref{eq:spinlift} gives
+\begin{equation}\label{eq:green}
+ \partial_\mu(\rho\,\chi C^\mu\psi)
+   =\rho\big((D_\mu\chi)C^\mu\psi+\chi C^\mu D_\mu\psi\big).
+\end{equation}
+Thus the coefficient after transfer is $6(\omega-\bar\omega)$.
+This computation interchanges no odd entries. Ordinary derivatives
+miss the top monomial of $\mathcal R$, so the transfer is exact
+also in the finite experiment.
+
+Finally the intrinsic Ricci form on a group with invariant
+metric is minus one quarter of its Killing form, by substituting
+$\nabla_XY=[X,Y]/2$ on left invariant fields. On each
+$\mathfrak{su}(k)$ the Killing form is $2k\tr_k(XY)$, obtained
+by tracing the product of two commutators on matrices. The
+centre contributes zero. Here $q=(4/5)\tr_5$, so the intrinsic
+scalar is $-(5/8)(3\cdot8+2\cdot3)=-75/4$.
+\end{proof}
+
+\paragraph{What would change the answer?}
+If one measures the output afresh at the far endpoint of the
+longer trip, the last component is a different function of $s$.
+For example $s\,a(sv)$ leaves $a(v)$ itself in the Schur
+complement. The sign of its quadratic correction is reversed.
+If one takes $k$ copies of the cross term per blank, the
+coefficient of matter scales by $k$. For a nonlinear readout
+$f(a-1)$ with $f(0)=1$, the surviving second coefficient before
+the minus sign is $f'(0)a_2+f''(0)a_1^2/2$. Addition of disjoint
+cross readings excludes the nonlinear freedom. The unit choice
+is still physical. Likewise the empty comparison is substantive.
+In the convention $R-2\Lambda$ the uncorrected count carries
+$\Lambda=75/8$ in these units. This is a difference between two
+experiments, with no assignment of a measured cosmological
+constant to either.

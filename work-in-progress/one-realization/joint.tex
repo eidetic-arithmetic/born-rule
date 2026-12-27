@@ -1,0 +1,308 @@
+\section{One transition for the fields and their phase}\label{sec:joint}
+
+We give a direct link between the two-point source and
+the action of the whole experiment. The blank in
+\eqref{eq:graph} need only be one \emph{direction}. Its
+private output positions can remain available for a later
+interference measurement. We will use those positions to
+record two lists evaluated on the gravitational and internal
+entries of the same history. Their signal is already determined
+on a regular patch by \cref{th:one}. No second wave equation
+or independent matter preparation is required.
+
+\subsection{Splitting the boundary reading}
+
+Work in the fixed conventions of \cref{th:action} on one
+Cauchy cut. Choose an algebraic coframe section and coordinates
+on the internal bundle. All comparisons are on a bounded
+part of the cut with compatible side conditions, or have
+compact changes and the indicated finite norms.
+Use $q$ for all independent real components of $g,A$ before
+imposing constraints, and put
+\[
+     L_0=(\rho C^0)^{1/2},\qquad \zeta=L_0\psi,\qquad
+                      z=\sqrt c\,\zeta .
+\]
+Thus the one-packet norm now uses ordinary coordinate volume,
+identifying the Hilbert spaces for different metrics. This
+uses the positive square root on a spacelike cut with
+future time conormal.
+
+There is a choice of the common boundary convention in
+\eqref{eq:primitive} in which
+\begin{equation}\label{eq:canonical}
+      \Theta=\int p_I\,d q^I\,\dd^3x+
+                  \frac{1}{2\pi}\operatorname{Im}(z,dz).
+\end{equation}
+Here $d$ varies the preparation. To see this, first remove
+the metric divergence from $\rho R$. The two terms containing
+derivatives of Christoffel symbols are
+$\rho g^{ij}(\partial_k\Gamma^k_{ij}-\partial_j\Gamma^k_{ik})$
+with spacetime indices. Transfer the indicated derivatives
+onto $\rho g^{ij}$. This leaves a first-derivative density
+and a common divergence. In its real spin term the only
+time derivative of $\zeta$ occurs as
+\[
+             \tfrac{\lambda}{2}
+              (\zeta^*\partial_t\zeta-(\partial_t\zeta)^*\zeta).
+\]
+The derivatives of $L_0$ and the spin connection contribute
+to the coefficients of the time derivatives of $q$.
+Take $p_I$ to be the partial derivative of this entire
+first-derivative density in $\partial_t q^I$, holding
+$\zeta$ fixed. The surface term in first variation gives
+\eqref{eq:canonical} by $c=2\pi i\lambda$. In particular
+one must not use the empty-field momentum formula and then
+just append a spinor norm. No inverse of the momentum map
+is needed. Pull the formula back to the actual constrained
+histories and chosen representatives.
+
+\subsection{A common normalized column}
+
+Fix a reference $q_*,p_*$ on the cut. Read the two real
+lists in the same component basis, a coordinate and its
+dual, and encode their two quadratures in the private
+positions of the blank by
+\begin{equation}\label{eq:neutralblank}
+        w=\sqrt\pi\big((p-p_*)+i(q-q_*)\big).
+\end{equation}
+The norm here is the sum of ordinary component $L^2$ norms.
+An invertible real change of the fixed basis and the
+contragredient change on the other list are allowed.
+This choice of gain matches the phase. Indeed two gains
+on the two positions must have product $\pi$ for the
+antisymmetrized response below. Their ratio is a choice
+of resolution. We do not deduce a preferred distribution
+of neutral noise from the symplectic form.
+
+Use $\|z\|^2<1$ and a sufficiently small neighborhood of
+the reference that $\|z\|^2+\|w\|^2<1$. Put
+\begin{equation}\label{eq:rjoint}
+    r=\big(\sqrt{1-\|z\|^2-\|w\|^2},\ w,\ z\big),\qquad
+    \beta=\frac{(\sqrt{1-\|z\|^2-\|w\|^2},w)}
+                         {\sqrt{1-\|z\|^2}} .
+\end{equation}
+The blank is now the unit vector $\beta$ on its private
+positions. Replace every scalar in its slot in
+\eqref{eq:graph} by that scalar times $\beta$. All directions
+of those positions perpendicular to $\beta$ are empty.
+These are preparation labels. The physical propagation
+on a given history concerns the last component. No species
+carrying a new stress is assigned to a private output.
+
+\begin{theorem}[One transition realizes the full boundary curvature]\label{th:joint}
+The occupation difference on physical packets remains
+\eqref{eq:difference} and still attains the sharp bound
+\eqref{eq:hole}. The transition on the full output is exactly
+$r$. Its link to the measured action is
+\begin{align}
+ \Theta &=\frac1{2\pi}\operatorname{Im}(r,dr)+dJ,\qquad
+ J=\tfrac12\int(q-q_*)^I(p+p_*)_I\,\dd^3x,\label{eq:thetaR}\\
+ \Omega(u,v)&=\frac1\pi\operatorname{Im}(D r(u),D r(v)).
+                                                              \label{eq:omegaR}
+\end{align}
+The same connection is obtained by comparing the two filled
+preparations with opposite phases. In particular its curvature
+is independent of the choice of the reference projection.
+For a differentiable path this connection can be read by
+successive comparisons of output rays with total survival
+price tending to one.
+\end{theorem}
+\begin{proof}
+Replacing the scalar by a unit vector at each history is
+an isometric embedding on the graph, identity on the physical
+positions. Thus the physical compression and its optimality
+are unchanged. The map $f\mapsto c(f)\Omega_0$ on the whole
+output is a contraction by \cref{th:car}. Its adjoint extracts
+the transition column from $\Omega_1$ with unit price because
+$\Omega_1=c(r)\Omega_0$ and $r$ is in its isometric subspace.
+This map uses a specified reference preparation.
+
+The first entry of $r$ is real. The contribution of $w$
+to $\operatorname{Im}(r,dr)/(2\pi)$ is
+\[
+        \tfrac12\int \big((p-p_*)_I\,d q^I-
+                                (q-q_*)^I\,d p_I\big)\,\dd^3 x .
+\]
+Subtracting from the neutral term of \eqref{eq:canonical}
+gives $dJ$. The signal terms already agree. Exterior
+differentiation and \cref{th:action} give \eqref{eq:omegaR},
+including any mixed terms in the actual momenta. This
+also proves the gain statement by varying an independent
+dual pair before restriction.
+
+For the two occupied preparations keep a common filled
+reference in the coordinate Hilbert space. The graph changes
+only by finite rank. Smooth local choices of normalized
+vectors are possible, also at $Qz=0$. For example relative
+to the fixed filled subspace the unnormalized graph wedge
+has its original term and the single term moving the occupied
+component along $Qz$ to the blank, linear in the graph
+functional. Its squared norm is $1+\|Qz\|^2/a_0^2$.
+Alternatively work in the span of the finitely many involved
+packets and their projections for every finite tangent test.
+Differentiating $\Omega_1=c(r)\Omega_0$ and using
+$a(r)\Omega_0=0$ gives
+\begin{equation}\label{eq:berrypair}
+        (\Omega_1,d\Omega_1)-(\Omega_0,d\Omega_0)=(r,dr).
+\end{equation}
+Indeed the differentiated write gives $(r,dr)$ by the
+anticommutator, and $a(r)c(r)$ acts as identity on
+$\Omega_0$ in the other term. The left side is the connection
+of the ordinary product list
+$\Omega_1\otimes\overline{\Omega_0}$. This uses the conjugate
+coordinates of a specified reference, with no operation
+conjugating an unknown input.
+
+For $r_j=r(s_j)$ on a path, the amplitude passed from the
+initial to the final position by successive rank-one
+projections is $\prod_j(r_{j+1},r_j)$. On a continuously
+differentiable path on a compact interval the logarithm
+converges to $-\int(r,dr)$ by uniform first-order expansion.
+The sum of price losses is bounded by the sum of squared
+norm increments, at most a constant times the mesh.
+The phase is therefore
+\[
+                      \exp\left(-2\pi i\int(\Theta-dJ)\right).
+\]
+The same procedure on the product list gives the same
+answer by \eqref{eq:berrypair}. For each finite mesh only
+finitely many vectors, blank directions and their projections
+under $Q$ occur. The unchanged occupied complement factors
+out. Thus the finite comparisons reduce to finite marked
+lists on which \cref{sec:execute} applies. Approximate
+specified normalized vectors sufficiently well at every
+step that the sum of norm errors tends to zero. Products
+of contractions have errors bounded by this sum up to
+twice the vector errors for projections.
+\end{proof}
+
+\begin{corollary}[The nonlinear phase from the same preparations]\label{cor:jointaction}
+After the common boundary change $-J$, the answer in
+\eqref{eq:liftact} for a small control is the product of
+the comparison along the outgoing path $s\mapsto S_{sF}Y$,
+$0\le s\le1$, and the scalar answer
+\[
+               \exp\left(2\pi i\int_0^1 F(R_{sF}Y)\,\dd s\right).
+\]
+The scalar answer uses just the values of the chosen
+matter potential with their measured volume weights. At
+fixed control, even this extra scalar comparison cancels
+from the formula comparing the variation of the action
+along a path of inputs by the two boundary paths.
+\end{corollary}
+\begin{proof}
+At any $s$ the same strength derivative that gave
+\eqref{eq:inftylift} is
+$\Theta(\partial_s S_{sF}Y)-F(R_{sF}Y)$ by stationarity
+of the intervened solution. Integrate in $s$ and use
+\cref{th:joint}. The second statement is the integrated
+first formula of \eqref{eq:primitive}. All comparisons can
+be made on a smaller common chart. One may subdivide a
+path and change reference coordinates using the boundary
+differences in \eqref{eq:thetaR}.
+\end{proof}
+
+\subsection{Quantum fluctuations of the actual transition}
+
+There is a way to realize the displacement phase that
+does not use an orthogonal address for each infinitesimal
+change. Repeat the same preparation independently and
+scale a rotation of each copy by the reciprocal square
+root of the number of copies. Use the same section of the
+physical histories throughout. On a regular patch one
+can take the directions $u$ to be any finite family of
+outgoing changes of the matter controls by \cref{th:controls}.
+
+\begin{theorem}[The same commutator from repeated occupations]\label{th:fluctuation}
+Take $\Phi=r$ or $\Phi=\Omega_1\otimes\overline{\Omega_0}$
+from \cref{th:joint}. Put
+\[
+             h_u=(I-|\Phi\rangle\langle\Phi|)\,D\Phi(u).
+\]
+On $N$ repetitions there are unitary operations $D_N(u)$,
+using only even number-preserving rotations for the two
+occupations, whose ordered expectations have limits
+\begin{equation}\label{eq:central}
+ \lim_{N\to\infty}\left\langle\prod_{j=1}^l D_N(u_j)\right\rangle
+      =\exp\left(-\tfrac12\Big\|\sum_j h_{u_j}\Big\|^2
+                 -i\pi\sum_{j<k}\Omega(u_j,u_k)\right).
+\end{equation}
+These define a regular positive representation of
+\eqref{eq:weylproduct}, compatible on all finite restrictions
+at the same preparation. The displacement labels include
+the full linearized gravitational directions that survive
+the constraints and gauge quotient. None of the operations
+translates an individual fermionic annihilator by a scalar.
+\end{theorem}
+\begin{proof}
+For the extracted column use the skew generator
+$X_u=|h_u\rangle\langle r|-|r\rangle\langle h_u|$.
+For the two occupations let $P_j$ denote their occupied
+projections on the extended one-packet space. On that space
+use $[DP_j(u),P_j]$ and act by exterior powers, conjugating
+the reference factor. These are finite-rank one-packet
+changes. Their infinitesimal implementers are sums of
+number-preserving bilinears $c(e_i)a(e_k)$ with the
+corresponding matrix entries. They give the horizontal
+derivative of each occupied line. Indeed differentiation
+of $P^2=P$ makes $DP$ off diagonal and
+$[[DP,P],P]=DP$. Thus the induced projection has the
+prescribed derivative. The occupied line follows it, and
+its tangent has zero component on the line since the
+generator has zero occupied diagonal. These arguments
+hold on the finite changed subspaces even for an infinite
+filled background.
+
+In either case the resulting skew generator $X_u$ on a
+single copy satisfies $X_u\Phi=h_u$ and
+$(\Phi,X_u\Phi)=0$. By \cref{eq:thetaR,eq:berrypair}
+and their exterior derivatives,
+\[
+              \operatorname{Im}(h_u,h_v)=\pi\Omega(u,v).
+\]
+Projecting off the original line changes the inner product
+of the derivatives by a real number only. Use
+$D_N(u)=(\exp(X_u/\sqrt N))^{\otimes N}$. For a fixed
+word the single-copy matrix element is
+\[
+ 1-\frac1{2N}\sum_j\|h_{u_j}\|^2
+       -\frac1N\sum_{j<k}(h_{u_j},h_{u_k})+O(N^{-3/2}).
+\]
+The generators are bounded on the finite active directions.
+Taking the $N$th power proves \eqref{eq:central}.
+
+For any finite linear combination of words the limit of
+the squared norm is nonnegative, including when it is
+first multiplied by any other fixed word. Replacing two
+successive letters by their sum and the multiplier in
+\eqref{eq:weylproduct} preserves every mixed matrix element
+by \eqref{eq:central}. Quotient the span of the words by
+zero norm and complete. Left multiplication gives the
+asserted unitaries with the exact relations. Continuity
+along each real line follows first on this dense span by
+the formula and then by unitarity. Each finite calculation
+uses the gate implementation on a finite-mode approximation,
+with per-copy errors taken $o(1/N)$.
+
+In particular the curved, sourced pairing and normalization
+obtained from changing the order of the interventions agree
+with those computed from the transition of the occupied
+lists. This agreement includes the contribution of the signal
+to the neutral momenta. A product of independently chosen
+free graviton, gauge and fermion state spaces was not used
+in this argument.
+\end{proof}
+
+The symmetric covariance in \eqref{eq:central} may depend
+on the realization. For example replacing $p-p_*$ by $d$
+times itself and $q-q_*$ by $1/d$ times itself for fixed
+$d>0$ in \eqref{eq:neutralblank} changes norms in general
+and preserves \eqref{eq:omegaR}. The two occupation lists
+can also have a different real covariance from the extracted
+column. The experiment fixes the commutator under the stated
+phase and measurement conventions. It does not yet specify
+a ground state. Moreover neither the relative source
+identity nor these fluctuation limits assert that quantum
+expectations of nonlinear products of arbitrarily short
+wavelength fields are determined by the classical solution.

@@ -1,0 +1,191 @@
+\section{Two substitutions and the cost of inaccuracy}
+\label{sec:steering}
+
+\begin{proposition}[Fewest instructions]\label{prop:fewsteer}
+To force a nonzero Euclidean price up to scale in dimension
+$d$ by \eqref{eq:rewire}, the minimum number of instructions
+is one if $d=1,2$ and two for every $d\ge3$. As in
+\cref{thm:steer} a nonzero price must be observed separately.
+\end{proposition}
+\begin{proof}
+For one dimension interchange signs. For $d\ge2$ use
+the instruction of cost five
+\[
+   (x_1,x_2,x_3,\ldots)\longmapsto
+   (3x_1-4x_2,4x_1+3x_2,5x_3,\ldots).
+\]
+Add the cyclic permutation of the $d$ requests at unit
+cost if $d\ge3$. These matrices divided by their costs
+are orthogonal in the ordinary count coordinates.
+The first gives a dense group of rotations of the first
+plane. Its angle is an irrational multiple of $\pi$,
+since otherwise twice its cosine $6/5$ would be a rational
+algebraic integer. Conjugating by the cycle gives all
+adjacent plane rotations in the closure. Successive
+such rotations eliminate coordinates of a unit vector
+until it is the first unit vector. This proves transitivity.
+The same examples on more named tasks can erase surplus
+coordinates in the first instruction. They then belong
+to the common null space.
+
+With no instruction even sign symmetry is unforced.
+A single orthogonal map in dimension at least three
+has a nonzero proper invariant real subspace of dimension
+at most two, by a complex eigenvector. The orbit of a
+unit vector in that subspace cannot be dense on the
+whole sphere. This proves minimality, including when
+the effective dimension was obtained by a quotient.
+\end{proof}
+
+For these examples it even suffices to know the upper
+inequality $T(lAx)\le kT(lx)+o(l)$ for every request.
+Each normalized map in the displayed full-dimensional
+examples has positive powers approaching the identity.
+Iterating the upper inequality on the limit and using
+continuity therefore gives equality. A finite label
+permutation group in dimension at least two could never
+by itself have forced the conclusion. It has finite orbits.
+
+\subsection{A sharp modulus in terms of the allowed words}
+
+For this stability question use the recovered unit sphere
+in a fixed quotient. The dimension and the quotient are
+held fixed. Normalize the maximum limiting price $\sigma$
+on the sphere to one. Given orthogonal instructions $S$,
+allow uniform absolute errors
+\[
+       |\sigma(Rx)-\sigma(x)|\le\epsilon
+               \qquad(R\in S,\quad |x|=1).
+\]
+The same bound holds for their inverses. Write $D(\epsilon)$
+for the supremum of $1-\min_{|x|=1}\sigma(x)$ over these
+nonnegative sublinear prices. For words in $S$ and its
+inverses, including the empty word, put
+\begin{equation}\label{eq:gammasteer}
+ \Gamma=\min\left\{1,\
+     \max_{|u|=|y|=1}\inf_w
+         \left(\epsilon |w|+\tfrac12\|wu-y\|^2\right)
+              \right\}.
+\end{equation}
+Here $|w|$ denotes word length. For $\epsilon>0$ only
+finitely many words need be used after the cap at one.
+
+\begin{theorem}[Stability of the inferred speed]\label{thm:steererror}
+For every finite list of orthogonal instructions,
+\[
+              \Gamma-\Gamma^2/4\le D(\epsilon)\le\Gamma .
+\]
+For the two instructions of \cref{prop:fewsteer} and
+each fixed $d\ge3$ this gives the sharp order
+\[
+              D(\epsilon)=\Theta_d(\epsilon\log(1/\epsilon))
+                           \qquad(\epsilon\downarrow0).
+\]
+In the plane let $q_j$ be the continued fraction
+denominators of the irrational rotation angle in turns.
+For the single rotation,
+\[
+             D(\epsilon)\asymp\min_j
+                         \{\epsilon q_j+q_j^{-2}\}.
+\]
+These bounds concern uniform errors of the substitution
+laws on the large-scale price. They do not supply a rate
+in \cref{lem:fekete}.
+\end{theorem}
+
+\begin{proof}
+\claim{A support bound and an almost matching example.}
+Take a unit $u$ with $\sigma(u)=1$. For all $x$,
+$\sigma(x)\ge\langle u,x\rangle$. Indeed
+$1\le \sigma(u-tx)+t\sigma(x)\le |u-tx|+t\sigma(x)$
+for $t>0$, and differentiate at zero. Applying this at
+$w^{-1}y$ gives
+\[
+ 1-\sigma(y)\le\epsilon|w|+1-\langle wu,y\rangle .
+\]
+This is the upper bound.
+
+For the reverse take maximizing $u,y$ in
+\eqref{eq:gammasteer} and put
+\[
+       \sigma(x)=\sup_w(1-\epsilon|w|)_+
+                                      \langle wu,x\rangle_+ .
+\]
+It is sublinear and has maximum one. Adding or cancelling
+a generator changes the weight by at most $\epsilon$,
+so both required inequalities hold, by using one longer
+word in either comparison. If a term at $y$ is positive,
+put $a=\epsilon|w|$ and $b=1-\langle wu,y\rangle$.
+Both lie in $[0,1]$, with $a+b\ge\Gamma$. The shortfall
+of that term from one is
+\[
+        a+b-ab\ \ge\ a+b-(a+b)^2/4
+                             \ \ge\ \Gamma-\Gamma^2/4 .
+\]
+This proves the first assertion. Rounding realizes the
+prices on integral requests as in \cref{lem:fekete}.
+
+\claim{How many instructions reach a small patch?}
+Write $\rho_N=\max_{u,y}\min_{|w|\le N}\|wu-y\|$ on
+the unit sphere. Up to an absolute factor of two,
+$\Gamma$ equals
+$\min\{1,\inf_N(\epsilon N+\rho_N^2/2)\}$.
+One direction is immediate. For the other, if $\Gamma<1$
+and $\epsilon>0$, take $N=\lfloor\Gamma/\epsilon\rfloor$.
+Each pair then has a word through $N$ with squared
+distance at most $2\Gamma$.
+
+In dimension at least two, for a fixed finite alphabet
+there are at most exponentially many words through $N$.
+A spherical cap of radius $\rho\le1$ has normalized area
+$O_d(\rho^{d-1})$ by local projection. Thus
+$\rho_N\ge c e^{-C N}$. Splitting $N$ at a sufficiently
+small positive multiple of $\log(1/\epsilon)$ gives
+the logarithmic lower bound.
+
+For the upper bound first work in a triple of consecutive
+coordinates. Rotations in its two adjacent planes by the
+displayed angle are words of bounded length depending on
+$d$. Their closure is $SO(3)$ by the same elimination
+argument, and their adjoint matrices in the standard skew
+basis have algebraic entries. Apply the spectral gap
+theorem of Benoist and de Saxc\'e
+\cite[Theorem 1.2]{benoist} to the symmetric measure on
+these rotations and their inverses. Here the group is
+connected and compact with simple Lie algebra, and the
+support generates a dense subgroup. The averaging
+operator contracts the mean-zero part of $L^2$ by some
+factor $\lambda<1$. This also holds on the two-sphere
+by lifting functions along $g\mapsto g u_0$.
+
+For two caps of radius $\delta$ and common measure
+$p\asymp\delta^2$, the integral of one indicator times
+the $j$-fold average of the other is at least
+$p^2-\lambda^j p$. Thus a word of length
+$O(\log(1/\delta))$ carries one centre within $2\delta$
+of the other. In dimension $d$ use at most $2(d-1)$
+successive eliminations or their inverses to carry the
+given unit vector to its target. Each intended planar
+operation on the current vector can be approximated
+on its triple by the cap argument. The errors add since
+the maps are isometries. Hence $\rho_N\le C_d e^{-c_d N}$,
+giving the upper bound. The use of triples avoids any
+simplicity assumption on $SO(d)$ itself.
+
+\claim{One rotation.}
+For a convergent $p_j/q_j$ to the angle in turns,
+the first $q_j$ multiples are within $1/q_{j+1}$ of
+the grid of spacing $1/q_j$. Hence $\rho_{q_j}=O(1/q_j)$.
+Conversely for $N\ge1$ choose the last $q_j\le4N$.
+Every multiple of order at most $N$ in absolute value
+is within $N/(q_jq_{j+1})<1/(4q_j)$ of that grid.
+Grid midpoints give $\rho_N\gg1/q_j$, while $N\ge q_j/4$.
+The formula for the plane follows for small $\epsilon$.
+\end{proof}
+
+The loss of a logarithm in dimension three therefore
+comes from the finite number of short instructions,
+even though the conclusion with exact substitutions
+needs only two of them. In one dimension a single
+reflection gives $D(\epsilon)=\min(1,\epsilon)$ by
+assigning the two signs independent nonnegative prices.

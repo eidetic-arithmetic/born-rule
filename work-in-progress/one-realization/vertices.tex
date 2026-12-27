@@ -1,0 +1,136 @@
+\section{Reading the interaction at every order}\label{sec:vertices}
+
+A change in the constant metric would leave the clock chart.
+An infinitesimal in a new scalar ring would change the
+experiment. We vary the background of the query within the
+same chart and ring.
+
+Let $Y$ denote all observed components in a fixed section.
+Write $\mathfrak E(Y)$ for the vector of density coefficients
+recovered by \cref{th:query}, including the signs of the
+two source variations. Keep the metric variation in covariant
+coordinates. Thus for a high change $b$ the response is
+$\T(b\cdot\mathfrak E(Y))$, using the order of the source
+pairing in \cref{pr:four}. For ordinary entries let
+\begin{equation}\label{eq:vertex}
+   P_Y u=D\mathfrak E_Y(u),\qquad
+   V^a_Y(u_1,\ldots,u_a)=
+       [z_1\cdots z_a]\mathfrak E\left(Y+\sum_i z_i u_i\right)
+       \quad(a\ge1).
+\end{equation}
+Here the $z_i$ specify the mathematical question. They do
+not occur in the answer register. In particular $V^1_Y=P_Y$.
+We give the proof also for total parity preserving variations
+of a list with exterior entries. All expressions are local
+in the regular chart, without any choice of gauge for evolution.
+
+\begin{theorem}[Interaction coefficients from ordinary differences]\label{th:high}
+For any $a\ge1$, $r\ge0$, take
+$k=a(r+5)+r$ and a good split prime $p>k+3$.
+At any background in the chart, at most $3\cdot 2^a$
+coherent slope queries through order $k$ suffice to read
+\emph{every} output coefficient of $V^a_Y(u_1,\ldots,u_a)$
+through order $r$ for the given inputs. This uses the
+original coordinate box and keeps the whole first metric jet
+fixed in every trial. The directions $u_i$ themselves need
+not satisfy any corner condition. The answer depends only
+on the entries through $r+2$ of the arguments and background.
+There is no hypothesis that any $u_i$ solve an equation.
+\end{theorem}
+
+\begin{proof}
+Each term of $\mathfrak E$ has total differential weight
+at most two. Here undifferentiated entries and functions
+of them have weight zero, each spatial or time derivative
+costs one, and weights add in a product. To see this directly
+use the endpoint expansion. Curvature uses a second derivative
+or two first derivatives, the gauge term two first derivatives
+at most and the source term one. Transferring derivatives
+in the variation preserves the bound. Algebraic frame changes,
+inverses and the based volume root preserve it too.
+
+Choose a single coordinate $x$. For $q=r+3,r+4,r+5$
+form the alternating sum of actual answers
+\[
+ B_q=\sum_{S\subset\{1,\ldots,a\}}(-1)^{a-|S|}
+            \mathfrak E\left(Y+x^q\sum_{j\in S}u_j\right).
+\]
+These trials exist by \cref{th:uniform}. All terms missing
+a direction cancel. A term using $a+1$ or more changed
+factors has degree at least $(a+1)q-2>aq+r$, even if
+two derivatives fall on the changes. This follows by
+expanding the coefficient functions in positive-degree
+increments, so no division by a large factorial is needed.
+Consequently through degree $aq+r$ the sum is exactly
+$V^a_Y(x^q u_1,\ldots,x^q u_a)$.
+
+For each multi-index $\alpha$, $|\alpha|\le r$, read
+$[x^{aq} X^\alpha]B_q$, with $X$ denoting all four coordinates.
+These three numbers are values at $q$ of a polynomial of
+degree at most two. Indeed on moving the powers past all
+derivatives the only extra factors are $q x^{-1}$,
+$q(q-1)x^{-2}$ or $q^2 x^{-2}$ after factoring $x^{aq}$.
+These are coefficient identities, requiring no inverse of
+$x$ in the box. The value at zero is exactly
+$[X^\alpha]V^a_Y(u_1,\ldots,u_a)$. Interpolation uses only
+differences one and two. All required degrees are at most
+$k$, strictly below the boundary. This proves the result.
+\end{proof}
+
+\begin{corollary}[Local operator and conserved surface pairing]\label{cor:boundary}
+On ordinary backgrounds the query determines the entire
+formally self-adjoint differential operator $P=P_Y$.
+It also determines a local integrated pairing of homogeneous
+solutions, conserved between spacelike cuts with no lateral
+flux. Over the finite box the same calculation gives the
+surface expression without a step function in time.
+\end{corollary}
+\begin{proof}
+Apply \cref{th:high} to constant basis vectors, coordinates
+times them and quadratic monomials times them. These determine
+the operator coefficients by subtraction of the lower terms,
+with diagonal second derivatives divided by two. The number
+of such directions is independent of the order of the jet.
+Formal self-adjointness follows by commuting the two variations
+of the density and transferring derivatives. This works both
+for compactly supported variations and for the top pairing.
+For a change of section at a solution it is a congruence,
+since terms involving the second derivative of the coordinate
+change multiply the vanishing residual.
+
+Absorb the density in $P$ and use coordinate integration in
+space, denoted by parentheses. On the box this means taking
+the coefficient of $(x^1x^2x^3)^{p-1}$ in a contraction.
+Write
+\[
+  P=N\partial_t^2+M\partial_t+L,\quad
+  N=\tfrac12[[P,t],t],\qquad M=[P,t]-2N\partial_t .
+\]
+The commutator is with multiplication by $t$. Since
+$[\partial_t,t]=1$ even in the characteristic $p$ box,
+these are measured operations there. Let the superscript
+$\ast$ denote the spatial formal transpose, including any
+spatial integrations by parts. Comparing coefficients gives
+\[
+ N=N^*,\qquad A_*=M-\dot N=-A_*^*,\qquad
+                    \dot A_*=L-L^* .
+\]
+Direct differentiation of
+\begin{equation}\label{eq:greenb}
+ b_t(u,v)=(u,N\dot v)-(\dot u,Nv)+(u,A_* v)
+\end{equation}
+gives $(u,Pv)-(Pu,v)$. This is the desired conservation law.
+It holds without invertibility of $N$. In the box zero
+time derivative implies independence of $t$, since every
+positive surviving exponent is smaller than $p$. For
+truncated solutions the identity holds up to the retained
+residual order before surface extraction. One may take a
+full spatial trace only when the needed spatial entries
+are available.
+\end{proof}
+
+These arguments use access to changes of \emph{off-shell}
+entries. Such changes already occur in the enumeration of
+the partners in the count. Merely knowing the constant
+positive price on the solution set would give neither the
+normalization of $P$ nor a measurement of the higher responses.

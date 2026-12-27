@@ -1,0 +1,151 @@
+\section{What a single clock can see around a loop}
+\label{sec:sync}
+
+A direct comparison of one-way deadlines tacitly uses an
+agreement about times at the far end. Suppose instead
+that only the time on return to the start is available.
+Assume a homogeneous service as in \cref{sec:delivery},
+but measure only sums around closed requests. The fastest
+individual legs can be strung together with sublinear
+total overhead on each fixed scaled loop. This last
+condition excludes unknown delays for changing direction.
+
+In the limit of repeated requests write
+\begin{equation}\label{eq:oddspeed}
+      s(x)=\tfrac12(\sigma(x)+\sigma(-x)),\qquad
+      f(x)=\tfrac12(\sigma(x)-\sigma(-x)).
+\end{equation}
+The first is measured by going out and back. The second
+is odd and positively homogeneous. Price functions
+$s\pm f$ are nonnegative and sublinear. Factor through
+the kernel of $s$ as in \cref{thm:steer}. Suppose the
+measured $s$ is a Euclidean norm there, written $|x|$,
+with dimension $d\ge1$. For example, apply the two
+instructions of \cref{prop:fewsteer} to the round trips
+alone. A change of clock offsets linear in position adds
+a linear functional to the one-way times and has no
+effect on any closed trip.
+
+Travel the three legs $x,y,-x-y$, then compare to their
+reversal. Half the difference is
+\[
+            \Delta(x,y)=f(x)+f(y)-f(x+y) .
+\]
+All these quantities are understood first on the integer
+requests, then by scaling and continuous extension.
+For instance the time of a triangle with real legs is
+read as the limit for integral approximations to the
+scaled first two legs, closing the third exactly. Thus
+a requirement on equal round-trip lengths can use
+asymptotically equal lengths and needs no exact lattice
+points on a prescribed sphere.
+
+\begin{theorem}[One fixed side]\label{thm:anchor}
+Fix any one unit displacement $u$. The values
+$\Delta(u,v)$ for unit $v$ determine $f$ up to one
+linear functional, hence determine the times of all
+closed trips. In particular the following are equivalent.
+\begin{enumerate}
+\item All these equal-side comparisons agree on reversal.
+\item Every closed trip takes the same time in reverse.
+\item A change of clock offsets makes $\sigma(x)=|x|$.
+\item The large delivery cone is the future of a
+nondegenerate Lorentz quadratic form.
+\end{enumerate}
+In this case, with $f=\ell$ linear, the unique such
+form normalized to one on the positive rest tick is
+\begin{equation}\label{eq:propmetric}
+                 Q_{\rm time}(t,x)=(t-\ell(x))^2-|x|^2.
+\end{equation}
+Three legs are necessary for $d\ge2$. In dimension one
+the odd part is automatically linear.
+\end{theorem}
+
+\begin{proof}
+\claim{Remove a convention at the fixed side.}
+Take supporting linear functionals $p_+,p_-$ of
+$|\cdot|\pm f$ at $u$. They exist by convexity.
+Their sum supports twice the norm at $u$, so equals
+$2\langle u,\cdot\rangle$. Put $\ell=(p_+-p_-)/2$,
+$r=f-\ell$. Each support inequality gives one side of
+\begin{equation}\label{eq:tangentbound}
+           |r(x)|\le |x|-\langle u,x\rangle,\qquad r(u)=0.
+\end{equation}
+This forces $\ell$ to be the derivative of $f$ at $u$.
+It merely chooses a representative of the unobserved
+linear freedom.
+
+\claim{Reconstruct by bisection of an angle.}
+Given a perpendicular unit $w$, set
+$v_\theta=\cos\theta\,u+\sin\theta\,w$ and
+$g(\theta)=r(v_\theta)$. For $-\pi\le\theta\le\pi$,
+\begin{equation}\label{eq:bisect}
+            g(\theta)=\Delta(u,v_\theta)
+                    +2\cos(\theta/2)g(\theta/2).
+\end{equation}
+Indeed $u+v_\theta=2\cos(\theta/2)v_{\theta/2}$.
+After $j$ substitutions the remaining term is bounded
+in modulus by
+$2^j(1-\cos(\theta/2^j))\le\theta^2/2^{j+1}$.
+This computes $r$ on every meridian from the stated
+data. The two poles already have value zero by oddness.
+In dimension one there are only the poles.
+Thus vanishing differences force linearity, and changing
+a linear term cancels around every closed trip.
+
+\claim{Which cones are Lorentzian?}
+Linearity gives \eqref{eq:propmetric} by an invertible
+shear, with future condition $t-\ell(x)\ge0$. Conversely
+the rest tick lies in the interior of a delivery cone.
+Normalize any defining Lorentz form there and complete
+the square in $t$. It has the form
+$(t-\lambda(x))^2-P(x)$ with $\lambda$ linear and $P$
+positive definite on space. The upper root as a function
+of $x$ is $\sigma(x)$. Its odd part is $\lambda$ and
+its even part is $\sqrt P$, proving necessity and
+uniqueness in the chosen chart.
+
+\claim{Every two-leg test can be deceived.}
+For $d\ge2$ put
+\[
+       f_\eta(x)=\eta\,
+         \frac{\Re((x_1+i x_2)^3)}{|x|^2}\quad(x\ne0),
+                       \qquad f_\eta(0)=0 ,
+\]
+where the real part is taken after cubing. This is
+nonlinear and odd for $\eta\ne0$. For sufficiently small
+$|\eta|$, $|x|\pm f_\eta(x)$ are nonnegative and convex.
+Indeed the perturbation has bounded Hessian on the unit
+sphere times $|\eta|$. The radial row and column vanish
+by homogeneity, and on the tangent space the Hessian
+of $|x|$ is the identity there. Convexity on lines
+through zero follows from nonnegativity and homogeneity.
+The round trips are identical to those of the norm.
+
+Even the \emph{integer} closed times through two legs can
+agree. On integral $x\ne0$ take the two prices
+\[
+       T_0(x)=3+\lceil |x|\rceil,\qquad
+       T_1(x)=T_0(x)+\operatorname{round}(f_\eta(x))
+\]
+with odd rounding, and set both prices at zero to zero.
+Each is within an additive error between $5/2$ and $9/2$
+above its limiting law away from zero. Thus both are
+subadditive since $2(5/2)>9/2$, with zero arguments
+immediate. All out-and-back sums agree exactly and the
+limiting cones differ. This proves the lower bound.
+\end{proof}
+
+The triangle comparison measures a failure of clock
+synchronization around a loop. It is independent of
+whether a transported frame rotates around that loop.
+Linear offsets left by closed tests are a choice of
+synchronization. A convention that one-way prices be
+nonnegative limits that choice, for instance
+$\|\ell\|_*\le1$ in \eqref{eq:propmetric}. A measurement
+of individual one-way prices fixes the choice as well.
+The classical closed-path result of Minguzzi and
+Macdonald \cite{minguzzi} assumes a universal speed over
+closed paths. Here homogeneity and subadditivity let us
+reduce the comparison to one side length and one anchor,
+and also reconstruct the deviations if the test fails.

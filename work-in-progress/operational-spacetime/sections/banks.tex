@@ -1,0 +1,181 @@
+\section{Making the ruler from the routes}\label{sec:banks}
+
+Can a weak agreement measure the same space as the relay
+experiment? Here is a construction using only intervals,
+disjoint routes, pooling and an equality bit. The metric
+will appear as a signed sum of four measured losses.
+In particular we need no positions for the individual
+relays, nor any assumption that a prescribed random walk
+is uniform in angle.
+
+Work in the four-slot case of \cref{thm:pentagon} or the
+presentation of \cref{sec:relay}. Mark four signals $p_i$
+passing the two rounds of \cref{lem:frame}. Write
+\[
+ J=\sum_{i=1}^4 p_i,\qquad
+ x=\sum_{i=1}^4 \alpha_i p_i,\qquad
+ t(x)=\tfrac14\sum_i\alpha_i,\qquad
+ x^\circ=\alpha-t(x)\mathbf 1 .
+\]
+These coordinates are for the proof. The experimental
+instructions need only marked sums and repeated intervals.
+The columns may be a rational frame of nontrivial index,
+with $B(p_i,p_j)=c$ for $i\ne j$. The original list gives
+$c=1$.
+
+\subsection{An anonymous bank}
+
+For a fixed positive definite marked sum $H$ and a
+displacement $x$, a bank at integer setting $k$ contains
+one ticket per route in a maximum internally disjoint
+family for
+\[
+                       k^2(k H+x).
+\]
+Throughout this section the number of weak copies is
+$n=k^2$. Each fixed displacement gives positive definite
+intervals eventually. Use a fixed dummy law whenever
+some bank of the preparation is invalid. Equivalently
+the apparatus can produce the weights by counting exact
+failure thresholds. In a pool of banks draw one uniformly
+random ticket and report only its bank as an anonymous
+symbol. Fresh draws are independent. A stationary bank
+uses $0$ in place of $x$. Sampling by capacity, with
+the same bank names within the comparison, is the
+intervention. It is not a consequence of path existence.
+
+\begin{lemma}[First variation of a route pool]\label{lem:pool}
+Let $q$ be the vector of bank squares $Q(H)$,
+and let $h(x)$ have entries $B(H,x)$ for moving banks
+and zero for stationary ones. The agreement loss is
+\[
+ L(x,y)=
+   \frac{\|\operatorname{proj}_{q^\perp}h(x-y)\|^2}
+        {2\|q\|^2}.
+\]
+The same formula holds for any fixed integer-linear
+transformation of $x$ in each bank, using its transformed
+argument in $h$.
+\end{lemma}
+\begin{proof}
+The shortest represented value of $k^2(kH+x)$ is
+$\gg k^3$, since for large $k$ the matrix dominates
+$k^3 H/2$. By \cref{thm:read}, divide the vector of
+route counts by $c_\infty k^6$ to obtain
+\[
+                          q+k^{-1}h(x)+O(k^{-3/2}).
+\]
+The implicit constant can depend on the fixed inputs.
+Normalizing to Euclidean norm one removes the component
+of the perturbation along $q$ and divides the rest by
+$\|q\|$, to first order. The common probability
+denominator cancels. Use half the squared difference of
+the two unit vectors for $1-C_n(x,y)$ and multiply by
+$k^2$. The limit gives the formula.
+\end{proof}
+
+Thus the large preliminary dilation has a purpose.
+The error in counting simultaneous routes must be below
+the contrast being measured. A mere leading asymptotic
+at fixed shape would not suffice for this schedule.
+
+\begin{theorem}[Four binary readings]\label{thm:fourbits}
+Use the following pairs of banks.
+\begin{enumerate}
+\item Use $J$ moving and $J$ stationary for $L_0$.
+\item For the three partitions into pairs, use $p_i+p_j$
+and $p_l+p_r$, both moving. Call the losses $L_1,L_2,L_3$.
+\end{enumerate}
+Then for all events $x,y$,
+\begin{equation}\label{eq:fourbits}
+       Q(x-y)/c=12 L_0(x,y)-\sum_{j=1}^3 L_j(x,y).
+\end{equation}
+These are four limiting loss readings from binary tokens.
+No polarization against other probes is needed for the
+square. Four binary pools are minimal in this model.
+More generally pools of $M_j$ banks with the permitted
+fixed integral transformations need
+$\sum_j(M_j-1)\ge4$ to recover all squares from their
+loss tables, even with mixed probes.
+\end{theorem}
+\begin{proof}
+For the difference write $\alpha$ for the coordinate
+column, $s=\sum\alpha_i$ and
+$v_{ij}=\alpha_i+\alpha_j-\alpha_l-\alpha_r$.
+Two equal leading weights $q_0$ give
+$L=(h_1-h_2)^2/(8q_0^2)$. For the time pair
+$q_0=6c$ and the derivative difference is $3cs$.
+For a split pair $q_0=c$ and the difference is
+$-c v_{ij}$. Hence
+\[
+                 L_0=s^2/32,\qquad L_j=v_{ij}^2/8 .
+\]
+The all-ones row and the three signed rows are orthogonal
+of squared length four. Thus
+$\sum\alpha_i^2=(s^2+\sum v_{ij}^2)/4$, which proves
+\eqref{eq:fourbits}. Marking $J$ positive orients the
+date since $L_0(x,y)=(t(x)-t(y))^2/2$.
+
+Each pool measures the square of a rational linear map
+of rank at most $M_j-1$, up to a positive scale.
+Follow even an adaptive procedure on the input $x=J$.
+If the sum of the bounds on this transcript is less than
+four, the maps have a common nonzero integral kernel
+vector $z$. Changing the input to $J+l z$ preserves
+all its loss comparisons for every integer $l$, even
+against known probes. But
+$Q(J+l z)-Q(J)=l^2 Q(z)+l B(J,z)$ is not identically
+zero, since $J^\perp$ is negative definite. Small
+message size is priced with the unknown entering through
+its loss records alone. Separate tests of the input are
+outside this price.
+\end{proof}
+
+\subsection{One four-symbol space and a radar check}
+
+Instead use four moving banks $J-p_i$ in a single pool.
+Their weights are $3c$ and the derivatives divided by $c$
+are $2s+\alpha_i$. By \cref{lem:pool},
+\begin{equation}\label{eq:fourspace}
+ L_{\rm sp}(x,y)=\|(x-y)^\circ\|^2/72,\qquad
+             Q(x)/c=6\big(t(x)^2-6L_{\rm sp}(0,x)\big).
+\end{equation}
+The kernel of the loss is precisely the rest line.
+No alphabet with fewer symbols can give this loss by
+\cref{thm:agreement}. With a fifth, stationary, bank of
+the same leading weight, a single pool instead gives
+\[
+    L_5(0,x)=\|x^\circ\|^2/90+18t(x)^2/25.
+\]
+Indeed the derivative deviations divided by $c$ are
+$x_i^\circ+9t/5$ on the four moving banks and $-36t/5$
+on the fifth. Polarize $L_5$ against $J$ and divide by
+$L_5(0,J)$ to get $t$. This attains the one-pool price
+five for the whole event with mixed comparisons.
+
+For a separate check using delivery only, find the least
+integers $b_\pm(j)$, possibly negative, for which
+$b_\pm(j)J\pm jx$ is future or zero. One can bracket
+and bisect with the order test. By saturation they equal
+\[
+                  \left\lceil j\big(
+            \sqrt{6L_{\rm sp}(0,x)}\mp t(x)\big)\right\rceil .
+\]
+Thus half the limiting difference in the order
+$b_- - b_+$ divided by $j$ reads the date. Half the
+corresponding sum reads the spatial radius. The two
+inferences agree by proof. Equality of the time record
+alone is much coarser than equality of the event.
+On a genuine exchange list $4t$ is the primitive
+integer date counting one per initial signal. On any
+finite subalphabet of positive signals containing those
+four, this coarse reply passes \cref{thm:triangle}.
+Full event replies already distinguish independent
+counts of two original signals.
+
+The leading agreement losses ignore the common multiplier
+$c$. An actual threshold calibration on $J$ gives $6c$
+by \cref{thm:read}. The pooled experiment is a consistency
+law and an implementation with small messages. It does
+not lower the number of allowed simultaneous deletions
+in \cref{thm:width}.

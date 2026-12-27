@@ -1,0 +1,258 @@
+\section{Executing the comparisons with the original gate}\label{sec:execute}
+
+The distinction between a price identity and its implementation
+is important here. Use the integral benchmark of \eqref{eq:gate},
+permutations of a finite array and zero padding. Count all private
+outputs. A successful block is required to be a scalar times the
+prescribed linear map on the \emph{whole} allowed input space.
+The scalar may depend on the block and must be independent of
+the input, including any control indices. This is stronger than
+matching probabilities on a list of test vectors.
+
+\subsection{From rational rows to controlled changes}
+
+For a nonzero matrix on resolved positions encode the positive
+rational prices on input and output as $C^t C$ and $B^t B$,
+with $C,B$ rational of full column rank. The matrix acting on
+real list rows is
+\[
+                      B M (C^t C)^{-1} C^t .
+\]
+This is extension by zero on the orthogonal complement of the
+code. Its norm after complexification is exactly the norm for
+the specified prices. In particular there is no increase from
+another cubic embedding. The
+\secsrc{dyadic-motion}{34}{exact conditional synthesis theorem}
+gives the following consequences.
+\begin{enumerate}
+\item Every rational list isometry, including every controlled
+Cayley change in \eqref{eq:control} at a rational setting, works
+exactly on successful paths of total price at least $1-\epsilon$
+on every input, with arbitrary entangled reference. This
+includes the synchronized states over $F$ represented by the
+real coordinates of \cref{th:rational}. Multiplication by an
+$F$ element, including a phase, is a rational matrix on
+these coordinates.
+\item An insertion, compression or signed comparison which is
+not an isometry can be run as a filter. Its output price on
+a unit input $u$ can be made at least
+$(1-\epsilon)\|Mu\|^2/\|M\|^2$, and cannot exceed
+$\|Mu\|^2/\|M\|^2$ at a common gain on the full space.
+Zeros are exact. Stack all coherently compared arms in
+\emph{one} target matrix, so even their relative coefficients
+are preserved. These are operations on available lists.
+Taking a derivative or testing a table of coefficients of
+an unknown wave without access to those inputs is not included.
+\item For each fixed finite target the depth is
+$O(1+\log(1/\epsilon))$ and the width polynomial in
+$1/\epsilon$ with target-dependent constants. A finite set
+of rational preparation lists uses a single denominator.
+The integer circuit itself uses no division on the input.
+\end{enumerate}
+The field hypothesis of the synthesis result holds because
+the displayed matrices are rational. One should not apply
+it directly to an arbitrary matrix of entries in $F$ as
+if $F\subset\tau K$. The
+\secsrc{gate-universal}{13}{unconditional approximation theorem}
+also implements arbitrary fixed complex instruments in the
+limit. Its phase reference is prepared by the same gate.
+Conversely the \secsrc{native-spin}{34}{clean-code theorem}
+rules out exact sharp incompatible readings on any fixed
+marked cubic code by finite lossless programs of the specified
+kind. Our failure flags are real outputs.
+
+\begin{proposition}[Finitely many insertion controls suffice]\label{pr:finitebuttons}
+In \eqref{eq:control} one common nonzero rational Cayley
+parameter can be chosen for the whole finite list so that
+their successive applications have closure $\SU(S)$. Thus
+invariance of a continuous quadratic comparison need only
+be tested on finitely many ideal changes. Each can be tested
+on exact successful paths.
+\end{proposition}
+\begin{proof}
+Let the finite family of skew generators be $X$. List their
+nonzero eigenvalues, retaining one representative $\alpha_i$
+of each pair up to sign across the whole family. Work in a
+splitting field. For each representative choose a different
+rational prime splitting completely, avoiding two, all poles,
+and all collisions or zeros of these values up to sign.
+There are infinitely many by the completely split case of
+Chebotarev. At one place over the corresponding prime require
+$c\alpha_i=1$ in its residue field. The Chinese remainder
+theorem chooses a single positive integer $c$ meeting all
+these requirements. Each
+$(1+c\alpha_i)/(1-c\alpha_i)$ now has negative valuation
+at its assigned place, where all the others have valuation
+zero. No nontrivial product with integer exponents can be a
+root of unity.
+
+By the character criterion for density on a torus, powers
+of the Cayley transform of each $X$ are dense in the torus
+of arbitrary phases on its distinct nonzero eigenspaces
+with inverse phases on the opposite ones. Repetitions of
+an eigenvalue carry the same phase. The exponential path
+of that generator belongs to this torus. The bracket proof
+of \eqref{eq:Q} applies. This is a finite test for a
+mathematical invariance. Implementing a longer word to
+a prescribed total conclusive price may require increasing
+the depth per letter.
+\end{proof}
+
+\subsection{One coherent query reads every slope}\label{sec:slopes}
+
+A direct search over all completions might give a vanishingly
+small fraction of clicks. In this experiment even that cost
+can be avoided. The observation used in the proof of
+\cref{th:select} has an exact coherent implementation.
+
+For a retained jet $x$ choose a base completion by zero filling
+in the observed fields and the linear lifting \eqref{eq:rows}.
+Use a fixed regular chart, taking a constant invertible pair
+of marks. A later instruction is the list $v$ of changes
+in $J_k$ on every observed entry. It chooses a partner by
+\eqref{eq:leak}, taking zero for the free changes and $\zeta$.
+Equivalently solve \eqref{eq:rows} after the change, with the
+extra rows corrected as in \eqref{eq:leak}. The difference
+symbol $\ell_x(v)$ is independent of those choices and linear
+in $v$. Its full table is specified by the endpoint experiment
+alone. Give the alphabet the reversible instruction
+\begin{equation}\label{eq:query}
+     |x,v,b\rangle\ \longmapsto\
+                     |x,v,b+\ell_x(v)\rangle .
+\end{equation}
+Here kets name orthonormal list positions. The instruction is a
+permutation. Evaluate the two endpoint symbols, subtract them,
+add to $b$, and reverse the computations. All intermediates
+are finite arithmetic on basis indices. This requires coherent
+access to both endpoints. A displayed histogram without the
+permutation would not suffice.
+
+Write $h$ for the parity dimension of \cref{th:select}. There
+are $10+4\cdot12=58$ neutral components and $180$ source
+components, so $v$ has $M=238h\binom{k+4}{4}$ coordinates.
+In particular $M$ is even. Let $T_b$ be the cyclic shift by $b$
+on the $p$ possible answer labels, and $Z_0$ the orthogonal
+complement of their constant vector.
+
+\begin{theorem}[Exact response and reusable test]\label{th:query}
+For every fixed $p,k$ one use of \eqref{eq:query} between
+rational isometries gives the entire coefficient vector of
+$\ell_x$ on a fresh register, with $x$ unchanged and the answer
+label returned to its initial state. In particular two uses
+including reversal suffice for a nondestructive binary test of
+\cref{th:select}, with all logical work registers restored.
+These statements hold on superpositions and with external
+references. A program of the original gate realizes these maps
+exactly on successful paths of total price at least $1-\epsilon$,
+uniformly in the input. There is no factor equal to the
+proportion of passing records in this readout guarantee.
+\end{theorem}
+\begin{proof}
+For each pair of input coordinates use the following map on
+two $p$-level registers and a \emph{shared} answer register:
+\begin{equation}\label{eq:twoaddress}
+ \mathcal U:\ |a,c\rangle w\ \longmapsto\
+     \frac1p\sum_{s,t\in\Fp}|s,t\rangle T_{as+ct}w,
+                                     \qquad w\in Z_0 .
+\end{equation}
+For equal input pairs the inner product is unchanged. For
+different pairs the relative shift takes every value $p$
+times. Its average is projection to constants and kills
+$Z_0$. Thus the map is an orthogonal bijection of the indicated
+space. Extend by identity on the constant answer subspace.
+This is a rational matrix since that projection is rational.
+
+Use a unit $w\in Z_0$, for example
+$(1,-1,1,-1,0,\ldots)^t/2$. The operations for disjoint pairs
+commute on the common answer register because all the shifts
+commute. Their product on $|a\rangle w$ with
+$a\in\Fp^M$ gives
+\[
+          p^{-M/2}\sum_v |v\rangle T_{a\cdot v}w .
+\]
+Starting with $a=0$ prepares the uniform instruction without
+a phase resource. Now \eqref{eq:query} produces precisely
+the same expression with $a$ the coefficient list of
+$\ell_x$. Apply the inverse product. This returns $w$ and
+leaves all coefficients as a single basis string. Computing
+the zero flag and reversing leaves only the requested bit.
+The calculation is a linear identity on the whole input space.
+
+Even the reset $w$ is prepared from a unit coordinate by a
+rational reflection. Compile a given rational unitary block
+with its desired controls as one matrix by the preceding
+synthesis result. Alternatively keep every completed copy
+and repeat the remaining instructions with identical indices
+on each. Products of the common success factors give the same
+uniform guarantee by summing the individual failure budgets.
+There is no assumption that the logical inverse of a compiled
+operation recovers its unused physical outputs. Every failure
+and every successful private path is still in the full list.
+\end{proof}
+
+This is the same cancellation as in the count. Projecting
+the uniform instruction back to itself gives
+$p^{-M}\sum_v T_{\ell_x(v)}w$, equal to $w$ on a passing jet
+and zero on a failing one. At the level of the raw pairs the
+extra nuisance multiplicities cancel by the two-minor proof.
+The use of \eqref{eq:twoaddress} also gives the missing
+information on failed records. It needs no primitive complex
+$p$th root in the arithmetic field.
+
+\begin{corollary}[Preparing solutions without a rare search]\label{cor:prepare}
+In the chart of \cref{th:cauchy}, from a basis string or a
+superposition of the free data, the entire selected jet can
+be computed reversibly with $O(k+1)$ coherent difference queries,
+at fixed exterior size. This count charges queries, including
+uncomputation. It does not bound the cost of a permutation
+or count scalar sites as qubits. The construction can use the
+endpoint rule itself to obtain the numerical coefficients of
+the recurrence. It need not contain a separate table of field
+equations.
+\end{corollary}
+\begin{proof}
+Arrange the unknowns by order, adjoining metric and potential
+of homogeneous degree $a+2$ and source of homogeneous degree
+$a+1$ at step $a$, starting with the free lower entries.
+Keep all controls at their chosen values in these layers.
+Use the extracted coefficients complementary to degree $a$.
+They are affine in this new layer. More precisely, the
+homogeneous linear part is precisely the action on these
+polynomials of the constant second-derivative matrices on
+metric and potential and the constant first-derivative matrices
+on source, evaluated at the anchor. The coefficients on source
+can depend on the anchor signal. These assertions follow
+from the first-variation calculation. A new neutral term
+must be differentiated twice to appear, hence only a principal
+term contributes. A new signal must be differentiated once,
+and the only terms containing that derivative are linear in
+it with coefficients depending just on undifferentiated
+fields. The same observation applies to the source residuals
+contributed by a coframe section. No unknown in the new layer
+can multiply another.
+
+Determine these constant matrices once, by changing one
+quadratic neutral entry or linear source entry at a time in
+the order-zero response and subtracting the unchanged response.
+This is a fixed number of calls independent of $k$ and $p$,
+with mixed and repeated indices distinguished by their
+factorials. For each $a$ obtain the inhomogeneous part in
+one further call by setting the new layer to zero. Higher
+entries do not affect the answer. Apply the previously learned
+matrices to the new monomials by differentiation. Solve the
+resulting affine system with the free entries prescribed.
+The bijection in \cref{th:cauchy} guarantees existence and
+uniqueness at each step. Field arithmetic and elimination
+with stored intermediate results are reversible permutations
+on a larger list by computing into blanks. Retain the result
+and reverse the work. No observation of the free data is
+required.
+
+Finally $hf_k$ is even by \eqref{eq:free}. The uniform vector
+on all free data is a rational unit vector. It can itself be
+prepared, for example in pairs by \eqref{eq:twoaddress}. The
+bijection maps it to equal amplitudes on the solutions. The
+sampling weight of a specified free datum remains its own
+Born weight. The preparation does not discover which initial
+conditions occur in nature.
+\end{proof}

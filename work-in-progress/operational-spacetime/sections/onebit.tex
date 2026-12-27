@@ -1,0 +1,91 @@
+\section{One return probability selecting three plus one}
+\label{sec:onebit}
+
+The two pieces of \cref{thm:detour} can be combined
+without publishing the dimension, the requests or even
+which test was made. Use a random choice among three
+equally likely tickets. On two of the tickets report
+whether the two detour signs on the same pair agree.
+On the remaining ticket report whether the near request
+used more than three quarters of its round-trip allowance.
+Publish just the resulting bit.
+
+\begin{theorem}[One sharp value]\label{thm:onebit}
+For every nonzero large-scale round-trip service in the
+preceding experiment, its limiting probability $P$ of
+a yes satisfies
+\[
+                P\ge\frac{367}{576}.
+\]
+Equality holds precisely for a Lorentz delivery cone of
+one time and three effective space dimensions. Every
+other dimension gives a gap of at least $17/2304$, and
+that gap is attained. In dimension three the excess is
+exactly one third of \eqref{eq:detgap}.
+\end{theorem}
+\begin{proof}
+Indeed
+\[
+      3P=2+m_2-(3/4)^d\ \ge\ 2+g_d,\qquad
+                 g_j=1/j-(3/4)^j .
+\]
+For $j=1,2,3,4$ the values of $g_j$ are respectively
+$1/4,-1/16,-17/192,-17/256$. The fifth and sixth are
+larger than the fourth by direct substitution. From
+seven on, $j(3/4)^j<1$ by its value at seven and the
+successive ratios. The unique minimum and the next
+value give the constants. The equality statement and
+attainment at the runner-up in dimension four follow
+from \cref{thm:detour}. The laws can be realized by
+rounding Euclidean prices.
+\end{proof}
+
+\claim{Precisely what is being selected.}
+This is a lower bound and an equality test under a
+specified intervention. It supplies no physical principle
+requiring minimization. In fact any desired positive
+integer dimension $h$ can be selected by changing the
+sampling rule. Use the outer test at fraction $a$ with
+weight $\beta$ and the agreement test with weight two.
+Minimize $1/j-\beta a^j$ over integer $j\ge1$.
+For $h\ge2$ take $a=h/(h+1)$ and
+\[
+ \frac{1}{h a^h}<\beta<
+               \frac{1}{(h-1)h(1-a)a^{h-1}} .
+\]
+The upper endpoint is $h/(h-1)$ times the lower.
+Successive differences are positive precisely when
+$\beta>b_j=1/(j(j+1)(1-a)a^j)$. Since
+$b_{j+1}/b_j=j/((j+2)a)$, the $b_j$ first decrease
+then increase. The objective thus decreases to $h$,
+then increases, and eventually decreases to zero.
+Its value at $h$ is negative. This proves the unique
+minimum. For $h=1$ take $a=1/2$ and $\beta>2$ by the
+same argument. Strict selection persists under small
+perturbations of the chosen parameters since the
+tail tends uniformly to zero locally.
+
+\claim{What a bit costs.}
+The threshold that produces each sign, the two uses
+of the same pair and the radial sampling are internal
+operations. In the class that reveals only a linear
+uniform-threshold sign on an anonymous pair, one sign
+admits no test at fixed dimension. This remains true
+for arbitrarily many independent fresh pairs. Reuse
+twice suffices. A device allowed an arbitrary nonlinear
+function of a measured time ratio would have a different
+resource count. The theorem is an exact statement about
+a probability. No fixed sample size can distinguish
+equality from arbitrarily small violations.
+
+\claim{A numerical separation.}
+For the maximum norm on $\R^d$ the accepted body is a
+cube. The derivative chooses a signed largest coordinate
+almost surely, so the matrix of $v$ is $I/d$. Yet the
+mean $m(x)$ is $\|x\|_\infty$. Since a uniform point of
+the cube has coordinate second moment $1/3$, removing
+its independent radius gives $C=(d+2)I/(3d)$. Thus
+$m_2=(d+2)/(3d)$. The full variance table here agrees
+with that of ordinary Euclidean delivery in these
+coordinates. The single extra pooled statistic separates
+the two for every $d>1$.

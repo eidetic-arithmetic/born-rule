@@ -1,0 +1,268 @@
+\section{Measuring the fields with the matter that gravitates}\label{sec:inverse}
+
+Do the recovered labels have to use the metric we have
+counted? One answer uses the principal symbol. A stronger
+answer is an inverse theorem. We first give the local experiment
+on an arbitrary ordinary analytic solution. Then we reduce the
+permission to intervene when a spare charged sector is available.
+Throughout, the detector's coordinates and spin and word labels
+are calibrated. Changing all of those together gives the usual
+coordinate and frame equivalence.
+
+\subsection{The interval used by a wave}
+
+Use a spacelike slice with future time conormal. The signal
+operator is symmetric hyperbolic since every $C^\mu$ is
+Hermitian and $C^0$ positive. Its characteristic covectors are
+exactly the null covectors of the counted price, with determinant
+$\det(C^\mu\xi_\mu)^d$. The flux of \eqref{eq:green} through
+a future causal boundary is nonnegative for an ordinary complex
+wave and its adjoint. Integrating over a past cone therefore
+bounds its outgoing norm by the initial norm and proves finite
+propagation in that cone. Locally no smaller cone can work
+for all data. For example in frozen orthonormal coordinates
+one-dimensional profiles in the two eigenspaces of
+$\sum n_i\sigma_i$ for a unit vector $n$ travel at the two unit
+speeds. Smoothly cut them off outside the portion being tested.
+Shrinking the experiment to a point gives this constant-coefficient
+problem by the same flux estimate on the difference, whose
+inhomogeneous term tends to zero on every fixed rescaled compact
+region. This concerns the signal on its actual background.
+It does not allow arbitrary finite changes of the wave while
+holding a backreacting solution fixed.
+
+Thus the cone from the exchange clock agrees with the local
+propagation cone. The integer durations of \cref{sec:relay}
+are available in each arithmetic tangent chart. For a smooth
+uniformly timelike curve the proper time is the limit of the
+sum of those local durations. Indeed on a compact parameter
+interval divide into $N$ equal parts. In each clock frame
+round the four coefficients of the tangent increment to the
+nearest multiple of $1/M$, with $M/N\to\infty$. Rescaled
+increments remain in a compact timelike region, so the
+square root of the determinant has a common Lipschitz bound
+there. Homogeneity gives total rounding error $O(N/M)$.
+Apply \eqref{eq:duration} to the integer increments and divide
+the readings by $M$. This proves the limit in the chosen time
+unit. It needs access to changing tangent stations. A single
+flat translated graph would be insufficient.
+
+\subsection{A local inverse using only solutions}\label{sec:onprobe}
+
+At each station allow repeated preparations with the same first
+coframe jet and the same potential value. Only equality of these
+data between trials is required, not their numerical disclosure.
+Prescribe the initial source value $w$ and its three spatial
+derivatives $v_j$ at the station. Read the first time changes
+of
+\begin{equation}\label{eq:intensity}
+                             |a^*\psi|^2
+\end{equation}
+for a spanning set of rank-one receivers and their polarization
+tests. Use absolute list units. This is a reading of the reset
+at the station. It does not include the spatial volume factor.
+Use the same coordinate grid of stations throughout the patch.
+
+\begin{theorem}[Recovering a common metric and the full connection]\label{th:onprobe}
+The indicated trials exist among local analytic solutions at
+any ordinary analytic background with a strict reset bound.
+A finite set of $w,v_j,a$ at each point suffices. The readings
+throughout a connected patch determine $A$ exactly, including
+the central potential, and the coframe up to one common positive
+number. The clock unit fixes that number. Alternatively the
+unperturbed point intensities and a nonzero gauge current
+somewhere fix it by the field equations. No hypothesis of a
+vanishing source on the background is needed.
+\end{theorem}
+
+\begin{proof}
+In the constraint construction of \cref{th:cauchy} the first
+spatial derivatives of $s$, the whole of $K$ at the anchor
+and the value of $A_i$ are free. The determined entries start
+with a second spatial derivative of $s$ and first spatial
+derivatives of $K,U_1$. Thus changing the source value and
+spatial derivatives arbitrarily, with its value small, preserves
+the required neutral data at the station. One can perform
+this construction in Gaussian coordinates at the chosen
+slice, with a fixed transformation back to the original
+coordinates and internal frame. Prescribed spatial signal
+jets remain arbitrary by the invertible change on the slice.
+No assertion is made that the other fields still agree
+throughout a neighborhood.
+
+Write $B^0=I$, $B^j=(C^0)^{-1}C^j$ on the two copies, and
+\[
+         D_*=\sum_\mu B^\mu(\varpi_\mu+\pi A_\mu).
+\]
+At the station the source time derivative is
+$u=-\sum_j B^j v_j-D_* w$. Polarization of \eqref{eq:intensity}
+reads the whole Hermitian matrix $u w^*+w u^*$.
+Subtract the value at $v=0$ and vary just one $v_j$. The
+difference determines $B^j$ completely. Indeed a column $z$
+with $z w^*+w z^*=0$ for nonzero $w$ is a purely imaginary
+multiple of $w$. Testing also $i z$ kills that multiple.
+Use a basis of $v_j$ and their imaginary multiples.
+At $v=0$ the only possible difference of two $D_*$ answers
+sends each $w$ to an imaginary multiple of itself. Basis
+vectors and pairwise sums make the multiple common. One
+may replace $i$ by $\sqrt{-3}$ and scale every trial down.
+
+Project $D_*$ to the part traceless in $W$. The result is
+$\sum_\mu B^\mu\otimes\pi A_\mu$. The matrices $B^\mu$ are
+a complex basis since left multiplication by $C^0$ gives a
+Hermitian coframe on covectors. Faithfulness of the word action
+therefore recovers $A$. This argument removes the scalar
+phase ambiguity while retaining the physical relative circle.
+
+Suppose now that $C'^\mu$ gives the same $B^\mu$. Then
+$C'^\mu=M C^\mu$ with $M=C'^0(C^0)^{-1}$. Hermiticity says
+$M P=P M^*$ for every Hermitian $P$. Take first $P=I$ and
+then the matrix basis. Thus $M=rI$ for a positive function
+$r$. This gives $g'=r^{-2}g$ and $E'=r^{-1}E$.
+In these coframes the change of the normalized zeroth-order
+coefficient is
+\begin{equation}\label{eq:conformal}
+            D_*'-D_*=-\tfrac32 B^\mu\partial_\mu\log r .
+\end{equation}
+For a direct check, write $s=-\log r$. The Christoffel
+difference is
+$\delta^\lambda_\mu s_\nu+\delta^\lambda_\nu s_\mu-
+g_{\mu\nu}s^\lambda$, $s_\nu=\partial_\nu s$.
+In orthonormal coordinates \eqref{eq:spinlift} on the
+contravariant matrices gives the extra generator
+$\tfrac12(\widetilde C_\mu C^\nu s_\nu-s_\mu I)$.
+It is traceless, and contraction with $C^\mu$ gives
+$3C^\nu s_\nu/2$ by the Clifford identity. This proves
+\eqref{eq:conformal}.
+
+A real combination of the $B^\mu$ is similar to a Hermitian
+matrix by positivity of $C^0$. It cannot be a nonzero imaginary
+scalar. Hence $\dd r=0$. Finally in four dimensions
+$\rho\mathcal F^{\mu\nu}$ is unchanged by this conformal
+rescaling. At fixed $\psi\psi^*$ the gauge source density
+instead changes by $r^{-3}$. The last assertion follows from
+\eqref{eq:yangmills}. Flat empty space with an unknown clock
+unit shows why some absolute calibration is needed in general.
+\end{proof}
+
+\subsection{A family used as a probe}\label{sec:pilot}
+
+Suppose in the complex realization one orthogonal copy of the
+fifteen is unoccupied on the background. The other two may
+source nonzero curvature and noncommuting fields, as in
+\cref{th:cauchy}. Perturb the free initial signal in just this
+copy, with parameter $\epsilon$. Keep all other free data fixed.
+The first variations of both neutral fields and of the occupied
+signal vanish everywhere in the development. Indeed every
+cross term in the current and stress between the unused copy
+and the others vanishes by orthogonality and invariance under
+the transport. Apply uniqueness in the constraint and time
+recursions to the linearized equations. The probe therefore
+obeys the Weyl equation on the unperturbed background.
+These are derivatives of actual solutions. Backreaction
+generally begins at second order. The squared response of the
+probe is the $\epsilon^2$ coefficient of its absolute intensity.
+
+\begin{corollary}[One initial patch of preparations]\label{cor:pilot}
+For such backgrounds use a single initial patch. For the
+infinitesimal probe take constant basis columns and their
+products by the three spatial coordinates centred at the
+anchor. Use these $4\cdot30$ columns and their polarization
+combinations as initial data. Their point intensities in a
+neighborhood give the conclusions on $A$ and the common
+coframe up to scale of \cref{th:onprobe}.
+\end{corollary}
+\begin{proof}
+Write $U$ for the matrix of the $120$ propagated columns.
+The vertical stack of $U$ and its three spatial derivatives
+is invertible at the anchor by the initial data, hence in a
+neighborhood. Equal intensities on the polarized input and
+output bases give equality of $U_{ia}\overline{U_{jb}}$ for
+all indices by polarization twice. Thus the other matrix is
+$U'=fU$ for a smooth scalar $|f|=1$ locally. One nonzero
+entry supplies such an $f$. Substitute into the normalized
+Weyl equations. The invertible stack gives
+\[
+ B'^j=B^j,\qquad
+      D_*'-D_*=-\sum_\mu B^\mu f^{-1}\partial_\mu f .
+\]
+The action on a single fifteen is still traceless and
+faithful, so again $A'=A$. The right side has imaginary
+coefficients in the $B^\mu$ basis, whereas
+\eqref{eq:conformal} has real coefficients. Both vanish.
+\end{proof}
+
+A detector reporting only the flux through a surface has
+a different ambiguity. Under $g'=r^{-2}g$, $\psi'=r^{3/2}\psi$
+the Weyl equation transforms by \eqref{eq:conformal} and
+$\rho\,\psi^* C^\mu\psi$ is unchanged. Even vacuum backgrounds
+can exhibit this distinction. On the future timelike cone
+use flat Milne coordinates
+$g=\dd\tau^2-\tau^2 g_{\mathbb H^3}$ and
+$g'=\tau^{-4}g$, also flat by the coordinate $1/\tau$.
+They agree on the slice $\tau=1$, with opposite normal
+expansions in the common time orientation. The probes with
+the same initial data have identical densitized fluxes.
+Their unweighted local list intensities differ away from the
+slice. This example tests the permission to compare the reset
+in one unit. It is not required for the existence proof.
+
+\subsection{A finite inverse with no probe family}\label{sec:finiteinverse}
+
+The complete difference query has a complementary use. It
+can identify arbitrary backgrounds if one allows perturbations
+away from the selected set, with exact arithmetic. Here the
+inputs are addressable lists of coefficients. No measurement
+of an unknown state from one specimen is intended.
+
+\begin{proposition}[All fields from a bounded number of slope queries]\label{pr:recover}
+For ordinary split records with the chart and origin fixed,
+a number of coherent queries bounded independently of $k,p$
+suffices to recover through degree $k$ every entry of
+$g,A,\psi,\chi$. Permit low changes of the source and of a
+central component of $A$ with no control imposed on the
+equations after the change.
+\end{proposition}
+\begin{proof}
+By \cref{th:query} a query reads all the complementary
+coefficients at once. In particular the source slopes
+give, up to the known factors and signs, the entries of
+$\rho C^\mu D_\mu\psi$ and $\rho(D_\mu\chi)C^\mu$
+through degree $k$. Change $\psi$ by a constant basis column
+and then by that column times each coordinate, subtracting
+the unchanged answer each time. Subtract the coordinate
+times the constant-column difference from the second
+difference. This commutator gives exactly $\rho C^\mu$
+on the column. Lower terms and derivatives of the frame
+cancel. Multiplication by a coordinate does not need the
+missing higher coefficients.
+
+For clarity, the quadratic form
+$\det(\rho C^\mu\xi_\mu)$ has matrix $\rho^2 g^{-1}$
+of determinant $\rho^6/\det\eta$ in units with
+$\rho^2=\det g/\det\eta$. Take the sixth root with the
+known constant at the anchor. Thus the metric and coframe
+are recovered through degree $k$. Projection of the
+constant-column differences onto the traceless word part
+recovers $A$ through the \emph{same} order, without taking
+a derivative of a truncated metric. This uses the mechanism
+of the \secsrc{source-bridge}{325}{earlier source tests}.
+
+Finally change just $A_0$ by the central generator with
+weights $(-2,3)$ times $\sqrt{-3}$. On the charged words
+its matrix is invertible away from the excluded primes by
+the table in \cref{th:words}. Subtracting the two answers
+for the first source residual gives $\rho C^0\pi X\psi$.
+The other gives $-\rho\chi\pi X C^0$. Both recover their
+unknown entry by inversion. The number of basis columns
+and coordinates is fixed. This also explains the importance
+of having a charged probe of the centre.
+\end{proof}
+
+On a retained solution without any new intervention every
+slope in \cref{th:select} is zero. The inverse theorem would
+be false with that access alone. In the finite inverse each
+trial is a permutation on a superposition of coefficient
+records with comparison outputs. In \cref{th:onprobe} each
+trial is a local solution and uses a receiver on the matter
+itself. The different access explains the two conclusions.

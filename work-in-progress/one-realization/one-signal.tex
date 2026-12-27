@@ -1,0 +1,323 @@
+\section{One matter history determines its world locally}\label{sec:one}
+
+We now remove both the intervention and the absolute price
+in \cref{th:onprobe} on a generic set. Use one ordinary
+solution, with the whole charged signal present. The readings
+at each station are only
+\begin{equation}\label{eq:ray}
+                 \frac{|a^*\psi|^2}{\psi^*\psi} .
+\end{equation}
+Take a basis and polarization receivers, in one common local
+spin and word convention. These are statistics of repeatable
+readings of the \emph{same} preparation. Only the ray of
+the column is given, independently at each point. There is
+no volume record and no phase comparison across stations.
+
+\begin{theorem}[Inverse from a single column]\label{th:one}
+On an open dense set of ordinary solution jets of sufficiently
+high fixed order, the readings \eqref{eq:ray} on a neighborhood
+determine the metric, the full internal potential, and the
+signal up to one constant phase on a connected regular
+patch. In particular the absolute spacetime scale is recovered
+in the arithmetic units of \eqref{eq:law}. One can use
+positions and frames determined by the rays themselves.
+The result is then modulo changes of coordinates and frames.
+All rank conditions below are local and checkable. This
+theorem concerns a signal visible in the common polarization
+experiment across charges. An instrument restricted to
+charge-preserving intensities alone has less information.
+\end{theorem}
+
+\subsection{A linear system with one remaining direction}
+
+For a smooth local column $s$ representing the measured ray
+form the following \emph{real} homogeneous linear system
+with $90$ complex equations:
+\begin{equation}\label{eq:singlerank}
+       \sum_{\mu=0}^3 C^\mu\partial_\mu s
+           +B s+\sum_{a=0}^3\sigma_a\,\pi(B_a)s=0 .
+\end{equation}
+Here $\sigma_0=I$ and the remaining $\sigma_a$ are the three
+Pauli matrices. The unknowns are four Hermitian two by two
+matrices, an unrestricted complex two by two matrix, and
+four elements of the real gauge algebra. There are
+$16+8+48=72$ real coordinates. If $C^\mu=\sum_a e_a^\mu\sigma_a$
+is the actual coframe on covectors, the solution using
+$\psi=l s$ has
+\[
+             B_a=\sum_\mu e_a^\mu A_\mu,\qquad
+             B=\sum_\mu C^\mu(\varpi_\mu+l^{-1}\partial_\mu l).
+\]
+In particular the rank is at most 71. Changing the lift
+$s$ multiplies the rows by an invertible scalar and effects
+a triangular change of $B$ using $C^\mu$. The rank is also
+unchanged by coordinate and spin or internal frame changes.
+Indeed the spin change acts on $C^\mu$ by Hermitian
+congruence, on the basis $\sigma_a$ by the induced real
+Lorentz change, and on $B$ by the corresponding invertible
+transformation and a spin derivative term linear in $C^\mu$.
+The derivative of an internal change goes into $B_a$ by
+the same triangular rule.
+
+\begin{lemma}[A rank certificate]\label{lem:rankone}
+Rank 71 occurs at an allowed first jet and is open dense.
+\end{lemma}
+\begin{proof}
+Take the orthonormal anchor with zero first metric derivatives
+and zero potential, in a parallel frame there. By
+\cref{th:smooth} or \cref{th:cauchy} the column and its
+three spatial derivatives are free, and
+$\partial_0\psi=-\sum_{j=1}^3\sigma_j\partial_j\psi$.
+Here are complete small-integer specifications for one minor.
+Use the unitarily equivalent complex word decomposition in
+\cref{th:words}. List first the ten pairs in lexicographic
+order and then the dual five, with the ordinary dual basis.
+In the order value, three spatial derivatives, then family,
+then spin, then these fifteen positions, use consecutive
+real and imaginary parts from
+\[
+         b_n=\big(((n+11)^7\bmod 1009)\bmod 5\big)-2,
+                     \qquad n=0,\ldots,719 .
+\]
+A common small real multiplier can enforce the strict reset
+bound without changing rank.
+
+For reproducibility use indices starting at zero. Order
+columns first by $\mu$ then $\sigma_a$ for $C^\mu$, then
+row-major matrix units with real then imaginary multiples
+for $B$, then by $a$ and the following ordered generators.
+For the three and then the two take, for each lexicographic
+pair $j<k$, $E_{jk}-E_{kj}$ and $i(E_{jk}+E_{kj})$, followed
+after all pairs of that block by $i(E_{jj}-E_{j+1,j+1})$ on
+consecutive entries. Finish with $i\diag(-2,-2,-2,3,3)$.
+An internal generator acts on a pair on each position
+in turn and by negative transpose on the dual five.
+
+Stack the equations reduced at $i=5$ and at $i=-5$ modulo
+13. This is an invertible combination of the real and
+imaginary rows after reduction. Delete column 15. In the
+order just specified the minor on rows
+\[
+            0,\ldots,61,\quad 75,76,\quad
+                    90,\ldots,94,\quad 105,107
+\]
+has determinant $6\bmod 13$. Here is one way to verify
+the arithmetic, also given in \texttt{check\_one\_signal.py}.
+Process each original row in turn, cancelling its first
+nonzero position by a previous normalized row with that
+pivot whenever possible. Otherwise save that position
+and divide the row by its entry there. The product of the
+saved entries before division is 7 modulo 13 and the list
+of pivot positions has odd inversion parity. Thus some
+integer minor of this size in real and imaginary coordinates
+is nonzero. Nonvanishing of a minor on the
+free entries is an open dense condition by the same polynomial
+argument as in \cref{th:regular}.
+\end{proof}
+
+\subsection{What the matter and internal equations give}
+
+\begin{proof}[Proof of \cref{th:one}]
+Take a smooth local vector in the kernel of
+\eqref{eq:singlerank}, fixing the positive direction with a
+future time conormal. We only use readings of an actual
+solution, so $C$ is invertible as a coframe. This gives
+a representative $g$ of the conformal class and already
+determines $A_\mu$ by inversion of $(e_a^\mu)$. The common
+scale cancels in the latter inversion. Write the physical
+metric as $g'=r^{-2}g$ with $r>0$.
+
+Compute the spin connection of the representative and
+expand $B-\sum C^\mu\varpi_\mu$ in the complex basis
+$C^\mu$. By \eqref{eq:conformal} the four coefficients are
+\[
+            l^{-1}\partial_\mu l-\tfrac32\partial_\mu\log r
+\]
+where $\psi'=l s$ is the physical signal. Thus we have the
+logarithmic derivative of $r^{-3/2}l$, including its phase.
+It determines a representative solution $\psi=r^{-3/2}l s$
+of the Weyl equation up to a nonzero complex constant.
+The absolute value of this constant is fixed by one nonzero
+gauge current. Indeed the left hand side of \eqref{eq:yangmills}
+as a density is unchanged under the rescaling in four
+dimensions. The right side on $(g,\psi)$ equals the physical
+one on $(g',r^{3/2}\psi)$ and is quadratic in the unknown
+absolute value. Nonzero current at a point is an open dense
+condition as in \cref{th:cauchy}. The phase constant is
+invisible throughout.
+
+Put $M=(T^{\rm gauge}+T^{\rm signal})/2$ in the chosen
+representative. It is known pointwise even without integrating
+the phase. Its transformation and that of the Weyl equation
+are
+\begin{equation}\label{eq:weights}
+             M'=r^2 M,\qquad W'(r^{3/2}\psi)=r^{5/2}W\psi .
+\end{equation}
+For the first formula the two metric powers in the gauge
+term give the indicated weight. The spinor factors give
+$r^3$ and the lower coframe $r^{-1}$. The real derivative
+of the amplitude cancels in the two orders in the signal
+stress. The connection change computed in
+\eqref{eq:conformal} also cancels upon symmetrization since
+$E_{(\mu}\widetilde E_{\nu)}=g_{\mu\nu}I$ for the polarized
+adjugate. This verifies the full stress weight.
+
+\subsection{A scale formula with no absolute station unit}
+
+In this subsection put $P=(\Ric-R g/6)/2$, the four-dimensional
+Schouten tensor. Write $d^\nabla N$ for the difference
+$\nabla_i N_{jk}-\nabla_j N_{ik}$ on a symmetric tensor $N$,
+and $(v\wedge N)_{ijk}=v_i N_{jk}-v_j N_{ik}$.
+For a covector $v$ write $N(v)=N(v^\sharp,\cdot)$.
+Use $R(v)_{ijk}=([\nabla_i,\nabla_j]v)_k$. Define
+\[
+ \begin{split}
+   \mathcal W(v)&=R(v)+v\wedge P+P(v)\wedge g,\\
+   \mathcal B_M(v)&=3v\wedge M+M(v)\wedge g,\\
+   \mathcal U&=\im\mathcal W+\im\mathcal B_M .
+ \end{split}
+\]
+The first is the Weyl curvature acting on covectors in this
+convention. The space $\mathcal U$ has dimension at most
+eight. Denote classes modulo this space by brackets. Then
+\begin{equation}\label{eq:scalefromray}
+                   2[d^\nabla P]= r^2 [d^\nabla M] .
+\end{equation}
+Whenever the class on the right before multiplication is
+nonzero, any linear functional killing $\mathcal U$ and
+nonzero there gives $r^2$ by division.
+
+Here is a derivation. Write $v=\dd\log r$ and use the
+connection difference
+$\Gamma'{}^k_{ij}-\Gamma^k_{ij}
+=-\delta_i^k v_j-\delta_j^k v_i+g_{ij}v^k$.
+Substitution in Ricci and removal of the trace term give
+\[
+             P'=P+\nabla v+v\otimes v-|v|^2 g/2 .
+\]
+For any symmetric $N$ the difference in the alternating
+derivatives is $v\wedge N+N(v)\wedge g$.
+Apply this to $P'$ and $M'$ and differentiate their formulas.
+The derivatives of $v\otimes v$ and $-|v|^2g/2$ cancel
+the connection changes on $\nabla v$ since $v$ is closed.
+The two cubic terms cancel as well. This gives
+\[
+ d^{\nabla'}P'=d^\nabla P+\mathcal W(v),\qquad
+ d^{\nabla'}M'=r^2(d^\nabla M+\mathcal B_M(v)).
+\]
+The physical equation and the trace identity of
+\cref{pr:four} give $P'=M'/2+\Lambda g'/6$. This proves
+\eqref{eq:scalefromray}. The test is conformally well
+defined. The Weyl action is unchanged, as follows also by
+composing the first formula for two arbitrary successive
+changes. The second image space is unchanged by its common
+factor $r^2$. Thus nonvanishing can be checked in any
+representative.
+
+\paragraph{Why the scale test succeeds generically.}
+We prove more than nonvanishing at a special solution.
+Hold the metric curvature, $M$ and the earlier jets used
+by \eqref{eq:singlerank} fixed at the station. Vary only
+the first derivatives of the central field strength subject
+to their constraints, with the induced changes in higher
+solution entries. These are sixteen independent freedoms.
+The two spatial derivative matrices of the electric and
+magnetic vectors have zero trace in the variation. Their
+time derivatives are fixed by the curls. This is the same
+freedom as in \cref{th:regular}, now with inhomogeneous
+terms held fixed. The metric constraints and evolution
+through its second jet use only the value of the field
+strength. Keep the first potential jet fixed, using the
+quadratic primitive for the magnetic change. The second
+signal jet then also stays fixed, since it uses at most
+first potential derivatives. In particular the derivative
+of the signal stress makes no contribution to this variation.
+
+For a pure nonzero central electric field in direction one,
+write $e,b$ for infinitesimal changes of the central electric
+and magnetic vectors in an orthonormal frame. Apart from a
+nonzero common factor the gauge stress change has matrix
+\[
+        \begin{pmatrix}
+             e_1&0&-b_3& b_2\\
+             0&-e_1&-e_2&-e_3\\
+             -b_3&-e_2&e_1&0\\
+             b_2&-e_3&0&e_1
+          \end{pmatrix}.
+\]
+The entries vanish at the point and we vary their derivatives.
+If the resulting change of $d^\nabla M$ vanishes, the
+derivative array of this matrix is totally symmetric.
+The two zero pairs $01,23$ imply that all four derivatives
+of $e_1$ vanish by comparison with the diagonal entries.
+Every component with two repeated indices now vanishes.
+Every triple of distinct indices contains a zero pair.
+Thus all derivatives of $e_2,e_3,b_2,b_3$ vanish too.
+The remaining spatial derivatives of $b_1$ vanish by the
+divergence and curl equations. This proves rank sixteen.
+
+It follows by nonvanishing of a polynomial minor that the
+rank is sixteen for an open dense set of allowed central
+field values. This variation keeps $\mathcal U$ fixed.
+On the open dense locus of maximal rank of its defining
+matrix, membership of $d^\nabla M$ in $\mathcal U$ is
+therefore a closed condition with empty interior. All
+these tests can hold simultaneously with the earlier ones.
+Only finite jet conditions occur. Three metric jets, two
+potential jets and two signal jets suffice for the stated
+conditions on the physical fields. Reconstruction by taking
+derivatives of a representative computed from measured rays
+may use higher derivatives of those rays.
+
+We have thus determined the metric in absolute scale by
+\eqref{eq:scalefromray}. This determines the signal magnitude
+as well. The remaining ambiguity is a common constant phase,
+since the logarithmic derivative on the connected patch
+is known. Multiplication by any such phase actually preserves
+the equations and all the readings.
+
+\subsection{Positions and frames using ratios only}
+
+Finally, in \cref{th:matterlabels} use all five roles with
+positive definite $M_a$ and form
+\[
+               x^a=\frac{\det M_a}{\det M_5},
+                                     \qquad 1\le a\le4 .
+\]
+The same spatial derivative argument leaves the fifth role
+fixed and assigns arbitrary differentials to these four ratios.
+They are functions of the ray alone, independent of all
+frame choices. Four of the positive $M_a$ may simultaneously
+be required to span the real Hermitian matrices. In fact any
+positive definite two by two matrix is possible in each role.
+These open dense conditions are compatible with spanning
+by the six dual columns. Normalize the common scale using
+$\det M_5$, then apply Lorentz orthogonalization to the four
+independent currents, starting with a future timelike one.
+The other directions after orthogonal projection lie in a
+negative definite space. Use the known orientation to finish
+the frame and a local spin lift.
+
+An internal transformation acting by one complex scalar
+on the resulting ray acts by that scalar on the spanning
+dual five, hence by its inverse on the five. The nonzero
+pair sector forces the cube of the scalar to be one and
+the determinant forces its fifth power to be one. Thus
+it is the identity. The spin sign is invisible on rays.
+Use a transverse slice to the internal action in projective
+space, or equivalently normalize a local column using its
+phase and the internal frame at once. The derivative on the
+group directions is injective by this stabilizer calculation.
+This gives smooth conventions on a small patch, using only
+ratios. Apply the preceding reconstruction in them.
+This finishes the proof.
+\end{proof}
+
+Thus for an open class of charged solutions the extra trials
+of \cref{th:onprobe} can be replaced entirely by variation of
+the measured column \emph{in spacetime}. A single ray at
+one point would not suffice. Nor is there a metric or a
+phase to decode from an identically zero preparation. The
+single remaining phase is detectable if the laboratory can
+compare to a coherent reference. The following section
+calculates its exact cost in possible interventions.

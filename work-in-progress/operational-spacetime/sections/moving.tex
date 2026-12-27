@@ -1,0 +1,160 @@
+\section{One shrinking chain with no control of its motion}
+\label{sec:moving}
+
+Remove the ability to recognize a geodesic, repeat a
+direction or stop at a prescribed clock level. Use one
+chronologically ordered family $p_0=o,p_1,\ldots,p_{N-1}$
+shrinking to $o$. Assume only that
+\[
+ p_i=\exp_o(\eps x_i(\eps)),\qquad x_i(\eps)\longrightarrow v_i
+\]
+with strictly timelike limiting gaps. No rate of approach
+is prescribed. A reading is $s_{ij}^2=s(p_i,p_j)^2$
+to error $o(\eps^4)$ for one fixed pair, as a function
+of scale. Use any one measured $s_{0i}$ as scale if
+needed. This merely renormalizes the leading vectors
+by a common factor. A design may require a specific
+limiting configuration but has to work for every motion
+approaching it, with the indicated reading errors.
+
+The six-event experiment in \cite{chainphysics} cancels
+motions in one tidal measurement by fitting a flat
+Gram matrix after correction by three different counts.
+We shall retain the volume distortion and solve for
+all its sources at once.
+
+\begin{theorem}[Eleven events and fifty-four intervals]
+\label{thm:moving}
+A single chain of eleven events can determine all
+curvature from fifty-four of its fifty-five interval
+volumes. The leading frame is also recovered up to
+Lorentz transformation. Both minima are sharp for
+fixed pairs in this experiment. Even with arbitrarily
+many events and the limiting vectors supplied, fewer
+than fifty-four pairs cannot suffice.
+\end{theorem}
+\begin{proof}
+\claim{Eliminating motion.}
+Write $x_i=x_i(\eps)$, $x_0=v_0=0$. The raw formula is
+\begin{align*}
+ s_{ij}^2&=\eps^2 q(x_j-x_i)+\eps^4 F(v_i,v_j)+o(\eps^4),\\
+ F(x,y)&=R(x,y,x,y)/3-2g(y-x,y-x)A(y-x,y-x)
+\end{align*}
+by \cref{lem:diamondtime} and \eqref{eq:signedchord}.
+Set $s_{ii}=0$ and use indices $1$ through $N-1$ to form
+\[
+ G_{ij}=\frac{s_{0i}^2+s_{0j}^2-s_{ij}^2}{2\eps^2},
+ \qquad
+ B_{ij}=\frac{F(0,v_i)+F(0,v_j)-F(v_i,v_j)}2 .
+\]
+Then $G$ is the flat Gram matrix for $-g$ of the
+\emph{actual} $x_i$, plus $\eps^2 B+o(\eps^2)$.
+Use the first four vectors as a basis. Partition $G$
+after four rows and columns and compute
+\[
+ \lim_{\eps\downarrow0}
+ \frac{G_{22}-G_{21}G_{11}^{-1}G_{12}}{\eps^2}
+       = C^t B C,\qquad
+ C=\begin{pmatrix}-G_{11}(0)^{-1}G_{12}(0)\\ I\end{pmatrix}.
+\]
+Here subscripts are block indices and zero indicates
+a limit. The flat term has zero Schur complement at
+every scale. The derivative of the complement at that
+term sandwiches the perturbation by the current
+relation matrix, by differentiating the inverse.
+This derivative converges to the displayed one since
+the limiting first block is invertible. Each entry
+can be computed separately, even if another entry in
+the last block is missing.
+
+\claim{An explicit design.}
+Take $N=11$ and $v_i=(5i,w_i)$, $1\le i\le10$, with
+\[
+ \begin{array}{rrrrr}
+ (0,0,0),&(1,0,0),&(0,1,0),&(0,0,1),&(-1,0,-1),\\
+ (1,-1,-1),&(1,-1,1),&(-1,-1,-1),&(-1,1,-1),&(0,0,-1)
+ \end{array}
+\]
+for the successive $w_i$. Omit the interval $(9,10)$.
+Every gap is strictly timelike. All first-block and
+cross-block entries are available, giving the frame
+and the coordinates for every remaining vector.
+Each column of $C$ has a single one in its lower
+block, at the position of its event $i$. The upper
+four entries for $w_i=(x,y,z)$ are
+$(-i+2x+3y+4z,-x,-y,-z)$.
+
+Take the upper triangle of $C^t B C$ lexicographically,
+omitting just $(5,6)$ in one-based indices. Use the
+same columns, initial Bianchi row and modular
+elimination as in \cref{thm:diamondbudget}. The
+determinant is $425$ modulo $1009$. This finite
+calculation is given in \texttt{check\_moving.py}.
+Thus the remaining twenty rows determine curvature.
+All conditions persist for sufficiently small changes
+in the limiting configuration. No event needs to be
+steered to the displayed positions if the measured
+leading data pass the rank test.
+
+\claim{How many pairs can survive an unknown movement?}
+For a graph on the events with $e$ measured pairs, let
+$D$ be the derivative of their flat squared intervals
+with respect to \emph{all} positions at the leading
+configuration. Fixing the origin leaves its image
+unchanged by translation. The change $x_i\mapsto
+x_i+\eps^2 h_i$ contributes $D h$ at precisely the
+order of curvature. Thus only $e-\rank D$ linear
+readings of curvature can remain. We give a bound
+that needs no rigidity classification.
+
+In general position, up to four edge directions at any
+one vertex are independent. Write
+\[
+ e=\binom k2+r,\quad 0\le r<k,\qquad
+ b(e)=\binom{(k-4)_+}2+(r-4)_+ .
+\]
+We claim $e-\rank D\le b(e)$. Discard isolated vertices
+and remove one of minimum degree $a$. Since at least
+$a+1$ vertices remain before its removal, $a\le k-1$.
+The columns at the removed vertex give rank at least
+$\min(a,4)$ on its incident rows and vanish elsewhere.
+Hence the increase over the smaller graph is at most
+$(a-4)_+$. This fits the bound by induction. Indeed
+if $r\ge a$, subtract $(r-a-4)_+$ from $(r-4)_+$.
+Otherwise the difference $b(e)-b(e-a)$ is
+\[
+       (k-5)_+ +(r-4)_+ -(k-1+r-a-4)_+\ge (a-4)_+ .
+\]
+For $k\le5$ it is zero. For $k>5$ the last term is
+either zero or the difference reduces to
+$a-\min(r,4)$. This proves the claim. In particular
+$b(53)=19$ and ten events have at most $b(45)=15$.
+
+\claim{Why a special limiting arrangement cannot evade the bound.}
+Take general-position configurations $v^{(j)}$ tending
+to the prescribed one. At each, if $b(e)<20$, choose
+a unit algebraic curvature $R_j$ whose raw vector of
+coefficients $F$ on the graph belongs to $\im D_j$.
+Pass to a subsequence with $R_j\to R_*\ne0$ and
+choose $h_j$ with $D_j h_j=F_{R_j}(v^{(j)})$.
+Realize the fixed curvature $R_*$ at $o$ in one metric.
+Use $x_i=v_i^{(j)}$ there and
+$x_i=v_i^{(j)}+\eps^2(h_j)_i$ in a flat metric,
+with $(h_j)_0=0$. Let $j$ tend to infinity slowly
+enough that $\eps\|h_j\|\to0$. The flat quadratic
+remainder is then $o(\eps^4)$ in the readings, and
+the change from $R_j$ to $R_*$ also costs $o(\eps^4)$.
+Both experiments have the prescribed limits and their
+records agree within the allowed errors. This applies
+even if the motions are specified at every small scale,
+by using successive scale intervals for the choices
+of $j$. It proves both lower bounds.
+\end{proof}
+
+The prices differ from \cref{thm:diamondbudget}. There
+a known ray and the rule for stopping along it constrain
+how each mark moves at third order. Here the leading
+shapes alone are controlled. Exact higher-order data,
+known acceleration laws or a sequence of families with
+different limiting configurations would change the
+experiment.

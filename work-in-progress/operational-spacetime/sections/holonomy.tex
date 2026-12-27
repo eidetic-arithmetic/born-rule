@@ -1,0 +1,196 @@
+\section{Holonomy from anonymous transfer experiments}
+\label{sec:transfer}
+
+Place one tested Lorentz service at each vertex of a
+finite strongly connected graph. The local dimensions
+$d_i>0$ may initially differ. Use the round-trip units of
+\cref{thm:detour}. In local orthonormal coordinates the
+accepted direction is uniform on a sphere and the mean
+sign on near and far directions $x,w$ is $-x^t w$.
+The unknown linear synchronization drops out.
+
+An edge $e:i\to j$ permits one fresh trial. It takes a
+uniform initial direction $X$ at $i$ to an output direction
+$Y$ at $j$. We assume only a joint law of two unit vectors
+with the stated first marginal. The output may be biased,
+random given the input, or a nonlinear function of it.
+A stored endpoint can play the near role in a local
+comparison. In particular two endpoints $x,y$ at the
+same station can each be compared once with the same
+fresh far request $W$. The conditional expected product
+of the two signs is
+\begin{equation}\label{eq:joining}
+       \mathbb E[(x^t W)(y^t W)\mid x,y]=x^t y/d_i .
+\end{equation}
+Call this operation a join. No local direction label or
+chosen frame is returned. Distinct edge trials and fresh
+partners are independent. We first consider only directions.
+
+\begin{theorem}[Certifying transport]\label{thm:transcert}
+For an edge let $b_e$ be the expected product of four
+signs, joining the two inputs of two independent trials
+at their source and the two outputs at their target.
+Then
+\[
+                         d_i^2 d_j b_e\le1 .
+\]
+Equality holds precisely when $Y=O_e X$ almost surely
+for a linear isometric embedding $O_e$. On every edge
+together equality forces a common dimension $d$ and
+orthogonal transport. Two edge trials are minimal for
+the single-edge certification between otherwise
+unrelated anonymous stations.
+\end{theorem}
+\begin{proof}
+Set $M=d_i\mathbb E[Y X^t]$. Since $\mathbb E XX^t=I/d_i$,
+expanding the least-squares error gives
+\[
+       \mathbb E\|Y-MX\|^2
+           =1-\|M\|_{\rm F}^2/d_i=1-d_i^2 d_j b_e .
+\]
+The last equality follows by using \eqref{eq:joining}
+at each end and independence of the trials. Equality
+forces a deterministic linear action almost surely.
+Then $|Mx|=1$ on the sphere by continuity and full
+support. Thus $M^t M=I$. Strong connectivity forces
+all these dimension inequalities to be equalities.
+Conversely isometric embeddings give equality.
+
+With a single pair, condition on both its endpoints.
+The law of any local tests with one marked unit vector
+and otherwise fresh isotropic partners is independent
+of that vector by local orthogonal symmetry. With no
+other cross-station operations the same conclusion
+holds jointly, even under adaptive local testing.
+Independent uniform input and output cannot be
+distinguished from a perfect transfer. This proves
+the minimality assertion.
+\end{proof}
+
+Certification is almost sure in the sampling law.
+Any claim at every direction requires extra regularity,
+such as continuity of a deterministic rule. The measured
+shortfall also has a direct meaning without exact equality.
+It is the minimum expected squared error of a linear
+predictor in the recovered local rulers.
+
+\subsection{Reading the whole group without following a traveller}
+
+A closed walk $W$ may use an edge in either direction.
+For each occurrence of the edge take an independent
+trial in its given direction. If the walk goes backwards,
+swap the roles of the two stored endpoints in the
+calculation. At each visit join the preceding terminal
+endpoint to the next initial endpoint, closing also
+at the starting vertex. Use a new far partner at
+every join. Write $c(W)$ for the mean product of the
+$2|W|$ signs. No operation ever reverses a physical
+transfer or sends the same object through all the gates.
+
+\begin{theorem}[Finite anonymous loop recovery]\label{thm:loopread}
+Suppose every transfer passes \cref{thm:transcert}.
+For a closed walk of length $l\ge1$,
+\begin{equation}\label{eq:holtrace}
+                    d^{2l} c(W)=\tr O_W ,
+\end{equation}
+where $O_W$ is its ordered transport, with transpose
+for reversed use. On $N$ stations these data through
+length $(2N-1)(2d^2-1)$ determine all edge maps up to
+independent orthogonal changes of station frames.
+In particular they determine the entire marked holonomy
+representation up to conjugacy. With one independent
+cycle, its first $d$ powers suffice and are necessary
+in general in this trace experiment.
+\end{theorem}
+\begin{proof}
+Integrating over all join partners contributes a factor
+$d^{-l}$ and leaves the product of the successive inner
+products of endpoints. Contracting the remaining independent
+trials replaces each edge by its cross moment $O_e/d$
+or $O_e^t/d$. Closing the indices gives a trace, proving
+\eqref{eq:holtrace}.
+
+Use an undirected spanning tree. Choose local frames to
+make its edges the identity by successively transporting
+the root frame. Each other marked edge gives a root
+loop, taking the tree paths out and back, of length at
+most $2N-1$. It suffices to recover the tuple of these
+loop matrices up to simultaneous orthogonal conjugacy.
+We include the proof of the required finite trace test.
+
+Consider two tuples in $O(d)$ agreeing on traces of
+words through length $2d^2-1$, using also inverses.
+Take the span of corresponding \emph{pairs} of word
+matrices, starting with the pair of identities. This
+span has dimension at most $2d^2$. One stage without
+growth makes it stable under appending every letter.
+Hence by length $2d^2-1$ the span is complete. The
+linear difference of traces vanishes throughout.
+So the tuples agree on traces of all words.
+
+Take the compact closure of the group of pairs in
+$O(d)\times O(d)$. Its two complexified representations
+now have the same character by continuity. They are
+unitarily equivalent. Indeed decompose into irreducibles
+using orthogonal complements. The multiplicity of any
+irreducible is the integral of the character times the
+conjugate irreducible character. This follows by averaging
+the action on the space of linear maps from that irreducible,
+which projects onto the intertwining maps, and applying
+Schur's lemma. Thus all multiplicities agree.
+If $A+iB$ is an invertible intertwiner, so is some real
+$A+t B$, since its determinant polynomial is nonzero
+at $i$. For a real intertwiner $T$ the matrix $T^t T$
+commutes with the first tuple. Its positive inverse
+square root gives an orthogonal intertwiner
+$T(T^t T)^{-1/2}$. This proves the asserted recovery.
+A representative can for example be specified by the
+finite orthogonality and trace equations, which now
+describe one orbit.
+
+For one independent loop Newton's identities recover
+the characteristic polynomial from the first $d$ traces.
+Real orthogonal matrices with the same eigenvalues
+are orthogonally conjugate by their real rotation block
+forms. For sharpness use the two signed cyclic shifts
+on $d$ basis vectors, with product of signs respectively
+$1$ and $-1$. Both have zero traces through power $d-1$,
+including negative powers of the same sizes. At power
+$d$ their traces are $d$ and $-d$. On a circuit of $N$
+edges it takes at least $Nd$ traversals to wind $d$
+times. This proves the lower bound for the stated data.
+\end{proof}
+
+The distinction between traces of the separate generators
+and their mixed words matters. For example two half turns
+in three-space have the same individual traces regardless
+of the angle between their axes. Their product has trace
+$4\cos^2\theta-1$, as follows by multiplying
+$2u u^t-I$ and $2v v^t-I$ for unit axes $u,v$.
+The clock, an individual return probability and even
+the conjugacy class of each simple generator need not
+give the relative placement of the returns.
+
+\subsection{Which parts of transport are still invisible?}
+
+The directional tests lose every positive radial factor.
+For example $Y=O_e X$ on normalized endpoints is consistent
+with an arbitrary positive gain depending on the input.
+If the apparatus also reports a randomized bit of
+conditional mean $g/(1+g)$ for the output-to-input
+radius ratio $g>0$, two independent such bits on the
+same trial measure its second moment. Together with the
+mean, zero variance certifies a constant ratio almost
+surely. Then the gain is recovered, and its products
+on circuits are invariant under changes of station units.
+All gains can be made one exactly under the circuit test
+of \cref{sec:readloop}. Inferring a linear map on all
+radii additionally requires homogeneous transfer under
+repetition or tests at those radii.
+
+This construction measures a connection on the observed
+spatial distinctions. It does not assert that a clock
+offset transported around a triangle, a finite internal
+permutation or the curvature of a spacetime manifold
+is the same object. Identifying any two requires a
+further coupling law.

@@ -1,0 +1,270 @@
+\section{Small loops and the cost of retaining a traveller}
+\label{sec:smallloops}
+
+The exact inversion just given can be ill conditioned.
+We now price the published bits and the number of passages
+through an observer triangle when only small changes of
+observer are available. In particular, a procedure which
+reconstructs a trace without following one traveller can
+be much more expensive than a procedure with that extra
+permission.
+
+Keep \eqref{eq:hiddenlab} with $p,d$ fixed, $2\le d\le p$,
+nonzero eigenvalues of $H$ in $[1,2]$ and
+$\|\beta\|\le1$ in counter units. These bounds just
+choose a compact range with a spectral gap to zero.
+The rates below apply with any fixed positive lower
+and larger upper bounds and any fixed positive tilt
+bound. Give the rank to the learner. In each experiment
+use rays at $o,o+r x,o+r y$ with $|x|,|y|\le1$ in
+the input coordinates, $r>0$ small. Write $\theta$
+for the magnitude of the resulting rotation angle.
+A trial discloses one sign, independently prepared
+from previous trials conditional on the choices.
+A passage means one trip around the triangle.
+
+\begin{enumerate}
+\item In the independent transfer experiment take a
+join at each visit as in \cref{thm:loopread}. For $j$
+passages the sign has mean $d^{1-6j}m_j$, where
+\[
+             m_j=\tr(O^j)/d
+                   =1-\tfrac2d(1-\cos(j\theta)).
+\]
+The $3j$ transfers are sampled independently.
+\item With one traveller take a uniform direction $X$,
+carry it once around, and compare $X$ with the returned
+direction in a single local test of mean $X^t O X$.
+The sign has mean $m_1$. This uses the ability to
+supply one of the two as the far partner and reverse
+the sign in the ideal Lorentz detour.
+\item With retained circulation one may instead choose
+any positive $j$ and keep that same direction in motion
+for $j$ passages before the comparison, giving mean
+$m_j$. The cost is $j$.
+\end{enumerate}
+No intermediate vector, frame or measurement on the way
+is disclosed. All three use the ideal sign laws.
+Preparing those laws from finite deadlines is a separate
+cost.
+
+\begin{theorem}[Sharp prices for small triangles]\label{thm:smallloops}
+At a fixed success probability strictly between $1/2$
+and one, the minimax total passage budget for error
+at most $a$ in both $H$ and $\beta$ has the following
+orders, uniformly for sufficiently small $a,r>0$.
+Here errors use any fixed matrix and vector norms.
+\[
+\begin{array}{lcc}
+  & d=2 & d\ge3\\ \hline
+ \text{Independent transfers} & a^{-2}r^{-12}&a^{-2}r^{-10}\\
+ \text{One traveller, one passage} & a^{-2}r^{-8}&a^{-2}r^{-6}\\
+ \text{Retained circulation} & a^{-1}r^{-4}&a^{-1}r^{-3}
+\end{array}
+\]
+If $\beta=0$ is given in advance, the planar orders
+stay the same. In dimension at least three the orders
+in the three rows become $a^{-2}r^{-8},a^{-2}r^{-4}$
+and $a^{-1}r^{-2}$, respectively. The lower bounds
+allow all adaptive choices within each experiment.
+\end{theorem}
+
+\subsection{Which coefficient carries the information?}
+
+Use $D_H(x,y)=H(x,x)H(y,y)-H(x,y)^2$ and abbreviate
+$b_x=\beta(x)$, $H_{xy}=H(x,y)$. From
+\cref{eq:chartrec} or directly from \cref{eq:wigner},
+with $T$ and $D$ as in \cref{sec:invloop},
+\begin{align}
+ \frac{4d}{r^4}(1-m_1)
+    &=\frac{16D_H(x,y)}
+         {(D_{rx}D_{ry}-r^2H_{xy})^2+r^4D_H(x,y)}
+                                                   \notag\\
+    &=D_H(x,y)\big(1-2r(b_x+b_y)+r^2 L(x,y)
+                                           +O(r^3)\big),\label{eq:jets}\\
+ L(x,y)&=3b_x^2+4b_x b_y+3b_y^2+
+                          (H_{xx}+H_{yy}+H_{xy})/2 .\notag
+\end{align}
+The remainders in parentheses have the same orders
+in Lipschitz norm in $(H,\beta)$. This follows from
+Taylor expansion on the entire bounded parameter set,
+since all time square roots and the displayed denominator
+are uniformly bounded away from zero at small $r$.
+Use absolute errors for $m_1$ and define the exponent
+\[
+ q=\begin{cases}
+      6 & d=2,\\
+      5 & d\ge3\text{ with unknown tilt},\\
+      4 & d\ge3\text{ with zero tilt given}.
+   \end{cases}
+\]
+We claim that a fixed finite family of probes has a
+uniform inverse Lipschitz constant $O(r^{-q})$ for these
+means. Constants and the family can depend on $p,d$.
+This is an error estimate, and does not optimize the
+number of distinct probes in \cref{thm:invloop}.
+
+\claim{Separate the coefficients.}
+Measure at a fixed interpolation grid in the two
+unit balls sufficient for polynomials of total degree
+six. For instance take a product grid of seven levels
+in each coordinate inside a small cube. At each pair
+use also two common rescalings by distinct fixed
+factors in $(0,1)$. Invert the three-by-three
+Vandermonde system in the scale to extract the terms
+of degree zero, one and two in $r$ on the second line
+of \eqref{eq:jets}. If two parameter sets are at
+distance $b$ and their readings differ by at most
+$\epsilon$, the differences in polynomial coefficients
+of the terms through order $j\le2$ are bounded by
+\[
+                 C\big(\epsilon r^{-4-j}+r^{3-j}b\big).
+\]
+The last term uses Lipschitz control of the remainders
+after subtracting the two models.
+
+The polynomial $D_H$ is bounded away from zero in
+coefficient norm on the compact class. Multiplication
+by it has a uniformly bounded inverse on its range
+on polynomials of any fixed degree here. Indeed
+multiplication is injective and the minimum singular
+value depends continuously on the coefficients.
+Thus knowing the zeroth and first terms gives
+$\beta$ with a Lipschitz bound. Including the second
+gives $H$ with a Lipschitz bound as well. After removing
+the tilt terms and undoing multiplication, evaluate
+$H_{xx}+H_{yy}+H_{xy}$ at $y=0$ and polarize.
+This works also in rank two.
+
+\claim{Area already determines the shape in higher rank.}
+For rank at least three, $D_H$ alone has a Lipschitz
+inverse on the specified class. Restrict to any
+three-dimensional subspace on which $H$ is positive
+definite. On that subspace the polynomial gives
+the quadratic form of the adjugate matrix on cross
+products $x\times y$, which fill the space.
+For a positive three-by-three matrix $M$ the adjugate
+$N$ gives back $M=\sqrt{\det N}\,N^{-1}$.
+The same polynomial forces the restriction of any
+other candidate to be positive definite there. Such
+triples form an open dense set, so equality implies
+equality everywhere by continuity. The derivative
+of the polynomial map is also injective on ambient
+symmetric matrices by this restriction argument.
+Compactness gives a uniform lower bound on its smallest
+singular value and Taylor's formula gives the local
+inverse estimate. Compactness and injectivity cover
+pairs separated by a fixed distance.
+
+Use the terms through $j=q-4$ and absorb $C r^{3-j}b$
+for small $r$. This proves the asserted uniform inverse
+bound. In particular no small-scale bias from dropping
+higher powers is charged. Fit the full predicted means
+on the compact class by minimizing maximum discrepancy.
+
+\subsection{Retaining a direction through many passages}
+
+A cosine reading need not resolve a sign of the phase.
+We give a short estimation argument to account for
+aliasing. Suppose $0\le\theta\le1/20$ and we can
+sample the signs of mean $m_j$ at cost $j$. We can
+locate $\theta$ to accuracy $\delta$ at fixed confidence
+with cost $O_d(1/\delta)$.
+
+Maintain an interval $[l,l+w]\subset[0,1/20]$.
+Select $j=O(1/w)$ for which $\cos(jt)$ is monotone
+there and its values at any two points at least $w/2$
+apart differ by an absolute constant. If $l\le4w$ use
+$j=\lceil 1/(4w)\rceil$. Then $j(l+w)\le3/2$ and
+the phase separation is at least $1/8$. The minimum
+cosine difference with this separation is at least
+$1-\cos(1/8)$. Otherwise put $c=l+w/2$. Among the
+integers in $[1/(5w),1/w]$ one has $jc$ within
+$1/10$ of $\pi/2$ modulo $\pi$. Indeed $c\le1/20$
+and the swept length after rounding is at least
+$(4/5)c/w-2c>\pi$. The phase on the interval differs
+from $jc$ by at most $1/2$, so the derivative of
+cosine in phase stays bounded away from zero and
+$jw\ge1/5$.
+
+A constant-accuracy estimate of cosine therefore
+confines the compatible angles to a subinterval of
+length at most $w/2$. Pad to half the old length and
+iterate, taking any such subinterval on inconsistent
+data. If there are $J$ halvings, charge failure at
+stage $i=1,\ldots,J$ at most $\gamma 2^{i-J-1}$.
+Averages of $O_d(1+J-i+\log(1/\gamma))$ signs suffice
+there. The weighted sum with costs $j=O(2^i)$ is
+$O_d((1+\log(1/\gamma))/\delta)$. No high multiple
+is interpreted without the preceding interval.
+
+\begin{proof}[Proof of \cref{thm:smallloops}]
+It suffices to estimate each of the fixed list of
+$m_1$ values to within $c a r^q$, using the inverse
+bound and a small enough $c$. The first experiment
+at $j=1$ does this by averaging
+$O(a^{-2}r^{-2q})$ signs. In the second, the variance
+is $1-m_1^2=O(r^4)$, so
+$O(a^{-2}r^{4-2q})$ trials suffice by Chebyshev's
+inequality. In the third estimate $\theta$, which is
+$O(r^2)$, to accuracy $c' a r^{q-2}$. Clipping to
+the known range gives the required accuracy of cosine
+and costs $O(a^{-1}r^{2-q})$ passages. Take a union
+bound over the fixed list.
+
+\claim{Alternatives which hide to the claimed order.}
+Use the same visible coordinate subspace of dimension
+$d$ in both systems. Write $D_0(x,y)$ for squared area
+of the projections there in the ordinary Euclidean
+metric. Start with $H$ scalar on that subspace with
+coefficient $3/2$ and tilt zero. For $q=4$ change the
+scalar by a constant times $a$. For $q=5$ change one
+tilt component by a constant times $a$. For $q=6$
+multiply the two positive eigenvalues by
+$1+C a$ and $(1+C a)^{-1}$, keeping the tilt fixed.
+Choose constants so the target parameter balls of
+radius $a$ are disjoint for all sufficiently small $a$.
+
+In all cases $\theta\asymp r^2\sqrt{D_0(x,y)}$
+for $D_0>0$, with zero angle for $D_0=0$. Uniformly,
+\[
+ |\theta-\theta'|
+       \le C' a r^{q-2}\sqrt{D_0(x,y)},\qquad
+ |m_1-m'_1|\le C' a r^q D_0(x,y).
+\]
+Indeed the tangent of the half-angle is
+$r^2\sqrt{D_H}/(D_{rx}D_{ry}-r^2 H_{xy})$.
+In rank two $D_H$ is identical for the two examples,
+and the denominator changes by $O(a r^2)$. A tilt
+changes it by $O(a r)$, and changing the scalar
+changes the numerator by $O(a r^2\sqrt{D_0})$.
+The cosine bound uses the smallness of the angle.
+
+For the independent transfer experiment even at
+$i$ passages, $|m_i-m'_i|\le i^2|m_1-m'_1|$
+by the cosine multiple formula, or
+$|\sin(i t)|\le i|\sin t|$ applied twice. After
+multiplication by $d^{1-6i}$ the sign means differ
+by at most $O(a r^q)$ and stay away from both
+endpoints. Thus each trial costs at most
+$O(a^2 r^{2q})$ in relative entropy. For the single
+passage with a traveller the small probability is
+comparable to $r^4 D_0$, giving entropy at most
+$O(a^2 r^{2q-4})$ by the Bernoulli chi-square bound.
+If $D_0=0$ the laws agree. The chain rule and testing
+bound of \cref{prop:sample} prove both necessities.
+For retained circulation the total variation per
+trial is at most $C i a r^{q-2}$ by the Lipschitz
+bound on cosine in phase. Couple the replies up to
+the first disagreement. The sum is bounded by the
+total passage budget times $C a r^{q-2}$. Any
+successful estimator separates the two alternatives
+with a fixed positive advantage, proving the last
+necessity.
+\end{proof}
+
+These are different experiments even if all the transfer
+maps themselves are lossless. The advantage of retaining
+one traveller is an effect of the permitted correlations
+and the final comparison. No assumption about a quantum
+speedup enters the rates.

@@ -1,0 +1,259 @@
+\section{How much of the same request must be retained?}
+\label{sec:nets}
+
+Remove even the permission to compare the same pair
+twice. Give each vertex of a finite bipartite graph a
+fresh anonymous request, independently prepared as in
+\cref{sec:detourbit}. The left vertices play the near
+role, the right vertices the far role. Each edge reports
+one detour sign with its own fresh threshold. A vertex
+of degree $k$ allows $k$ uses of one request. Read the
+joint distribution of the signs. Products of subsets
+of signs determine this distribution by expansion of
+$\prod_e(1\pm X_e)/2^{|E|}$. All statements concern
+the limiting experiments.
+
+\subsection{Forests, cycles and dimension}
+
+\begin{theorem}[Precisely which patterns can test roundness]
+\label{thm:netcycle}
+In known dimension $d\ge2$, a fixed simple bipartite
+pattern distinguishes every Lorentz frontier from every
+other frontier exactly when it contains a cycle.
+On a cycle of length $2j$, $j\ge2$, the mean product
+$Z_{2j}$ satisfies
+\begin{equation}\label{eq:cyclelaw}
+      Z_{2j}\ge d^{1-2j},\qquad
+      Z_{2j}-d^{1-2j}\asymp_{d,j}m_2-1/d .
+\end{equation}
+If $d$ is unknown, exact laws on graphs of maximum degree
+two recover it by a terminating rule. They also recover
+$m_2$ without a repeated pair.
+\end{theorem}
+\begin{proof}
+The conditional mean of a sign from \cref{eq:detlimit} is
+\[
+       a(u,w)=r(u)-u^t P(w)
+\]
+in the notation of \cref{eq:detgap}. For symmetric
+frontiers it has mean zero over either argument separately.
+Every nonempty subset of forest edges has a leaf. Integrate
+out its request. Thus all products are zero in expectation
+and all the signs are independent fair signs. A cube and
+a Euclidean ball already prove the impossibility.
+
+Put $S=\mathbb E[P P^t]$. Averaging the two signs at
+a common far vertex gives the kernel
+\[
+       K(u,v)=r(u)r(v)+u^t S v,\qquad K_0(u,v)=u^t S v .
+\]
+Regard these as positive finite-rank operators on the
+space of square-integrable near functions in cone measure.
+Integrating around the cycle gives $Z_{2j}=\tr K^j$,
+by expanding the finite sums of rank-one kernels.
+Also $\tr K=m_2$. The $d$ nonzero eigenvalues of $K_0$
+are those of $C^{1/2} S C^{1/2}$, each at least $1/d^2$
+by \cref{eq:detmatrix}. Adding $r\otimes r$ can only
+increase the ordered eigenvalues. This gives the lower
+bound and equality precisely at the stated minimum of
+the trace.
+
+For the quantitative assertion put
+$D=\tr K_0-1/d=\mathbb E|P-GU|_C^2$.
+The even part of the vector function $P(U)-GU$ under
+$U\mapsto-U$ is $Df(U)-\bar p$. Pairing this part with
+$U$ gives $r(U)$ by homogeneity. Since $U^t C^{-1}U$
+is bounded in terms of dimension by the radius estimate
+in \cref{thm:detstab}, we have $\mathbb E r^2\le C_d D$.
+Thus $D\le m_2-1/d\le (1+C_d)D$.
+For the lower estimate in \eqref{eq:cyclelaw}, use the
+slope $j d^{-2(j-1)}$ of the $j$th power at $1/d^2$
+on the eigenvalues of $K_0$. For the upper estimate
+use slope at most $j$ on the eigenvalues of $K$, all
+in $[0,1]$ since $m_2\le1$, comparing with $d$ copies
+of $1/d^2$ and zeros.
+
+To measure $\tr K_0^j$ on the same cycle, at each far
+vertex subtract the experiment in which its two edges
+use independent far requests. This replaces $K$ by
+$K-r\otimes r$ there. Expanding uses just the cycle and
+graphs obtained by splitting vertices, always with
+degrees at most two. For $j=2,4,6,\ldots$ these are
+the power sums of the squares of the positive eigenvalues
+of $K_0$. Compute elementary symmetric functions by
+Newton's identities. The first zero occurs at index
+$d+1$, recovering $d$ with lengths through $4(d+1)$.
+Do the same with the unmodified cycles for $K$.
+Since its rank is at most $d+1$, the first $d+1$ power
+sums of its squared eigenvalues suffice. Take the
+nonnegative square roots and sum to obtain $m_2$.
+\end{proof}
+
+In particular four requests with the four cross comparisons
+are enough for the fixed-dimension test. A sign pair that
+shares only the near request is a different experiment.
+It can detect an odd timing discrepancy but is blind to
+all symmetric anisotropy.
+
+\subsection{Recovering the entire law}
+
+Call price spaces equivalent when an invertible linear
+change of the visible request space and a linear change
+of time offsets take one price into the other.
+This allows changes of units by rescaling the space.
+No individual direction is marked in this experiment.
+
+\begin{theorem}[Sharp reuse condition for the full inverse]
+\label{thm:netinverse}
+Allow all finite simple bipartite experiments with near
+and far degrees separately bounded by $a,b$, where
+either bound may be infinite. They determine the entire
+large-scale price space up to equivalence for all finite
+dimensions precisely when
+\[
+           \min(a,b)\ge2,\qquad \max(a,b)=\infty .
+\]
+In either sufficient case, equivalent spaces give the
+same experiments. If both bounds are finite, even at
+known dimension $d\ge2$ distinct smooth frontiers with
+the same Euclidean round trips can agree in every such
+experiment. No finite adaptive choice of patterns
+recovers the full class even with exact probabilities.
+\end{theorem}
+
+\begin{proof}
+\claim{Recover an anonymous Gram table.}
+First allow unbounded near degree and at most two uses
+of any far request. Retain a countable sequence of
+independent near requests $U_i$ in the following sense.
+All finite joint laws of the experiment below are given,
+so they determine the law of the countable array.
+There is no need for an infinite trial to be one
+permitted finite question. Average signs at $i$ with
+fresh far partners to recover $r(U_i)$ almost surely
+by the conditional strong law. For every distinct
+$i,j$, average products with fresh shared far partners.
+The result is $K(U_i,U_j)$. Subtracting the two measured
+row means multiplied together gives every off-diagonal
+entry of the Gram table of $S^{1/2}U_i$.
+
+We use a simple completion fact. For independent vectors
+of common law spanning a finite-dimensional space on
+their support, any tail spans that space almost surely.
+Indeed disjoint neighbourhoods of a basis in the support
+have positive probability and are visited infinitely often.
+Consequently the largest rank of a rectangular Gram
+block with disjoint row and column indices equals that
+dimension. Given $i$, take two such disjoint bases
+$I,J$ avoiding $i$ and a nonsingular block $H_{I,J}$.
+The missing diagonal is
+\[
+                    H_{i,J}H_{I,J}^{-1}H_{I,i} .
+\]
+This proves recovery up to an orthogonal transformation,
+even though a pair was never repeated. One may pick the
+first available basis in a fixed enumeration and realize
+all vectors in its Gram coordinates.
+
+The closure of the recovered vectors is the entire
+linear image of $\partial K_{\rm ball}$, where
+$K_{\rm ball}$ denotes the norm ball of \cref{sec:detour}.
+Indeed a countable sample is dense in its support almost
+surely, the covariance $S$ is nonsingular, and the
+direction law has full support. This recovers the norm
+by rays. The simultaneously recovered $r(U_i)$ extend
+uniquely by continuity and homogeneity to the centered
+odd part. Together they give $\sigma-\bar p^t(\cdot)$.
+
+\claim{Retaining the other side works too.}
+With unbounded far degree and near degree at most two,
+keep the far sequence $W_j$ instead. Fresh shared near
+partners give the off-diagonal Gram table of the
+functions
+\[
+                    u\longmapsto r(u)-u^t P(W_j)
+\]
+in the near $L^2$ space. They span at most $d+1$
+dimensions. Apply the same completion. This point cloud
+is an injective affine image of the covectors $p(W_j)$,
+since $C>0$. Its closed convex hull therefore recovers
+the dual body up to an affine isomorphism. In detail,
+\[
+       \sigma(x)=\operatorname*{ess\,sup}_{W} p(W)^t x .
+\]
+All these slopes are supporting covectors. Differentiable
+directions arbitrarily close to $x/s(x)$ have positive
+probability in every neighbourhood for $x\ne0$. Bounded
+slopes and continuity give the reverse inequality.
+The dual body has full affine dimension because its
+width in direction $x$ is $2s(x)$. Its support function
+in any affine chart now recovers exactly the asserted
+equivalence class. Translating a dual body adds a linear
+functional to its support function.
+
+Conversely a linear change of variables transports
+uniform volume to normalized uniform volume on the
+image ball. A linear clock offset cancels from every
+conditional sign mean. Thus equivalence preserves the
+entire array law in both constructions.
+
+\claim{Why two fixed finite bounds fail.}
+Expand a product of sign means edge by edge. At a
+near vertex only moments of $(U,r(U))$ through its
+degree can enter, and at a far vertex only moments of
+$P(W)$ through its degree. This gives a fixed finite
+list of real numbers for any two fixed bounds, however
+large the graph.
+
+For a concrete family keep the Euclidean norm and add
+smooth odd perturbations supported on pairs of small
+opposite spherical caps. Choose arbitrarily many disjoint
+pairs, with distinct radii for different pairs and total
+area less than a third of the sphere. Take fixed smooth
+profiles positive throughout one open cap and negative
+on its opposite. Let each height vary independently
+in a small positive interval. Small second derivatives
+ensure convexity as in \cref{thm:detstab}. All direction
+laws are the same, and the indicated moments are
+polynomials in the heights, since the perturbation
+and its derivative depend linearly on them.
+
+No two different height lists are equivalent. The
+round-trip norm forces an orthogonal change of frame.
+Off both sets of transformed caps there is an open
+patch left, forcing any linear offset to vanish.
+An orthogonal change must then match caps by radius
+and their positive maxima by value. With more heights
+than moment coordinates, at a point of maximal
+differential rank the constant rank theorem gives
+distinct lists on the same level set. This proves
+the finite-bounds obstruction. A degree bound of one
+on either side permits only forests and already fails
+on symmetric examples.
+
+For a putative terminating adaptive procedure it is
+important that the input on which it stops be chosen
+first. Use \emph{countably} many such cap pairs with
+distinct radii, total area as before, accumulating
+only at two opposite points. Scale profile $j$ so
+that its derivatives through order $j+2$ have norms
+at most $c\,2^{-j}$. Use independent uniform height
+parameters in $(1,2)$. The series and all its derivatives
+converge uniformly, and the preceding inequivalence
+argument still applies, including the open patch
+outside the two closed supports.
+
+For each integer degree bound take an initial block of
+more parameters than the number of moment coordinates.
+Condition on the entire tail. The moment map is still
+polynomial in that block. Its rank is maximal there
+almost surely, since a nonzero polynomial minor has
+a null zero set, with the constant case immediate.
+By integration over the tails and countable intersection
+fix one input having this property for every bound.
+On its finite transcript take the largest degree used.
+Vary the corresponding initial block along a nontrivial
+local level set with the tail fixed. The transcript
+persists exactly on an inequivalent input. This excludes
+even adaptive termination on the whole class.
+\end{proof}

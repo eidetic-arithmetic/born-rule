@@ -1,0 +1,178 @@
+\section{An integer test on pairs of actual records}\label{sec:count}
+
+We now specify which histories interfere. The rule uses neither
+a time foliation nor a differential equation. It is a choice
+of what the observer can forget. There is a benefit to using
+two histories. Arbitrary common entries between the retained
+and changed layers may be summed over, without washing out the
+effect being tested.
+
+Work in the regular chart with the two minors of
+\cref{th:uniform}. Use a fixed coframe section, fixed unit
+observer and fixed corner metric. Allow every array passing
+the kinematic equalities, including \eqref{eq:orthogonal} with
+$R=0$. Equivalently use the measured $g,A,\psi,\chi$ in this
+section. There is no positivity order over the finite ring.
+For a density take its class modulo ordinary derivatives,
+written $z=\T(\mathcal L)\in\Fp$. Explicitly, $\T$ takes the
+coefficient of
+\[
+             \Theta=(t x^1 x^2 x^3)^{p-1},
+             \qquad D_0'=4(p-1)
+\]
+where $D_0'$ denotes its total degree. In the auxiliary exterior
+version take also the coefficient of the product of all labels.
+This is the unique linear rule up to a unit which kills the
+partial derivatives, including all single exterior deletions
+when present. Every other monomial can be reached by one such
+derivative and this one cannot. The four-variable box itself
+is the least local quotient at zero carrying the four ordinary
+derivatives. Applying all derivative multi-indices with entries
+below $p$ to a relation and evaluating at zero kills all its
+coefficients in the box by invertibility of the factorials.
+These are the \secsrc{frobenius}{22}{smallest-quotient arguments}
+in four variables.
+
+Fix $0\le k\le p-3$. Use the ideal $\mathfrak m$ of the four
+coordinate variables, without the auxiliary labels. Define
+\[
+    J_k=\operatorname{Ann}(\mathfrak m^{k+1})
+         =\mathfrak m^{D_0'-k},\qquad J_{-1}=0 .
+\]
+Indeed a monomial is paired perfectly with the one having
+complementary exponents in $\Theta$. A term of degree less
+than $D_0'-k$ has a complement of degree at least $k+1$ that
+detects it. This also proves perfect pairing of $J_k$ against
+jets through degree $k$. With an even number of exterior
+labels each parity pairs perfectly with itself.
+
+\paragraph{The experiment.}
+Keep the jets through total degree $k+2$ of the observed entries.
+For each retained value enumerate all ordered pairs of full
+records which agree modulo $J_k$ in the raw rows and in their
+measured first comparison $\beta$. Individual derivatives of
+the rows need not agree to this order. Thus the pair may differ only in
+the part annihilating every product of $k+1$ coordinates.
+Use the difference of their two endpoint symbols, computed
+in $\Fp$. Count the pairs by that difference and call the
+integer counts $n_b$ for $b\in\Fp$. Use one signed comparison
+\begin{equation}\label{eq:singlecontrast}
+                         n_0-n_1 .
+\end{equation}
+This is one component of the
+\secsrc{frobenius}{42}{order-erasure reading} after adjoining
+a free symbol. More generally any fixed contrast $\sum c_b n_b$
+with $\sum c_b=0$ and $c_0\ne0$ works. Counts are never reduced
+modulo $p$. A single $x-y$ output of \eqref{eq:gate} applied
+to the two counts already reads \eqref{eq:singlecontrast} up
+to a fixed common multiplier. Keep different retained values
+at different positions of the list.
+
+\begin{theorem}[Which histories have positive Born price?]\label{th:select}
+The price of \eqref{eq:singlecontrast} vanishes unless
+\eqref{eq:weyl}--\eqref{eq:einstein} hold through total degree
+$k$. On every retained value where they hold, the price is the
+same positive number. There the difference symbol is identically
+zero. In all other cases its histogram is exactly uniform.
+The same conclusions hold with exterior coefficients.
+
+In particular one may forget the degree $k+2$ of the two source
+entries, which the result does not use. For the marginal on
+the remaining jets the positive weights are still equal.
+On a finite menu of retained values the relative frequencies
+of this channel are those of \cref{th:tickets}. If none pass,
+there is no such output to normalize.
+\end{theorem}
+\begin{proof}
+We first check the counting measure on the pairs. Given the
+first raw record, every change of the observed fields in $J_k$
+has the same positive number of second raw records. Here are
+details, including the two marked blocks. Use $\Delta$ for
+second minus first, with all raw differences in $J_k$.
+Products of two changes with up to two differentiations in
+total vanish by degree, since $2(D_0'-k)-2>D_0'$.
+In particular
+\[
+ \begin{split}
+ \Delta\beta&=(\Delta\Omega)\dd\Psi-(\dd\Omega)\Delta\Psi
+       +\dd(\Omega\Delta\Psi)-\Delta\gamma\otimes I_W,\\
+ \Delta\gamma&\equiv\dd S_0\pmod{J_k},\qquad
+ S_0=\tfrac12\operatorname{tl}\,p
+             (Z^{-1}\Delta Z-\Delta Z'(Z')^{-1}).
+ \end{split}
+\]
+The second identity follows by applying \eqref{eq:gamma} in
+the split coordinates and retaining only derivatives of
+changes. The condition $\Delta\beta\in J_k$ therefore says
+\begin{equation}\label{eq:leak}
+             \Omega\Delta\Psi=S_0\otimes I_W+\zeta,
+                         \qquad \zeta\in J_{k-1}
+\end{equation}
+entry by entry. Indeed simultaneous vanishing of all four
+derivatives of a homogeneous polynomial of positive degree
+implies that it is zero in this box, since every exponent is
+strictly less than $p$. Apply this to degree $D_0'-k$.
+
+Choose both mark changes freely, choose $\zeta$ freely,
+and take any specified $\Delta\psi,\Delta\chi$ and
+$\Delta\beta$ coming from the observed changes. Use the extra
+minor of $Y_0$ to solve \eqref{eq:leak} for the corresponding
+rows of $\Delta Q_0$, leaving the other rows free in $J_k$.
+Next use the chosen minor of $L_0$ to solve
+\[
+ \begin{split}
+     (\Delta\Omega)\Psi&=-\Omega\Delta\Psi,\\
+     (\Delta\Omega)\dd\Psi&=\Delta\beta+(\dd\Omega)\Delta\Psi
+          -\dd(\Omega\Delta\Psi)+\Delta\gamma\otimes I_W
+ \end{split}
+\]
+for the corresponding columns of $\Delta Y_0$, leaving the
+other columns free in $J_k$. The right sides lie in $J_k$
+by \eqref{eq:leak}. These are exact equations by the product
+vanishing. Invertibility at the corner is unchanged. This
+parametrizes all partners by independent choices in fixed
+vector spaces. Per given observed change the number is
+\[
+  p^{h[(2Nm-4m^2)\dim J_k+m^2\dim J_{k-1}]} ,
+\]
+where the ideal dimensions count coordinate monomials alone,
+and $h$ is one or the dimension of the even exterior part.
+Indeed the marks, free rows of $\Delta Q_0$ and free columns
+of $\Delta Y_0$ give $2m^2+(N-m)m+(N-5m)m$ choices of entries
+in $J_k$, with the remaining choices in $\zeta$.
+The coframe section causes no loss since its
+value is a regular function of $g$ and all the changes of
+$g,A$ in $J_k$ are allowed. The number of first records for
+each fixed retained value is constant by \cref{th:uniform}
+and free filling of the unobserved degrees.
+
+For the symbol difference the same product vanishing gives
+the exact first variation. Indeed every term of \eqref{eq:law}
+uses at most two differentiations in total, including the
+coframe in the fixed section. Transfer all derivatives off
+changes using $\T$. The difference is now a linear functional
+of the changes of the observed fields, with coefficients the
+four variational residuals. Nonlinear dependence on low fields
+does not affect linearity in the changes. By complementary
+pairing and Proposition~\ref{pr:four}, this functional is zero
+precisely under the stated equations. Its coefficients through
+degree $k$ need the metric and potential only through $k+2$
+and the source only through $k+1$. Thus the answer is the
+same over all choices of the intervening common entries.
+
+A nonzero linear functional onto $\Fp$ takes all values equally
+often. Otherwise all partners record zero. The total number of
+pairs was proved independent of the retained value. This proves
+the claim, including the marginal by equal multiplicity.
+\end{proof}
+
+The proof exhibits exactly where the physical selection enters.
+The counts at equal positions are added before taking the price.
+If each pair carried a distinct surviving label and the squared
+prices were added instead, nonconstant histograms of amplitudes
+would no longer be required for a click. In particular at a
+failed jet both bins in \eqref{eq:singlecontrast} would now give
+positive incoherent weight. Inferring field equations without
+a specification of the retained distinctions would be invalid.
+For partial tags and a delayed assignment of labels see the
+\secsrc{late-pair}{69}{reassignment identity}.

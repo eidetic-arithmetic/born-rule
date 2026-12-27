@@ -1,0 +1,163 @@
+\section{One budget, one triangle and a fair coin}
+\label{sec:shorttrips}
+
+There is a second way to test the whole cone. The
+traveller never goes to a large multiple of a sampled
+destination. All lengths are comparable with one budget.
+The test requires the ability to request a difference
+of two tasks and to measure a three-leg sum, in addition
+to out-and-back totals.
+
+Draw $X,Y$ independently from the counted sample of
+\cref{sec:detourbit} at budget $l$. Measure the half
+round-trip times of $X,Y,X-Y$. Let $m$ be their
+maximum and $b$ their sum. Also read the time $a$ of
+the ordered circuit with legs $X,Y-X,-Y$. Toss a fair
+coin. On one side report whether
+\begin{equation}\label{eq:trianglebit}
+                           m+|a-b|\le l .
+\end{equation}
+On the other report whether $R(X)>l/2$. Reveal just
+the bit. Neither the three readings inside $b$ nor the
+orientation of the circuit is revealed. As before use
+additive leg times with uniformly sublinear errors on
+each fixed scaled box. Take the size limit then remove
+the box. A finite error estimate is given below.
+
+\begin{theorem}[A local maximum selecting three plus one]
+\label{thm:shorttrips}
+For any nonzero limiting round-trip service the yes
+probability satisfies
+\[
+                  P_{\rm short}\le \frac{43}{64}.
+\]
+Equality holds exactly in effective dimension three
+with a Lorentz cone, allowing any linear clock offsets.
+For every other dimension the gap is at least
+$3\sqrt3/(8\pi)-13/64$, attained in dimension two.
+At known dimension $d$ the triangle branch alone
+has sharp upper bound
+\begin{equation}\label{eq:triangleconstant}
+        p_d=\frac32\,
+          \frac{\int_{1/2}^1 (1-t^2)^{(d-1)/2}\,dt}
+               {\int_0^1 (1-t^2)^{(d-1)/2}\,dt}.
+\end{equation}
+Its maximizers are precisely the Lorentz services.
+\end{theorem}
+\begin{proof}
+\claim{Count the closed triangles.}
+Use $V,K,s,f$ of \cref{sec:detour}. In the limit
+$x,y$ are independent uniform points of $K$. Put
+\[
+ \begin{aligned}
+  \rho(x,y)&=\max\{s(x),s(y),s(x-y)\},\\
+  e(x,y)&= f(x)+f(y-x)-f(y),\\
+  J(x,y)&=\rho(x,y)+|e(x,y)|.
+ \end{aligned}
+\]
+The time excess $a-b$ divided by $l$ gives $e(x,y)$.
+This is half the signed difference between the two
+circuit orientations. It discards exactly the linear
+part of the synchronization choice. The test is $J\le1$
+in the limit. The boundary has volume zero by positive
+homogeneity on the product space, which justifies the
+indicator limit as in \cref{thm:detour}. Its probability is
+\begin{equation}\label{eq:triangularvol}
+       p=\frac{|\{J\le1\}|}{|K|^2}
+        \le A(K)=\frac{|\{\rho\le1\}|}{|K|^2}
+         =\frac1{|K|^2}\int_K {\bf1}_K*{\bf1}_K .
+\end{equation}
+Here and below $|\cdot|$ on sets denotes Lebesgue measure
+in the corresponding space. Both numerators count only
+pairs in $K^2$. If $e$ is nonzero anywhere, there is
+an open set of rays where the first body is strictly
+shorter than the second. So equality requires $e=0$
+everywhere, equivalent to linearity of $f$ by continuity.
+
+\claim{Which body has the most such triangles?}
+The Riesz--Sobolev inequality and its strict equality
+case, for example \cite[Theorem 1]{christ}, give
+$A(K)\le A(B)$ for a Euclidean ball $B$, with equality
+only for an ellipsoid. Indeed the three volumes here
+are equal, satisfying strict admissibility with parameter
+$1/2$. The possible translations in the equality
+statement vanish for a centrally symmetric body with
+centre zero. Equality modulo null sets is equality for
+closed convex bodies with interior. Conversely any
+invertible linear image preserves this ratio. These
+two equalities give exactly the cone in
+\cref{thm:anchor}.
+
+\claim{Compute the constants.}
+For unit $B$ write $\kappa_j$ for unit $j$-ball volume,
+$\kappa_0=1$. At separation $r\in[0,2]$ two balls
+intersect in two caps, of total volume
+\[
+             g(r)=2\kappa_{d-1}
+                        \int_{r/2}^1 (1-t^2)^{(d-1)/2}\,dt .
+\]
+This is also the overlap calculation in the ball distance
+law \cite[Eq.~(16)]{tufischbach}. Thus
+\[
+ \kappa_d A(B)=d\int_0^1 r^{d-1}g(r)\,dr
+     =g(1)+\kappa_{d-1}\int_0^1 r^d(1-r^2/4)^{(d-1)/2}\,dr .
+\]
+Substitute $t=1-r^2/2$ in the last integral. It gives
+one more cap, proving \eqref{eq:triangleconstant}.
+This tail ratio decreases strictly in $d$ because the
+additional weight $\sqrt{1-t^2}$ strictly decreases
+on $[0,1]$. Direct integration gives
+\[
+\begin{array}{c|ccccc}
+ d &1&2&3&4&5\\ \hline
+ p_d &3/4 &1-3\sqrt3/(4\pi)&15/32
+                &1-9\sqrt3/(8\pi)&159/512 .
+\end{array}
+\]
+Now $2P_{\rm short}=1+p-2^{-d}$. Among the first
+four values of $p_d-2^{-d}$ the largest is $11/32$
+at three and the next occurs at two. Even $p_5$ is
+below that runner-up. These comparisons follow, for
+example, from $3.141<\pi<3.142$ and
+$1.732<\sqrt3<1.733$. This proves the theorem.
+\end{proof}
+
+In particular using only the three round trips would
+leave exactly the same extremal test for roundness, but
+would miss every possible odd part. The example of
+\cref{thm:anchor} shows the need for a third leg in
+dimension at least two. The choice of the half budget
+and fair coin here, like the choice in \cref{thm:onebit},
+is a design of the experiment. No preference of nature
+for its maximum has been assumed.
+
+\subsection{Finite budgets without a distant traveller}
+
+Use the counter ball and assumptions of
+\cref{thm:finitescale}, keeping $D,\eta$ from there.
+There is no far preparation. The bias in $p$ is at
+most $2D+24d\eta$, and in the pooled probability at
+most $(3D+26d\eta)/2$. In particular $M$ of order
+$\sqrt l$ gives $O(1/l)$ in every dimension.
+
+Indeed on successful coupling of the two points the
+three half round-trip readings divided by $l$ have
+errors at most $\eta,\eta,2\eta$ respectively.
+The three odd readings have the same bounds since
+$|f(x)-f(y)|\le s(x-y)$ by subadditivity of $\sigma$
+on both orientations. Thus the error on $J$ is at
+most $6\eta$. For uniform points of $K^2$, conditional
+on the ray, the radius $\max(s(x),s(y))$ has density
+$2d r^{2d-1}$ on $[0,1]$, and $J$ is this radius times
+a factor at least one. Its conditional density is
+bounded by $2d$. Add the two coupling exceptions and
+use the radial bound of \cref{thm:finitescale} for
+the other branch.
+
+The order is sharp already for $T(x)=\|x\|_\infty$
+on $\Z^d$ with the counter cutoff inactive. The triangle
+probability is $(1-l(l+1)/(2l+1)^2)^d$, by counting
+pairs in each coordinate. It differs from its limit
+by $O_d(l^{-2})$. The inner radial fraction
+$((2\lfloor l/2\rfloor+1)/(2l+1))^d$ differs from
+$2^{-d}$ by order $1/l$.

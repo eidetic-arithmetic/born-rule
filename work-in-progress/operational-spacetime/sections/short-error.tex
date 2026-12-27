@@ -1,0 +1,218 @@
+\section{Sharp accuracy of the short-trip test}\label{sec:shorterror}
+
+The two anonymous tests impose different costs on small
+directional errors. Write $e_0=p_d-p$ for the deficit
+in the triangle branch of \cref{thm:shorttrips}. Keep
+the directional error $\mathcal A$ of \cref{sec:detstab}.
+
+\begin{theorem}[What can hide in an almost optimal triangle count?]
+\label{thm:shorterror}
+For fixed $d\ge2$, as $b\downarrow0$,
+\[
+                \sup_{e_0\le b}\mathcal A
+                          \asymp_d b^{2/(d+3)} .
+\]
+The lower order is attained even for smooth symmetric
+prices off zero. If the round-trip norm is already
+known to be Euclidean the sharp order is instead
+$b^{2/(d+1)}$. In three dimensions these are the cube
+root and the square root, respectively.
+\end{theorem}
+
+\subsection{The symmetric deficit in radial coordinates}
+
+Use linear coordinates making $|K|=|B|$ for the unit
+Euclidean ball $B$ and $\int_K xx^t\,dx$ a scalar
+matrix. This normalization is always possible. Write
+$R(\theta)$ for the radial function on the sphere
+and $a=\sup|R-1|$. We first show that, for small
+$p_d-A(K)$,
+\begin{equation}\label{eq:radialprice}
+         p_d-A(K)\asymp_d
+               \int_{S^{d-1}}(R(\theta)-1)^2\,d\theta ,
+\end{equation}
+where surface measure is unnormalized. This is the
+local quadratic calculation for the three equal sets
+in the Riesz--Sobolev functional. We give details
+because a bound in symmetric difference alone would
+lose a power on localized errors.
+
+First $a$ tends to zero with the deficit. In the
+chosen normalization the radii have upper and positive
+lower bounds by the covariance argument of
+\cref{thm:detstab}, followed by volume normalization.
+Thus from any sequence one can extract uniformly
+convergent gauges on the sphere by equicontinuity.
+Volumes, second moments and $A$ are continuous there
+by dominated convergence. A zero deficit limit is an
+ellipsoid by \cref{eq:triangularvol}, hence a ball
+in this normalization.
+
+\claim{Expand around the ball.}
+Let $h={\bf1}_K-{\bf1}_B$ and let
+$F(\theta)=(R(\theta)^d-1)/d$ be its signed radial
+integral with volume weight. Set
+\[
+   (H F)(\theta)=\int_{\theta^t\phi\ge1/2}F(\phi)\,d\phi,
+   \qquad k=\kappa_{d-1}(3/4)^{(d-1)/2}.
+\]
+By symmetry the trilinear expression
+$\int f_1(x)f_2(y)f_3(x-y)\,dx\,dy$ is invariant under
+permutations for even functions. Its expansion gives
+\begin{equation}\label{eq:capexpand}
+  |B|^2(p_d-A(K))
+       =\tfrac32 k\,\|F\|_2^2-3\langle F,H F\rangle
+                               +O_d(a\|F\|_2^2).
+\end{equation}
+Indeed $g'(1)=-k$ for the ball overlap above. The
+linear term in the deficit is $-3\int h(x)g(|x|)\,dx$.
+The constant in $g$ integrates to zero, and the signed
+radial integral of $r-1$ is $F^2/2+O_d(a F^2)$.
+In the quadratic term replace
+$\mathbf1_B(r\theta-s\phi)$ by $\mathbf1_B(\theta-\phi)$.
+A change is possible only if
+$|\theta^t\phi-1/2|\le C_d a$, since both radii
+are within $a$ of one. The cubic term is supported
+in the same strip. Its surface area in either variable
+is $O_d(a)$ uniformly in the other, also in dimension two.
+The two absolute radial integrals are $|F(\theta)|$
+and $|F(\phi)|$, so $2|uv|\le u^2+v^2$ proves the
+claimed error in both terms.
+
+\claim{Only ellipsoid deformations are neutral.}
+On degree $j\ge1$ spherical harmonics the eigenvalue
+of $H$ is
+\begin{equation}\label{eq:capeig}
+                      k\,P_{j-1}^{d+2}(1/2),
+\end{equation}
+where $P_m^D$ is the zonal polynomial in dimension $D$
+normalized at one. Here is a derivation. Average a
+degree $j$ harmonic on parallels $\theta^t\phi=t$.
+The result is its value at $\theta$ times $P_j^d(t)$.
+Indeed the rotational average is a polynomial solving
+\[
+ (1-t^2)P''-(d-1)tP'+j(j+d-2)P=0
+\]
+by the spherical Laplacian. Its value at one determines
+all derivatives there by repeated differentiation.
+In particular $(P_j^d)'(1)=j(j+d-2)/(d-1)$, and the
+derivative divided by this number is $P_{j-1}^{d+2}$
+by the differentiated equation. Integrating the
+equation against $(1-t^2)^{(d-3)/2}$ from $1/2$ to
+one and multiplying by $|S^{d-2}|$ gives
+\eqref{eq:capeig}. This includes the two-point
+parallel average on a circle.
+
+For $j=2$ the eigenvalue is $k/2$. For $j\ge4$
+its absolute value is bounded by $(1/2-c_d)k$ for
+some $c_d>0$. To see this, average the harmonic
+$(x_1+i x_2)^m$ on parallels in dimension $D=d+2$.
+This gives
+\[
+       P_m^D(t)=\mathbb E(t+i\sqrt{1-t^2}\,Z)^m
+\]
+with $Z$ one coordinate of a uniform point of
+$S^{D-2}$. For $m\ge3$ and $t=1/2$, put
+$Y=1/4+3Z^2/4$. Then
+\[
+      |P_m^D(1/2)|\le\mathbb E Y^{3/2}<
+         \mathbb E Y=\tfrac14+\frac{3}{4(d+1)}\le\tfrac12 .
+\]
+The function $F$ here is even with zero mean.
+Its degree-two projection is $O_d(a\|F\|_2)$ in
+$L^2$, since the covariance condition kills that
+projection of $(R^{d+2}-1)/(d+2)=F+O_d(a|F|)$.
+Use the orthogonal harmonic decomposition in
+\eqref{eq:capexpand} to obtain \eqref{eq:radialprice}.
+The upper bound in \eqref{eq:capexpand} for the
+deficit by $C_d\|F\|_2^2$ requires only equal volume,
+without the covariance condition.
+
+\subsection{How the triangle sees a clock offset}
+
+For the odd part we have, in the same normalization,
+\begin{equation}\label{eq:oddprice}
+           A(K)-p \asymp_d
+              \inf_{\ell\ {\rm linear}}\int_{S^{d-1}}
+                                      |f-\ell| .
+\end{equation}
+To prove this let $W=\{\rho\le1\}$ in the product
+space. In radial coordinates for $W$, $J/\rho$ is
+$1+|e|/\rho$ and $|e|\le3\rho$ by $|f|\le s$.
+On each ray the lost volume fraction is
+$1-(1+|e|/\rho)^{-2d}$, comparable to $|e|/\rho$.
+Homogeneity of $e$ therefore gives
+$A(K)-p\asymp_d\int_W|e|$. The upper bound in
+\eqref{eq:oddprice} follows by subtracting any linear
+form, integrating each of the three terms separately
+and using the radius bounds.
+
+For the other direction choose a small fixed ball $U$
+centred at zero with $2U\subset K$. Then
+\[
+ \int_{U^2}|f(x+y)-f(x)-f(y)|\,dx\,dy
+                       \le\int_W|e|
+\]
+by the substitution $(x,x+y)$. Smooth using a fixed
+even nonnegative function $\psi$ of integral one
+supported inside $U$. Write
+\[
+      h_0(x)=\int f(x+y)\psi(y)\,dy,\qquad
+      u=-\int f(y)\nabla\psi(y)\,dy .
+\]
+Since $f$ is odd, subtracting $f(x)+f(y)$ in the
+integral for the difference, and likewise after
+moving the derivative onto the kernel, gives
+\[
+   \|h_0-f\|_{L^1(U)}+\|\nabla h_0-u\|_{L^1(U)}
+                                      \le C_d\int_W |e|.
+\]
+The Poincar\'e inequality on the ball for the odd
+function $h_0(x)-u^t x$ and homogeneity of $f$
+prove the assertion with $\ell(x)=u^t x$.
+
+\begin{proof}[Proof of \cref{thm:shorterror}]
+Let $a_s=\sup_{S^{d-1}}|s-1|$ and
+$a_f=\sup_{S^{d-1}}|f-\ell|$ using the linear form
+just constructed. Both are bounded by dimensional
+constants. By \eqref{eq:radialprice} the squared
+$L^2$ error of $s$ is at most $C_d b$. The supporting
+plane estimate in \cref{thm:detstab} gives angular
+Lipschitz constant $C_d\sqrt{a_s}$ for $s-1$.
+A cap of radius $c_d\sqrt{a_s}$ about a point of
+maximum absolute error thus gives
+$a_s^{2+(d-1)/2}\le C_d b$.
+
+If $a_f>a_s$, apply the same supporting plane estimate
+to $\sigma-\ell$ with uniform error at most $2a_f$
+from one. Subtracting $s$ gives Lipschitz constant
+$C_d\sqrt{a_f}$ for $f-\ell$. This time
+\eqref{eq:oddprice} gives $a_f^{1+(d-1)/2}\le C_d b$.
+If $a_f\le a_s$ the first estimate suffices. Converting
+to round-trip units proves the upper bounds. When
+$s$ is Euclidean the normalization gives $a_s=0$.
+
+For the lower bounds use the smooth paired caps in
+\cref{thm:detstab} with width $\eta$ and height
+$c_d\eta^2$ in all dimensions here. The best uniform
+error is at least a constant times the height by the
+unchanged directions off the caps. In the symmetric
+case normalize volume by a dilation $1+O_d(\eta^{d+1})$.
+Then $\|F\|_2^2=O_d(\eta^{d+3})$ and the upper bound in
+\eqref{eq:capexpand} gives this cost for the whole
+deficit. For the odd pair keep the round trip exactly
+Euclidean. Its $L^1$ cost in \eqref{eq:oddprice} is
+$O_d(\eta^{d+1})$. Choosing the corresponding powers
+of $b$ for the widths proves sharpness.
+\end{proof}
+
+Thus in dimension three with only independent copies
+of the ideal pooled bit, testing a perfect cone against
+$\mathcal A\ge h$ at fixed nontrivial confidence costs
+$\Theta(h^{-6})$ trials. With roundness supplied the
+cost is $\Theta(h^{-4})$. Indeed the probability gaps
+are of orders $h^3$ and $h^2$ in the worst case,
+and the null probability is strictly inside $(0,1)$.
+Use the bounded-variable tail inequality for the upper
+bounds and the two Bernoulli laws from the caps for
+the lower bounds as in \cref{sec:scales}.

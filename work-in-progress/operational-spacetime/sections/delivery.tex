@@ -1,0 +1,213 @@
+\section{Delivery without an exchange list}\label{sec:delivery}
+
+Here is a second route to a spacetime. Neither the four
+alternatives nor a distinguishing probability is required.
+The input consists of a date, signed tasks and the ability
+to substitute one set of tasks for another at a specified
+cost. No direction, scalar product, continuous motion,
+list of neighbours or ambient dimension is given.
+
+\subsection{Which deliveries count?}
+
+Use a common date as in \cref{thm:triangle}. For each
+of $p$ named tasks permit a positive and a compensating
+request. Only the net counts are demanded at delivery.
+So the requests are $x\in\Z^p$, regardless of how many
+microscopic implementations have the same counts.
+This is an instruction about the desired output.
+The implementations need not commute. Let $T(x)$ be
+the first integer deadline at which the request can be
+met. We assume all requests can be met, waiting is
+permitted, $T(0)=0$, and deliveries can be composed so
+\[
+                0\le T(x+y)\le T(x)+T(y).
+\]
+The experiment returns the bit $T(x)\le b$. Each integer
+threshold can therefore be determined by doubling and
+bisection. The meaning of a failed deadline must be part
+of the apparatus. A record of some successful attempts
+does not establish the threshold. We do not assume equal
+prices for going out and returning.
+
+\begin{lemma}[The large delivery cone]\label{lem:fekete}
+There is a unique continuous, positively homogeneous,
+subadditive function $\sigma:\R^p\to[0,\infty)$ such that
+\[
+                \sigma(x)=\lim_{l\to\infty} T(lx)/l
+                                 \quad(x\in\Z^p).
+\]
+Uniformly for integral $x$ with $\|x\|_1\le C l$ we have
+$T(x)=\sigma(x)+o_C(l)$. Thus in scaled count and deadline
+coordinates the closed set of all limiting successes is
+$t\ge\sigma(x)$. Every such function can occur.
+\end{lemma}
+\begin{proof}
+Division with remainder by any fixed block length proves
+the limit is the infimum of $T(lx)/l$. Use the prices
+of the $2p$ unit requests to bound both differences
+$T(x)-T(y)$ and $T(y)-T(x)$ by a common constant times
+$\|x-y\|_1$. Integer homogeneity gives a consistent
+rational extension of the limit. The same Lipschitz
+bound gives the real extension. If $x_l/l\to v$, first
+compare $x_l$ to $\lfloor l/q\rfloor z$ for a rational
+approximation $z/q$ to $v$. The normalized error is
+at most the Lipschitz constant times $\|v-z/q\|_1$ in
+the limit. Hence $T(x_l)/l\to\sigma(v)$. Compactness
+gives uniformity. Rounding the requests and allowing
+later deadlines proves the assertion about successes,
+including their boundary. Conversely take
+$T(x)=\lceil\sigma(x)\rceil$ for $x\ne0$, raising any
+zero there to one. This is subadditive and has the
+required limit.
+\end{proof}
+
+A permitted substitution is specified by an integral
+matrix $A$ and a positive integer $k$. Its $j$th column
+lists the signed replacement requests for one unit of
+task $j$. The timing law is
+\begin{equation}\label{eq:rewire}
+          T(lAx)-kT(lx)=o(l)\quad\text{for each }x\in\Z^p.
+\end{equation}
+Thus the normalized map $R=A/k$ satisfies
+$\sigma(Rv)=\sigma(v)$ everywhere. This equivalence
+needs no uniformity hypothesis on the error. The law
+can also be expressed by agreement of the strict sides
+of rational limiting deadlines. It concerns \emph{all}
+joint requests, not just each type tested alone.
+
+\subsection{An inverse criterion on the substitutions}
+
+Take a finite list of these instructions. Form the cone of
+real symmetric matrices
+\begin{equation}\label{eq:steerP}
+      \mathcal P=\{P\succeq0:\ R^t P R=P
+                             \text{ for every instruction}\}.
+\end{equation}
+This is a calculation on the supplied integer words and
+counts. No member of $\mathcal P$ is supplied. Choose $P$
+of largest rank $d$, put $N=\ker P$ and $V=\R^p/N$. Since
+the kernel of a sum of positive semidefinite matrices
+is the intersection of their kernels, $N$ is common to
+all choices of maximal rank. The instructions induce
+orthogonal maps of $V$ for $P$. Write $K$ for the closure
+of their generated group and $|x|_P^2=x^t P x$.
+
+\begin{theorem}[Exactly when rewiring forces a ruler]
+\label{thm:steer}
+All possible large delivery functions are precisely the
+pullbacks of continuous nonnegative sublinear functions on
+$V$ invariant under $K$. A nonzero limit is possible if
+and only if $d>0$. In that case the following are equivalent.
+\begin{enumerate}
+\item Up to a multiplier there is only one nonzero limit.
+\item Every nonzero limit has the form $\sigma(x)=c |x|_P$
+for $c>0$.
+\item $K$ acts transitively on the unit sphere of $V$.
+\end{enumerate}
+If transitivity fails there is even a strictly positive
+away from zero invariant price on $V$ whose square is
+not quadratic. It can be chosen symmetric when $d\ge2$.
+The criterion and $d$ are decidable from the finite
+instruction list.
+\end{theorem}
+
+\begin{proof}
+\claim{Remove only the directions that must disappear.}
+For any actual limit, $s(x)=\sigma(x)+\sigma(-x)$ is a
+seminorm. Both $\sigma$ and $s$ factor through the quotient
+by $D=\ker s$, since adding a vector of $D$ costs zero
+in both directions. Each $R$ induces a linear isometry
+of this normed quotient, hence a bijection by finite
+dimension. If nonzero, its norm unit ball has positive
+finite Lebesgue volume. A linear isometry preserves this
+ball and has determinant of modulus one. Thus the second
+moment matrix $C$ of uniform volume on the ball is
+positive definite and satisfies $R C R^t=C$ there.
+The inverse gives an invariant scalar product. Its
+pullback belongs to $\mathcal P$ with kernel $D$, giving
+$N\subseteq D$, also immediate in the zero case. Hence
+$\sigma$ descends to $V$, where continuity gives invariance
+under $K$. Conversely each specified function is attainable
+by the rounding construction of \cref{lem:fekete}, with
+bounded substitution errors.
+
+\claim{What remains free on a sphere.}
+The norm $|\cdot|_P$ always works. Transitivity forces
+a single value on its unit sphere. If transitivity fails,
+choose a unit vector $u$ with proper orbit $O=Ku$.
+For $d\ge2$ enlarge it to $O\cup(-O)$, still proper.
+Two intersecting orbits coincide, while two disjoint
+closed orbits cannot cover a connected sphere. Put
+\[
+           h(x)=\max_{z\in O}\langle z,x\rangle_P
+\]
+using the enlarged set when applicable. At some unit
+vector $w$ this value is strictly less than one, by
+compactness. For $b>1$ close enough to one the function
+$\max(|x|_P,bh(x))$ equals the norm on an open patch
+about $w$ and exceeds it at $u$. It is invariant and
+sublinear. Its square cannot be quadratic, since a
+polynomial identity on an open cone holds everywhere.
+This proves all equivalences and the obstruction.
+
+\claim{Finite decision.}
+Real quantifier elimination on \eqref{eq:steerP}, its
+minors and a trace normalization gives the rank and
+an algebraic maximizing matrix when the rank is positive.
+Use an algebraic orthonormal basis of the quotient.
+The orthogonal generators now have real algebraic entries.
+Their algebraic group closure is computable by the
+matrix-group algorithm of \cite[Theorem 1]{nosan}.
+For clarity, to apply the rational version, represent
+the entries in one number field by rational multiplication
+matrices on a field basis. Compute the algebraic closure
+of that rational matrix group. Project the blocks by
+the given embedding, evaluating their action on the
+field element one. This linear map takes the actual
+group onto the desired one. The algebraic closure of
+the projection is computed by elimination. It is exactly
+the required closure since every polynomial identity on
+the projected group pulls back to one on the first closure.
+
+Its real points give precisely $K$. Indeed $K$ is compact
+in the orthogonal group. For a real orthogonal matrix
+$g\notin K$, approximate a continuous function separating
+$K$ from $Kg$ by a polynomial on their compact union and
+average that polynomial over left multiplication by $K$
+with normalized Haar measure. The average is a polynomial
+constant on each of these sets with distinct values.
+Subtract the first value. It vanishes on the group but
+excludes $g$. Nonorthogonal matrices are already excluded
+by the defining quadratic identities. Here algebraic
+closure means the zero set of all polynomial identities,
+using scalar extension to the reals when taking real
+points. Finally transitivity is the first-order assertion
+that for every two unit vectors there is a member of this
+real algebraic set carrying one to the other. Quantifier
+elimination decides it.
+\end{proof}
+
+This procedure decides the force of the laws. It does
+not decide from a finite table of deadlines whether a
+black box obeys them. A nonzero limit is also necessary.
+Capping all nonzero costs at a constant can make the
+entire first-order geometry disappear.
+
+Even a promised transitive action and a positive limit
+do not make its scale finitely learnable without additional
+restrictions. Start with $T(x)=\lceil c|x|_P\rceil$,
+charging at least one on nonzero requests. Given a finite
+transcript, choose $B$ above all tested prices and replace
+the real price before rounding by
+\[
+         \max\{c' |x|_P,\ \min(c|x|_P,B)\},\qquad 0<c'<c.
+\]
+Capping and taking a maximum here preserve subadditivity.
+All tested replies persist and every law
+\eqref{eq:rewire} still holds, but the speed scale has
+changed. Without the substitution promise in dimension
+at least two, even exact limiting prices on finitely
+many directions can agree with a nonquadratic law.
+In the support construction take the pair of antipodes
+$\{u,-u\}$ off all those directions, and take $b>1$
+sufficiently close to one.

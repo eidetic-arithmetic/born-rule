@@ -1,0 +1,234 @@
+\section{All local beginnings and their continuation}\label{sec:local}
+
+An identity on admissible jets need not prove that any large
+family of such jets exists, that it can be continued, or that
+there is an ordered interpretation of its coefficients.
+We prove these points here. Use Gaussian time and temporal
+gauge in the retained entries,
+\[
+  g=\dd t^2-s_{ij}\dd x^i\dd x^j,\quad A_0=0,\quad
+  K_{ij}=\tfrac12\partial_t s_{ij},\quad U_i=\mathcal F_{0i}.
+\]
+These choices are made after counting or just on retained
+positions. Restricting all partners to have identically fixed
+controls would discard the time equations. Fix $s(0)$ at the
+spatial unit of the clock. This includes its nilpotent part
+if present. Call the number of monomials in three coordinates
+through degree $l$ $c_l=\binom{l+3}{3}$.
+
+\begin{theorem}[A free parametrization of the surviving jets]\label{th:cauchy}
+For every $k\ge0$ and good split $p>k+2$, keep $g,A$ through
+degree $k+2$ and the source through $k+1$. In these coordinates,
+\begin{enumerate}
+\item The positive entries in \cref{th:select} are in bijection
+with initial $s,A_i$ through $k+2$ and $K,U_i,\psi,\chi$
+through $k+1$ satisfying the time equations at $t=0$ through
+degree $k$, using \eqref{eq:weyl} to evaluate the first source
+derivatives.
+\item The initial constraints themselves can be solved with
+independent free entries. In the ordinary split case the exact
+number of positive positions after the marginal is $p^{f_k}$
+where
+\begin{equation}\label{eq:free}
+ f_k=42c_{k+2}+222c_{k+1}-16c_k-6.
+\end{equation}
+For $2l$ exterior labels, $l\ge1$, multiply the exponent by
+$2^{2l-1}$. All the source values and spatial derivatives within
+the stated initial orders can be freely specified. No spatial
+symmetry is imposed.
+\item Projection from any larger retained order still below
+the prime is onto, with constant fibres. Conditioning on fixed
+free initial entries also commutes with forgetting later entries.
+\end{enumerate}
+The same parametrization in characteristic zero gives all
+formal solutions in this chart. For analytic free data it gives
+local analytic solutions, including real solutions with a
+nonzero charged signal, noncommuting internal fields and nonzero
+gravitational curvature at the same point.
+\end{theorem}
+
+\begin{proof}
+First consider evolution. The equations for the two source time
+derivatives are invertible at the anchor by $C^0$. At degree
+$a-1$ in time they determine the degree $a$ source from the
+metric and potential through degree $a$ and earlier source
+terms. In the spatial components of the Einstein equations
+the block on the second time derivatives of $s$ is
+\[
+       H\ \longmapsto\ \tfrac12\big(H-s\tr(s^{-1}H)\big).
+\]
+This follows from the Christoffel formula, equivalently the
+\secsrc{development}{251}{initial principal block} with
+spacetime spatial block $-s$. It is invertible, acting before
+the half by $-2$ on the trace line and by one on its complement.
+The spatial gauge equations have invertible time block
+$-\rho s^{ij}\mathcal K$ on the $A_{j,tt}$. The stresses require
+at most first derivatives. Thus the spatial equations of time
+degree $a-2$ determine $s,A_i$ at time degree $a$ using source
+data only through $a-1$. Start with the degree one source,
+then alternate a spatial equation and a source equation.
+The last spatial step is $a=k+2$, the last source step $a=k+1$.
+The only time divisors are indices or products $a(a-1)$
+below the characteristic.
+
+This recursion respects the total-degree bounds. To get a
+spatial unknown of time degree $a$, keep spatial degrees
+through $k+2-a$. A spatial derivative on an earlier field uses
+one extra spatial degree while saving a time degree. Two are
+available in the second-order equations and one in the
+first-order equations. For a source unknown keep spatial
+degrees through $k+1-a$. In the source equation a first
+derivative of the coframe costs only one spatial or time
+degree. These statements also follow by induction on total
+degree, then on time degree, with the initial spatial series
+specified as in the theorem.
+
+For propagation use the identities of
+\secsrc{source-bridge}{246}{the coupled count}. We recall their
+content to specify the orders. Denote the metric and gauge
+variation densities by $B^{\mu\nu},J^\mu$, with covariant
+metric entries varied, and the two source residuals by $P,\bar P$.
+Internal invariance expresses $\partial_\mu J^\mu$ linearly in
+$J,P,\bar P$. Coordinate invariance, compensated by a gauge
+change to give $\dot A_\mu=v^\lambda\mathcal F_{\lambda\mu}$,
+expresses $2g_{\lambda\nu}\partial_\mu B^{\mu\nu}$ linearly
+in the undifferentiated four residuals and first derivatives
+of $P,\bar P$. Indeed the compensating spin change in a
+coframe section has at most one derivative of $v$.
+These identities follow by transferring derivatives of the
+arbitrary parameter in the invariant density. They survive
+the common source scaling, invariant $\mathcal K$ and the
+constant volume term. Through total degree $k-1$ the source
+terms vanish. Using the spatial rows, successive time
+coefficients therefore propagate the initial time rows
+through total degree $k$. For $k=0$ there is nothing to
+propagate. This proves the first assertion.
+
+\paragraph{Solving the constraints.}
+Use $x^1$ as a Cauchy variable on the initial surface. In the
+rest of this proof only, call it $r$. Make the following choices
+of dependent entries:
+\[
+       \partial_r^2 s_{22},\qquad
+       \partial_r K_{22},\ \partial_r K_{12},\ \partial_r K_{13},
+       \qquad \partial_r U_1 .
+\]
+The last is a whole Lie algebra entry. To verify the system,
+write $\nabla^s$ for the spatial Levi-Civita connection.
+The two geometric time rows are
+\[
+ \Ein_{00}=\tfrac12(R_s+(\tr_s K)^2-|K|_s^2),
+ \qquad \Ein_{0i}=(\nabla^s)^j K_{ji}-\partial_i\tr_s K .
+\]
+These follow by $\Gamma^0_{ij}=K_{ij}$ and
+$\Gamma^i_{0j}=K^i{}_j$. At the unit spatial matrix the
+second-order part of $R_s$ is
+$\partial_i\partial_j s_{ij}-\partial_i^2 s_{jj}$ with summed
+indices. The coefficient of $\partial_r^2 s_{22}$ in the
+first row is $-1/2$. In the next three rows the indicated
+$K$ coefficients are $-1,1,1$ in order. The gauge time row
+has left side $\mathcal K(\mathcal D_i(\rho s^{ij}U_j),X)$.
+This gives the invertible block $\mathcal K$ on $\partial_r U_1$.
+The right sides after solving \eqref{eq:weyl} use $K,U$ with
+no derivatives and at most one spatial derivative of $s,A,\psi,\chi$.
+Hence these leading blocks remain invertible in a neighborhood
+or in the truncated local ring. One can use the diagonal
+arithmetic clock basis in place of the unit axes, changing
+the nonzero diagonal factors by units.
+
+Prescribe all initial entries except the displayed dependent
+derivatives and their further coefficients. In other words
+supply $s_{22}$ and its first $r$ derivative at $r=0$, and
+$K_{22},K_{12},K_{13},U_1$ there. Supply the other functions
+on the whole initial slice. Solve the constraints successively
+in $r$. In degree $a$ their right sides use $s_{22}$ through
+$a+1$ and the remaining dependent fields through $a$.
+Tangential derivatives obey the same total-degree accounting
+as before. This removes precisely $16c_k$ entries. There are
+$6+3\cdot12=42$ second-order spatial entries, the same number
+of initial rates, and $4\cdot45=180$ source coordinates over
+the split field. Six constant spatial metric entries were fixed.
+This proves \eqref{eq:free}. The auxiliary count follows by
+equal parity dimensions and invertibility on each body block.
+The set of free coefficients is nested and the inversion
+triangular with respect to these bounds. Every higher free
+coefficient has every value available, proving the projection
+assertion.
+
+\paragraph{Convergence and genuine coupling.}
+Over characteristic zero both calculations are analytic Cauchy
+systems. For the constraints adjoin all first derivatives of
+$s_{22}$, evolving a tangential derivative by differentiating
+its normal derivative. For evolution do the same with $s,A_i$,
+using the first-order source equation to remove source time
+derivatives from the stress. Both enlarged systems are solved
+for the first normal derivative with at most first tangential
+derivatives. The compatibility relations propagate by equality
+of mixed derivatives. Cauchy--Kowalevski twice gives existence
+and uniqueness near the anchor. The gauge choice is local
+and available along a spacelike surface by normal geodesics
+and transport on the normals.
+
+For example choose at the anchor a small nonzero signal in
+a charged weight space, with its actual adjoint. Then for the
+central generator the time current in \eqref{eq:yangmills}
+is nonzero. Choose $U_2,U_3$ with nonzero commutator and
+keep their sizes fixed. These choices are free simultaneously.
+The gauge energy at the anchor is strictly positive. With
+bounded spatial derivatives of the source tending to zero
+with it and bounded remaining free entries, the signal stress
+there tends to zero. For the calibrated count the Einstein
+tensor is therefore nonzero on an open set of such data.
+The two ordered tests and the unit reset are realized by
+\cref{th:real} on a sufficiently small neighborhood. This
+is a local family with freely variable functions, including
+all charge components. No reduction by a Killing symmetry
+enters the construction.
+\end{proof}
+
+\begin{corollary}[Recovery without control at a moving edge]\label{cor:recover}
+For free data with coefficients over the arithmetic field in
+the corresponding real coordinates, every fixed output jet
+can be recovered exactly from the counts at good split primes.
+No uniform hypothesis on denominators in spatial layers whose
+degree increases with the prime is necessary. In the ordered
+analytic problem these arithmetic solutions are dense in
+each finite solution jet in the chart with a strict unit reset.
+\end{corollary}
+\begin{proof}
+Fix the jet first. Only finitely many scalar coordinates of
+the free data and finitely many divisions occur in the two
+recursions. Exclude their bad primes and work with $p>k+2$.
+Reduction then commutes with every step. The finite counts
+determine the missing coefficients since each free input
+has exactly one surviving extension in the stated orders.
+In a rational basis for the arithmetic Hermitian space,
+use rational components for both coordinates of an $F$ entry.
+Use the diagonal rational clock basis and normalize $\rho$
+by its value at the corner. Both split components of a
+coefficient are available by reflection or by running the
+two prime embeddings. Thus all arithmetic is rational.
+Compute denominator and
+absolute numerator bounds along the finite recursion by
+ordinary fraction arithmetic or height inequalities. Once
+the product of distinct good primes exceeds twice the product
+of the two bounds, distinct reduced fractions cannot give
+the same residues, by cross multiplication. For real analytic
+data approximate the finitely many free coordinates by rational
+ones and extend those by polynomials, retaining the required
+corner. The two analytic constructions apply. Continuity of
+the finite recursion and openness of the strict bound prove
+the last claim.
+\end{proof}
+
+The order of quantifiers differs from
+\secsrc{development}{325}{the full spatial-box theorem}.
+That theorem computes a whole spatial array at each prime.
+Here the later results at each prime agree under projection
+but only fixed orders are asserted across primes. An arbitrary
+collection of residues does not specify a real signal, and
+formal data without convergence hypotheses need not yield a
+spacetime neighborhood. Nor does a positive count single out
+initial conditions. For fixed free data it singles out the
+development. With the free data unobserved the count treats
+all their finite possibilities alike.

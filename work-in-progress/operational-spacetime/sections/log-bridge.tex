@@ -1,0 +1,288 @@
+\section{The information in a detour bounds the clock}
+\label{sec:logbridge}
+
+The variance in \cref{eq:detinverse} and the curvature
+in \cref{eq:countH} ask different second-order questions.
+One uses two copies of a threshold experiment, the other
+takes the second variation of a count. They bound one
+another sharply. Their comparison will distinguish
+a product of independent orders from a round metric.
+
+At any interior reference $y$, use spatial inputs
+$z\in\ker\alpha_y$ and the one-way price $\sigma_y$
+there as in \cref{thm:obsmetric}. At the original
+reference this is exactly the gauge with the measured
+mean $m$ of \cref{eq:countm} as one-way price. Write
+$p_y(U)=D\sigma_y(U)$ at a direction chosen with the
+corresponding cone measure. Its mean is zero. Let
+$\mu_y$ be the law on the dual rays represented at $y$ by
+\[
+            \lambda(a y+z)=a-p_y(U)^t z .
+\]
+It is a probability law on $S_y$, of mean $\alpha_y$.
+When shifting the reference we identify the laws by
+their rays, rescaling the representative as needed.
+
+These laws can be read on the quotient. The conditional
+limit of the extra time on a trial with near input $z$
+is $m(z)-p_y(U)^t z$ in the chosen frame. Its mean and
+the distribution of its fluctuations give the scalar
+law $\lambda(z)$. One can retain the extra time directly,
+or reuse the hidden far sample and refresh the threshold
+to determine all moments on a bounded interval. This
+description in a different observer's frame presumes
+the ability to sample in that frame. Alternatively
+compute the law from the reconstructed cone, which
+uses no clock away from the initial reference.
+
+\begin{theorem}[A geometric mean and two sharp variances]
+\label{thm:logbridge}
+For every interior $u$,
+\begin{equation}\label{eq:logbridge}
+ \frac{\mathcal T(u)}{\mathcal T(y)}
+     \le \exp\int\log\frac{\lambda(u)}{\lambda(y)}\,d\mu_y(\lambda)
+     \le\alpha_y(u).
+\end{equation}
+On the tangent plane $\ker\alpha_y$ set
+$v_y(z)=\mathbb E(p_y(U)^t z)^2$. For $d=n-1$,
+\begin{equation}\label{eq:twovariances}
+           \frac{M_y(z)^2}{n^2}\le v_y(z)
+                           \le H_y(z,z)\le d\,v_y(z).
+\end{equation}
+The middle and last constants are sharp. The last
+comparison is equality in every direction at $y$
+precisely for an even price in its mean convention,
+and at every observer precisely for a Lorentz cone.
+The middle comparison is equality at \emph{every}
+observer in all directions exactly for a simplicial
+cone, that is, a linear image of the positive orthant.
+
+Even at one fixed reference $y$, the geometric mean
+in \eqref{eq:logbridge} is within any fixed finite
+factor of the true ratio for all $u$ only for a
+simplicial cone. In that case the first inequality
+is always equality.
+\end{theorem}
+
+\subsection{What the symmetric interval records}
+
+Translate and dilate the interval to
+\[
+       B_y=2 I(y)-y=[-y,y].
+\]
+Its volume is $2^n W(y)$. It is compact, convex,
+origin-symmetric and has interior. An active
+supporting functional at its boundary, normalized to
+support one, is of the form $\pm\lambda$ with
+$\lambda\in S_y$. This follows from
+$B_y=\{w:|\lambda(w)|\le1,\ \lambda\in S_y\}$.
+At almost every boundary direction for cone measure
+the support is unique, by differentiability of the
+norm almost everywhere. Forgetting the sign gives
+exactly $\mu_y$.
+
+Indeed work before dilation in $I(y)$ with apex $y/2$
+for radial sampling. In the splitting at $y$ its lower
+boundary is $(\sigma_y(z),z)$ over $s_y(z)\le1/2$
+with $s_y$ the round-trip norm there. The cone of
+rays to any such patch has volume $1/(2n)$ times its
+projected volume, in product coordinates. Parametrize
+the solid by
+\[
+        (r,z)\longmapsto
+          ((1-r)/2+r\sigma_y(z),rz),\qquad 0<r<1 .
+\]
+Euler's identity gives absolute Jacobian $r^{n-1}/2$.
+The upper half is the reflection in $y/2$. Thus the
+direction of $z$ has exactly the required law.
+The signed supports on the two halves have opposite
+signs and the same distribution after sign removal.
+
+\subsection{From logarithmic interpolation to the bounds}
+
+Apply OpenAI's logarithmic Brunn--Minkowski theorem
+\cite{openailog} to $B_y$ and $B_u$. The logarithmic
+Wulff combination at parameter $t\in[0,1]$ has volume
+at least $|B_y|^{1-t}|B_u|^t$. Along a ray whose
+active support for $B_y$ is represented by $\lambda$,
+its radius is at most the radius for $B_y$ times
+$(\lambda(u)/\lambda(y))^t$. Indeed the support of
+$B_u$ in that dual direction is exactly $\lambda(u)$
+before normalization, attained at $u$. Integrate the
+$n$th powers of the radii to obtain
+\[
+   \left(\frac{|B_u|}{|B_y|}\right)^t
+       \le\int \left(\frac{\lambda(u)}{\lambda(y)}\right)^{nt}
+                                                     d\mu_y .
+\]
+Differentiate at zero from the right. All ratios range
+in a compact subinterval of $(0,\infty)$. This gives
+the first bound in \eqref{eq:logbridge}. The second
+is Jensen's inequality.
+
+Take $u=y+\epsilon z$. The first derivatives agree,
+so comparison of second derivatives yields
+\begin{equation}\label{eq:gapcov}
+ h_y(z,z)\ge\int \left(\frac{\lambda(z)}{\lambda(y)}\right)^2
+                                                  d\mu_y .
+\end{equation}
+On the tangent plane this is the middle inequality in
+\eqref{eq:twovariances}. For the last one use
+\cref{eq:countH}. In fact
+\[
+ d\,v_y(z)-H_y(z,z)
+    =\tfrac d2\,\mathbb E
+       \big[(p_y(U)+p_y(-U))^t z\big]^2 .
+\]
+Vanishing in all directions gives evenness of the
+price, by pairing the two gradients with $U$ and
+using continuity. The converse is immediate. The
+all-observer assertion follows from \cref{thm:directions}.
+
+For the first inequality in \eqref{eq:twovariances},
+the cone average of $|\lambda(z)|$ with $\lambda(y)=1$
+is at least $M_y(z)/n$. To see this, add the segment
+$[-\epsilon z,\epsilon z]$ to $B_y$. By the chord
+argument of \cref{eq:clocksupport} the volume increases
+by a factor at least $1+\epsilon M_y(z)$. Along each
+ray the old active support bounds the new radial
+factor by $1+\epsilon|\lambda(z)|$. Integrate and
+differentiate as before. Cauchy--Schwarz gives the
+squared bound. Thus the variance makes the lower
+constant in \cref{thm:obsmetric} polynomial in the
+dimension.
+
+\subsection{Global equality at a single reference}
+
+For the orthant the intervals are boxes. In $B_y$
+each pair of opposite faces receives probability
+$1/n$ by a diagonal change of variables, and
+$\mathcal T$ is a geometric mean. This gives equality
+in the first part of \eqref{eq:logbridge} as well
+as in \eqref{eq:gapcov}. All statements are invariant
+under linear changes of coordinates.
+
+Conversely take an exposed point $\lambda_0$ of $S_y$.
+There is a boundary $x$ of the primal cone with
+$\lambda_0(x)=0$ and $\lambda(x)>0$ for every other
+member of $S_y$. Subtract the minimum times $y$ from
+an exposing vector to obtain such an $x$. For
+$u=x+t y$, $0<t<1$, we have $W(u)=O(t)$, since
+the intervals stay bounded and lie between heights
+zero and $t$ for $\lambda_0$. On the other hand
+\[
+   \lim_{t\downarrow0}
+     \frac{\int\log(\lambda(x)+t)\,d\mu_y(\lambda)}{\log t}
+                          =\mu_y(\{\lambda_0\})
+\]
+by bounded convergence. A fixed factor comparison
+therefore requires mass at least $1/n$ at every
+exposed point. This forces the $(n-1)$-dimensional
+base to be a simplex. Indeed the closed convex hull
+of its exposed points is the whole base, as can be
+seen by approximating any support direction by
+differentiability directions of its support function.
+For a nonsimplicial base one can take $n+1$ exposed
+points and choose one of mass at most $1/(n+1)$.
+The overestimate along its approach is at least
+$t^{-1/(n(n+1))+o(1)}$.
+
+\subsection{Infinitesimal equality at all references}
+
+It remains to prove the assertion about equality in
+the middle of \eqref{eq:twovariances}. Equality there
+is equality in \eqref{eq:gapcov} on the full space,
+since both forms pair $y$ with any vector by $\alpha_y$.
+We show that such contact at every observer forces the
+measures on dual rays to stay fixed. The next estimate
+handles changes of active supports, including at corners.
+
+Fix any base $S_o$ to name the rays, and for a Lipschitz
+function $f$ on that base allow the widths of $B_y$
+to change independently to
+\[
+          |\lambda(w)|\le\lambda(y)\exp(\tau f(\lambda)),
+                 \qquad \lambda\in S_o .
+\]
+Let $F_y(\tau)$ be $1/n$ times the logarithm of the
+resulting volume. Uniformly for $y$ in a compact
+subset of the interior, as $\tau\to0$,
+\begin{equation}\label{eq:widthchange}
+     F_y(\tau)=F_y(0)+\tau\int f\,d\mu_y+O_f(\tau^2).
+\end{equation}
+Constants here may depend on the compact set, the
+cone and an auxiliary Euclidean norm.
+
+\claim{Proof of the width estimate.}
+Use the signed support set $A_y=S_y\cup(-S_y)$ and
+give both signs the same value of $f$ by ray
+identification. These functions are uniformly bounded
+and Lipschitz on $A_y$. The rescalings of the positive
+bases are smooth with uniformly bounded denominators
+away from zero, and the two signs are uniformly separated.
+For a Euclidean unit vector $\theta$ take $p$ attaining
+$M_y(\theta)=p^t\theta$ and $q$ maximizing
+$e^{-\tau f(q)}q^t\theta$ over $A_y$. Then
+\[
+        0\le M_y(\theta)-q^t\theta
+                         \le C|\tau|\,|q-p|.
+\]
+We show the mean of $|q-p|$ in angle is $O(|\tau|)$.
+The maximizers can be taken unique almost everywhere
+by differentiability. Keep them on the full rays.
+For $v=r\theta$ with $1\le r\le2$ and each coordinate
+vector $e_i$, sublinearity and the two supports give
+\begin{align*}
+ M_y(v+a e_i)+M_y(v-a e_i)-2M_y(v)
+        &\ge a|(q-p)^t e_i|-2C|\tau|\,|q-p|.
+\end{align*}
+Use $q$ on the more favourable side and $p$ on the
+other. Sum over $i$ with $a=(2n C+1)|\tau|$. Integrate
+over the annulus against a smooth nonnegative radial
+weight supported in its interior with positive integral.
+Moving the two translations onto the weight makes the
+left side $O(a^2)$ after integration. The right side
+dominates $|\tau|$ times the weighted integral of
+$|q-p|$, proving the mean bound.
+
+The radius in direction $\theta$ is now
+$e^{\tau f(q)}/(q^t\theta)$. Relative to the old
+radius it equals $1+\tau f(p)$ up to
+$O(\tau^2+|\tau|\,|q-p|)$, since the old supports are
+bounded above and below on the unit sphere. Integrate
+the powers and take the logarithm. The first term uses
+the old cone law, as required in \eqref{eq:widthchange}.
+
+\claim{Apply the same supporting inequality twice.}
+Logarithmic interpolation from $B_y$ to the body of
+changed widths at $u$ gives
+\[
+ F_u(\tau)-F_y(0)\le
+     \int\left(\log\frac{\lambda(u)}{\lambda(y)}
+                                      +\tau f(\lambda)\right)d\mu_y .
+\]
+The allowed widths only need to bound the new supports
+from above. Thus for small $\tau$ of either sign,
+\begin{align*}
+ \tau\int f\,d(\mu_u-\mu_y)
+  &\le G_y(u)+O_f(\tau^2),\\
+ G_y(u)&=\int\log\frac{\lambda(u)}{\lambda(y)}\,d\mu_y
+                       -\log\frac{\mathcal T(u)}{\mathcal T(y)} .
+\end{align*}
+Taking $|\tau|=\sqrt{G_y(u)}$ near $y$ gives
+$\big|\int f\,d(\mu_u-\mu_y)\big|=O_f(\sqrt{G_y(u)})$,
+including zero gap by taking a limit. If the second
+derivatives agree at $y$, then
+$G_y(u)=o(|u-y|^2)$. The derivative of each such
+expectation is zero there. Equality at every observer
+therefore makes $\mu_y$ constant along line segments,
+since Lipschitz functions separate probability measures
+on the compact base.
+
+Finally $\alpha_y=\int\lambda/\lambda(y)\,d\mu_y$
+in fixed ray names. Integrating the derivative of
+$\log\mathcal T$ along any segment with this one
+unchanging measure gives equality throughout the first
+part of \eqref{eq:logbridge}. The single-reference
+argument now proves simpliciality. This completes
+\cref{thm:logbridge}.

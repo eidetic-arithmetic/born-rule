@@ -1,0 +1,218 @@
+\section{Exchanging the two destinations}\label{sec:reciprocity}
+
+Instead of another reading in the same roles, reverse
+which demand is near and which is amplified. The two
+roles of a specimen must retain the same limiting
+direction. One may, for example, keep a copy of the
+requested counts and issue them at the second scale.
+Fresh thresholds are used throughout. Let $m_\times$
+be the mean product of the two signs with roles swapped.
+There is also a measurement without a marked ordering.
+Choose one of the two orders by a fair coin, and negate
+the returned sign for the second order. Do this twice
+with fresh coins on the same pair and call the resulting
+mean product $J$.
+
+\begin{theorem}[Reciprocity and dimension]\label{thm:reciprocity}
+For the counted directions of \cref{thm:detour},
+\[
+                  m_\times=1/d,\qquad
+                  2J=m_2-1/d .
+\]
+Thus swapping yields the dimension even when the one-way
+law is anisotropic or irreversible. Furthermore, for
+\emph{any} common symmetric direction law of full support,
+giving probability one to differentiability points,
+$J=0$ if and only if the delivery cone is Lorentzian.
+No prior dimension, uniform angular sampling or rank
+test is needed for this last equivalence.
+\end{theorem}
+\begin{proof}
+For signs on directions $u,w$ the mean is
+$a(u,w)=r(u)-u^t P(w)$ as in \cref{sec:nets}. Hence
+\[
+ J=\tfrac14\mathbb E(a(U,W)-a(W,U))^2,\qquad
+ m_\times=\tr\big((\mathbb E[U P(U)^t])^2\big).
+\]
+In the second identity all terms involving $r$ vanish
+by centering and symmetry. For counted directions the
+matrix is $I/d$ by the integration in
+\cref{eq:detmatrix}. This proves both formulas.
+
+For a general law use its own mean $\bar p$ in the
+definitions of $P$ and $r$. If $J=0$, integrate the
+symmetric kernel in its second argument. This gives
+$r=0$ almost everywhere and then everywhere. Therefore
+$f$ is linear. The remaining equality reads
+$u^t P(w)=w^t P(u)$ for almost every pair. Integrate
+after multiplying by $w$ to obtain
+\[
+                  C P(u)=\mathbb E[W P(W)^t]\,u .
+\]
+Thus $P(u)=L u$ almost surely for a fixed matrix $L$.
+Symmetry and spanning force $L=L^t$. Pairing with
+$u$ gives $u^t L u=1$ on a full-measure set and by
+continuity on the whole boundary. This makes $L$
+positive definite and the cone Lorentzian. Conversely
+in a Lorentz service the sign mean is minus a symmetric
+scalar product of the two directions.
+\end{proof}
+
+The crossed test uses two signs in a preassigned order.
+Measuring only $J$ needs two independently randomized
+orders. Each individual signed output with that
+randomization is marginally fair. A lower bound for one
+kind of reuse need not apply to the other.
+
+\subsection{A single growing experiment without any rate assumption}
+
+The iterated limits in \cref{sec:detour} avoid comparing
+the unknown rate of convergence in \cref{lem:fekete}
+with the amplification. A local question looks harder.
+If the far scale grows extremely fast, could a small
+error in its total price overwhelm the whole near
+detour? The following statement controls differences
+on that smaller scale, without a convergence rate,
+a smooth front or bounded overhead.
+
+\begin{lemma}[Mean convergence of distant increments]
+\label{lem:increments}
+Let $l,q_l$ be positive integers tending to infinity
+at arbitrary relative rates. For fixed $a\in\R^p$ set
+$A=\lfloor l a\rfloor$, $B=\lfloor l q_l b\rfloor$
+componentwise. Then
+\[
+ I_l(a,b)=\frac{T(B)-T(B-A)}{l}
+                    \longrightarrow D\sigma(b)[a]
+                          \quad\text{in }L^1_{\rm loc}(db).
+\]
+The convergence also holds locally in the joint variables
+$(a,b)$.
+\end{lemma}
+\begin{proof}
+Put $F_l(b)=T(\lfloor l q_l b\rfloor)/(l q_l)$.
+It tends locally uniformly to $\sigma$ by
+\cref{lem:fekete}. In the integral of $I_l$ against a
+smooth compactly supported function $\phi$, transfer
+the difference to the test function. The result is
+\[
+ \int F_l(b)\,q_l\{\phi(b)-\phi(b+A/(lq_l))\}\,db
+             \longrightarrow-\int \sigma(b)D\phi(b)[a]\,db .
+\]
+This proves weak convergence to $p_b a=D\sigma(b)[a]$.
+Since $-T(-A)/l\le I_l(a,b)\le T(A)/l$, it also holds
+against bounded measurable tests of bounded support
+by approximation.
+
+For strong convergence fix any auxiliary $w$ and put
+$W=\lfloor l w\rfloor$. Subadditivity gives
+$I_l(a,b)\ge I_l(w,b)-T(W-A)/l$. Thus
+\[
+ (p_b a-I_l(a,b))_+\le
+ \left(p_b a-\frac{T(W)-T(W-A)}l\right)_+
+                       +\frac{T(W)}l-I_l(w,b).
+\]
+On taking integrals on a bounded set the right side
+converges to the integral of
+\[
+              (p_b a-\sigma(w)+\sigma(w-a))_+
+                                +\sigma(w)-p_b w .
+\]
+We may take the pointwise minimum of the last expression
+over any finite list of $w$ before integrating, by using
+the respective inequalities on a fixed measurable
+partition according to the minimizing index. Exhaust
+the rational vectors starting with zero. At differentiability
+points the infimum is zero. Indeed by continuity one
+can use $w=t b$ and let $t\to\infty$, since
+$\sigma(tb)-\sigma(tb-a)\to p_b a$ and
+$\sigma(tb)=p_b(tb)$. The summands are nonnegative
+and the first choice gives a bounded majorant. This proves
+vanishing of the integrated positive part. Weak convergence
+now gives the other part too. The increment bounds on
+compact sets of $a$ give joint convergence by integration.
+\end{proof}
+
+\begin{corollary}[No preliminary search for the dimension]
+\label{cor:onepass}
+For each trial sample two independent count vectors
+uniformly from the integer box $[-l,l)^p$. Use a sampled
+vector $A$ for a near request and
+\[
+             q_l A+\zeta,\qquad
+             \zeta\text{ uniform in }\{0,\ldots,q_l-1\}^p ,
+\]
+for its far version. The correction is independent and
+can be stored with the vector. Then the limiting $J$
+of \cref{thm:reciprocity} exists and tests the Lorentz
+property exactly for any $q_l\to\infty$. For
+$q_l=o(l)$ the correction may be omitted.
+\end{corollary}
+\begin{proof}
+Realize the two versions as $\lfloor l a\rfloor$ and
+$\lfloor l q_l a\rfloor$ for a common uniform real point
+$a$ of $[-1,1)^p$. Apply \cref{lem:increments} in each
+order. Away from $s(a)=0$ normalization uses
+$R(\lfloor l a\rfloor)/l\to s(a)$. The exceptional
+set has measure zero, and bounded sign means give
+convergence of all required moments. Projected box
+directions have full support and are symmetric and
+absolutely continuous with respect to cone measure.
+For the last assertion changing the far request by
+$\zeta$ affects the normalized-by-$l$ increment by
+$O(q_l/l)$ by the unit request bounds.
+\end{proof}
+
+This procedure needs only the task alphabet, with no
+chosen subspace or lower speed bound. The generally
+nonuniform directions do \emph{not} give $m_\times=1/d$.
+The matrix rank test by fixed near tasks still works,
+since a covector distribution with constant projection
+on some nonzero direction would give the dual body zero
+width by the support argument of \cref{thm:netinverse}.
+One can also use the centered cycle test of
+\cref{thm:netcycle} for the rank, using positivity of
+the covariance in place of its numerical lower bound.
+After choosing independent task columns, the counted
+experiment on just those $d$ columns has bounded
+acceptance regions on scaling by the deadline. For
+example at a fixed sufficiently large cutoff the
+box no longer clips the norm ball. Both versions then
+use \cref{lem:increments} with the same acceptance test
+on the near vector, and give the counted identities.
+An increasing cutoff also works there since $T\ge\sigma$.
+
+\subsection{Why the far samples must resolve small differences}
+
+There is a failure even on the integer line if the far
+versions are restricted to bare large multiples. Choose
+$N_1=256$, $N_{j+1}=N_j^4$. With least nonnegative
+residues $r_j=n\bmod N_j$ set
+\[
+ h_j(n)=\min\{r_j/\sqrt{N_j},\,N_j-r_j\},
+ \qquad T(n)=|n|+\Big\lceil\sup_j h_j(n)\Big\rceil .
+\]
+Each $h_j$ is shortest directed distance from zero on
+a cycle with forward price $1/\sqrt{N_j}$ and reverse
+price one. The supremum and rounding preserve
+subadditivity. For $n<0$ the extra cost equals $|n|$
+by using arbitrarily large cycles. For $n>0$ its ratio
+to $n$ tends to zero by bounding any finite initial
+set of terms and using $h_j(n)\le n/\sqrt{N_j}$ on
+the tail. The limit law $x_++2(-x)_+$ gives a Lorentz
+cone.
+
+Use $l=N_j^{1/4}$ and $q_l=N_j/2$ on this subsequence.
+Take positive $A,B$ between $l/2$ and $l$ and use
+$q_l B$ with no correction. Earlier cycles contribute
+$O(\sqrt{N_{j-1}})=o(l)$ to the extra prices at
+$q_l B$ and $q_l B-A$, later ones $O(l/\sqrt{N_j})$.
+For even $B$ the current cycle gives respectively
+zero and $A$. For odd $B$ it gives two values near
+$\sqrt{N_j}/2$ differing by $A/\sqrt{N_j}$.
+Consequently the conditional sign mean tends uniformly
+to $-1/3$ for even $B$ and $-1$ for odd $B$, using
+$R(A)/A\to3/2$. Opposite parities of $A,B$ on this
+event of positive limiting probability therefore give
+a spurious positive reciprocity error. The macroscopic
+price alone cannot justify this sampling shortcut.

@@ -1,0 +1,87 @@
+% Build in this directory with latexmk -pdf -halt-on-error -outdir=.build One-Arithmetic-Experiment.tex
+\documentclass[11pt]{article}
+\usepackage[paperwidth=7.65in,paperheight=10.45in,left=.90in,right=.90in,top=.92in,bottom=.95in,headheight=15pt,headsep=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{172F43}
+\definecolor{sea}{HTML}{046960}
+\usepackage[colorlinks=true,allcolors=sea,bookmarksnumbered,
+pdfauthor={Jason Gray and Nick Etz},pdftitle={One Arithmetic Experiment}]{hyperref}
+\usepackage[capitalize,noabbrev]{cleveref}
+\newcommand{\Q}{\mathbb Q}\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\T}{\mathcal T}\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathcal E}\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathrm U}\newcommand{\SU}{\mathrm{SU}}\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\SL}{\mathrm{SL}}\newcommand{\SO}{\mathrm{SO}}\newcommand{\id}{\mathrm{id}}
+\newcommand{\dd}{\mathrm d}\newcommand{\ad}{\operatorname{ad}}
+\DeclareMathOperator{\End}{End}\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\tr}{tr}\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\diag}{diag}\DeclareMathOperator{\Herm}{Herm}
+\DeclareMathOperator{\im}{im}\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Ric}{Ric}\DeclareMathOperator{\Ein}{Ein}
+\newtheoremstyle{entry}{9pt}{6pt}{\itshape}{}{\bfseries\color{ink}}{.}{.45em}{}
+\theoremstyle{entry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\textcolor{sea}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\thesubsection}{.7em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{ink}}{}{0pt}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}One Arithmetic Experiment}
+\fancyhead[R]{\small\sffamily\color{sea}Gray \& Etz}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}\clubpenalty=8000\widowpenalty=8000
+\newcommand{\baseurl}{https://github.com/Jason1649/Math/blob/0be8065082283fc081b5b3079e89103f37c2b871/research/arithmetic-to-physics}
+\newcommand{\prior}[3]{\href{\baseurl/#1\#L#2}{#3}}
+\newcommand{\secsrc}[3]{\prior{sections/#1.tex}{#2}{#3}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\small\color{sea} EIDETIC ARITHMETIC \quad / \quad RESEARCH DRAFT \quad / \quad 27 DECEMBER 2026}\par
+\vspace{14pt}
+{\sffamily\bfseries\huge\color{ink}One Arithmetic Experiment\par}
+\vspace{8pt}
+{\large Jason Gray and Nick Etz\par}
+\vspace{4pt}
+{\small With AI assistance from OpenAI Codex, GPT-6 Luna,\\
+GPT-6.3 Astra and GPT-6.2 Sol\par}
+\end{center}
+\input{opening}
+\tableofcontents
+\input{register}
+\input{clock}
+\input{sense}
+\input{rational}
+\input{overlap}
+\input{lifts}
+\input{endpoint}
+\input{equations}
+\input{count}
+\input{development}
+\input{gate}
+\input{quotient}
+\input{resolution}
+\input{inverse}
+\input{phase}
+\input{vertices}
+\input{causal}
+\input{separation}
+\input{intrinsic}
+\input{smooth}
+\input{one-signal}
+\input{control}
+\input{obstruction}
+\input{trees}
+\input{action}
+\input{effective}
+\input{packets}
+\input{excess}
+\input{joint}
+\input{vacuum}
+\end{document}

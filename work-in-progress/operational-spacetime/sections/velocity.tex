@@ -1,0 +1,231 @@
+\section{Velocity from records at one date}\label{sec:velocity}
+
+We can now make a more direct connection. Take the two
+experiments of \cref{thm:triangle,thm:agreement} on the
+\emph{same} finite command graph. Do not add a net
+delivery instruction, a substitution symmetry or any
+observation of motion. Ask instead which records can
+actually be produced at one specified date and return
+label. How many remain a fixed distance apart? We will
+obtain a dimension, a velocity region and a condition
+under which that region is round.
+
+Assume the triangular clock certificate, finite observed
+dimension and the circuit test for isometric calibration
+of \cref{sec:readloop}. Use the positive edge prices $t_e$
+of \cref{sec:returns}. The root is $o$ and its record
+space is $E$. Write $R_e,b_e$ for the orthogonal part
+and shift of the affine command in local frames. Align
+the frames by the linear parts of the outward paths
+$P_i$, without moving their origins. In this convention
+all the $R_e$ belong to the compact group
+\[
+     K=\overline{\{R_X:X\text{ a root return}\}}\subset O(E).
+\]
+Indeed a closed submonoid of a compact matrix group is
+a group, since positive powers of each element approach
+the identity along a subsequence. In aligned frames the
+linear part of $P_i$ is the identity and
+$R_e=R_{P_i e Q_j}R_{P_j Q_j}^{-1}$. In particular
+the short loops generate a dense subgroup of $K$.
+For paths $X,Y$ in succession write
+\[
+       b(XY)=b(X)+R_X b(Y),\qquad R_{XY}=R_X R_Y .
+\]
+There is a constant $B$ with $|b(X)|\le B t(X)$
+for all paths, since $B=\max_e |b_e|/t_e$ suffices.
+Write $g(X)$ for the separate clock group label, and
+$\tau$ for its primitive date. On returns $t(X)=\tau(g(X))$.
+The clock kernel and the compact linear group $K$ here
+need not be related.
+
+\begin{theorem}[The full velocity region at a fixed tag]
+\label{thm:velocity}
+There is a nonempty compact convex $K$-invariant set
+$C\subset E$ such that, uniformly over every choice of
+label $h$ of date $t$,
+\begin{equation}\label{eq:velocityset}
+       \mathcal V(t,h)=\{b(X)/t:X\text{ a root return},
+                                  \ g(X)=h\}\longrightarrow C
+\end{equation}
+in Hausdorff distance as integer $t\to\infty$.
+Put $D=\spn(C-C)$, $d=\dim D$, and let $v$ be the
+common projection of $C$ onto $D^\perp$. Then $K$ fixes
+$v$. Every record at date $t$ is within a bounded
+distance of $tv+D$. On any compact part of the relative
+interior of $C$ the converse holds with bounded error.
+For every $x$ there, $tx$ is within a uniform constant
+of an actual record of \emph{each} prescribed late label.
+\end{theorem}
+
+\begin{proof}
+\claim{Steering and exact labels.}
+Take $C$ initially to be the set of all cluster points
+of normalized returns at dates tending to infinity.
+It is nonempty compact by the bound on $b$ and existence
+of arbitrarily late returns. Prefixing any fixed return
+costs a bounded time and shift, so $C$ is invariant under
+$K$. For $\epsilon>0$ there is a finite menu of root
+returns whose rotations form an $\epsilon$-net of $K$
+in operator norm. Let their dates be at most $L$.
+After any prefix one of them makes the accumulated
+rotation within $\epsilon$ of any desired member of $K$,
+by approximating the relative rotation. The menu and its
+cost need not be uniform in $\epsilon$.
+
+Fix a convex combination $\sum_j\lambda_j x_j$ of
+finitely many points of $C$. Choose a block $X_j$ for
+each point, with date $n_j$ as large as needed, giving
+$b(X_j)/n_j$ within $\epsilon$ of $x_j$. In particular
+take $L/n_j\le\epsilon$. Let $T_0$ be a date from which
+all clock labels are realized. At target date $t$ use
+\[
+          \left\lfloor
+              \frac{\lambda_j(t-T_0)}{n_j+L}\right\rfloor
+\]
+copies of each block, steering before each to within
+$\epsilon$ of the identity. The remaining date is at
+least $T_0$. If the prefix label is $g$, choose a
+final return of label $g^{-1}h$. Its date is exactly
+the remaining one. This is where the late-label
+conclusion in \cref{thm:triangle} is needed.
+
+The sum of all steering dates and the final date is at
+most $T_0+\epsilon t+\sum_j(n_j+L)$, by subtracting
+the dates of the chosen blocks. Their unwanted shifts
+are bounded by $B$ times this quantity. The rotations
+cost at most another $B\epsilon t$ in displacement error,
+and the missing fractions of the target combination
+cost at most $B(T_0+\epsilon t+\sum_j(n_j+L))$.
+First let $t$ grow, then shrink $\epsilon$. Every such
+combination is attained asymptotically at every label.
+This proves convexity. A finite net of $C$ gives the
+uniform inner approximation. The outer one follows from
+the definition by cluster points.
+
+\claim{A bounded remainder.}
+The subspaces $D$ and $W=D^\perp$ are invariant, and
+$K$ fixes $v$ by uniqueness of the projection.
+On $W$ subtract the common velocity by writing
+\[
+                a(X)=\operatorname{proj}_W b(X)-t(X)v .
+\]
+These shifts still compose by the same rule. Their
+normalized cluster set is zero. In fact they are bounded
+on all returns. Take a fixed steering menu of accuracy
+$1/4$ and let $L'$ bound the norms of its corrected
+shifts. If $|a(X)|>2L'$ for some return, repeat this
+one block with steering to the identity before each
+copy. In the direction of $a(X)$ each repetition,
+including the steering, gains at least
+$3|a(X)|/4-L'>0$ at bounded time per repetition. This
+contradicts the zero normalized cluster set.
+
+\claim{Fill the interior to bounded precision.}
+For a compact subset of the relative interior choose
+$\eta>0$ such that every relative $2\eta$-ball about
+its points lies in $C$. By \eqref{eq:velocityset} take
+one fixed large integer block date $n$ at which all
+points of $C$ can be approximated to within $\eta$
+in normalized units. Aim at $x$ in the compact subset.
+Suppose the error in $D$ after $k$ blocks from $kn x$
+is $e$, $|e|\le n\eta$. In the frame after the prefix
+with rotation $R$, request the next block near
+$R^{-1}(x-e/n)$. This belongs to $C$. The new error
+in $D$ is again at most $n\eta$. The initial error is
+zero. Stop with remaining date between $T_0$ and
+$T_0+n-1$ and finish with the prescribed tag as before.
+The bounded remainder in $W$ and the bounded last
+block give the assertion.
+\end{proof}
+
+\subsection{Computing the dimension without taking a limit}
+
+\begin{theorem}[Which shifts accumulate?]\label{thm:cocycle}
+Solve the finite least-squares problem
+\[
+        \min_{\substack{z_i\in E\\ w\in E^K}}
+                 \sum_{e:i\to j}
+            \|b_e-t_e w-z_i+R_e z_j\|^2 ,
+\]
+where $E^K$ is the space fixed by all $R_e$.
+The smallest common invariant subspace containing
+the residual vectors is exactly $D$ of \cref{thm:velocity}.
+The projection of $w$ onto $D^\perp$ is $v$.
+With separation measured by $\sqrt L$, the maximum
+number of records pairwise more than $\rho$ apart at a
+single specified late label of date $t$ is
+\[
+               \asymp (1+t/\rho)^d\qquad(\rho\ge1)
+\]
+uniformly in the label. At every fixed positive resolution
+the exponent is $d$.
+\end{theorem}
+
+\begin{proof}
+For any choice of the variables let $D'$ be the invariant
+span of the residuals. In the orthogonal complement
+the point shifts telescope along returns to
+$t w+z_o-R_X z_o$ after projection. Thus $D\subseteq D'$.
+
+Conversely on $W=D^\perp$ the corrected affine return
+actions of the preceding proof have a bounded orbit.
+Their closure is a compact group of Euclidean motions.
+Indeed the shifts are bounded and the rotations compact,
+and in a compact closure of powers one recovers the
+inverse by taking differences of exponents of close
+powers. Averaging the orbit by Haar probability gives
+a common fixed point $z_o$. Set $z_i=a(Q_i)+R_{Q_i} z_o$.
+The returns $P_i Q_i$ and $P_i e Q_j$ both fix $z_o$,
+hence cancelling the affine map of $P_i$ gives
+$a(e)=z_i-R_e z_j$. So the least-squares error on $W$
+is zero with $w=v$. The two orthogonal invariant
+summands give independent minimizations, including for
+the fixed vectors. Every minimizer therefore has all
+residuals in $D$, proving equality. The formula for
+the projected velocity follows by taking long returns.
+The invariant span is computed by repeatedly adjoining
+images of a basis until the dimension stops increasing.
+
+For the count, a ball of radius $Bt$ in the growing
+directions and a bounded thickness in the others give
+the upper bound by packing. For the lower bound take a
+closed relative ball in the interior and use the last
+part of \cref{thm:velocity}. Choose a grid on its
+$t$-dilate of spacing greater than $\rho$ plus twice
+the approximation constant. Use a single point if
+necessary. In dimension zero the bounded remainder
+alone gives the result. The proof also works with
+constants depending on any fixed smaller resolution.
+\end{proof}
+
+Thus if equal clock replies already have zero loss,
+there is no growing spatial direction. More generally
+even a sublinear diameter at each fixed return label,
+uniformly in the label, forces $d=0$. A finite date
+ambiguity cannot supply the spatial records in this
+theorem. Conversely a bounded record cloud can still
+have infinitely many exact points, for example rotations
+of a marked point through an irrational angle together
+with an idle command.
+
+The dimension price here is a packing exponent for
+reachable records. It need not be the dimension of the
+whole span in \cref{thm:agreement}. Nor does it assert
+that distinguishing two nearly equal records needs
+only one raw comparison.
+
+For instance, let the date-one commands on a plane
+be a unit step in the first coordinate, a quarter turn
+about the origin and an idle step. Flip a parity label
+on a turn or an idle step. All large dates admit both
+tags. The velocity body is the unit diamond by the
+triangle inequality, the rotations of the unit step and
+convexity. At date $t$, position $(x,y)$ has prescribed
+tag $t-x-y$ modulo two. Every lattice point in the
+diamond of radius $t-3$ occurs at its required tag by
+taking translations in cyclic order of directions,
+using three turns and filling the time with idle steps.
+The opposite tag can miss the point forever along a
+fixed date parity. Bounded error in the interior is
+therefore a substantive qualification.

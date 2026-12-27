@@ -1,0 +1,391 @@
+\section{A common clock test for radiation and matter}\label{sec:vacuum}
+
+The history count is uniform on allowed free entries. This
+does not make it a vacuum prescription. We ask whether one
+additional interference test determines a regular state of
+the propagating degrees of freedom of a stationary reference.
+There is a useful check here. The test must give both the
+right occupation of each charge and an allowed price on the
+two physical gravitational polarizations.
+
+\subsection{The tested directions}
+
+Use the flat empty solution of the calibrated density and
+the linearization in \eqref{eq:wavepair}. We first use only
+finite lists of nonzero Fourier modes and then remove the
+frequency boxes. For example on a unit coordinate three-torus
+with diagonal arithmetic spatial metric we can take real
+sines and cosines on integer covectors, with the common volume
+unit fixed. The coefficient in \eqref{eq:weight} includes
+their mean square. The rational spatial axes and the compact
+real form over $F$ permit rational bases and rational Gram
+matrices with this volume normalization. The frequency can
+be real, since it will only be used as a gain. The torus is
+a convention for linear mode measurements. We do not assume
+that the corresponding compact nonlinear data pass the
+second-order test of \cref{th:obstruction}.
+
+Here is a count in each nonzero spatial covector direction.
+A transverse spatial vector has two coordinates, one such
+space for each of the twelve generators. A transverse
+symmetric traceless tensor is a traceless symmetric form on
+a two-plane, with two coordinates. These are the entire
+neutral solution space in this mode modulo gauge. Indeed
+choose a spatial orthonormal basis with the first direction
+along the covector. In temporal gauge the linear Gauss
+constraint kills the first electric component and residual
+internal gauge removes the first potential. In Gaussian
+coordinates the scalar constraint kills the sum of metric
+entries 22 and 33, and the momentum constraint kills that
+sum of rates and entries 12 and 13 of the rates. A spatial
+coordinate change removes the three metric entries with a
+first index. A normal displacement changes the initial
+rate by twice a spatial Hessian up to sign, removing the
+remaining 11 rate. These operations are invertible at
+nonzero covector and the field equations propagate the
+representative. There are $2+24$ neutral polarizations.
+The measured curvature and gauge strength detect all of
+them over a time interval. For example the second time
+derivative of the transverse metric is minus frequency
+squared times its value, and its half up to sign is the
+time-time tidal curvature. There is no free longitudinal
+oscillator. The charged one-packet equation on the same
+slice has Hermitian Hamiltonian $H$ with eigenvalues
+$\pm\nu$ at this covector, $\nu$ the positive clock frequency,
+since its Fourier symbol squares to $\nu^2 I$.
+
+Use inverse classical time on perturbation labels, the
+convention for moving an instruction between clock cuts.
+On the neutral and individual packet directions respectively
+its generator is
+\[
+       B(q,v)=(-v,\nu^2 q),\qquad Bf=iH f,\qquad J=B/\nu .
+\]
+Thus $J^2=-I$ and the quarter-turn is read from that same
+continuation in both cases. On the neutral space
+\begin{equation}\label{eq:groundmetric}
+  g_+(a,b)=\Omega(a,Jb),\qquad
+  g_+(a,a)=\sum_{\nu} \big(\nu C(q,q)+\nu^{-1} C(v,v)\big)>0
+                   \quad(a\ne0).
+\end{equation}
+The sum uses mutually orthogonal frequency blocks.
+This test of a stationary solution is made on its propagating
+linearized modes. A standing input here is the use of the
+increasing time direction of the clock. Zero frequencies
+are set aside.
+
+\subsection{A price with two arms and both signs of the pulse}
+
+For neutral directions put $U_t(a)=W(ta)$ in
+\eqref{eq:displace}. For a packet use
+\[
+            \gamma(f)=c(f)+a(f),\qquad U_t(f)=\exp(it\gamma(f)).
+\]
+The latter exponential uses just two terms since
+$\gamma(f)^2=\|f\|^2 I$. In the neutral expression $t$ is
+an instruction size, independent of the elapsed time used
+to evaluate $B$. Use the common comparison
+\begin{equation}\label{eq:annihilation}
+ \begin{split}
+      D_t(u)&=U_t(u)-I,\qquad
+      L_t(u)=D_t(u)+\frac{i}{\nu}D_t(Bu),\\
+      \mathcal P(u)&=\lim_{t\to0}
+           \frac{\varphi(L_t(u)^*L_t(u)+
+                         L_{-t}(u)^*L_{-t}(u))}{2t^2}.
+ \end{split}
+\end{equation}
+Here $\varphi$ is the state, equivalently the list expectation
+on finite preparations before the limiting experiment.
+Require $\mathcal P=0$ on a resolving list. Use a basis of
+neutral positions $(q,0)$ on each block, with the corresponding
+rate directions supplied by $B$, and a complex orthonormal
+packet eigenbasis of both frequency signs. Use commuting
+neutral and packet operations at the empty solution. They
+have such a realization in the blank and physical positions
+of \cref{th:joint} as proved below. In the packet test adding
+the two squared prices cancels terms of odd parity. The test
+can be measured with a record of whether a write or removal
+was tried and does not require a parity-changing expectation.
+
+The phase $i$ and the real gain can be approximated in the
+common list convention of \cref{sec:execute}. The comparison
+is a linear combination of arms, so its norm is read with
+the known common attenuation of a filter. First form limits
+of finite word comparisons at fixed rational pulse sizes,
+then take the small-pulse limit. On the neutral position
+basis $Bu=(0,\nu^2 q)$, so one may equivalently use the
+rational direction $(0,q)$ and gain $i\nu$ in the second
+arm. These agree in the regular infinitesimal limit. In
+the initial rational test we use this last version, so
+no continuity in an irrational instruction is presumed.
+
+\begin{theorem}[Unique simultaneous reference on nonzero modes]\label{th:vacuum}
+Use the answer comparison \eqref{eq:least} with the stated
+accuracy, and require the vanishing prices \eqref{eq:annihilation}
+in a limit of the finite experiments. The test itself forces
+continuity on the tested rational neutral directions and,
+as soon as a neutral pair is tested, the real character in
+\cref{th:phase}. The state on the indicated algebra is unique.
+It has
+\begin{equation}\label{eq:vacuum}
+   \varphi(W(x))=\exp(-\pi g_+(x,x)/2),\qquad
+                 Q=\mathbf 1_{\{H<0\}}
+\end{equation}
+on radiation and on the one-packet occupations, respectively,
+with factorization between the two. It is attained by
+repetitions of the transition of \cref{th:joint}. The laws
+are consistent on adding modes. There is no requirement of a
+postulated representation of canonical bosonic commutators
+or an assumed list of occupied positions.
+\end{theorem}
+
+\begin{proof}
+We give the argument including regularity. On any finite
+list extract a subsequence of the rational word expectations
+and the answer characters converging on their countable set
+of arguments. Positivity gives a cyclic realization by taking
+the inner product of words and completing modulo zero norm
+as in \cref{th:fluctuation}. Denote its unit vector by $\xi$.
+The translations are unitary there. By \cref{th:phase} the
+answer acts as a character on fixed rational words, so far
+possibly discontinuous. One may replace the prepared
+reference by the exact ray at each prime with vanishing
+error in any fixed word.
+
+Write $u=(q,0)$ and $v=(0,q)$. Let
+$z=\varphi(W(tu)-I)$ and $w=\varphi(W(tv)-I)$. The two
+signs in the price imply
+\[
+                   z+i\nu w=o(t),\qquad
+                   \bar z+i\nu\bar w=o(t).
+\]
+Hence $z,w=o(t)$ and both translations tend strongly to
+identity on $\xi$ by their squared distances. For some small
+fixed nonzero rational $s$, $\varphi(W(sv))\ne0$. Conjugating
+$W(sv)$ by $W(tu)$ changes its expectation by a quantity
+tending to zero. By the finite permutation identity the
+ratio is the limiting character at $st\,\Omega(u,v)$.
+The factor $s\Omega(u,v)$ is nonzero rational. This proves
+continuity of the character on $\Q$ at zero. In applying
+the multiplication law to rational data here one may use
+the exact rational mode matrix, with the normalized spatial
+mean in \eqref{eq:wavepair}. By \cref{th:phase} the character
+is forced, including the eventual denominator condition.
+The multiplication law now gives strong continuity on the
+span of all words applied to $\xi$, by commuting the small
+translation to the right. Unitarity and products give a
+unique regular extension to real instructions.
+
+\paragraph{Radiation.}
+For a real direction write $W(tu)=e^{it\Phi(u)}$ by the
+one-parameter unitary group theorem. Set
+$S_t(u)=(W(tu)-W(-tu))/(2i)$. Subtracting the two signed
+arms gives
+\[
+            \|(S_t(u)+i\nu S_t(v))\xi\|=o(|t|).
+\]
+The commutator of the two sine operators is $O(t^2)$ in
+norm by \eqref{eq:weylproduct}, since the difference between
+the two order phases is $O(t^2)$. Expanding the squared norm
+therefore gives $\|S_t(u)\xi\|^2+\nu^2\|S_t(v)\xi\|^2=O(t^2)$.
+By the spectral theorem and Fatou's lemma applied to
+$\sin^2(t y)/t^2$ along rational $t\to0$, the vector lies
+in both generator domains. Taking the limit yields
+\begin{equation}\label{eq:kill}
+                   (\Phi(u)+i\Phi(Ju))\xi=0 .
+\end{equation}
+The generators act real linearly on this common vector
+domain, by differentiation of the multiplication law.
+Since $J^2=-I$, \eqref{eq:kill} extends to the basis rates
+and all their real combinations as well.
+
+Let $A$ be any bounded packet observable and
+$F_A(x)=\varphi(A W(x))$. Differentiate by multiplying on
+the right or left by $W(tu)$. The right insertion of
+$\Phi(u)$ gives $-i\partial_u F_A-\pi\Omega(x,u)F_A$
+and the left insertion gives
+$-i\partial_u F_A+\pi\Omega(x,u)F_A$ as a matrix element
+with the generator on the bra. Use \eqref{eq:kill} on
+the right and its adjoint on the left. Adding the two
+relations gives
+\[
+                \partial_u F_A(x)=-\pi\Omega(x,Ju)F_A(x).
+\]
+Integration along rays gives
+$F_A(x)=\varphi(A)\exp(-\pi g_+(x,x)/2)$.
+
+\paragraph{The charged packets.}
+The same comparison on a packet eigenvector gives
+\[
+          \big(\gamma(f)+i\gamma(i\,\operatorname{sgn}(H)f)\big)
+                       \xi=0 .
+\]
+For positive energy the operator is $2a(f)$, and for negative
+energy it is $2c(f)$. Thus every tested positive mode is
+empty and every tested negative mode is full. The occupation
+projections in a finite set commute and their specified
+eigenspaces intersect in a single line in the occupation
+basis. The packet operations give all matrix units there,
+by deleting and inserting the indicated modes with the
+empty projection between. This determines their state
+uniquely. The restrictions agree as the list grows. This
+recovers the sea obtained by the
+\secsrc{sea-pump}{50}{energy-change test} now by the same
+two arms as for radiation.
+
+\paragraph{Attainment in the same preparation.}
+At the empty solution the reference can fill $Q$ unchanged,
+with the one additional occupied direction the blank. For a
+purely neutral variation the linearized signal is zero,
+the reference graph does not tilt, and the change of the
+occupied blank is just $dw$. It is orthogonal to all
+physical packet positions. Its even rotations commute with
+their packet operations. One can read the physical occupations
+on the same first copy throughout the repetition experiment.
+
+In transverse coordinates the neutral momentum change is
+$-C v$ up to a gradient in the positions. This follows
+from \eqref{eq:wavepair}, or by integrating the kinetic
+term by parts. Use the momentum convention with the gradient
+removed by a boundary change. On a frequency block write $C$
+also for its positive matrix in the chosen position basis.
+In \eqref{eq:neutralblank} replace the momenta by
+$(\nu C)^{-1/2}p$ and positions by $(\nu C)^{1/2}q$.
+This is a fixed dual change as allowed there. At the
+reference it gives
+\[
+        \|h_a\|^2=\pi(\nu C(q,q)+\nu^{-1}C(v,v)).
+\]
+Thus \cref{th:fluctuation} gives precisely
+\eqref{eq:vacuum} with these physical occupations. Conversely
+the Gaussian characteristic function and Weyl law give
+\eqref{eq:kill} by the same squared-norm expansion, or
+directly $\mathcal P=0$ by expanding the four finite
+exponentials through second order. The forced covariance
+also explains the required relative gain on each oscillator.
+
+One may realize the same state directly on the finite
+translations \eqref{eq:fpweyl}. On any fixed number of
+coordinates use a rational grid of step $1/D$ on a cube of
+radius $R$ in phase space and amplitudes proportional to
+$\exp(-\pi g_+(z,z)/2)$. Use rational approximations with
+vanishing total norm error. Increase $D$ through factorials
+and let $R\to\infty$. At each step choose the prime large
+enough for injectivity on the grid and the finitely many
+translations being tested, with all relevant denominators
+dividing $p-1$ and the error in \eqref{eq:phasebound}
+uniformly small there. This is possible by \cref{th:phase}.
+For each fixed rational displacement the normalized sum
+converges by Gaussian tails and Riemann approximation to
+\[
+ \frac{\int e^{-\pi(g_+(z,z)+g_+(z+a,z+a))/2}
+                       e^{-i\pi\Omega(a,z)}\,\dd z}
+      {\int e^{-\pi g_+(z,z)}\,\dd z}
+                      =e^{-\pi g_+(a,a)/2}.
+\]
+Shifting the integration variable by $a/2$ gives one factor
+$e^{-\pi g_+(a,a)/4}$. Fourier transformation of the Gaussian
+gives the same factor since the dual squared norm of
+$\Omega(a,\cdot)$ is $g_+(a,a)$. Products follow by the exact
+permutation law. A diagonal choice treats increasing finite
+lists of rational words. This completes the proof.
+\end{proof}
+
+\subsection{Finite wave packets and removing the frequency box}
+
+The quarter-turn does not require a choice of sign for each
+charge or polarization. In either sector take the inverse
+clock motion $T(s)=e^{sB}$. For finite spectral sums,
+\begin{equation}\label{eq:hilbert}
+     J=\lim_{\epsilon\downarrow0}\frac1\pi
+            \int_0^\infty e^{-\epsilon s}
+                  \frac{T(s)-T(-s)}{s}\,\dd s .
+\end{equation}
+On a block the factor multiplying $B/\nu$ on the right is
+$2\arctan(\nu/\epsilon)/\pi$, by differentiating the sine
+integral in $\nu$. Thus common clock readings and weighted
+addition give the second direction. Finite time cutoffs
+and quadrature suffice to any fixed positive tolerance on
+a finite band away from zero.
+
+On $\R^3$ take real transverse neutral data with smooth
+Fourier transforms compactly supported off zero, and
+smooth charged packets in the same spectral class. Use the
+unitary Fourier transform for the spatial volume unit.
+In \eqref{eq:groundmetric} integrate in momentum instead
+of summing, using the Hermitian extension of $C$ and the
+real pairing on real data. The Weyl law, the occupation
+projection and \eqref{eq:vacuum} hold on this algebra and
+extend in the indicated one-packet norms. Indeed put the
+data on tori of increasing side $L$ by using their values
+at the frequency mesh $2\pi k/L$ times $(2\pi/L)^{3/2}$
+as coefficients in the orthonormal Fourier basis. Take
+orthonormal spatial axes here. Reality and transversality
+are preserved exactly. All the scalar pairings, including
+those with $J$ and with the negative spectral projection,
+are Riemann sums on compact sets away from zero. The
+fermion expectation of a monomial with all creations before
+removals is the determinant of its occupied one-packet
+pairings, by the wedge formula after projection onto the
+filled positions. Unequal numbers give zero. Thus all
+polynomials in the two kinds of operators have the stated
+limit, positive since every finite word test has positive
+squared norm before the limit. The neutral norm controls
+$\Omega$ by Cauchy--Schwarz and the charged norm controls
+the operator norm of every write. This gives the extensions,
+in the regular representation for neutral translations.
+No continuum counting measure on field configurations was
+used.
+
+On the completed wave packets \eqref{eq:hilbert} holds in
+the strong limit, first on the dense smooth bands by
+spectral multiplication, then by the uniform bound of the
+integrated multiplier. The test can therefore use
+$D_t(u)+iD_t(Ju)$ on every such packet. The preceding proof
+on the span of $u,Ju$ gives the same unique Gaussian law
+on the neutral space, and testing packets of each spectral
+sign gives the filled prescription on the charged space.
+For example, on each finite set of orthogonal packets
+of either sign the occupation projections again fix a
+single state. These assertions concern limits of measured
+modes of the original symbol, with the zero mode removed.
+They are independent of imposing periodic conditions on
+a nonlinear gravitational solution.
+
+\subsection{What fails for the wrong observable}
+
+The sign test has mathematical content. On one pair
+$u,Ju$ in the alternating response space, suppose
+$\Omega(u,Ju)<0$. Then no regular state satisfies the
+vanishing test there. Indeed the two signed comparisons
+again put the cyclic vector in both generator domains.
+The norm squared in \eqref{eq:kill} is the sum of the two
+generator squared norms minus $2\pi\Omega(u,Ju)$.
+One may obtain the cross term as a quadratic form by
+dividing the sine commutator by $t^2$ and taking its
+matrix element, using the Weyl law and strong continuity.
+It is strictly positive with the indicated reversed sign.
+
+For example trying to impose this oscillator rule on all
+\emph{collective} changes of the ordinary spinor at zero
+signal would include a negative-energy mode with
+$J s=-i s$. The last term of \eqref{eq:wavepair} then
+has exactly the wrong sign. The individual packet test
+succeeds there by filling the mode. A regular collective
+state such as \eqref{eq:central} can still be measured.
+It describes changes of a comparison, including its
+reference arm. It need not be a ground state of elementary
+excitations. Equating these two kinds of operations would
+make the requested simultaneous vanishing impossible.
+
+Another failure already occurs for neutral directions.
+Uniform preparation on all finite addresses in a
+nondegenerate block gives zero limiting expectation for
+every nonzero rational displacement. Indeed summing its
+phase over the addresses sums a nontrivial additive
+character. That limit is discontinuous at zero and fails
+\eqref{eq:annihilation}. Thus the mere successful count
+does not imply the clock test. Nor does the test assign
+a state to zero frequencies, select an invariant
+positive split on a nonstationary geometry or specify
+the absolute stress of an interacting vacuum.

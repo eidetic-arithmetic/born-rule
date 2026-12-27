@@ -1,0 +1,323 @@
+\section{One bit on three unordered events}
+\label{sec:middle}
+
+Give the observer an unstructured set of events. In
+particular there is no order, list of possible trips,
+clock or dimension. The instrument accepts a triple
+when it can be put in strict chronological order and
+the two successive intervals are sufficiently close
+in size. It does not say which event was in the middle.
+
+Here are two precise versions on the smooth patch of
+\cref{sec:subdivision}. In both the size is spacetime
+volume. The set presented can be the patch itself or,
+where indicated, \emph{any} dense subset.
+\begin{enumerate}
+\item On the full patch accept exactly equal volumes.
+\item On a dense set, for a triple which can be ordered
+$x\ll p\ll y$, accept when
+\begin{equation}\label{eq:tripleband}
+        \lambda_p < \frac{V(x,p)}{V(p,y)} < \lambda_p^{-1},
+        \qquad 0<\lambda_p<1 .
+\end{equation}
+The threshold can be different at every middle event
+and is unknown. Assume only that it stays bounded
+away from one on compact subsets. Either or both
+endpoints of the band can be included if the convention
+is symmetric under reversal.
+\end{enumerate}
+All other triples are rejected. These are exact predicates.
+The second allows a fixed coarse decision without access
+to ties.
+
+\begin{theorem}[A symmetric three-event reader]\label{thm:middle}
+Either predicate determines the whole patch, its
+dimension, its proper times, its metric and its
+Levi-Civita transport including holonomy, up to a
+common unit, time reversal and relabelling. Two events
+per trial are insufficient even with the full order
+on the trial if all size information in each trial is
+ordinal among its own intervals.
+\end{theorem}
+
+We give the reconstruction. The quantifiers in it can
+range over infinite sets. This is a determination by
+the complete record of one type of experiment, with
+no finite stopping claim.
+
+\subsection{Recovering chronology and missing events}
+
+\begin{lemma}\label{lem:middleorder}
+The co-occurrence graph of accepted triples determines
+strict chronology up to reversal. If the set is only
+dense, its chronology determines all events of the
+patch and their topology.
+\end{lemma}
+\begin{proof}
+A pair co-occurs exactly when timelike related. For
+the converse direction move along a timelike path
+between the pair. The ratio in \eqref{eq:tripleband}
+passes continuously through one. The equal point works
+in the first version. In the second an open set of
+possible middle points works by the local upper bound
+on thresholds and continuity of the volumes.
+
+At a vertex $p$, join two distinct neighbours if they
+do \emph{not} co-occur. There are exactly two connected
+components on the neighbours, the past and the future.
+They have no cross edge by transitivity of chronology.
+Within the future any two sufficiently close points
+can be joined by two such edges. Use a point spacelike
+to both, still in the open future of $p$, possible
+since $n\ge2$. More explicitly each point has an open
+neighbourhood with a common open set of spacelike
+witnesses. The future is connected. To see this, shrink
+any two radial timelike segments toward $p$ and join
+them inside its small normal future. Thus a finite chain
+of the neighbourhoods connects any two points, and
+one can use presented points in all the open overlaps
+and witness sets. The same holds in the past. The
+co-occurrence graph itself is connected by the same
+open neighbourhood argument with a common timelike
+witness and connectedness of the patch. Choosing a
+future component at one point therefore fixes all the
+others by consistency on edges.
+
+Here is an explicit completion. Use nested brackets of
+presented points
+\[
+        a_j\ll a_{j+1}\ll b_{j+1}\ll b_j .
+\]
+Take the unions of the presented strict pasts of the
+$a_j$ and strict futures of the $b_j$, respectively.
+Keep the maximal resulting pairs under componentwise
+inclusion. These are exactly the presented past and
+future of a single point in the patch. Indeed, in the
+compact closed first interval the two sequences converge
+to $a\le b$ in causal order. One can use the bounded
+chart length per unit of a local temporal coordinate,
+as in \cref{thm:maxsubdivision}. The unions are the
+presented strict past of $a$ and future of $b$, by
+openness and timelike composition with a causal segment.
+They can be enlarged to the pair at any point of
+$[a,b]$, realized by brackets converging to that point
+by density. Only $a=b$ is maximal. For if the presented
+past of $z$ lies inside that of $w$, taking a sequence
+approaching $z$ from its past gives $z\le w$ by closed
+causal order. Future inclusion gives the reverse.
+This proves uniqueness too. One completed point precedes
+another exactly when the first future meets the second
+past. The resulting open chronological intervals form
+a topological basis since the patch is strongly causal.
+\end{proof}
+
+\subsection{A comparison with the same start or finish}
+
+For $p\ll y$ in the presentation, put
+\[
+         E_p(y)=\{z\ll p:\{z,p,y\}\text{ is accepted}\}.
+\]
+When $E_p(x),E_p(y)$ are nonempty, declare $x$ no larger
+than $y$ at $p$ if
+\begin{equation}\label{eq:compareends}
+   \text{for every }z\in E_p(y)\text{ there is }w\in E_p(x)
+          \text{ with }z=w\text{ or }z\ll w .
+\end{equation}
+This tests exactly $V(p,x)\le V(p,y)$. In the equality
+experiment use the intermediate value theorem on a
+timelike segment from $z$ to $p$ when the size is
+strictly smaller. Equal sizes have identical sets.
+In the band experiment the infimum of the possible
+$V(z,p)$ is $\lambda_p V(p,y)$, by continuity down
+to zero along the segment and density. For a smaller
+interval one can move strictly forward from each $z$
+into the interior of its required band and then use a
+presented $w$ nearby. For the reverse implication use
+the two infima. The common factor $\lambda_p$ cancels.
+Reversing chronology gives the same rule at a shared
+finish.
+
+Take the closure of these positive comparisons in the
+completed topology, retaining strictly timelike legs.
+This is sound by continuity of volume. It recovers
+\emph{all} true comparisons at the same start among
+sufficiently small positive volumes when the start
+ranges in a compact subpatch. Indeed uniformly there
+is room for an interval of some fixed positive size
+in the past, by compactness. Every sufficiently small
+target therefore has a witness, also for the open band
+on the dense set. Strict inequalities can be approximated
+by strict ones on presented points, and equalities
+by inequalities in either direction by slightly moving
+an endpoint. The argument at a shared finish is identical.
+No threshold at a missing point has to be defined.
+
+\subsection{Moving an interval comparison across the patch}
+
+Take the equivalence generated by equality tests
+(two successful comparisons) sharing a start or a
+finish. We show that it connects all intervals of the
+same sufficiently small volume with endpoints in any
+fixed connected compact subpatch in the interior.
+Use extra room in a larger compact subpatch for the
+witnesses. Every link in this equivalence preserves
+volume, even without smallness.
+
+Fix volume $c_n r^n$. From a start $p$ make a step to
+the future of that volume along a future unit direction
+$U$. From the result move to its past by the same
+volume along a future unit direction $V$ taken backwards.
+Call the final point $z$. These are two timelike
+intervals with a common finish. In local smooth frames
+the map to $z$ has the expansion
+\[
+      (p,U,V)\longmapsto p+r(U-V)+O(r^2)
+\]
+in coordinates, also in first derivatives on compact
+families of directions. This follows by smooth inversion
+of the radial volume clock at zero, as in the proof of
+\cref{lem:tilteddiamond}. Choose two distinct velocities.
+The derivative in the directions alone is onto for
+small $r$ because $U^\perp+V^\perp$ is the tangent
+space. The choice and the smallness bound can be made
+locally uniformly, then on the compact set by a finite
+cover. By the submersion theorem every sufficiently
+nearby start $p'$ can reach the very same $z$ with such
+a pair of intervals. The two reverse legs now share a
+start. Thus equality joins a whole neighbourhood of
+starts to $p$, allowing arbitrary changes of the first
+leg at fixed size. Connectedness proves the assertion.
+
+Consequently a small interval $I$ can be tested against
+an arbitrary interval $J$ in the compact set. Ask if
+$I$ is equivalent to an initial interval of $J$,
+including $J$ itself. The answer is yes exactly when
+$V(I)\le V(J)$. Use strict nesting and continuity along
+a timelike path to the end of $J$. This test is always
+sound, even if $I$ is too large for completeness.
+For a finite set of endpoint pairs one may use any
+connected compact interior set containing their closed
+diamonds, adding connecting paths if needed.
+
+\subsection{From ordinal information to a clock and a metric}
+
+\begin{proof}[Completion of the proof of \cref{thm:middle}]
+Write $I\preceq J$ for the initial-interval test.
+Compare two subdivisions of prescribed depths by asking
+whether for each step $J_j$ of the second there exists
+a step $I_i$ of the first with $I_i\preceq J_j$.
+For all sufficiently large first depths the minimum
+of the first subdivision must be sufficiently small,
+by \cref{thm:maxsubdivision}. Hence this question
+compares the two minima exactly. Quantifying over
+\emph{every} first subdivision and asking for
+\emph{some} second subdivision compares $M_k(I)$
+and $M_l(J)$ in that order. No numerical value of
+the smallness threshold is required.
+
+For positive integers $a,b$ we thus know the eventual
+comparison at depths $a j,b j$ as $j\to\infty$ whenever
+$\tau(I)/\tau(J)\ne a/b$. In fact
+\[
+ \frac{\tau(I)}{\tau(J)}
+ =\sup\{a/b:\ M_{bj}(J)\le M_{aj}(I)
+                      \text{ for all sufficiently large }j\}.
+\]
+This uses only the leading asymptotic in
+\cref{thm:maxsubdivision}. The unknown positive
+exponent $n$ has no effect on strict comparisons.
+Choose one interval as unit. Geodesic segments are
+now the equality loci in the reverse triangle inequality
+inside each timelike interval, by uniqueness of the
+maximizing geodesic. Their points at prescribed fractions
+are determined.
+
+For a dimension test, take several such segments from
+$o$ and points at a fraction $\delta$ of their lengths.
+Keep families for which the shrunken points are pairwise
+timelike related for all small $\delta$. Divide the
+matrix
+\[
+ \frac12\big(\tau(o,p_i)^2+\tau(o,p_j)^2
+                                      -\tau(p_i,p_j)^2\big)_{ij}
+\]
+by $\delta^2$ and take the limit, using unoriented
+durations and zero on coincident endpoints. It is the
+Gram matrix of their initial displacements for $-g$
+in the chosen unit. The maximum rank is $n$. Take $n$
+independent timelike vectors and scale successive
+ones far enough apart to give strict timelike gaps,
+then shrink the whole family into the patch. No
+outside assertion of maximality at a finite stage is
+needed to define this rank.
+
+Finally choose $n$ fixed past landmarks with independent
+arrival tangents at a given point, detectable by the
+same Gram test run backwards. Their durations to a
+variable event give smooth local coordinates by first
+variation and the inverse function theorem. In those
+coordinates the limiting squared separation divided
+by squared step size gives $-g(X,X)$ on the open set
+of timelike vectors. Polynomial identity determines
+the metric. Its derivatives in this atlas give the
+Levi-Civita connection, and parallel transport along
+any specified curve follows by its linear differential
+equation. Thus all steps, including the identification
+of inertial rays, were derived within the stated class
+of smooth volume experiments.
+
+Every allowed two-event trial compares at most one
+positive interval with itself. Even disclosing the
+oriented chronological relation everywhere leaves an
+arbitrary smooth positive conformal factor. For example
+a flat patch and a nonflat smooth conformal change on
+a small common diamond agree on those trials. The
+passage to three events is therefore sharp. Constant
+metric rescaling and reversing time do preserve the
+unordered ternary predicates.
+\end{proof}
+
+\begin{corollary}[An anonymous sampling law]\label{cor:randommiddle}
+Suppose an independent sample is drawn with any
+atomless full-support law, with a measurable band rule
+as above. The distributions of the unlabelled accepted
+hypergraphs at all finite sample sizes determine the
+spacetime and sampling law up to a common homothety
+and possible time reversal. This does not require the
+events to be sampled in proportion to the size used by
+the detector.
+\end{corollary}
+\begin{proof}
+Exchangeability restores the labelled distributions by
+uniform random labelling. They fix the law of the
+countably infinite array. For two models with that
+law couple the sequences over their common array by
+regular conditional probability on standard Borel
+spaces. Almost surely both sequences consist of
+distinct points and are dense by the countable bases
+and full support. The isomorphism by index extends by
+\cref{thm:middle} to the required smooth map. It also
+carries the two empirical measures into one another
+at every size. Almost sure weak convergence in each
+space therefore gives the matching of sampling laws.
+\end{proof}
+
+\claim{What the hypotheses buy.}
+For a smooth sampling density, ties in a random triple
+have probability zero. At fixed outer events the ratio
+is strictly increasing along local timelike lines through
+the middle, so use Fubini in a flow box. The ideal
+equality version calls for access to the full set of
+events. The band version really does work with samples.
+Braun's order-and-number theorem \cite[Theorems~1.3
+and 1.4]{braun} uses preservation of the volume law or
+random chronological matrices with normalized volume
+sampling and fixed total volume under the stated global
+hypotheses. Our local measurement retains a size
+comparison inside the triple itself. With arbitrary
+unknown sampling, pure order has the conformal ambiguity
+even in law. Also, if the actual \emph{interval} count
+uses a smooth positive density $f$ times spacetime
+volume, the entire experiment is that for
+$f^{2/n}g$ with its own volume. No amount of such
+data can separate the two factors.

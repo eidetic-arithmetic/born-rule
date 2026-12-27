@@ -1,0 +1,150 @@
+\section{Nonlinear continuation and the charges at second order}\label{sec:obstruction}
+
+The exact linear obstruction also controls the nonlinear
+problem order by order. In particular one can distinguish
+a local gravitational wave from a nonlinear history confined
+to its linear cone for all times. Work in fixed field
+coordinates and include volume in the variational covectors
+$\mathfrak E$. The Hessian is again $P$. Let
+\[
+       \mathcal S=\{u\in\Gamma_{\rm sc}: Pu=0\},\qquad
+       R_w u=(D K)_Y(u)\,w,\quad w\in\mathfrak s .
+\]
+Here $R_w$ is the action on perturbations of an infinitesimal
+symmetry of the background, in the chosen compensation.
+All quotient statements allow adding pure gauge.
+
+\begin{theorem}[An all-order test and a sufficient quadratic test]\label{th:obstruction}
+Suppose $Y(z)=Y+\sum_{j\ge1} z^j u_j$ satisfies the equations
+through order $n-1$, $n\ge2$, with spacelike compact changes.
+Put
+\begin{equation}\label{eq:lowervertices}
+  B_n=\sum_{a=2}^n\frac1{a!}
+        \sum_{\substack{i_1+\cdots+i_a=n\\ i_j\ge1}}
+                   V^a_Y(u_{i_1},\ldots,u_{i_a}) .
+\end{equation}
+A spacelike compact $u_n$ exists precisely when the simultaneous
+charges \eqref{eq:chargeiso} of $B_n$ vanish. In particular
+there is never an obstruction at any order when $\mathfrak s=0$.
+On a noncompact Cauchy surface every smooth linearized solution
+has a formal continuation without spatial support conditions.
+
+For $u=u_1\in\mathcal S$, the second-order charge is exactly
+\begin{equation}\label{eq:taub}
+                Q_w(u)=\tfrac12 b_t(u,R_w u).
+\end{equation}
+If these charges vanish and $w\mapsto R_wu$ is injective
+modulo the radical of the surface pairing on $\mathcal S$,
+$u$ admits a spacelike compact formal continuation to
+\emph{all} orders on the development.
+\end{theorem}
+
+\begin{proof}
+In degree $n$ the full residual is $P u_n+B_n$. The identity
+$K_{Y(z)}^*\mathfrak E(Y(z))=0$ holds off shell. Every
+term with a changed $K^*$ multiplies an earlier residual
+and vanishes. Thus $K^* B_n=0$. Apply \cref{th:charges}
+to $-B_n$. At each order only finitely many causal hulls
+occur, so their union is contained in one such hull.
+Unrestricted continuation follows by the unrestricted
+part of the same theorem.
+
+For the second-order identity differentiate the infinitesimal
+invariance of the density, modulo divergence. With $w'$ an
+arbitrary parameter one obtains
+\[
+            V^2_Y(u,K w')+P(DK)_Y(u)w'=0\qquad(Pu=0).
+\]
+Indeed the first derivative gives the Hessian applied to
+$K w'$ plus the transpose derivative of the action applied
+to $\mathfrak E$. On differentiating again the remaining
+extra terms contain $\mathfrak E$ or $Pu$. In particular
+$P R_wu=0$. For $v\in\mathcal S$ compute
+\begin{align*}
+ \langle [K^*,\theta]V^2_Y(u,v),w\rangle
+   &=-\langle V^2_Y(u,v),K(\theta w)\rangle\\
+   &=-\langle v,V^2_Y(u,K(\theta w))\rangle\\
+   &=\langle v,P(DK)_Y(u)(\theta w)\rangle
+     = b_t(v,R_wu).
+\end{align*}
+In the second line we use symmetry of the third action
+variation. It is legitimate because $K(\theta w)$ is supported
+in the time transition and the other variations are spacelike
+compact. The last equality integrates \eqref{eq:greenb}
+from before to after that transition. The second argument
+is zero early and $R_wu$ late. This proves \eqref{eq:taub}
+and the symmetry in $u,v$ of the polarized charge.
+
+Finally the map from $\mathcal S$ to $\mathfrak s^\vee$
+given by $v\mapsto(w\mapsto b_t(v,R_wu))$ is onto under
+the injectivity assumption, since the target is finite
+dimensional. After solving order two, at each $n\ge3$
+we can still change $u_{n-1}$ by any $v\in\mathcal S$.
+This preserves earlier residuals and changes $B_n$ by
+exactly $V^2_Y(u,v)$. Choose $v$ to cancel every charge,
+then solve for $u_n$. Each coefficient is finalized one
+step later. This is a formal construction and does not
+assume convergence of the series.
+\end{proof}
+
+\subsection{Why the second order can demand a long-range field}
+
+Take the calibrated flat empty background and a real
+transverse traceless spatial metric perturbation $h$ and
+transverse temporal-gauge potential $a$. Let $q=(h,a)$, with
+time entries zero. Use orthonormal spatial axes and take
+smooth compact initial data satisfying these conditions also
+on the rates. The time rows of the linearized equations
+vanish and $\ddot q=\Delta q$. For a signal perturbation $s$
+the equation is
+\[
+               i\partial_t s=H s,\qquad
+                    H=-i\sum_j\sigma_j\partial_j .
+\]
+These are directions in the original equations at their
+empty solution. For the neutral sector write
+\begin{equation}\label{eq:weight}
+        C(q,q')=\tfrac12\sum_{ij} h_{ij}h'_{ij}
+                         +\sum_i\mathcal K(a_i,a_i').
+\end{equation}
+Restricting the Hessian to these variations gives time
+coefficient $C$ and the negative spatial Laplacian with
+the same coefficient. This also follows by setting trace
+and divergence to zero in the principal blocks in
+\cref{th:wave}, keeping the covariant spatial components
+as the independent variables in the density. In the signal
+block the time coefficient is $2\lambda I$ in the real
+pairing. Consequently
+\begin{align}
+ b_t(u,v)=\int\big[ C(q_u,\dot q_v)-C(\dot q_u,q_v)
+                    +12\sqrt3\,\operatorname{Im}(s_u^*s_v)\big]
+                       \,\dd^3 x .                       \label{eq:wavepair}
+\end{align}
+In particular time translation gives
+\[
+  -2Q_{\partial_t}(u)=
+        \int\big[C(\dot q,\dot q)+\sum_j C(\partial_j q,\partial_j q)
+                      +12\sqrt3\,s^*H s\big]\,\dd^3x .
+\]
+The expression is real after integration. Time translation in
+these gauges differentiates the entries with no extra spin or
+internal term. Thus a nonzero neutral packet with zero signal
+cannot be the first derivative of a family with spacelike
+compact Taylor changes even through order two. For the metric
+a nonzero localized transverse traceless tensor can be made
+by applying
+$P_{ij}=\delta_{ij}\Delta-\partial_i\partial_j$ twice to
+a compact tensor $k$ in the combination
+$P_{ia}P_{jb}k_{ab}-P_{ij}P_{ab}k_{ab}/2$.
+Its trace and divergence vanish, and the symbol is nonzero
+on transverse traceless entries. Take $k$ symmetric. For
+the potential an ordinary curl suffices.
+
+There is no contradiction with \cref{cor:borel} or with
+unrestricted continuation in \cref{th:obstruction}. The
+quadratic constraint must be able to change data out to
+spatial infinity on the full flat slice. On a small patch
+one can supply the missing changes at its boundary. The
+formula also shows why a classical commuting signal of both
+frequency signs cannot simply be assigned the neutral
+positive energy property.

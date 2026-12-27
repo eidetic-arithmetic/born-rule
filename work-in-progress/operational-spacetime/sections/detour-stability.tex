@@ -1,0 +1,172 @@
+\section{How much non-Lorentzian motion can hide?}
+\label{sec:detstab}
+
+For counted detours take the measured gap
+$\delta=m_2-1/d$. A natural error to control is
+\[
+ \mathcal A=\inf_{L,\ell}\ \sup_{s(x)=1}
+       \left|\sigma(x)-\ell(x)-\sqrt{x^t L x}\right|,
+\]
+where $L$ is positive definite and $\ell$ linear.
+The error measures the speed frontier in round-trip
+units after allowing every ellipsoid and synchronization.
+For $d=1$ the error is always zero.
+
+\begin{theorem}[Sharp directional stability]\label{thm:detstab}
+For fixed $d\ge2$ and $0<e<1/2$,
+\[
+  \sup_{\delta\le e}\mathcal A\ \asymp_d\
+    \begin{cases}
+      \sqrt e & d=2,\\
+      \sqrt{e\log(1/e)} & d=3,\\
+      e^{2/(d+1)} & d\ge4 .
+    \end{cases}
+\]
+The upper estimate uses the specific $G,\bar p$ of
+\cref{eq:detgap}. A matching lower bound holds even
+restricting to smooth symmetric prices off the origin.
+It also holds for exactly Euclidean round trips with
+all the discrepancy in the odd part.
+\end{theorem}
+\begin{proof}
+\claim{Normalize by a measured second moment.}
+Use coordinates with $G=I$, so $C=I/d$. Norms without
+subscript below are Euclidean in these coordinates.
+The body $K$ contains the ball of radius $1/\sqrt d$,
+since every unit linear functional has second moment
+$1/d$ on $\partial K$ in cone measure and hence support
+at least $1/\sqrt d$. Its outer radius is bounded in
+terms of $d$ as well. If $x\in K$ is furthest away,
+the midpoints of $x$ with the half of $K$ having
+nonnegative projection along $x$ occupy a fraction
+$2^{-d-1}$ of $K$. Their projection is at least $|x|/2$,
+whereas the second moment of that projection on
+uniform volume is $1/(d+2)$. Thus both radii are controlled.
+In the parameterization $U=\theta/s(\theta)$ by Euclidean
+unit vectors, cone measure has density proportional to
+$s(\theta)^{-d}$ by radial integration. It is comparable
+to normalized surface measure, with dimensional constants.
+
+\claim{The gap controls first derivatives.}
+Write $h(\theta)=\sigma(\theta)-\bar p^t\theta-1$ on the
+unit sphere. The tangent projection of $P(U)-U$ is the
+spherical gradient $\nabla_S h$ almost everywhere. Its
+radial component is
+\[
+                 s(\theta)-1/s(\theta)+r(\theta).
+\]
+The first two terms together are even and the last
+is odd. Since $|s-1|\le |s-1/s|$, \cref{eq:detgap}
+and symmetry give
+\begin{equation}\label{eq:energy}
+          \int_{S^{d-1}}(h^2+|\nabla_S h|^2)
+                                  \le C_d\delta .
+\end{equation}
+Here and below $C_d$ denotes a dimensional constant.
+Also $A=\max|h|$ is bounded in terms of $d$: the
+sublinear $\sigma$ is bounded by $2s$, as are the
+absolute supporting covectors on the Euclidean sphere
+up to a dimensional constant.
+
+Convexity improves the Lipschitz bound when $A$ is small.
+A supporting covector $z$ of $\sigma-\bar p^t(\cdot)$
+at $\theta$ has $|z|\le1+A$ and
+$z^t\theta\ge1-A$. If $A\le1$ this bounds the norm of
+its tangential projection by $2\sqrt A$. For $A>1$
+use the dimensional bound on $A$. Consequently $h$ is
+$C_d\sqrt A$-Lipschitz in angle, by restricting to great
+circle arcs and integrating the bound on their slopes.
+
+\claim{From average to worst direction.}
+Take a pole attaining $A$ in modulus and let $b(t)$ be
+the mean of $h$ at angular radius $t$ about it. Put
+$n=d-1$. For $t_0=c_d\sqrt A$ with $c_d>0$ small we
+have $t_0\le1/4$ and $|b(t_0)|\ge A/2$ if $A>0$.
+By \cref{eq:energy}, $|b(t_1)|\le C_d\sqrt\delta$
+somewhere in $[1/2,1]$. Average along radial arcs
+and apply Cauchy--Schwarz with the polar area weight
+$(\sin t)^{n-1}$ to get
+\[
+ A\le C_d\sqrt\delta\left(1+
+                  \left(\int_{t_0}^1 t^{1-n}\,dt\right)^{1/2}
+                               \right).
+\]
+For $n=1$ use the two directed arcs. For $n=2$ one
+may assume $A\ge\sqrt\delta$ in the logarithm. For
+$n>2$ the inequality gives $A^{(n+2)/4}\le C_d\sqrt\delta$.
+This proves all upper bounds, since passing back to
+$s(x)=1$ changes the error by at most a dimensional
+factor.
+
+\claim{Small caps with the optimal cost.}
+For the reverse, in ordinary Euclidean coordinates use
+$\sigma(\theta)=1+u(\theta)$ on the sphere with a smooth
+bump in a small cap about one pole, and its copy of the
+same or the opposite sign at the opposite pole. Extend
+homogeneously. Keep the cap radii below $1/4$ and the
+spherical derivatives through order two uniformly small.
+Then $\sigma$ is positive and convex. Indeed its tangential
+Hessian is $(1+u)I+\nabla^2_S u$ and its radial direction
+is in the kernel. The symmetric case has $s=1+u$ and
+$f=0$ on the sphere. The antisymmetric choice gives $s=1$
+and $f=u$ there.
+
+In either case
+\begin{equation}\label{eq:reverseenergy}
+                \delta\le C_d\int (u^2+|\nabla_S u|^2).
+\end{equation}
+To see this in the symmetric case, the matrices $C$ and
+the directional density are bounded uniformly, and
+$G$ minimizes $\mathbb E|p(U)-L U|_C^2$ over matrices
+$L$, where $|z|_C^2=z^t C z$. The normal equation is
+$\mathbb E[p(U)U^t]=I/d=G C$ from \cref{eq:detmatrix}.
+Use $L=I$. The radial difference is $s-1/s$ and the
+tangential difference is $\nabla_S u$. In the odd case
+$G=I$ and $p(U)-U=u\theta+\nabla_S u$. Its mean
+$\bar p$ is bounded in squared norm by its second moment.
+Use \cref{eq:detgap} directly.
+
+The error $\mathcal A$ is at least a constant times the
+height of the bump at its pole. Indeed outside the caps
+take a fixed finite set of directions whose matrices
+$\theta\theta^t$ span all symmetric matrices. Such a
+set exists since no nonzero quadratic polynomial vanishes
+on an open patch of the sphere. Include both signs.
+Approximation there with small error $b$ forces
+$|\ell|+\|L-I\|\le C_d b$, by adding and subtracting
+the values at antipodes and squaring the bounded even
+values. Evaluation at the pole, with its radius uniformly
+comparable to one, gives the assertion.
+
+For $n=1$ multiply a fixed bump by a small constant
+times $\sqrt e$. For $n>2$ use a smooth radial bump
+of angular width $\eta$ and height $c_d\eta^2$, obtained
+by rescaling a fixed profile constant near zero. The
+integral in \eqref{eq:reverseenergy} is
+$O_d(c_d^2\eta^{n+2})$. Choose $\eta$ of order
+$e^{1/(n+2)}$. Finally for $n=2$ use the profile
+\[
+       c_d\eta^2\chi(t)\log\frac{1}{\sqrt{t^2+\eta^2}},
+\]
+where $\chi$ is a fixed smooth cutoff equal to one at
+small angular radii and zero outside the cap. Its
+spherical Hessian is $O(c_d)$, since the first radial
+derivative near zero is
+$-c_d\eta^2 t/(t^2+\eta^2)$, and its radial derivative
+and product with $\cot t$ are bounded by constant
+multiples of $c_d$. Integrating the squared first
+derivative against $\sin t$ gives an energy
+$O(c_d^2\eta^4\log(1/\eta))$, including the smaller
+zeroth order term. Taking $\eta$ of order
+$(e/\log(1/e))^{1/4}$ gives height of order
+$\sqrt{e\log(1/e)}$. Choose the constants small enough
+for the derivative and gap bounds in each case.
+This proves sharpness.
+\end{proof}
+
+For the bit of \cref{thm:onebit}, an excess probability
+$b<17/2304$ forces $d=3$. The theorem then bounds the
+directional error by $O(\sqrt{b\log(1/b)})$ for small
+positive $b$, since the detour gap is $3b$. This relates
+an observable tolerance to a geometric one. Sampling error
+and finite-scale bias remain separate.

@@ -1,0 +1,288 @@
+\section{When the solution supplies its own labels}\label{sec:intrinsic}
+
+So far a local experiment could refer to an externally
+calibrated grid of stations. We now show how to replace that
+grid by readings of the solution, on an open dense set of
+the allowed beginnings. We also obtain the situation in
+which both global defects of \cref{sec:separate} disappear.
+
+Use the centre and the $\mathfrak{su}(2)$ ideal of the
+internal Lie algebra.
+For either projection $F$ of $\mathcal F$, take the two scalars
+\begin{equation}\label{eq:labels}
+       \mathcal K(F_{\mu\nu},F^{\mu\nu}),\qquad
+       \mathcal K(F_{\mu\nu},({*}F)^{\mu\nu})
+\end{equation}
+using the spacetime orientation. Write $I(Y)$ for the resulting
+four numbers. At a regular point require the following.
+\begin{enumerate}
+\item The four differentials of $I$ are independent.
+\item The common internal centralizer of the six curvature
+components has Lie algebra just the centre.
+\item The signal has a nonzero charged component.
+\end{enumerate}
+These conditions are measured by ranks and a signal reading.
+The second is independent of the spacetime frame. On the
+connected group a residual discrete ambiguity may remain.
+We work locally in the frame group unless stated otherwise.
+
+\begin{theorem}[Regularity is generic on the constrained jets]\label{th:regular}
+In the ordinary real chart of \cref{th:cauchy} these tests pass
+on a nonempty open dense set of free jets at every retained
+order $k\ge0$. They can hold with nonzero gauge current,
+noncommuting internal field strengths and nonzero Einstein
+tensor. At these points there is a local differential operator
+$J_Y$ on perturbations with $J_Y K=\id$. On a connected
+analytic development containing even one such point,
+$\mathfrak s=0$ and the radical \eqref{eq:endker} vanishes.
+\end{theorem}
+
+\begin{proof}
+Take a spatial orthonormal frame at the anchor, choose $A=0$,
+$\partial s=0$, $K_{ij}=0$ there, and initially work at zero
+signal. Use electric and magnetic components
+$E_i^{\rm el}= \mathcal F_{0i}$,
+$B_i^{\rm mag}=\tfrac12\epsilon_{ijk}\mathcal F_{jk}$, suppressing
+the superscripts just in this paragraph. Put $B=0$ at the
+point. Take only $E_1$ nonzero there at first, with a nonzero
+central component and regular diagonal components in each
+simple ideal. The differentials of the two scalars in a tested
+ideal are nonzero multiples of the projections of $\dd E_1$
+and $\dd B_1$ on that ideal's electric value. We show that
+each pair of projected covectors is arbitrary.
+
+For each selected Lie algebra component the spatial derivatives
+of $E,B$ are arbitrary subject only to the two divergences,
+by the constraint and the curvature identity. In detail,
+one can prescribe the three derivatives of $E_1$ and of $B_1$
+and adjust $\partial_2 E_2,\partial_2 B_2$ to make both
+divergences zero. The time derivatives of $E_1$ and $B_1$
+are, up to signs, the first components of the two curls.
+Use $\partial_2 B_3$ and $\partial_2 E_3$ independently.
+These are exactly the principal equations at the chosen point
+since first metric derivatives, the potential and the current
+vanish there. A divergence-free linear magnetic field comes
+from a quadratic potential by the ordinary radial primitive
+of its closed two-form. Its commutator makes no contribution
+to this jet. Although \cref{th:cauchy} solves for
+$\partial_1 E_1$, the choice of $\partial_2 E_2$ yields just
+the desired value. The metric constraints still determine
+only higher spatial metric and first $K_{ij}$ derivatives.
+Thus we can make the four covectors independent.
+
+Now turn on an arbitrarily small $E_2$ having nonzero entries
+on consecutive off-diagonals in both simple ideals. The
+regular diagonal forces the commutant to be diagonal and
+the extra entries force it to be scalar on each block.
+Turn on a sufficiently small signal with nonzero central
+current, keeping the remaining free data fixed. All these
+choices are possible together by continuity and the last
+part of \cref{th:cauchy}. The required minors are real analytic
+functions of the independent finite data, with nonzero values
+at this example. In fact after corner normalization they
+are polynomial up to fixed denominators by the recursions.
+Their common success set is open dense, also within the
+strict reset bound. Only second jets of the potential and
+first jets of the metric were used.
+
+For a perturbation $y$, solve $\dd I(v)=D I_Y(y)$ for $v$.
+On $y=K(v,e)$ this returns precisely the original $v$ by
+covariance. Subtract $K(v,0)$. Read the resulting changes
+of curvature and signal. On $K(0,e)$ these are the commutator
+with $e$ and the infinitesimal word action on $\psi$, with
+signs determined by the convention for $e$. The joint
+algebraic map is injective, since its kernel on curvature
+is central and the charged signal excludes that line.
+Use a nonzero minor to solve for $e$. This constructs $J_Y$,
+of order at most two, on a neighborhood. In particular
+$1-KJ_Y$ is a local projection throwing out precisely the
+gauge directions. Its transpose converts arbitrary local
+compact tests to closed tests and fixes every closed test.
+
+The ranks persist on a neighborhood. On a connected analytic
+solution they hold on a dense open set by analytic continuation
+of the corresponding exterior powers of the bundle maps.
+Consequently $Kw=0$ on any open set implies $w=0$ there,
+by the local inverse on its dense regular part. In particular
+a parameter with spacelike compact action vanishes outside
+that support. This proves both final assertions.
+\end{proof}
+
+The minors have another interpretation over the split field.
+Use complexification of the real equations, replacing the
+source test by joint rank on the column and row, and test a
+nonzero maximal minor at each stage. The construction in the
+proof implies that these polynomial tests are not identically
+zero in arithmetic coordinates. The volume form in the Hodge
+operation can be normalized by a constant at the anchor.
+Outside finitely many primes the fraction of failures on
+the uniformly prepared free data is $O(1/p)$ independently
+of the retained order. Indeed a single nonzero product of
+minors of bounded degree on the initial free coordinates
+through the orders for $k=0$ suffices. A nonzero polynomial
+of degree $d$ on $m$ independent field entries vanishes on
+at most $d p^{m-1}$ points by induction in the last variable.
+Arbitrary higher extensions have equal multiplicities.
+This is a statement about arithmetic address counts. It does
+not assign a real probability distribution to initial fields.
+
+\subsection{Four positions and a frame from matter alone}
+
+It is useful to have a second proof that needs no curvature
+measurement and uses one fewer derivative of the entries.
+Work in the ordinary complex realization. The signal splits
+orthogonally into the five different charge spaces of
+\cref{th:words}. Include all three copies in each space.
+For four distinct charges choose the scalar readings
+\begin{equation}\label{eq:scalarcurr}
+       X^a=g_{\mu\nu}j_a^\mu j_a^\nu,\qquad
+       j_a^\mu=\psi_a^* C^\mu\psi_a,\quad 1\le a\le4 .
+\end{equation}
+In an orthonormal clock these are simply $4\det M_a$ where
+$S_a$ is the two-row matrix of amplitudes and $M_a=S_a S_a^*$.
+This follows by expanding $M_a$ in the Pauli basis. Thus
+the values of all four $X^a$ come from price polarization
+of the signal itself. Scalar positions are available before
+solving for a metric in coordinates.
+
+\begin{theorem}[The signal can label a full experiment]\label{th:matterlabels}
+On an open dense set of freely specifiable real solution
+jets, the four scalar positions are local coordinates. The
+four-letter signal fixes the internal basis, including the
+relative circle, once an oriented spin frame in these
+coordinates has been chosen locally. There is a choice
+of the signal for which even a prescribed timelike covector
+and three prescribed spacelike covectors form the four
+coordinate differentials at the station, provided they are
+independent. All the higher free functions of
+\cref{th:cauchy} are still available. On a regular neighborhood
+the operator $J_Y$ can now be taken of order at most one.
+\end{theorem}
+\begin{proof}
+Choose each $S_a$ of rank two. This is possible even in the
+one-dimensional internal role since there are three copies.
+At the station the spatial derivatives $P_i$ of each matrix
+are arbitrary. In a fixed frame put $Z_i=P_i S_a^*$. Since
+$M_a$ is invertible, the $Z_i$ are arbitrary complex two by
+two matrices. Up to a common nonzero real factor, the three
+spatial derivatives of $X^a$ depend on these variables by
+\[
+        \operatorname{Re}\tr(M_a^{-1}Z_i).
+\]
+The time derivative depends on them by
+$-\sum_i\operatorname{Re}\tr(M_a^{-1}\sigma_i Z_i)$
+plus a term independent of these derivatives, by
+\eqref{eq:weyl}. The first metric jet and the potential at
+the station can be held fixed as in \cref{th:onprobe}.
+The four real functionals are independent. A relation would
+give $b_i I-b_0\sigma_i=0$ for every $i$ by testing every
+complex $Z_i$. Thus all four differentials can be prescribed
+independently in the four different roles.
+
+There are six covectors on the five from the fourth exterior
+power, one for each family and spin position. Require them
+to span. This is an open dense condition on values and so
+can hold simultaneously with all the previous conditions,
+at arbitrarily small nonzero amplitude. An internal change
+fixing them is the identity. Explicitly, in the dual five
+choose three independent projected columns on the three
+and two on the two. Orthonormalize the two lists separately
+and correct the last phase by the inverse total determinant.
+These operations are equivariant for the determinant kernel.
+They supply the desired internal frame in the dual action.
+The matter columns may be chosen in any one fixed set of
+multiplicity coordinates. An invertible change of spin frame
+or multiplicity basis preserves the spanning condition.
+A simultaneous spin sign and internal transformation fixing
+these six columns with the negative sign would require
+$-I_5$, which has determinant $-1$. A local choice of the
+spin lift is sufficient.
+
+The rank tests depend on finite polynomials up to nonzero
+units. Their success is open dense by the same argument as
+before. The inverse for $v$ now uses order zero in the
+perturbation. The compensating action on the signal uses
+one derivative of $v$. The remaining $e$ is recovered from
+the signal change alone by the spanning property. This
+gives the claimed order of $J_Y$.
+\end{proof}
+
+The construction shows why it matters how many actual
+signals can be used at once. The current of one Weyl
+column has zero squared length. Using a single such
+column for each of four clocks would fail. In the purely
+exterior description the scalars in \eqref{eq:scalarcurr}
+have zero body and do not provide coordinates. The curvature
+coordinates in \eqref{eq:labels} can still work there, with
+a separate question about internal stabilizers.
+
+\subsection{Lifting every closed linear probe}
+
+We address the physical location requirement left explicit in
+\prior{de-sitter-witnesses/The-Compact-Charged-State.tex}{20558}{the
+compact form tests}. Use a coordinate patch as just constructed
+and keep the same inverse branch on a slightly larger patch
+with a collar. The construction is local in the space of
+histories as well as in spacetime.
+
+\begin{corollary}[Nonlinear invariant readings]\label{cor:nonlinearprobe}
+Every smooth compact $f$ with $K^*f=0$ supported strictly
+inside the patch occurs as the differential at $Y$ of a
+smooth local invariant reading defined also off the solutions.
+The readings on such patches separate neighboring histories
+modulo small changes of coordinates and frames there.
+On a globally hyperbolic subpatch of \cref{th:matterlabels}
+their first causal responses carry the whole nondegenerate
+pairing of \cref{th:quotresponse}.
+\end{corollary}
+\begin{proof}
+For $Y'$ near $Y$ pull it back by the map
+$X_{Y'}^{-1}\circ X_Y$ on the inner patch, using the same
+four readings. Use a smoothly chosen oriented clock frame
+from the metric in these coordinates, fix the spin lift in
+a neighborhood, and use the internal frame just constructed.
+Return to the corresponding background conventions by the
+fixed inverse frame change at $Y$. Call this representative
+$\mathcal P(Y')$. It satisfies $\mathcal P(Y)=Y$ and is
+unchanged under simultaneous small relabellings of $Y'$
+because the inverse coordinate and frame changes cancel
+them. Equivalently, with \eqref{eq:labels} and the rank
+conditions of \cref{th:regular}, normalize the internal action
+by fixing a transverse slice to the orbit of the tuple of
+curvatures and signal. A square minor of the orbit derivative
+is invertible, giving the slice by the implicit function
+theorem near the chosen frame.
+
+All points here can be specified by four numerical signal
+or curvature readings, with the selected branch understood.
+In particular the functional
+\[
+       F_f(Y')=\langle f,\mathcal P(Y')-Y\rangle
+\]
+is an invariant smearing. The fixed background merely sets
+the origin and conventions for the smearing in these
+coordinates. It is local in the sense of an integral of
+a function of finitely many derivatives. Indeed change the
+integration variable back to the original station of $Y'$.
+The Jacobian, the frame corrections and the derivative of
+the frame in the transformed potential depend on finitely
+many derivatives there. The support stays in a fixed compact
+subset for sufficiently small changes, by the collar. This
+also proves smoothness and that each differential on smooth
+directions is obtained by local differentiations with smooth
+coefficients. At $Y$ the derivative of the representative
+has form $u+K\ell(u)$ by differentiation of a change equal
+to identity. Hence $\dd F_f|_Y=f$ by integration by parts.
+Arbitrary compact smearings of the representative, allowing
+all $f$ in the formula, separate it. Equality of the
+representatives is exactly local equivalence in the chosen
+branches. On a subpatch where $J_Y K=\id$ throughout, any
+parameter with spacelike compact action is spacelike compact
+and the radical in \eqref{eq:endker} vanishes. Apply
+\cref{th:quotresponse}.
+\end{proof}
+
+This conclusion uses no additional dynamical reference fields.
+It also makes no assertion that a position nowhere overlaps
+another branch on a complete spacetime. In particular a
+homogeneous vacuum does not itself carry these four readings.

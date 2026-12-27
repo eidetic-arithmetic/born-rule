@@ -1,0 +1,224 @@
+\section{A metric from anonymous detours}\label{sec:detour}
+
+We now remove both the steering laws and the assumption
+of round out-and-back times. Keep the signed tasks of
+\cref{sec:delivery}, the common date, and the ability to
+compare the times of closed trips. A single experiment
+will test the whole frontier. The positions of the
+travellers in that experiment can be hidden.
+
+Write $R(x)=(T(x)+T(-x))/2$. As before take the limiting
+price $\sigma$ and its even and odd parts $s,f$.
+Assume only that $s$ is not identically zero. For the
+proof use $V=\R^p/\ker s$, $d=\dim V$ and the unit
+ball $K=\{x\in V:s(x)\le1\}$. These are unknown. No
+smoothness or strict convexity of the frontier is
+assumed. In particular the price may be polyhedral.
+
+\subsection{The two scales and the bit}\label{sec:detourbit}
+
+At size $l$ sample two requests $A,B$ independently and
+uniformly from
+\[
+     \{x\in\Z^p:\ |x_i|\le M l\ \text{for all }i,\ R(x)\le l\}.
+\]
+The box cuts off arbitrarily many cheap or redundant
+requests. It involves only the input counters. Compare
+going directly to $q B$ with first stopping at $A$, using
+a common return leg from $qB$. The excess is
+\[
+            E=T(A)+T(q B-A)-T(q B).
+\]
+We require additive leg readings on these trips, or
+errors $o(l)$ for each fixed $M,q$ uniformly on the
+sample box. The latter errors may be clipped to the
+bounds below. These are repeatable fastest services,
+including at the second stop. There is no requirement
+that distant clocks agree on an origin.
+
+By subadditivity $0\le E\le 2R(A)$. Compare the excess
+with a fresh uniform integer from $0$ through $2R(A)-1$.
+Report $+1$ if the excess is larger and $-1$ otherwise.
+Use a fair sign for zero denominator. Equivalently this
+is a randomized threshold with mean $E/R(A)-1$.
+For two readings reuse the pair of requests and refresh
+the threshold independently. Let $m_2$ be their limiting
+mean product. The limits are taken in the order
+\[
+                       l\to\infty,\quad M\to\infty,\quad
+                                                       q\to\infty .
+\]
+Unless explicitly retained, the requests, thresholds
+and all other times are hidden. The probabilities in
+this section are exact limits, with no claim of a
+finite witness of equality from sampled bits.
+
+\begin{theorem}[The detour bound]\label{thm:detour}
+The limiting experiment has the following properties.
+\begin{enumerate}
+\item For $0<a<1$, the fraction of accepted requests
+with $R(A)\le a l$ tends to $a^d$.
+\item One sign is fair for every service. Two signs
+on the same pair satisfy
+\begin{equation}\label{eq:detbound}
+               2\Pr(\text{agree})-1=m_2\ge 1/d .
+\end{equation}
+Equality holds exactly for a Lorentz delivery cone on
+$\R\times V$. This includes an arbitrary change of
+linear clock offsets compatible with nonnegative prices.
+\item With the near request supplied instead of hidden,
+the conditional mean detour determines the entire
+large-scale price up to a linear functional. Its
+conditional variance after undoing the normalization
+is a positive definite quadratic form on $V$ even
+when \eqref{eq:detbound} is strict. At equality, $d$
+times this form is precisely the spatial square.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\claim{What the sample becomes.}
+At fixed $M$ the scaled lattice sample tends to uniform
+volume in the box intersected with $\{s\le1\}$ upstairs.
+Indeed \cref{lem:fekete} gives uniform convergence on
+the box and the boundary has measure zero. In a linear
+splitting of the quotient, the volumes of the box fibres
+over $K$ are asymptotically equal as $M$ grows. For a
+bounded lift of the points of $K$, each fibre in the
+kernel lies between its central box sections of radii
+$M-C$ and $M+C$ for a fixed $C$. Their ratio tends to
+one, also in zero kernel dimension. Thus the projected
+sample becomes uniform in $K$. The inner fraction is
+$a^d$ by dilation. In particular the cutoff does not
+require any knowledge of the kernel, even when that
+subspace has an irrational slope.
+
+Let $U,W$ be the independent directions on $\partial K$
+obtained by dividing these uniform points by their
+$s$-radii. This distribution is called cone measure.
+It is symmetric, has full support, and radius is
+independent of direction since the same dilation argument
+works on each set of directions. The function $\sigma$
+is Lipschitz and differentiable almost everywhere.
+Its derivative $p(w)=D\sigma(w)$, a covector written
+as a column, is constant on each differentiable positive
+ray. Thus it exists almost surely for $W$. For fixed
+$q$ apply the uniform limit to the excess. Now let
+$q\to\infty$. Differentiation at the far point gives
+\begin{equation}\label{eq:detlimit}
+           \frac{E}{R(A)}\ \longrightarrow\
+           Y=\sigma(U)-p(W)^t U
+\end{equation}
+in distribution and in bounded moments. To see the
+last step, the term in the numerator at continuous
+points $a_0,b_0$ is
+$\sigma(a_0)+q(\sigma(b_0-a_0/q)-\sigma(b_0))$.
+The zero-radius sets have zero limiting measure, and
+the ratio is bounded by two. This proves the limit also
+for clipped sublinear trip errors. Since $s(U)=1$,
+symmetry and independence give $\mathbb E Y=1$.
+Independent thresholds on the same pair give
+$m_2=\mathbb E(Y-1)^2$. A new pair for each threshold
+would leave only independent fair signs.
+
+\claim{An exact identity for the lost information.}
+Use any linear coordinates on $V$ and put
+\[
+ C=\mathbb E UU^t,\quad G=\frac1d C^{-1},\quad
+ \bar p=\mathbb E p(U),\quad
+ P(U)=p(U)-\bar p,\quad r(x)=f(x)-\bar p^t x .
+\]
+Full support gives $C>0$. Independence yields the first
+line below. The second line follows by completing the
+square.
+\begin{align}
+ m_2&=\mathbb E r(U)^2+\mathbb E[P(U)^t C P(U)],\notag\\
+ m_2-\frac1d
+    &=\mathbb E r(U)^2+
+       \mathbb E\big[(P(U)-G U)^t C(P(U)-G U)\big].
+                                  \label{eq:detgap}
+\end{align}
+Indeed $\mathbb E[P(U)^t U]=\mathbb E\sigma(U)=1$
+by homogeneity and centering, and
+$\mathbb E[U^t C^{-1} U]=d$. This proves the bound
+with two separate nonnegative sources of excess.
+
+If both vanish, $f(x)=\bar p^t x$ everywhere by continuity
+and homogeneity. Also $p(U)-\bar p=G U$ almost surely.
+Pairing with $U$ gives $U^t G U=1$, hence this holds
+on the whole boundary by full support. Thus
+$s(x)^2=x^t G x$ and
+$\sigma(x)=\bar p^t x+\sqrt{x^t G x}$. These are exactly
+the Lorentz frontiers by the completion-of-the-square
+argument of \cref{thm:anchor}. Conversely for such a
+frontier use coordinates making $s$ Euclidean. Uniform
+volume gives $C=I/d$ by rotational invariance and trace,
+so both errors vanish.
+
+\claim{The inverse table, including nonspherical cases.}
+Take a fixed near script of scaled displacement $x$
+instead, with only the far one sampled. For near scripts
+approaching $x$ after division by $l$, the limit of
+$E/l$ is
+$\sigma(x)-p(W)^t x$. Its mean and variance are
+\begin{equation}\label{eq:detinverse}
+    m(x)=\sigma(x)-\bar p^t x,\qquad
+    v(x)=x^t\mathbb E[P P^t]x .
+\end{equation}
+The mean is independent of a linear synchronization
+choice and fixes all closed prices. The moments use only
+the same one- and two-sign tests conditional on the
+near script and its round-trip reading. The formula
+extends by zero on the kernel.
+
+For the matrix bound note that
+$\mathbb E[U p(U)^t]=I/d$. The derivative of the odd part
+is even, hence contributes zero. For the norm, integrate
+the derivative of $z_i(1-s(z))_+$ in direction $j$ over
+the whole space. This compactly supported Lipschitz
+function has integral of its derivative zero by integration
+on lines. Thus, for $Z$ uniform in $K$,
+\[
+       \mathbb E[Z_i\,\partial_j s(Z)]
+                 =\delta_{ij}\mathbb E(1-s(Z))
+                 =\delta_{ij}/(d+1).
+\]
+The independent radius has mean $d/(d+1)$, giving the
+identity. Expanding a matrix square yields
+\begin{equation}\label{eq:detmatrix}
+  \mathbb E[P P^t]-G/d=
+    \mathbb E[(P-GU)(P-GU)^t]\succeq0 .
+\end{equation}
+This proves strict positivity on the quotient and
+the last assertion of the theorem.
+\end{proof}
+
+For a symmetric frontier the comparison in
+\eqref{eq:detmatrix} is the convex-body case of the
+Cram\'er--Rao ellipsoid inclusion of Lutwak, Yang and
+Zhang \cite[\S9]{lyz}. Here $dC$ is the matrix of the
+inertia ellipsoid and $d\mathbb E[p p^t]$ defines the
+square of the other ellipsoid's gauge in that case.
+The asymmetric detour, centering of the clock convention
+and the two anonymous signs give the operational version
+\eqref{eq:detgap}.
+
+The scalar bound itself needs even less uniformity.
+Its proof through \eqref{eq:detgap} works for any common
+symmetric direction law with full support on the
+round-trip sphere, concentrated on differentiability
+points. Equality would still force the same geometry.
+For the converse the direction law in the recovered
+Euclidean frame must have second moment $I/d$.
+The counted preparation ensures this without having to
+recognize a direction. A poorly sampled detector can
+therefore reject a round cone.
+
+Finally, polarizing $v$ on the task generators and their
+pairwise sums gives a finite matrix of exact limiting
+readings. Its rank is $d$ and its kernel is precisely
+the invisible subspace of the round-trip price. At
+equality $m(x)^2=d v(x)$ and one has a full spatial
+ruler in time units. Away from equality this quadratic
+variance is still measurable. Replacing the original
+frontier by its variance ellipsoid would lose information.

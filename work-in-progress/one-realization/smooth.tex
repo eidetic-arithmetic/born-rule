@@ -1,0 +1,333 @@
+\section{Smooth beginnings and nonlinear time evolution}\label{sec:smooth}
+
+The proof of \cref{th:cauchy} gave a triangular parametrization
+and analytic solutions. Solving for precisely the same entries
+with smooth free data would be unjustified. For example varying
+only $s_{22}$ in the flat scalar constraint gives the principal
+operator $-\partial_1^2-\partial_3^2$, elliptic in the two
+displayed variables. We change the free coordinates, preserving
+the count. The two Cauchy constructions can then both be made
+hyperbolic. The first is an auxiliary construction of initial
+data. Its propagation directions have no role in the physical
+time interpretation.
+
+\begin{theorem}[A smooth parametrization at every spacelike beginning]\label{th:smooth}
+In a neighborhood of any ordinary smooth solution germ at
+a spacelike beginning, there are independent smooth free
+data for all the initial constraints. They comprise
+\begin{itemize}
+\item five spatial metric functions, three momentum functions,
+all spatial potentials, two internal electric densities and
+the whole signal on a three-dimensional patch,
+\item the remaining metric function and its first transverse
+derivative, the other three momentum functions and one internal
+electric density on a two-dimensional cross section.
+\end{itemize}
+Use the same corner normalization as in \cref{th:cauchy}.
+Every such choice in the open chart gives a unique local
+solution of the constraints, and all nearby beginnings occur.
+Every smooth beginning satisfying the constraints has a smooth
+local spacetime development, unique up to changes of coordinates
+and frames fixing the geometric initial data. The constructions
+are continuous on smooth germs on sufficiently small common
+patches and preserve smooth finite-parameter dependence.
+
+At every retained order the new free slots are related to
+the earlier ones by a bijection of arithmetic jets, after
+the indicated change of basis in the spatial axes. The
+finite counts, the corner conditions and the projection
+laws agree.
+\end{theorem}
+
+\subsection{A hyperbolic choice in the scalar constraint}
+
+\begin{proof}
+Use spatial coordinates with $s(0)=I$, write $r=x^1$ and
+use $A,B$ as tangential indices $2,3$ in this subsection.
+Put
+\begin{equation}\label{eq:spatial}
+ s=s_*+u D,\quad D=\diag(-3,1,1),\qquad
+ M=K-s\tr_s K,\qquad L^i=\sqrt{\det s}\,s^{ij}U_j .
+\end{equation}
+Here $K$ is the second fundamental form in \cref{th:cauchy}.
+Take $s_*$ with five free functions in a fixed linear complement
+to $D$, for instance $(s_*)_{22}=0$. These are coordinates
+on \emph{all} spatial metrics near the point. Invert the
+momentum change by $K=M-s\tr_s M/2$.
+Write
+\begin{equation}\label{eq:momentum}
+               M_{11}=p_0,\quad M_{1A}=q_A,\quad
+               M_{AB}=m_{AB}+\delta_{AB}p_0 .
+\end{equation}
+Prescribe the three $m_{AB}$, the tangential $L^A$, all
+$A_i$ and the full signal freely on the initial patch.
+Give $u,\partial_r u,p_0,q_A,L^1$ on $r=0$.
+
+The scalar curvature term in $2\Ein_{00}$ has coefficient
+on the second derivatives of $u$
+\[
+         H^{ij}=(s^{-1}Ds^{-1})^{ij}
+                            -\tr_s(D)\,s^{ij}.
+\]
+This follows at a point from the second-derivative formula
+in \cref{th:cauchy} by a linear change of basis. At the
+anchor it is $\diag(-2,2,2)$. Thus $r$ is a time coordinate
+for this auxiliary scalar wave throughout a neighborhood.
+All other occurrences of the unknowns in this row are
+algebraic in $u,\partial u,p_0,q_A,L^1$. Indeed in the stress
+the normal derivative of the signal is eliminated with its
+own equation. Derivatives of the prescribed functions,
+including up to two of $s_*$, are known.
+
+For each coordinate $x^j$ the coefficient of $\partial_j$
+on the vector $(p_0,q_2,q_3)$ in the three momentum rows
+$\nabla_s^i M_{il}$ is
+\[
+        \begin{pmatrix}
+          s^{1j}&s^{2j}&s^{3j}\\
+          s^{2j}&s^{1j}&0\\
+          s^{3j}&0&s^{1j}
+        \end{pmatrix}.
+\]
+These are symmetric and the $r$ matrix is positive definite
+near the anchor. The Gauss constraint has just
+$\partial_r L^1$ as a derivative of an unknown electric
+density. Lower terms in both systems have the same derivative
+bound as in the scalar equation. In particular the gauge
+potential is a freely prescribed function, even when its
+curvature has nonzero commutators.
+
+For clarity one first-order reduction of the scalar equation
+uses $d=\partial_r u$, $z_A=\partial_A u$. Multiply its
+principal equation by $-1$, giving
+$-H^{11}\partial_r d-2H^{1A}\partial_A d-
+ H^{AB}\partial_A z_B$. Together with
+$H^{AB}(\partial_r z_B-\partial_B d)=0$ and $\partial_r u=d$
+this has symmetric principal matrices and positive time
+matrix. The definitions of $z_A$ propagate. The combined
+system is therefore quasilinear symmetric hyperbolic with
+smooth known coefficients and forcing from the prescribed
+data. The local Cauchy theorem applies with completely free
+smooth cross-section data as above. Conversely every smooth
+beginning supplies exactly these functions and satisfies the
+system, proving uniqueness in the chart.
+
+For a diagonal rational unit $s(0)=\diag(d_1,d_2,d_3)$ take
+$D=\diag(-3d_1,d_2,d_3)$ and normalize the volume by its
+corner value. The scalar matrix at the corner becomes
+$\diag(-2/d_1,2/d_2,2/d_3)$ and the first momentum matrix
+is $I/d_1$. The very same coordinates therefore work after
+good reduction. Solve the scalar row at degree $j$ for the
+$r^{j+2}$ term and the other rows for $r^{j+1}$, exactly
+as in the earlier recursion. The needed divisions use only
+corner units and integers at most $k+2$. One scalar function
+through $k+2$ loses $c_k$ positions and fifteen functions
+through $k+1$ lose $15c_k$. These are precisely the
+$16c_k$ constraints. The forward and reverse maps of the
+two choices of free entries are obtained by solving one
+recursion and projecting to the other. They preserve
+restrictions and are inverses by uniqueness. This part
+works with the auxiliary exterior coefficients as well.
+
+\subsection{Removing derivative loss in physical time}
+
+Use ordinary smooth fields again and an algebraic coframe
+section. In a coordinate patch set
+\[
+ H_\nu=g_{\nu\lambda}g^{\alpha\beta}\Gamma^\lambda_{\alpha\beta},
+       \quad Z=g^{\mu\nu}\partial_\mu A_\nu,\qquad
+       \Box_0=g^{\mu\nu}\partial_\mu\partial_\nu .
+\]
+These denote the coordinate gauge errors in this subsection.
+Let $Y_\nu$ be the gauge equation in \eqref{eq:yangmills}
+with index lowered, left side minus right, removing volume
+and $\mathcal K$. Extend the two displayed stresses of
+\cref{pr:four} by their formulas and set $T=T^{\rm gauge}+
+T^{\rm signal}$, $\tau=\tr_g T$ off shell. Use the reduced
+system
+\begin{align}
+ \Ric_{\mu\nu}-\nabla_{(\mu} H_{\nu)}
+   &=\Lambda g_{\mu\nu}+\tfrac12
+                   (T_{\mu\nu}-\tfrac12g_{\mu\nu}\tau),\label{eq:reduced}\\
+ Y_\nu+\mathcal D_\nu Z&=0,\qquad
+        \widetilde W q=0,\quad
+ q=W\psi+\tfrac14 C(H)\psi .\label{eq:q}
+\end{align}
+Here $\widetilde W$ has the opposite chiral principal
+matrices and the corresponding induced connection. The first
+two principal blocks are $-\Box_0g/2$ and $\Box_0 A$.
+Indeed the contracted Christoffel derivatives in Ricci are
+removed by the first gauge term, and $-\partial_\nu Z$
+is the only other second derivative in the gauge divergence.
+The use of \emph{coordinate} $Z$ avoids a second derivative
+of the metric.
+
+The third block appears to need second derivatives of
+the metric in addition to those of the signal. We can
+determine all their coefficients by linearizing just the
+highest derivatives at an arbitrary point. Denote the
+metric change by $h$ and a symbol covector by $\xi$.
+For the symmetric identification in \eqref{eq:dotweyl}
+the first symbol of the change of $q$ on $h$ is
+\[
+ \tfrac14 C(\xi\tr_g h-h(\xi^\sharp,\cdot))\psi+
+ \tfrac14 C(h(\xi^\sharp,\cdot)-\tfrac12\xi\tr_g h)\psi
+               =C(\xi)\,\tfrac18(\tr_g h)\psi .
+\]
+For any algebraic section there is additionally a term
+$C(\xi)S_g(h)\psi$ with $S_g$ algebraic in $h$.
+Indeed the two frame derivatives differ by an infinitesimal
+spin rotation, which changes the input column by an
+algebraic term and the output by an undifferentiated
+rotation. Only the change of input can contribute to the
+derivative symbol. Varying the outside operator in
+$\widetilde W q$ uses at most one derivative of $h$.
+Consequently all second metric derivatives in this equation
+occur through $\Box_0g$, with algebraic coefficients, by
+$\widetilde C(\xi) C(\xi)=g^{-1}(\xi,\xi)I$.
+The calculation of second-derivative coefficients by
+linearization is exact because the system is affine in the
+highest derivatives. Substitute \eqref{eq:reduced}. The
+remaining equation has leading part $\Box_0\psi$, and the
+entire right side of the three wave equations uses at most
+first derivatives. There is no second derivative of $A$
+in $\widetilde W q$ since $A$ enters $W$ algebraically.
+
+\paragraph{Cauchy data and propagation of the gauge.}
+On the initial slice set $g_{00}=1$, $g_{0i}=0$ and $A_0=0$.
+The second fundamental form and electric field prescribe
+$\partial_t g_{ij}$ and $\partial_t A_i$. Solve for the other
+four time derivatives of the metric and $\partial_t A_0$
+using $H=Z=0$. The coefficients on the respective unknowns
+are $1/2,1,1,1$ and identity by their definitions in these
+coordinates. Use $C^0$ to solve $W\psi=0$ for the first
+time derivative of the signal. Thus all wave data are fixed.
+In particular squaring the corrected equation adds no free
+initial column.
+
+There is a smooth local solution by the quasilinear wave
+Cauchy theorem. The first-order reduction just used for the
+scalar constraint also applies componentwise, reversing the
+overall sign because $g^{00}>0$, with negative definite
+spatial inverse block near the initial slice. Now $q$ itself
+satisfies the homogeneous opposite Weyl equation with zero
+data. Its positive future coefficient is the adjugate of
+the positive matrix $C^0$. Symmetric hyperbolic uniqueness
+gives $q=0$, so $W\psi=-C(H)\psi/4$.
+
+Write $\mathcal E=\Ein+\Lambda g-T/2$. Taking the trace of
+\eqref{eq:reduced} gives
+\[
+ \mathcal E_{\mu\nu}=\nabla_{(\mu}H_{\nu)}
+                  -g_{\mu\nu}\nabla_\lambda H^\lambda/2,\qquad
+                        Y_\nu=-\mathcal D_\nu Z .
+\]
+Use the off-shell Noether identities from \cref{th:cauchy}.
+They hold with this extension of the stress up to terms linear
+in the source residuals and their first derivatives. Indeed
+the discarded volume term for the source and the frame change
+in \cref{pr:four} are algebraic multiples of those residuals
+before taking divergence. The gauge divergence uses only
+undifferentiated source residuals, and in the compensated
+coordinate identity the gauge residual is undifferentiated.
+Consequently the two divergences on the left give a homogeneous
+system in $H,Z$ with at most first derivatives on the right,
+since $q=0$. The principal terms from the displayed expressions
+are $\Box H/2$ and $-\Box_{\mathcal D} Z$. Curvature
+commutators are lower order. On the initial surface both
+errors and their tangential derivatives vanish. The Gauss
+constraint gives the vanishing normal derivative of $Z$.
+The normal Einstein rows give all the vanishing normal
+derivatives of $H$ with coefficient $1/2$. These are exactly
+the original constraints. The spin normal derivative in the
+stress was fixed by $W\psi=0$ on that surface. The induced
+tangential spin connection uses just the intrinsic geometry
+and second fundamental form, as also follows by using a
+frame with first axis the normal. Wave uniqueness now gives
+$H=Z=0$. This proves existence for all the original equations.
+
+To compare two developments, use harmonic coordinates by
+solving scalar wave equations with common initial coordinates
+and normal derivatives. Their differentials are independent
+near the slice. Impose $Z=0$ by a local group change with
+identity initial value and normal derivative making $A_0=0$.
+The principal term in group coordinates is the Maurer--Cartan
+matrix times $\Box_0$ on the group parameter, hence invertible
+as a wave system. The common initial spin identification fixes
+the local lift. The two developments now have identical
+reduced Cauchy data and coincide by uniqueness.
+
+\paragraph{Regularity used here.}
+We use the standard local Cauchy theorem for smooth
+quasilinear symmetric hyperbolic systems with positive
+time matrix. For the second-order version compare
+\href{https://www.cds.caltech.edu/~marsden/bib/1977/02-HuKaMa1977/HuKaMa1977.pdf}{Hughes,
+Kato and Marsden, Theorem III}. One can work on slightly
+larger coordinate balls, extending the data and the
+coefficients within the hyperbolic region and using finite
+propagation. We spell out why smooth parameter dependence
+is legitimate here. The solutions on a small common patch
+for nearby smooth data have bounded spatial Sobolev norms
+of every fixed order on smaller closed patches by persistence
+of regularity. Differences obey the linear energy estimate
+one order lower, since subtracting two leading matrices
+multiplies their difference by one derivative of a bounded
+solution. The same estimate applied to difference quotients
+minus the solution of the formally differentiated system
+gives convergence. Indeed division by the parameter increment
+replaces each smooth coefficient derivative by its segment
+average, converging in every fixed lower norm by the
+difference estimate and the Sobolev product inequality.
+Repeat after adjoining the parameter derivatives. At each
+finite stage only finitely many additional derivatives of
+the data are needed. Sobolev embedding gives the asserted
+smooth conclusion. No differentiability in one fixed
+top Sobolev norm is used.
+\end{proof}
+
+For comparison,
+\href{https://arxiv.org/pdf/1508.01810}{R\'acz,
+Theorem 4.3} solves an evolutionary constraint system under
+a symmetrizability hypothesis on the selected free data.
+Here the scalar direction in \eqref{eq:spatial} is available
+even at the Euclidean metric with zero second fundamental
+form. It keeps the trace-adjusted momentum independent of
+that choice. The two Cauchy constructions apply with both
+signs of the normal expansion and with no homogeneous
+spatial restriction.
+
+\begin{corollary}[What the complete Taylor list means]\label{cor:borel}
+Every compatible formal real solution in the normalized chart,
+with positive corner metric on space and strict initial reset
+bound, is the Taylor list of an actual smooth local solution.
+Every smooth solution of the linearized equations at a smooth
+beginning is locally the derivative of a family of smooth
+solutions, with no support requirement on the family.
+\end{corollary}
+\begin{proof}
+For the first claim use the new free coordinates and Borel's
+extension theorem separately for each free function on its
+three- or two-dimensional domain. Apply \cref{th:smooth}
+and return to Gaussian and temporal coordinates. Uniqueness
+of the formal recursions gives the prescribed Taylor series.
+The reset remains available by continuity on a smaller patch.
+For the second claim fix the same initial gauge on the
+linearized entries, using the linear versions of harmonic
+and group gauge changes. Take the induced variations of the
+free functions and add their multiples by a parameter.
+Differentiate the two Cauchy constructions and use uniqueness
+of the resulting linear systems. Equivalently put the given
+linear solution in the differentiated gauges by solving for
+its coordinate and internal parameters with the prescribed
+initial identification. The linear gauge equations have
+wave principal matrices as in the uniqueness proof.
+The two perturbations agree in those gauges since all their
+free data agree. Undo the infinitesimal frame changes by
+differentiating local flows. There is no assertion of global
+integrability with spatially compact support.
+\end{proof}
+
+Distinct smooth data can have the same infinite Taylor list.
+The freedom to choose functions flat at a point survives
+every one-station coefficient experiment. Measurements on
+a patch or an analytic hypothesis are needed to remove it.

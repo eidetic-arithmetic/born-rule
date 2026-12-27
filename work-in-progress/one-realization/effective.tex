@@ -1,0 +1,131 @@
+\section{Calculating the ordered responses from local lists}\label{sec:effective}
+
+One cannot compute an integral on a variable metric from
+finitely many isolated values without some control between
+them. We give sufficient effective inputs for the limiting
+experiment. They concern the background on a compact region,
+not an oracle for evolution. Compare the trial residual
+argument for unitary motion in
+\prior{quantum-readout/One-Game-and-a-Detector.tex}{13547}{One Game
+and a Detector} and the
+\secsrc{first-flight}{209}{single temporal band result}.
+Here the evolution can change the norm and has both first-
+and second-order blocks.
+
+\begin{proposition}[Finite precision with an error certificate]\label{pr:effective}
+Use a Gaussian slab and a compact spatial box with a collar
+containing the necessary causal supports up to its two cuts.
+Suppose that on this region the background lists and the
+chosen probes supply arbitrary-precision finite jets at
+rational stations with moduli of continuity for the finitely
+many coefficient functions used. Assume the unit and chart
+comparisons are strict on the compact region. Then there
+is a terminating rational procedure for any fixed finite
+set of the ordered numbers \eqref{eq:orderecho} to any
+specified positive tolerance. With data for derivatives of
+all required orders this includes the pairing against a
+compact smooth probe of any fixed coefficient of
+\eqref{eq:trees}. The finite address operations of
+\eqref{eq:fpweyl} therefore admit arbitrarily accurate
+programs of the original gate for these measurements.
+\end{proposition}
+
+\begin{proof}
+Recover the local entries of the Hessian using
+\cref{th:high,cor:boundary} and the calibrated charts.
+In arithmetic coordinates the fixed finite operations
+can be lifted by the bounds of \cref{cor:recover}. For
+ordered inputs work to increasing rational precision,
+using the regular local formulas or their rational jet
+approximations before reduction. The input moduli and
+compactness allow upper bounds on coefficient norms and
+strict lower bounds on the needed positive matrices by
+a finite mesh search. A known collar can for example
+be supplied by a strict coordinate speed bound and a
+short enough time slab.
+
+Use $G^+ f=R w$, with $R$ as in \cref{th:wave}, and solve
+$P_{\rm g}R w=f$ with zero past. In a finite trivialization
+on the box the latter operator has form
+\[
+      D=\partial_t^2-s^{ij}\partial_i\partial_j+
+                       B^\alpha\partial_\alpha+B .
+\]
+Here and below normalize the leading coefficient, performing
+the same change on the source. For a trial error $u$ set
+\[
+ E(t)=\int\left(|u_t|^2+|u|^2+
+                  s^{ij}\partial_i u\cdot\partial_j u\right)\dd^3x .
+\]
+Use real coordinates and ordinary positive norms on every
+entry, irrespective of the metric pairing on variations.
+
+With supports away from the boundary, integration by parts
+gives
+\[
+ E'=2(u_t,Du)+2(u_t,u-B^\alpha\partial_\alpha u-Bu-
+                 (\partial_i s^{ij})\partial_j u)
+        +\int(\partial_t s^{ij})\partial_i u\cdot\partial_j u .
+\]
+Thus $E'\le 2\sqrt E\,\|Du\|_2+2cE$ with an effective
+$c$. For example if $s^{-1}\ge\kappa I$ as a spatial
+matrix, $0<\kappa\le1$, use the sum of one and the
+supremum operator norms of the displayed coefficients,
+including the derivatives of $s^{ij}$, divided by $\kappa$.
+For a trial $v$ vanishing in the spatial collar,
+\[
+ \sup_t \sqrt{E_{w-v}(t)}
+ \ \le\ e^{cT}\left(\sqrt{E_v(0)}
+                   +\int_0^T\|f-Dv\|_2\,\dd t\right).
+\]
+In addition $R(w-v)$ in spatial $L^2$ is bounded by a
+known constant times this expression since $R$ has order
+at most one. This certifies the output paired with any
+of the other smooth tests by Cauchy--Schwarz.
+
+Enumerate rational polynomials times smooth computable
+spatial cutoffs equal to one on the required supports.
+Use rational upper enclosures of the displayed right side
+by quadrature and strict comparison with the tolerance,
+dovetailing the precision and trial searches. A trial
+passes because the true smooth solution, zero on the
+collar, admits $C^2$ approximation in these lists. For
+example differentiated Bernstein polynomials converge by
+the finite difference formula. The estimates prove
+correctness without knowledge of any derivative bound on
+the unknown solution. Advanced calculation is identical
+in reversed time.
+
+For a stronger norm commute spatial derivatives of orders
+through $m$ into $D$ and sum the energies. In every principal
+commutator at least one derivative falls on a coefficient,
+so at most $m+1$ spatial derivatives of $u$ remain. All
+commutators are bounded by the summed energy with known
+coefficient bounds. Time derivatives of order two and
+higher are recovered from $D$ and differentiated sources.
+Thus, increasing $m$ and controlling also the smooth trial
+residuals in the required derivatives, one gets any fixed
+$C^j$ accuracy by Sobolev embedding on the box. One can
+use explicit Fourier series bounds on a larger periodic
+box for zero-extended errors. Induct in \eqref{eq:trees},
+allocating the known orders for the products and derivatives
+at each of its finitely many vertices, with support boxes
+covering the resulting finite trees. The same procedure
+with nested error bounds applies to the resulting smooth
+sources.
+
+Finally the rational answer approximations can be installed
+on a finite menu with one denominator multiple. The shift
+error on an eigenray is bounded by $2\pi$ times the error
+in its real argument plus the bound in
+\eqref{eq:phasebound}. For an approximate reference add
+twice the norm distance to that ray. Telescope the errors
+over the finite word and use \cref{sec:execute} for the
+controlled gates. This proves the claimed implementation.
+\end{proof}
+
+There is no efficiency bound for the search over trials.
+Moduli between stations and the ability to collect common
+calibrated responses on a region have independent content.
+For instance a field change flat at the only sampled
+station could alter the ordered experiment elsewhere.

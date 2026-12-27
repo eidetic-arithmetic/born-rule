@@ -1,0 +1,179 @@
+\section{Removing the common complex scalar}\label{sec:rational}
+
+So far the composition of letters used $F$ from the outset.
+The following version starts from ordinary rational positions,
+even for joint inputs. In particular the choice of how the
+positions are priced does not posit an imaginary unit acting
+by similarities.
+
+Use the field of entries of two-port comparisons in
+\cref{sec:register}, namely $L$. Allow a subfield $E_0$ of that
+field containing the original marked multiplication by $t$.
+There are just two possibilities, $\tau K$ and $L$. Use a
+single primitive entry $z$ for this field, meaning that its
+rational polynomials supply the multiplication and all the
+entries chosen for use. Take a finite nonzero rational space
+$V$ with this field acting, and an arbitrary positive rational
+symmetric price $h_{\Q}$. The reusable operation is
+multiplication by $z$. Use its price isometries, that is,
+the rational isometries commuting with this operation, for
+the activity test of \cref{sec:minimum}.
+
+In the two erasures of \cref{sec:words}, take tensor products
+and unordered positions over $\Q$. Use multiplication by $z$
+for the second reading. The price of a string is the ordinary
+tensor price of its rational positions. Use the moving marks
+and the same pair insertions and their adjoints. On the
+signal use the exchange test with one weakening. The list
+of extreme prices need only have positive definite sum.
+In other words every nonzero signal must be seen somewhere.
+There need be no claim that the readings span the space of
+possible prices. The signal is nonzero.
+
+\begin{theorem}[Rational positions force the scalar and its price]\label{th:rational}
+Under these conditions the following hold, even before asking
+for a directional phase response.
+\begin{enumerate}
+\item $E_0=L$. The rational commutant of the insertion
+operations and their adjoints is exactly $F$. The clock has
+two copies and four spanning readings as in \cref{th:exchange}.
+In particular $F=\Q(\sqrt{-3})$ and $K$ is pure cubic.
+\item On the original letters $h_{\Q}$ is the real part of
+an $F$-Hermitian price. All the rational moving words lie
+in the subspace where the same $F$ operation on any one
+factor gives the same answer. The induced tensor prices agree
+with those over $F$ up to explicit length factors.
+\item The extra comparison of \cref{th:sense} now forces
+$\dim_{\Q}V=30$, $\dim_F W=45$ and the group and charge table
+of \cref{th:words}. No common complex tensor product was
+required in the initial erasures.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $n=\dim_{E_0}V$. Separability and the proof by adjacent
+transpositions identify the moving space with the nonempty
+even exterior powers over $E_0$, restricted to $\Q$. Indeed the
+second erasure forces equality of the eigenvalues of $z$ and
+therefore of every rational polynomial in $z$. This identifies
+the kernel before testing any prices. For $n\ge4$ the
+degree-by-degree argument of \cref{th:sense}, now over $\Q$,
+puts the common commutant inside the field $E_0$, acting by
+one scalar on all degrees. It is a field, stable under the
+positive adjoint. None of the cubic subfields of $L$ can lie
+in it by Lemma~\ref{lem:positive}, since they are conjugate
+mixed cubics. By the subgroups of $S_3$ the only possibilities
+are $\Q$ and $F$. For $n=2,3$ there are no nonzero insertions,
+so the unital insertion algebra consists of rational scalars.
+For $n=1$ it cannot act on a nonzero signal as required.
+
+In the scalar-algebra case the clock prices are all symmetric
+rational forms on the signal. When the common commutant is
+$\Q$ or $F$, the insertion algebra is the full matrix algebra
+over that field by the double centralizer theorem. The prices
+are therefore all symmetric or all Hermitian forms, respectively,
+on the copies, as in \cref{th:exchange}. In the $F$ case the
+positive involution on $F$ has to be conjugation, since a
+self-adjoint square root of a negative number is impossible.
+In either case the extreme readings have rank one.
+
+Here is a proof that simultaneously rules out the real case
+and removes the spanning premise. Work in units where the sum
+of the prices is identity, using real or complex coordinates
+for this calculation. First replacement and singularity give
+$P_i=v_i v_i^*/2$ with $|v_i|=1$ by the determinant lemma.
+If there are $r$ entries on $a$ copies, then $r=2a$.
+After replacing entry $i$ the new sum and its inverse are
+\[
+      2I-\tfrac32 v_i v_i^*,\qquad
+      \tfrac12 I+\tfrac32 v_i v_i^* .
+\]
+Apply the same lemma at every unchanged $j$. It gives
+$|v_i^*v_j|^2=1/3$ for $i\ne j$. But
+$\sum_j |v_i^*v_j|^2=2$, so $r=4$ and $a=2$.
+The four projections have positive definite trace Gram with
+diagonal one and off-diagonal $1/3$. Symmetric two by two
+matrices have dimension only three, an impossibility.
+The four Hermitian readings thus span. In particular $n\ge4$,
+the commutant is $F$ and $F\subset E_0$, forcing $E_0=L$.
+The cross-ratio argument now applies without change.
+
+It remains to transport the scalar back to the letters.
+Complexify the rational space and use the positive Hermitian
+extension of its real price. Write $V_\alpha$ for the
+eigenspaces indexed by embeddings $\alpha$ of $L$. They need
+not be mutually orthogonal. For $\alpha,\beta$ inducing
+opposite embeddings of $F$, the two spaces
+$\Lambda^2 V_\alpha$ and $\Lambda^2 V_\beta$ in the moving
+words are orthogonal, since the common $F$ there has its
+positive adjoint. Thus every two by two minor of the mixed
+price matrix on $V_\alpha,V_\beta$ vanishes, by the induced
+tensor price. The corresponding pairing has rank at most one.
+
+A nonzero rank-one pairing would give a line in $V_\alpha$
+invariant under every letter isometry, by representing the
+pairing using the restricted price on that space. Every
+commutator fixes that line pointwise. The common fixed space
+is defined by rational linear equations on $V$, so if nonzero
+over the complex numbers it is nonzero over $\Q$. This
+contradicts activity. Thus all cross pairings of opposite
+orientation vanish. Multiplication on the letters by any
+element of $F$ has its conjugate as adjoint. This proves the
+Hermitian price assertion by polarization. The isometry group
+commuting with $z$ is now precisely the earlier group commuting
+with $T$ over $F$, since $F$ and the cubic generate $L$.
+
+For the normalization let $J$ be multiplication by
+$\sqrt{-3}$. On two rational factors the quotient $\mu$ to
+their product over $F$ satisfies
+\[
+ \mu^*\mu=I-J\otimes J/3,\qquad \mu\mu^*=2I .
+\]
+Check on orthogonal $F$ bases using $1,\sqrt{-3}$ in each
+entry. For two unit lines the adjoint sends $1$ to
+$1\otimes1-\sqrt{-3}\otimes\sqrt{-3}/3$ and $\sqrt{-3}$ to
+the sum of the two terms with one such factor. The same
+identities follow with arbitrary diagonal prices. Iteration
+gives gain $2^{j-1}$ on the subspace balanced across all $j$
+factors, the simultaneous equality space for the $J$ actions.
+Our ambiguity is in this space already. Its price under the
+quotient identification is therefore $2^{1-j}$ times the
+tensor price over $F$. The factor on each degree is constant,
+so it merely rescales the insertion adjoint in that step.
+The proof of \cref{th:sense} used orthogonality of the degrees,
+positivity and the common scalar, all of which have been
+proved. This yields the third claim.
+\end{proof}
+
+\paragraph{A single entry that works.}
+For $\theta^3=2$, choose the orientation with $\tau\theta
+=\omega\theta_{\R}$ where $\theta_{\R}$ is the real root.
+Take the off-diagonal entry on the two inputs $\theta,1+\theta$,
+\[
+       z=\overline{\tau\theta}\,\tau(1+\theta)
+                 =\theta_{\R}^2+\omega^2\theta_{\R}.
+\]
+If an automorphism fixes it, writing the image of
+$\theta_{\R}$ as $\omega^a\theta_{\R}$ and comparing the
+two coefficients over $F$ gives $2a=0\bmod 3$, then fixes
+$\omega$. Thus $z$ generates $L$. The integral realization
+of \cref{sec:integral} has this operation by identifying
+$\theta_{\R}$ with $X$ on the division block and with the
+companion on the split block. All entries involved are
+integral in the common order. The measured clock itself gives
+a primitive sixth root by its cross-ratio. Squaring it
+recovers the mark $\omega$ up to the orientation. Every
+nonreal unit of finite order in this field has the same
+squared imaginary difference $-3$.
+
+\paragraph{What the identification costs.}
+The orthogonal projection onto a balanced pair is
+$(I-J\otimes J/3)/2$. Its squared success on a product
+of two independent real unit vectors is $1/2$ because
+$\langle v,Jv\rangle=0$. For $j$ such inputs simultaneous
+balance costs $2^{1-j}$ in squared success by the same
+calculation and the quotient norm. Thus a common scalar on
+the ambiguity does not mean independent unknown specimens
+can be combined with certainty. The available preparation
+and the scalar found on the surviving records are different
+facts.

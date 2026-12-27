@@ -1,0 +1,125 @@
+\section{Accuracy of a single reference direction}\label{sec:trierr}
+
+Continue to assume exactly round two-way prices on the
+observed quotient. For admissible odd parts, meaning that
+$|\cdot|\pm f$ are nonnegative and sublinear, put
+\[
+ H_d(\epsilon)=
+    \sup_{\ \sup_{|v|=1}|\Delta(u,v)|\le\epsilon}
+       \ \inf_{\ell\ {\rm linear}}\
+               \sup_{|v|=1}|f(v)-\ell(v)|.
+\]
+Optimizing over the unobserved clock convention matters.
+In particular the tangent convention of
+\cref{eq:tangentbound} need not be the most accurate one.
+
+\begin{theorem}[Sharp synchronization error]\label{thm:trierr}
+As $\epsilon\downarrow0$ the worst possible error is
+\[
+ H_1(\epsilon)=0,\qquad
+ H_2(\epsilon)\asymp\epsilon\log(1/\epsilon),\qquad
+ H_d(\epsilon)\asymp\sqrt\epsilon\quad(d\ge3).
+\]
+\end{theorem}
+\begin{proof}
+\claim{An upper bound in all dimensions.}
+Iterating \eqref{eq:bisect} through $j$ steps gives
+\[
+ |g(\theta)|\le(2^j-1)\epsilon+\pi^2/2^{j+1}.
+\]
+Choose $2^j$ within a factor of two of $\epsilon^{-1/2}$.
+
+\claim{A transverse ambiguity from dimension three on.}
+Write $x=t u+z$, $z\perp u$, and take two orthonormal
+coordinates on that transverse space. Put $b=\sqrt\epsilon$
+and $P(z)=\Re((z_1+i z_2)^3)$. Compare
+\[
+    f(x)=c b\,\frac{P(z)}{|z|^2+b^2|x|^2},
+     \qquad f_0(x)=c b\,\frac{P(z)}{|z|^2},
+\]
+setting the expressions to zero where their denominators
+vanish. Here $c>0$ is a small absolute constant.
+The second function is independent of the $u$ coordinate,
+so its anchored differences vanish. The first differs
+from it by at most
+\[
+     c b\,\frac{|z|\, b^2|x|^2}{|z|^2+b^2|x|^2}
+                         \le c b^2 |x|/2 .
+\]
+Thus the tested differences are at most $\epsilon$ for
+small enough $c$.
+
+The regularization makes $f$ admissible. On the unit sphere
+write $a=(|z|^2+b^2|x|^2)^{1/2}$. Derivatives through order
+two of the numerator polynomial are $O(a^{3-j})$ in order
+$j$. Those of the reciprocal denominator are
+$O(a^{-2-j})$, since the denominator has first derivative
+$O(a)$ and second derivative $O(1)$. The Hessian norm
+is therefore $O(cb/a)=O(c)$. Apply the convexity test
+of \cref{thm:anchor}. On the equatorial circle in these
+two coordinates, take the three cube roots of unity.
+Their sum is zero and $f$ takes the same value
+$cb/(1+b^2)$ on all three. A linear functional cannot
+approximate them all more closely than this.
+
+\claim{In the plane there is only one transverse line.}
+Use $\theta$ measured from $u$ with a fixed orientation
+of the whole plane. For $0<t<\pi$ write
+$h(t)=g(t)/\sin t$, extended with period $\pi$ by
+oddness under reversal of the vector. Applying
+\eqref{eq:bisect} at $t$ and at $t-\pi$ gives
+\[
+ \max\{|h(t)-h(t/2)|,\ |h(t)-h((t+\pi)/2)|\}
+                              \le\epsilon/\sin t .
+\]
+Apply the second move then the first. This replaces
+$t$ by $F(t)=t/4+\pi/4$, at cost at most
+$3\epsilon/\sin t$, since $\cos(t/2)\ge\sin t/2$.
+All later iterates lie in $[\pi/4,\pi/2]$. Here $h$
+is uniformly Lipschitz. In fact $|\cdot|\pm f$ are
+bounded by twice the norm, hence are $2$-Lipschitz by
+subadditivity. The supporting form used to define $g$
+is bounded by the same constant. Iterating $F$ for
+$O(\log(1/\epsilon))$ steps takes $t$ within $\epsilon$
+of its fixed point $\pi/3$. It follows that
+\[
+       |g(t)-h(\pi/3)\sin t|
+                         =O(\epsilon\log(1/\epsilon)).
+\]
+The subtracted sine is exactly a further linear adjustment.
+The endpoints and other semicircle follow by oddness.
+
+\claim{A planar example with many scales.}
+Take $J=\lfloor\log_4(1/\epsilon)\rfloor$ and on the
+unit circle put
+\[
+       f(v_\theta)=
+       c\epsilon\sin\theta\sum_{j=0}^{J-1}
+                                   \cos(2^{j+1}\theta),
+\]
+extending by positive homogeneity. It is odd, and the
+comparison \eqref{eq:bisect} before subtracting any
+linear term telescopes to
+$c\epsilon\sin\theta(\cos(2^J\theta)-\cos\theta)$.
+The second angular derivative is $O(c\epsilon4^J)=O(c)$.
+For a degree-one homogeneous extension the tangential
+Hessian on the unit circle is the profile plus its
+second derivative, by differentiating along a tangent
+line. Thus small fixed $c$ gives admissibility and the
+stated tolerance. Dividing by $c\epsilon\sin\theta$,
+the values at $\pi/2,\pi/3,2\pi/3$ are respectively
+$J-2,-J/2,-J/2$. After this division any linear form
+has the first value equal to the average of the other
+two, since it is affine in $\cot\theta$. All three sines
+are bounded below. The original uniform error is therefore
+$\gg\epsilon J$. This proves the last lower bound.
+\end{proof}
+
+There is an advantage to permitting more shapes of loop.
+If $|\Delta(x,y)|\le\epsilon(|x|+|y|)$ for all pairs,
+compare the value on a unit vector with the sum on its
+orthogonal coordinate components, adding them one by one.
+The accumulated error is $O_d(\epsilon)$, and that sum
+is a linear functional by homogeneity and oddness.
+Scaling the nonlinear example in \cref{thm:anchor} gives
+a matching lower bound in dimensions at least two.

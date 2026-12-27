@@ -1,0 +1,99 @@
+\section{What the comparison can detect}\label{sec:equations}
+
+We calculate the coefficients which will occur in the count.
+They are not supplied in preparing the lists. Set
+$\mathcal K=3\mathcal B$, $\lambda=6\delta$, and write
+$\mathcal D$ for gauge differentiation on the adjoint algebra.
+Allow the replacement $R_g\mapsto R_g-2\Lambda$ for comparing
+the two blank conventions. The calibrated experiment uses
+$\Lambda=0$.
+
+\begin{proposition}[The four residuals]\label{pr:four}
+The local first variation of \eqref{eq:law}, tested on all
+entries modulo divergences, vanishes precisely when
+\begin{align}
+ C^\mu D_\mu\psi &=0,\qquad (D_\mu\chi)C^\mu=0,
+                                             \label{eq:weyl}\\
+ \mathcal K(\mathcal D_\mu(\rho\mathcal F^{\mu\nu}),X)
+     &=\lambda\rho\,\chi C^\nu\pi X\psi
+                     \quad(X\in\mathfrak g),\label{eq:yangmills}\\
+ \Ein_{\mu\nu}+\Lambda g_{\mu\nu}
+     &=\tfrac12(T^{\rm gauge}_{\mu\nu}+T^{\rm signal}_{\mu\nu}),
+                                             \label{eq:einstein}
+\end{align}
+where parentheses on indices mean the average of both orders and
+\begin{align*}
+ T^{\rm gauge}_{\mu\nu}
+    &=-\mathcal K(\mathcal F_{\mu\alpha},\mathcal F_\nu{}^\alpha)
+             +\tfrac14 g_{\mu\nu}
+                   \mathcal K(\mathcal F_{\alpha\beta},
+                              \mathcal F^{\alpha\beta}),\\
+ T^{\rm signal}_{\mu\nu}
+    &=-\tfrac{\lambda}{2}
+       \big(\chi E_{(\mu}D_{\nu)}\psi-
+                         (D_{(\mu}\chi)E_{\nu)}\psi\big).
+\end{align*}
+Here $\Ein=\Ric-\tfrac12 R_g g$. The same equivalence holds
+through any fixed common order of the residuals. Both displayed
+stresses are traceless on solutions, so $R_g=4\Lambda$.
+\end{proposition}
+\begin{proof}
+Use \eqref{eq:green} on variation of the two source entries.
+Keep the variation of $\chi$ on the left and that of $\psi$
+on the right. The coefficients are the two sides of
+\eqref{eq:weyl} times $\lambda\rho$ and $-\lambda\rho$
+respectively. Over the real form the complex source and its
+imaginary variation give both real equations. Varying $A$
+gives \eqref{eq:yangmills}, since
+$\dot{\mathcal F}_{\mu\nu}=\mathcal D_\mu\dot A_\nu-
+\mathcal D_\nu\dot A_\mu$ and $\mathcal K$ is invariant.
+The metric variation of curvature in inverse coordinates is
+$\rho\,\Ein_{\mu\nu}\dot g^{\mu\nu}$ modulo a divergence, by
+$\dot{\Ric}_{\mu\nu}=\nabla_\alpha\dot\Gamma^\alpha_{\mu\nu}
+-\nabla_\nu\dot\Gamma^\alpha_{\mu\alpha}$. Differentiating the
+two inverse metrics in the gauge term and
+$\dot\rho=-\rho g_{\mu\nu}\dot g^{\mu\nu}/2$ gives minus one
+half the gauge stress.
+
+Here is a check on the spin variation. Replace the source
+term by the antisymmetrized derivative using \eqref{eq:green}.
+Work at one point in normal coordinates and a parallel frame
+there. Take the symmetric coframe variation, so
+$\dot C^\mu=\dot g^{\mu\nu} E_\nu/2$. A different choice
+differs by a spin change. Its contribution to the metric
+coefficient is algebraic in the source residuals by spin
+covariance, since the corresponding changes of the columns
+are algebraic. The connection variation in the symmetric
+choice drops out. Indeed let $\widetilde C^a$ be the two by
+two adjugate of $C^a$ in the orthonormal frame, extended
+linearly on covectors. Then
+\[
+ C^a\widetilde C^b+C^b\widetilde C^a=2\eta^{ab}I,\qquad
+ L^{ab}=(\widetilde C^a C^b-\widetilde C^b C^a)/4 .
+\]
+The $L^{ab}$ are spin generators by \eqref{eq:spinlift} and
+the displayed Clifford identity. The matrix
+$C^c L^{ab}-(L^{ab})^* C^c$ is alternating in all three
+indices, as is seen by repeating any two covectors and using
+the identity. The variation of the orthogonal connection in
+this frame is, up to the order of the last two indices,
+$(\nabla_a\dot g_{bc}-\nabla_b\dot g_{ac})/2$ for variation
+of the covariant metric. This follows by differentiating
+the symmetric coframe and the Christoffel formula. Its total
+alternation vanishes. This proves the cancellation. The
+remaining variation of $C^\mu$ gives minus one half the
+stated signal stress on \eqref{eq:weyl}, since the source
+volume term then vanishes. The trace identities follow
+directly.
+\end{proof}
+
+In particular $\rho\,\chi C^\mu\psi$ is a conserved current.
+For a future unit timelike conormal $n$, $C(n)$ is positive definite.
+The density read by a spacelike receiver in the complex real
+form is exactly the positive list price in this normal's
+clock, multiplied by the surface volume. The same packet,
+with no charge-dependent renormalization, sources the right
+side of \eqref{eq:yangmills}. This is a classical wave equation
+for ordinary entries. In the exterior version its odd entries
+are formal variables and their products have zero body. We
+distinguish these two meanings of a source.

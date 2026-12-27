@@ -1,0 +1,153 @@
+\section{When is a rotation of observers forced?}
+\label{sec:boosts}
+
+Take a cone which passed a Lorentz test, and denote
+its recovered normalized form by $g$, with the positive
+sign for time. Its unit observers form the future sheet
+$\mathcal U$ of $g(u,u)=1$. Their spatial rulers on
+$E_u=\ker g(u,\cdot)$ are $-g$, also the restriction
+of $h_u$ of \cref{thm:obsmetric}. We shall ask for a
+comparison rule between these rulers. There is a
+distinction between defining a natural comparison
+and learning what a physical instrument carries.
+
+\subsection{A unique natural comparison with no handed input}
+
+For $u,v\in\mathcal U$ put $a=g(u,v)$. The triangle
+symmetries of \cref{sec:finiterefs} give the map
+\[
+       B_{uv}=J_{u+v}J_u,\qquad
+       P_{uv}w=w-\frac{g(w,v)}{1+a}(u+v)\quad(w\in E_u).
+\]
+The first map sends $u$ to $v$, preserves $g$ and
+restricts to the second. It fixes the common perpendicular
+to the two observers. It is the rotation-free boost
+from $u$ to $v$. The inverse exchanges $u$ and $v$.
+Only the two reflections are needed. The direction
+$u+v$ is obtainable by composing equal-duration
+displacements in the two directions. Since
+$J_y=2y\alpha_y-I$, the formula uses only additions
+and the previously determined clock rates.
+
+\begin{proposition}[What fixes the convention]\label{prop:natural}
+Suppose comparisons are linear isometries $E_u\to E_v$,
+continuous in the pair, equal to the identity on the
+diagonal, and equivariant under every linear symmetry
+of the recovered order and duration. They are exactly
+$P_{uv}$. In three spatial dimensions, if only
+orientation-preserving symmetries are required, one
+may follow the boost by a rotation about the directed
+axis of the change of observer. Its angle can be any
+continuous function of rapidity $\operatorname{arcosh}a$
+vanishing at zero. If comparisons must compose on
+each directed boost line, this angle is a constant
+times the rapidity, modulo $2\pi$.
+\end{proposition}
+\begin{proof}
+Compare any candidate with $P_{uv}$ by composing with
+the inverse at the target. For a distinct pair the
+result on $E_u$ commutes with the pair stabilizer.
+The latter is the full orthogonal group on the
+perpendicular to the spatial direction of $v$ and
+fixes that line pointwise. Its orthogonal centralizer
+acts by a sign on the line and one sign on the
+perpendicular, omitting the latter in dimension one.
+This follows by using all perpendicular reflections.
+Move $v$ toward $u$ on the same line. Continuity forces
+both signs positive. With a chosen orientation in
+dimension three the stabilizer becomes $SO(2)$.
+Commuting allows every rotation on its plane and
+continuity still fixes the axial sign. The group is
+transitive on ordered pairs of the same rapidity, so
+only that one parameter remains. On an oriented boost
+line the axis transports to itself and rapidities add.
+The continuous circle-valued addition law has the
+claimed linear angle by lifting at the origin.
+Conversely each stated choice satisfies the corresponding
+requirements.
+\end{proof}
+
+In particular an unmarked system in which even a mirror
+change of frame preserves all comparisons needs no
+additional transport coefficients for this rule. An
+external spatial reference, a handed device or a memory
+of the path can change that premise. We now compute
+what the forced rule does around a loop.
+
+\subsection{The trace of a triangle}
+
+Travel $u\to v\to w\to u$ and write $O=P_{wu}P_{vw}P_{uv}$.
+Every entry in its time Gram matrix is a clock comparison,
+since $g(u,v)=(\mathcal T(u+v)^2-2)/2$. Put
+\[
+ a=g(u,v),\quad b=g(v,w),\quad c=g(w,u),\quad
+ L=1+a+b+c,\quad \Delta=1+2abc-a^2-b^2-c^2 .
+\]
+Here $\Delta$ is the determinant of that Gram matrix.
+It is also the squared spatial area of the parallelogram
+on $x=v-a u$, $y=w-c u$ in $E_u$.
+
+\begin{theorem}[Three clock sums give the rotation]
+\label{thm:boostloop}
+Off the plane of $x,y$ the triangle fixes every
+perpendicular direction. It is the identity if the two
+vectors are dependent. Otherwise, in the orientation
+of $x,y$ its angle $\theta\in(-\pi,0)$ and trace obey
+\begin{equation}\label{eq:wigner}
+       \tan(\theta/2)=-\frac{\sqrt\Delta}{L},\qquad
+                 d-\tr O=\frac{4\Delta}{L^2+\Delta}.
+\end{equation}
+The based loop group is $SO(d)$. With only the three
+pair sums of unit observers as possible questions, all
+three are necessary in general to determine even the
+trace for $d\ge2$.
+\end{theorem}
+\begin{proof}
+The maps fix common perpendiculars by definition.
+On a single boost line rapidities add, giving the
+dependent case. Write $F_{uv}=I-(u+v)g(u+v,\cdot)/(1+a)$.
+This agrees with $P_{uv}$ on $E_u$ but sends $u$ to
+$-v$. The three subtracted rank-one operators each
+have trace two. Distinct numerator vectors $u+v,v+w,w+u$
+have mutual pairing $L$. Expanding the product gives
+\[
+ \tr O-1=\tr(F_{wu}F_{vw}F_{uv})
+       =d+1-6+\frac{2L^2}{(1+a)(1+b)(1+c)} .
+\]
+Now $2(1+a)(1+b)(1+c)=L^2+\Delta$.
+The product of the three reflections has determinant
+$-1$ and negates $u$, so the restriction is a rotation.
+To fix its sign, $F_{uv}x=a v-u$ and
+\[
+    F_{vw}(a v-u)
+       =\frac{a+c}{1+b}v-u-\frac{ab-c}{1+b}w .
+\]
+Applying $F_{wu}$ gives coefficient
+$-(a-1)L/((1+b)(1+c))$ on $y$ in the basis $x,y$.
+This proves \eqref{eq:wigner}.
+
+Every spatial plane is possible. Moving one observer
+from the reference through a small arc away from the
+other's boost line gives a continuous range of angles
+from zero to a nonzero value. With reversed loops and
+concatenation these include all rotations on that plane.
+Plane rotations generate $SO(d)$. No based loop changes
+orientation, since the $B_{uv}$ have determinant one.
+Finally hold $a,c>1$ fixed and change the angle between
+$x,y$. The trace changes from $d$ to a smaller value.
+Cyclic relabelling proves the same for every missing
+pair. Even keeping away from dependence, a nonconstant
+continuous range of traces is possible with the other
+two fixed.
+\end{proof}
+
+This is the Thomas--Wigner rotation. For its area
+interpretation and the rapidity half-angle formula see
+Rhodes and Semon \cite[Eqs.~(113b), (142b), (145)]{twr}.
+For instance in three space dimensions rotations from
+loops in different pairs of directions need not commute,
+even in a flat spacetime. This transport compares
+\emph{observer directions}. It is distinct from a device
+returning a record to a station, and from the curvature
+of a spacetime connection measured by travelling around
+a small loop of physical positions.

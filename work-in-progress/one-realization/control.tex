@@ -1,0 +1,316 @@
+\section{All local responses from one change of the blank}\label{sec:controls}
+
+Can a change of the matter reading drive the independent
+gravitational and internal directions of the theory?
+We restrict the permitted intervention to one scalar at the
+station, depending only on the charged column, without its
+derivatives. Use a smooth, real, spin- and internal-invariant
+function $V(\psi)$ on a local value chart. Make the change
+\begin{equation}\label{eq:blankpulse}
+        a(v)\ \longmapsto\
+        a(v)-\frac{\epsilon}{24}\,V(\psi_x)\det P_x(v)
+\end{equation}
+to the repeated output in \eqref{eq:blank}. This uses the
+same odd two by two reading as the cross term. By
+\eqref{eq:oddclock} its determinant starts with $g(u,u)$.
+The Schur complement in \cref{th:endpoint} reverses the
+quadratic term, the trace on horizontal directions gives
+four, and the common gain is $-6$. Thus the changed experiment
+has precisely the density
+\begin{equation}\label{eq:potential}
+             \mathcal L_\epsilon=\mathcal L-\epsilon\rho V(\psi).
+\end{equation}
+The controls will be switched off in the unperturbed law.
+The use of \eqref{eq:blankpulse} as an intervention is an
+additional permission. It introduces no separately assigned
+gravitational or internal forcing.
+
+\subsection{Which signals are sufficient?}
+
+Take a connected globally hyperbolic patch in the regular
+region of \cref{th:one}, with a single branch and a collar.
+Use the four ratios $x$ there. In addition to their
+independence require the spanning tests of that proof.
+Take supports compactly inside the patch. In particular a
+compact cutoff in the measured coordinates switches off
+the intervention in the collar for all nearby histories.
+We can extend by zero outside, using the fixed branch. This
+settles the meaning of the integrals below even if the same
+values recur elsewhere.
+
+Let $\mathcal C=\ker K^*|_{\Gamma_c}/P\Gamma_c$ be the
+compact physical probe space. For a potential write
+$F_V=\int\rho V(\psi)$ and $f_V=\dd F_V|_Y$. We can allow
+coherent controls of the whole column or restrict to potentials
+depending only on its ray. The latter are unchanged by a
+different nonzero complex multiplier at each event.
+Write $\mathfrak p$ for the perturbation
+$(0,0,i\psi)$ in real field coordinates.
+
+\begin{theorem}[Exact generation and the cost of the common phase]\label{th:controls}
+Every class in $\mathcal C$ has the form $[f_V]$ for one
+smooth potential of the column. With only ray potentials the
+attainable classes are exactly the real hyperplane
+\begin{equation}\label{eq:phaseannihilator}
+                         \langle f,\mathfrak p\rangle=0 .
+\end{equation}
+One additional fixed phase-sensitive control with adjustable
+real strength suffices for the whole space. Equivalently, the
+causal differences of the full controls generate all spacelike
+compact linearized solutions modulo gauge.
+\end{theorem}
+
+\begin{proof}
+We give the argument on linear tests, keeping track of
+equation terms so that no density or approximation assertion
+about ranges is needed.
+
+\paragraph{Coordinates on the matter values.}
+The four independent timelike currents fix the spin convention
+algebraically as in \cref{th:one}, and the spanning columns
+fix the internal frame. For full columns choose a local spin
+sign. For rays also fix normalization and phase by a local
+slice. The rank of the group directions is constant in a
+neighborhood by the stabilizer calculations. Consequently
+there are local smooth invariant coordinates $(x,Z)$ for
+either quotient of the matter values. Indeed the four ratios
+have independent differentials on the value quotient since
+they do on the solution, and can be completed to a chart.
+Take canonical representatives of the fields as functions
+of $x$, with metric volume $m(x)\dd^4x$, $m>0$.
+These conventions use the matter values only for spin and
+internal normalization. The induced coframe in a material
+frame is allowed to be general. Changing to the original
+algebraic coframe section at any stage is an invertible
+local change of variables together with a spin change.
+
+The response of a potential supported on this chart is
+\[
+             \dd F_V=\int \left(V\,\delta m+
+                           m V_{Z^\alpha}\delta Z^\alpha\right)
+                                   \dd^4x .
+\]
+In this formula the differentiation holds the intrinsic
+coordinates fixed, including the change of integration
+variable. All compact coefficients $b,c_\alpha$ of
+$\delta m,\delta Z^\alpha$ are possible. For example choose
+\begin{equation}\label{eq:chosencontrol}
+ V(x,Z)=b(x)+\sum_\alpha
+       \frac{c_\alpha(x)}{m_Y(x)}(Z^\alpha-Z_Y^\alpha(x))
+\end{equation}
+near the graph of the background, with a cutoff equal to
+one in a neighborhood of the required graph. The functions
+of $x$ in the control are fixed settings once calibrated.
+They are evaluated on the four measured ratios.
+
+\paragraph{Differential elimination, including the residual.}
+Take any perturbation $u$ and compute its change in the
+representative just described. Returning to the fixed
+background frame conventions changes $u$ by $K\ell(u)$.
+It has the same pairing with $f$ and the same image by
+$P$ as $u$ has, by \eqref{eq:complex}. In the moving
+conventions the linearized residuals are just known
+invertible transformations of these residuals. Derivatives
+of those transformations multiply the zero background
+equations.
+
+With full matter coordinates the value and derivatives
+of $\delta\psi$ at fixed $x$ are determined by $\delta Z$
+and its derivatives. In \eqref{eq:singlerank} take $s=\psi$
+and regard the 72 unknowns as entries on the actual
+history, including the contracted spin connection. Use 71
+independent rows, and adjoin the volume equation for $m$.
+The Jacobian in these unknowns is invertible. The only kernel
+of the rows is the common scale and under scaling $C\mapsto
+r C$ the volume changes by $r^{-4}$. On differentiating,
+the right sides of the 71 rows must include the actual
+Weyl residual variation, an algebraic component of $Pu$.
+The volume equation contributes $\delta m$. Thus the
+variations of $C,A$ are linear differential expressions in
+\[
+                     \delta Z,\qquad \delta m,\qquad Pu .
+\]
+Treating the contracted spin connection as an unknown in the
+linear system does not make it independent in the conclusion.
+Its actual change is one solution of that system, hence the
+unique one. Returning from the material frame uses only the
+coframe, the other entries and finitely many derivatives.
+
+Substitute in $\langle f,u\rangle$ and integrate by parts.
+All coefficients remain compact. The first two groups
+of terms give precisely a potential \eqref{eq:chosencontrol}.
+Formal self-adjointness turns the rest into
+$\langle Pq,u\rangle$ for some smooth compact $q$.
+Since this holds for \emph{arbitrary} $u$, we have proved
+\begin{equation}\label{eq:eliminate}
+                         f=f_V+Pq .
+\end{equation}
+A finite cover of the support with the necessary choices
+of minors suffices. One applies a partition of unity to the
+smearing after passing to the representative. There is no
+requirement that the separate partition pieces be closed.
+
+\paragraph{Only ray readings.}
+Write $\psi=l s$ as in the inverse, now in the coordinates
+of the ray quotient. Use $s$ in the system and divide the
+Weyl residual by $l$. Its first variation on a solution
+uses only the known value of $l$ in this division.
+Again $\delta C,\delta A$ are differential expressions in
+the three displayed groups, as is $\delta B$. The variation
+of a nonzero component of \eqref{eq:yangmills} solves for
+$\delta\log |l|$ because that current is proportional to
+$|l|^2$. Here one uses the gauge residual from $Pu$, and
+takes derivatives of the already recovered variations.
+The variation of $B-\sum C^\mu\varpi_\mu$, expanded in the
+varying $C^\mu$ basis, gives $\dd(\delta l/l)$ including
+the derivative of the phase change $\vartheta=
+\operatorname{Im}(\delta l/l)$. The only missing entry
+is the undifferentiated $\vartheta$.
+
+After the same transfers the only unrepresented term is
+$\int h\vartheta\,\dd^4x$. Its coefficient integrates to
+$\langle f,\mathfrak p\rangle$ by testing the constant phase
+change. In fact $P\mathfrak p=0$ by the phase symmetry.
+When the integral is zero, $h$ is a compact divergence.
+For a box one proves this by subtracting its first marginal
+times a bump of integral one in that coordinate and integrating
+the difference in that coordinate. Iterate on the marginal.
+In a connected patch first split into finitely many boxes
+joined by chains of overlapping boxes. Transfer their
+integrals along a spanning tree by bumps in the overlaps.
+This reduces to the box assertion. Integrate the divergence
+by parts against $\vartheta$ and use the recovered derivative.
+This proves sufficiency of \eqref{eq:phaseannihilator}.
+Necessity follows directly by phase invariance and
+$P\mathfrak p=0$.
+
+To see codimension exactly one, choose five independent dual
+columns in the spin convention obtained from the four
+currents. The square of their determinant is invariant under
+the internal group and the spin sign, and has common phase
+weight ten. A real or imaginary part with a small nonnegative
+cutoff in $x$ has nonzero derivative in the phase direction
+for a suitable choice at the anchor. This supplies the one
+missing control. The last assertion follows from
+\eqref{eq:causaliso}.
+\end{proof}
+
+This theorem needed no conformal scale test. The variation
+of the volume is already present because the one repeated
+output in \eqref{eq:blankpulse} contributes a \emph{density}.
+Discarding that variation in the control would be a different
+experiment. Conversely \cref{th:one} did not assume access
+to this control or to an absolute volume reading.
+
+\subsection{Controlling actual smooth solutions}
+
+The use of derivative-free potentials is consequential. The
+local invariant smearings in \cref{cor:nonlinearprobe} can
+have high differential order. Adding an arbitrary such
+smearing to an equation of motion need not give a Cauchy
+problem of the same type.
+
+\begin{theorem}[Local control of finitely many physical readings]\label{th:steer}
+Work on a sufficiently small regular globally hyperbolic
+laboratory with the common chart above. Let $H_1,\ldots,H_N$
+be smooth local invariant readings with compact smooth first
+differentials whose classes are linearly independent in
+$\mathcal C$. Then $N$ controls of the form
+\eqref{eq:blankpulse}, with small adjustable real strengths,
+suffice to move their values on the outgoing free solution
+to every tuple near the original one. The incoming free
+solution is held fixed. Here free means subject to the
+\emph{full coupled law} with the intervention switched off.
+The controls can use ray values and one common phase-sensitive
+function. The induced local scattering map preserves the
+surface pairing of linearized solutions.
+\end{theorem}
+\begin{proof}
+Use a fixed, short spacetime slab spanning the compact
+interventions and readings with room before and after.
+We compare solutions on this slab, with a slightly larger
+coordinate region available for evolution on its compact
+causal diamonds. One can first do the construction on a
+small regular domain of dependence in a larger regular
+chart. For any of the finitely many compact supports needed,
+choose earlier and later Cauchy cuts and a compact margin
+around the causal propagation between them. Hyperbolicity
+is open, and the time interval is fixed. Smooth local
+existence and continuous dependence on this interval for
+sufficiently small perturbations follow by a finite cover
+along the unperturbed development. Equivalently work in a
+small product chart with a buffer for finite propagation
+and restrict to the required inner domains. No assertion
+of existence at arbitrary late times is involved.
+
+For a finite linear combination of the potentials,
+\eqref{eq:potential} adds only algebraic terms to the
+stress and the Weyl equation. In the first-order signal
+residual used to define $q$ in \eqref{eq:q}, include this
+algebraic term. Applying $\widetilde W$ to it uses at most
+first derivatives. The gauge identities remain true since
+the potential is invariant and side cutoffs can be placed
+where it vanishes identically for nearby histories.
+All principal calculations and propagation of the residuals
+in \cref{th:smooth} therefore apply without change, with
+the modified trace in \eqref{eq:reduced}. Smooth initial
+data just before the pulse agree with those of the original
+solution and satisfy the constraints there. Solve forward.
+After the pulse solve backward from the resulting unmodified
+data by the original equations. This gives the outgoing free
+solution on the comparison slab. The inverse procedure uses
+time reversal of the Cauchy construction. Gauge uniqueness
+gives a map of physical histories. The outer data stay in
+the strict chart by smallness on the compact region affected.
+
+The derivative of the forward change at zero strength
+solves $Pu=f_V$ with zero past, and the analogous solution
+fixed at the future has zero future. Subtracting the two
+gives the derivative $Gf_V$ of the outgoing solution modulo
+gauge, by \cref{th:wave}. Thus the derivative matrix of the
+readings is
+\[
+                  \langle \dd H_i,G f_{V_j}\rangle .
+\]
+By \cref{th:controls,th:quotresponse} and independence it
+can be chosen invertible. Otherwise a nonzero linear
+combination of the $\dd H_i$ would lie in the radical.
+Choose these $N$ settings and use smooth parameter dependence
+and the ordinary inverse function theorem.
+
+Finally vary the incoming data in two directions at fixed
+control. Their surface pairing is conserved by the Green
+identity for the modified Hessian. The added density has
+no derivatives and contributes no surface terms. Match
+on the early and late cuts to the free solutions and use
+their conservation. For spacelike compact variations this
+gives precisely preservation of \eqref{eq:greenb} on the
+quotient. On a bounded laboratory require the domain of
+comparison to contain the supports on the cuts, without
+lateral flux.
+\end{proof}
+
+\paragraph{Which resources are used?}
+The theorem concerns steering a finite list of independent
+numbers near their reference values. It does not give one
+bounded controller for all smooth initial data or a way
+to predict the settings without knowing the background.
+The determinant in \eqref{eq:blankpulse} is a polarization
+and a difference of products of list prices. Products here
+use separate preparations. The weights in
+\eqref{eq:chosencontrol} are smooth apparatus settings.
+For fixed jets one can work with their Taylor lists, or
+approximate their coefficients together with any fixed
+finite set of derivatives in the real experiment. For
+example on a compact box use tensor Bernstein approximation
+of sufficiently smooth functions, including derivatives by
+the finite difference formula, and perturb the polynomial
+coefficients to rationals. The spin and internal normalizations
+are smooth on the selected branch and have the same local
+approximation property. A compact switch in the ordered
+experiment can be kept explicitly when approximating the
+weights inside it. An exact arbitrary smooth cutoff is not
+an element of one finite arithmetic alphabet. The pulse
+law describes how the known weights enter the same readout.
+It is not a hypothesis of controllability of the unmodified
+solution by changing its initial state.

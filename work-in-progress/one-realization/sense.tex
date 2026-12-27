@@ -1,0 +1,170 @@
+\section{A test with no size minimum}\label{sec:sense}
+
+There is another way to close the experiment. It dispenses with
+the return test, including the division hypothesis it detects,
+and with minimizing \emph{anything}. This time the clock enters
+the selection of the charged register itself. Here is the physical
+information used instead. There is a sense of an internal phase
+which a comparison touching each station of one clock simplex
+once can detect, although a single touch cannot detect it.
+We give an exact specification. We will also see why measuring a
+sense with an unrestricted number of touches is weaker.
+
+Start over with $T,h,B,H$ on an arbitrary register, retaining
+activity. Use the two erasures and the moving mark at \emph{every}
+length as before. Insert pairs on every moving degree by exterior
+multiplication into the next, using zero beyond the last. Use the
+same adjoint comparisons and spanning exchange test on a signal.
+There is no assumption about the dimensions of these spaces.
+
+Write $\mathfrak h$ for the infinitesimal changes of $H$. Over
+the arithmetic field these are skew adjoint maps commuting with
+$T$, and all occur as derivatives of rational Cayley paths.
+For $X\in\mathfrak h$ let $Y=\pi X$ act by a sum of single
+applications of $X$, one in each position of a word.
+Thus $Y$ is the derivative of the word action. Changes
+admitted for local transport are all the ones passing
+\begin{equation}\label{eq:onepulse}
+                        \tr_W Y=0 .
+\end{equation}
+Take the connected group they generate. Below this rule will
+follow from invariance of the clock under local relabelling.
+
+Here and below traces over the coefficient field can be measured.
+For a nonzero imaginary $b\in F$, compare the total prices of
+$w+bY^s w$ and $w+b(-Y)^s w$ over a resolving list of $w$,
+meaning $\sum ww^\dagger=I$. Such lists exist by rational
+Hermitian elimination and four squares. For odd $s$ the difference
+is $4\operatorname{Re}(b\tr_W Y^s)$. In particular its vanishing
+for $s=1$ is exactly \eqref{eq:onepulse}. For even $s$ the difference
+is zero. Each touch is linear in $X$. It can also be obtained by
+taking one derivative in each of $s$ independent repetitions of
+the same path. A high power of a finite rotation at a single
+station does not count as one touch.
+
+For $r$ spanning entries take the origin and the $r$ addresses
+reached by the respective entries. Ask that some allowed $X$,
+unchanged under \emph{all} the $H$ relabellings, give unequal
+prices with one touch at each of these $r+1$ stations. The test
+can be done on the translated local clock, before comparing any
+two curved frames. In algebraic terms this is a skew central
+operation with
+\begin{equation}\label{eq:sense}
+     X\in\mathfrak h\cap Z(B),\qquad
+     \tr_W\big(Y^{r+1}-(-Y)^{r+1}\big)\ne0 .
+\end{equation}
+Indeed the isometries of the commutant span it over $F$, by
+Cayley differentiation and decomposition into skew and imaginary
+times skew parts. This proves the equivalence of the two centrality
+tests by the double centralizer theorem.
+
+\begin{theorem}[The first directional comparison]\label{th:sense}
+Activity, the two erasures, insertion with adjoints, the spanning
+exchange test and \eqref{eq:sense} with the one-touch rule force
+all the following conclusions.
+\begin{enumerate}
+\item The register has dimension $15$ over $F$.
+The price symmetry on every root space is the same
+$\U(3)\times\U(2)$ and the connected local group is
+$S(\U(3)\times\U(2))$. The moving words, charges and multiplicities
+are exactly those of \cref{th:words}.
+\item The signal and clock satisfy every conclusion of
+\cref{th:exchange}. With fewer than five touches there is
+no directional comparison of this kind, even if the commuting
+changes at the different stations can be different.
+\item The nine-coordinate part may be split or division.
+Both work. The integral example in \cref{sec:integral} satisfies
+the new requirements on the very same records.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Put $n=\dim_L V$. The two-erasure argument gives all nonempty
+even exterior powers over $L$ for any $n$. Work first at one
+complex place of $F$. The simple factors of the complexified
+algebra $B$ act on spaces of sizes $3e_j$ with multiplicities
+$k_j$. Indeed over the centre of each rational simple factor
+the reduced characteristic polynomial is a power of the
+irreducible cubic, just as in \cref{th:min}. Each complex
+embedding of this centre over the chosen place occurs. Positivity
+gives orthogonal summands for the different factors. On each
+root space of $T$ the unitary commutant is therefore represented
+by
+\[
+                   \bigoplus_j I_{e_j}\otimes\U(k_j),
+             \qquad n=\sum_j e_j k_j .
+\]
+Here the notation denotes independent groups acting on the
+displayed summands. Density again follows by Cayley. Activity
+is equivalent to every $k_j\ge2$ since fixed vectors are tested
+by linear equations over the original field.
+
+There must be moving words, so $n\ge2$. Write $x_1,\ldots,x_n$
+for the infinitesimal eigenvalues of $X$ on one root space,
+the same at all three. Each index occurs in $2^{n-2}$ even
+subsets. Hence
+\[
+           \tr_W Y=3\cdot2^{n-2}\sum_i x_i .
+\]
+With only one simple complex factor a central $X$ would be
+scalar, hence zero by this equality and \eqref{eq:onepulse}.
+Consequently there are at least two factors and $n\ge4$.
+
+For every $n\ge4$ the insertion algebra is still $\End_F(W)$.
+The sum of the images of all products of $a$ insertions consists
+of all degrees at least $2a+2$, by spanning with basis wedges.
+A map commuting with the insertions and their adjoints therefore
+preserves the individual degrees by orthogonal differences.
+The proof of \cref{th:insertion} on degrees two and four works
+word for word, since a pair can still be completed by a disjoint
+pair. Its scalar propagates to every higher degree by spanning.
+Thus the exchange proof applies before $n$ is known, giving
+$r=4$ and the asserted clock. In particular the addresses in
+the comparison really are an affine basis.
+
+For a trace-free change use the identity
+\[
+ \tr_W e^{tY}=3\left(
+  \tfrac12\prod_i(1+e^{t x_i})
+      +\tfrac12\prod_i(1-e^{t x_i})-1\right).
+\]
+On reversing $t$ the first product is unchanged and the second
+is multiplied by $(-1)^n$, since $\sum x_i=0$. Thus all odd
+moments vanish for even $n$. For odd $n$ they vanish through
+order $n-2$ and
+\begin{equation}\label{eq:odd}
+                 \tr_W Y^n=-\tfrac32 n!\prod_i x_i .
+\end{equation}
+These are formal identities. Polarization gives the same lower
+vanishings for a product of commuting changes. With five touches
+and $n\ge4$ the only possibility is $n=5$.
+
+Now $\sum e_j k_j=5$ with at least two terms and all $k_j\ge2$.
+Necessarily $e_1=e_2=1$ and $\{k_1,k_2\}=\{3,2\}$.
+The multiplicities differ, so neither factor has a conjugate
+partner over $F$. The centres are $F$. Each algebra of degree
+three is split or division, with the latter requiring multiplicity
+divisible by three. The trace kernel is precisely the Lie
+algebra of \eqref{eq:group}. That group is connected by the
+surjection used in \cref{th:words}. In either case the central
+change with weights $(-2,3)$ times $b$ on the two rational
+blocks has $\tr_W Y^5=12960 b^5$, as required. To realize
+the split option repeat the two inequivalent split companions
+at the end of \cref{sec:integral} three and two times respectively.
+\end{proof}
+
+\paragraph{Tests of the premises.}
+All of the following examples have the same cubic and can pass
+the clock exchanges. Without activity, block multiplicities
+$4,1$ on the two split companions pass the phase test. Without
+centrality, five identical split companions pass it with an
+ordinary traceless diagonal and give $\SU(5)$. If the number
+of stations is unrestricted, multiplicities $4,3$ pass at seven
+touches and give an extra moving degree. With no requirement
+to detect a sense at all, $2,2$ already work. The difference
+between a full simplex and a longer experiment matters. The
+phase test is an additional observation about what is visible.
+The exchange equations alone do not entail it. For comparison,
+the \secsrc{families}{266}{earlier cubic-trace argument} used a
+different inventory of allowed degrees. Here the cancellation
+of the cubic trace on the final inventory is a consequence.

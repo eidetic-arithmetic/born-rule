@@ -1,0 +1,208 @@
+\section{What can be added across journeys?}\label{sec:prefixes}
+
+A record measured in the frame of departure can rotate
+the next record. Which part can be entered directly in a
+common ledger? We first give a test using only loss
+comparisons. Then we allow an arbitrary further reading,
+with no regularity or linearity in the records and even a
+bounded error in addition. The same test finds all the
+terms of such a reading which can grow and still be
+inferred at coarse resolution.
+
+\subsection{Two independent preparations}
+
+Assume \cref{thm:agreement} with $c_e=1$. Here we can
+allow infinite-dimensional spans. Write $R_e$ for the
+linear isometric embeddings. Use the root and short
+loops of \cref{sec:shorttest}, without requiring a clock.
+Form a random prefix $P$ by choosing a length uniformly
+from $0,\ldots,n-1$, then taking that many independent
+short loops from a fixed distribution of full support.
+Draw $Q$ in the same manner independently. For words
+$x,y$ starting at the root, form the mean
+\begin{equation}\label{eq:prefixaverage}
+ \frac12\,\mathbb E\big[
+  L(Px,Q)+L(P,Qy)-L(Px,Qy)-L(P,Q)\big].
+\end{equation}
+Write $F$ for the common fixed vectors of the short
+linear loops and $\Pi$ for orthogonal projection to $F$.
+
+\begin{proposition}[The common additive part]\label{prop:prefix}
+The limit of \eqref{eq:prefixaverage} is the Gram
+kernel of $\Pi b(x)$. The fixed vectors are exactly
+the root values of parallel fields $z_i=R_e z_j$
+on every edge $e:i\to j$. The construction is
+independent of the connectors and the sampling weights.
+Every scalar reading linear and continuous in the local
+record vectors and additive on concatenation is obtained
+by pairing with one such field, and conversely.
+\end{proposition}
+\begin{proof}
+Writing $M$ for the mean linear map of one random loop,
+the four-term difference gives the pairing of
+$R_P b(x)$ and $R_Q b(y)$. By independence this pairs
+the vectors after applying
+$M_n=n^{-1}\sum_{k=0}^{n-1}M^k$ to each. The contraction
+$M$ fixes precisely $F$, since a convex combination
+of vectors of the same length has that length only
+when all agree. For a contraction the fixed spaces
+of $M$ and $M^*$ agree by equality in Cauchy--Schwarz.
+On $\im(I-M)$ the averages go to zero by telescoping.
+They have norm at most one, so this holds on its
+closure $F^\perp$. Thus $M_n$ tends strongly to $\Pi$.
+
+Given $z\in F$, set $z_i=R_{Q_i}z$. Both $R_{P_i}z_i$
+and $R_{P_i}R_e z_j$ equal $z$. Injectivity gives
+the field rule, which conversely implies invariance
+by all returns. This also gives uniqueness of the field.
+For a linear additive reading with representing vectors
+$z_i$, prefixing by $e$ gives $R_e^*z_i=z_j$ on the
+whole span. In particular $\|z_j\|\le\|z_i\|$.
+Strong connectivity forces equality, hence
+$R_e z_j=z_i$. The converse follows by the shift rule.
+\end{proof}
+
+Using the \emph{same} prefix twice would preserve the
+entire initial Gram kernel. In particular it would
+keep all three directions of \cref{thm:binary}, while
+the independent experiment there gives zero.
+
+\subsection{A stability test without a distance law for the reader}
+
+Return to \cref{thm:velocity}, with finite dimension.
+In aligned frames $F=E^K$. Consider any scalar reading
+$q$ of paths, zero on empty paths, with the one
+requirement
+\begin{equation}\label{eq:qdefect}
+       |q(XY)-q(X)-q(Y)|\le A
+                  \quad\text{on composable paths}.
+\end{equation}
+The reading may use the entire command history.
+
+\begin{theorem}[Additive readings at coarse resolution]
+\label{thm:ledger}
+Exactly one of the following holds.
+\begin{enumerate}
+\item There are $c\in\R$ and $u\in D\cap F$ such that
+on every root return
+\begin{equation}\label{eq:fixedread}
+       |q(X)-c\,t(X)-\langle u,b(X)\rangle|\le A .
+\end{equation}
+The pair is unique.
+\item For some $M<\infty$ and $\alpha>0$, at every
+sufficiently large date $t$ and every tag of that date
+there are two returns with that tag such that
+\[
+     \sqrt{L(X,Y)}\le M,\qquad |q(X)-q(Y)|\ge\alpha t.
+\]
+\end{enumerate}
+Thus for any one sequence of dates tending to infinity,
+one choice of tag at each, and any $\rho_t\to\infty$
+with $\rho_t=o(t)$, the first case holds exactly if
+the maximum variation of $q$ among pairs at distance
+at most $\rho_t$ is $o(t)$ along that sequence.
+\end{theorem}
+\begin{proof}
+Append the extra coordinate $q(X)$ to the shift
+$b(X)$, acting trivially by rotations on that coordinate.
+There is still a linear bound on the enlarged norm
+because of \eqref{eq:qdefect}, bounded values on the
+finite edge set and positive minimum edge price. The
+joint normalized cluster set $J\subset E\oplus\R$ is
+compact, invariant under $K$ acting on the first
+coordinate, and projects onto $C$. It is convex and
+the normalized sets converge to it at every late tag.
+Indeed repeat the steering and block construction in
+\cref{thm:velocity}. At concatenation one incurs at
+most $A$ extra per join. Taking every block date
+$n_j$ so large that $(2A+1)/n_j\le\epsilon$ as well
+gives extra error at most $\epsilon t+O(A)$. Invariance
+under each fixed prefix follows in the same way with
+one join.
+
+Suppose the projection of $J$ is one-to-one.
+Convexity makes $J$ the graph of an affine function
+on $C$ (use a relative interior simplex and extend
+along segments). It has the unique form
+$c+\langle u,x\rangle$ for $u\in D$, since the affine
+hull is $v+D$ with $v\perp D$. Invariance implies
+$u\in F$. For any nonempty root return $X$,
+\[
+   \langle u,b(X^k)\rangle=k\langle u,b(X)\rangle,
+   \qquad |q(X^k)-kq(X)|\le(k-1)A .
+\]
+Every cluster point after division by $k t(X)$ is
+on the graph. This proves \eqref{eq:fixedread}, with
+the original defect bound. Conversely \eqref{eq:fixedread}
+forces exactly this graph. It precludes the second case
+by Cauchy--Schwarz.
+
+Otherwise the direction space of $J$ contains the
+vertical line, hence equals $D\oplus\R$. Choose two
+relative interior points $(x,y_1),(x,y_2)$ with
+$y_1\ne y_2$, by moving a pair in a nontrivial fibre
+halfway toward the same relative interior point.
+For each point the interior filling argument still
+gives bounded error in the joint space. In detail take
+a relative ball of radius $2\eta$ about the point
+inside $J$. Fix one large block date $n$ with normalized
+approximation error at most $\eta/2$ throughout $J$,
+and $A/n\le\eta/2$. Correct the accumulated error
+in $D\oplus\R$ of size at most $n\eta$ by subtracting
+it divided by $n$ from the target, then undo the
+current rotation. The point requested is still in
+$J$. The next error is at most $n\eta/2+A$.
+The transverse bound on $D^\perp$ is unchanged, and
+the final bounded block corrects the tag. The two
+returns so obtained have records within bounded
+distance of $tx$ and readings within bounded distance
+of $t y_1,t y_2$. This gives the second case. The
+sequence test now follows from the two bounds.
+\end{proof}
+
+For exact addition the edge prices of $q$ therefore
+differ from $c t_e+\langle u,b_e\rangle$ only by station
+potentials in the first case. The difference sums to
+zero on every root return. Summing on $P_i Q_i$ and
+$P_i e Q_j$ proves the potential formula. In particular
+transitive holonomy in positive dimension leaves only a
+multiple of time, even though the attainable records
+have a full-dimensional interior after removing drift.
+
+\subsection{How much space can a finite ledger fill?}
+
+\begin{proposition}[The price of additive directions]\label{prop:poly}
+The projection $\Pi C$ is the convex hull of the finitely
+many velocities of simple directed cycles, measured
+using the projected edge shifts and positive edge prices.
+In dimension $j=\dim(\Pi D)\ge2$ it cannot be a ball
+for any scalar product. To obtain Hausdorff error at most
+$\epsilon$ from the unit ball after choosing coordinates
+on its affine hull, the least possible number of distinct
+simple cycle velocities has order
+$\epsilon^{-(j-1)/2}$ as $\epsilon\downarrow0$.
+\end{proposition}
+\begin{proof}
+Every projected shift adds along the path. A closed path
+splits into simple cycles, with their times giving convex
+weights. Conversely repeat any cycle between its two
+fixed connectors and take the limit. Convexity gives
+the assertion. If the error is at most $\epsilon$,
+all listed velocities have length at most $1+\epsilon$
+and in each unit direction one has projection at least
+$1-\epsilon$. Their directions must cover the sphere
+by caps of chord radius $2\sqrt{\epsilon}$. Surface area
+gives the lower bound. A maximal $\sqrt\epsilon$-separated
+set gives the upper bound by disjoint half-radius caps
+and the support formula for Hausdorff distance. Use one
+station with a translation of price one in each chosen
+unit direction. A perturbation of size $O(\epsilon)$
+also permits rational shifts with the same order.
+\end{proof}
+
+This obstruction applies when the finite graph itself
+has to realize the delivery by adding its edge outputs.
+The deadline model of \cref{sec:delivery} asks for net
+outputs but allows arbitrarily complex implementations.
+For example there need be no finite command graph with
+additive outputs giving all its thresholds.

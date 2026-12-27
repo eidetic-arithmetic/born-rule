@@ -1,0 +1,350 @@
+\section{One multiplication, two readings of a record}\label{sec:register}
+
+Use a mixed cubic field $K$ with real embedding $\sigma$ and
+complex embedding $\tau$, an order $\mathcal O$, and the
+\secsrc{onegate}{8}{paired integer gate}
+\begin{equation}\label{eq:gate}
+(x,y)\longmapsto
+  \big((d(x+y),d(x-y))_{d\in P},ux,uy\big),\qquad
+ u\in P,\qquad 2\sum_{d\in P}|\tau d|^2+|\tau u|^2=1 .
+\end{equation}
+At least one multiplier is nonrational. For the working realization
+use $\theta^3=2$, $\mathcal O=\Z[\theta]$, and in increasing powers
+of $\theta$ take
+\[
+ P=((1,1,1),(30,24,19),(13,10,8)),\qquad u=(13,10,8).
+\]
+The first multiplier has inverse $\theta-1$. Thus even the choice
+of $\theta$ as a generator needs no second operation. More generally
+we may use any nonrational multiplier or field generator $t$. A different
+generator gives the same field algebra. For recovering a field from
+unnamed integer substitutions see the
+\secsrc{minimum-gate}{22}{relative norm theorem} and the
+\prior{gate-next/2026-12-26-unit-return.md}{35}{determinant test}.
+Here we start at \eqref{eq:gate}. We use the benchmark to prove
+attainment, and vary the field in the necessity statements.
+
+\subsection{What the normalization counts}
+
+A list entry is an occurrence. A program uses a gate or its exact
+reverse, permutations and zeros. It may leave other outputs.
+For a scalar $x$ write $w_x=|\tau x|^2$. The
+\secsrc{onegate}{35}{one-gate theorem} gives $w_x/\sum_y w_y$
+as the only probabilities on actual nonzero lists preserving
+occurrence symmetry, zero padding, the operated total and all
+outside readings. We give a version with no initial probability
+assignment that also handles competing refinements.
+
+\begin{theorem}[One output label for all the comparisons]\label{th:tickets}
+Fix any finite menu of scalar lists, gates, and agreements of grouped
+totals which hold for the $w_x$. Include any repeats and all intermediate
+lists in the menu. There is a single nonzero output label $z$ such
+that for every $\epsilon>0$ one can choose integers $a>0$, $b_x\ge0$
+and finite programs
+\[
+   a[x]\longrightarrow b_x[z],\qquad
+   (1-\epsilon)a w_x\le b_x w_z\le a w_x .
+\]
+Here $a[x]$ means $a$ separate copies. Take $b_0=0$.
+The integers $b_x$ respect \emph{exactly}, at every finite stage,
+all the specified linear equalities of totals with rational
+coefficients. They can be chosen by integer search. No initial
+supply of $z$ is needed.
+
+Conversely, in any sequence of such separate conversions on a fixed
+list, if the fraction of its price left outside the counted outputs
+tends to zero, the relative occurrence frequencies tend to the Born
+probabilities. This holds also for lists with zeros and for a changing
+common output label.
+\end{theorem}
+
+\begin{proof}
+For each nonzero $x$ the subgroup obtainable from copies of $x$
+has full rank. Indeed the
+\secsrc{rebuild}{52}{finite reconstruction theorem} identifies
+it with the subgroup closed under the indicated forward and reverse
+operations and addition. The rational span contains $x$ times all
+powers of a nonrational multiplier. A finite intersection of such
+subgroups has full rank. Choose $z\ne0$ in the intersection. In the
+benchmark one can simply take the product of all nonzero input
+labels, by the \secsrc{rebuild}{263}{module formula}.
+
+The scalar yield from $x$ to $z$ is $w_x/w_z$ by reconstruction
+and the unique positive ray of the scalar gate. Every rate strictly
+below it is obtainable or exceeded. In the rational linear space
+defined by all the required agreements, with the zero coordinates
+fixed, approximate $(1-\epsilon/2)(w_x/w_z)_x$ by a rational
+vector strictly between the two bounds for each positive entry.
+Use $0<\epsilon<1$ by decreasing it if necessary. This is possible
+by Gaussian elimination. Obtain those rates, designating only the
+requested number of outputs. Repetition clears all denominators
+and equalizes the input multiplicities. Alternatively enumerate
+programs and test the equalities and inequalities, using algebraic
+comparisons and a smaller rational tolerance. The all-zero case
+is immediate. Conversely the deficits $a w_x-b_x w_z$ are
+nonnegative by gate conservation. If their sum is $o(a\sum w_x)$,
+so is each, giving the assertion on division.
+\end{proof}
+
+The question answered can be chosen after supplying the copies.
+The equalities compare counts. They do not identify individual
+tickets across incompatible measurements. Repeatedly enumerating
+the counted outputs implements these frequencies in the limit.
+Interpreting a single physical click as a draw from them, charging
+real elapsed time, and generating the input copies remain separate
+issues. This is a batch procedure, with no cloning of an unknown
+quantum state. The screen and disk clock of the original exposure
+experiment are unnecessary.
+
+\subsection{Resolving coefficients and composing operations}
+
+Let $L$ be the normal closure of $K$ in $\C$ and $F$ its unique
+quadratic subfield. It is imaginary. Indeed the cubic has negative
+discriminant and Galois group $S_3$, and $F$ is generated by the
+alternating product of root differences. These fields are visible
+from the same list comparisons. By the
+\secsrc{order-space}{31}{arithmetic order theorem},
+signed rational differences of list Grams on $m$ ports give
+$\Herm_m(L)$ at the chosen embedding. The off-diagonal entries
+span the compositum of $\tau K$ and its conjugate. In particular
+we can name $F$ without adding a phase field to $K$ by decree.
+
+Use finite strings of ordinary cubic coefficients with two rational
+coordinates for an $F$ entry. On a nonzero $F$-space $V$ let $T$
+be the action of $t$, with its irreducible cubic relation.
+Equivalently $V$ is an $L=F\otimes_{\Q} K$ space. On each $L$ slot
+the action in a product basis is exactly the original three-counter
+multiplication on each of two columns. Its price when the individual
+coefficients are resolved is the squared length of a fixed injective
+rational list code, respecting multiplication by $c\in F$ with gain
+$c\bar c$. Such a price is the diagonal of a positive $F$-Hermitian
+form $h$. Polarize the rational form and its pairing with multiplication
+by a square root of the discriminant to recover $h$. Conversely
+rational diagonalization and the four-square theorem encode the real
+part of every such $h$ by a list of rational rows. Clear a common
+denominator on a finite experiment. Reading those rows as scalar gate
+labels gives precisely the same price by \cref{th:tickets}. Thus $h$
+is variable input through the encoding. It is measured by the same
+rule as every other list.
+
+Here are exact compatibility checks.
+\begin{enumerate}
+\item If the three coordinates of a cubic entry are combined before
+reading, their price is $|\tau x|^2$. The same multiplication by $t$
+then has gain $|\tau t|^2$. On a resolved rational code for $\theta$
+that gain is impossible. The ratio of two nonzero rational squared
+lengths is rational and $2^{2/3}$ is irrational. The resolved operation
+is a change of record, with a measurable cost. It is never silently
+used as a lossless scalar splitter.
+\item These two continuations can act on one table. In coordinates over
+$K$, combining a column means evaluating its three coefficients against
+$(1,t,t^2)$. This map intertwines regular multiplication and scalar
+multiplication, including every output of \eqref{eq:gate}. For a
+different basis use the corresponding evaluation row. On an expanded
+array, apply the gate to entries and apply the rational coefficient
+matrix to positions. These actions commute. All fixed rational linear
+rows, tensor products and multiplication tables used here extend,
+after common clearing, by the \secsrc{safe-composition}{51}{safe
+composition theorem}. That theorem concerns permissible tables.
+A rational change of coordinates with arbitrary gain need not have a
+clean implementation on an unchanged integer lattice.
+\item For $F$-Hermitian records a lossless $F$-linear experiment can
+also be run by resolving in rational rows. In the real list codes
+it is a rational isometry on the code, extensible after padding by
+rational reflections. Summing the squared rows for one outcome gives
+its complex Born weight, including cross terms on coherent inputs.
+After completion the $F$ points are dense, and the same rule extends
+by continuity. The comparison uses one complex orientation throughout.
+It does not perform the \secsrc{orientation}{37}{forbidden sharp
+projection} of an arbitrary cubic input onto a chosen orientation.
+\end{enumerate}
+
+\section{The internal algebra of one record}\label{sec:minimum}
+
+Let $\dagger$ denote the adjoint for the resolved price.
+Take all sums of successive operations
+\[
+       B=F[T,T^\dagger]\subset\End_F(V),\qquad
+       H=\{U\in\GL_F(V):UT=TU,\ U^\dagger U=I\}.
+\]
+The adjoint can be computed from the price by polarization and
+solving a linear system. An order change is a commutator of two
+reversible $H$ changes. Use the following two tests.
+\begin{enumerate}
+\item For one nonzero record $x$, at least one nonzero operation
+in $B$ kills $x$. Every operation killing $x$ still kills it if
+either $T$ or $T^\dagger$ is applied to $x$ first. From every
+nonzero record $b x$ another operation in $B$ recovers $x$.
+\item No nonzero letter is fixed by all order changes.
+\end{enumerate}
+These are exact tests on rational operations, including arbitrary
+word sums in the first. They will be called the return and activity
+tests. The size to minimize is $\dim_F V$. No choice of subregisters,
+number of internal phases, family multiplicity or gauge group is made.
+
+\begin{lemma}[A cubic and its price adjoint]\label{lem:positive}
+A commutative field of operators with a positive adjoint preserving it
+cannot contain a copy of a mixed cubic field. The algebra $B$ is
+semisimple. On every simple factor its centre has this same exclusion.
+\end{lemma}
+\begin{proof}
+Each stable subspace has a stable orthogonal complement. Equivalently,
+the radical is adjoint stable and $b^\dagger b$ in it would be
+nilpotent and positive, hence zero. The central idempotents are fixed
+by the adjoint, since otherwise $e^\dagger e=0$ for a nonzero one.
+In a commutative adjoint-stable field all matrices are commuting normal
+operators. At each complex embedding the adjoint acts by complex
+conjugation. Every embedding occurs upon complexifying the underlying
+rational space since it is a vector space over the field. At an
+embedding extending the real cubic place a generator must therefore
+equal its adjoint by injectivity. This contradicts a nonreal embedding.
+\end{proof}
+
+\begin{theorem}[Single multiplication minimum]\label{th:min}
+The two tests require $\dim_F V\ge 15$. At equality
+\[
+ B\simeq D\oplus M_3(F),\qquad
+ V\simeq {}_D D\ \oplus\ (F^3\otimes_F F^2),
+\]
+where $D$ is a central division algebra of degree three over $F$.
+At the given complex place the closure of $H$ is $\U(3)\times\U(2)$.
+On each of the three eigenspaces of $T$ it acts as the same defining
+three plus two. No orthogonality of those eigenspaces is claimed.
+
+Use as transport changes the price-preserving members of the
+commutator group of invertible $F$-linear relabellings commuting with
+$T$. Their closure is
+\begin{equation}\label{eq:group}
+                 G=S(\U(3)\times\U(2)).
+\end{equation}
+The bound is attained over the benchmark order, even with both
+$T,T^\dagger$ integral.
+\end{theorem}
+
+\begin{proof}
+The annihilator of $x$ is a left ideal. The continuation test makes
+it a right ideal as well, since it is closed under right multiplication
+by both generators. The quotient acts on $Bx$ as its left regular
+module. Every nonzero element has a left inverse there by the recovery
+test and hence an inverse by finite dimension. This gives a division
+factor $D$ and leaves a nonempty complement, because the annihilator
+was nonzero and $B$ acts faithfully.
+
+Over the centre $Z$ of $D$ the cubic polynomial remains irreducible.
+A root in $Z$ would violate Lemma~\ref{lem:positive}. Thus the reduced
+characteristic polynomial of $T$ on this factor is a power of that
+cubic. In particular the degree of $D$ is divisible by three. One
+simple module for it costs at least nine dimensions over $F$, with
+equality precisely for degree three and $Z=F$.
+
+Every nonzero submodule has dimension divisible by three, as it is
+an $L$-space. A complementary isotypic part of dimension three would
+admit only commuting $T$-linear motions, being a line over $L$. This
+fails activity. Thus at least six further coordinates are needed.
+At equality there is only one copy of the division module. If the
+complement of dimension six were simple, its division commutant
+would have dimension dividing six over $F$. Such a division algebra
+is commutative since its dimension is a square times the degree of
+its centre. This again fails activity. There must be two isomorphic
+simple modules of dimension three, since inequivalent ones would
+each be fixed by commutators. The commutant on one of them is a
+subfield of $L$ containing $F$, hence $F$ or $L$. In the latter
+case the image of $B$ lies in the commutative endomorphisms of an
+$L$-line, contradicting Lemma~\ref{lem:positive}. The double centralizer
+theorem gives the full $M_3(F)$.
+
+Over $\C$ the two factors of $B$ are full three by three algebras,
+with multiplicities three and two. Their unitary centralizers on
+multiplicities give the asserted product. Rational points are dense
+in it. The skew commutant is cut out by rational linear equations on
+the underlying rational space with the $F$ action included. Apply
+the Cayley transform to its dense rational subspace and use density
+of the chart. In each three-dimensional simple complex module $T$
+has each root once, proving the common action on the eigenspaces.
+
+All invertible relabellings before testing price are $\GL_5(L)$,
+whose commutator group is $\SL_5(L)$ by elementary additions.
+The determinant on any root space is $\det U_3\det U_2$, so
+intersecting with $H$ can give at most \eqref{eq:group}. Commutators
+of $H$ already give both special unitary factors in closure.
+On the two rational summands the scalars $(z^{-2},z^3)$ for
+$z\in F$, $z\bar z=1$, give a dense relative circle, by rational
+parametrization. This proves equality. Taking commutators only
+after requiring unitarity loses this circle. The order of the
+two tests is a real choice. Attainment is proved next.
+\end{proof}
+
+\subsection{An integral realization}\label{sec:integral}
+
+Write $\omega^2+\omega+1=0$, $F=\Q(\omega)$. Use the nine-dimensional
+algebra with ordered basis $X^i Y^j$ for $0\le i,j<3$ and
+\[
+             X^3=2,\quad Y^3=7,\quad YX=\omega XY.
+\]
+It is associative by the skew polynomial construction over
+$F[X]$. Its centre is $F$ by commutation with both generators.
+At a prime above seven, $t^3-2$ is irreducible modulo the prime,
+since the cubes modulo seven are $0,1,-1$. The valuation $v$
+extends unramified with residue degree three and is invariant
+under $X\mapsto\omega X$. For a nonzero sum $\sum a_jY^j$,
+$a_j\in F[X]$, give it value $\min_j(v(a_j)+j/3)$. The minimum
+is unique modulo integers and multiplies additively, since a
+carry contributes a factor seven. There are no zero divisors,
+so this is a division algebra $D$.
+
+Let $\#$ conjugate $F$, fix $X,Y$ and reverse products. This respects
+the relation. Use
+\[
+ s=X+X^2+2\omega^2XY+(1+\omega X+\omega^2X^2)Y^2,\qquad
+ z^\dagger=s^{-1}z^\#s .
+\]
+Multiplication gives $s^\#=s$, $s^3-90s+1=0$.
+Thus $s^{-1}=90-s^2$ and the order spanned over $\Z[\omega]$
+by the nine monomials is stable under $\dagger$.
+
+For positivity let $a=\sqrt[3]2$, $c=\sqrt[3]7$ be real,
+$X e_j=a\omega^j e_j$, $Y e_j=c e_{j-1}$ with indices modulo
+three. These matrices span $M_3(\C)$ as an algebra by the
+distinct eigenvalues and the shift. Let $R e_j=e_{-j}$.
+Then $z^\#=Rz^*R$, with $*$ ordinary conjugate transpose.
+The Hermitian matrix $Rs$ has leading minors
+\[
+ a+a^2,\quad c^2\big((a+a^2)(1+a+a^2)-4a^2\big),\quad 1 .
+\]
+The middle parenthesis equals $a(a-1)^2+a^3+a^4>0$.
+For the last minor, the displayed cubic identity together
+with $\tr s=0$, $\tr(s^2)=180$ gives $\det s=-1$.
+Thus $\dagger$ is positive. Use the left regular module with
+$h(z,w)=\Tr_{\rm red}(z^\dagger w)$, where the reduced trace
+is three times the coefficient of the identity. Its adjoints
+of left multiplications are exactly the indicated ones.
+
+Take $T$ to be left multiplication by $X$. The algebra generated
+by $X,X^\dagger$ contains $F[X]$ properly by Lemma~\ref{lem:positive}.
+It is a division subalgebra by finite dimension. Its dimension
+is a multiple of three dividing nine, so it is all of $D$.
+On each of two orthogonal split copies take the ordinary cost and
+$T e_1=e_2$, $T e_2=e_3$, $T e_3=2e_1$. Then $T^\dagger T$
+isolates the last axis and the cyclic shifts give all matrix units.
+The two factor images give the whole product, since the two simple
+algebras have no common simple quotient. The return test holds
+on $x=(1,0)$ in the two summands and activity follows from the
+unitary centralizers. This finishes \cref{th:min}. The number seven
+certifies one possible encoding. It is absent from the lower bound.
+
+\paragraph{What was paid for.}
+Dropping the need for a nonzero annihilator admits the nine-coordinate
+division module alone. Dropping stability of the annihilator admits
+the split companion twice at cost six, with $x$ in just one copy.
+Dropping recovery while retaining a nonzero two-sided annihilator
+admits two inequivalent split blocks at cost fifteen, the first
+three times and the second twice. For example use the companion just given
+with metrics $I$ and $\diag(1,1,2)$, whose $T^\dagger T$ spectra
+differ and whose coordinate projections still generate by cyclic
+shifts. Take $x$ to have the three distinct basis vectors in the
+three copies of the first block, zero in the second. Its orbit is
+the regular $M_3(F)$ module, with nonzero singular operations.
+Dropping activity allows a single split copy alongside $D$ at cost
+twelve. Without minimizing, any further split repetition works.
+These changes can alter the observed group or matter. They test
+particular hypotheses and do not assert a least axiom system.

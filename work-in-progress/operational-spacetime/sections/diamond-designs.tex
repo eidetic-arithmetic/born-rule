@@ -1,0 +1,156 @@
+\section{The price of a timed curvature experiment}
+\label{sec:diamonddesigns}
+
+Charge the settings used to measure fourth-order
+coefficients \emph{after} leading tangent calibration.
+A design has $m$ distinct unit geodesic rays,
+$k$ nonzero marks in total and $l$ distinct positive
+levels $a$ across all rays. At each scale a mark is
+placed at volume time $a\eps$. Allowed questions read
+$K$ between two marks with strictly timelike leading
+gap. Neither infinitesimal changes of the settings to
+probe higher jets nor angular detectors are included.
+These are counts of limiting settings. Each can call
+for many physical observations.
+
+\begin{theorem}[Seven minimal budgets]\label{thm:diamondbudget}
+For unrestricted four-dimensional curvature, a budget
+$(m,k,l)$ suffices precisely when it dominates at least
+one row of the following table component by component.
+In each case twenty scalar coefficients suffice and
+are necessary.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrll@{}}
+\toprule
+ & $m$ & $k$ & $l$ & Levels & Rays at successive levels\\
+\midrule
+A & 6& 7&6& $1,2,4,8,16,32$ & \texttt{0 1 2 3 4 51}\\
+B & 5& 8&4& $1,2,5,13$ & \texttt{023 1 24 34}\\
+C & 6& 8&3& $1,2,5$ & \texttt{012 345 45}\\
+D & 5& 9&3& $1,2,5$ & \texttt{024 134 234}\\
+E & 8& 9&2& $1,2$ & \texttt{0123 34567}\\
+F & 7&10&2& $1,2$ & \texttt{01234 23456}\\
+G & 6&11&2& $1,2$ & \texttt{01234 012345}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{proof}
+Algebraic curvature is symmetric on the six bivectors
+with one Bianchi relation. All twenty degrees of
+freedom occur. For instance put the given quadratic
+term of the normal metric into the flat metric near
+zero. It has the prescribed curvature by the second
+derivative formula, and is Lorentzian on a sufficiently
+small patch. Every reading is linear. The lower bounds
+on rank also apply along any branch of an adaptive
+experiment in this model, by perturbing within the
+common kernel on the branch.
+
+\claim{Proof of attainment.}
+Index the eight rays by the digits $0$ to $7$.
+In that order let $v$ run through
+\[
+ \begin{array}{rrrr}
+ (0,0,0),&(1,0,0),&(1,1,0),&(1,1,1),\\
+ (2,-1,3),&(1,-1,2),&(-1,2,1),&(2,2,0).
+ \end{array}
+\]
+Use the unit directions $(256+|v|^2,32v)/(256-|v|^2)$.
+Concatenate the digit groups as printed. Order the
+pairs of positions lexicographically, discarding pairs
+at the same level, then number from one. The retained
+pairs below have future timelike gap. A dash in the
+index column includes both ends.
+\begin{center}
+\small
+\begin{tabular}{@{}clr@{}}
+\toprule
+ & Indices retained & Determinant modulo $1009$\\
+\midrule
+A & 1--20 &681\\
+B & 1--19, 21 &831\\
+C & 1--20 &695\\
+D & 1--15, 17, 19--22 &791\\
+E & 1--20 &116\\
+F & 1--16, 18--21 &962\\
+G & 1--7, 9--13, 16--19, 23--25, 30 &563\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here are full reproduction instructions for this finite
+part of the proof, also in \texttt{check\_diamonds.py}.
+Use bivectors $01,02,03,12,13,23$ in order, then the
+lexicographic upper triangle of their symmetric matrix.
+Take first the row for $R_{01,23}-R_{02,13}+R_{03,12}$
+and then the indicated rows of \eqref{eq:diamondsecant}.
+To evaluate $R(x,y,v,w)$ in column $i\le j$, form
+$u=x\wedge y$, $z=v\wedge w$ and return
+$u_i z_j+\mathbf1_{i<j}u_j z_i$. Sum over the signed
+diagonal for each trace. Reduce each fraction modulo
+the prime. For columns in order move the first remaining
+nonzero pivot into place by a swap if needed, subtract
+its row times the column ratio from every lower row
+and multiply the pivots with the swap signs. Each result
+is nonzero. This proves rank twenty.
+
+\claim{Necessary numbers of settings.}
+For Ricci zero, two rays contribute at most one
+sectional numerator regardless of their levels.
+The Weyl space has dimension ten, requiring at least
+five rays. The number of pairs forces $k\ge7$.
+Same-level pairs are spacelike. At seven marks at most
+one pair can be lost, so $l\ge6$. Five rays cannot
+suffice here. If one carries three marks, its three
+serial pairs give just one parameter. If two carry
+two marks each, the six pairs on these four marks give
+at most four parameters, the restriction of $A$ to
+the two-plane and one sectional numerator.
+
+For further restrictions write $A_i=A(U_i,U_i)$,
+$A_{ij}=A(U_i,U_j)$ and $c=-g(U_i,U_j)$. Expansion gives
+\begin{align*}
+ \frac{K(aU_i,bU_j)}{a^2 b^2}
+  ={}& R(U_i,U_j,U_i,U_j)/3+2(A_i+A_j+4c A_{ij})\\
+   &-2(a/b)(c A_i+2A_{ij})-2(b/a)(c A_j+2A_{ij}).
+\end{align*}
+For five rays, eight marks and three levels, the
+multiplicities $3,2,1,1,1$ give at most two serial
+parameters, two more per pair involving a repeated ray
+and one per pair of singletons. Indeed for two repeated
+rays only $A_{ij}$ and the sectional term are additional,
+and against a singleton there are at most two available
+levels. This totals $2+14+3=19$.
+
+For $2,2,2,1,1$ the initial bound is $3+6+12+1=22$.
+Subtract one for every pair of repeated rays using the
+same two levels, since reciprocal ratios have the same
+sum after removing the known diagonal terms. Subtract
+one for each coincidence of a singleton level with a
+level of a repeated ray. If the three doubletons have
+the same level set the first deduction is three. If
+just two sets agree the first is one and every level
+is represented. If all are different every level occurs
+twice. Thus at least three are lost in each case.
+
+Finally suppose there are just two levels with $a,b$
+marks and $h$ common rays. The same reciprocal-ratio
+argument gives the bound
+\[
+       ab-\binom h2,\qquad h\ge\max(0,a+b-m).
+\]
+It gives at most fifteen on five rays (maximize at
+$a=b=5$), at most nineteen on seven rays with nine
+marks, and at most nineteen on six rays with ten marks.
+Eight marks give at most sixteen cross pairs. One level
+gives none. This exhausts the budgets outside the table.
+\end{proof}
+
+Five arbitrary directions need not work. For example,
+use $v=0$, the three coordinate unit vectors and their
+sum in the rational parametrization. Their ten sectional
+readings have rank just seven on the Weyl space. The
+test for this defect is to prepend Bianchi and the ten
+Ricci rows and subtract eleven from the rank. Conversely
+each successful table persists on an open set of rays.

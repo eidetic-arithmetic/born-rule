@@ -1,0 +1,173 @@
+\section{A two-command experiment forcing three plus one}
+\label{sec:binary}
+
+Here is a small finite certificate within the clock and
+agreement promises. It makes no reference to an exchange
+list, target velocities, steering matrices or a limiting
+distribution of destinations. One can check it without
+being told the dimension of the records.
+
+At one station take just two commands $a,b$. Assume the
+clock comparison has \eqref{eq:cancel} and the empty
+return property. For the separate agreement experiment
+assume \eqref{eq:weakloss} with isometric prefixing.
+The following tests refer to its exact limiting readings.
+If only the ratio law \eqref{eq:prefixloss} is assumed,
+also check $L(a,aa)=L(1,a)$. This fixes $c_a$, and
+the first two tests below already force $c_b=1$.
+
+\begin{theorem}[Two letters suffice]\label{thm:binary}
+Suppose the clock gives $a\equiv b$. Let $h^2=L(1,a)>0$
+and put $p=ba$, $q=bba$. Test
+\begin{equation}\label{eq:sixsignals}
+ \begin{aligned}
+    L(1,b)&=0,                 & L(a,bbba)&=0,\\
+    L(1,aa)&=4h^2,             & L(a,p)&=4h^2/3,\\
+    L(ap,p)&=41h^2/9,          & L(aq,q)&=41h^2/9 .
+ \end{aligned}
+\end{equation}
+Then the primitive date is word length, with no residual
+tag. The entire agreement law is determined, up to the
+unit $h$. Its span and its growing subspace are both
+three-dimensional. Its linear holonomy has closure
+$SO(3)$ and the limiting attainable records give exactly
+\[
+                         t\ge \|x\|/h .
+\]
+The Hausdorff error in the velocity region at date $t$
+is $\Theta(h\log(t)/t)$ as $t\to\infty$. The tests are
+consistent. One command cannot produce even one growing
+spatial direction at a single date. Each of the six
+displayed tests is indispensable within this list for
+certifying the three-dimensional record span.
+\end{theorem}
+
+\begin{proof}
+\claim{Recover the actions.}
+Replacing each $b$ by $a$ preserves the clock reply,
+and different powers of $a$ are distinct by cancellation.
+Use $h$ as record unit. Write the two maps as
+\[
+                      A x=u+S x,\qquad B x=T x .
+\]
+The first equality in \eqref{eq:sixsignals} gives the
+zero shift of $B$. The vector $u$ has length one,
+and $T^3u=u$ by the second equality, forcing the linear
+scale of $T$ to be one even if initially unknown.
+Use $u,v=Tu,w=T^2u$ for the records of $a,p,q$.
+They cycle and have pairwise inner product $1/3$ by
+the fourth equality. Their Gram matrix has eigenvalues
+$5/3,2/3,2/3$, so they are independent.
+
+The third equality forces $Su=u$ by equality in the
+triangle inequality. For $z=v,w$ of the form
+$z=u/3+z_\perp$ one has
+\[
+         \|u+Sz-z\|^2=1+\|S z_\perp-z_\perp\|^2
+                \le 1+4(1-1/9)=41/9 .
+\]
+The last two tests attain the upper bound, so $S$
+negates both transverse components. This three-dimensional
+space is invariant under both affine commands and contains
+the origin. Consequently it contains every word point,
+even if the starting Hilbert realization was infinite.
+On it $S$ is the half turn about $u$ and $T$ cycles
+the three vectors. Conversely these very maps and
+\cref{thm:agreement} give a realization.
+
+\claim{The holonomy forces the frontier.}
+The group contains the half turns about all three axes
+$u,v,w$ by conjugation. The product about $u,v$ gives
+a plane rotation through twice their angle, up to sign.
+This generates a dense circle since twice the cosine
+of the angle between the axes is $2/3$, which is not
+an algebraic integer. The other two pairs give the
+same conclusion. The three infinitesimal rotations
+are independent, corresponding to
+$u\wedge v,v\wedge w,w\wedge u$ in the exterior square.
+The product of their three circle maps therefore covers
+an identity neighbourhood in $SO(3)$ by the inverse
+function theorem. Connectedness gives all of $SO(3)$
+in the closure. The generators themselves have positive
+determinant.
+
+Repeated $a$ gives velocity $u$ and repeated $b$ gives
+zero. Every step has shift length at most one. Thus
+invariance and convexity in \cref{thm:velocity} give
+the whole unit ball. For the quantitative upper bound
+the two rotations are algebraic in an orthonormal
+basis by the rational Gram entries and Gram--Schmidt.
+Their inverses as rotations are positive words of
+length at most two. The spectral gap and cap proof in
+\cref{thm:steererror} applies in $SO(3)$, giving
+$L(\eta)=O(1+\log(1/\eta))$ even with this restriction.
+The shifts consumed by the steering words were already
+charged in \cref{thm:fill}. Its bound gives the upper
+estimate.
+
+If the normalized error is $\delta$, reaching a
+projection of at least $(1-\delta)t$ uses at most
+$t\delta$ letters $b$, since they contribute no shift.
+The direction contributed by each $a$ is the prefix
+rotation of $u$. In the prefix, only the parity of
+each run of $a$ matters for the rotation. Thus at most
+$\sum_{k\le t\delta}2^{k+1}$ directions can occur in
+these near-extremal words. As in \cref{thm:fill} their
+caps of radius $\sqrt{2\delta}$ have to cover the sphere.
+This proves the logarithmic lower bound. Restoring $h$
+gives the stated units. With only one letter there is
+at most one word at a date.
+
+\claim{Independence of the six questions.}
+Keep the clock unchanged. Start from the vectors and
+maps just constructed, extending orthogonally in extra
+dimensions as needed. In the following examples all
+other equalities hold. The span of the reachable records
+has dimension greater than three in each.
+\begin{enumerate}
+\item Drop $L(1,b)=0$. Let $c=(u+v+w)/3$. On the
+plane of differences cyclically rotate the centered
+triangle. On the orthogonal complement send the unit
+direction of $c$ to a new fourth axis by a quarter
+turn. Call the resulting linear map $T'$, and use
+$B x=c+T'(x-c)$. It still cycles $u,v,w$, while
+$B0$ has a nonzero fourth component.
+\item Drop $L(a,bbba)=0$. Cycle four unit vectors with
+all pairings $1/3$ by $T$. They are independent and
+the first three still pass all remaining tests.
+Use $S$ fixing $u$ and negating its orthogonal complement.
+\item Drop $L(1,aa)=4h^2$. Keep $S$ unchanged on
+$\spn(v,w)$ but follow it by a quarter turn of the
+normal to $S\spn(v,w)$ in the original space toward
+a fourth axis. Then $A^2 0$ has a fourth component
+because $u$ was independent of $v,w$.
+\item Drop $L(a,p)=4h^2/3$. Cycle three orthogonal
+unit vectors instead. Fix $u$ by $S$ and rotate each
+of $v,w$ into its own extra plane with cosine $-7/9$.
+The two tested values become $1+2(1+7/9)=41/9$,
+and the two new axes both occur in the span.
+\item Drop the test at $p$. Fix $u$ and negate
+$w_\perp$. Rotate the remaining original axis in
+$u^\perp$ perpendicular to $w_\perp$ into a new
+fourth axis. The image of $v$ now has a nonzero
+fourth component.
+\item Drop the test at $q$ and interchange $v,w$
+in the preceding construction of $S$.
+\end{enumerate}
+This is irredundancy of the indicated list. A stronger
+oracle could combine several equalities into one question.
+\end{proof}
+
+The distinction between controls in \cref{sec:gates}
+now applies to this very experiment. Four symbols are
+necessary and sufficient for separate preparations.
+No finite permutation alphabet works for one reversible
+gate per command. Four coherent levels suffice for free
+controls and are necessary, since a skew matrix commuting
+with $SO(3)$ is zero. Exact implementation of every
+observed affine law at each finite setting would require
+unboundedly many levels. Indeed $A^2$ is translation
+by $2u$ in the normalized units, its conjugates span
+the space, and the point group is infinite. Apply
+\cref{thm:relations}. Equal clock replies impose none
+of these microscopic laws.
