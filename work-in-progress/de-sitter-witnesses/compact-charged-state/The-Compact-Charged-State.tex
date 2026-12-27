@@ -74990,4 +74990,287 @@ f_{\rm D}(P_0)_\perp$ before bounding
 the product of its rows. Adding
 gives the asserted improvement.
 \end{proof}
+
+\section{Controlling the other vertical entries without fixing a mean}
+\label{optmeanother}
+
+The lift from two readings to the
+whole matrix involves a magnetic
+component with no protected mean.
+We keep its full cost.
+
+\begin{lemma}\label{optmeanotherlem}
+On the regulated class above,
+\begin{align}
+     |\mathsf R_D-\mathsf b_D(\bar\xi)|&<12,&
+     |\mathsf R_S-\mathsf b_S(\bar\xi)|&<12 .
+                                                \label{optmeanotherbound}
+\end{align}
+In particular
+$|\mathsf L(\mathsf R)-\mathsf L(\mathsf b(\bar\xi))|<0.053$.
+\end{lemma}
+
+\begin{proof}
+\textbf{The magnetic matrix.}
+Use probability norms and the upper
+bounds from Lemma~\ref{optwholeA2lem}
+with the improved $\delta,z$ of
+Lemma~\ref{optmeannewprices}. We
+claim that
+\begin{align}
+  |\langle\mathsf A_{ab}\rangle
+             -A^0_{ab}-a_{ab}(\bar\xi)|
+       < \begin{cases}2.68 &a=b,\\ 9.28 &a\ne b.\end{cases}
+                                                \label{optmeanotherA}
+\end{align}
+At zero strain with $B_*$ the
+integrand is exactly
+\[
+  \frac tK(A^0+f_{\rm D} B^0),\qquad
+  B^0=\tfrac{\mathcal V}2
+     \{(\mathsf X_0)_\parallel(\mathsf X_0)_\parallel^t
+                     -(P_0)_\perp(P_0)_\perp^t\} .
+\]
+The two products are row Gram matrices.
+Expand $L_F=L_0+f_{\rm D}(P_0)_\perp$
+and $\mathsf X=\mathsf X_0+
+f_{\rm D}(P_0)_\parallel$ and use
+orthogonality of the two groups of
+slots. Since $t-K$ has mean zero
+and $f_{\rm D}$ has mean zero,
+the error in the mean on replacing
+this expression by $A^0$ is below
+\[
+   (40000\cdot0.00342+16000\cdot0.0034)
+                          \delta/0.987<0.0014
+\]
+in each entry. Here $|A^0_{ab}|<40000$
+by \eqref{optmeanmoment} and
+Cauchy--Schwarz on $J^0$,
+and $|B^0_{ab}|<16000$ since
+$\mathcal V p_0^2/2<16000$.
+
+For the linear terms in $U$ apply
+\eqref{optwholeperiod} to each row
+of $\mathsf X_0$ placed against
+either row of $U$, with $g=1/t$.
+When the first row is placed against
+the second, delete its $125$ entry
+in this application. For all terms
+so tested the two cross products
+together cost at most
+$\mathcal V s_0 z(1.04\delta+
+7.2\epsilon)<0.012$.
+The deleted term occurs once per
+off-diagonal entry and never on
+the diagonal. Its absolute price
+is bounded by
+$\mathcal V z p_1\cdot1.008/(2\cdot0.987)<6.59$
+using the actual $t/K$. There is
+no assertion that its integral
+vanishes. All terms quadratic in
+the correction including the two-leg
+diagonal term cost less than
+$0.0055$ as in Lemma~\ref{optmeannewprices}.
+
+For the linear strain terms use
+$\|B_X\|,\|B_L\|\le b_0=12.5\epsilon$.
+The price of using \eqref{optmeanmagjet}
+in any entry is at most
+\begin{align*}
+ \tfrac{\mathcal V}2 b_0
+ \Big\{0.0035(s_0^2+a_0^2)
+ +\frac{(2s_0+z)(0.0034p_1+z)
+                     +2a_0\cdot0.0034 p_0}{0.987}\Big\}<2.64 .
+\end{align*}
+Indeed use the $K^{-1}-1$ norm on
+the constant row products, then
+replace each row in turn by its
+homogeneous value, estimating the
+norm of all rows together.
+The exponential remainders cost
+less than
+\[
+ \frac{0.501\mathcal V b_0^2}{2\cdot0.987}
+                      \{(s_0+z)^2+a_0^2\}<0.005 .
+\]
+These bounds prove \eqref{optmeanotherA}.
+
+\textbf{The winding matrix.}
+Before strain and adjustment, each
+entry has the same dependence on
+$K$ as in \eqref{optflowJ} with the
+squared second component replaced
+by a product of components. The
+sums of the absolute terms are
+bounded respectively by $43000,8700$
+on the diagonal and $19500$ off it.
+Use \eqref{optmeanmoment} with the
+same power bounds as in
+Lemma~\ref{optwholewindlem}, then
+Cauchy--Schwarz. The second derivative
+multiplier
+$20-65r+48.75r^2$ has absolute value
+at most $20$ on $[0,1]$. Since the
+linear term in $x_K$ integrates to
+zero, the cost in the three cases
+is bounded by these numbers times
+$10\cdot0.00342^2/0.987^2$, hence by
+$5.2,1.05,2.35$, respectively.
+
+For the drift of the homogeneous
+derivative use the proof of
+Lemma~\ref{optwholewindlem} with
+each of the two absolute component
+products bounded by the full vertical
+square, including a factor $3\epsilon$
+for the one with $H_v$. Thus the
+same derivative estimate works with
+$11\cdot13000$ replacing both $8700$
+and the geometric mean in the second
+cost. The strain and adjustment
+remainders used full numerator
+bounds from the start. This prices
+all changes beyond the linear
+functional $j_{ab}(\bar\xi)$ by at
+most
+\[
+       (4\cdot30+9.75+12)\cdot11\cdot13000\,
+            \epsilon\cdot0.00342/0.987+0.00042<0.071
+\]
+in addition to the preceding variance
+costs.
+
+The curvature matrix is scalar.
+For the diagonal difference the
+total cost is therefore below
+$2(2.68+0.071+0.01)+5.2+1.05<12$
+by \eqref{optmeanmoment}. For the
+symmetric off-diagonal it is below
+$9.28+0.071+0.01+2.35<12$.
+Apply \eqref{optmeanmult}.
+\end{proof}
+
+\section{An obstruction on the full box, including the constant modes}
+\label{optmeanfree}
+
+The mean strain can now be eliminated.
+The test involves four real entries.
+One is a trace over six directions,
+two are vertical diagonal entries
+and one is a shear. Only their stated
+linear combination needs to be priced
+on the physical sources.
+
+\begin{theorem}\label{optmeanfreethm}
+Use the printed adjusted connections
+and reference $K$ of the full smooth
+regulated model in
+Section~\ref{optwholefield}. Allow
+arbitrary mean values and spatial
+dependence of all nineteen variables
+in \eqref{optbasebox}. Use the stationary
+field in the specified relative class
+with no extra Maxwell current, and
+$\langle\mathcal F_{13}\rangle_w\ge1$
+on each true wall. For \emph{every}
+curvature,
+\begin{align}
+  \mathfrak R_6-4\gamma\mathsf R_{22}
+                     -\mathsf L(\mathsf R)
+           > 0.04+\mathcal V\langle e^d|\vartheta|_m^2/q\rangle .
+                                                 \label{optmeanfullprice}
+\end{align}
+Here $\gamma=D_6/D_2$ and
+$\mathsf L$ is \eqref{optmeanmult}.
+There is no assumption on the
+first derivatives of the metric in
+the estimates. In particular the
+trace-reversed external equation and
+all vertical null equations with their
+junctions have no common solution in
+this class with the frozen displacement
+stress, signed calibrated wrapped source,
+horizontal magnetic walls and zero
+tangential horizontal four-form on
+the walls.
+\end{theorem}
+
+\begin{proof}
+Use $v_*=0.00336^2$ and put
+\begin{align*}
+  C_6'&=2\cdot11639.531-23325.973+17750v_*
+                                -0.050-0.155-0.040 ,\\
+  C_2'&=7824.660-7812.934+10675v_*-0.009-0.007 .
+\end{align*}
+By \eqref{warpwindfit} and the
+moment in Lemma~\ref{windsignedfit},
+$2J'(1)=-D'(0)>-23325.973$ in the
+notation of that lemma. Repeating
+the proof of Theorem~\ref{optwholeconflict}
+with Lemmas~\ref{optmeanmodeslem}
+and \ref{optmeannewprices} gives
+\begin{align*}
+  \mathfrak R_6&>4\Lambda D_6+
+                 E_\vartheta+b_6(\bar\xi)+C_6',\\
+  \mathsf R_{22}&<\Lambda D_2+b_2(\bar\xi)-C_2' .
+\end{align*}
+In particular $C_2'>0$. Subtract
+$4\gamma$ times the latter inequality
+and subtract $\mathsf L(\mathsf R)$.
+The curvature cancels exactly. By
+\eqref{optmeanotherbound} replace
+$\mathsf L(\mathsf R)$ by
+$\mathsf L(\mathsf b(\bar\xi))$ at
+cost below $0.053$. Since
+$e^{-8\epsilon}\le\gamma\le e^{8\epsilon}$
+by the mean of $K$, the remaining
+linear price is bounded by
+$0.269+4(e^{8\epsilon}-1)0.182$
+by Lemma~\ref{optmeanfinite}.
+After subtracting $E_\vartheta$
+the lower bound exceeds
+\[
+ C_6'+4 e^{-8\epsilon} C_2'
+              -0.053-0.269-4(e^{8\epsilon}-1)0.182>0.044 .
+\]
+The numerical enclosures are in
+\texttt{check\_full\_array.py}.
+For the final assertion the equations
+give zero for all the residuals by
+\eqref{optwholedeviate} and its
+matrix version. This contradicts
+\eqref{optmeanfullprice}.
+\end{proof}
+
+The test uses the full smooth regulated
+class. It includes no assumption
+that the two mean logarithmic matrices
+commute with the twist or the
+magnetic stresses. In fact the
+small coefficient of the shear is
+important in the absolute coefficient
+sum of Lemma~\ref{optmeanfinite}.
+The inequality can be applied before
+requiring that the stress be conserved,
+and does not depend on a particular
+solution method for the horizontal
+equations.
+
+For a candidate physical solution
+keep all the extra terms of
+\eqref{optwholedeviate}. If the same
+field and metric hypotheses hold,
+the measured deviations in the
+indicated combination have to
+supply the right hand side of
+\eqref{optmeanfullprice}. A change
+in the allowed connection curvatures
+or in the Maxwell problem requires
+a further comparison. A replacement
+of the smooth charged interiors by
+cuts needs their transmitted data.
+In particular the inequality by
+itself makes no assignment of a
+physical stress to a quantum core.
 \end{document}

@@ -258,11 +258,42 @@ def check_modes():
     print("New field cost below",float(err),"second quadratic coefficient above",float(cubic))
 
 
+def check_other_entries():
+    k, v, w, delta = Q(".987"),Q(".00342"),Q(".0034"),7*EPS
+    p,pl,a,s,z = map(Q,("8.3e-9","5.84e-9","3.574e-7","3.59e-7","4.9e-12"))
+    b = Q("12.5")*EPS
+    assert VOLUME*p*p/2<16000
+    assert (40000*v+16000*w)*delta/k<Q(".0014")
+    assert VOLUME*s*z*(Q("1.04")*delta+Q("7.2")*EPS)<Q(".012")
+    assert VOLUME*z*pl*Q("1.008")/(2*k)<Q("6.59")
+    linear = VOLUME/2*b*(Q(".0035")*(s*s+a*a)+((2*s+z)*(w*pl+z)+2*a*w*p)/k)
+    assert linear < Q("2.64")
+    assert Q(".501")*VOLUME*b*b/(2*k)*((s+z)**2+a*a)<Q(".005")
+    assert sum(map(Q,(".0014",".012",".0055","2.64",".005"))) < Q("2.68")
+    assert Q("2.68")+Q("6.59") < Q("9.28")
+    for ref,cap,cost in ((38617,43000,"5.2"),(7825,8700,"1.05"),(17400,19500,"2.35")):
+        assert ref**2*Q("1.005")**5<cap**2*k**13
+        assert cap*10*v**2/k**2<Q(cost)
+    assert 38617*7825<17400**2
+    assert (4*30+Q("9.75")+12)*11*13000*EPS*v/k+Q(".00042")<Q(".071")
+    assert 2*(Q("2.68")+Q(".071")+Q(".01"))+Q("5.2")+Q("1.05")<12
+    assert Q("9.28")+Q(".071")+Q(".01")+Q("2.35")<12
+    assert 12*(ALPHA+abs(BETA))<Q(".053")
+    vk = Q(".00336")**2
+    c6 = 2*Q("11639.531")-Q("23325.973")+17750*vk-Q(".050")-Q(".155")-Q(".040")
+    c2 = Q("7824.660")-Q("7812.934")+10675*vk-Q(".009")-Q(".007")
+    g = exp_upper(8*EPS)
+    gap = c6+4*c2/g-Q(".053")-Q(".269")-4*(g-1)*Q(".182")
+    assert c2>0 and gap>Q(".044")
+    print("Curvature-free lower bound above",float(gap))
+
+
 def main():
     first,second,third,third_error = angular_moments()
     test_axes(first,second)
     check_homogeneous(first,third,third_error)
     check_modes()
+    check_other_entries()
 
 
 if __name__ == "__main__":
