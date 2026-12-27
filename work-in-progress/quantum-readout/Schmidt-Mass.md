@@ -51,7 +51,7 @@ $$
 $$
 
 Here is the rank detail in the
-[paired cutoff proof](One-Game-and-a-Detector.tex#L4817).
+[paired cutoff proof](https://github.com/Jason1649/Math/blob/7e04d49adc91645928626bf8caa1b6a45bed2849/research/arithmetic-to-physics/quantum-readout/One-Game-and-a-Detector.tex#L4835).
 Set $b=\sqrt t/2$. Split each Schmidt amplitude $x$ into the two
 amplitudes $x\sin\theta(x)$ and $x\cos\theta(x)$, with $\theta$
 zero up to $b$, equal to $\pi/2$ from $2b$ onward and affine in
@@ -124,7 +124,7 @@ $M_d\le (2A\lambda^\alpha/c)d^\alpha\delta$.
 ## The growth of the optimal constants
 
 For this game every $g(m)>0$ and the
-[late payments lemma](One-Game-and-a-Detector.tex#L466)
+[late payments lemma](https://github.com/Jason1649/Math/blob/7e04d49adc91645928626bf8caa1b6a45bed2849/research/arithmetic-to-physics/quantum-readout/One-Game-and-a-Detector.tex#L466)
 gives $g(F(k))>2^{-k}$ eventually for every total computable
 positive integer $F$. To handle the infimum over all $r\ge d$
 in (1), take the slower function
@@ -229,7 +229,7 @@ $$
 
 with coefficient one for $q=\infty$. For $0<q\le1$, monotonicity
 gives $H_q\ge H_1$. The
-[entropy of formation bound](One-Game-and-a-Detector.tex#L4625)
+[entropy of formation bound](https://github.com/Jason1649/Math/blob/7e04d49adc91645928626bf8caa1b6a45bed2849/research/arithmetic-to-physics/quantum-readout/One-Game-and-a-Detector.tex#L4625)
 and concavity of marginal entropy give the claimed growth beyond
 every computable schedule in $k$ at $\varepsilon=2^{-k}$.
 The transition concerns the minimum over strategies. A particular

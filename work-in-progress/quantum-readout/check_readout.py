@@ -108,6 +108,88 @@ def strings():
     print("Strings: both inverse formulas, static lift and ordered commutators checked")
 
 
+def two_site():
+    """The omitted resistance is tested against a two-coordinate anchor."""
+    rho, coupling = 8.0, 1.5
+    first = 1 / (rho * coupling)
+    delta_max = (rho - 1 / rho) * coupling
+    trials = 0
+    ratios = []
+    for count in (2, 3, 5, 9):
+        root_mass = np.r_[1., rho, .0001 / np.arange(1, count-1)]
+        b = np.triu(np.broadcast_to(root_mass[:, None], (count, count)))
+        w = np.r_[rho * coupling, -coupling, np.zeros(count-2)]
+        for delta in np.linspace(.5, 5, 10):
+            total = 1 / (rho**2 * (delta_max - delta))
+            r = np.r_[first, np.full(count-1, total / (count-1))]
+            green = (b * r) @ b.T
+            close(green @ w, np.eye(count)[0])
+            inverse_levels, vectors = np.linalg.eigh(green)
+            assert inverse_levels.min() > 0
+            energy = 1 / inverse_levels
+            scale = (vectors.T @ w) * (vectors.T @ root_mass)
+            freq = np.hypot(coupling, delta/2)
+            df = delta / (4 * freq * rho**2 * total**2)
+            for time in (.98, 1., 1.02):
+                anchor = 1 - (coupling * np.sin(time * freq) / freq)**2
+                slope = 2 * coupling**2 * np.sin(time * freq) / freq**3 * (
+                    np.sin(time * freq) - time * freq * np.cos(time * freq)) * df
+                amp = (vectors[0]**2) @ np.exp(-1j * time * energy)
+                close(abs(amp)**2, anchor, 2e-7)
+                kernel = time * np.sinc(time * (energy[:, None] - energy) / (2*np.pi))
+                kernel = kernel * np.exp(-.5j * time * (energy[:, None] + energy))
+                derivative = 1j * scale @ kernel @ scale
+                prob_slope = 2 * np.real(amp.conjugate() * derivative)
+                ratios.append(prob_slope / slope)
+                assert slope > 0 and abs(prob_slope / slope - 1.) < .0001
+                trials += 1
+    print(f"Half-line: {trials} chain and time combinations, "
+          f"largest relative slope error {max(abs(np.array(ratios)-1)):.3g}")
+
+
+def heat_order():
+    """Check the two-by-two minor inequality, its sign and normalization."""
+    rng = np.random.default_rng(582)
+    grids = 0
+    for size in range(2, 10):
+        mass = rng.uniform(.6, 1.3, size)
+        edges = rng.uniform(.7, 1.8, size)
+        d = np.diag(1/mass) - np.diag(1/mass[1:], 1)
+        a = d.T @ np.diag(1/edges) @ d
+        direction = a @ mass
+        close(direction[:-1], 0)
+        levels, eig = np.linalg.eigh(a)
+        assert levels[0] > 0
+        for beta in (.2, .8, 2., 6.):
+            def heat(t):
+                return (eig * np.exp(-t*levels)) @ eig.T
+
+            h = heat(beta)
+            z = np.trace(h)
+            g = direction @ h @ direction
+            points, weights = roots_legendre(36)
+            numerator = 0
+            for node, weight in zip(points, weights):
+                s = (1 + node) * beta/2
+                left, right = heat(s), heat(beta-s)
+                product_matrix = left * right
+                close(product_matrix.sum(axis=1), h.diagonal())
+                lower = np.outer(product_matrix[:, -1], product_matrix[0])
+                assert (lower - product_matrix[0, -1]*product_matrix).min() > -1e-13
+                term = (left[0] @ direction) * (right[0] @ direction)
+                assert z * term <= h[0, 0] * g + 1e-12
+                numerator += beta/2 * weight * term
+                grids += 1
+            derivative = (numerator * z - h[0, 0] * beta * g)/z**2
+            assert derivative < 0
+            def reading(step):
+                e, u = np.linalg.eigh(a + np.outer(d[-1], d[-1]) * (
+                    1/(edges[-1]+step) - 1/edges[-1]))
+                return u[0]**2 @ np.exp(-beta*e) / np.exp(-beta*e).sum()
+            close(derivative, (reading(1e-5)-reading(-1e-5))/2e-5, 3e-9)
+    print(f"Heat: {grids} kernel inequalities and 32 normalized derivatives checked")
+
+
 def block_error(matrix):
     return np.max(abs(matrix.data), initial=0)
 
@@ -270,6 +352,7 @@ def scalar_packet():
     print(f"Scalar: nine Dirichlet and image propagations agree, "
           f"range [{readings[0]:.6f}, {readings[-1]:.6f}]")
 
+
 def projections():
     """Test the two-projection angle, erasure pulses and a trace commutator."""
     from scipy.linalg import expm
@@ -388,13 +471,264 @@ def address_tree(depth):
           "all transport equations hold including the terminal row")
 
 
+def switches():
+    """Exact tail rotations, two boundary models, and three-arm discrimination."""
+    a, b, delta = Q(3, 5), Q(4, 5), Q(1, 1000)
+    lowest = 1.0
+    count = 0
+    for n in range(3, 13):
+        eye = np.array([[Q(i == j) for j in range(n)] for i in range(n)])
+        lengths = [Q(1)] + [delta * a**j for j in range(n - 1)]
+        h = np.array([Q(1)] + [b * x for x in lengths[1:-1]] + [lengths[-1]])
+        diff = (eye - np.diag([Q(1)] * (n - 1), k=1)) / h
+        free = diff[:-1].T @ diff[:-1]
+        fixed = diff.T @ diff
+        assert (free @ h == 0).all()
+
+        def tail(j):
+            return np.array([Q(0)] * j + list(h[j:] / lengths[j]))
+
+        for s in range(2, n):
+            w = eye.copy()
+            w[:, s] = tail(s)
+            for j in range(s, n - 1):
+                w[:, j + 1] = a * eye[:, j] - b * tail(j + 1)
+            assert (w.T @ w == eye).all()
+            rotated = w.T @ free @ w
+            assert (rotated[:s - 1] == fixed[:s - 1]).all()
+            assert not np.triu(rotated, 3).any()
+            count += 1
+
+        # Use resistance 1/n on each edge. The inverse formulas keep
+        # the low modes stable when high eigenvalues are very large.
+        h = h.astype(float)
+        factor = np.triu(np.ones((n, n))) * h[:, None] / np.sqrt(n)
+        green = factor @ factor.T
+        orth = np.linalg.qr(h[:, None], mode="complete")[0][:, 1:]
+        d, u = np.linalg.eigh(green)
+        k, v = np.linalg.eigh(orth.T @ green @ orth)
+        v = orth @ v
+        assert min(d) > 0 and min(k) > 0
+
+        def arms(t):
+            at_d = u @ (np.exp(-1j*t/d) * u[0])
+            at_n = v @ (np.exp(-1j*t/k) * v[0]) + h / (h @ h)
+            return at_d, at_n
+
+        triangle = np.array([np.vdot(y, x) for x, y in map(arms, (0, 2, 4))])
+        weights = np.linalg.solve(np.vstack([triangle.real, triangle.imag, np.ones(3)]),
+                                  [0, 0, 1])
+        assert min(weights) > 0
+        close(weights @ triangle, 0)
+        for t in np.linspace(0.9, 1.1, 31):
+            x, y = arms(3*t)
+            lowest = min(lowest, abs(x[0] - y[0])**2 / 8)
+    assert lowest > 1/3
+    print(f"Boundary: {count} rational basis rotations, 10 phase triangles, "
+          f"minimum sampled four-arm success {lowest:.8f}")
+
+
+def register_basis():
+    """Test the bandwidth bound for an indicator in moving Haar bases."""
+    had = np.array([[1, 1, 1, 1], [1, -1, 1, -1],
+                    [1, 1, -1, -1], [1, -1, -1, 1]]) / 2
+    depth = 4
+    size = 4**depth
+    bases = []
+    for j in range(depth + 1):
+        width = size // 4**j
+        basis = list(np.kron(np.eye(4**j), np.ones(width) / np.sqrt(width)))
+        for k in range(j, depth):
+            width = size // 4**(k+1)
+            contrasts = np.kron(had[1:], np.ones(width) / np.sqrt(width))
+            basis.extend(np.kron(np.eye(4**k), contrasts))
+        basis = np.array(basis)
+        close(basis @ basis.T, np.eye(size))
+        bases.append(basis)
+    max_degree = 0
+    for j, first in enumerate(bases):
+        for second in bases[j:j+3]:
+            steps = np.repeat(np.arange(1, 4**j + 1), size // 4**j)
+            matrix = (first * steps) @ second.T
+            max_degree = max(max_degree, int(np.count_nonzero(matrix, axis=0).max()),
+                             int(np.count_nonzero(matrix, axis=1).max()))
+    assert max_degree <= 16
+    print(f"Register: five quaternary levels on {size} cells, "
+          f"at most {max_degree} entries per level pair")
+
+
+def comparison_estimates():
+    """Pressure, Hilbert-Schmidt and relative form bounds on dense examples."""
+    rng = np.random.default_rng(9827)
+    cuts = 0
+    shapes = 0
+    for n in (4, 6, 11, 19):
+        eye = np.eye(n)
+        for _ in range(6):
+            u = np.linalg.qr(rng.standard_normal((n, n)))[0]
+            levels = np.exp(rng.uniform(-2, 3, n))
+            a = (u * levels) @ u.T
+            root = (u * np.sqrt(levels)) @ u.T
+            beta = rng.uniform(0.2, 2.5)
+            heat = (u * np.exp(-beta * levels / 2)) @ u.T
+            resolvent = (u / (1 + beta*levels / 2)) @ u.T
+            for j in range(1, n):
+                e, w = np.linalg.eigh(a[:j, :j])
+                w = np.pad(w, ((0, n-j), (0, 0)))
+                part = (w * np.exp(-beta * e / 2)) @ w.T
+                gap = np.exp(-beta*levels).sum() - np.exp(-beta*e).sum()
+                assert norm(heat - part, "fro")**2 <= gap + 2e-11
+                missing = resolvent - (w / (1 + beta*e / 2)) @ w.T
+                spectrum = np.linalg.eigvalsh(missing)
+                assert min(spectrum) > -2e-12
+                defect = np.exp(2 - 2 / np.maximum(spectrum, 1e-14)).sum()
+                assert defect <= gap + 2e-11
+                cuts += 1
+            for eps in (0.002, 0.08, 0.4):
+                noise = rng.standard_normal((n, n))
+                noise += noise.T
+                b = a + eps * root @ (noise / norm(noise, 2)) @ root
+                f, v = np.linalg.eigh(b)
+                y = v @ ((v.T @ (b-a) @ u) / (f[:, None] + levels[None, :])) @ u.T
+                close(b @ (eye-y), (eye+y) @ a)
+                assert norm(y, 2) <= eps / (2*np.sqrt(1-eps))
+                x = rng.standard_normal(n)
+                x /= norm(x)
+                for t in (0.2, 1, 3):
+                    ua = (u * np.exp(-1j*t*levels)) @ (u.T @ x)
+                    ub = (v * np.exp(-1j*t*f)) @ (v.T @ x)
+                    assert norm(ub-ua) <= eps*(1 + t*norm(a@x)) / np.sqrt(1-eps)
+                shapes += 1
+    print(f"Thermal calibration: {cuts} cuts, {shapes} noncommuting form perturbations")
+
+
+def query_overlaps():
+    """Check the two-candidate Gram recursion and step-count estimate."""
+    worst = 0
+    cases = 0
+    for b, rho in product((0.5, 0.27, 0.1, 0.02), (0.045, 0.1, 0.3, 0.8, 1.0)):
+        r = 1 - b*b
+        steps = 1
+        while r > 0:
+            t = min(b, r/rho)
+            if t == r/rho:
+                a = 1.
+            else:
+                q = 1 - t*t + (t*rho)**2
+                a = (r*t*rho + np.sqrt((1-t*t)*(q-r*r))) / q
+            assert 0 <= a <= 1 + 1e-13 and 0 <= t <= b
+            new = np.sqrt(max(0., 1-a*a) * (1-t*t))
+            close(new + a*t*rho, r, 1e-9)
+            if new:
+                assert np.sqrt(1 - new) - np.sqrt(1 - r) >= 0.25*b*rho
+            r = new
+            steps += 1
+            assert steps*b*rho < 6
+        worst = max(worst, steps)
+        cases += 1
+    print(f"Two-port Gram control: {cases} trajectories, longest {worst} queries")
+
+
+def tree_packet(m, count, width):
+    """Evolve the entire finite comparison tree, including all inactive edges."""
+    assert 0 <= count < 2**m
+    pad = 3*width + 20
+    outputs = [-1] * pad
+    wires = [(i, i+1) for i in range(pad - 1)]
+    comparisons = []
+
+    def vertex(label=-1):
+        outputs.append(label)
+        return len(outputs)-1
+
+    def fork(parent, prefix, depth):
+        threshold = (2*prefix + 1) << (m-depth-1)
+        bit = int(count >= threshold)
+        for child in (0, 1):
+            tip = vertex()
+            comparisons.append((parent, tip, child, bit))
+            address = 2*prefix + child
+            if depth + 1 < m:
+                new_parent = vertex()
+                wires.append((tip, new_parent))
+                fork(new_parent, address, depth+1)
+            else:
+                for _ in range(pad-1):
+                    new_tip = vertex(address)
+                    wires.append((tip, new_tip))
+                    tip = new_tip
+
+    fork(pad-1, 0, 0)
+    n = len(outputs)
+    ii, jj = zip(*wires)
+    ordinary = sp.csr_matrix((np.ones(len(ii)), (ii, jj)), shape=(n, n))
+    ordinary += ordinary.T
+    degree = np.zeros(n, dtype=int)
+    rows, cols, entries, diagonal = [], [], [], []
+    expected = ordinary.tolil()
+    terminal = []
+    coeff_u = np.array([1., 1., 2., 1., 2.])/2
+    coeff_v = np.array([-1., 1., 2., 1., 2.])/2
+    shifts = ((2, 10, 10, -5, -5), (-2, 5, 5, -10, -10))
+    for u, v, child, bit in comparisons:
+        degree[u] += 1
+        degree[v] += 1
+        if child == bit:
+            expected[u, v] = expected[v, u] = 1
+        for reference in (0, 1):
+            values = shifts[1-child if reference else bit]
+            sign = (-1)**(child + reference)
+            for _ in range(2):
+                offset = len(diagonal)
+                rows.extend([u]*5 + [v]*5)
+                cols.extend(list(range(offset, offset+5))*2)
+                entries.extend(np.r_[coeff_u, sign*coeff_v])
+                diagonal.extend(values)
+                terminal.extend([-1]*5)
+    for u in range(n):
+        for _ in range(2-degree[u]):
+            rows.extend([u, u])
+            cols.extend([len(diagonal), len(diagonal)+1])
+            entries.extend([1., 1.])
+            diagonal.extend([2., -2.])
+            terminal.extend([outputs[u]]*2)
+
+    d = np.array(diagonal)
+    b = sp.csr_matrix((entries, (rows, cols)), shape=(n, len(d)))
+    clock = ordinary - b @ sp.diags(1/d) @ b.T
+    assert block_error(clock - expected.tocsr()) < 1e-12
+    assert block_error(b @ sp.diags(d**-2) @ b.T - sp.eye(n)) < 1e-12
+    h = sp.bmat([[ordinary, b], [b.T, sp.diags(d)]], format="csr")
+    center = width + 6
+    duration = 2*(pad-1-center) + 2*m-1
+    x = np.zeros(n, dtype=complex)
+    j = np.arange(pad)
+    x[:pad] = (-1j)**j * np.maximum(1-((j-center)/width)**2, 0)**4
+    lifted = np.r_[x, -(b.T @ x)/d - (b.T @ (clock @ x))/(2*d**2)]
+    lifted /= norm(lifted)
+    result = expm_multiply((-1j * duration)*h, lifted, traceA=-1j * duration * d.sum())
+    close(norm(result), 1, 1e-8)
+    labels = np.array(outputs + terminal)
+    correct = norm(result[labels == count])**2
+    leakage = norm(result[(labels >= 0) & (labels != count)])**2
+    assert correct > 0.9 and leakage < 1e-20
+    print(f"Routed tree: {m} bits, index {count}, success {correct:.8f}, "
+          f"wrong-terminal mass {leakage:.2e}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--full", action="store_true", help="also test all two-bit searches")
+    parser.add_argument("--full", action="store_true", help="also test both designs on all two-bit searches")
     args = parser.parse_args()
     bonds()
     difference_walk()
     strings()
+    two_site()
+    heat_order()
+    switches()
+    register_basis()
+    comparison_estimates()
+    query_overlaps()
     car_and_speed()
     scalar_packet()
     projections()
@@ -402,9 +736,11 @@ def main():
         address_tree(depth)
     for changes in range(2):
         search_packet(1, changes, 10)
+        tree_packet(1, changes, 10)
     if args.full:
         for changes in range(4):
             search_packet(2, changes, 12)
+            tree_packet(2, changes, 12)
 
 
 if __name__ == "__main__":

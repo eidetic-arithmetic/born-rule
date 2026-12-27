@@ -1,0 +1,360 @@
+\section{Calibrating a clock by disabling relays}\label{sec:relay}
+
+Send a signal between named events. Disable a relay and repeat.
+Which failures teach the observer the size of an interval?
+In the arithmetic world of \cite[\S\S42--43]{clock}, the whole
+anonymous graph determines its lattice, yet every finite induced
+subgraph allows unbounded stretching. The earlier effective
+reconstruction uses a common-neighbour test and a long-chain
+test. We measure a different, single resource, the number of
+relays that may be disabled together.
+
+\subsection{The experiment}
+
+The presentation is a bijective enumeration of a countably
+infinite graph, with no information in the names. A call names
+finitely many vertices. There is an undirected adjacency test.
+For distinct $x,y$ and a finite set $S$ excluding the endpoints,
+let $R_S(x,y)$ say whether \emph{some} directed path joins the
+two vertices in either direction without visiting $S$.
+The orientation is consistent and hidden. A width $b$ experiment
+allows $|S|\le b$. This is an exact reachability bit, including
+on failure. A finite wait with no deadline would not implement
+it. No coordinate or length is reported.
+
+Here is the promise on the apparatus. Use the lattice $L=\Z^4$,
+\[
+ Q(c)=\sum_{i<j}c_i c_j,\qquad B(c,d)=Q(c+d)-Q(c)-Q(d).
+\]
+Elementary forward steps are the primitive null columns with
+positive coordinate sum. Equivalently, start with a list of the
+four basis columns. Replace any column by the sum of the other
+three minus itself and use all entries ever obtained. A directed
+path from $x$ to $y$ exists precisely for a nonzero displacement
+in the closed future cone.
+
+For clarity, the last two facts follow by the descent in
+\cite[\S42]{clock}. The exchange of the original basis at $i$
+acts on a vector by negating $c_i$ and adding its old value
+to each other coordinate. It preserves $Q$ and primitiveness.
+It changes the sum $s$ to $s+c_i$, positive on the nonzero future
+cone since $s^2\ge\sum c_i^2$ and $c_i=-s$ is impossible there.
+Reflect any negative coordinate until none remain. A primitive
+null result is a basis vector. An arbitrary integral result on
+that side is a sum of basis vectors. Undo the exchanges. The
+converse follows from convexity of the cone. All exchange
+matrices are integral isometries, so the exchanges used on the
+way back give steps from permitted lists.
+
+\begin{theorem}[The exact width of a scale test]\label{thm:width}
+On this entire promise class the following hold.
+\begin{enumerate}
+\item Width one recovers the two orientations, translations,
+and the quadratic form up to a single positive multiplier,
+on demand by terminating investigations.
+\item No terminating width-one procedure recovers the absolute
+integer $Q$ of an arbitrary timelike separation. This persists
+with an origin, one incident directed edge, affine equality
+tests, directed comparisons and the exact number, finite or
+infinite, of common undirected neighbours for each queried pair.
+\item Width two suffices to recover $Q$ exactly. A single
+certified pair of relays cutting two exhibited two-step paths
+with distinct middles supplies a calibration. No deterministic
+procedure correct and terminating on every presentation has a
+uniform bound on the number of calls of width at least two,
+even allowing any finite width on those calls.
+\end{enumerate}
+\end{theorem}
+
+The distinction here is between one finite transcript and the
+entire function on the countably many names. On a fixed
+\emph{known finite} graph one could exhaust the alternatives.
+
+\subsection{Transport without a ruler}
+
+\begin{lemma}\label{lem:translate}
+Width one implements translation of a directed elementary
+difference to any specified vertex. It can thus compute sums,
+negatives and integer linear combinations after a choice of origin.
+\end{lemma}
+\begin{proof}
+Two distinct neighbours of a vertex are on opposite sides
+precisely when $R_\varnothing$ holds between them. On the same
+side, two distinct primitive steps have spacelike difference.
+Opposite sides give a passage through the vertex. Propagate a
+choice along any path, found by enumeration since the graph is
+connected. The promise ensures consistency.
+
+Given $x\to x+p\to z$, disabling $x+p$ kills reception exactly
+when $z=x+2p$. Unequal steps can be interchanged. A sum along
+one null ray forces every summand to lie on it, and there is
+just one primitive forward step on that ray. Thus a search
+continues either end of a straight string uniquely.
+
+Transport $p$ across one adjacent displacement $q$, of either
+sign. At $x+q$ search for a forward edge of difference $r$.
+Use straight continuation and require adjacency of the two
+members of each pair
+\[
+              x+jp,\quad x+q+jr,\qquad j=0,1,2.
+\]
+The true translate works. The quadratic $Q(q+j(r-p))$ vanishes
+at three arguments, hence $Q(r-p)=0$. Two forward null steps
+with null difference are parallel and primitivity gives $r=p$.
+Transport along a path. Reverse a transported string for a
+negative displacement. Decomposing an arbitrary displacement by
+a graph path completes the construction.
+\end{proof}
+
+\begin{lemma}[A projective frame]\label{lem:frame}
+With these operations one can find four steps $p_i$ giving a
+rational basis in which the measured square is $cQ$ for one
+unknown positive integer $c$.
+\end{lemma}
+\begin{proof}
+Search for four distinct forward steps for which every entry
+after at most two list exchanges is still a forward step.
+The original frame passes. Set $b_{ij}=B(p_i,p_j)$,
+$s_i=\sum_{j\ne i} b_{ij}$ and $t=\sum_{i<j}b_{ij}$.
+The new column at $i$ has square $t-2s_i$. Thus all rows
+sum to the same $s=t/2$. After exchanging $i$, its pairing
+with $j\ne i$ becomes $s-2b_{ij}$. Its own row still sums
+to $s$, while row $j$ sums to $2s-3b_{ij}$. The second-round
+tests equate these sums. All $b_{ij}=s/3=c>0$, and the Gram
+determinant is $-3c^4$. For a new displacement $X$, enumerate
+integers $m>0$ and $a_i$ until $mX=\sum a_i p_i$ using
+\cref{lem:translate}. Hence $Q(X)/c=Q(a)/m^2$ is known.
+No claim that this frame is integral unimodular is needed.
+\end{proof}
+\subsection{How many routes can be kept apart?}\label{sec:routes}
+
+We recall the arithmetic coordinates, to be used only in the
+proof. Write $\omega=(1+\sqrt{-3})/2$ and $\OO=\Z[\omega]$.
+Sending the basis elements to $vv^*$ for
+\[
+        v=(1,0)^t,\ (0,1)^t,\ (1,1)^t,\ (\omega,1)^t
+\]
+identifies $L$ with the Hermitian matrices over $\OO$.
+The last two off-diagonals form a lattice basis and each pair
+of columns has determinant of norm one. Consequently $Q=\det$,
+the future is the positive semidefinite cone, and the steps
+are $vv^*$ for coprime entries of $v$, up to units. Indeed
+$\OO$ is Euclidean by nearest-point rounding, so a primitive
+generator of a rational column line extends to a unimodular
+basis. In this basis a positive integral matrix supported on
+that line is a positive integer times the first diagonal
+projection. Primitivity makes the integer one. This is
+\cite[\S42]{clock}.
+
+For $H>0$ integral let $\kappa(H)$ be the maximum number
+of internally vertex-disjoint directed paths from $0$ to $H$.
+Their interval is finite, since both diagonal entries are
+bounded and positivity bounds the off-diagonal. Let
+\[
+    P(k)=\#\{r=vv^*\text{ elementary}:\tr r\le k\}.
+\]
+\begin{theorem}[All first steps can be used at once]\label{thm:routing}
+For every integer $k\ge1$,
+\[
+       \kappa(kI)=P(k),\qquad
+       H\ge kI\ \Longrightarrow\ \kappa(H)\ge P(k).
+\]
+In particular $P(k)\asymp k^2$. In a suitable unimodular
+basis any $H>0$ admits the latter bound with
+$k=\lfloor(1-1/\sqrt3)F(H)\rfloor$ when $k\ge1$, where
+$F(H)=\min_{0\ne w\in\OO^2}w^*Hw$.
+\end{theorem}
+\begin{proof}
+An elementary $r$ satisfies $r\le kI$ precisely when its
+nonzero eigenvalue $\tr r$ is at most $k$. Distinct paths in
+a disjoint family must have distinct first steps. The
+following simultaneous routing attains the bound.
+
+Write $r=(\begin{smallmatrix}a&z\\\bar z&b\end{smallmatrix})$
+and $r'=(\tr r)I-r$. The latter is also elementary, by
+conjugating and interchanging the entries of a primitive
+column with a sign change. From $r$, take the two diagonal
+unit steps in order, repeating this pair $k-a-b$ times.
+The result is $kI-r'$. For $H\ge kI$ append at this vertex
+the same word of displacement $H-kI$ on every route.
+Finish by $r'$.
+
+During the diagonal moves the coordinate $z$ stays fixed.
+For a fixed $z$ the different starts satisfy $ab=|z|^2$.
+Their differences $a-b$ are spaced by at least two, since
+one integer increases and the other decreases. For $z=0$
+the only starts are the diagonal unit steps. Each route uses
+only its own difference and that difference plus one. Thus
+the diagonal parts are disjoint. The points $kI-r'$ are
+pairwise incomparable, being translates of the negatives of
+distinct elementary steps. Translates of one directed word
+from such starts cannot intersect, since two prefixes are
+comparable. Nor can an earlier part of one route meet a later
+part of another, which would compare the corresponding starts
+of the common word. This proves both routing assertions.
+
+The ball of primitive columns $|v|^2\le k$ has order $k^2$
+points, each step counted six times. For example, use the
+four-dimensional lattice volume estimate with boundary
+error $O(k^{3/2})$, then apply inclusion-exclusion over
+common divisors up to units. Errors sum since
+$\sum_d |d|^{-3}<\infty$, and the leading density
+$\prod_{\pi}(1-|\pi|^{-4})$ over prime elements up to units
+is positive. This is the sharp-cutoff count of
+\cite[\S47]{clock}.
+
+Finally choose a minimizing primitive vector as the first
+basis column. Add a multiple of it to the second column to
+make $|z|\le a/\sqrt3$, using the covering radius of the
+triangular lattice. Here $a=F(H)$ and $b\ge a$ for the
+transformed $H$. The lower eigenvalue is at least $a-|z|$.
+Unimodular congruences preserve the graph.
+\end{proof}
+
+\begin{lemma}[A failed two-relay test]\label{lem:diamond}
+If two distinct directed two-step paths join the same
+endpoints, their middles together block all passages exactly
+when the displacement has square one.
+\end{lemma}
+\begin{proof}
+Translate the source to zero. Write the displacement as
+$p+q$ with distinct elementary steps. For square one the
+two columns have determinant a unit, so a
+unimodular congruence gives $I$. Only the diagonal zero-one
+projections are integral between zero and $I$, by positivity
+of a matrix and its complement. If the square exceeds one,
+descent to nonnegative exchange coordinates gives sum at
+least three. Undoing the exchanges gives a directed path of
+length at least three. No such path can use either middle,
+since each middle covers the source and is covered by the
+target.
+\end{proof}
+
+This proves sufficiency in \cref{thm:width}. Enumerate pairs
+of two-step paths until their middles cut every passage, as
+they do at $I$. The normalized square of that displacement
+from \cref{lem:frame} is $1/c$. Equivalently, for a supplied
+pair of middles one needs only a single extra bit beyond
+width one. No absolute unit in seconds has been selected.
+\subsection{Stretching even the completion counts}
+
+\begin{lemma}[Inert stretching]\label{lem:stretch}
+Fix a finite set of named vertices, an origin and one incident
+forward edge. All the width-one data of \cref{thm:width} on
+these names can be preserved while multiplying every square
+by an arbitrarily large common factor. Simultaneously one may
+require $\kappa$ of every timelike difference, taken on its
+positive side, to exceed any prescribed bound.
+\end{lemma}
+\begin{proof}
+Put the origin at zero and the marked column at $(0,1)^t$.
+Use the map of \cite[\S43]{clock}
+\[
+                H\longmapsto AHA^*,\qquad
+          A=\begin{pmatrix}\ell&0\\a&1\end{pmatrix}.
+\]
+The extra point is to take a large \emph{inert} rational
+prime $\ell\equiv2\bmod 3$. Such primes are unbounded by
+factoring three times a product of the primes already listed
+minus one. The quotient $\OO/\ell$ is the field of $\ell^2$
+elements, with conjugation the $\ell$-power map, since the
+polynomial of $\omega$ has no root in $\F_\ell$ for $\ell>2$.
+The square multiplier is $\ell^2$.
+
+We specify the finite avoidances on $a$.
+\begin{enumerate}
+\item Preserve the primitive column of every nonzero null
+difference after removing its integer content. Also preserve
+the columns of both steps in every signed two-step passage
+for pairs having finitely many, and one such witness per
+distinct pair having infinitely many. For each primitive column
+$v$, exclude $av_1+v_2=0\bmod\ell$. This costs at most
+one value. Away from $\ell$ the map is invertible locally.
+\item For every nonzero difference $H$ require
+$(a,1)H(a,1)^*\ne0\bmod\ell$. Except at finitely many
+primes, this expression is a nonzero polynomial in $a$ with
+possible exponents $0,1,\ell,\ell+1$. It excludes at most
+$\ell+1$ values.
+\item For each positive definite difference $H$ require
+$F(AHA^*)>M$, with $M$ chosen using \cref{thm:routing}.
+The nonzero columns $w$ with $w^*Hw\le M$ are a fixed finite
+list. To exclude $w$ from $A^*\OO^2$ require
+$w_1\ne\bar a w_2\bmod\ell$. Each costs at most one value
+for large primes.
+\end{enumerate}
+The total excluded is $O(\ell)$ for these fixed data.
+Affine equalities and causal comparisons are preserved by
+injectivity and real congruence. Null strings keep exactly
+the same integer positions. A timelike pair can survive
+any one failure. Indeed after descent at least two different
+basis directions occur. Taking all steps grouped by direction
+and then in reverse group order gives two internally disjoint
+paths, since their intermediate coordinate lists differ.
+
+For the common-neighbour count take a nonzero $H$. Any new
+signed decomposition has the form
+\[
+                 AHA^*=\sigma vv^*+\tau ww^*,
+       \qquad \sigma,\tau\in\{1,-1\}.
+\]
+Modulo $\ell$ its left side is nonzero of rank one. Taking
+determinants shows that $[v,w]$ is singular over the residue
+\emph{field}. Its image must therefore equal the image of
+$A$ there. Both first entries are divisible by $\ell$, so
+both columns lift through $A$ over $\OO$. The preimages are
+primitive, since any common divisor would persist in the
+image. This gives an injection of new completions into old
+ones. The first avoidance preserves every finite list of old
+completions when that is the whole list.
+For completeness, an infinite list for a nonzero $H$ requires
+opposite signs and independent columns. Same-sign passages
+lie in a finite interval, and dependent primitive columns
+give only the doubled ray for a nonzero sum. For opposite
+signs keep one witnessed splitting with independent columns.
+Its image has infinitely many too. In fact, for any such
+primitive pair $C=[v,w]$, right multiplication by
+\[
+         \begin{pmatrix}1+t&-t\\t&1-t\end{pmatrix},
+      \qquad t\in\sqrt{-3}\,|\det C|^2\Z,
+\]
+preserves $C\diag(1,-1)C^*$ and keeps the columns primitive.
+A common prime divisor would divide $\det C$ and the
+columns are unchanged modulo each such prime. Their lengths
+are unbounded. This is the splitting argument of
+\cite[\S43]{clock}. A repeated endpoint has infinitely many
+neighbours automatically. Only finitely many witnesses were
+used to choose $a$.
+\end{proof}
+
+\begin{proof}[Conclusion of \cref{thm:width}]
+Extend the injection on a transcript to a presentation by
+enumerating the two infinite complements. Include the
+target timelike pair. The same replies then require different
+squares. This proves the width-one obstruction. It also rules
+out any uniform bounded-error estimate with fixed relative
+error below one and success strictly greater than one half.
+On a fixed presentation keep finitely many terminating
+transcripts of total probability arbitrarily near one,
+stretch their union enough to separate the two target
+ranges, and use the same random tape on both presentations.
+
+For the last assertion simulate a correct deterministic
+procedure on a presentation up to its next call disabling
+at least two relays. At that call stretch the finite diagram,
+including the new names, so every timelike pair survives
+more failures than the largest set yet requested. Answer in
+this new presentation. Earlier such calls still agree, since
+all timelike ones have been answered by survival. Incomparable
+pairs and all deletions on null strings keep their answers.
+Run the intervening small calls on this presentation. There
+must be a next large call. Otherwise totality gives termination
+on this presentation, contradicted by one further stretch of
+the final transcript. Induct for any finite number of calls.
+Each finite prefix occurs in a genuine presentation. There
+is no need for an infinite limiting presentation.
+\end{proof}
+
+Thus the two-step test from the earlier proof, even upgraded
+to an exact count, can never by itself supply the missing
+calibration in this model. The two-relay cut tests the existence
+of a route \emph{outside} the counted alternatives.

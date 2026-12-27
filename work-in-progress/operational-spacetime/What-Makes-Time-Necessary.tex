@@ -1,0 +1,101 @@
+\documentclass[11pt,oneside]{article}
+\usepackage[paperwidth=7.65in,paperheight=10.4in,top=0.93in,bottom=0.91in,left=0.86in,right=0.86in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,xcolor,fancyhdr}
+\usepackage[shortlabels]{enumitem}
+\usepackage{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\definecolor{ink}{HTML}{142F41}
+\definecolor{teal}{HTML}{00655F}
+\hypersetup{colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+pdftitle={What Makes Time and Spacetime Necessary?},
+pdfauthor={Jason Gray and Nick Etz},pdfsubject={Operational reconstruction from finite experiments}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\scshape What makes time and spacetime necessary?}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\setlist{topsep=4pt,itemsep=3pt,leftmargin=*}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\AddToHook{env/lemma/begin}{\crefalias{theorem}{lemma}}
+\AddToHook{env/proposition/begin}{\crefalias{theorem}{proposition}}
+\AddToHook{env/corollary/begin}{\crefalias{theorem}{corollary}}
+\AddToHook{env/example/begin}{\crefalias{theorem}{example}}
+\AddToHook{env/definition/begin}{\crefalias{theorem}{definition}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\claim}[1]{\par\smallskip\noindent\textcolor{teal}{\textbf{#1}}\enspace}
+\begin{document}
+\begin{center}
+{\small\color{teal}\scshape Arithmetic to Physics \quad / \quad Research companion}\\[16pt]
+{\LARGE\color{ink}\bfseries What Makes Time and\\[3pt] Spacetime Necessary?}\\[12pt]
+{\large Jason Gray and Nick Etz}\\[2pt]
+{\small Assisted by OpenAI Astra and OpenAI Codex}
+\end{center}
+\begin{abstract}
+A clock can be calibrated by trying to stop a message. On the
+anonymous arithmetic exchange graph, disabling any one relay
+leaves arbitrarily large changes of scale invisible to a finite
+interrogation, even with exact counts of two-step alternatives.
+Two simultaneous failures suffice. There is no uniform bound
+on how many attempts are needed. We give a finite reconstruction
+and compute the exact minimum cut for every positive definite
+endpoint. Only comparisons between possible first and last
+relays enter the formula. Fourteen possible starts can support
+just ten disjoint passages. The routed fraction tends to
+one for every sequence with growing determinant. Two
+adaptively chosen readings of the failure threshold recover
+the integer square. No fixed finite menu suffices.
+
+On a finite network we then remove even the order test.
+A single bound on the number of distinguishable returns
+forces a common integer date and a finite group of
+distinctions at that date. We give a sharp comparison cost
+for two services.
+\end{abstract}
+\tableofcontents
+
+\paragraph{Edition.} This continuation retains the original
+relay argument by Jason Gray, assisted by OpenAI Astra,
+in \cref{sec:relay}. The new sections and checks were
+developed with OpenAI Codex assistance.
+
+\input{sections/relay}
+\input{sections/cuts}
+\input{sections/cut-duration}
+\input{sections/layers}
+\input{sections/adaptation}
+\input{sections/returns}
+\input{sections/comparator}
+\input{sections/agreement}
+\input{sections/dimension}
+\input{sections/gates}
+\input{sections/relations}
+\input{sections/arity}
+\input{references}
+\end{document}

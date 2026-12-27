@@ -1,0 +1,5 @@
+Source snapshot	Source path	Public relative path	Git blob SHA
+b71a940e35119edcd0ad578a45dc7c83e4923d1b	research/architecture-of-walls/campaigns/02-delta4-stahl-desitter/desitter_delta4_check.py	desitter/desitter_delta4_check.py	85fe154d80f3aae98500230678f0ea15e2953b69
+b71a940e35119edcd0ad578a45dc7c83e4923d1b	research/architecture-of-walls/campaigns/04-furstenberg-real-trace-and-su3/su3_tree_killer.py	su3/su3_tree_killer.py	f31eaf959c655a1f28a62e4c573d1a649897ff31
+b71a940e35119edcd0ad578a45dc7c83e4923d1b	research/architecture-of-walls/campaigns/02-delta4-stahl-desitter/REPORT.md lines 110–173	desitter/FRONT-B-EXCERPT.md	68349305672aa71175d7794bcb4a7e38e85bcc0a (original full report; excerpt with review header)
+b71a940e35119edcd0ad578a45dc7c83e4923d1b	research/architecture-of-walls/campaigns/04-furstenberg-real-trace-and-su3/REPORT.md lines 145–268	su3/FRONT-B-EXCERPT.md	1609cae06b3e6cd900d5ca2d02bb18da40fbf4c7 (original full report; excerpt with review header)

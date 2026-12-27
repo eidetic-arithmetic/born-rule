@@ -1,0 +1,248 @@
+\section{Why the second question must depend on the first}\label{sec:adaptive}
+
+The preceding error estimate leaves open a smaller, decisive
+question. Can one recover an integer from finitely many
+large readings chosen before the first reply? Even a
+prearranged experiment of enormous finite extent can miss
+a change of one.
+
+\begin{theorem}[No fixed menu]\label{thm:fixedmenu}
+For every finite set $\mathcal M$ of positive integers
+there are arbitrarily large integers $B$ such that, for
+$H=[1,B,0]$ and $H'=[1,B+1,0]$,
+\[
+      K_H(n)=|E(nH)|=|E(nH')|=K_{H'}(n)
+                            \quad(n\in\mathcal M).
+\]
+In fact the sets of eligible steps themselves agree.
+Thus in the repeat-and-read model two adaptive queries
+are necessary and sufficient, and no finite nonadaptive
+menu suffices.
+\end{theorem}
+
+For instance $B=14$ and $15$ give the same readings
+$2,56,110$ at $n=1,2,3$. At four repeats they separate
+as $188$ and $200$, respectively. These small data are
+replayed in \texttt{check\_adaptation.py}.
+
+We will need exact matching whenever the outermost few
+arithmetic circles are empty. We prove a little more, enough
+to determine the maximal order of the deficit at fixed
+shortest value.
+
+\subsection{A bounded number of exceptional circles}\label{sec:rim}
+
+Keep $a\ge3$ fixed, and let $b$ grow in a reduced frame.
+Use the remaining layers of \cref{lem:levels}, matching
+only across $p+q<a$. Denote this two-copy graph by $G_b$.
+The coordinates in each disk are the normalized $u$ of
+\cref{eq:diskcouple}. All its nonempty layers are periodic
+point sets of mesh $O_a(b^{-1/2})$ restricted to the disk.
+There are only finitely many possible reduced $Z$.
+
+\begin{lemma}\label{lem:rim}
+There is $L=L(a)$ such that for all sufficiently large $b$
+every subset $J$ of the left side of $G_b$ satisfying
+\[
+       1-|u|^2>L/b\qquad(u\in J)
+\]
+has at least $|J|$ neighbours in $G_b$.
+\end{lemma}
+\begin{proof}
+We prove first that on any sequence of violations of Hall's
+inequality, independent violating sets have size $o(b)$.
+Here independence means no pair of the set is compatible,
+even with itself. We can pass to such a set by the deletion
+at the end of the proof of \cref{thm:cut}.
+
+\claim{An area coupling with strict inequality.}
+On the disjoint union of the closed layer disks let $\mu$
+give normalized area in each disk its remaining weight $m'_p$,
+and write $M_0$ for the total mass. Counting measures divided
+by $\Lambda$ converge weakly to $\mu$, by the cell tiling
+in \cref{sec:disks}. Couple the layers by \cref{lem:levels}.
+For each used pair of layers modify the sphere coupling.
+For $u$ uniform on the disk and $\phi$ independent and uniform
+on the circle, put
+\[
+     v_0=-\rho u+\sqrt{(1-\rho^2)(1-|u|^2)}\,e^{i\phi},
+             \qquad v=-|v_0|u/|u| .
+\]
+Ignore $u=0$, a null event. The radius law is unchanged,
+and rotation invariance keeps the second marginal uniform.
+Since $\rho>0$, the last rotation strictly decreases
+$\Re(\bar u v_0)$ almost surely. Thus the joint measure
+$\Pi$ with marginals $\mu$ satisfies \eqref{eq:diskcouple}
+strictly almost everywhere. Moreover, at every $0<|u|<1$
+in every used layer pair, take $e^{i\phi}=iu/|u|$.
+This gives a continuous local choice of a strictly compatible
+partner in the support of $\Pi$, since every open parameter
+neighbourhood has positive measure.
+
+\claim{A positive fraction cannot be lost or tight.}
+Suppose $|J|\gg b$ along a subsequence of independent
+violations. Put $Y$ equal to the complement of $N(J)$
+on the right, so $J\subseteq Y$ under the common labelling.
+Pass to Hausdorff limits $A_0,B_0$ of $J,Y$ in the finite
+union of disks, using compactness of nonempty compact
+subsets. They satisfy $A_0\subseteq B_0$ and no pair of
+$A_0\times B_0$ is strictly compatible, since strict
+compatibility is open. By enclosing the sets in closed
+neighbourhoods of their limits and then shrinking those
+neighbourhoods, weak convergence and $|J|+|Y|>|G_b^{\rm left}|$
+give
+\[
+            \mu(A_0)>0,\qquad \mu(A_0)+\mu(B_0)\ge M_0 .
+\]
+The strict coupling gives the reverse inequality and hence
+$\Pi(A_0^c\times B_0^c)=0$.
+
+In each punctured open disk $A_0$ is both closed and open.
+For openness take a point in $A_0$ there and use the
+continuous local choice just constructed. Its partner is
+outside $B_0$, so nearby partners are outside $B_0$ too.
+A nearby point outside $A_0$ would give a support point in
+the open null set $A_0^c\times B_0^c$. Thus $A_0$ consists,
+up to sets of area zero, of whole disks in a nonempty
+collection $I$ of layers. It cannot contain all layers,
+since layer one has a strict self-pair near the centre and
+$A_0\subseteq B_0$. On every neighbour layer of $I$ the
+open disk misses $B_0$: for any $|v|<1$ the point
+$u=-\rho v$ lies in the corresponding closed disk in
+$A_0$ and gives strict inequality. Hence
+$\mu(B_0)\le M_0-\sum_{q\in N(I)}m'_q$, contradicting the
+strict part of \cref{lem:levels}.
+
+\claim{Small sets can use layer one alone.}
+For a sequence of independent violations write
+$d(u)=1-|u|^2$. Necessarily $\delta_*=\max_{u\in J}d(u)\to0$.
+Otherwise a single member sees a disk of area bounded below
+in layer one by \eqref{eq:diskcouple}, hence $\gg_a b$
+neighbours, contradicting $|J|=o(b)$. In the following
+bounds constants may depend on $a$.
+
+For $d(u)\in(\delta/2,\delta]$, $\delta$ dyadic,
+the possible partners in layer one form the disk with
+centre $-\rho u$ and radius $\sqrt{(1-\rho^2)d(u)}$,
+intersected with the remaining periodic points.
+The disk lies inside the unit disk by \eqref{eq:diskcouple}.
+For $b\delta\ge L$ sufficiently large it contains at
+least $c b\delta$ such points with $c>0$, by counting
+whole cells. Send one unit equally to those partners.
+A given partner can receive from only
+\[
+          O_a\bigl(b\delta^{3/2}+\sqrt{b\delta}+1\bigr)
+\]
+members in this band. Indeed in each source layer their
+radii lie in a strip of width $O(\delta)$ near one and their
+arguments in an arc of length $O_a(\sqrt\delta)$, because
+$|v+\rho u|\le\sqrt\delta$ and $\rho$ is bounded away from
+zero for fixed $a$. Enlarge both widths by $O_a(b^{-1/2})$
+to count cells. This proves the bound.
+
+The load on any one partner, summed over the bands with
+$L/b<\delta\le2\delta_*$, is therefore at most
+\[
+     C_a\sum_\delta
+     \left(\sqrt\delta+\frac{1}{\sqrt{b\delta}}\right)
+        \le C'_a\left(\sqrt{\delta_*}+L^{-1/2}\right).
+\]
+Choose $L$ large and then $b$ large along any purported
+sequence of violations with $d(u)>L/b$. The load is less
+than one, impossible since the total sent is $|J|$.
+This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:fixedmenu}]
+For each $a=n\in\mathcal M$ compare $[a,aB,0]$ with
+$[a,a(B+1),0]$. For $0<p<a$ the squared disk radii are
+$m B$ and $m(B+1)$, with $m=p(a-p)$. Choose an integer
+$C$ so large that for every layer at both endpoints, the
+band $d(u)\le L(a)/b$ lies within $C$ of the squared outer
+radius in the original $z$-plane. This is possible since
+$R_p^2/b=m/a$ is fixed. For $a=2$ there is no need for a
+band, and $a=1$ has no such layers.
+
+Arrange that none of the integers
+\[
+                 mB+j,\qquad -C\le j\le m,
+\]
+for any of these finitely many $m$, is an Eisenstein norm.
+For each pair $(m,j)$ take a distinct inert rational prime
+$\ell$ not dividing $m$ and require $mB+j\equiv\ell\bmod
+\ell^2$. The Chinese remainder theorem gives arbitrarily
+large positive $B$. An inert prime has even exponent in a
+nonzero norm. This also treats $j=0$.
+Thus the eligible sets agree, and \cref{lem:rim} matches
+all remaining layers. Restore the exact pairs. For $a\ge2$
+there is no primitive $p=a$ step at $Z=0$, and the vertical
+unit pairs with itself for large $B$. For $a=1$ the two
+diagonal steps always suffice. Apply \cref{thm:cut}.
+\end{proof}
+
+The quantifiers are important. There is no need to know
+the constant in \cref{lem:rim} to carry out the adaptive
+reconstruction. A deterministic rule with a globally bounded
+largest repetition would have only a finite menu even if it
+chose the next entry after seeing the earlier answers.
+
+\subsection{How large can the loss be?}\label{sec:divisorloss}
+
+\begin{theorem}[Sharp logarithmic order at bounded shortest value]
+\label{thm:loss}
+Put $\Delta(H)=|E(H)|-\kappa(H)$. For each fixed $a$,
+as $D\to\infty$ with $F(H)=a$,
+\[
+ \log(1+\Delta(H))
+     \le(\log2+o_a(1))\frac{\log D}{\log\log D}.
+\]
+The limsup constant $\log 2$ is attained already at $a=4$.
+\end{theorem}
+\begin{proof}
+For $a\ge3$ the deficit costs at most the two exceptional
+steps and the number of points with $d(u)\le L(a)/b$ in
+the remaining layers. Indeed \cref{lem:rim} matches all
+other left vertices, with the whole right side available.
+In such a band $|az-pZ|^2$ lies in an interval of bounded
+length ending at $D p(a-p)$. For $a=1,2$ the elementary
+pairings already give a bounded error. An Eisenstein norm
+$h>0$ has at most $6\tau(h)$ representations by unique
+factorization, where $\tau$ counts positive divisors.
+For $h=O_a(D)$, primes through
+$y=\log D/(\log\log D)^3$ contribute at most
+$O(y\log\log D)$ to $\log\tau(h)$. For larger primes
+use $e+1\le2^e$ at exponent $e$ and
+$\sum_{p>y}e_p\le\log h/\log y$. This proves the upper
+bound without requiring a uniform circle discrepancy estimate.
+
+For the reverse bound let $Q_0$ be a product of $k$ distinct
+rational primes splitting in $\OO$ and put $H=[4,36Q_0,0]$.
+There are $M=6\cdot2^k$ elements $z$ of norm $3Q_0$.
+For each take two first steps
+\[
+      r_z=[1,27Q_0,-3z],\qquad t_z=[3,Q_0,-z].
+\]
+Both are primitive, the latter since $3\nmid Q_0$.
+With $s_z=[1,3Q_0,z]$ we have $H-r_z=3s_z$ and
+$H-t_z=[1,35Q_0,z]$. The only possible last steps
+after $r_z$ or $t_z$ are $s_z$ and the vertical unit.
+Indeed a step with first entry one under the latter
+remainder must have the same off-diagonal. So $2M$
+starts have at most $M+1$ exits and $\Delta\ge M-1$.
+
+For clarity, the needed supply of small split primes follows
+already from the disk count. The series
+$\sum r(j)j^{-s}$ is unbounded as $s\downarrow1$.
+Its Euler product has a single ramified prime, and the
+inert factors of norm $\ell^2$ have bounded product.
+Hence the reciprocals of the split rational primes diverge.
+These splitting facts follow from the two roots, no roots
+or double root of $X^2-X+1$ modulo the prime, treating
+$2,3$ directly. If $\ell_i$ is the $i$th split prime, then
+for every $\eta>0$ infinitely many $k$ satisfy
+$\ell_k\le k^{1+\eta}$, by comparison with a convergent
+series otherwise. Taking the first $k$ split primes along
+a diagonal subsequence gives
+$\log Q_0\sim k\log k$, using $Q_0\ge k!$ for the other
+bound. This yields the claimed limsup.
+\end{proof}

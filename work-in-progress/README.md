@@ -29,3 +29,6 @@ Jason Gray.
 See also the [critical Ising correlation amplitude sequel](https://github.com/eidetic-arithmetic/infinite-randomness-quantum-ising-criticality/tree/main/research-drafts/critical-correlation-amplitudes) in the dedicated Ising repository.
 
 `SHA256SUMS` in this folder lists every file here.
+
+
+**Further 27 December UTC:** [Compact state source through §507](de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State-through-507.tex), [new operational spacetime reconstruction](operational-spacetime/), [physics campaign excerpts](architecture-of-walls-physics-2026-12-27/), and expanded [quantum detector](quantum-readout/). The latest gate notes prove the unary product and exchange cases under their specified axioms. All are research drafts; see local guides and [source-credit ledger](SOURCE-CREDIT-2026-12-27-0831.tsv).

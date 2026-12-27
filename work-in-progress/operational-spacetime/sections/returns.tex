@@ -1,0 +1,212 @@
+\section{A common clock from equalities alone}\label{sec:returns}
+
+Begin again, without the exchange graph. At the end of two
+trips a station can say \emph{same} or \emph{different}.
+It cannot say which trip came first. There is no length,
+ordered group, common oscillator or bound on the number of
+internal states. What scarcity of distinguishable replies
+forces time?
+
+\subsection{One finite test}\label{sec:shorttest}
+
+Take a finite strongly connected directed multigraph with
+$N$ stations and at least one edge. A trip is any path, with
+products written in travel order. On parallel paths we can
+test an equivalence $\equiv$. We require
+\begin{equation}\label{eq:cancel}
+ X\equiv Y\ \Longleftrightarrow\ AXB\equiv AYB
+\end{equation}
+in every common composable context, and no nonempty circuit
+is equivalent to doing nothing. These are promises about
+the device. They require reproducible operations, including
+the freedom to replay a word with unequal numbers of steps
+on the two sides. In particular a final reset erasing earlier
+differences need not pass \eqref{eq:cancel}.
+
+At a root $o$ choose simple outward and homeward paths
+$P_i,Q_i$ for every station, empty at $o$. Use as letters
+the nonempty short returns
+\[
+             U_i=P_iQ_i,\qquad V_e=P_i e Q_j
+                                      \quad(e:i\to j).
+\]
+Each has at most $2N-1$ edges. Let $m$ be the number of
+letters and $b(h)$ the number of equivalence classes of
+products of at most $h$ letters, including the empty word.
+We use the connectors of \cite[\S22]{clock}, which there
+telescope \emph{already assigned} service times. Here even
+commutation of two returns is in question.
+
+\begin{theorem}[The triangular threshold]\label{thm:triangle}
+The following are equivalent.
+\begin{enumerate}
+\item At some $h\ge1$, $b(h)<\binom{h+2}{2}$.
+\item The number of distinguishable root returns with at
+most $n$ edges is $o(n^2)$.
+\item There is a group $G$ of trip labels, with a surjective
+integer date $\tau:G\to\Z$ and finite kernel $K$. Edge
+labels multiply along paths. Equivalence on parallel trips
+is equality of products and every nonempty circuit has
+positive date. Root returns generate $G$ as a group.
+\end{enumerate}
+The intrinsic group of fractions of the root returns is
+$G$. Its positive primitive date is unique. Every real
+additive reading of root replies is a multiple of that date.
+All elements of $G$ of sufficiently large date occur as
+returns. In particular the surviving distinction at a late
+fixed date is exactly $|K|$-fold. The group has the form
+$K\rtimes\Z$, with a possibly nontrivial action of one tick.
+\end{theorem}
+
+This is a finite witness under cancellation, with no
+assumption of polynomial growth. Two independent counters
+on two loops, observing their ordered pair of totals, give
+$b(h)=\binom{h+2}{2}$ at \emph{every} $h$. There is then
+no preferred positive relative rate and no finite kernel.
+The strict inequality cannot be relaxed.
+
+\begin{proof}
+\claim{Count translates of one return.}
+Fix any short letter $R$. On the cancellative monoid $M$
+of root replies identify $x,y$ temporarily if
+$R^i x=R^j y$ for some $i,j\ge0$. Call this class $[x]$.
+The relation is transitive by adding powers, and right
+multiplication acts injectively on classes by cancellation.
+Start at $[1]$ and follow right multiplication by the
+short letters. If there are at least $h+1$ reachable
+classes, there are distinct such classes represented by
+$x_0,\ldots,x_h$ with $x_j$ of letter length at most $j$,
+by breadth-first search. The replies
+\[
+                   R^i x_j,\qquad i+j\le h,\quad i,j\ge0
+\]
+are distinct, since powers of $R$ are distinct. Thus (1)
+gives at most $h$ classes and each letter permutes them.
+
+Every root trip, regardless of its internal visits, belongs
+to this same finite orbit. Induct on prefixes $A:o\to i$,
+tracking $[A Q_i]$. In the orbit find $[x]$ with
+$[x U_i]=[A Q_i]$, using the identity for an empty connector.
+Cancel $Q_i$ in the witnessing equality and append $e Q_j$.
+It follows that $[A e Q_j]=[x V_e]$. This proves the
+assertion, without assuming that short returns generate
+the positive monoid.
+
+\claim{A central period and the group.}
+Every root reply now acts by a permutation of the finite
+class set. For nonempty $x$, some $[x^s]=[1]$, hence
+$x^s=R^t$ with $s,t>0$, by cancellation and the empty
+return test. Take one representative of each class and
+choose a common multiple $l$ of the resulting $t$'s,
+using $l=1$ if there are none. Then $z=R^l$ commutes
+with all representatives, and therefore with every $x$
+by cancelling powers of $R$ on the left. Every reply
+divides a power of $z$.
+
+Form $G$ from $x z^{-j}$ by clearing the central denominators.
+Cancellation gives an embedding, and if $x^s=z^t$ its
+inverse is $x^{s-1}z^{-t}$. Every monoid map to a group
+extends uniquely. The cosets of $\langle R\rangle$ of
+the form $\langle R\rangle x$ are precisely our classes.
+Thus $G/\langle z\rangle$ is finite. Write its representatives
+as $c_i$, $1\le i\le f$. Define
+\[
+       c_i g=c_{\pi_g(i)}z^{d_i(g)},\qquad
+            \lambda(g)=f^{-1}\sum_{i=1}^{f}d_i(g).
+\]
+Composition permutes the summands, making $\lambda$
+additive with $\lambda(z)=1$. It is positive on nonempty
+returns by the power identities. Its image is discrete
+and its kernel finite, since each coset of $z$ has at most
+one element at a specified value. Normalize the image to
+$\Z$, giving $\tau$. A real additive reading extends to
+$G$ and is determined by its value at $z$. Choosing a lift
+of date one splits the extension. Every coset of $z$ has
+a positive word representative, and appending powers of
+$z$ proves the assertion on late dates.
+
+\claim{Put the dates back on the graph.}
+Assign $g_e=U_i^{-1}V_e$. For any prefix $A:o\to i$
+the product for $A$ is $A Q_i$, as an element of $G$.
+To check the induction step write $R^u x U_i=R^v A Q_i$
+as above. Cancelling and appending gives
+$R^u x V_e=R^v A e Q_j$, hence
+$(A Q_i)U_i^{-1}V_e=A e Q_j$. In particular $P_i$ has
+product $U_i$ and $Q_i$ has product $1$. Closing a path
+$X:i\to j$ by $P_i,Q_j$ and using \eqref{eq:cancel}
+therefore proves the exact equality test.
+
+If a nonempty circuit $W$ at $i$ had negative date,
+$P_i W^n Q_i$ would eventually have negative date.
+If it had zero date, some power would be trivial in the
+finite kernel, contradicting the empty return test.
+Thus all circuit dates are positive. This proves (3).
+In any realization as in (3), the preceding abstract
+fractions map injectively into the label group by clearing
+denominators and onto it by generation.
+
+Finally (3) gives $O(n)$ root replies through $n$ edges
+by bounded date per edge and the finite kernel. And (2)
+implies (1) since short letters have bounded edge length.
+\end{proof}
+
+\subsection{What the bit forces and what it leaves free}
+
+There is an intrinsic test for equality of dates. For root
+returns $x,y$,
+\begin{equation}\label{eq:samedate}
+       \tau(x)=\tau(y)\quad\Longleftrightarrow\quad
+                  x^j=y^j\text{ for some }j>0 .
+\end{equation}
+Take $j$ the order of $G/\langle z\rangle$ for the forward
+direction. The same test after common closure works for
+parallel paths. Thus the equality reader is a pure clock
+exactly when taking equal positive powers never merges
+distinct root replies. Necessity is immediate and sufficiency
+uses the occurrence of every late label. For example, give
+two loops date one and tags zero and one in $\Z/2$.
+Time is forced, and the unpowered equality test remembers
+parity as well. For a twisted example take all date-one
+tags in $\Z/3$ with the tick acting by inversion.
+Reversing two letters can change a return with no change
+of date.
+
+One can choose strictly positive rational individual edge
+times. Every simple circuit has at most $N$ edges and integer
+date at least one. Subtract $1/N$ per edge and take shortest
+path potentials $s_i$ from the root for these adjusted costs,
+which have no negative circuit. Then
+\[
+             t_e=\tau(g_e)+s_i-s_j\ge1/N .
+\]
+The $Nt_e$ are positive integers. Any two additive real
+edge assignments which agree on all circuit dates differ
+by station potentials, by closing paths with a common return.
+More generally any positive edge times constant on equivalent
+parallel paths give circuit dates proportional to $\tau$.
+The unit and local origins remain free. In particular testing
+equality of two services at different stations requires
+specifying the complete trips to be compared, or a rule
+fixing the local origins.
+
+\begin{proposition}[How much has to be remembered]\label{prop:clockbits}
+Let $\sigma$ be the largest date per edge of a simple
+directed circuit. The number of root replies through $n$
+edges is $|K|\sigma n+O(1)$. At any sufficiently late fixed
+date an exact summary for all later equality challenges
+needs and suffices to have $|K|$ states.
+\end{proposition}
+\begin{proof}
+Removing simple circuits bounds the date by $\sigma n$.
+For the reverse choose a maximizing circuit $W$ at $i$ and
+a power $W^j$ whose label is $z^r$, $r>0$. For each coset
+modulo $z^r$ choose a fixed root word $X$ so that the
+labels of $X P_i Q_i$ represent all these cosets. This is
+possible by the late-date assertion. Inserting $k$ copies
+of $W^j$ between the connectors multiplies the label by
+$z^{rk}$. Hence every label of large date $t$ occurs in
+length at most $t/\sigma+O(1)$ uniformly over the finite
+cosets. This proves the count. At the same date the labels
+themselves suffice, and comparison with a representative
+of one label separates it from every other.
+\end{proof}

@@ -1,0 +1,206 @@
+\section{The exact cut in every interval}\label{sec:cut}
+
+At a nonscalar receiver two questions come apart. How many
+different signals can start? How many can be kept apart all
+the way? We can answer the second question using only the two
+ends and \emph{undeleted} comparisons between them.
+
+For $H>0$ let $E=E(H)$ consist of the elementary $r\le H$.
+Make two copies of $E$ and put
+\[
+ r\sim s\quad\Longleftrightarrow\quad H-r-s\ge0,\qquad
+ N(J)=\{s:\exists r\in J,\ r\sim s\}.
+\]
+Zero remainder is allowed. In the graph these are just the
+first vertices $r$, the last vertices $H-s$ and the question
+whether one can get from the first to the last, including
+equality.
+
+\begin{theorem}[The unrestricted relay formula]\label{thm:cut}
+For every integral positive definite endpoint, with no
+restriction on shape, content or determinant,
+\[
+ \boxed{\displaystyle
+ \kappa(H)=\nu(\sim)= |E|-\max_{J\subseteq E}\bigl(|J|-|N(J)|\bigr).}
+ \tag{*}\label{eq:cut}
+\]
+Here $\nu$ is maximum bipartite matching size. There is a
+minimum cut using only first and last vertices. The maximum
+in \eqref{eq:cut} may be restricted to $J$ with no compatible
+pair in $J$, including no self-pair. Its value can be positive.
+\end{theorem}
+
+Thus the precise extra cost of insisting on actual disjoint
+passages, once one has arranged distinct compatible beginnings
+and ends, is zero. The pairing itself can change. A finite
+list of \emph{all} neighbours in the interval is needed to
+use this as a finite table algorithm. Listing names until no
+new name has appeared for a while does not certify that list.
+
+\subsection{Pushing a minimum cut to the ends}\label{sec:push}
+
+We give the argument before specializing to arithmetic. Recall
+the layered separating-set lemma of Pl\"unnecke theory
+\cite[Lemma 3.3]{petridis} and the disjoint-chain results for
+the Boolean cube \cite[Theorem 2]{bgjj}. The projection of a
+step through a second step in \cite[\S2]{cs} suggests moving
+a whole cut. Here a pair of events may admit paths of
+\emph{different lengths}. We work directly on the vertices,
+without making a separate copy of a relay at every possible
+depth.
+
+In a finite directed acyclic graph, suppose the arrows are
+covered by partial injections $f$ whose graphs consist of
+arrows. For each such $f$ require both rules
+\begin{align*}
+ a\to b,\ f(b)\text{ defined}&\ \Longrightarrow\
+          f(a)\text{ defined and } f(a)\to f(b),\\
+ f(a)\to d&\ \Longrightarrow\
+          d=f(b)\text{ for some }a\to b.
+\end{align*}
+These are tests for completing a square. The two intermediate
+vertices may coincide. In an order-convex part of an ordered
+abelian group, with arrows given by an arbitrary fixed list
+of positive increments, use $f(a)=a+p$ wherever available.
+Indeed both intermediate points lie between the opposite
+corners. The rules survive passage to any order-convex
+induced subgraph, with order defined by reachability.
+
+\begin{lemma}[End cuts without layers]\label{lem:endcut}
+Let $S,T$ be antichains for reachability. A separator hits
+every path from $S$ to $T$, endpoints allowed, including
+zero-length paths. Give each vertex a positive cost $w$.
+Suppose that for each partial injection above
+\[
+ \rho_f(b)\le\rho_f(a)\quad(a\to b,\ f(b)\text{ defined}),
+ \qquad \rho_f(x)=w(f(x))/w(x).
+\]
+There is a cheapest separator contained in $S\cup T$.
+In particular this holds for unit costs.
+\end{lemma}
+\begin{proof}
+First we show that if a path exists, some cheapest separator
+uses an endpoint. Otherwise, deleting any cheapest separator
+leaves all of $S$ and $T$ intact. The set reachable from $S$
+after deletion contains $S$, misses $T$, and its outer
+one-step boundary is contained in the separator. This boundary
+is itself a separator, hence is cheapest.
+
+Choose a largest set $U$ containing $S$ and missing $T$ whose
+outer boundary $C$ is cheapest. We have $C\cap T=\varnothing$
+by the supposition. Some arrow leaves $U$. Choose an $f$
+covering such an arrow, and put
+\[
+ P=\{a\in U:f(a)\in C\},\qquad
+ D=\{b\in C:f(b)\notin U\cup C\},
+\]
+counting only defined images. In particular $P\ne\varnothing$.
+Every predecessor $a\in U$ of $b\in D$ belongs to $P$.
+Indeed $f(a)$ exists and points to $f(b)$, so $f(a)$ must
+be in $C$.
+
+For $t\ge0$ take $P_t,D_t$ to be the parts with $\rho_f>t$.
+All the indicated predecessors of $D_t$ are in $P_t$.
+Consequently $(C\setminus D_t)\cup P_t$ still separates.
+A path avoiding $P_t$ cannot first leave $U$ through $D_t$.
+Minimality gives $w(D_t)\le w(P_t)$. Integrating over $t$
+and using injectivity gives
+\[
+                       w(f(D))\le w(f(P)).
+\]
+At unit cost it suffices to use $t=0$.
+
+Now enlarge $U$ by $f(P)$. The only possible new boundary
+vertices outside $U\cup C$ lie in $f(D)$. Indeed an arrow
+from $f(a)$ to such a vertex completes to $a\to b$ with
+$b\in C$ and $f(b)$ that vertex. The new boundary is therefore
+contained in $(C\setminus f(P))\cup f(D)$. We still miss
+$T$, and the cost has not increased, contradicting maximality.
+
+Finally take an endpoint in a cheapest separator. Delete it
+from the terminal sets where it occurs, retaining the graph.
+No path between the remaining terminals could use it, by
+the antichain property. The rest of the separator is thus
+optimal for the remaining problem. Induct on the total number
+of terminals, starting with the empty cut when no path exists.
+\end{proof}
+
+For example $w(x+p)=c_p w(x)$ with constants $c_p>0$ is
+allowed, as is a positive weight whose logarithm has
+nonpositive mixed forward differences, repetitions included.
+Arbitrary costs would fail even on three consecutive points
+with a cheaper middle.
+
+\begin{proof}[Proof of \cref{thm:cut}]
+Remove the source and receiver from their finite interval.
+The remainder is order-convex. Its minimal and maximal
+vertices are $S=E$ and $T=H-E$, respectively. Apply
+\cref{lem:endcut}. At unit cost the maximum disjoint family
+equals the minimum separator size by the vertex form of
+Menger's theorem, equivalently by splitting each vertex into
+an entrance and exit with one unit of capacity. End separators
+are precisely vertex covers of the comparability table. If a
+vertex belongs to both ends it is isolated in the remainder
+and gives a single isolated bipartite edge, costing one on
+either description. K\H onig's theorem gives the matching
+number. Keeping the first vertices of $J$ available costs
+$|E\setminus J|+|N(J)|$ in the two copies, giving
+\eqref{eq:cut} by minimization.
+
+Finally the relation is symmetric. Replacing $J$ by
+$J\setminus N(J)$ removes $|J\cap N(J)|$ elements and
+removes at least this many neighbours, since no remaining
+element can have a neighbour in $J$. This proves the last
+restriction on the maximum.
+\end{proof}
+
+\subsection{Four lost passages at determinant twelve}\label{sec:twelve}
+
+\begin{example}\label{ex:twelve}
+Use the notation $[a,b,z]$ for the Hermitian matrix with
+diagonal $a,b$ and upper entry $z$. Then
+\[
+       H=[4,4,2],\qquad |E(H)|=14,\qquad \kappa(H)=10.
+\]
+\end{example}
+\begin{proof}
+Let $A$ consist of the two diagonal unit matrices and
+$[1,1,1]$, and let $D=\{[1,1,\omega],[1,1,1-\omega]\}$.
+There are five steps in $A\cup D$ and nine more,
+\[
+            H-3a,\quad H-2a-d \qquad (a\in A,\ d\in D),
+\]
+with the first expression taken just once per $a$.
+Here is a short check of exhaustiveness. For an eligible
+$[i,j,z]$ we need $0\le i,j\le4$, $|z|^2=ij$ and
+$i+j-\Re z\le3$, by taking the determinant of the
+complement. A zero index gives a diagonal unit. With positive
+indices, $i+j-\sqrt{ij}\le3$ leaves, up to interchange,
+$(1,1),(1,2),(1,3),(1,4),(2,2),(2,3),(3,3)$.
+An even norm forces both coefficients even, excluding norms
+$2,6$ and making the equal-index case of norm $4$ imprimitive.
+For norm $9$ both coefficients are divisible by three, since
+$4|x+y\omega|^2=(2x+y)^2+3y^2$. For $(1,1)$ take the six units, for $(1,3)$
+take $1+\omega,2-\omega$, and for $(1,4)$ take $2$.
+These give exactly the list.
+
+After any of the nine starts, the remainder is $3a$ or
+$2a+d$. The former allows only $a$. In the latter case
+$B(a,d)=1$, so the two columns give a unimodular frame,
+and $\diag(2,1)$ allows only its diagonal units. Indeed a
+rank-one start with second diagonal one must have vanishing
+off-diagonal by positivity of the remainder. Thus all nine
+must finish through the five light choices $A\cup D$.
+This gives a cut of ten, taking these five at both ends.
+
+For a matching of ten pair each $a$ with $H-3a$, and
+each $d$ with $H-2a_0-d$ for one fixed $a_0\in A$.
+Use all five pairs in both orders. Apply \cref{thm:cut}.
+\end{proof}
+
+This obstruction is already visible to an observer who
+knows the complete two lists and can compare their entries.
+Counting only possible first signals as in
+\cite[\S48]{clock} discards the incidence that detects it.
+Neither the scalar equality nor the calibration by one
+certified two-relay failure requires any change.

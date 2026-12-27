@@ -42,7 +42,7 @@ When $m=0$ the same argument works without a uniform cut-off if there is no infi
 $$
                          \prod_j(T_{g_j}-z_j)f(i)=0                 \tag{2}
 $$
-on disjoint unary splits, provided each $z_j$ is zero or has modulus one. The same scalar $z_j$ is used for either slot. For example this covers arbitrary fixed periods in the total number of unary splits together with bounded degree in their individual switches and an initial transient. In dimension one each $z_j$ may even be a separate function of the occupied slot with values zero or of modulus one. In dimension two the common phases other than $-1$ are still allowed.
+on disjoint unary splits, provided each $z_j$ is zero or has modulus one. The same scalar $z_j$ is used for either slot. For example this covers arbitrary fixed periods in the total number of unary splits together with bounded degree in their individual switches and an initial transient. In dimension one each $z_j$ may even be a separate function of the occupied slot with values zero or of modulus one. In dimension two the argument here covers the common phases other than $-1$. The [planar signed classification and incidence proof](plane-phase.md#products-on-unary-gates) completes the theorem, even with separate slot phases in that dimension.
 
 The next argument gives some separate-slot versions in every dimension. It explains why a single signed parity calculation in the plane would require a further step. In that dimension $\operatorname{Im}(\overline{\tau x_1}\,\tau x_2)$ times the parity of all gates already gives a nonzero signed reading with spectator multiplier $-1$, without a zero-total condition.
 

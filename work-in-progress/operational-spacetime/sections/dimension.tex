@@ -1,0 +1,201 @@
+\section{How much comparison certifies dimension?}\label{sec:dimension}
+
+We price two resources separately. One is the total word
+length $|x|+|y|$ in a requested pair. The other is how
+many loss factors may enter a single comparison. Both refer
+to the limiting table of \cref{eq:weakloss}.
+
+A degree-$r$ comparison asks the sign, equality included,
+of a rational polynomial in finitely many $L_i(x,y)$, of
+total degree at most $r$. The upper bounds need only
+homogeneous comparisons at one station at a time, so
+independent changes of numerical units do not affect them.
+At degree one, for instance, comparing $p L(x,y)$ with
+$q L(u,v)$ compares two products of survival factors
+in the opposite order. It uses copying, with integer
+multiplicities that need not be bounded.
+
+Higher degrees are an additional intervention. A physical
+interpretation uses the nonnegative contrast
+$1-C_n^2$ obtained from the three coincidence probabilities.
+At degree $r$ multiply $r$ such contrasts from independent
+preparations, combine with rational signs and read the sign
+of the coefficient after multiplication by $(n/2)^r$ and
+passage to the limit. It is the desired homogeneous test,
+since $(n/2)(1-C_n^2)\to L$. Equivalently compare two
+nonnegative sums of products. This accounts for loss
+factors, with normalization and evaluation of an exact
+leading limit supplied. A degree is neither a number of
+raw coin tosses nor a finite stopping rule from noisy
+approximations.
+
+\begin{theorem}[Sharp degree and depth]\label{thm:rankprice}
+Consider an instance of \cref{thm:agreement} with unknown
+finite dimension $d$ and $N$ stations.
+\begin{enumerate}
+\item Comparisons of degree at most $d+1$ certify $d$,
+without an a priori rank bound. There is an adaptive rule
+which stops using at most $(d+1)$ candidate extensions per
+edge and pair lengths at most $2Nd+1$.
+\item For $d\ge1$, degree at most $d$ cannot always
+certify dimension $d$ against $d+1$ by a terminating rule,
+even using arbitrary word lengths and translations only.
+If only equality is returned, the two complete degree-$d$
+profiles can agree.
+\item At one station total length $2d+1$ is sharp even
+for exact real readings on all pairs through the given
+length and with just two involutive commands.
+\end{enumerate}
+With exact real losses, $O(m_0(d+1)^2)$ scalar readings
+for $m_0$ edges recover all transport on the observed
+spans. At one station with $m_0\ge2$ unrestricted commands
+and $d\ge1$ this order is necessary. Degree-one order bits
+recover the normalized Gram entries to arbitrary precision
+and exactly when their ratios to a nonzero entry are
+rational, by searching for a tie.
+\end{theorem}
+
+\begin{proof}
+\claim{A stopping certificate.}
+At each station keep the empty word and a list of words
+whose vectors form an independent set, initially empty.
+Whenever $x$ enters the list at $j$, including the initial
+empty word, try $ex$ at $i$ for every $e:i\to j$.
+Add it exactly when the determinant of the enlarged
+nonempty Gram list in \eqref{eq:lossgram} is positive.
+This is one homogeneous test of degree the enlarged size.
+Every successful addition except the first on a chain
+extends a previously added word by one, so lengths of
+retained words are at most $Nd$. On the last attempt one
+word can have length $Nd+1$. Its self-loss is zero, so
+no pair reading costs more than $2Nd+1$.
+
+At termination all shifts $b_i(e)$ are in the retained
+spans. The linear part of every edge takes the retained
+span at its head into the one at its tail, by testing
+the prefixed basis. Hence induction includes \emph{every}
+word point, proving the certificate. With scalar readings
+one need only read each candidate against the retained
+basis and the origin. Retain the coordinates of a
+dependent candidate in that basis and pad them by zeros
+when the basis grows. Subtract the shift $b_i(e)$ from
+the prefixed columns to get the linear part of $A_e$.
+A change between two station units affects a cross-station
+scale, not validity of either local Gram test. Even if
+rational entries are not promised, bisection with a
+positive diagonal reference computes the ratios.
+
+\claim{Low-degree blindness.}
+Use translations by $d+1$ marked vectors with Gram matrix
+$G$. Every word loss is an integer linear form in $G$.
+Take a positive definite symmetric $d$ by $d$ matrix $P$
+and a column $u$ with their free entries together
+algebraically independent over $\Q$. Set
+\[
+             G=\begin{pmatrix} P&u\\ u^t&u^tP^{-1}u\end{pmatrix}.
+\]
+This positive semidefinite matrix has rank $d$. No
+nonzero rational polynomial of degree at most $d$ in
+the free entries of a symmetric matrix vanishes at $G$.
+Indeed substitution of the last entry forces an identity
+of rational functions. Thus the polynomial is divisible
+by the generic determinant, of degree $d+1$. To see
+divisibility over the polynomial ring, the determinant
+as a linear polynomial in the last entry has coprime
+coefficients $\det P$ and $-u^t\operatorname{adj}(P)u$.
+Inductively $\det P$ is irreducible and cannot divide
+a nonzero smaller principal minor multiplying a square
+in $u$. This proves primitivity and irreducibility by
+induction, starting with a single variable.
+
+Add a sufficiently small positive number to the last
+entry. All strict signs in any finite transcript persist,
+and all ties of the allowed degree are polynomial identities
+on this family. The adaptive transcript therefore persists
+at rank $d+1$. Taking the perturbation transcendental over
+the preceding entries preserves the entire set of ties
+at once. Both systems have token realizations by
+\cref{thm:agreement}.
+
+\claim{The last unseen direction.}
+Use vertices $0,\ldots,d$ of a regular simplex, based at
+zero (vertex $0$). One generator interchanges $0,1$ then
+$2,3$ and so on in disjoint pairs. The other interchanges
+$1,2$ then $3,4$ and so on, fixing all unpaired vertices.
+Compare with the same rules through vertex $d+1$ of a
+larger simplex of the same side length. Each orbit spans
+the whole simplex. The loss between two words tests whether
+the walk given by one inverse times the other fixes vertex
+zero. The first difference requires reaching $d$, using
+the next edge or fixed point, and returning to zero in
+one model. This costs at least $2d+1$ letters and is
+attained by walking out, testing and retracing. The case
+$d=0$ uses a point and a segment.
+
+\claim{How many real numbers?}
+Fix the first command on $\R^d$ with a cyclic permutation
+of the axes as linear part and first unit vector as shift.
+Its first $d$ iterates from zero form a known basis.
+Each other command varies freely in an open chart of
+the isometry group, of dimension $d(d+1)/2$. The full
+table determines them in this fixed frame. On this
+parameter manifold any single pair loss is smooth.
+Against an adaptive algorithm, keep a nonempty open
+piece of a smooth submanifold of possible inputs. If
+the next reading is constant there, retain it. Otherwise
+on a connected piece take a point of nonzero differential
+and retain a local level set through that point. Each
+answer costs at most one dimension. Fewer than
+$(m_0-1)d(d+1)/2$ answers leave two distinct tables.
+This uses actual scalar word readings, not arbitrary
+encodings of a list in one real number.
+\end{proof}
+
+\subsection{Reading loops without labelling a frame}\label{sec:readloop}
+
+The comparison experiments give a group of transformations
+around closed words, using inverses in the generated group.
+We call this the holonomy of the recovered transport.
+For nontrivial spaces its multiplier is observable.
+Rescaling the squared loss unit at $i$ by $\lambda_i$
+replaces $c_e$ by $\lambda_i c_e/\lambda_j$.
+A common system of isometric transport exists exactly
+when $\prod_{e\in W}c_e=1$ on every circuit $W$. Indeed
+then the product along a path from the root gives a
+path-independent scale by appending a common return,
+and the scales are unique up to one common factor.
+Checking the short returns suffices by telescoping.
+Comparing with the clock of \cref{thm:triangle} is a
+further test. If the multiplicative change factors through
+the clock replies, its logarithm is proportional to $\tau$.
+If it does not, two equal clock replies can change the
+ruler differently.
+
+For a closed $W$ in the isometric calibration let
+$A_Wx=U_Wx+b_W$. Even $L(1,W)=0$ asserts only that the
+origin returns. With an origin and the basis probes $x_i$
+above, a comparison table with entries $L(x_i,W x_j)$,
+including the empty probes, recovers the entire map by
+polarization. A loop is invisible in \emph{all} such
+contexts exactly when its map is the identity. Testing
+$L(x_i,W x_i)=0$ on an affine basis suffices to certify
+that special case. To certify it among unrestricted
+isometries by testing fixed points one needs an affinely
+spanning set, since reflection through a proper affine
+subspace fixes its points.
+
+Allowing only the same probe on both sides, even for all
+powers, is weaker for recovering a general loop. A rotation
+of a plane about the origin and its inverse have identical
+$\|x-U^k x\|^2$ for every $x,k$. Keep two marked independent
+probe displacements in that plane. A quarter turn sends
+the first unit probe to the second, its inverse to the
+negative. The mixed comparison is zero in one case and
+four in the other. The named probes preclude reflecting
+the entire experiment to remove this difference.
+
+This is a statement about the action on visible distinctions.
+One may append arbitrary orthogonal transport on an
+unprobed summand without changing one answer. Neither a
+dimension for such a summand nor spacetime curvature is
+measured by this loop test alone.

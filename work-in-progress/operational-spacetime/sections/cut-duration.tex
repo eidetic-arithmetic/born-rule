@@ -1,0 +1,182 @@
+\section{A duration read from failures}\label{sec:cutduration}
+
+Suppose the apparatus can repeat one unknown positive
+definite interval. For each requested $n\ge1$ it reports
+\[
+                         K_H(n)=\kappa(nH).
+\]
+The experiment gives neither a list of first signals nor a
+lattice frame. It supplies repeatability and an exact integer
+failure threshold. These are different resources from the
+bit with named deletions in \cref{sec:relay}.
+
+Write $D=\det H$, $a=F(H)$ and
+\[
+ \theta=\prod_{\pi}(1-|\pi|^{-4}),\qquad
+                         c_\infty=\pi^2\theta/9
+\]
+with one factor per Eisenstein prime up to units. In the
+reduced basis of \cref{thm:routing} write $H=[a,b,Z]$, so
+$|Z|\le a/\sqrt3$, $b\ge a$ and $D\ge2ab/3$.
+
+\begin{theorem}[Repetition and an adaptive reading]\label{thm:read}
+Uniformly in integral $H>0$,
+\[
+ \big||E(H)|-c_\infty D\big|+
+           \big(|E(H)|-\kappa(H)\big)=O(D/\sqrt a).
+\]
+Consequently $K_H(n)/(c_\infty n^2)$ tends to $D$ with
+relative error $O((na)^{-1/2})$. Two readings recover $D$
+\emph{exactly} by a terminating procedure, the second
+repetition chosen using the first.
+\end{theorem}
+
+The count of possible starts is the $C_1$ of
+\cite[\S48]{clock}. The issue is whether almost all of them
+can be used at once, uniformly as the direction changes.
+We will need angular counts on shrinking sets. Fixed-shape
+weak convergence would leave a gap.
+
+\subsection{Primitive columns in a narrow cone}
+
+\begin{lemma}\label{lem:uniform}
+Let $M$ be an invertible complex two by two matrix with
+operator norm at most a fixed constant, and put
+$V=|\det M|^{-2}$. For a bounded set $\Omega\subset\mathbb C^2$
+with boundary neighbourhoods of volume $O(\eta)$ at distance
+$\eta\le1$,
+\[
+ \#\{v\in\OO^2\text{ primitive}:Mv\in\Omega\}
+        =\tfrac43\theta V\,\operatorname{vol}(\Omega)
+                                  +O(V\|M\|).
+\]
+The constants can be uniform given uniform radius and
+boundary bounds. Open or closed pieces of boundary are allowed.
+\end{lemma}
+\begin{proof}
+Let $L$ be the shortest length of a nonzero row of the
+lattice $\OO^{1\times2}M^{-1}$. Then $L\ge1/\|M\|$.
+Choose a unimodular row change $C$ putting a shortest row
+first and reducing the projection of the second onto the
+first to length at most $L/\sqrt3$. This is possible by
+primitivity and triangular rounding. For $B=CM^{-1}$
+the row Gram matrix has least eigenvalue at least
+$(1-1/\sqrt3)L^2$. Thus $\|B^{-1}\|\ll 1/L$ and
+$V=|\det B|^2\gg L^4$.
+
+In the new variables $w=Cv$ omit the line $w_1=0$, which
+has at most six primitive columns. For a common divisor
+$d$ of both entries, the remaining count is empty unless
+$|d|\le R L$, where $R\ge1$ bounds the radius of $\Omega$.
+Cells of $B^{-1}d\OO^2$ have volume $3|d|^4/(4V)$ and
+diameter $O(|d|/L)$. Counting by cells, the error against
+volume divided by cell volume is $O(V/(L|d|^3))$.
+The omitted line satisfies this bound too, by counting
+inside a tube of the same thickness around a real
+two-plane in a bounded ball. For thickness bounded away
+from zero one uses the whole enlarged ball.
+
+Sum with the ring M\"obius function, up to units.
+The errors sum to $O(V/L)$ since $\sum |d|^{-3}$ converges.
+The tail of the main term is $O(V/L^2)$ by the disk bound.
+The lower bound on $L$ absorbs this and the six exceptions.
+This proves the assertion, including its uniformity.
+\end{proof}
+
+For $r=vv^*$ put $u=H^{-1/2}v$, $t=|u|^2$.
+Eligibility is $t\le1$. Applying \cref{lem:uniform} to the
+unit ball with $M=H^{-1/2}$ gives the asserted count of
+$E(H)$, since the ball has volume $\pi^2/2$ and each
+step has six columns. For two eligible columns $u,u'$
+with squared norms $t,t'$ the compatibility test is
+\begin{equation}\label{eq:gramtest}
+                    |\langle u,u'\rangle|^2\le(1-t)(1-t').
+\end{equation}
+Indeed $[u,u'][u,u']^*\le I$ is equivalent to the same
+bound on its column Gram matrix.
+
+\subsection{The obstruction is confined to a thin outer shell}
+
+\begin{proposition}\label{prop:shell}
+For an absolute constant $C$ one has
+\[
+  |E(H)|-\kappa(H)\ \le\
+  \#\{r\in E(H):\det(H-r)\le CD/a\}.
+\]
+\end{proposition}
+\begin{proof}
+Work first with large $a$. On complex lines use the distance
+from a unit representative to the other line, the sine of
+the angle. Take caps of radius $\delta=K/\sqrt a$ with a
+large absolute $K$ fixed below. For any central line $L_0$,
+the number of steps in its cap with $t\le h$ is
+\begin{equation}\label{eq:capcount}
+           c_\infty D\,\delta^2 h^2+O(D\,\delta^2/K)
+               \qquad(h=1/2,\ 9/10,\ 1).
+\end{equation}
+In fact a uniform point on the complex unit sphere has
+uniform squared projection on a fixed complex line, by
+polar integration in the two coordinates. Thus the cap
+fraction is $\delta^2$. To see the error, rotate the line
+to the first axis and expand the other coordinate by
+$1/\delta$. The new $M$ has norm $O(1/K)$ and $V=D\delta^2$.
+For coordinates $(z,w)$ after expansion the domain is
+\[
+   |z|^2+\delta^2|w|^2\le h,\qquad
+               (1-\delta^2)|w|^2\le |z|^2 .
+\]
+For $\delta\le1/2$ it is uniformly bounded. The two
+boundary strips have volume $O(\eta)$ by integration in
+$|z|^2,|w|^2$, where the inequalities are linear and the
+planar polar Jacobians constant. Apply \cref{lem:uniform}.
+
+Take an independent $J$ as in \cref{thm:cut}. Its elements
+have $t>1/2$, since otherwise the self-pair works. Keep
+$J_0=\{r\in J:t\le 1-40\delta^2\}$. If the cap at $L_0$
+meets $J_0$, every step in the cap at $L_0^\perp$ with
+$t'\le 9/10$ belongs to $N(J)$. Indeed the inner product
+of the unit directions has magnitude at most $2\delta$
+by resolving along the two axes, so \eqref{eq:gramtest}
+holds. The second cap supplies at least as many neighbours
+as the first has members of $J_0$, by \eqref{eq:capcount}
+and $(9/10)^2>1-(1/2)^2$, choosing $K$ sufficiently large.
+If the first count is zero the comparison is automatic.
+Integrate this inequality over the uniform line $L_0$.
+Each step on either side is counted with probability
+$\delta^2$. Hence $|N(J)|\ge |J_0|$.
+
+Now $\det(H-r)=D(1-t)$. Apply \eqref{eq:cut}, using
+$C=40K^2$ or larger to cover small $a$ as well.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:read}]
+The last shell has size $O(D/\sqrt a)$ by the same ball
+estimate as for $E(H)$, subtracting an inner ball.
+This proves the uniform bound. The repetition limit follows
+since $F(nH)=na$ and $\det(nH)=n^2D$.
+
+For finite recovery, first read $k=K_H(2)$. At $2H$ match
+$[1,|x|^2,x]$ to $[1,|x|^2,-x]$ for all $x\in\OO$ with
+$|x|^2\le b/3$. When $a=1$ we have $Z=0$. Otherwise
+$|Z|^2/(a-1)\le 2b/3$, so the remainder
+$[2a-2,2b-2|x|^2,2Z]$ is positive semidefinite in either
+case. Just the nonnegative integers $x$ show $b<3k^2$ by
+\cref{thm:cut}.
+
+List all $[a,b,Z]$ with $1\le a\le b<3k^2$ and
+$|Z|\le a/\sqrt3$. This finite list contains an equivalent
+copy of the target. For successive integers $n$, compute
+$\kappa(nH')$ on every candidate $H'$ by \eqref{eq:cut},
+using exact arithmetic. Stop at an $n$ where no two
+different determinants have a common reading. Such an $n$
+exists by the limit and finiteness. Ask the apparatus only
+at this $n$ and look up the determinant. No unknown constant
+from an asymptotic estimate enters the algorithm.
+\end{proof}
+
+Thus an observer can assign proper duration $\sqrt D$
+by the growth of simultaneous survival, or compare two
+durations by taking a square root of a ratio without knowing
+$c_\infty$. This agrees with the fitting prescription in
+\cite[\S44]{clock}. A single unrepeated count can stay equal
+to two on $[1,b,0]$ for every $b\ge1$.

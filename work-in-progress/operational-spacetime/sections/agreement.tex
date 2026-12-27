@@ -1,0 +1,230 @@
+\section{From a repeated agreement bit to a space}\label{sec:agreement}
+
+A same-date report can still be different. The clock theorem
+alone cannot say whether it remembers a direction, a finite
+colour or an entire unobserved apparatus. We now ask a
+second question of trips. This question need not factor
+through the clock replies. The experiment can also be run
+without any clock.
+
+\subsection{Records without coordinates}\label{sec:lossdata}
+
+At a station $i$ take any two words $x,y$ that start there.
+Their endpoints need not be the same. A preparation at setting
+$n$ returns a token from an anonymous alphabet. Compare
+independent preparations for equality, including two fresh
+preparations of the same word. Write
+\[
+ p_n(x,y)=\Pr(\text{match}),\qquad
+ C_n(x,y)=\frac{p_n(x,y)}{\sqrt{p_n(x,x)p_n(y,y)}} .
+\]
+Suppress the station from the notation. The two draws must
+use one labelling within the comparison, and one family of
+token laws must work across the table. No symbol has to be
+recognized in a later trial. Equivalently use the normalized
+overlap of the probability vectors. Thus $C_n$ is a positive
+semidefinite kernel of diagonal one. Self-comparisons remove
+the unequal collision probabilities of different sources.
+
+Use $n$ independent copies at setting $n$. Matching every
+copy raises the normalized agreement to the $n$th power.
+Assume that for every pair
+\begin{equation}\label{eq:weakloss}
+    S_i(x,y)=\lim_{n\to\infty} C_n(x,y)^n>0,\qquad
+    L_i(x,y)=-\log S_i(x,y).
+\end{equation}
+Only an unbounded sequence of settings is needed.
+The limit condition says the per-copy distinction is weak
+on this scale. It neither stipulates a distance nor requires
+a continuous family in the setting. The exact readings and
+the price of estimating one are distinguished below.
+
+There is one consistency test for inserting a common prefix
+$e:i\to j$. It must preserve zero versus positive loss and
+all ratios of nonzero losses on the suffixes. Ratios can be
+compared by cross products. Equivalently, for some $c_e>0$,
+\begin{equation}\label{eq:prefixloss}
+                  L_i(ex,ey)=c_e L_j(x,y).
+\end{equation}
+A single positive pair then determines $c_e$. We retain
+the finite strongly connected command graph. Empty words
+are available at each station. At one station take any
+nonempty finite command alphabet. No command inverses
+are required.
+
+\begin{theorem}[The space and its transport]\label{thm:agreement}
+The data determine real Hilbert spaces $E_i$ with distinguished
+origins, a point $b_i(x)$ for each word, and affine similarity
+embeddings $A_e:E_j\to E_i$ satisfying
+\[
+ \begin{aligned}
+  b_i(1)&=0,& L_i(x,y)&=\|b_i(x)-b_i(y)\|^2,\\
+  A_e b_j(x)&=b_i(ex),&
+       \|A_e v-A_e w\|^2&=c_e\|v-w\|^2 .
+ \end{aligned}
+\]
+On the closed spans of the points the construction is unique
+up to independent orthogonal frame changes at the stations.
+If one span has finite dimension $d$, every span has this
+dimension and every $A_e$ is onto. In finite dimension the
+least common alphabet size in \eqref{eq:weakloss}, allowing
+a separate preparation for each word, is exactly $d+1$.
+Conversely every such finite-dimensional system on its
+observable spans occurs.
+\end{theorem}
+\begin{proof}
+For a finite table, let $v_n(x)$ be the unit vector obtained
+by Euclidean normalization of the token probabilities.
+Then $n(1-C_n(x,y))\to L_i(x,y)$. Subtract the vector of
+the empty word and multiply by $\sqrt{n/2}$. The Gram
+matrix of these differences tends entrywise to
+\begin{equation}\label{eq:lossgram}
+ B_i(x,y)=\tfrac12\big(L_i(1,x)+L_i(1,y)-L_i(x,y)\big).
+\end{equation}
+It is positive semidefinite on every finite set.
+Take formal real sums of words, quotient by its null space
+and complete. The images of words give the required $b_i$.
+This is the classical negative-type construction
+\cite{schoenberg,harpe}. Here the input to positivity is
+the anonymous agreement experiment.
+
+The list $b_i(ex)-b_i(e)$ has Gram kernel $c_e B_j$.
+Consequently the rule taking $b_j(x)$ to that difference
+extends uniquely to a scaled linear isometry. Add $b_i(e)$.
+The Gram formula proves uniqueness on the stated spans.
+Dimensions cannot decrease on following a reversed edge.
+Strong connectivity gives the finite-dimensional assertion.
+Products act by prefixing, so $A_{xy}=A_x A_y$. This
+order describes comparisons in the starting frame.
+
+If the alphabet has $M$ letters, include $v_n(1)$ in
+the Gram calculation. Its inner product with each scaled
+difference tends to zero. The limit therefore contains
+one unit vector orthogonal to the limiting differences,
+and has rank at most $M$. Hence $d+1\le M$.
+Conversely identify $E_i$ with the orthogonal complement
+of the positive unit vector $e_0=(1,\ldots,1)/\sqrt{d+1}$.
+Normalize
+\[
+                       e_0+\sqrt{2/n}\,b_i(x)
+\]
+to have coordinate sum one, using $e_0$ in place of this
+vector whenever a coordinate is negative. For each fixed
+word the replacement eventually stops. After Euclidean
+normalization, the scaled differences converge to $b_i(x)$,
+proving \eqref{eq:weakloss} for every pair. In infinite
+dimension increasing finite-dimensional projections give
+the same construction with a growing alphabet, since the
+word set is countable and each finite table can be included
+eventually. For this last assertion one may include the
+first $k$ words at stage $k$ and wait for $n$ large enough
+that all their coordinates are nonnegative before increasing
+$k$.
+\end{proof}
+
+The alphabet price concerns separate preparations. A single
+reversible dynamics generating them all has a different
+price. An independent relabelling \emph{of each of the two
+draws} by fresh uniform permutations on $M$ symbols would
+give $p_n=1/M$ everywhere and erase the signal.
+
+\subsection{Which space is actually observed?}\label{sec:observable}
+
+The points themselves may form a finite or sparse set.
+Their affine span prices the distinguishable directions.
+A claim that matter occupies every point of this span
+would need a further hypothesis. A homogeneous sensor on
+one station gives a useful test for whether its commands
+really act as displacements.
+
+\begin{proposition}[Extremal doubling detects translations]
+\label{prop:double}
+At one station suppose $c_s=1$ for all commands $s$ and
+write $l(g)=L(1,g)$. In finite dimension use formal inverses
+in the recovered action. Then
+\[
+                     l(g^2)\le4l(g).
+\]
+All commands act by translations if and only if equality
+holds for every generator $s$ and every $h^{-1}s h$ with
+$h$ a generator. Equivalently the same tests can be made
+by comparing $h$ with $s h$ and $s^2 h$, without inverse
+commands. For one $s$ the tests with all words $h$ characterize
+precisely that $s$ is a translation.
+\end{proposition}
+\begin{proof}
+Write $A_s x=U_s x+b_s$. At a point $x$ put
+$w=A_s x-x$. Then $A_s^2x-x=w+U_s w$. The shortfall
+from four times the one-step square is exactly
+$\|(I-U_s)w\|^2$. At the origin equality gives
+$U_s b_s=b_s$. At $x=b_h$ it now gives
+$(I-U_s)^2 b_h=0$, hence $U_s b_h=b_h$ by orthogonality.
+If this holds for every $s,h$, each $U_s$ fixes the span
+of all $b_h$ for single letters. Products therefore add
+these shifts and that span is the whole observed space.
+For a single $s$ use all word points $b_h$, or any
+affinely spanning probe set including the origin.
+\end{proof}
+
+Single letters alone need not span before all
+the other commands have passed their tests. Equality only
+at the origin can also fail to detect a rotation about that
+origin. The doubling test compares one joined displacement
+with four independent repetitions of a distinction.
+It does not impose a parallelogram identity on arbitrary
+commands. When it passes, commutation on every observed
+point and the parallelogram law follow.
+
+\subsection{Why the weak settings matter}
+
+Even a coherent table at any preassigned finite menu of
+settings need not force a Euclidean square. On $\Z^2$ put
+$L(x,y)=A\|x-y\|_1^2$. It satisfies every translation and
+doubling test. For the largest setting $n_0$ choose $A$
+large enough that
+$\sum_{z\ne0}\exp(-A\|z\|_1^2/n_0)<1$.
+At each requested $n$, put
+$K(x,y)=\exp(-L(x,y)/n)$. Give $x$ one coordinate
+$\sqrt{K(x,y)}$ on a shared symbol $\{x,y\}$ for each
+$y\ne x$, and a private coordinate completing its squared
+norm to one. These nonnegative vectors have finite sums.
+Normalize to probabilities. Their normalized collision
+kernel is exactly $K$. Yet the four points of the unit
+square cannot have these Hilbert distances. Both diagonals
+would have length twice a side, forcing both distinct
+intermediate corners to be the same midpoint. This example
+allows an unbounded alphabet. On any fixed finite patch
+the alphabet can be finite.
+
+\begin{proposition}[Sampling one setting]\label{prop:sample}
+With access to independent raw match bits only, let each
+of the three probabilities for a pair be at least a fixed
+$c>0$. Estimating $-n\log C_n$ to additive error $\epsilon$
+and failure probability $\delta$ costs
+$O_c(n^2\epsilon^{-2}\log(1/\delta))$ trials. This order
+is necessary already for two symbols, $c=1/4$, small
+$\epsilon>0$ and $0<\delta<1/4$, even allowing adaptive
+choice of comparison words.
+\end{proposition}
+\begin{proof}
+Estimate each probability within $c\epsilon/(8n)$ by
+averaging, using the bounded-variable exponential tail
+bound and truncation below $c/2$. The log formula gives
+the upper bound for small $\epsilon$. For the lower bound
+let a single letter toggle the two coordinates of
+$\tfrac12(1+\sqrt{a/n},1-\sqrt{a/n})$, with
+$1/8\le a\le1/4$. All matches have probabilities
+$(1\pm a/n)/2$. The empty versus one-letter reading is
+$n\log((1+a/n)/(1-a/n))$. Changing $a$ by $2\epsilon$
+separates the answers by at least $4\epsilon$ and changes
+every bit probability by at most $\epsilon/n$. The
+relative entropy chain rule bounds transcript divergence
+by $O(T\epsilon^2/n^2)$ in $T$ trials. Testing the two
+possibilities requires divergence at least
+$(1-2\delta)\log((1-\delta)/\delta)$ by applying data
+processing to the decision. This proves the lower bound.
+\end{proof}
+
+A bound on the bias in \eqref{eq:weakloss} is a separate
+input. Any finite prefix of settings can precede either of
+two different limits.

@@ -1,0 +1,178 @@
+\section{When the laws must hold inside the apparatus}
+\label{sec:relations}
+
+There is a difference between translations that commute on
+the recovered space and gates that commute before taking
+a limit. We can price the difference, even if all internal
+equalities are required only up to scalar phases.
+
+Let $D=\{v:(I,v)\in G\}$ be the additive group of pure
+translations in the observed affine group. Write
+$T=\spn_{\R} D$, $W=T^\perp$. Both are $H$-invariant.
+There is no discreteness assumption on $D$ or $H$.
+Say that the gates obey the laws if at each setting the
+map to projective unitaries factors through $G$. Thus two
+words with the same action on all observed points give
+the same transformation of every internal ray.
+
+\begin{theorem}[The price of exact relations]\label{thm:relations}
+If $T=E$, the least number of levels for gates obeying
+the laws is exactly $\mu(H,E)$. It is finite precisely
+when the point group $H$ is finite.
+
+More generally, suppose the projected affine action on
+$W$ has a fixed point. This always holds for finite $H$.
+The least number is the minimum of $|X|+\dim_{\mathbb C}F$
+over the following data.
+\begin{enumerate}
+\item A nonempty finite $H$-set $X$ and a complex unitary
+representation $F$ of $H$.
+\item An equivariant real-linear isometry
+$B:E\to\mathbb C[X]_0\oplus F$ with $B(T)\subset i\R[X]_0$.
+\end{enumerate}
+An empty minimum is infinity. The lower bound holds
+without the fixed point condition. The upper bound uses
+ordinary unitary representations, including at finite
+settings.
+\end{theorem}
+
+\begin{proof}
+\claim{Extracting a permutation set.}
+Suppose $q$ levels suffice. Use the subsequence and tangent
+isometry of \cref{thm:unitary}, now viewing $B$ as taking
+values in $e_0^\perp$ in the full register. Denote the
+unitary limits of the rephased generator matrices by
+$Z_s=1\oplus V_s$. On the complex span of $B(E)$ they
+represent $H$ by the intertwining identity in that proof.
+
+At each setting, two elements of $D$ commute projectively.
+The scalar commutator is a $q$th root of unity by taking
+determinants. Consequently arbitrary lifts of $qD$ commute
+as matrices. Decompose into their common eigenspaces,
+merging all equal characters (equivalently, all equal
+lists of eigenvalues for the chosen lifts). This works
+also for an infinite family of commuting normal matrices
+in finite dimension. Every gate permutes these blocks by
+normality of $qD$, and all of $D$ fixes them since it
+commutes with $qD$ before projection. Hence the action
+on the blocks factors through $H$.
+
+Pass to a subsequence with a constant block count, fixed
+permutations for the finitely many generators, and
+converging block projections $P_{j,n}$. Write
+$r_{j,n}=\|P_{j,n}e_0\|$. Arrange that each $\sqrt n\,r_{j,n}$
+has a limit in $[0,\infty]$. Let $X$ consist of indices
+where this limit is infinite. It is nonempty because
+$\sum_j r_{j,n}^2=1$. For $j\in X$ take limits $\xi_j$
+of $P_{j,n} e_0/r_{j,n}$, passing to a further subsequence.
+These are orthonormal. A rephased gate takes $e_0$ to
+within $O(n^{-1/2})$ of $e_0$, so
+\[
+ |r_{sj,n}-r_{j,n}|=O(n^{-1/2}),\qquad
+                       Z_s\xi_j=\xi_{sj}.
+\]
+Indeed project the same error onto the target block and
+divide by $r_{j,n}$. This proves that $X$ is invariant
+and its limiting vectors carry an actual permutation
+action. Their span contains $e_0$, with invariant real
+coefficients $\lim r_{j,n}$.
+
+\claim{Why the translations occupy a real slice.}
+Fix $v\in qD$. Take a word realizing it, with its product
+matrix $M_n$ rephased to positive upper left entry.
+The first-column expansion gives
+$\sqrt n(M_n-I)e_0\to Bv$. Applying it also to the square
+gives $\sqrt n(M_n^2-I)e_0\to 2Bv$, since its top entry
+differs from one by $O(1/n)$ and its lower limit is the
+twice repeated translation. Thus, writing $z_{j,n}$ for
+the unit eigenvalue of $M_n$ on block $j$,
+\[
+ n\|(M_n-I)^2 e_0\|^2
+       = n\sum_j r_{j,n}^2 |z_{j,n}-1|^4\longrightarrow0 .
+\]
+Outside $X$ the boundedness of $\sqrt n\,r_{j,n}$ and
+this estimate make the first-order block difference
+vanish, by Cauchy--Schwarz. On $X$ its real coefficient
+vanishes in the limit by
+$\Re(z-1)=-|z-1|^2/2$ for $|z|=1$. Hence $Bv$ has purely
+imaginary coefficients on the $\xi_j$ and no others.
+These $v$ span $T$.
+
+Rotate in the real invariant subspace of $\R[X]$ to send
+the coefficient vector of $e_0$ to the uniform unit vector.
+This preserves all equivariance. The sum of the complex
+span of $B(E)$ and the permutation space carries a unitary
+action of $H$ since the limits factor through $H$ on
+each summand. Take $F$ to be the orthogonal complement
+of the permutation space in this sum. Orthogonality to
+$e_0$ gives the asserted zero sum, and $|X|+\dim F\le q$.
+
+\claim{Constructing the gates.}
+Write $b_g=v_g+w_g$ along $T,W$. By hypothesis
+$w_g=U_g c-c$ for some $c\in W$. For finite $H$ the
+projected action factors through that finite group, since
+translations have zero $W$-component, so averaging suffices.
+Write $Bv=i f(v)$ on $T$, with $f$ real. In
+$\mathbb C[X]\oplus F$ use the uniform unit vector $e_0$
+on $X$, and as preparation normalize
+$e_0+n^{-1/2}B c$. Let $\Pi(h)$ be the given action
+on this sum. Put
+\[
+ M_{g,n}=\left(
+   \diag_{j\in X}\exp\big(i\sqrt{|X|/n}\, f(v_g)_j\big)
+                 \oplus I_F\right)\Pi(U_g).
+\]
+Since $v_{gh}=v_g+U_gv_h$ and $f$ intertwines on $T$,
+these matrices respect every product exactly. Their
+outputs equal $e_0+n^{-1/2}(Bv_g+B U_g c)+O(n^{-1})$.
+The first-order differences are $B(b_g-b_{g'})$, as
+required. This proves the general formula.
+
+If $T=E$ the embedding needs only the real permutation
+space, giving $\mu(H,E)$. The action on $E$ is faithful
+as an action of $H$, so a finite such set forces $H$
+finite. The converse was proved above.
+\end{proof}
+
+\begin{corollary}[Three different costs for movement]
+\label{cor:movement}
+A nonzero $d$-dimensional translation system has no
+bounded reversible token alphabet. Its coherent prices
+are $1+\lceil d/2\rceil$ for free controls and $1+d$
+for exact commutation up to phase. Adding an irrational
+planar rotation to one nonzero translation in its plane
+makes the latter price infinite if all observed relations
+are required. The free price stays two.
+\end{corollary}
+\begin{proof}
+For translations $H$ is trivial, and the diagonal gates
+above commute. Conversely if the generating gates merely
+commute projectively, the block proof works directly on
+the free abelian group of command counts. One can also
+use the upper left entry of a commutator. The scalar
+commutators tend to one and are $q$th roots of unity, so
+eventually every generator pair commutes. Comparing the
+upper left entries of the two products to order $1/n$
+gives $\Im\langle B b_s,B b_t\rangle=0$, using
+$V_s B=B$ and the first row of a unitary. The zero phase
+case of \cref{thm:unitary} gives $1+d$. In the rotation
+example conjugating the translation gives shifts spanning
+the plane, and the linear group is infinite and preserves
+the quarter turn.
+\end{proof}
+
+Thus exact commutation on the macroscopic space need not
+have been a microscopic law. A two-level planar simulator
+must leave a nonzero oriented three-state reading on any
+two independent translations along every convergent
+subsequence. The modulus is their area in the recovered
+metric. Reversing the complex orientation changes the sign
+without changing any agreement.
+
+For a finite change of price add a quarter turn to the
+planar translations. Free controls still cost two levels.
+Exact relations cost four. The square's vertices carry a
+permutation space containing the plane, by taking inner
+products against those vertices and normalizing. A smaller
+permutation set cannot carry a faithful element of order
+four. This example has infinite $G$ but finite $H$.
