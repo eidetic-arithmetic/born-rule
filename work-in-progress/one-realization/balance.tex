@@ -1,0 +1,344 @@
+\section{Which fluctuations can source a quantum field?}\label{sec:balance}
+
+The commutator in \eqref{eq:weylproduct} has a consequence
+for an equation with a fluctuating right side. Every compact
+equation instruction $Pu$ has zero commutator against all
+the instructions of \eqref{eq:peierls}. The entire fluctuation
+in \eqref{eq:forcecov} generally fails this test. There is a
+specific operation on the two occupied lists which removes
+the conflict. We first characterize this operation, then
+solve the coupled operator equations with the resulting
+source.
+
+\subsection{Keep the transition fixed}
+
+At the incoming cut put
+\[
+          L=Q_0,\qquad D=|r\rangle\langle r|,
+          \qquad R=1-Q_1 .
+\]
+Thus $L,D,R$ are mutually orthogonal and sum to identity.
+In this subsection use $P_-$ for the flat negative-energy
+projection. Undo the background propagation when comparing
+outputs. For a compact neutral change $a=(\delta g,\delta A)$
+put
+\[
+   h_a=(1-D)X_a r,\qquad T_a=R X_a L,
+               \qquad N(a,b)=2\operatorname{Re}\Tr(T_a^* T_b) .
+\]
+The scalar phase is calibrated out as for the tangent
+experiment. We can measure the same two occupations after
+turning the changed transition ray back to its initial ray.
+
+\begin{theorem}[The residual particle--hole comparison]\label{th:reset}
+For the derivatives of \cref{th:force},
+\begin{equation}\label{eq:splitcov}
+                   (k_a,k_b)=(h_a,h_b)+N(a,b).
+\end{equation}
+The closest horizontal change keeping the transition ray
+fixed has exactly the second Gram matrix. It is obtained
+by undoing the infinitesimal rotation
+\begin{equation}\label{eq:compensate}
+                  |h_a\rangle\langle r|-|r\rangle\langle h_a| .
+\end{equation}
+Its inner product with every simultaneous tangent of the
+two nested occupied spaces is real. Conversely a simultaneous
+tangent commuting in the repetition limit with all rotations
+of the transition ray has zero ray component.
+
+With flat ends on $\R^3$ and compactly supported incoming
+$z$, this remaining noise has the sharp null condition
+\begin{equation}\label{eq:noisezero}
+          N(a,a)=0\quad\Longleftrightarrow\quad D_a S_b=0
+                            \text{ on all smooth packets}.
+\end{equation}
+Here $b$ in $S_b$ denotes the common background. Even at
+finite strength the outgoing lower occupation space, with
+the known flat reference, determines the entire packet
+scattering operator. These are uniqueness statements with
+no uniform stability claim.
+\end{theorem}
+
+\begin{proof}
+For a common skew generator $X$, the replacements giving
+\eqref{eq:forcecov} are the three blocks from $L$ to $R$,
+$D$ to $R$ and $L$ to $D$. The first occurs on both sides
+of the comparison with conjugate inner products. The other
+two give the ordinary inner products of the $R$ and $L$
+components of $(1-D)Xr$, respectively, by skew adjointness
+and the conjugation on the lower occupation. The same block
+description works for any simultaneous tangent of the two
+nested spaces. Indeed differentiate the three projection
+identities and their orthogonality. The off-diagonal
+derivative blocks determine a common skew rotation, the
+reverse blocks being fixed by skew adjointness. This
+proves \eqref{eq:splitcov} and its polarized version,
+including preparation derivatives. The two summands are
+orthogonal in the horizontal tangent space. The rotation
+\eqref{eq:compensate} removes precisely the first. Commutation
+with all rank-two rotations having this form tests the
+imaginary inner product against every vector in $r^\perp$,
+including $i h_a$. Thus keeping just the second component
+is forced if all such commutators have to vanish and the
+change is to be least in price norm.
+
+We give details of the uniqueness on $\R^3$. Neither
+energy sign of the flat Weyl Hamiltonian contains a
+nonzero compactly supported distribution. Indeed its
+Fourier transform is entire on each complex line $t n$
+for real unit $n$. On $t>0$ it lies in one eigenspace of
+the fixed matrix $H(n)$, on $t<0$ in the opposite one.
+Analytic continuation on this line gives zero. Consequently
+smooth packets in $\im P_-$ with Fourier support away
+from zero are dense locally for testing compactly supported
+distributions. A distribution annihilating all these packets
+would have the opposite sign away from zero and the same
+argument applies.
+
+By finite propagation $X_a=S_b^*D_a S_b$ has compact support
+in both input and output on the early slice, as in
+\cref{lem:movesea}. It vanishes on the blank. If $R X_a L=0$,
+then for every smooth $p\in\im P_-$, applying $X_a$ to
+$(-(z,p)/a_0,p)$ gives
+\[
+                  (0,X_a p)=(-(z,q)/a_0,q)+t(a_0,z)
+                       \qquad(q\in\im P_-).
+\]
+Thus $q=X_a p-tz$ has compact support, so $q=0$ and the
+blank gives $t=0$. Use the local density just proved on
+the input, by testing the output against arbitrary smooth
+compact packets. This proves \eqref{eq:noisezero}. Private
+positions along a fixed unit blank make no difference.
+
+Finally, projecting the outgoing lower graph to the
+physical positions gives precisely $S_b\im P_-$. If two
+outputs give the same subspace, the relative unitary $U$
+preserves $\im P_-$. For $p$ therein, $(U-I)p$ is compactly
+supported and still has negative sign. Thus it is zero.
+Local density on the input gives $U=I$. The subspace can
+be read by the lower two-point occupation numbers and their
+polarizations. This argument does not fix a scalar phase of
+a Fock implementer.
+\end{proof}
+
+\paragraph{Why a correction is necessary.}
+On a patch with a nonzero nonabelian charge density, take
+temporal gauge-field changes concentrated near one Cauchy
+cut in generators $X,Y$ and with common spatial multiplier
+$\chi$. Use a time bump of integral one and take its width
+to zero. In the one-packet Duhamel integral the perturbation
+of $\partial_t z$ is $-\chi\,\pi X z$ times that bump.
+Thus the two derivatives on the fixed signal tend, after
+unitary transport, to $-\chi\,\pi X z_t$ and
+$-\chi\,\pi Y z_t$. Their inner product has imaginary
+part
+\[
+                 -\frac{(z_t,\chi^2\pi[X,Y] z_t)}{2i}.
+\]
+Here $z_t$ is the packet in the density convention. Projection
+off the ray changes only the real part. Commutators span
+each simple ideal, so for suitable choices the answer
+is nonzero already at sufficiently small positive width.
+Using the full paired changes on two equation instructions
+would give a nonzero commutator in conflict with
+\eqref{eq:peierls}. No zero-width assertion about their
+symmetric noise has been made.
+
+\subsection{A compact splitting at a material cut}
+
+Return to the Hessian notation $P,K,G^\pm,G$ of
+\cref{th:wave}. Work on a regular globally hyperbolic
+laboratory as in \cref{th:steer}, with an extension as in
+\cref{th:force} for the packet comparison. Let
+$J K=1$ be the differential inverse of \cref{th:matterlabels}
+on the laboratory. Define
+\[
+ H=1-KJ,\quad E^\pm=H G^\pm,\quad E=E^+-E^- .
+\]
+Use compact closed tests $K^* f=0$. Let $\theta$ be a
+smooth time switch from zero to one between two Cauchy
+cuts. Set
+\begin{equation}\label{eq:switch}
+ D_\theta f=E^+ f-\theta E f,\qquad
+            \Pi_\theta f=P(\theta E f).
+\end{equation}
+The letter $D_\theta$ here denotes a splitting operator.
+These formulas apply to compact supports in the chart,
+with the causal portions of the cuts and the intervening
+diamonds inside the laboratory.
+
+\begin{lemma}[The equation part has compact support]\label{lem:sw}
+One has
+\[
+ \begin{gathered}
+  f=\Pi_\theta f+P D_\theta f,\qquad
+  D_\theta P u=H u\quad(u\text{ compact}),\\
+  \Pi_\theta^2=\Pi_\theta,\quad E\Pi_\theta=E,\quad
+            D_\theta\Pi_\theta=0\pmod{K\Gamma_c}.
+ \end{gathered}
+\]
+Both $D_\theta f$ and $\Pi_\theta f$ are compactly
+supported. The latter is closed and supported in the
+switch region. If $f$ is later than the switch,
+$D_\theta f$ lies in the causal past of the test, bounded
+below by the start of the switch.
+\end{lemma}
+\begin{proof}
+$H$ is a support-preserving projection with $HK=0$ and
+$PH=P$. Thus $PE^\pm f=f$. Uniqueness up to causal
+gauge in \cref{th:wave} gives $E^\pm Pu=Hu$ on compact
+$u$. Now
+$D_\theta f=(1-\theta)E^+ f+\theta E^- f$ has both time
+bounds on each term by causal support and global
+hyperbolicity. Also $\Pi_\theta f=[P,\theta]E f$ since
+$PE f=0$. This gives the first line and the support
+claims. The second line follows from $PH=P$, $EPu=0$ and
+$D_\theta\Pi_\theta f=(1-H)D_\theta f$.
+\end{proof}
+
+\subsection{A quantum continuation condition and its solution}
+
+Use one early cut to read the homogeneous variations $v=E f$
+in \cref{th:joint}. At this cut identify its packet space
+with the flat incoming space by the \emph{fixed} reference
+propagation. Use the transported reference there, with
+the same private direction including the neutral coordinates.
+The signal at the cut is the transported incoming $z$.
+Compact data variations on the cut can be extended by zero
+within the surrounding chart, and all comparisons take
+place on common causal diamonds without side flux. Use
+the fixed representatives selected by $H$. Denote the
+horizontal paired derivative of these initial data by
+$B(v)$. Its alternating form is
+$\operatorname{Im}(B(v),B(w))=\pi\Omega(v,w)$ by
+\cref{th:joint}. These derivatives only need constrained
+linear data. The preparation formulas extend to the
+unconstrained data, so a global nonlinear family with
+these tangents is unnecessary.
+
+Write $\tau(a)$ for the remaining vector in
+\cref{th:reset} after compensating the transition, with
+Gram matrix $N$. For a compact perturbation $u$ write
+$u_{\rm b}$ for its neutral part. Then
+$\tau((K w)_{\rm b})=0$ for every compact gauge parameter
+by the exact invariance in \cref{th:propagatepair}.
+Let $W_\partial(v),W_{\rm occ}(a)$ be the repetition
+operations for $B(v)$ and $\tau(a)$ in the common
+preparation. The latter is a commuting family, commuting
+also with the former by \cref{th:reset}. This does not
+imply stochastic independence.
+
+We now specify the additional comparison. In the linear
+fluctuation experiment require the cut instruction
+$\Pi_\theta f$ to have the same output as $W_\partial(E f)$.
+For a change by a compact equation require the comparison
+\begin{equation}\label{eq:balancetest}
+             W(f+P u)=W(f)\,W_{\rm occ}(u_{\rm b}) .
+\end{equation}
+Both equalities can be tested as zero price of the difference
+on the initial preparation after every earlier word. In a
+cyclic representation this is operator equality by density.
+The sign convention is that the field displacement cancels
+the residual force. A field reading has exponential
+$e^{2\pi i\widehat y(f)}$, a residual force has exponential
+$e^{-2\pi i\widehat\alpha(a)}$, as in \eqref{eq:alpha}.
+In a classical zero-residual calculation $W_{\rm occ}$
+would be absent. The new test keeps the measured changes
+of the two occupied spaces even when their common transition
+has been restored.
+
+\begin{theorem}[Operator response on a sourced development]\label{th:balance}
+With the preceding cut convention and measurements there
+is exactly one continuation. It is
+\begin{equation}\label{eq:balance}
+          W(f)=W_\partial(E f)\,
+                        W_{\rm occ}((D_\theta f)_{\rm b}) .
+\end{equation}
+It is positive and regular, with all ordered expectations
+given by \eqref{eq:central} using vectors
+\[
+         b_f=B(E f)+\tau((D_\theta f)_{\rm b})
+\]
+and alternating form $\Omega(E f,E j)=-\langle f,Gj\rangle$.
+In particular the operators commute at spacelike separation.
+As smeared fields on a common domain they obey
+\begin{align}
+  \widehat y(Pu)&=-\widehat\alpha(u_{\rm b}),&
+ [\widehat y(f),\widehat y(j)]
+     &=-\frac{i}{2\pi}\langle f,Gj\rangle I,            \label{eq:fieldcomm}\\
+ [\widehat y(f),\widehat\alpha(a)]&=0,&
+ \langle\widehat\alpha(a)\widehat\alpha(b)\rangle
+     &=\frac{N(a,b)}{4\pi^2}.                           \label{eq:fieldnoise}
+\end{align}
+This includes the gauge and gravitational constraints and
+the mixed evolution on a nonzero charged solution. The
+source is central within these fluctuation observables.
+Changing the cut transfers an explicit part of the same
+noise into the boundary data.
+\end{theorem}
+\begin{proof}
+The splitting in \cref{lem:sw} forces \eqref{eq:balance}.
+Conversely $D_\theta Pu=Hu$ differs from $u$ by compact
+gauge, and $EPu=0$. Thus \eqref{eq:balancetest} holds,
+and the remaining identities in the lemma give the required
+initial values. All rotations here can be obtained in one
+limit of repetitions. For $T_a$ use finite-rank
+approximations in Hilbert--Schmidt norm between $L$ and
+$R$, together with the negative adjoint block. Keep the
+other blocks fixed for any finite set of preparation
+comparisons. Each approximation uses only a finite space
+of changes about a common reference, so \cref{th:fluctuation}
+applies. The ordered limits depend continuously on the
+resulting Gram matrices. This also gives a single diagonal
+sequence for every finite menu with arbitrary accuracy,
+by first approximating the matrix and then taking enough
+repetitions. Thus all the displayed expectations are positive
+and compatible, including those involving the source.
+Real cross inner products are retained. The imaginary
+part is just $\pi\Omega(E f,E j)$ by \cref{th:reset}.
+Gauge invariance and \cref{th:quotresponse} give the stated
+causal form.
+
+For clarity, use the complex Hilbert completion of the span
+of all the horizontal vectors with these Gram matrices. On
+the symmetric Fock space over it, the displacement
+$\exp(c_{\rm s}(b)-a_{\rm s}(b))$ has precisely the ordered
+vacuum expectations just calculated. This follows by
+commuting the scalar commutators on exponential vectors.
+The coefficients of its real one-parameter generators
+on the common finite-particle domain therefore give
+\eqref{eq:fieldcomm} and \eqref{eq:fieldnoise}, by
+differentiating the Weyl product and the Gaussian. This
+is a representation of the limit of the occupied comparisons.
+It introduces no choice of a further covariance.
+Continuity on smooth tests of fixed compact support follows
+from the energy estimates for $G^\pm$, the differential
+operators in \eqref{eq:switch} and the estimates of
+\cref{lem:movesea} at one parameter derivative, which use
+only finitely many bounded coefficient derivatives at any
+specified Sobolev order.
+
+If $\theta'$ is another such switch, use for its boundary
+operation
+\[
+ W'_\partial(v)=W_\partial(v)
+                W_{\rm occ}\big(((\theta'-\theta)v)_{\rm b}\big).
+\]
+This follows since $D_\theta f-D_{\theta'} f=(\theta'-\theta)E f$.
+The transition is supported between the cuts and three
+successive choices compose exactly by addition. Thus the
+continuation is unchanged. The construction on a fixed
+cut, including the realization of the real covariance,
+is part of the experiment.
+\end{proof}
+
+Taking all equation instructions to be zero is generally
+incompatible with the comparison. On the flat ends with
+localized input, any compact change seen in packet
+scattering gives strictly positive source variance by
+\eqref{eq:noisezero}. This theorem keeps the full coupled
+linearization about the measured solution. It leaves
+open the quantum products needed to evolve the fluctuating
+geometry itself through nonlinear changes. Neither the
+operator comparison \eqref{eq:balancetest} nor the surface
+noise is a consequence of stationarity of a mean phase alone.

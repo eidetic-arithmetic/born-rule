@@ -1,0 +1,295 @@
+\section{What the occupied comparisons hear at each frequency}\label{sec:spectrum}
+
+The noise in \cref{th:reset} has a continuum threshold.
+We compute it on the flat reference, then show why the
+same coefficients are local invariants at arbitrary
+smooth pulses, even with a nonzero incoming packet. The
+current coefficient will also give the charged part of
+\eqref{eq:betaform} by a measurement in real time.
+
+Use $\widehat f(k)=\int e^{ik\cdot x}f(x)\,\dd^4x$,
+signature $+---$, and $d=\dim_\C W$. Put $s=k^2$ and
+\begin{align}
+        H^{\mu\nu}(k)&=k^\mu k^\nu-s\eta^{\mu\nu}, \notag\\
+        J^{\mu\nu,\rho\sigma}(k)&=
+         H^{\mu(\rho}H^{\sigma)\nu}-H^{\mu\nu}H^{\rho\sigma}/3 .
+                                                        \label{eq:spinproj}
+\end{align}
+Write $a$ for a potential change and $h$ for a covariant
+metric change. Pair the first tensor with $\bar a,a$,
+using $T_W$ on internal directions by complex sesquilinear
+extension, and the second with $\bar h,h$. In particular
+at timelike rest these give $s$ times the internal norm
+squared of the spatial vector and $s^2$ times the squared
+norm of the spatial trace-free matrix.
+
+\begin{theorem}[A continuum of pair excitations]\label{th:paircontinuum}
+On the flat empty reference in four dimensions, with
+$\tr_W\pi X=0$, let $u=(h,a)$ be real, smooth and compactly
+supported. Define
+\[
+       {\cal P}(k)=\frac{T_W H(k)}{12\pi}
+                         \ \oplus\ \frac{d J(k)}{640\pi}
+\]
+in vector then tensor order, and $f=(a,h)$ in this order.
+The measured loss after restoring the transition is
+\begin{align}
+ N_0(u,u)&=\int_{k^2>0}
+     \widehat f(k)^*{\cal P}(k)\widehat f(k)
+                                 \frac{\dd^4 k}{(2\pi)^4},       \label{eq:nspectrum}\\
+ \Tr(T_u^* T_v)&=\int_{k^2>0,\ k^0>0}
+      \widehat f(k)^*{\cal P}(k)\widehat f_v(k)
+                                 \frac{\dd^4 k}{(2\pi)^4}.       \label{eq:cspectrum}
+\end{align}
+The second comparison uses a single occupation in the
+common particle--hole block. There is no mixed term and
+no measure on the null cone. A compact variation has
+zero loss exactly when its linearized internal curvature
+and linearized Weyl tensor vanish.
+\end{theorem}
+
+\begin{proof}
+Use the unitary spatial Fourier transform and the plane
+waves with Pauli projections
+$p_+=(I+\boldsymbol\sigma\cdot\boldsymbol p/p^0)/2$
+for future null $p$. A negative-energy wave of momentum
+$-\boldsymbol q$ has phase $e^{iq\cdot x}$ and projector
+$q_+$ with $q$ future null. On the empty preparation
+$T_u$ is the block from occupied negative waves to
+positive ones, the blank being fixed. The matrix between
+the two projected spin spaces, up to an overall minus
+sign, is $(2\pi)^{-3}$ times
+\begin{equation}\label{eq:pairvertex}
+        p_+\left(C^\mu\pi\widehat a_\mu(k)+
+            \tfrac i4 C^\mu(p-q)^\nu\widehat h_{\mu\nu}(k)
+                                            \right)q_+,
+                  \qquad k=p+q .
+\end{equation}
+Indeed use the Green integral of \cref{th:force} with
+unit density packets on both sides. The change of the
+spin operator in \eqref{eq:dotweyl} gives a derivative
+on the incoming wave and a divergence giving the combined
+momentum after integration by parts. The trace term
+drops since $p_+ C(k) q_+=0$. Their sum is the displayed
+difference of momenta. This is also the symmetrized
+stress calculation of \cref{pr:four}. No factors $c$
+remain after the unit conversion on both sides.
+
+Square the matrix and integrate over both spatial momenta.
+The mixed trace is zero by tracelessness of the internal
+generators. To use invariant measures put
+\[
+  \dd\Pi_p=\frac{\dd^3\boldsymbol p}{(2\pi)^3\,2p^0},
+ \qquad
+  \dd\Phi_k=(2\pi)^4\delta^4(k-p-q)\,\dd\Pi_p\,\dd\Pi_q .
+\]
+The spin trace now includes $4p^0 q^0$, since the outer
+measure is $\dd^4 k/(2\pi)^4$. It is covariant, as
+$2p^0 p_+=\widetilde C(p)$ and likewise for $q$ by the
+adjugate Clifford identity. Collinear pairs have measure
+zero. At $k=(\sqrt{s},0)$ put
+$\boldsymbol p=-\boldsymbol q=\sqrt{s}\,n/2$ with $n$
+unit. Integration in the radial variable gives
+$\dd\Phi_k=(8\pi)^{-1}\dd\Omega_n/(4\pi)$.
+The spatial spin trace has even part
+\[
+             \tr(q_+\sigma_i p_+\sigma_j)_{\rm even}
+                            =\delta_{ij}-n_i n_j .
+\]
+Its odd part integrates to zero, including in the stress
+term which has two further factors of $n$. The temporal
+matrix elements vanish at rest. For the vector the angular
+average is $2I/3$. For a symmetric spatial matrix $L$
+the relevant average is
+\[
+     {\mathbb E}_n\big(\|L n\|^2-|n^t L n|^2\big)
+        =\tfrac15\left(\|L\|^2-\tfrac13|\tr L|^2\right).
+\]
+Here one uses the second and fourth spherical moments
+$\delta_{ij}/3$ and
+$(\delta_{ij}\delta_{kl}+\delta_{ik}\delta_{jl}
++\delta_{il}\delta_{jk})/15$, by rotation invariance
+and contraction. Thus the two coefficients at rest are
+$s(2/3)/(8\pi)$ and $d\,s(s/16)(1/5)/(8\pi)$.
+This proves \eqref{eq:cspectrum} by covariance and
+\eqref{eq:nspectrum} by taking twice the real part.
+All integrals converge for the stated tests. One may
+first use wave packet matrix elements and then the
+Hilbert--Schmidt kernel, since the resulting integral
+of squared absolute values is finite.
+
+At timelike rest the null space of the vector form is
+the line $k$, and that of the tensor form consists of
+$k\odot v$ and trace changes. They are precisely the
+kernels of the respective linearized curvature tests
+there. For the second, eliminate the time entries by
+$k\odot v$, then the spatial trace. On the remaining
+spatial tensor the $0i0j$ Weyl entries are a nonzero
+multiple of $s h_{ij}$ by the linearized Riemann formula.
+If the integral vanishes, both Fourier curvature tensors
+therefore vanish on the timelike interior by positivity
+and continuity. They vanish everywhere by analyticity
+of the transforms of compactly supported entries. The
+converse follows from the same test at timelike rest.
+\end{proof}
+
+\subsection{A small laboratory on an arbitrary development}
+
+At a point $o$ take coordinates centered there with
+$g(o)=\eta$ and the zero-time slice a portion of a Cauchy
+cut. These can be obtained by a linear change preserving
+the time slices. Fix a smooth spin and internal frame.
+Make the compact variations
+\begin{equation}\label{eq:zoom}
+   h_\epsilon(x)=h(x/\epsilon),\qquad
+   a_\epsilon(x)=\epsilon^{-1} a(x/\epsilon).
+\end{equation}
+The strength derivative is taken first, separately for
+each positive $\epsilon$. The units are those of a
+dimensionless metric change and a connection one-form.
+
+\begin{theorem}[The joint local spectrum]\label{th:localspectrum}
+For any smooth background and smooth preparation as in
+\cref{th:propagatepair}, the full complex common-block
+comparison has the limit
+\[
+   \lim_{\epsilon\downarrow0}
+                \Tr(T_{u_\epsilon}^*T_{v_\epsilon})
+    =\int_{k^2>0,\ k^0>0}\widehat f(k)^*{\cal P}(k)
+                          \widehat f_v(k)\frac{\dd^4 k}{(2\pi)^4}.
+\]
+The uncorrected quadratic visibility loss also tends to
+\eqref{eq:nspectrum}. In particular the trace form of
+the internal price and the number of chiral positions
+can be recovered locally at points with current and
+curvature. The result does not take a stationary limit
+of the background.
+\end{theorem}
+
+\begin{proof}
+Transport both the reference polarization and the
+infinitesimal scattering comparison to time zero by the
+\emph{unvaried} evolution. Dilate spatial packets
+unitarily by $w(x)\mapsto\epsilon^{3/2}w(\epsilon y)$.
+In the variables $(t,x)=\epsilon(\tau,y)$ the equation
+has coefficients $g(\epsilon\cdot),\epsilon A(\epsilon\cdot)$
+with variations $h,a$. This follows directly by multiplying
+the first-order system by $\epsilon$, including the
+spin connection and density derivatives. In a fixed
+bounded region these coefficients converge smoothly to
+the flat ones. Write $X_\epsilon$ for the transported,
+dilated $X_{u_\epsilon}$. By the Duhamel formula it is
+an integral of one order-one insertion between propagations
+over a bounded time, supported in both spatial variables
+in a fixed ball at time zero. The norm from $H^s$ to
+$H^{s-1}$ is uniformly bounded for every fixed $s$.
+Enlarge the ball to include all the domains needed for
+these propagations.
+
+The effect of the finite-rank changes of reference in
+\cref{eq:graph} tends to zero in the Hilbert--Schmidt
+norms of the off-diagonal blocks. Indeed the physical
+directions involved are spanned by finitely many fixed
+smooth packets, including the occupied projection of
+the signal, transported to time zero. After dilation
+their local $H^s$ norms on each fixed ball are
+$O(\epsilon^{3/2})$. Apply $X_\epsilon$ or its negative
+adjoint to each of them. The same estimate applies to
+the change of the transition ray. We are left with
+\[
+       B_\epsilon=(1-P_\epsilon)X_\epsilon P_\epsilon
+\]
+for the transported and dilated negative-energy projection
+$P_\epsilon$.
+
+Here we justify the trace limit, since a strong limit of
+propagations alone would be insufficient. Extend the
+dilated coefficients on the enlarged region to a fixed
+flat-end experiment on $\R^{1+3}$ by a smooth cutoff,
+so the extended coefficients converge smoothly with
+fixed support to flat ones. Denote by $P_\epsilon'$ the
+polarization propagated from its flat past to time zero.
+Use the same $X_\epsilon$ since the two local propagations
+are identical there. We claim that between cutoffs on
+the fixed ball
+\begin{equation}\label{eq:pkernel}
+               P_\epsilon-P_\epsilon'\longrightarrow0
+                       \quad\text{in smooth kernels}.
+\end{equation}
+
+To see this, the projection at an \emph{interior} cut
+is locally a classical order-zero operator to arbitrarily
+many orders. Its symbol is determined there by the two
+recursions of \cref{lem:movesea}. In fact stop the evolution
+in that proof at this cut. Its difference from the
+constructed projector gains any prescribed finite number
+of orders by taking enough recursion steps. Local kernel
+derivative bounds then follow by applying it to derivatives
+of point masses and using Sobolev embedding. For noncompact
+cuts localize the original evolution on a sufficiently
+large torus. The difference of the initial flat kernels
+on the needed compact sets is smooth as in that lemma
+and remains so under the two propagations. The recursion
+uniquely specifies each homogeneous term once the
+preceding ones are known, since the two diagonal equations
+and the divided gap determine all blocks. Thus the terms
+depend smoothly only on the local coefficient jets.
+
+Use local symbols in the same quantization. On dilation
+the term of order $-j$ becomes
+$\epsilon^j p_{-j}(\epsilon y,\xi)$ by homogeneity.
+It is the corresponding term of the extended experiment,
+by uniqueness in the recursions applied to the dilated
+equations. Above $|\xi|=2$ the terms therefore agree
+through any prescribed order. A remainder of order
+$-m$ in the original local symbol on that range is
+bounded after dilation by $C\epsilon^m|\xi|^{-m}$,
+also after any fixed number of $y$ derivatives.
+A finite-smoothness remainder kernel acquires a factor
+$\epsilon^3$ and further powers for its derivatives.
+For the extended experiment the same finite construction
+has uniform bounds and depends smoothly on $\epsilon$
+through zero by the energy estimates. It may be chosen
+relative to the exact flat multiplier at zero, so its
+high-frequency remainder tends to zero at $\epsilon=0$
+in any fixed kernel norm by choosing $m$ large. Equivalently
+subtract the common homogeneous terms with a fixed
+high-frequency cutoff in both experiments and compare
+the two remainders to the corresponding flat one.
+On the bounded frequency part the original dilated
+multiplier tends pointwise for $\xi\ne0$ to the flat
+principal projection. It is uniformly bounded with
+spatial derivatives by the order-zero estimates before
+dilation. Bounded convergence works for all fixed kernel
+derivatives since a derivative of the Fourier factor only
+costs a bounded frequency. This proves \eqref{eq:pkernel}.
+The same argument gives uniform local order-zero Sobolev
+bounds.
+
+For each fixed positive $\epsilon$ the off-diagonal
+block is smoothing and trace class with arbitrary order
+reserves by \cref{lem:movesea}. Thus for the two insertions
+one can compute the trace as
+\[
+ \Tr(B_{\epsilon,u}^* B_{\epsilon,v})
+       =\Tr(X_{\epsilon,u}^*\,\eta B_{\epsilon,v}\eta)
+\]
+with $\eta=1$ on the input and output supports of both
+$X$'s. Indeed use the projection identities, move the
+right projection through the trace and localize by these
+supports. All products with a first-order generator
+here are justified by the smoothing factor, or by
+inserting smooth finite frequency truncations first.
+In $\eta B_{\epsilon,v}\eta$ only local kernels of the
+projections against the support of $X_{\epsilon,v}$ occur.
+Replacing $P_\epsilon$ by $P_\epsilon'$ changes it by
+a smooth kernel tending to zero with all derivatives by
+\eqref{eq:pkernel} and the uniform Sobolev bounds.
+After applying $X_{\epsilon,u}^*$ the trace error
+therefore still tends to zero, by a compact Sobolev
+embedding of order greater than three. For the extended
+experiment the trace converges to the flat one by
+\cref{lem:movesea}, applied to the two parameters
+$\epsilon$ and strength at fixed ends before transporting
+to the interior cut. This proves the result.
+\end{proof}

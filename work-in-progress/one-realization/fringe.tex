@@ -1,0 +1,225 @@
+\section{A limit on deterministic quantum transport}\label{sec:fringe}
+
+Can \eqref{eq:liftact} act as written on the overlapping
+preparations of \cref{th:joint}? There is a test using
+only the interference of two arms. Even with access only
+to the ratios \eqref{eq:ray} in the control apparatus,
+the full classical phase can distinguish graphs to first
+order without moving the outgoing solution to first order.
+
+\begin{lemma}[Prescribed phases with zero outgoing tangent]\label{lem:still}
+Take finitely many regular solutions in the same material
+laboratory as \cref{th:steer}. For each solution suppose
+there is a point of its matter graph away from all the
+other graphs. For ray controls require this on the ray
+graphs, on the regular locus of \cref{eq:scalefromray}.
+For full controls the rank and nonzero current conditions
+alone suffice in the material chart. Given any real $c_j$
+there is one potential \eqref{eq:blankpulse} such that
+in the fixed physical representatives
+\[
+   S_{sF_V}Y_j=Y_j+O(s^2),\qquad
+   I_{sF_V}(Y_j)=-s c_j+O(s^2).
+\]
+For $c_j=0$ one can have exact identity and zero action
+change there for every sufficiently small $s$.
+\end{lemma}
+\begin{proof}
+Write $m(x)$ for the volume coefficient in the intrinsic
+coordinates $(x,Z)$ of \cref{th:controls}. On solutions
+$m$ is a local differential function of $Z$. In full
+coordinates solve the independent rows in
+\eqref{eq:singlerank} in one scale $C_0$, writing
+$C=r C_0$ and $m=r^{-4}m_0$. The recovered $A$ is
+scale independent. The density on the left of
+\eqref{eq:yangmills} is conformally invariant and its right
+side is $r^{-3}\lambda m_0\psi^*C_0^\nu\pi X\psi$. One
+nonzero component gives $r$. For rays use the stress
+reconstruction and \eqref{eq:scalefromray}. The stress
+uses the modulus from the current and the differentiated
+phase from the Weyl equation. The scalar division test
+uses a smooth choice of a row annihilating $\mathcal U$
+on the constant-rank patch. No integration of a phase
+constant is needed.
+
+At each background these formulas give
+\begin{equation}\label{eq:voloff}
+                     \delta m=D\delta Z+L P u
+\end{equation}
+for \emph{arbitrary} variations $u$, with finite-order
+linear differential operators $D,L$ and the full
+Hessian $P$ of \cref{sec:separate}. To spell out the
+equation terms, the solution of the independent normalized
+rows for the actual scale-free entries incurs a linear
+error in the Weyl residual after differentiation, by
+ordinary matrix inversion as in \eqref{eq:eliminate}.
+Keeping the gauge residual on the other side of the
+scalar division gives a further linear error in that
+residual. For rays use the same two operations for the
+normalized coframe, connection, phase gradient and modulus
+in the chosen scale. On forming the curl in
+\eqref{eq:scalefromray}, the error in
+$P'=M'/2+\Lambda g'/6$ in the notation there is a linear
+combination of the Einstein equation error and the trace
+error. The trace of the signal stress is a combination of
+the two Weyl residuals. Thus differentiating the curl
+adds only derivatives of these errors. Products by
+variations of error coefficients vanish on the solution.
+There is also a way to justify this last elimination if
+the rank of $\mathcal U$ has been fixed only on solutions.
+Use independent columns at the point and extend the scalar
+division smoothly off the solution jets using just those
+columns. The difference from the true volume is zero on
+solution jets in that neighborhood. In the finite Gaussian
+and temporal jet chart of \cref{th:cauchy}, the dependent
+entries can be replaced locally by the selected independent
+equation coefficients. Their Jacobian is triangular with
+the invertible blocks of that proof. The differential of
+any such difference therefore factors through those
+linearized residual coefficients. The passage to this
+chart is local on finite jets by the normal coordinate
+and temporal gauge recursions. The differential of the
+leftover gauge changes acts on zero residuals. This proves
+\eqref{eq:voloff} also in the moving conventions.
+
+Near the $j$th graph choose a compact bump $b$ with
+$\int m_j b\,\dd^4x=c_j$ and take
+\[
+ V(x,Z)=b(x)-\frac{(D^*b)_\alpha(x)}{m_j(x)}
+                      (Z^\alpha-Z_j^\alpha(x)).
+\]
+Here the adjoint uses coordinate integration. Cut off in
+value space to miss every other graph while equalling the
+given expression near the active part of this one. Add
+the finitely many settings, omitting the zero requests.
+Then $F_V(Y_j)=c_j$ and $\dd F_V|_{Y_j}=P L^* b$ by
+\eqref{eq:voloff} and formal symmetry. Its causal
+difference is pure gauge by \eqref{eq:causaliso}.
+Apply \cref{th:steer} and \eqref{eq:inftylift}. When
+a graph is wholly missed the original history solves the
+changed problem as well.
+\end{proof}
+
+\begin{theorem}[Fringe bound and fixed supply obstruction]\label{th:fringe}
+Let $Y\mapsto\Phi_Y$ be normalized differentiable
+preparations. A common coherent two-arm instrument has
+fringe $B_s(Y)=(\Phi_Y,T_s\Phi_Y)$ for a contraction $T_s$.
+Suppose it is to realize
+\begin{equation}\label{eq:fringetarget}
+ B_s(Y)=e^{-2\pi i I_{sF_V}(Y)}
+                        (\Phi_Y,\Phi_{S_{sF_V}Y})
+\end{equation}
+for each permitted $V$. Then any two preparations
+separable as in \cref{lem:still} must be orthogonal.
+More generally if their fringe derivatives at zero
+differ by $2\pi i c$ with $c\ne0$, then for overlap
+magnitude $0<\gamma<1$ one needs
+\begin{equation}\label{eq:fringeloss}
+ \liminf_{s\to0}\frac{\max_j(1-|B_s(Y_j)|^2)}{s^2}
+             \ \ge\ \frac{\pi^2 c^2\gamma^2}{1-\gamma^2}.
+\end{equation}
+The constant in this two-vector inequality is sharp.
+
+Neither the transition nor the pair of occupations in
+\cref{th:joint} permits \eqref{eq:fringetarget} on a regular
+open set. Even arbitrary postselection from a fixed finite
+number of identical such inputs cannot give all the
+two-arm prices with positive success. This conclusion
+holds for ray controls alone on the regular locus described
+in \cref{lem:still}.
+\end{theorem}
+\begin{proof}
+Two coherent isometries into one space give $T_s$ by
+multiplying the adjoint of one by the other. Common
+recording and unused outputs can be included in this
+space. For unit vectors $x,y$ write $B=(x,Tx)$ and
+$B'=(y,Ty)$. Expand $(y,Tx)=(T^*y,x)$ by subtracting
+the projection of $Tx$ on $x$ on one side and of $T^*y$
+on $y$ on the other. Cauchy--Schwarz gives
+\[
+ |(y,x)|\,|B-B'|\le
+ \sqrt{1-|(y,x)|^2}
+        \big(\sqrt{1-|B|^2}+\sqrt{1-|B'|^2}\big).
+\]
+This gives \eqref{eq:fringeloss} if the two fringes start
+equal and the assertion is automatic for unequal initial
+answers, since then a loss is already positive at zero
+for $\gamma>0$. Identical rays always give equal fringes.
+For sharpness write $\gamma=\cos(2a)$ with $0<a<\pi/4$.
+Take $x,y=(\cos a,\pm\sin a)$ and
+$T_s=\exp(i s\pi c\,\sigma_1/\sin(2a))$. The derivative
+difference and both losses realize the bound.
+
+For the control with $c_1=c\ne0,c_2=0$ of
+\cref{lem:still}, the derivative difference on the right
+of \eqref{eq:fringetarget} is $2\pi i c$. Both visibility
+losses are $O(s^4)$ since the horizontal displacement of
+each unit vector is $O(s^2)$. Thus any differentiable
+realization with the prescribed fringes requires orthogonality.
+For a finite family the same conclusion applies to each
+pair. A change in the smooth boundary phase convention
+does not change the derivatives in this test.
+
+Here is an explicit family also dealing with successful
+branches of general instruments. Multiply just one of the
+three families by $t=e^{i\vartheta}$ in a fixed family
+basis with the other two orthogonal to it. The current,
+stress and the position ratios are unchanged. This is
+a symmetry of the unmodified equations. The rays on a
+small arc are physically distinct at a generic point.
+Indeed the independent currents fix the spin convention
+modulo sign. Two nonorthogonal dual columns, one in
+the moved family and one outside, cannot have different
+eigenphases under a common internal unitary. Such columns
+exist on an open dense subset. Thus one can place the
+control of \cref{lem:still} near one graph and miss a
+closed subarc with nonempty interior. The histories may
+be arbitrarily close.
+
+Keep the same smooth frame and component conventions for
+the preparation on this arc. The metric, potential and
+momenta are unchanged since the spin contribution is also
+invariant under the constant family unitary. Hence
+$r_t=u+t v$ with $u\perp v$. For the occupied construction
+use a common filled reference. In the graph wedge of
+\cref{th:joint} the moving functional is an affine function
+of $t^{-1}$ and the normalization is constant when the
+reference commutes with the family rotation, as it does
+for \eqref{eq:vacuum}. Even without commutation use the
+unnormalized graph and absorb the nonzero scalar in all
+zero tests. There is at most one move to the blank. Thus
+$\Omega_0$ before normalization has powers $-1,0$ and
+$c(r_t)\Omega_0$ has powers $-1,0,1$. The pair has powers
+from $-1$ to $2$. In either construction, after a scalar
+rescaling, $N$ identical copies are a vector polynomial
+of degree at most $N$ for $r$ and $3N$ for the pair.
+
+The flag for success and the opposite port of an
+equal two-arm comparison has a positive effect $E$ on
+the original inputs, even with auxiliary systems and
+adaptive choices. The desired conditional opposite price
+is $(1-\operatorname{Re}B_s)/2$. It is zero on the
+inactive arc and positive at the chosen graph for small
+nonzero $s$, since there $\operatorname{Im}B_s=2\pi cs+o(s)$.
+The square root of $E$ would kill the vector polynomial
+on the arc, hence identically by interpolation. This
+contradicts positive success at the chosen graph. In
+fact degree plus one inactive phases suffice. The same
+argument excludes convergence at fixed supply with
+success bounded below, by interpolation at those fixed
+phases. For a common phase and full controls the pair
+degree bound improves to $2N$, since the term of power
+$-1$ in the written wedge contains two identical blanks.
+\end{proof}
+
+The apparatus in the proof is fixed before receiving the
+unknown input. It may depend on the alternatives and can
+require finer settings for closer graphs. The result places
+no bound on separate experiments with known settings for
+each preparation, on orthogonal history records, or on
+the number of repetitions allowed to grow with precision.
+In \cref{th:propagatepair} a prescribed change of the
+coefficients acts on all packets. In \eqref{eq:fringetarget}
+one asks an unknown packet to select the change of its
+own coupled history while retaining a prescribed amplitude.
+This extra demand has measurable consequences.

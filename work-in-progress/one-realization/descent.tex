@@ -1,0 +1,405 @@
+\section{Removing the material frame from the quantum phase}\label{sec:descent}
+
+We prove more for the actual moving words. Two separate
+Ward identities suffice, one for current at arbitrary
+connection and one for stress \emph{only at zero connection}.
+The mixed case will follow by a homotopy which keeps the
+current fixed. The key point is to compare the local
+subtractions to the curvature of the actual scattering
+line. Covariant conservation of a current by itself is
+not an assertion that it integrates to a causal phase.
+
+\begin{theorem}[One invariant chiral phase at finite strength]\label{th:descent}
+Use the massless words of \cref{th:words} and the smooth
+compact changes on $\R^{1+3}$ of \cref{th:causallift}.
+There exists a retarded single-sea lift depending on
+$g,A$ alone with the following properties.
+\begin{enumerate}
+\item Its vacuum connection is given by smooth current
+and stress densities satisfying the joint gauge and
+coordinate Ward identities, including the force exerted
+by the connection. The current can be taken to be the
+covariantly subtracted chiral current.
+\item It is invariant under \emph{every} compact internal
+gauge transformation, including those not contracted
+inside the physical group, and under compact spin
+coordinate changes connected to identity through the
+admissible chart.
+\item The positive interference kernel, causal
+factorization and the freedom by phases with diagonal
+Hessian of \cref{th:causallift} hold. For invariant lifts
+the changes of phase must also respect the stated
+symmetries.
+\end{enumerate}
+The claim concerns a trivialized laboratory with fixed
+ends. It does not assume a Wick rotation of the varying
+geometry or assert a classification on arbitrary
+topological sectors.
+\end{theorem}
+
+\subsection{The two inputs from point splitting}
+
+Temporarily allow the connection to range in $\mathfrak{su}(5)$.
+This is an extension of the parameters in a proof. We
+continue to use precisely three copies of the ten and
+dual five, and will restrict back to the measured group.
+Use the incoming Hadamard state determined by the flat
+sea. The local facts we use are the following.
+\begin{enumerate}
+\item In a smooth Lorentzian spin background with unitary
+connection the flat-past Hadamard singularity propagates.
+For the Dirac field see the propagation argument of
+\href{https://arxiv.org/pdf/1210.4031\#page=15}{Zahn,
+Theorem 3.3}. Use its massless chiral component and
+the local chiral parametrices of
+\href{https://arxiv.org/pdf/1407.1994}{Zahn,
+Sections 3--4}. The flat initial projectors select the
+two complementary frequency signs in the two orders of
+the field product. A bilinear point-split measurement
+takes the smooth difference from the parametrix, with
+the required derivative before coincidence. It has the
+classical polarization on differences of smooth
+two-point kernels.
+\item For this subtraction the covariant divergence
+of the chiral current in four dimensions has, up to the
+common convention for units and chirality, precisely
+the gauge and mixed terms
+\[
+  \epsilon^{\mu\nu\lambda\rho}
+  \tr_W \pi X\left(\pi\mathcal F_{\mu\nu}\pi\mathcal F_{\lambda\rho}
+          +\tfrac1{24} R_{ab\mu\nu} R^{ab}{}_{\lambda\rho} I\right).
+\]
+See \href{https://arxiv.org/pdf/1407.1994\#page=15}{Zahn,
+Section 5, the $n=4$ current formula}. They vanish
+by the symmetric cubic and linear trace calculation
+of \cref{th:words}, which was on traceless diagonals
+of the full five. The curvature factors are exchanged
+symmetrically by the spacetime contraction.
+\item For a Weyl field in a gravitational background
+without a gauge field there is a conserved stress
+prescription by a finite local change at weight four.
+Use \href{https://arxiv.org/pdf/1904.10982\#page=26}{Fr\"ob
+and Zahn, (3.85)--(3.87a)}. We use conservation, allowing
+the trace anomaly. We make no appeal to that formula at
+nonzero gauge curvature.
+\end{enumerate}
+
+Let $\mathcal A^H$ pair these current and stress expectations
+with $(a,h)$, using the normalization in which a smooth
+rank-one change of occupation gives $i(z,X_u z)$. This
+is exactly the normalization of the Green identity in
+\cref{th:force} in radians. Use real parts in the Hermitian
+expectations. For the gravitational entry at general
+connection one may start with the covariant chiral
+parametrix with connection, extending the zero-connection
+finite adjustment as a pure metric term times the
+multiplicity. Equivalently take the difference of that
+initial prescription and the conserved one at $A=0$ and
+subtract this same local tensor at all $A$. Differences
+of the local point-splitting choices are local by their
+smooth coincidence coefficients. No joint stress Ward
+identity is imposed at this stage. The prescription is
+equivariant under compact changes of frame and spacetime.
+The incoming state transforms with it because the changes
+are identity in the past. On the flat empty background
+both one-point functions vanish.
+
+\begin{lemma}[The local error and its order]\label{lem:localward}
+The one-form $\mathcal A^H$ is retarded, is smooth on
+smooth tests in the sense of \cref{th:causallift}, and
+\[
+                  E=\dd\mathcal A^H-\mathcal C
+\]
+is a closed, covariant, skew local differential pairing.
+Give $h$ weight zero, $a$ weight one and each derivative
+weight one. Between two metric changes the differential
+operator in $E$ has order at most four. Between two
+connection changes it has order at most two. In each
+case its top coefficient has weight zero, and the
+coefficient one order lower has weight one in local
+jets, in normal coordinates with connection zero at
+the point.
+\end{lemma}
+
+\begin{proof}
+First $\mathcal A^H-\mathcal A^0$ for \eqref{eq:trial}
+is a smooth local one-form. Here are details about changing
+subtractions, including the cut dependence in
+\eqref{eq:trial}. In the first jets needed for the
+point-split measurements eliminate the two time derivatives
+on the actual kernel, one in either slot, by the Weyl
+equation. On the subtractions use the same operations,
+retaining the local error of the equation. This error
+is smooth at coincidence for the Hadamard parametrix,
+with value given by the transport coefficients. Restrict
+to the spacelike cut. The true kernel there in the
+density convention is $P_t$, or its complement with the
+corresponding ordering of the two fields. For the smooth
+difference the two orderings give the same occupation
+variation by the anticommutator.
+
+Replace the equal-time subtraction by $Q_t^{[6]}$.
+The change of each needed coincidence value is local.
+For instance approach coincidence along a fixed spatial
+coordinate axis after the indicated differentiation.
+The two subtracted kernels have a difference with a
+continuous first jet there, since each subtraction leaves
+such a remainder. For the finite symbols the expansion
+to the constant term is determined by the symbol
+coefficients at the base point and finitely many
+derivatives, by Fourier inversion of the cutoff homogeneous
+terms. For the Hadamard subtraction use the finite
+Taylor expansions along that axis of the squared distance,
+parallel transports and the coefficients multiplying
+inverse powers and logarithms of distance. The transport
+equations determine their Taylor coefficients by finite
+jets. Only finitely many terms can affect a first
+derivative at coincidence. The singular terms cancel
+in the difference, so the constant is a smooth function
+of those jets. Smooth conventional changes of frames in
+these operations use just the same expansions.
+
+Here is the conversion for the remaining $L_t=P_t-Q_t^{[6]}$.
+Freeze one time. Compare to the bisolution obtained
+by evolving these very kernel data from that time in
+each slot. For a bisolution the Green variation in
+\cref{th:force} and \cref{pr:four} identify the stress and
+current prescription with the Hamiltonian expression
+after moving derivatives off the test. This holds at
+each point by arbitrary compact testing, first on
+polarized smooth packets, hence on the needed jets of
+the kernel by finite sums and first-jet approximation.
+Indeed those jets on the cut can already be matched
+by finite sums of separated data. The frozen comparison
+has the same spatial jets. There is at most one time
+derivative of the equal-time kernel in the Hamiltonian
+expression after integration by parts, since the coefficient
+of $\partial_t v$ in $D_v H$ has order zero on packets.
+The actual and bisolution time derivatives differ by
+\[
+       \dot L_t-[H_t,L_t]/i=-R_t/i
+\]
+using the notation of \eqref{eq:transposesea}. Its diagonal
+is local since the Hamiltonian is differential and the
+subtraction is locally quantized. The same reasoning
+accounts for any local ordering discrepancy between
+parametrices. This proves the assertion about the
+difference of one-forms. Smooth dependence now follows
+from the finite subtraction proof without differentiating
+an unbounded vacuum energy.
+
+Thus $E$ is smooth on tests in both slots and supported
+on their diagonal by \cref{th:causallift}. Closedness
+and the support argument of \eqref{eq:localrepair}
+make the pairing on a ball independent of the background
+outside that ball. In detail differentiate with respect
+to a change disjoint from both slots and use closedness,
+then integrate along paths agreeing in the ball.
+After integrating derivatives off the last test write
+the pairing as a smooth density $E_b[u]$ against that
+test. Its value at a point depends only on the germs of
+$b,u$ there. Covariance follows from the two covariant
+subtractions in the definition of $E$, namely the
+point-split derivative and the curvature of the
+scattering line.
+
+\paragraph{Why there is a finite jet bound.}
+For $s>0$ dilate about the point, here the origin, by
+\[
+ g_s(x)=g(sx),\quad A_s(x)=sA(sx),\qquad
+            (h_s,a_s)(x)=(h(sx),s a(sx)).
+\]
+The scattering curvature is unchanged on the correspondingly
+scaled tests, by unitary dilation and the scale invariance
+of the incoming projector. The integrated massless
+point-split one-form has weight zero up to a polynomial
+in $\log s$. Indeed the true two-point function scales
+with degree three by dilation of the initial data and
+uniqueness, and its derivative with degree four. In the
+parametrix, squared distance scales by the inverse square
+of $s$, parallel transport has weight zero and the
+successive scalar wave transport coefficients increase
+in weight by two before applying one chiral derivative.
+This follows also by rescaling the wave equation and
+the transport recursion in Zahn, Section 4. The only
+inhomogeneous term arises on scaling the logarithm of
+squared distance. The finite gravitational adjustment
+above has weight four. We use no added terms involving
+positive powers of a mass scale.
+
+If the last test has weight $w$, this gives
+\[
+ E_{b_s}[u_s](0)
+    =s^{4-w}\big(E_b[u](0)+\text{positive powers of }\log s
+                              \text{ with fixed coefficients}\big).
+\]
+The left side is smooth through $s=0$. Indeed by the
+germ assertion we can cut off the scaled entries on a
+\emph{fixed} ball to an admissible background with
+fixed ends, using the lapse, shift and spatial metric
+chart. The resulting test and backgrounds are smooth
+there through zero. Thus all logarithmic coefficients
+vanish. Differentiating $4-w$ times at zero expresses
+$E_b[u](0)$ as a polynomial of that weight in derivatives
+of $g,A,u$ at the point, with smooth dependence on the
+undifferentiated metric. To see the jet assertion explicitly,
+the derivatives in $s$ of the cut-off families at zero
+through that order are determined by just those Taylor
+coefficients. The chain rule for the smooth responses
+then uses only those derivatives. The pairing is linear
+in $u$. This gives the two order bounds and the indicated
+coefficient weights. In particular at the next order
+below the top there is no nonzero coefficient in normal
+coordinates and a normal gauge, since $\partial g=0$
+and $A=0$ at the point. This proves the lemma.
+\end{proof}
+
+\subsection{Two vanishing blocks}
+
+\begin{lemma}[The gauge block and the metric slice]\label{lem:wardblocks}
+For every allowed background $E((0,a),(0,a'))=0$.
+On the slice $A=0$, $E((h,0),(h',0))=0$.
+\end{lemma}
+\begin{proof}
+The current formula and covariance say that $\mathcal A^H$
+is zero on the gauge vector $(0,\mathcal D e)$ and
+invariant under its flow. Cartan's formula therefore
+annihilates this vector in $\dd\mathcal A^H$. The
+scattering curvature kills it as well since the
+scattering operator itself is unchanged along the flow.
+This gives gauge horizontality of $E$ in either slot.
+For the pullback to $A=0$ the stress conservation input
+gives the same statement on $\mathcal L_v g$ by precisely
+the same argument, for the restricted two-form.
+
+In the gauge block the degree-two symbol therefore
+annihilates longitudinal vectors in each argument.
+At a timelike covector its remaining space is a spatial
+vector times the adjoint of $\SU(5)$. The symbol is
+invariant under spatial rotations and the adjoint group
+by covariance and the weight-zero description. Infinitesimal
+frame and coordinate changes with any prescribed such
+germ can be made compact by using a cutoff, which suffices
+for the connected symmetry groups. Each factor has only
+scalar real commutant, by irreducibility after complexifying.
+An invariant bilinear form on this product is symmetric,
+whereas skewness of the integrated pairing at even top
+order makes the symbol skew. Hence it vanishes. Vanishing
+on timelike covectors suffices by polynomiality. The
+next coefficient vanishes by \cref{lem:localward} in
+normal conventions, hence everywhere since it is now
+principal. A zeroth-order term annihilating $\mathcal D e$
+also vanishes, by prescribing the first derivative of $e$.
+
+For the metric slice the same argument in degree four
+leaves a spatial symmetric tensor at timelike rest.
+Both the trace and the irreducible real trace-free part
+occur once, so again an invariant skew form is zero.
+Degree three drops out by the weight-one argument. In
+degree two an ambient curvature coefficient could remain.
+We give the algebra that excludes it without a curvature
+classification.
+
+Write $p(x,y,k)$ for the principal symbol paired against
+$x\otimes x,y\otimes y$ at derivative covector $k$.
+For order $l$ it has degrees $2,2,l$. Horizontality
+makes it invariant under the two shears adding multiples
+of $k$ to $x$ or $y$. Put
+$U=k\cdot\partial_x$ and $V=x\cdot\partial_k$ on these
+polynomials. In the positive inner product with orthogonal
+monomials of squared norm the product of the exponent
+factorials, $U^*=V$. Thus $Up=0$ gives
+\[
+   \|Vp\|^2=(p,[U,V]p)=(l-2)\|p\|^2 .
+\]
+At $l=2$ we get the reverse shear as well. The two
+shears generate the interchange $(x,k)\mapsto(k,-x)$,
+hence the interchange without the sign by evenness.
+Similarly $y,k$ may be interchanged. It follows that
+$x,y$ may be interchanged. But this symbol is skew
+in $x,y$ by formal skewness at even order. It must
+vanish. At $l=1,0$ the same norm identity already forces
+zero. Rank-one squares span the symmetric tensors. This
+finishes the proof.
+\end{proof}
+
+\subsection{Integrating only the missing stress}
+
+\begin{proof}[Proof of \cref{th:descent}]
+Apply radial homotopy only in the connection variable
+to the full closed error. Set
+\begin{equation}\label{eq:wardrepair}
+       B_{g,A}(h,a)=\int_0^1
+         E_{g,t A}\big((0,A),(h,t a)\big)\,\dd t .
+\end{equation}
+By \cref{lem:wardblocks} this is independent of $a$
+and vanishes at $A=0$. The homotopy identity gives
+$\dd B=E$, since the pullback of $E$ at $A=0$ vanishes.
+The formula is local by \cref{lem:localward} and natural
+under coordinate changes. Though $tA$ used a trivialization,
+$B$ is gauge invariant. Indeed $B$ kills gauge vectors
+and $\dd B=E$ kills them too, so its infinitesimal gauge
+variation is zero by Cartan's formula. This gives invariance
+along the gauge paths. Equivalently local invariance
+follows since any gauge germ near a point can be obtained
+by such a path on a smaller ball.
+
+We have therefore constructed
+\begin{equation}\label{eq:corrected}
+                    \mathcal A=\mathcal A^H-B,\qquad
+                          \dd\mathcal A=\mathcal C .
+\end{equation}
+It is retarded, keeps the entire current and is invariant
+under the compact coordinate and internal changes. It is
+zero on gauge vectors. For a fixed compact spacetime
+vector field $v$ use its induced vector $\mathcal L_v b$
+on both background entries. Invariance and the fact that
+$\mathcal C$ vanishes on this vector imply
+\[
+               \dd\big(\mathcal A_b(\mathcal L_v b)\big)=0 .
+\]
+The constant is zero by evaluation at flat empty data.
+Using gauge horizontality to compensate the Lie derivative
+of the connection proves the joint Ward identity
+\begin{equation}\label{eq:jointward}
+             \mathcal A_b(\mathcal L_v g,\iota_v\mathcal F+
+                                                   \mathcal D e)=0 .
+\end{equation}
+Thus the Lorentz force term has not been omitted.
+This transfer used the pure metric conservation theorem
+only at its actual hypothesis. Compare the gauge
+curvature test of \href{https://arxiv.org/pdf/1609.06562\#page=14}
+{Schenkel and Zahn, (30)--(33)}, which also distinguishes
+a vanishing curvature defect from a condition tested only
+on gauge directions.
+
+Integrate \eqref{eq:corrected} on the coefficient chart
+as in \cref{th:causallift}. Along a based frame or
+coordinate path the packet operator is constant. The
+implementers thus differ only by phase, which is constant
+by \eqref{eq:jointward}. Finally a compact internal
+relabelling on $\R^4$ is a based map from $S^4$, constant
+on a neighborhood of infinity. In $\SU(5)$ all these
+maps are null homotopic, since $\pi_4(\SU(5))=0$
+by Bott periodicity in the stable range. One may take
+a smooth homotopy constant on a smaller neighborhood
+of infinity by relative approximation. The full path
+is allowed in the extended calculation with metric
+unchanged. Restricting the resulting equality to the
+physical connection and relabelling proves invariance
+even for the possible disconnected class in the weak
+factor. This uses the actual representation extending
+to the five without adding any particles. The other
+statements follow from the same integration theorem.
+\end{proof}
+
+This argument gives an invariant phase of an actual
+continuum operator for compact coefficient changes. It
+leaves, for instance, the freedoms of adding multiples
+of the integrated gauge square, squared scalar curvature
+or squared Weyl curvature to its phase. Restricting a
+phase chosen on the full five is itself a prescription.
+The physical subgroup alone allows separate gauge-square
+terms on its three ideals. Absolute vacuum reaction and
+the selection of counterterms therefore remain distinct
+questions even with exact causal composition.

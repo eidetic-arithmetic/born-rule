@@ -1,0 +1,130 @@
+\section{A sharper uniform bound for lost routes}
+\label{sec:lossall}
+
+Set $a=F(H)$ and $D=\det H$. The notation $D^{o(1)}$
+in an upper bound is uniform, meaning that one may
+multiply by $C_\epsilon D^\epsilon$ for any
+$\epsilon>0$.
+
+\begin{theorem}[Shape and repetition]\label{thm:lossall}
+Over the full class of integral positive definite
+intervals,
+\[
+ \Delta(H)\le D^{o(1)}\min\{a^2,a^{2/3}D^{1/3}\}
+                           \le D^{2/3+o(1)} .
+\]
+On repetitions the following stronger estimate also holds
+with $n\ge1$:
+\[
+               \Delta(nH)\le(na+D)(n^2D)^{o(1)} .
+\]
+Whenever $\log a=o(\log D/\log\log D)$, the sharp
+logarithmic upper bound of \cref{thm:loss} still holds.
+It can be attained even with $a\to\infty$.
+\end{theorem}
+
+\begin{proof}
+\claim{One residual determinant.}
+For $h=\det(H-r)$ fixed, a step $r=[p,q,z]$ with
+$1\le p\le a$ satisfies
+\begin{equation}\label{eq:rimsquare}
+              |a z-pZ|^2=p\big((a-p)D-a h\big).
+\end{equation}
+This is the determinant identity with $pq=|z|^2$.
+There is at most the vertical unit besides these
+layers. For a given $p$ a zero right side permits
+at most one $z$, and a positive one at most six
+times the divisor count of an integer at most $a^2D$.
+Thus there are at most $aD^{o(1)}$ steps per $h$.
+Taking all $0\le h\le a$ already proves the $a^2$
+bound by \cref{thm:capload} for large $a$.
+Indeed $C(1+f(a-1))\le a$ eventually. For bounded
+$a$ use \cref{thm:loss}. When $\log a$ has the
+stated small order, even the full factor $O(a^2)$
+multiplying the divisor bound costs $o(\log D/\log\log D)$
+on the log scale. Apply the divisor estimate in
+\cref{thm:loss} with argument at most $a^2D$.
+
+\claim{One exceptional exit direction.}
+In the second exception of \cref{thm:capload} with
+$h>X\ge1$ we have
+\[
+                    D/a\le p=P_H(t)< D/X .
+\]
+There are $O(1+D/X^2)$ possible $t$ by
+\eqref{eq:crudecap}. For each, change unimodular
+coordinates to put $t$ at the vertical unit. In these
+coordinates write $H=[p,b',Z']$. The condition
+$B(s,t)=1$ means $s=[1,|w|^2,w]$. Thus the first
+entry of $r$ is $p-1$ and its off-diagonal is $Z'-w$.
+We may take $a$ large. By \eqref{eq:rimsquare} in the
+new basis,
+\[
+           |p w-Z'|^2=(p-1)(D-p h).
+\]
+The disk for $w$ has radius at most $\sqrt{D/p}$.
+Also $Z'-w\in x\OO$ for some $|x|^2=p-1$. Counting
+points at spacing $\sqrt{p-1}$ in this disk gives
+\[
+          O\big(f(p-1)(1+D/p^2)\big)=D^{o(1)}
+\]
+choices in the sense of an upper bound, since
+$D/p^2\le a^2/D\le3/2$. Each $w$ fixes $r$ and $h$.
+This is a count over \emph{all} $h>X$ together.
+
+Take $X=(D/a)^{1/3}$. This tends to infinity at
+least as fast as a constant times $D^{1/6}$, and
+dominates $C(1+f(a-1))$ for all sufficiently large
+$D$ in the large-$a$ regime. Counting the smaller
+determinants directly gives
+\[
+                 \Delta\le (aX+1+D/X^2)D^{o(1)}.
+\]
+This proves the second shape bound.
+
+\claim{What repetition removes.}
+Write $D'=n^2D$, $a'=na$. Every residual determinant
+at $nH$ is a multiple of $n$, since
+\[
+             \det(nH-r)=n^2D-nB(H,r).
+\]
+Use the same split with $X=\max(n,C(1+f(a'-1)))$.
+There are at most $1+X/n=(D')^{o(1)}$ possible
+smaller determinants, each contributing at most
+$a'(D')^{o(1)}$ starts. The number of directions on
+the other side is $O(1+D'/X^2)=O(1+D)$.
+This proves the repetition estimate, again treating
+bounded $a'$ by \cref{thm:loss}.
+
+\claim{A growing short side can still realize the sharp logarithm.}
+For $m\ge2$ and $N\ge1$ coprime put
+\[
+         a=m+1,\qquad H=[a,a m^2 N,0].
+\]
+For every $z$ of norm $mN$ take
+\[
+ r_z=[1,m^3N,-m z],\qquad
+ t_z=[m,N,-z],\qquad s_z=[1,mN,z].
+\]
+They are primitive by the coprimality assumption.
+We have $H-r_z=m s_z$ and $H-t_z$ has first
+entry one and off-diagonal $z$. The latter dominates
+$s_z$ since its lower entry exceeds $mN$. Hence
+the $2M$ starts $r_z,t_z$ with $M=6f(mN)$ have
+only the $M$ exits $s_z$ and the vertical unit
+available. Thus $\Delta\ge M-1$ whenever $M>0$.
+
+Take $N$ the product of the first $j$ split primes
+on the subsequence in \cref{thm:loss} and
+$m=3^{\lfloor\sqrt j\rfloor}$. Then $M=6\cdot2^j$,
+$\log D\sim j\log j$, $\log a=o(j)$ and $a\to\infty$,
+proving the last claim.
+\end{proof}
+
+The localization distinguishes two numerical questions.
+A high count of points on one ellipsoid can affect
+$|E(H)|$ with either sign relative to its leading
+prediction. It costs routes only if compatibility
+between the two ends has an actual Hall deficit.
+The power $2/3$ is an upper bound on that deficit.
+The examples here do not establish its optimality.

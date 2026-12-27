@@ -1,0 +1,187 @@
+\section{The finite change of scale from the pair spectrum}\label{sec:dispersion}
+
+We can eliminate the five calibration constants from
+an observable. The relative phases of \emph{finite}
+scaled pulses follow from the small oscillations of
+one occupation. This calculation uses real time
+throughout.
+
+\subsection{A split determined by the measured jump}
+
+Let $L$ denote $D\mathcal A$ at flat empty data, in
+radians, with $D_u\mathcal A(v)=\langle v,Lu\rangle$.
+Work in the massless prescription. Use the vector then
+tensor order of \cref{th:paircontinuum}. For $\mu>0$ set
+\[
+ z=\boldsymbol k^2-(k^0+i0)^2,\qquad
+  \log(z/\mu^2)=\log(|k^2|/\mu^2)-
+                      i\pi\,\operatorname{sgn}(k^0)\mathbf1_{k^2>0}.
+\]
+Values on the cone can be ignored in this locally
+integrable function.
+
+\begin{proposition}[Retarded response from the loss of visibility]\label{pr:split}
+The entire response has Fourier multiplier
+\begin{equation}\label{eq:logret}
+        \widehat L(k)=\frac{\mathcal P(k)}{2\pi}\log(z/\mu^2)
+                                  +P_{\rm loc}(k),
+\end{equation}
+where $P_{\rm loc}$ ranges over exactly the symbols
+\eqref{eq:calsymbol} with their free coefficients.
+The first term has a unique coefficient even if no
+growth bound on the response at infinity is stipulated.
+\end{proposition}
+\begin{proof}
+For real $u,v$, \eqref{eq:seacurv} and \eqref{eq:cspectrum}
+give
+\[
+  \langle u,(L^*-L)v\rangle=
+    \int \widehat f_u^*\,i\,\operatorname{sgn}(k^0)
+           \mathbf1_{k^2>0}\,\mathcal P(k)\,\widehat f_v\,
+                                  \frac{\dd^4k}{(2\pi)^4}.
+\]
+Indeed the integral without $i$ over the positive
+half is the particle--hole pairing, and the negative
+half subtracts its conjugate. The log term in
+\eqref{eq:logret} has precisely this adjoint difference
+and sends real tests to real densities.
+
+For causality use the dispersion identity
+\begin{equation}\label{eq:logsub}
+ \log(z/\mu^2)=\lim_{M\to\infty}
+       \int_0^M\left(\frac1{t+\mu^2}-\frac1{t+z}\right)\dd t.
+\end{equation}
+The second fraction is the boundary value of the
+retarded inverse of $\Box+t$, the first a contact.
+For a finite interval the identity follows by taking
+the upper frequency boundary value of the elementary
+primitive, giving an extra term
+$\log((M+\mu^2)/(M+z))$ on the right before passing
+to the limit. The integral of retarded kernels exists
+as a distribution, for example by the spatial Fourier
+formula with $\sin(\tau\sqrt{\boldsymbol k^2+t})/
+\sqrt{\boldsymbol k^2+t}$ for $\tau>0$. It is bounded
+there by $\tau$, uniformly in $t\ge0$. The logarithm
+boundary values also converge as distributions, by
+factoring into the two linear frequency factors and
+using local integrability of $\log|x|$ in one variable.
+The extra term tends to zero on Schwartz tests. On
+$|k|<\sqrt M/2$ in Euclidean norm this follows by
+dominated convergence. On the complement the bounded
+arguments and positive logarithms have at most
+polynomial growth in $M,|k|$, while the negative
+logarithms of the absolute values of the linear
+factors have uniformly bounded integral on the unit
+neighborhoods of their zeros at fixed $\boldsymbol k$.
+Rapid decrease absorbs these bounds. This proves
+retarded support, preserved on applying $\mathcal P$.
+
+The difference from $L$ is now symmetric and retarded,
+hence supported on the diagonal. Translation
+invariance makes it a constant-coefficient differential
+operator by the point-support theorem for distributions.
+This also proves temperedness of $L$. Both parts kill
+the flat gauge and coordinate directions, since the
+force itself vanishes at flat by the scaling and frame
+conditions. Indeed the flat force is constant in
+spacetime and can have only a metric multiple. Such
+a term scales as $r^{-4}$ after integration and
+is excluded. The log term has the stipulated scaling
+with one logarithm, so only the top weights of the
+polynomial survive. The rest-frame calculation of
+\cref{th:calibration} identifies them. Each is attainable
+by the corresponding local phase.
+\end{proof}
+
+On a transverse spatial polarization at spacelike
+$z>0$ the logarithmic terms in the two rows are
+\begin{equation}\label{eq:staticlog}
+       -\frac{T_W}{24\pi^2}z\log(z/\mu^2),\qquad
+        \frac{d}{1280\pi^2}z^2\log(z/\mu^2)
+\end{equation}
+with the metric also trace-free. For the first one
+the coefficient is exactly the occupied contribution
+$(-2T_W/3)/(16\pi^2)$ of \eqref{eq:betaform}. The
+different sign for the shear follows from
+the extra power of $-z$. There is no adjoint loop in
+the occupied line. Its presence in the signed magnetic
+comparison required the neutral excitations as well.
+
+
+\subsection{The same comparison for an entire pulse}
+
+Identify the packet spaces by free solutions in the
+flat past, so free time evolution to a chosen reference
+cut is included. The dilation $R_r$ on these solutions
+is $\psi(x)\mapsto r^{3/2}\psi(rx)$. It is unitary,
+preserves the negative frequency projector and acts
+trivially on private positions. Let $U_r$ be its
+occupied implementation fixing the vacuum, obtained
+by exterior powers on particles and holes. Define
+\begin{equation}\label{eq:dilfunctional}
+       \D_{\rm dil}(b)=\frac{M_{T_W}(b)}{12\pi^2}
+                              +\frac{d\,B_2(b)}{640\pi^2}.
+\end{equation}
+
+\begin{theorem}[A scale comparison without adjustable coefficients]\label{th:scaled}
+At every smooth pulse in the chart and at every $r>0$,
+the normalized implementers obey
+\begin{equation}\label{eq:rundil}
+          V_{b_r}=\exp\big(-i\log r\,\D_{\rm dil}(b)\big)
+                                    U_r V_b U_r^* .
+\end{equation}
+This holds for every invariant massless prescription,
+at full strength, including where the vacuum overlap
+vanishes. The equation is an operator identity and also
+applies to the actual incoming graph when the packet
+is scaled along with the pulse.
+\end{theorem}
+\begin{proof}
+Uniqueness of Weyl propagation gives
+$S_{b_r}=R_r S_b R_r^*$. In particular
+$U_r^* V_{b_r} U_r$ is another normalized lift at $b$.
+For fixed $r$ its connection $\mathcal A_{b_r}(u_r)$
+has the same causal, covariance and scaling properties.
+The relative phase thus satisfies \cref{th:calibration}.
+
+At flat, dilating both tests in \eqref{eq:logret}
+cancels the homogeneous weights of the tensors against
+the measures and test weights. The substitution $k\mapsto r k$
+adds $2\log r$ to the logarithm and changes none of
+the local terms after integration. Thus the change of
+response has symbol
+\[
+                    \frac{\log r}{\pi}\,\mathcal P(k).
+\]
+By \eqref{eq:calsymbol} this is exactly the Hessian
+of $\log r\,\D_{\rm dil}$. The uniqueness part of
+\cref{th:calibration} gives the formula at every pulse.
+In particular no undetermined higher order in either
+field occurs. For the incoming graph, its projections
+and distinguished vector transform under $R_r$ when
+the packet $z$ in \eqref{eq:realhole} is so transformed.
+The extra occupied factors consequently acquire no
+further phase in this identification.
+\end{proof}
+
+The scalar on the right of \eqref{eq:rundil} cancels
+in the relative comparison of two occupations. In
+the single preparation it is measurable by coherent
+histories. For the full upper output include the
+bosonic term $2\pi I_{\rm b}$. The gauge part is
+unchanged under scaling, and the Einstein integral
+acquires a factor $r^{-2}$. Thus the additional phase
+in radians, in the same $e^{-iF}$ convention, is
+\[
+         2\pi(r^{-2}-1)\int \rho\,R_g\,\dd^4x .
+\]
+No choice of the five constants can cancel the vacuum
+logarithm. For example the gauge square is nonzero
+for a transverse spatial potential of sufficiently
+slow compact time dependence and nonzero curl. One
+may vary $r$ continuously to read the phase even with
+an integral ambiguity on a single observation. The
+unit of scale and the values of the constants at a
+chosen scale remain separate questions. In particular
+this integrated experiment alone cannot read a local
+Euler trace term.

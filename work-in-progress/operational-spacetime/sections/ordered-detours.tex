@@ -1,0 +1,268 @@
+\section{A directional test by sorting two detours}
+\label{sec:sorteddetours}
+
+There is a test for the sharp inequality using a pair
+of slopes on the same line. It gives a better universal
+bound and settles certain directions in arbitrary
+dimension. Use the mean convention at $y$ on
+$\ker\alpha_y$ and let $z$ be a nonzero tangent.
+After changing its sign if needed, take
+$\lambda\in S_y$ with $\lambda(z)=M_y(z)=M$.
+Use the nonnegative price
+$f=\sigma_y+\lambda$ on the tangent plane and let
+$s$ be the half round-trip norm. Write
+\[
+ \begin{aligned}
+   a&=D f(U)[z],& b&=D f(-U)[z],\\
+   g&=(a-b)/2=D s(U)[z],&
+   u&=(f(U)-f(-U))/2=f(U)-1 ,
+ \end{aligned}
+\]
+for cone measure on $s(U)=1$. In $b$ we evaluate
+the gradient at the opposite point before applying
+it to $z$. Thus $a,b\ge0$, $|u|\le1$, and $a,b$
+have the same mean $M$.
+
+\begin{theorem}[Ordered detour covariance]\label{thm:sorteddetours}
+Set $Q=\operatorname{Cov}(\max(a,b),\min(a,b))$.
+Then
+\begin{align}
+ M/d &=\mathbb E[u g],\label{eq:heightmoment}\\
+ H_y(z,z)/d&=(\mathbb E|g|)^2-Q,\label{eq:sorted}\\
+ H_y(z,z)&\ge\frac{2M^2}{d(d+1)\mathbb E u^2}
+                         \ \ge\ \frac{6M^2}{d(d+5)} .
+                                            \label{eq:improved}
+\end{align}
+In particular $Q\le0$ suffices for the sharp
+\eqref{eq:sharpwidth}. The exact allowance for a
+positive covariance is
+$(\mathbb E|g|)^2-(\mathbb E[u g])^2$.
+\end{theorem}
+\begin{proof}
+The degree-one function $f-s$ has derivative along $z$
+of mean $M$ on the norm ball. Integral means of
+degree-zero functions on the ball equal their cone
+means. Integration by parts on the ball gives
+$d\,\mathbb E[u g]$ for the same derivative mean.
+Indeed on the boundary $D s$ is the outer unit
+normal divided by its scalar product with the
+boundary point. The cone measure weights area by
+this scalar product divided by $d$ times the volume.
+Both formulas apply to Lipschitz convex bodies by
+the divergence theorem and differentiability almost
+everywhere. This proves \eqref{eq:heightmoment}.
+
+Sorting preserves the product and changes the means
+to $M\pm\mathbb E|g|$. Since
+$H_y(z,z)=d(M^2-\mathbb E[ab])$ by
+\cref{eq:countH}, this proves \eqref{eq:sorted}.
+For the first bound in \eqref{eq:improved}, note
+that $2\mathbb E g^2=v_y(z)+H_y(z,z)/d$.
+Use $v_y(z)\le H_y(z,z)$ from \cref{thm:logbridge}
+and Cauchy--Schwarz in \eqref{eq:heightmoment}.
+
+For the final bound take a uniform point $X$ of
+$B_y=[-y,y]$. The density of $\lambda(X)$ on
+$[-1,1]$ is even and nonincreasing from zero to one
+by Brunn--Minkowski on the sections. Thus
+$\mathbb E\lambda(X)^2\le1/3$ by comparison with
+the uniform density. In coordinates along $y$ the
+chord over $rU$ has length $2(1-r)$ and midpoint
+of height $r u$ in the $\lambda$ coordinate. Hence
+\[
+ \lambda(X)\ \stackrel{\rm law}{=}\ r u+(1-r)T ,
+\]
+where $U,r,T$ are independent, $T$ is uniform on
+$[-1,1]$ and $r$ has density $d(d+1)r^{d-1}(1-r)$
+on $[0,1]$. On taking second moments,
+\[
+    \frac{d(d+1)\mathbb E u^2+2}{(d+2)(d+3)}
+                                      \le\frac13 .
+\]
+This yields $\mathbb E u^2\le(d+5)/(3(d+1))$
+and proves the theorem.
+\end{proof}
+
+The test can be phrased directly in terms of the
+detour experiment. Use a far request and its reversal
+with the same near input $z$. Each limiting extra
+time is the same constant minus the corresponding
+slope. Sorting the two extra times reverses the
+order and preserves the covariance $Q$. A common
+clock tilt changes neither this covariance nor the
+absolute difference. Independent far requests would
+lose the product in \eqref{eq:sorted}.
+
+\begin{corollary}[Transverse sections of one shape]
+\label{cor:axial}
+Let $d\ge2$. Suppose the spatial price, up to a
+linear summand, is of the form
+$\Phi(t,\|x\|)$ at $t z+x$ for a norm on a
+complement of $\R z$. Then \eqref{eq:sharpwidth}
+holds on the axis $z$. Equality on that axis
+occurs precisely when, with the sign and supporting
+clock chosen below,
+\[
+                  f(t z+x)=c(t+R\|x\|)_+
+                      \qquad(c,R>0).
+\]
+This is a product of one positive clock and the
+cone over a norm ball.
+\end{corollary}
+\begin{proof}
+The mean convention removes the linear term in
+$x$ by reflection. A supporting price giving the
+smallest axial slope can be averaged with its
+reflection in $x$ so that its transverse part is
+zero. Use its negative for $\lambda$ on the
+tangent plane. Then $f$ has the same form, with
+smallest axial slope zero. Put $F(t)=f(t z+x_0)$
+for any $\|x_0\|=1$. This is convex, nonnegative
+and nondecreasing. Away from the axis, the ordered
+slopes at $t z+x$ are
+\[
+             F'(\tau),\quad F'(-\tau),
+                  \qquad \tau=|t|/\|x\|.
+\]
+One is nondecreasing and the other nonincreasing.
+Their covariance is nonpositive by taking the
+product of differences on two independent trials.
+The law of $\tau$ has a positive density on
+$(0,\infty)$ by ordinary radial integration in $x$
+and the change $|t|=\tau\|x\|$.
+
+For equality we need $Q=0$ and $u g=|g|$
+almost surely. We have $F(0)>0$ since
+$s(x_0)>0$. For every $\tau>0$ with $F(-\tau)>0$
+the two slopes must agree wherever both derivatives
+exist. Otherwise the strict gap persists on
+a positive measure set and $|u|<1$ there. Hence
+$F$ is affine on the symmetric interval so obtained.
+This interval cannot be the whole line, since then
+nonnegativity forces the slope to vanish and the
+round-trip cost on the axis would be zero. Let $R$
+be its positive endpoint. Continuity and monotonicity
+give $F(-R)=0$ and $F(t)=0$ for $t\le-R$.
+The second ordered slope therefore drops from
+$c=F(0)/R$ to zero. Zero covariance forces the
+first to be constant, again by the independent
+difference formula. This gives the claimed price
+by homogeneity and continuity. Conversely the
+displayed price has constant larger slope and
+$|u|=1$ whenever the slopes differ, with $u g\ge0$.
+The two inequalities for its cone are $a\ge0$
+and $a/c-t\ge R\|x\|$ in the clock coordinate $a$
+for this price. They give the asserted product.
+\end{proof}
+
+\subsection{Recognizing one independent clock}
+
+Minimal mean absolute difference has a rigidity of its
+own. It removes the assumption on the transverse
+directions in \cref{cor:axial}.
+
+\begin{theorem}[One factor from one direction]
+\label{thm:onefactor}
+Let $d\ge2$. If $\mathbb E|g|=M/d$ then $Q\le0$
+and \eqref{eq:sharpwidth} holds at $z$.
+The two equalities
+\[
+       d\,\mathbb E|g|=M,\qquad d\,H_y(z,z)=M^2
+\]
+hold together precisely for a price of the form
+\begin{equation}\label{eq:productprice}
+          f(t z+x)=c(t+P(x))_+,\qquad c>0 ,
+\end{equation}
+on a complement of $\R z$, with $P$ finite
+sublinear and $P(x)+P(-x)>0$ for $x\ne0$.
+The cone has such a direction at some observer
+if and only if it splits as a product of a ray
+with a proper cone. In that case each observer has
+such a direction.
+\end{theorem}
+\begin{proof}
+The slope of $f$ along $z$ is nonnegative everywhere
+it exists. Also $f(-z)=0$ and $f(z)>0$.
+For a nonzero transverse $x$ the two functions
+\[
+             f(t z+x),\qquad f(-t z-x)
+\]
+are respectively nondecreasing and nonincreasing in
+$t$. On the open set where both are positive the
+derivative in $t$ of their sum vanishes almost
+everywhere. Indeed there $|u|<1$ on normalizing to
+the sphere, and equality in \eqref{eq:heightmoment}
+with $\mathbb E|g|$ requires $g=0$. The assertion
+holds on the full open set in space by homogeneity.
+On every open box inside it the sum is constant along
+each $t$-line by Fubini, local Lipschitz continuity
+and then continuity in $x$.
+
+For each $x\ne0$ the overlap is a nonempty bounded
+open interval. The first function tends to infinity
+at the positive end of the real line, the second at
+the negative end, and they cannot both be zero
+anywhere by definiteness of $s$. The constancy just
+proved rules out an unbounded overlap. By convexity
+both functions are affine on that interval. The
+first has positive slope, since it vanishes at the
+left endpoint and is positive inside.
+
+This slope is locally constant as $x$ varies.
+On a box inside the overlap, convolve $f$ with a
+smooth approximate identity on smaller boxes.
+The positive semidefinite Hessian of each smoothing
+has zero $tt$ entry, hence zero mixed entries in
+that row. Its $t$ derivative is constant there.
+Take differences between two heights and pass to
+the uniform limit to get the same result for $f$.
+For transverse dimension at least two the punctured
+transverse space is connected. For dimension one
+the slopes on the two sides agree by reversal and
+the constancy of the sum. Denote the common slope
+by $c>0$.
+
+Thus on the overlap the ordered pair is $(c,c)$.
+Off the overlap it is $(a_*,0)$ with $a_*\ge c$
+almost everywhere, by monotonicity of the derivative
+of a convex function. Both regions have positive
+measure, since the overlap is open and the price on
+one side becomes zero beyond its finite endpoint
+on each line. Consequently $Q\le0$, with equality
+only if $a_*=c$ almost surely. Under this last
+condition each first function is the positive part
+of an affine function of slope $c$, first on almost
+every line by absolute continuity and then on all
+lines by continuity. More explicitly the identity
+\[
+        f(t z+x)=\big(f(T z+x)-c(T-t)\big)_+
+                  \qquad (T>t)
+\]
+extends from those lines to every $x$. Therefore
+$P(x)=\lim_{T\to\infty}(f(T z+x)/c-T)$ exists
+and is finite. It is convex as a pointwise limit
+and positively homogeneous by scaling $T$.
+The nonempty overlap gives $P(x)+P(-x)>0$.
+Conversely \eqref{eq:productprice} gives the two
+equalities directly from the ordered pairs and
+\eqref{eq:heightmoment}.
+
+In the time coordinate $a$ for the price $f$ the
+cone is now given by $a\ge0$ and $a/c-t\ge P(x)$.
+These are product coordinates. Conversely in a
+product, normalize the first factor at the given
+observer, and split the other cone along its own
+component of the observer. The two conditions take
+the form $a\ge0$ and $a-t\ge P(x)$. On translating
+back to the mean price convention, differences
+of opposite slopes are unchanged. In the displayed
+frame the two slopes take values zero and one and
+the larger is always one. If the first is zero
+with probability $e$, their common mean is $1-e$
+and $\mathbb E|g|=e$. The same integration by parts
+as in \eqref{eq:heightmoment} gives $1-e=d e$
+since $u g=|g|$. Thus the maximum centered
+absolute slope is $1-e$, attained at the supporting
+clock $a$, as required. This proves the assertion
+at every observer.
+\end{proof}

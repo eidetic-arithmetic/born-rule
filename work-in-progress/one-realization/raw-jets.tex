@@ -1,0 +1,367 @@
+\section{The same rows in the ordered and finite experiments}\label{sec:rawjets}
+
+A possible gap remains between precise readings at real
+stations and the arithmetic experiment. A collection of
+residues by itself need not have any well-defined real
+values. Conversely a smooth choice of the observed fields
+does not provide rational representatives close to a
+\emph{specified} choice of all the rows. We prove the
+approximation result for the rows themselves. The next
+section uses it to start from finite sets of lists without
+assuming a manifold of stations.
+
+\subsection{How many output rows?}
+
+As in \cref{sec:lifts} use the unit observer. Write
+$Q=Q_0$ for the remaining $N$ rows and
+\[
+ D=I-\psi\chi-Z^*Z,\qquad
+ B=\beta+\gamma\otimes I_W-\psi\,\dd\chi-Z^*\dd Z .
+\]
+Here $\beta$ is the desired skew one-form, for example
+$\delta^{-1}E\otimes I_W+I_2\otimes\pi A$.
+The equations for the remaining rows are just
+\begin{equation}\label{eq:rawtarget}
+             Q^*Q=D,\quad Q^*\dd Q=B,\qquad
+                        \dd D=B+B^* .
+\end{equation}
+The last identity holds on the inputs. All adjoints use
+the indicated constant prices. The output price on $Q$
+is ordinary.
+
+\begin{theorem}[The rank threshold suffices]\label{th:rawsmooth}
+For any smooth inputs of \eqref{eq:rawtarget} with
+$D(0)>0$ there is a local smooth solution with
+$(Q,\partial_0Q,\ldots,\partial_3 Q)$ of full column
+rank using exactly $N=5m$ rows. This is sharp under
+this regularity requirement.
+\end{theorem}
+\begin{proof}
+Work first on the four-torus. Consider the map on smooth
+matrices
+\[
+ {\cal L}(Q)=\big(Q^*Q,\ \tfrac12(Q^*\dd Q-\dd Q^*Q)\big)
+\]
+into Hermitian matrices and skew one-forms. On the open
+set of full rank at every point, a linear right inverse
+of the differential at $Q$, on data $(H,C)$, is given by
+solving pointwise for $V$ from
+\[
+             Q^* V=H/2,\qquad
+             V^*\partial_i Q=C_i/2 .
+\]
+Indeed the first variation of the skew entry is
+$V^*\dd Q-\dd Q^* V+\dd(Q^*V-V^*Q)/2=C$.
+This right inverse is a smooth tame family on the open
+set, as is the original differential operator. More
+explicitly the function spaces are spaces of sections
+of finite-dimensional bundles on a compact manifold.
+The formulas are compositions of first derivatives,
+products and smooth matrix substitutions where the
+inverted determinant is bounded away from zero locally.
+Differentiating them any fixed number of times gives the
+same types of operations in the enlarged list of arguments.
+The ordinary smooth tame estimates follow from the
+product and composition estimates in the $C^n$ grading,
+with a shift of one for the first derivatives.
+The surjective Nash--Moser theorem therefore applies,
+for example
+\href{https://www.mat.univie.ac.at/~michor/apbookh-ams.pdf\#page=569}{Kriegl
+and Michor, Proposition 51.19}.
+
+Choose a constant $m$-row square root $J$ of the input
+price $D(0)$, so $J^*J=D(0)$. A regular preimage of
+$(D(0),0)$ on the torus is
+\[
+ Q_*=\frac{1}{\sqrt5}
+  \left(e^{-i\sum_j x^j},e^{ix^0},e^{ix^1},e^{ix^2},e^{ix^3}
+                                                     \right)^t\otimes J .
+\]
+Its five frequencies are affinely independent and sum
+to zero. The former gives full rank and the latter
+annuls the one-form. On a coordinate ball take
+$D(\epsilon x)-D(0)$ and the pullback of $(B-B^*)/2$
+by $x\mapsto\epsilon x$. Multiply both by a fixed cutoff
+equal to one on a smaller ball and extend by zero.
+These perturbations tend to zero in every smooth norm,
+including order zero for the one-form because of the
+pullback factor. Local surjectivity gives regular
+preimages for small $\epsilon$. Restrict, undo the
+rescaling and use $\dd D=B+B^*$ to recover $B$ itself.
+The rank condition has $5m$ columns.
+\end{proof}
+
+For the selected signal this uses $450$ remaining rows,
+in addition to the mark and reset. This minimum concerns
+the rank condition in \eqref{eq:L}. The extra disjoint
+minor for the particular pair experiment in
+\cref{th:select} still needs at least $6m$ remaining rows.
+With $6m$ one can arrange both minors at the center by a
+constant isometric embedding of the $5m$ rows, splitting
+off a copy of the column span of $Q(0)$ into the extra
+$m$ rows with nonzero weight on each copy. Both minor
+conditions persist locally.
+
+\subsection{Solving for all Taylor entries over the price field}
+
+A jet of degree $n$ in the next lemma means $Q,D$ through
+degree $n$ and $B$ through degree $n-1$. We keep the full
+condition $\dd D=B+B^*$ in the available degrees. Use
+ordinary homogeneous coefficients throughout.
+
+\begin{lemma}[Rational lifting close to prescribed rows]\label{le:rawarith}
+Suppose $N\ge5m$ and a real regular solution jet of
+\eqref{eq:rawtarget} is given, with $n\ge2$. For inputs
+over $F$ approaching its inputs and obeying the displayed
+compatibility, one can choose regular solution jets over
+$F$ approaching the given rows. This works with the same
+number of positions and either or both of the indicated
+open minor conditions when present. One may also prescribe
+$B$ through degree $n$ with $D$ through $n+1$ and require
+$\dd Q^*\wedge\dd Q=\dd B$ through $n-1$, provided the
+given real jet has this property. Such a jet extends
+formally for any continuation of these compatible
+inputs.
+\end{lemma}
+\begin{proof}
+Let $Q_c=Q(0)$ and $Q_i=\partial_i Q(0)$. The required
+Gram blocks of $(Q_c,Q_0,Q_1,Q_2,Q_3)$, using $Q_i$ here
+only for the four derivatives, are
+\begin{equation}\label{eq:initialgram}
+ Q_c^* Q_c=D(0),\quad Q_c^* Q_i=B_i(0),\quad
+             Q_i^* Q_j-Q_j^*Q_i=(\dd B)_{ij}(0).
+\end{equation}
+They follow also by applying $\dd$ to \eqref{eq:rawtarget}.
+Choose the free Hermitian parts of the last blocks over
+$F$ close to their given values. In ordinary Gram
+coordinates multiply each block on the left by the
+fixed input price matrix. This gives a positive Hermitian
+matrix. The very last diagonal scalar, in the last
+derivative block, can be left unspecified.
+
+Realize its first $5m-1$ columns and rows exactly as a
+Gram matrix in $F^N$. Indeed after Hermitian elimination
+each positive rational diagonal value $c$ can be realized
+on the remaining orthogonal complement of $F$-dimension
+at least two. Its positive rational quadratic form minus
+$c t^2$ is indefinite of dimension at least five, so
+Meyer's theorem gives a rational isotropic vector. Its
+last coordinate is nonzero. This is the
+\secsrc{counted-events}{66}{norm argument for counted
+events} on a varying complement. The resulting columns
+can be chosen close to those prescribed. Over $\C$ use
+continuous Gram factorization near the given independent
+columns. Any two factorizations of that size differ by
+a unitary on the left. Unitaries over $F$ are dense by
+the Cayley transform of skew matrices, first avoiding
+the eigenvalue $-1$. Now the last column has prescribed
+pairings with the others, solved by a linear system over
+$F$. Its free orthogonal component can approximate the
+given one. The resulting last diagonal is allowed, and
+full rank is open.
+
+Here is the higher-order step. Suppose a polynomial $Q$
+through degree $r-1$, $r\ge2$, solves the one-form and
+its exterior derivative through degree $r-2$. This holds
+at $r=2$ by \eqref{eq:initialgram}. Form the homogeneous
+errors
+\[
+ R=[B-Q^*\dd Q]_{r-1},\qquad
+ S=[\dd B-\dd Q^*\wedge\dd Q]_{r-1}.
+\]
+Both are closed. For the first use the derivative
+equation one degree below, and for the second use
+$\dd^2=0$. Also $S$ is skew by compatibility. Choose
+homogeneous primitives of degree $r$ by contraction with
+the radial vector field divided by $r$ and $r+1$
+respectively. Write these primitives as $V$ and
+$\sum_i C_i\dd x^i$, with $C_i$ skew.
+
+Add a homogeneous term $U$ of degree $r$ solving
+\begin{equation}\label{eq:rawstep}
+          Q_c^* U=V,\qquad
+          U^*Q_i-Q_i^*U=C_i .
+\end{equation}
+This is always possible. Choose the Hermitian parts of
+$Q_i^*U$ freely and solve by the fixed full-rank stack,
+coefficient by coefficient. The new one-form term is
+$\dd V$. The derivative correction is
+$\dd(U^*\dd Q^{[1]}-(\dd Q^{[1]})^*U)$, where $Q^{[1]}$
+is the linear term. It gives exactly $S$.
+The squared-price equation follows by differentiation
+and its constant value. At the last step $r=n$ only the
+first equation of \eqref{eq:rawstep} is needed if the
+next derivative data are absent.
+
+To track any prescribed solution at an intermediate
+step, its own term need not give the particular primitive
+$C$ above. The difference is a closed skew one-form
+of degree $r$, hence the differential of a skew homogeneous
+polynomial of degree $r+1$. Add a nearby such differential
+over $F$ to the chosen primitive. All remaining free
+entries can likewise be approximated, since a fixed
+nonsingular minor solves the system continuously. The
+zero-form primitive $V$ is already unique in positive
+degree. This proves approximation at every step.
+
+With the extra derivative condition, use both equations
+also at $r=n$, then continue at $r=n+1$ and indefinitely.
+It is important to impose that condition for extension.
+The degree $n-1$ of $\dd Q^*\wedge\dd Q$ is fixed by
+the specified rows through degree $n$, and cannot be
+corrected by any higher term.
+\end{proof}
+
+\begin{proposition}[Convergent extension of prescribed rows]\label{pr:rawanalytic}
+For analytic inputs any regular jet with the extra
+derivative condition of \cref{le:rawarith} extends to
+an analytic solution. When the input series and jet
+are over $F$ so is the resulting series.
+\end{proposition}
+\begin{proof}
+Induct on the number of coordinates, starting with
+the prescribed value at a point. Restrict the task
+to the coordinate plane $t=0$ for the last coordinate
+$t$, using the tangential one-form. This gives the
+analytic initial rows by induction. For spatial indices
+$i$ solve for $V=\partial_t Q$ by
+\[
+ Q^*V=B_t,\qquad
+ (\partial_iQ)^*V-V^*\partial_iQ=(\dd B)_{it}.
+\]
+Give the Hermitian parts of $(\partial_iQ)^*V$ and the
+remaining free rows of $V$ as polynomials with the
+prescribed coefficients through $n-1$. These are obtained
+from the supplied jet. A nonsingular minor of the
+tangential stack solves the equations for all components
+of $V$. The result has analytic right side in
+$x,t,Q,\partial_iQ$. Cauchy--Kowalevski applies in real
+coordinates. The squared-price equation propagates by
+compatibility, and
+\[
+ \partial_t(Q^*\partial_i Q-B_i)
+               =\partial_i(Q^*\partial_t Q-B_t)=0
+\]
+by the second equation. The given jet satisfies these
+evolution equations through $n-1$ because the derivative
+condition was imposed. Uniqueness of the recursion
+reproduces it, and every step preserves the arithmetic
+coefficients.
+\end{proof}
+
+\begin{theorem}[Simultaneous approximation and completion]\label{th:rawboth}
+Take any smooth regular list observing an ordinary
+solution with $\Lambda=0$, in any local coordinates with
+the unit observer. At a point its raw jet through any
+fixed degree $n\ge3$ can be approximated arbitrarily
+closely by raw jets over $F$ of the \emph{same size}
+with the following simultaneous properties.
+\begin{enumerate}
+\item They are jets of analytic lists observing solutions,
+with all Taylor coefficients over $F$ at the point.
+\item At every sufficiently large good split prime each
+jet is the literal prefix of a record in the finite box,
+including the reflected entries. The finite order
+comparison can be continued on the original signal
+through degree $n-3$. With both minors present the
+same retained field entries pass the signed pair test
+using the corner and coframe section of the approximant.
+\end{enumerate}
+The exceptional primes may depend on the one approximant
+and order. The observations and raw entries are reduced
+from the same coefficients.
+\end{theorem}
+\begin{proof}
+First approximate the observed histories in the needed
+finite orders by analytic ones with arithmetic Taylor
+coefficients. Here are details for arbitrary coordinates.
+Use a local spacelike beginning, Gaussian coordinates
+and temporal gauge. At the center take the four axes
+dual to the given coframe in the arithmetic basis of
+$\Herm_2(F)$, with diagonal metric $(1,-1,-1,-3)$,
+choosing the beginning tangent to the three spatial
+axes. Use an algebraic coframe section equal to this
+frame at the center, for instance by the symmetric
+matrix root at the identity. The free data calculation
+of \cref{th:cauchy,cor:recover} works with these diagonal
+units. Approximate sufficiently many free coefficients
+by rationals and complete the free functions by
+polynomials. All recursive calculations are then in
+rational components over the given price field. The
+volume can be divided throughout by its constant value.
+Both Cauchy constructions are analytic.
+
+Return to the desired coordinates and gauges. The
+coordinate change may be approximated to higher order
+by a polynomial over $\Q$ with invertible first
+derivative. The gauge and spin changes based at the
+center may be written locally as exponentials of Lie
+algebra entries. Their constant values can be made the
+identity by using the original initial internal frame
+and the indicated choice of axes. Approximate their
+logarithms by based polynomials in rational Lie algebra
+coordinates. Exponentiation at zero preserves arithmetic
+Taylor coefficients. This construction can approximate
+any specified finite jet of $E,A,\psi$ in the original
+labels. Taking extra orders covers all derivatives of
+the coordinate or frame change. The two orientations
+of the clock use their corresponding arithmetic bases.
+
+Approximate the marked block independently by an
+analytic polynomial to the required higher order.
+Insert the observed entries in \eqref{eq:rawtarget}.
+The positive and rank conditions persist. The original
+smooth jet satisfies the extra derivative condition.
+Apply \cref{le:rawarith,pr:rawanalytic} to approximate
+the remaining rows and extend the resulting jets.
+This proves the first assertion including the raw
+price adjoints.
+
+For the finite assertion take the arithmetic prefix
+one degree farther than $n$ before reduction, excluding
+its poles. Use the split description in \eqref{eq:rows}.
+Fill the first rows, marks, source and the observed
+coframe and connection to the box arbitrarily above
+their needed orders, using the specified coefficients
+through $n+1$ where derivatives will be taken. Choose
+the free columns of $Y_0$ to agree through $n$ and
+solve for the others using the distinguished minor.
+Both equations through $n$ are already satisfied
+by the original series. Hence all solved columns agree
+through $n$ by the same inversion. In particular the
+full starred prefix is preserved. The second minor,
+if present, stays invertible after excluding finitely
+many more primes. Equations through $n-3$ require
+observed metric and connection only through $n-1$
+and source through $n-2$. They hold by reduction.
+To apply the pair test in exactly the original labels,
+write $\bar E$ for the filled coframe and $\bar g$ for
+its metric. Use the corner $\bar g(0)$ and throughout
+that comparison fix the section
+\[
+             E(g)=\bar E(\bar g^{-1}g)^{1/2}.
+\]
+This realizes $g$ by symmetry of the root with respect
+to $\bar g$, uses only the root at identity and is
+algebraic in the undifferentiated variable $g$. It
+recovers $\bar E$ on the chosen metric, including any
+nonconstant frame rotation. A single preassigned section
+for all centers would generally lose this property.
+Use \cref{th:carry,th:select} to conclude. An independently
+fixed larger order of the equations can also be tested
+by reducing a correspondingly longer prefix of the
+same analytic germ and excluding its additional poles.
+\end{proof}
+
+One can also begin with completely arithmetic analytic
+germs, without a smooth list to approximate. Use
+arithmetic free data in \cref{th:cauchy}, a small
+constant invertible mark and the required $\beta$.
+In \eqref{eq:initialgram} take sufficiently large
+positive diagonal derivative blocks to make the
+matrix positive and use the same last-column freedom.
+The higher recursion and analytic extension apply.
+Thus even at the regular rank threshold there are
+common arithmetic realizations with simultaneous
+charge, noncommuting curvature and gravitational
+response.

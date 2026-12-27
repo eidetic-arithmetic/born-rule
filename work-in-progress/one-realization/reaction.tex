@@ -1,0 +1,531 @@
+\section{Reaction of the actual occupied preparation}\label{sec:reaction}
+
+We can now put back the single reference whose phase
+was cancelled in \eqref{eq:pairdet}. This is a change
+of the observable. A response with the commutator
+held fixed as in \cref{th:balance} could keep only
+commuting force fluctuations. Here the force has its
+own commutator, and the causal propagator of the geometry
+must change. We derive the coefficient which makes both
+measurements consistent.
+
+\subsection{One source including the occupied reference}
+
+Use the lift of \cref{th:descent}, without the explicit
+bosonic phase, and the actual $Q_0,Q_1$ of \cref{sec:influence}.
+Write $\mathcal A_j$ for the vacuum connection in radians
+evaluated instead on $V_b\Omega_j$. These preparations
+are finite changes of the fixed reference, independent of
+$b$ on the incoming cut. Define the real force in action
+units $m_b=\mathcal A_0/(2\pi)$, a one-form on the two
+neutral fields. Put
+\[
+     p=P_- z,\qquad q=(1-P_-)z,\qquad
+               l_b(u)=(1-Q_0)X_u Q_0 .
+\]
+Then
+\begin{align}
+  2\pi m_b(u)&=\mathcal A_b(u)-
+                  \frac{i(p,X_u p)}{1-\|q\|^2},             \label{eq:realhole}\\
+  \mathcal A_1(u)&=2\pi m_b(u)+i(z,X_u z),                 \label{eq:countonce}\\
+  \langle u,(R^+-R^-)v\rangle
+     &=\frac1\pi\operatorname{Im}\Tr(l_b(u)^*l_b(v)),
+     \qquad R^+v=D_v m,\quad R^-=(R^+)^* .                  \label{eq:singlejump}
+\end{align}
+For operator arguments we pair a variation with a
+density in either order. These identities follow from
+\eqref{eq:hole}, \eqref{eq:difference} and the single-line
+curvature calculation \eqref{eq:seacurv}. Indeed on a
+finite change of occupation the change of the connection
+is $i$ times the trace of the occupation difference against
+$X_u$, by the differentiated creation and removal
+identities. Only the physical compression contributes.
+Equivalently differentiate the finite changed wedges by
+the product rule with the unchanged complement retained
+on both sides. One may rotate the initial occupied
+projection in a finite span of smooth modes and use
+local graph choices on the common complement. This works
+also for the infinite reference by the Sobolev estimates
+of \cref{lem:movesea}. The missing occupation in
+\eqref{eq:realhole} is essential if $p\ne0$.
+The added term is the force of a fixed smooth propagated
+packet times a real constant. It has retarded variation
+by the Cauchy problem, smooth transposed variation by
+\eqref{eq:singlejump}, and both Ward identities by the
+Weyl equation. The same properties therefore hold for
+the whole reference force.
+
+Write $Y=(b,\psi)$ in real field coordinates including
+the adjoint convention. Let $\mathfrak E$ be the Euler
+density of \eqref{eq:law} and let $\iota$ take the two
+neutral entries of a change. Consider
+\begin{equation}\label{eq:meanreaction}
+             \mathfrak E(Y)+t\,\iota^* m_b=0 .
+\end{equation}
+At $t=0$ this is the field law of the relative comparison.
+At $t=1$ with $\psi$ propagated from $z$, the neutral rows
+are \emph{exactly} the mean phase condition for
+$e^{-2\pi i I_{\rm b}(b)}V_b\Omega_1$,
+by \cref{eq:force,eq:countonce} with the two contributions
+in the same units. This assertion about the measured
+equation holds for arbitrary allowed $b$. We next prove
+existence in a series in $t$, and later fix its relation
+to the strength of the measured noise.
+
+\subsection{Continuing the same incoming signal}
+
+Take an actual smooth solution in the regular curvature
+region of \cref{th:regular}. First embed an open part
+in a compact experiment as in \cref{th:force}, with the
+incoming packet $z$ propagated to the actual signal
+there. Then choose a small diamond $O$ inside this
+part, causally convex for the \emph{extended} reference
+metric. This excludes any return through the exterior.
+Use a smaller causally convex
+laboratory $V$ with compact closure inside $O$. We can
+take $V$ star-shaped in a coordinate ball, for example
+a small double cone of a slightly wider constant cone
+in that ball. Choose the ball and $O$ so that the
+required compact causal diamonds lie inside the evolution
+chart. We use future and past with respect to the initial
+metric for supports of formal coefficients.
+
+\begin{lemma}[Neutral extension without a fictitious matter source]\label{lem:neutralext}
+Let $K$ be the original gauge generator on $O$. Suppose
+a smooth neutral density $f$ defined on $O$ obeys
+$K^*\iota^* f=0$ on $V$. There is a compact smooth
+neutral density $f'$ on $O$ which agrees there with
+$f$ and obeys the identity everywhere on $O$.
+The support can lie in one fixed compact neighborhood
+of $\overline V$ in the coordinate ball.
+\end{lemma}
+\begin{proof}
+The central component of the gauge source, regarded as
+a three-form, is closed on $V$ by testing central
+gradients. Apply the radial Poincar\'e homotopy in the
+coordinate ball to this three-form. The resulting
+two-form is smooth on the ball and its derivative is
+the specified component on $V$. Take the exterior derivative
+after multiplying the two-form by a compact cutoff equal
+to one near $\overline V$. Multiply the remaining density
+entries by such a cutoff. This gives a compact extension
+annihilating central gradients. There is no assertion that
+its other divergences vanish yet.
+
+Let $K'$ be the neutral part of $K$ on coordinate and
+semisimple internal parameters only. There is a differential
+operator $J'$ on neutral entries with $J'K'=1$ and $J'$
+zero on central gradients. Indeed first recover the
+coordinate parameter from the four curvature scalars
+of \eqref{eq:labels}. Subtract its entire neutral action,
+then recover the semisimple parameter from the commutators
+with curvature by the centralizer test. These operations
+are insensitive to a central gradient. Thus the transpose
+of $1-K'J'$ applied to the extension annihilates all
+gauge changes, still has compact support, and preserves
+$f$ on $V$ because the original divergence there is zero.
+\end{proof}
+
+\begin{theorem}[All orders of the semiclassical mean on a common laboratory]\label{th:meanreaction}
+In this setup there are series of compact neutral
+changes of the original extended background in $t$,
+all supported in one fixed compact set, for which the
+Weyl solution from the \emph{unchanged} incoming packet
+and the resulting neutral fields satisfy
+\eqref{eq:meanreaction} to every order on $V$. There are
+no changes near a common early cut of $O$. The reference
+in \eqref{eq:realhole} is fixed once. The construction
+permits external preparation in the collar and makes
+no stationarity claim there.
+\end{theorem}
+\begin{proof}
+At each order use the exact compact background equal
+to the polynomial through the preceding order. For
+sufficiently small $t$ at that order it is in the
+coefficient chart. Solve the actual Weyl equation
+from the fixed $z$ and form the residual of
+\eqref{eq:meanreaction}. The smooth dependence proved
+above gives compatible Taylor operations on compact
+changes. The signal residual always vanishes, and
+the neutral residual satisfies the exact divergence
+identity by invariance of the classical action and
+\eqref{eq:jointward}. Thus the negative of its next
+coefficient $f$ is closed for the \emph{original}
+neutral generator on $V$. Terms differentiating the
+generator multiply earlier residuals, already zero
+there.
+
+Extend $f$ by \cref{lem:neutralext}, with support in a
+fixed compact $C\subset O$. Let $u=G^+\iota^* f'$ on
+$O$ for the original coupled Hessian. It solves
+$Pu=\iota^*f'$ and is supported in $J^+(C)$. Set the
+next coefficient of the global background to be
+$\lambda\,\iota u$ extended by zero, with $\lambda$ a
+fixed smooth compact cutoff in $O$ equal to one on a
+neighborhood of
+$J^+(C)\cap J^-(\overline V)$ and of $\overline V$.
+This is possible by causal convexity and compactness.
+The resulting change of the propagated signal on $V$
+is precisely the signal part of $u$. Both obey the
+linearized Weyl equation with the same neutral change
+throughout the relevant causal past and zero earlier
+data. The spin source in that equation is zero because
+the extension was neutral. The cutoff outside this
+intersection cannot affect the signal on $V$ by
+finite propagation. Thus the next full residual is
+cancelled there. The factor $t$ makes the new variation
+of the reference force enter only at the following
+order. The choices of supports leave a common earlier
+Cauchy cut unchanged. Induction proves the theorem.
+\end{proof}
+
+\subsection{Linearizing at the corrected mean}
+
+We now address the gauge identity for the reaction.
+Even a covariant force with zero gauge contraction
+need not have a transverse derivative at arbitrary data.
+Differentiating that contraction also differentiates
+the gauge generator. It is the derivative of the
+\emph{total} equation at a solution which has the
+required two null directions.
+
+Use the formal histories just constructed, or any smooth
+family of the same kind satisfying the mean equation to
+the requested order. On $O$ write $P_t$ for the Hessian
+of the \emph{classical} action at these entries, $K_t$
+for the infinitesimal gauge directions, and $H_t=1-K_t J_t$
+using the local differential left inverse of
+\cref{th:regular} expanded at the same fields. Here $t$
+is the strength parameter, independent of coordinate time.
+Use test densities for duals so the pairing in taking
+formal adjoints is fixed. Choose $\chi$ smooth and compact
+in $O$, equal to one on a neighborhood of $\overline V$.
+It can vanish before an early cut on which the original
+solution is unchanged. Define
+\begin{align}
+        B_t&=\chi\,\iota H_t,\qquad
+        P_t^{\rm s}=H_t^*P_t H_t,\notag\\
+        L_t^\pm&=P_t^{\rm s}+t B_t^* R^\pm B_t .
+                                                       \label{eq:reactionoperator}
+\end{align}
+Here $R^\pm$ and $l_b$ use the extended background at
+the current order. The support of $B_t$ allows extension
+by zero. These are the comparison operators on the
+laboratory. The surface convention and the switch specify
+how data outside the active interior are prepared. On
+the switch the projections are part of the test.
+
+\begin{lemma}[The physical causal propagators]\label{lem:reactiongreen}
+$L_t^-=(L_t^+)^*$ and both operators satisfy
+$L_t^\pm K_t=0$, $K_t^* L_t^\pm=0$. On compact inputs
+and tests in $V$, $L_t^+$ agrees with the derivative
+of \eqref{eq:meanreaction} and $L_t^-$ with its transpose.
+There are retarded and advanced inverses
+$\mathcal G_t^+,\mathcal G_t^-$ on closed tests, modulo
+causal gauge directions, with transposed closed pairings.
+Their restrictions to $V$ are independent modulo gauge
+of the switch and the projection used outside $V$, for
+the same extended mean. Their coefficients have causal
+support to every order.
+\end{lemma}
+
+\begin{proof}
+The algebraic assertions on $O$ follow by $H_t K_t=0$
+and adjunction. On $V$ the two-sided gauge identity
+for the total derivative follows on the left by
+differentiating the Ward identity and on the right
+by differentiating covariance along the gauge orbit.
+The terms proportional to the total equation vanish
+there. Hence the projections in \eqref{eq:reactionoperator}
+do not change pairings inside $V$ since $\chi=1$ there.
+At $t=0$ one has $H_0^*P_0 H_0=P_0$ throughout $O$
+by the original equations. The same equality with
+the original $P_0$ holds on a fixed early collar at
+every order.
+
+Use the original fixing $\widehat T$ of \eqref{eq:gaugefix}
+in the fixed perturbation coordinates, and set
+$M_t^\pm=L_t^\pm+\widehat T^* Q\widehat T$ with the
+same dual convention. The zeroth order is precisely
+the gauge-fixed hyperbolic operator in \cref{th:wave}.
+For the retarded sign expand the inverse by the
+recursion
+\[
+       \mathcal G_t^+=G^+
+          -G^+(M_t^+-M_0^+)\mathcal G_t^+ .
+\]
+Every coefficient is a finite composition on smooth
+entries. The local differentiated terms can increase
+the number of derivatives used at each order. The
+nonlocal terms are compactly switched and retarded
+by \cref{th:causallift} and \eqref{eq:realhole}.
+For future-supported intermediate entries use restriction
+to compact causal diamonds as in \cref{th:wave}. The
+advanced recursion is the transpose, using the smooth
+transpose proved in \cref{sec:singlephase}. This gives
+two-sided causal inverses for the fixed operators,
+by uniqueness order by order. The same argument applies
+to $\widehat T K_t$ and its transpose with the
+corresponding original wave inverses. Consequently
+\[
+      K_t^* M_t^\pm=(\widehat T K_t)^* Q\widehat T
+\]
+gives $\widehat T\mathcal G_t^\pm f=0$ whenever $K_t^*f=0$.
+Uniqueness up to causally supported gauge follows by the
+same gauge correction as in \cref{th:wave}. Finally the
+pairing of a retarded chain with compact tests at both
+ends only uses intermediate points in the causal
+diamond between them, and similarly for the advanced
+chain. For supports in $V$ this stays inside $V$.
+Both the ordinary and the compactly switched retarded
+operators there have the same kernels, with the same
+extended background used for the occupied input. This
+proves the last assertion.
+\end{proof}
+
+It is important here that variations of the prescribed
+past can change the propagated occupied state on $V$.
+Switch independence of an interior retarded calculation
+at fixed background does not imply independence of the
+past. Nor does it make gauge-changing entries independent
+waves at an artificial boundary.
+
+\subsection{One occupation, two sets of directions}
+
+All the following repetition limits can be formed from
+the \emph{upper} preparation. Use a fixed additional
+empty direction $d_0$ among the private positions. Rotate
+$r$ to $d_0$ on their two-plane while leaving $\im Q_0$
+fixed. The occupied projection is now
+\[
+                        Q_0+|d_0\rangle\langle d_0| .
+\]
+No new sea has been prepared. The changes $l_b(a)$
+replace positions in $Q_0$ by empty positions. They have
+no component on $d_0$, since the packet motion fixes
+unused private positions. For the independent boundary
+instructions use the horizontal vectors of the transition
+$r$ in \cref{th:fluctuation}, now as replacements of
+$d_0$. Use a fixed isometric copy of their span in
+empty private positions. On a finite menu this only
+requires a factorization of their measured Gram matrix.
+These two kinds of replacements are orthogonal, by their
+different occupied inputs. This separation is an allowed
+preparation operation. The label of the classical signal
+in the mean continues to be $z$, and its quantized
+occupation cost is still \eqref{eq:realhole}.
+
+Denote by $B_\partial(v)$ the boundary vector for a
+spacelike compact homogeneous change on an early collar
+of the \emph{original} solution. Use $H_0 v$ to select
+the representative, including in the boundary momenta.
+Then
+\[
+         \operatorname{Im}(B_\partial(v),B_\partial(w))
+                    =\pi\Omega_-(v,w)
+\]
+where $\Omega_-$ is the surface form on that early cut.
+Indeed the changes are homogeneous near the cut, so
+spacelike compact changes of gauge give zero there by
+the Green identity or \cref{th:quotresponse} on the
+collar. The remaining equality is \eqref{eq:omegaR}.
+Use the same incoming packet identification as in
+\cref{sec:balance}. Define the measured force
+$\widehat\xi_t$ by the displacement convention
+\[
+      e^{-2\pi i\widehat\xi_t(u)}
+                   \quad\longleftrightarrow\quad
+                        l_b(B_t u).
+\]
+Here the expression on the right is the horizontal
+vector specifying the repeated rotation. Thus
+\begin{equation}\label{eq:undoubled}
+ \langle\widehat\xi_t(u)\widehat\xi_t(v)\rangle
+    =\frac{\Tr(l_b(B_t u)^*l_b(B_t v))}{4\pi^2},\qquad
+ \operatorname{Im}\Tr(l_b(B_t u)^*l_b(B_t v))
+                 =\pi\Delta_t(u,v)
+\end{equation}
+where
+$\Delta_t(u,v)=\langle B_t u,(R^+-R^-)B_t v\rangle$.
+Only the uses of $B_t u$ need compact support. These
+sources no longer commute among themselves.
+
+\begin{theorem}[The reaction strength is forced]\label{th:reciprocal}
+Let the strength of the measured force fluctuation be
+$s$, with the strength of the mean in \eqref{eq:meanreaction}
+a real formal series $t=t(s)$ with zero constant.
+Use compact closed tests after an initial cut, with
+an early collar free of changes before the tests and
+the switch. Fix the initial instructions by $B_\partial$.
+Require the linear equation comparison
+\begin{equation}\label{eq:reverseprobe}
+      \widehat y(L_t^- u)=-s\,\widehat\xi_t(u)
+\end{equation}
+on compact changes after the initial cut. Require also
+that the commutator give the difference of the actual
+retarded and advanced responses,
+\begin{equation}\label{eq:reciprocalcomm}
+ [\widehat y(f),\widehat y(j)]
+       =-\frac{i}{2\pi}
+                \langle f,(\mathcal G_t^+-\mathcal G_t^-)j\rangle I .
+\end{equation}
+Then necessarily $t=s^2$. At precisely this strength
+the two requirements have a simultaneous solution in
+the fluctuation experiment on the one occupied
+preparation. It includes the mixed metric, internal
+and signal directions. Its ordered expectations are
+positive as formal Gram expressions, and spacelike
+separation gives zero commutator coefficient by
+coefficient. With $u_f=\mathcal G_t^- f$, the
+displacement of $e^{2\pi i\widehat y(f)}$ is
+\begin{equation}\label{eq:recdirection}
+          - B_\partial(u_f)+s\,l_b(B_t u_f).
+\end{equation}
+The equation comparison and the initial instructions
+determine the smeared fields uniquely on the linear
+domain including the initial collar instructions.
+\end{theorem}
+
+\begin{proof}
+First put $f=L_t^- u$, $j=L_t^- v$ for compact $u,v$.
+These tests are closed and compact, since the nonlocal
+output is switched. The advanced inverse returns the
+original inputs modulo gauge. By transposition in the
+other term the right side of \eqref{eq:reciprocalcomm}
+is $it\Delta_t(u,v)I/(2\pi)$. The equation comparison
+and \eqref{eq:undoubled} give $i s^2\Delta_t(u,v)I/(2\pi)$.
+The zeroth coefficient of $\Delta_t$ is nonzero on some
+such pair. Indeed for tests compact in $V$ the projection
+changes their neutral components by a compact gauge
+action, with zero scattering derivative. Apply
+\cref{th:localspectrum} to a vector test with nonvanishing
+curvature and to minus its time derivative in the
+undilated coordinates of \eqref{eq:zoom}. The second
+Fourier transform is $ik^0$ times the first, giving a
+strictly positive imaginary overlap by
+\eqref{eq:cspectrum}. The proof of that theorem discards
+all the finite changes also for $l_b$ itself. Thus
+some fixed sufficiently small laboratory gives a
+nonzero coefficient. This proves $t=s^2$, independently
+of any choice of real symmetric local terms in the
+vacuum response.
+
+For sufficiency take the ordered displacement experiment
+specified by \eqref{eq:recdirection}. Compact equation
+inputs have no incoming physical change. The noise
+receives $B_t u$ since $B_t K_t=0$. Thus
+\eqref{eq:reverseprobe} holds. To verify and characterize
+the initial prescription take a smooth switch $\rho$
+from zero to one on the early unchanged collar, before
+the support of $\chi$ and all the tests under consideration.
+Then $w=\rho u_f$ is compact and
+\[
+          f=L_t^- w-[P_0,\rho]u_f .
+\]
+Indeed $B_t w=B_t u_f$ and the output of the reaction
+is supported where $\rho=1$. The last test with its
+minus sign is compact, closed and lies wholly on the
+early collar. Its advanced representative is
+$(1-\rho)u_f$ modulo gauge, homogeneous on the initial
+cut and zero before reaching the active experiment
+in the forward direction. Its displacement is just
+$-B_\partial(u_f)$ by the original causal difference
+convention of \cref{th:fluctuation}, since the retarded
+part is zero on the initial cut. This verifies the
+initial values and shows that linearity and
+\eqref{eq:reverseprobe} force the displayed solution.
+For uniqueness it suffices to permit early test
+instructions on the collar in addition to the later
+tests. For any finite menu choose a common collar.
+
+Now integrate the antisymmetrized Green identity for
+$P_t^{\rm s}$ between this initial cut and a late cut
+after both advanced solutions have vanished. All
+changes from the early boundary form are interior
+terms since $P_t^{\rm s}$ is formally symmetric and
+equals $P_0$ on the early collar. Thus
+\begin{align}
+  -\Omega_-(u_f,u_j)
+    &=\langle u_f,P_t^{\rm s}u_j\rangle-
+                         \langle P_t^{\rm s}u_f,u_j\rangle \notag\\
+    &=\langle f,(\mathcal G_t^+-\mathcal G_t^-)j\rangle
+                                      +t\Delta_t(u_f,u_j). \label{eq:reactgreen}
+\end{align}
+The second line substitutes $L_t^-u_f=f$ and the
+corresponding equation for $u_j$. The switched terms
+have their full support between the cuts. The two
+summands in the displacement are orthogonal, so the
+imaginary inner product divided by $\pi$ is
+$\Omega_-(u_f,u_j)+s^2\Delta_t(u_f,u_j)$. This gives
+\eqref{eq:reciprocalcomm} with the required sign.
+
+For precision about formal positivity, the boundary
+vectors and Hilbert--Schmidt operators in
+\eqref{eq:recdirection} are series in fixed Hilbert
+spaces. The latter assertion follows by differentiating
+the compact experiments, with arbitrarily many
+Sobolev orders to spare. On any fixed finite list at
+finite order their polynomial truncations give ordinary
+positive Gram matrices for real $s$. Use their
+displacements as in \cref{th:fluctuation} and approximate
+the Hilbert--Schmidt coefficients by finite-rank
+operators. Taylor coefficients through each fixed order
+are unchanged on passing to higher truncations and
+converge under the finite-rank approximation. Equivalently
+use the symmetric Fock realization of \cref{th:balance}
+on these fixed spaces. The first nonzero coefficient
+of any squared norm is positive, by expanding the
+corresponding vector. This is positivity of the
+formal construction. No evaluation of an infinite
+series at $s=1$ has been made.
+\end{proof}
+
+The change from \cref{th:balance} is substantive. The
+antisymmetric force comparison has been retained, so
+the same force also appears in the inverse determining
+the commutator. This fixes a reciprocal strength. It
+does not force the decision to measure the undoubled
+phase in the first place. The equations use the
+nonlinear mean and the quantum \emph{linear} response
+around that mean. Products of the quantum fluctuations
+at a point have yet to be defined if they are to
+replace the products of the mean fields.
+
+
+\begin{corollary}[A reading silent in the classical linear response]\label{cor:meanprobe}
+For $u,v$ compact in the active laboratory $V$ use
+the closed instructions $f_t(u)=H_t^*P_0 u$ and $f_t(v)$.
+Only the classical Hessian and the local labelling
+at the mean occur in their definition. With $t=s^2$,
+\begin{equation}\label{eq:probeprice}
+ \langle\widehat y(f_t(u))\widehat y(f_t(v))\rangle
+   =\frac{s^2}{4\pi^2}
+        \Tr\big(l_0(\iota u)^*l_0(\iota v)\big)+O(s^4).
+\end{equation}
+Here $l_0$ is taken at the original mean, with the
+actual reference occupation. Thus the leading ordered
+reading is independent of the homogeneous initial
+fluctuations, the collar correction to the mean and
+the symmetric vacuum calibrations. It has a nonzero
+alternating part on some pairs of instructions in
+every open sublaboratory.
+\end{corollary}
+\begin{proof}
+At zero, $H_0^*P_0=P_0$ on $O$. The advanced solution
+is $u$ modulo gauge, so its early boundary displacement
+is zero. That displacement remains $O(t)$ and hence
+contributes only $O(s^4)$ to ordered products of two
+such fields. The other displacement is
+$s\,l_0(\iota u)+O(s^3)$ since $H_0u-u$ is compact
+gauge in $V$ and has zero scattering derivative.
+The two contributions are orthogonal. This proves
+the formula by \eqref{eq:recdirection}. The local
+test of \cref{th:reciprocal} gives the last conclusion.
+More generally the leading joint moments of these
+fields divided by $s$ are those of the centered
+Gaussian displacement experiment with the displayed
+ordered covariance, by the Weyl product and its
+Gaussian expectation. All these tests can be read
+to a given finite order by positive polynomial
+displacement approximations as in the theorem.
+\end{proof}

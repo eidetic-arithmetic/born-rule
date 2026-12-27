@@ -1,0 +1,193 @@
+\section{Prescribing every missing tick}\label{sec:prescribe}
+
+The set of physical blocks in \cref{thm:randomtick}
+can be as complicated as the additive constraint
+permits. We prove this first in a finite algebra
+of delays. In a polynomial inequality below,
+positivity means coefficient by coefficient.
+A signed delay distribution has total mass one
+but may have negative weights.
+
+\begin{theorem}[All numerical semigroups by ordinary powers]
+\label{thm:prescribe}
+For every numerical semigroup $S$ there is a
+nonconstant univariate polynomial $P$ with rational
+coefficients, $P(0)>0$, $P(1)=1$, and a simple
+nonzero complex root, such that
+\begin{equation}\label{eq:prescribepoly}
+          P^j\text{ has nonnegative coefficients}
+                      \quad\Longleftrightarrow\quad j\in S
+                             \qquad(j\in\Z_{\ge0}).
+\end{equation}
+The construction is finite. One may equivalently
+use integer coefficients before normalization.
+\end{theorem}
+
+A missing first power with the second and third
+positive already occurs in Dugu\'e's example
+\cite[Example 6.1]{ercan}. Here we have to keep
+\emph{all} earlier failures while creating the next
+one. The main step is to convert the absence of
+a positive convolution quotient for each generator
+separately into one test against all generators
+and all translations at once.
+
+\begin{lemma}[One signed test for a finite list of laws]
+\label{lem:sepconv}
+Let $\nu,\mu_1,\ldots,\mu_k$ be finitely supported
+probabilities on $\Z^a$. Suppose for each $i$
+there is no probability $\rho$ with
+$\nu=\mu_i*\rho$. Then for some finite $N$ there
+is a finitely supported integer function $Q$ on
+$(\Z^a)^N$ with
+\begin{equation}\label{eq:sepconv}
+       \mu_i^{\otimes N}*Q\ge0\quad(1\le i\le k),
+            \qquad (\nu^{\otimes N}*Q)(0)<0 .
+\end{equation}
+One may take $Q$ with values in $\{-1,0,1\}$.
+\end{lemma}
+\begin{proof}
+Write $T=\operatorname{supp}\nu$.
+Collapse the complement of $T$ to a single symbol.
+There are only finitely many different images of
+translates of $\mu_i$, since only finitely many
+translates meet $T$. Their convex hull excludes
+the image of $\nu$. A representation would use
+only translates supported in $T$, giving the
+forbidden convolution. By strict separation there
+is a bounded function $h_i$ constant off $T$ for
+which the mean under $\nu$ exceeds the supremum
+of the means over translates of $\mu_i$ by some
+positive amount.
+
+Take the event $E\subset T^N$ that for every $i$
+the sample mean of $h_i$ exceeds the midpoint
+between these two means. For $N$ sufficiently large,
+\[
+     \nu^{\otimes N}(E)>1/2,\qquad
+     \sup_{b\in(\Z^a)^N}\mu_i^{\otimes N}(b+E)<1/2 .
+\]
+Indeed use Chebyshev's inequality and a finite
+union bound on the first side. On the second side
+the $i$th test alone suffices. Independent coordinates
+may be shifted by different amounts since the mean
+bound is uniform and the variances are bounded.
+
+Take $Q=-1$ on $-E$ and $+1$ on the remainder
+of a sufficiently large finite set, zero elsewhere.
+Include $-T^N$ and for each $i$ the set
+$-E+T_i^N-T_i^N$, with $T_i=\operatorname{supp}\mu_i$.
+Thus if a translate in the convolution sees any
+negative value, all its samples have value $\pm1$.
+The two probability inequalities give
+\eqref{eq:sepconv}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:prescribe}]
+Choose a finite set $J$ of positive generators
+of $S$, for instance all positive members through
+twice a positive conductor. Start with
+$A=(1+z)/2$. Use Laurent polynomials in finitely
+many variables during the construction, identified
+with finitely supported signed measures on a free
+abelian group. Always keep total mass one and
+at least two terms.
+
+Process the positive gaps $g\notin S$ in increasing
+order. Suppose $A^s$ is nonnegative for $s\in J$
+and every earlier gap has a negative coefficient.
+If $A^g$ already fails, do nothing. Otherwise it
+is a probability. It cannot be a convolution of
+$A^s$ with a probability for any $s\in J$.
+Such a probability would have finite support.
+For $s<g$, Laurent polynomial cancellation would
+make it $A^{g-s}$. But $g-s$ is an earlier gap,
+since $s\in S$. For $s>g$, cancellation would
+make $A^{s-g}$ a unit, impossible for a nonmonomial
+Laurent polynomial.
+
+Apply \cref{lem:sepconv} with $\nu=A^g$ and
+$\mu_s=A^s$. Write $B$ for the product of $N$
+copies of $A$ on disjoint variable lists. Thus
+$B^j$ is the tensor power of $A^j$. The new
+Laurent polynomial, before normalizing, will be
+\begin{equation}\label{eq:ticklayers}
+       B\left(1+w Q+K w^2 U^2+K L w^3 U^3\right),
+                       \qquad U=1+|Q| ,
+\end{equation}
+where $|Q|$ takes absolute values of coefficients,
+$w$ is a new variable and $K,L$ are positive
+integers. The constant layer in $w$ preserves
+every earlier gap in its power, since a signed
+power of total mass one with both signs also has
+both signs on every tensor power. At power $g$
+the linear layer $gB^g Q$ is negative at the
+origin in the old variables. At every $s\in J$
+the two lowest layers are nonnegative.
+
+\claim{Complete the higher layers without changing
+the first two.}
+Take $L> \max J$. In the $s$th power of the
+parenthesis, fix $2\le l\le 3s$. At degree $l$
+in $w$ the largest exponent of $K$ is
+$a=\min(s,\lfloor l/2\rfloor)$. Its coefficient
+dominates $U^l$. For $l=2a$ this follows by taking
+$a$ quadratic terms. For $l=2a+1<2s$ the leading
+coefficient is
+\[
+          \binom sa U^{2a}\big(a L U+(s-a)Q\big)
+                       \ \ge\ U^{2a+1}.
+\]
+For $l\ge2s$ use only quadratic and cubic terms.
+Every coefficient of a lower power of $K$ is
+bounded in absolute value by a constant depending
+on $s,L$ times $U^l$, by $|Q|\le U$. Choosing $K$
+large makes all these layers nonnegative for the
+finite list $J$, and also makes the total mass
+positive. Multiplication by $B^s$ preserves their
+sign. Normalize and proceed to the next gap.
+
+\claim{Return to ordinary time.}
+After the last gap, all powers in $S$ are
+nonnegative by generation. Project the exponent
+lattice to $\Z$ by a linear form injective on
+the finite union of supports of the first power,
+generator powers and gap powers. For example use
+successive powers of a sufficiently large integer.
+No required sign is lost. Shift by a monomial
+so the least exponent is zero. The constant coefficient
+is positive because $S$ contains odd integers.
+Finally multiply by $(1+c z^b)/(1+c)$ where $b$
+exceeds the degrees of the finitely many gap powers
+and $c$ is a positive rational chosen to avoid
+common roots. This keeps the low coefficients
+of the gap powers up to positive factors, preserves
+all good powers and supplies a simple nonzero root.
+This proves the theorem.
+\end{proof}
+
+\begin{example}[Three and four can be called, five cannot]
+Use the following polynomials, displayed by coefficient
+lists in increasing order.
+\[
+ A=(3,3,-3,7,3,3),\qquad Q=(1,-3,11,-9,16,-3,18).
+\]
+Already $A^3,A^4,A^5$ are nonnegative and
+$A,A^2$ have negative coefficients. The smallest
+coefficients of $A^s Q$ for $s=3,4,5$ are
+$0,54,-81$, respectively. In this example no
+tensoring is needed for the last gap. Put
+\[
+        U=1+|Q|,\quad w=z^{21},\quad
+        P_0=A(1+w Q+w^2 U^2+w^3 U^3).
+\]
+Direct multiplication gives nonnegative third
+and fourth powers of this degree-$86$ polynomial.
+The coefficients of $z^2$ in $P_0,P_0^2$ are
+$-3,-9$. The coefficient of $z^{26}$ in $P_0^5$
+is $-405$. Thus after normalization its good
+integer powers are exactly $\langle3,4\rangle$
+since $6,7,8$ are sums of threes and fours.
+The coefficient checks are reproduced in
+\texttt{check\_ticks.py}.
+\end{example}

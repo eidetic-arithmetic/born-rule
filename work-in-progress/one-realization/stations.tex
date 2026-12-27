@@ -1,0 +1,499 @@
+\section{From finite station lists to the coupled spacetime}\label{sec:stations}
+
+So far the ordered experiment used a smooth patch of
+stations. We can start with \emph{unordered finite sets
+of arithmetic lists}. They have no assigned dimension,
+links, positions or derivatives. We show how to get
+a chart, differentiate the observations and test the
+dynamics using these sets alone. The converse includes
+actual finite arithmetic realizations of the very entries
+under comparison.
+
+Two earlier issues motivate the construction. The
+\secsrc{mixed-space}{745}{mixed-word clock} distinguished
+a cone of prices from its use on edges. The
+\prior{operational-spacetime/sections/reciprocity.tex}{16}{anonymous
+reciprocity test} can recognize a Lorentz delivery cone
+from trips without a given dimension or smooth frontier.
+Here we need a varying clock and an actual differential
+law, including the gauge and signal on that patch. We
+use local advances and their price errors. The addresses
+will be read from the same columns.
+
+\subsection{Reaching a neighborhood}
+
+Fix the output size and unit observer. A station $s$ is
+one isometric array over $F$ with the mark $Z_s$ and the
+reset of \cref{sec:overlap}. Use the ordinary squared
+list price summed on a fixed input basis to measure
+$\|s'-s\|^2$. This is available by subtracting the two
+lists. On an increment $V$ use the following linear
+comparison, also on finite differences of arrays,
+\begin{equation}\label{eq:localstep}
+ L_s(V)=\delta\left\{\operatorname{skew}(s^*V)
+ -\operatorname{skew}\operatorname{tl}p(Z_s^{-1}V_Z)
+                                  \otimes I_W\right\},
+ \qquad c_s(V)=p(L_s(V)).
+\end{equation}
+Here $V_Z$ denotes the marked rows, and skew takes half
+the difference with the adjoint. This is the polarized
+marked reading on the increment, using one station for
+the reference. On tangents to isometries it agrees with
+\eqref{eq:marked}. Express $c_s$ in the basis of the
+four elementary readings $P_i$ obtained from the two
+rounds of exchanges. The ordinary norm of these four
+coefficients will only be used to control errors.
+
+Consider finite sets $X_j$ with an anchor $s_*\in X_j$,
+which may vary with $j$. Work in a fixed small list
+radius $R_0$ about the anchor, with a uniform bound on
+$\|Z_s^{-1}\|$. Ask for arrivals and departures of each
+elementary clock price. More precisely there are
+$h=h_j>0$ tending to zero and a fixed $C$ such that at
+each station in this radius, for both signs and every
+$i$, some $s'\in X_j$ has
+\begin{align}
+ \|s'-s\|&\le C h,\qquad
+ c_s(s'-s)=\pm h P_i+o(h),\label{eq:reach}\\
+ L_s(s'-s)&=\pm h P_i\otimes I_W+
+                  \delta I_2\otimes\pi\xi+o(h)
+                 \quad\text{for some }\xi\in\mathfrak g .
+                                                     \label{eq:edgelabel}
+\end{align}
+Errors are uniform. The second line means that after
+changing internal labels the increment really is a
+clock price, so it respects insertion adjoints. It implies
+the clock part of the first. One can equivalently ask
+only that the first line hold and the optimized full
+squared interval be at least $-o(h^2)$ on those steps.
+This follows by orthogonal projection in \eqref{eq:orthogonal}
+and $\det P_i=0$. The condition is entirely on the
+sampled advances and arrivals. No relation on arbitrary
+spatial directions is imposed.
+
+Give a station the four reported numbers
+\begin{equation}\label{eq:address}
+                    x_s=c_{s_*}(s-s_*) .
+\end{equation}
+The following fact about their range uses just
+\eqref{eq:reach}.
+\begin{lemma}[Filling the clock]\label{le:fillclock}
+For all large $j$ every point in a fixed ball about zero
+is within $4h$ of a reported address. The stations used
+can all be taken in the inner half of the list radius.
+\end{lemma}
+\begin{proof}
+The map $s\mapsto c_s$ is uniformly Lipschitz on the
+specified arrays, by the inverse difference formula
+on the marked block. Reduce the working list radius
+$R\le R_0$ so that using $c_{s_*}$ instead of $c_s$
+on any of the specified moves costs at most $h/16$.
+For large $j$ each resulting address increment differs
+from its signed basis step by at most $h/8$.
+
+From distance $d\ge4h$ to a requested address choose
+the signed axis with greatest projection toward it.
+That projection on the unit direction is at least $1/2$.
+The new squared distance is at most
+$d^2-3dh/4+(9h/8)^2$, hence the distance decreases
+by at least $h/8$. Start at the anchor. The list
+distance used is at most $8C$ times the original
+address distance, by summing the move bounds.
+Choose the target ball small enough that this is less
+than $R/2$. This justifies each move and proves the claim.
+\end{proof}
+
+\subsection{One price for the accuracy of a prediction}
+
+Take a closed address ball of radius $4b$ inside that of
+\cref{le:fillclock}. Use stations within the working list
+radius $R$. For each center $s$ with $|x_s|\le2b$ take
+dyadic $\ell$ from a fixed sufficiently small $\ell_0$
+down to the last size at least $\sqrt h$. Compare at
+the addresses
+\begin{equation}\label{eq:stencil}
+      x_s+\ell\alpha,\qquad
+        \alpha\in\Z_{\ge0}^4,\quad |\alpha|_1\le m_0 .
+\end{equation}
+Here $m_0=3$ suffices. There are then 35 requests,
+including the center. Use the nearest available address
+for each, retaining $s$ itself at the center. Use
+$\ell_0$ so small that all these requests have room
+inside $4b$. Ties can be settled arbitrarily.
+
+At the actual address differences interpolate the raw
+rows by the unique polynomial $P_{s,\ell}$ of total
+degree at most $m_0$. Indeed after dividing the differences
+by $\ell$, the nodes differ from the indicated integer
+nodes by at most $4h/\ell$. On the integer nodes the
+products of binomial polynomials form a triangular
+evaluation table with unit diagonal in order of total
+degree. Thus for all large $j$ interpolation is possible
+with uniformly bounded inverse at rescaled size. The
+operations on each finite table are rational.
+
+Fix $0<\alpha_0\le1$, for instance $\alpha_0=1/2$.
+Ask that the squared price of the difference satisfy
+\begin{equation}\label{eq:prediction}
+ \big\|t-P_{s,\ell}(x_t-x_s)\big\|^2
+                    \le C_0\ell^{\,2m_0+2\alpha_0}
+       \quad\text{for } |x_t-x_s|\le (m_0+2)\ell .
+\end{equation}
+Use all such stations within the working radius. The
+constant may depend on the degree and patch, uniformly
+in mesh and scale. This is an upper bound on a list
+price. It is the regularity input. One can equivalently
+ask for the bound with \emph{some} polynomial at each
+station and size, up to a fixed change in $C_0$. Indeed
+the interpolation of its errors at the indicated nodes
+has bounded rescaled norm on the comparison ball.
+
+\begin{theorem}[Chart and derivatives from finite comparisons]\label{th:stationchart}
+Under \eqref{eq:reach}--\eqref{eq:prediction} with
+$m_0\ge3$, every limit of the finite sets near the
+anchor, after taking a subsequence if needed, is locally
+a single graph of class $C^{m_0,\alpha_0}$ over the
+reported addresses. On smaller closed balls the
+interpolation coefficients at the finest scale converge
+to its Taylor entries at the centers. The limiting
+array $\Psi$ has a coframe $E$ and zero residual in
+\eqref{eq:orthogonal}. The extracted metric and
+potential have at least two continuous derivatives.
+Different nearby choices of anchor give compatible
+charts. If the price bounds hold for unbounded degrees,
+the graph and observations are smooth.
+\end{theorem}
+\begin{proof}
+Use Hausdorff convergence on bounded closed sets of
+pairs $(x_s,s)$, with the anchors converging too.
+Such subsequences exist by compactness in fixed finite
+dimensions, and \cref{le:fillclock} covers the address
+ball in every limit. We will work inside $|x|<b$ to
+avoid boundary issues. For each integer $0\le r\le m_0$,
+two successive prediction polynomials satisfy
+\begin{equation}\label{eq:stepestimate}
+ \|D^r(P_{s,\ell}-P_{s,\ell/2})(0)\|
+                  \le C_r\ell^{m_0+\alpha_0-r}.
+\end{equation}
+Indeed test the difference on the smaller stencil.
+There \eqref{eq:prediction} bounds its values, and
+rescaled interpolation bounds the coefficients. The
+largest scale has bounded coefficients since the
+station prices are bounded. Summing the geometric
+series gives a uniform bound on every coefficient
+and the same right side in \eqref{eq:stepestimate}
+for the difference from the finest scale.
+
+Suppose two sequences of stations have the same limiting
+address. At any fixed small scale use the prediction
+from the first on the second. The bounded coefficients
+and the value at zero show that the limiting lists differ
+by at most $\sqrt{C_0}\ell^{m_0+\alpha_0}$. Let $\ell$
+decrease. Thus the limit is a graph, continuous by local
+compactness and uniqueness. Denote it by $\Psi(x)$.
+For every $x$ take a subsequential limit $P_x$ of
+the finest coefficient lists along centers approaching
+$x$. For $y$ near $x$, take a dyadic scale comparable
+to and larger than $|y-x|$. Passing to the limit in
+\eqref{eq:prediction} and summing
+\eqref{eq:stepestimate} at the evaluation point gives
+\[
+             \|\Psi(y)-P_x(y-x)\|\le
+                       C' |y-x|^{m_0+\alpha_0} .
+\]
+This determines the polynomial uniquely by taking
+lines through $x$. Comparing two such polynomials
+on a ball of radius $|x-y|$ about $y$, converting the
+uniform bound there to a coefficient bound, gives
+\[
+ \|D^r P_x(y-x)-D^r P_y(0)\|
+                  \le C''_r |x-y|^{m_0+\alpha_0-r}.
+\]
+Induction on $r$ now identifies $D^rP_y(0)$ with the
+$r$th derivatives of $\Psi$. At the top order the last
+estimate gives H\"older continuity. Uniqueness and
+compactness give uniform convergence of the finest
+coefficients to these Taylor entries at the centers on
+smaller closed balls.
+
+To identify the tangent readings, approximate $x$ by the
+interior stations of \cref{le:fillclock}. On a prescribed
+move $s\mapsto s'$ the address difference is $O(h)$.
+The finest interpolation error
+$O(h^{(m_0+\alpha_0)/2})$ is $o(h)$. After taking a
+subsequence, $(x_{s'}-x_s)/h$ tends to a vector $v$ and
+$(s'-s)/h$ tends to $D\Psi(x)v$. Thus by
+\cref{eq:reach,eq:edgelabel} the limiting first change
+has $E(v)=\pm P_i$ and has no residual component.
+Four such vectors span the four-dimensional address
+space. Thus $E$ is an isomorphism and the residual
+vanishes on \emph{every} direction. In particular
+\eqref{eq:joint} holds, with the original price
+normalization and the original clock-invisible group.
+
+The inverse chart is the restriction of the linear
+comparison with the anchor applied to a difference
+of arrays. Its differential is invertible on the graph
+at the anchor by the coframe property and hence locally.
+The same argument at any nearby station gives the
+compatible charts. Applying the theorem for increasing
+degrees to the same graph proves the smooth assertion.
+\end{proof}
+
+The metric is Lorentzian without any prescribed dimension
+or signature for a station set. One can even compute
+the joint squared interval on the resulting graph just
+by measuring the mean and the mean square of the marked
+operator, taking twice the square of the first minus
+the second. The stronger symmetry of \eqref{eq:control}
+explains uniqueness of this extension to arbitrary
+Hermitian inputs. This uniqueness assumption is not
+needed when restricting the two measurements to the
+readings obtained here.
+
+\subsection{Checking the dynamics from the observed rows alone}
+
+Use the cubic prediction on the finest stencil. No
+coefficients of a metric, solution jet or continuation
+are supplied with a station. At its center form through
+degree three
+\begin{equation}\label{eq:interpiso}
+       \Psi_s(y)=P_{s,\ell}(y)
+          \big(P_{s,\ell}(y)^*P_{s,\ell}(y)\big)^{-1/2}.
+\end{equation}
+The matrix under the root has constant term $I$, so this
+correction uses only finitely many rational operations.
+Project the first changes on the clock and the vertical
+directions as in \eqref{eq:orthogonal}. Use these two
+projections and the reflected column for the surface
+comparisons. This discards interpolation errors in the
+orthogonal complement. By \cref{th:stationchart} that
+component and its first two derivatives tend to zero.
+All projections are of the one observed table, with no
+free fitting of the fields. The coframe is invertible on
+smaller closed balls for all sufficiently fine samples,
+by convergence. Each projected triple can itself be
+realized by a regular list as in \cref{sec:lifts} in the
+strict reset chart.
+
+Read the entries $z$ of $b$ in \cref{sec:return} at
+degree zero. Use coordinate densities with volume at
+the center divided out. In the rational basis these are
+rational numbers, using both quadratures for the spin
+probes. Indeed derivatives of the normalized volume
+use its square root expanded at one. The normal and
+area factors cancel as in the finite face calculation.
+For the spin section one can start with the actual
+coframe at the point and use the symmetric comparison
+there. All input entries of \eqref{eq:interpiso} are
+over $F$. Thus there is a finite list of rational
+answers at each $j$, before any order test.
+
+Compare each answer in two sizes $1,q_j$, where
+$q_j$ is positive rational tending to $\sqrt3$. For
+example locate the square root by comparing the squared
+prices of integer multiples of a blank and of three
+copies. For $r=z,q_j z$ use the marked answer of
+\cref{th:phase} at one common good split prime $p_j$
+tending to infinity, with $p_j-1$ divisible by all
+these denominators and with $p_j$ exceeding $j$ times
+their maximum absolute value. Also avoid all poles
+of the calculation. Such primes exist for each finite
+table. Then uniformly
+\[
+                      \xi_{p_j}(r)=e^{-2\pi i r}+o(1)
+\]
+by \eqref{eq:phasebound}. This calibration rule prevents
+an arbitrary change of the real reading when reducing
+different meshes. The character can be prepared with
+error tending to zero.
+
+Ask for just the following weak version of carrying
+the two orders. On the $D=\dim_\C S$ working positions
+there should be contractions $A,B$ for the two settings
+with
+\begin{equation}\label{eq:weakcarry}
+       \|AB-\xi_{p_j}(r)BA\|\longrightarrow0,\qquad
+                             \|(AB)^D\|\ge c_*>0
+\end{equation}
+uniformly on the tested stations and entries. Even
+different pairs for the two sizes are allowed. One
+can use isometries, or the same successful branches
+with bounded losses. The second test excludes simply
+discarding both arms. The first norm can be read using
+squared list differences on a basis, since the
+dimension is fixed.
+
+\begin{theorem}[A finite station criterion for the coupled law]\label{th:stationlaw}
+Use the two exchange rounds and the finite observations
+of \cref{th:stationchart}, in the strict reset chart.
+If \eqref{eq:weakcarry} holds on an interior ball, every
+limiting graph there has the full classical
+Einstein--Yang--Mills--Weyl equations with $\Lambda=0$.
+Conversely if every limiting graph there has these
+equations, the identity settings work in \eqref{eq:weakcarry}
+uniformly on smaller closed balls. Every smooth
+regular solution list arises locally as such a limit
+of finite sets over $F$, with \eqref{eq:prediction}
+at all fixed degrees. There is no choice of an equation
+or a real solution used to compute the interpolation,
+the errors or the two orders on a given input table.
+\end{theorem}
+\begin{proof}
+Consider any limiting center in any converging
+subsequence. By \cref{th:stationchart} and continuity
+of the fixed jet operations, \eqref{eq:interpiso} gives
+the true jet in the limit. The isometry correction
+fixes that jet. The measured coefficients therefore
+converge to the real surface comparisons. Let $z_0$
+be any resulting coefficient.
+
+For either size pass to a further subsequence of
+the two contractions in fixed finite dimension. The
+limits obey $AB=\zeta BA$ and $(AB)^D\ne0$, where
+$\zeta=e^{-2\pi i z_0}$ or $e^{-2\pi i\sqrt3 z_0}$.
+By the stable-image argument of \cref{th:carry}, the
+phase is a root of unity of order at most $D$. Thus
+$z_0$ and $\sqrt3 z_0$ are both rational. This forces
+$z_0=0$. All the real responses vanish. Apply
+\cref{th:boxphase}. Conversely on solutions all the
+limiting values are zero. Failure of uniform convergence
+to zero on a smaller closed ball would give a violating
+subsequence by compactness. Identity operations now
+satisfy both requirements.
+
+For existence, restrict a smooth regular list to a
+compact small patch with room for the comparisons.
+It is locally a graph over the anchor readings by the
+inverse function theorem. The first advances exist
+with even $O(h^2)$ errors by taking the vectors with
+$E(v)=\pm P_i$. Equation \eqref{eq:orthogonal} on
+the graph gives \eqref{eq:edgelabel}. Choose finite
+nets in the patch with errors smaller than any fixed
+power of $h$ as $h\to0$ and replace all station lists
+by isometries over $F$ with equally small errors. This
+is possible by \cref{th:rawboth}. Retain an approximant
+to the anchor. The patch can be chosen with a collar
+outside the tested list radius, since the anchor
+comparison has a local inverse. Thus moving to the
+nearest sampled station preserves the required steps.
+
+For \eqref{eq:prediction} use the Taylor polynomial of
+the smooth graph at the true center in the coordinates
+of the chosen anchor. Small changes of that anchor
+give uniformly bounded derivatives of each fixed order
+on the smaller patch. The differences between true and
+sampled addresses and values are smaller than any
+fixed power of $h$. Taylor's estimate and
+$\ell\ge\sqrt h$ give the required bound, first for
+these polynomials and then for interpolation. The
+limiting graph is the prescribed solution. The
+converse already proved gives \eqref{eq:weakcarry}.
+\end{proof}
+
+The two sizes deal with a genuine ambiguity. A rational
+value can yield a root of unity at one size and so can
+be carried in the limiting comparison by a translation
+and a diagonal phase on finitely many positions. For
+example $z_0=1/2$ gives anticommuting matrices on two
+positions at unit size. The second size removes this
+ambiguity without a specified rate of convergence of
+the order errors.
+
+\subsection{A version with exact finite continuation}
+
+One can require literal arithmetic prefixes. At each
+tested center supply one polynomial $H_s$ over $F$ in
+the four reported differences, of degree $n\ge3$, with
+$H_s(0)=s$. Use its truncation through degree three as
+the predictor in \eqref{eq:prediction} with $m_0=3$
+at every tested size. Demand that the degree $n$
+polynomial on the \emph{raw} positions, including its
+actual adjoint, be the corresponding prefix of an
+isometric, kinematically admissible box record at a
+common good split prime. Ask for the exact continuation
+of \cref{th:carry} there through degree $n-3$. Use the
+corner and frame of each prefix as in \cref{th:rawboth}.
+
+Use a prime large enough also for an ordinary height
+check. Bound the absolute numerators and denominators
+of the rational components in the three-jet calculations
+of the isometry condition, the orthogonal projections
+and the degree-zero surface answers. Use both split
+images and the corner volume normalization as above.
+Require the prime to exceed these bounds, the fixed
+bad primes and $n+2$. One can bound before evaluating
+cancellations. With numerator and denominator bounded
+by $H_1,H_2$ on the two inputs, $2H_1H_2$ bounds both
+on addition and $H_1H_2$ suffices on multiplication.
+Interchange numerator and denominator for inversion
+at nonzero entries. Inverses of matrices use determinants
+and minors. Use the center coframe for the frame, so
+no arbitrary real square root enters.
+
+\begin{corollary}[One arithmetic table for both limits]\label{cor:stationexact}
+This version also implies the conclusion of
+\cref{th:stationlaw} about every limit. Every smooth
+regular solution list is obtainable even if the orders
+$n$ grow without bound and the same polynomial,
+truncated, has to predict at every fixed degree
+$m_0\ge3$ as the mesh decreases. In that construction
+all the predictions can be taken from analytic solution
+germs, and both minor conditions can be retained when
+present. The approximating station lists, the raw
+coefficients submitted to the prime and their ordered
+approximations are one table.
+\end{corollary}
+\begin{proof}
+By rescaled interpolation the degree-three predictions
+imply the same price bound on the observed stencils.
+Their coefficients differ from the finest interpolants
+by $O(\ell^{3+\alpha_0-r})$ in degree $r\le3$, by
+testing on those nodes. Thus they have the same limits.
+The isometry through degree three, the projected
+kinematic equalities through degree two and the degree-zero
+surface test are determined by exactly these coefficients.
+They hold in the residue field by the prefix and
+\cref{th:carry,le:firstdefect}. Invertibility there
+implies the queried rational inverses exist. With
+the height bound each required zero is a rational zero.
+The argument of \cref{th:stationlaw} now applies directly.
+
+For the converse use the same arbitrarily fine nets
+as before. Use the \emph{true} anchor to form the
+coordinate on the true graph before any approximation.
+At every point of the net, including the anchor, use
+\cref{th:rawboth} on the Taylor coefficients in this
+coordinate, with the same $n$, to accuracy smaller
+than any prescribed power of $h$. The constant entries
+are the sampled stations. Replacing the true anchor by
+its sampled value changes their reported differences
+by smaller than any fixed power as well, by
+\eqref{eq:localstep}. At each fixed truncation degree
+the coefficients are uniformly bounded, so the
+Taylor estimate still gives \eqref{eq:prediction}.
+This works for increasing $n$ by choosing for example
+accuracy below $h^{n+2}$ at stage $n$. For this one
+finite set choose a single split prime exceeding all
+bounds and avoiding all finitely many exceptions in
+\cref{th:rawboth}. That theorem gives the exact raw
+prefixes and all the required continuations.
+\end{proof}
+
+The height check has a purpose. At a fixed prime the
+multiples of $p$ divided by arbitrarily large integers
+prime to $p$ are dense in the real line. Thus even a
+scalar answer that reduces to zero need not be close
+to zero in real price. One must control the two
+readings together. In the version using only observed
+rows it was the calibration of the phase that did
+this job.
+
+The limit of the experiments requires arbitrarily fine
+station preparations. The advance test gives the range
+of addresses, the prediction test controls regularity
+and the continuation test selects the law. The smooth
+lifting theorem realizes arbitrary smooth off-shell
+histories, which can pass the advance and prediction
+comparisons. The order of continuation still carries
+physical information.

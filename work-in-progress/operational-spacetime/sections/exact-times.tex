@@ -1,0 +1,197 @@
+\section{The same finite answers for every possible time set}
+\label{sec:exacttimes}
+
+The preceding impossibility might be blamed on
+sampling. Allow instead a laboratory to request
+\emph{exact} real numbers. It can request the
+probability of any outcome of any bounded number
+of independent calls. It can also request an
+arbitrary moment, a Laplace value, even an entire
+density up to any finite delay. It may choose the
+next experiment using the exact previous answers.
+
+\begin{theorem}[A common transcript]\label{thm:exacttimes}
+Use either regularity convention of
+\cref{thm:entiretimes}. Consider a deterministic
+interrogation with the following requests.
+\begin{enumerate}
+\item Request the expectation of any prescribed
+measurable function of finitely many independent
+service calls, bounded in absolute value by
+$C\exp(b\sum x_j)$ at durations $x_j$, for some
+finite $C,b\ge0$ chosen with the request.
+\item Request the restrictions of all the service
+laws to any prescribed bounded interval.
+\end{enumerate}
+Suppose the interrogation terminates on every list
+of infinitely divisible services in the class.
+There is a single finite transcript consistent with
+\emph{every} possible admissibility set $S$ of
+\cref{thm:alltimes}. All its realizations can
+be taken arbitrarily close to the same list of
+infinitely divisible laws in any given exponential
+weight.
+\end{theorem}
+
+Fixed populations of competitors, finite serial
+repetitions, arbitrary tie rules and exact joint
+winner probabilities are included. A bounded
+sequence of adaptive calls inside one event can
+be drawn in advance for all services and queried
+as a function of that finite array. The hypothesis
+allows the interrogation itself to use unboundedly
+many requests on different inputs.
+
+\subsection{Keeping earlier answers fixed}
+
+For a single service start with the translated
+Poisson or the smooth initial law in
+\cref{thm:entiretimes}, denoted by $F$. For $r$
+services use arrays $\lambda=(\lambda_{ij})$ for
+$1\le i\le r,\ j\ge1$. With $\exp_*$ denoting
+convolution exponential, put
+\begin{equation}\label{eq:lambdaseed}
+   \mu_i(\lambda)=F*\exp_*
+          \left(\sum_{j\ge1}\lambda_{ij}(\delta_j-\delta_0)\right),
+    \qquad
+    \|\lambda\|_b=\sum_{i,j}|\lambda_{ij}|e^{b j}.
+\end{equation}
+Call an array rapid if every finite nonnegative
+weight gives a finite norm. Positive rapid arrays
+with \emph{every} entry strictly positive supply
+infinitely divisible examples of the required
+regularity. Each added factor is just a collection
+of independent Poisson jumps. Its transform is
+zero free and its probability of no jump is
+positive.
+
+In the Banach space $X_b$ of arrays of finite norm
+at weight $b$, the maps \eqref{eq:lambdaseed} are
+real analytic into the corresponding spaces of
+signed measures by the absolutely convergent
+exponential series. Each scalar request of the
+first kind is real analytic in these coordinates,
+since the multiple integral is a continuous
+multilinear functional of the signed measures.
+For the second kind it suffices to keep fixed
+\begin{equation}\label{eq:prefixrates}
+       \sum_{j\ge1}\lambda_{ij},\qquad
+       \lambda_{ij}\quad(1\le j\le M,\ 1\le i\le r)
+\end{equation}
+for $M$ larger than the endpoint queried. Expand
+the convolution exponential after taking out the
+scalar $e^{-\sum_j\lambda_{ij}}$. No jump larger
+than $M$ can reach the interval. We can therefore
+work with finite lists of scalar requests throughout,
+revealing only the actual reply. This reduction
+holds for signed arrays as well.
+
+\begin{lemma}[An adaptive choice of regular answers]
+\label{lem:regularanswers}
+For scalar requests analytic on $X_b$ with $b$
+finite and possibly different at each request,
+one can answer along a terminating history so
+that the final replies are preserved on a graph
+near a strictly positive rapid array. The graph
+specifies finitely many individual entries as
+analytic functions of all the remaining free
+entries on an open ball at some finite weight.
+It passes through the array and preserves the
+replies also for signed arrays on the graph.
+\end{lemma}
+\begin{proof}
+Start with any strictly positive rapid array
+and no specified entries. Maintain such a graph
+near the current array after each scalar answer.
+The next question at this history is fixed, however
+it was chosen. Increase the weight to include that
+of the new question and shrink the ball if needed.
+Restriction to the stronger space preserves
+analyticity. Substitute the graph in the next
+function.
+
+If the result is constant near the current free
+array, give that answer and restrict to this
+neighbourhood. Otherwise there is a finitely
+supported free direction along which the function
+is nonconstant arbitrarily close to the centre.
+Indeed some homogeneous Taylor polynomial of
+positive degree is nonzero and finitely supported
+directions are dense. Move an arbitrarily small
+distance along the line to a point at which the
+directional derivative is nonzero. Some individual
+free coordinate then has nonzero partial derivative.
+Take the value here as the answer. The implicit
+function theorem solves for that coordinate as
+an analytic function of the others. Substitution
+in the old graph gives the new graph.
+
+Only finitely many coordinates of the centre were
+changed in such a step, including the old specified
+ones. At scalar step $k\ge1$ require the absolute
+change of each to be at most $2^{-k-2}$ times
+its old positive value. This still permits the
+move. If the resulting history continued forever,
+the centres would converge in every $X_b$ to a
+strictly positive rapid array, by the convergent
+products of the relative bounds. Each earlier
+answer persists by continuity of the particular
+function asked at that history. The limiting list
+would therefore follow the infinite history,
+contradicting termination on infinitely divisible
+inputs. Finite groups of scalar answers for
+\eqref{eq:prefixrates} are treated consecutively
+before the next actual request is chosen.
+\end{proof}
+
+\subsection{Preserving the exclusions under the final adjustment}
+
+\begin{proof}[Proof of \cref{thm:exacttimes}]
+Use the graph from \cref{lem:regularanswers}.
+Enlarge the weight if necessary to cover the
+desired accuracy norm. Call the final centre
+$\lambda^0$ and the finite set of specified
+indices $I$. Allow those entries of $\lambda^0$
+to vary independently in small compact intervals
+inside $(0,\infty)$, keeping all its other entries
+fixed. Denote the resulting positive array by
+$\lambda^*$.
+
+For a prescribed $S$ perform the construction of
+\cref{thm:entiretimes} uniformly over this box
+of initial laws. In detail, at joint parameter
+$t$ the initial distribution has the original
+initial law at $|t|$ convolved with the Poisson
+jumps of intensities $\sum_i t_i\lambda^*_{ij}$.
+The exponential moment at every fixed weight is
+bounded uniformly on compact $t$ sets and throughout
+the box, by rapidity. This is all that is needed
+for \eqref{eq:olderbound} and the choice of $K$
+there. Thus the successive placements can guarantee
+strict negativity on the indicated windows for
+\emph{every} choice in the box simultaneously.
+
+Require all new delays to exceed every $j$ in $I$.
+The combined signed logarithms of the added stages
+have the form in \eqref{eq:lambdaseed} with a rapid
+array $\eta$ supported off $I$. Its norm at the
+chosen weight can be arbitrarily small, by
+\eqref{eq:entirepacket}. On the free indices use
+$\lambda^0+\eta$. Choose the specified entries of
+$\lambda^*$ by the graph, which puts them inside
+the box for small enough $\eta$. Now
+$\mu_i(\lambda^*+\eta)$ simultaneously realize
+$S$ and give the fixed replies. They approach
+$\mu_i(\lambda^0)$ in the desired norm by
+continuity. The transcript and centre were fixed
+before $S$ was chosen.
+\end{proof}
+
+The construction also works for any additional
+scalar requests analytic in \eqref{eq:lambdaseed}
+on one of the spaces $X_b$. It does not assert
+that every particular transcript leaves all
+possibilities open. For example, equality of two
+service laws forces a whole segment of joint
+times. The obstruction concerns a rule required
+to finish at every infinitely divisible input.

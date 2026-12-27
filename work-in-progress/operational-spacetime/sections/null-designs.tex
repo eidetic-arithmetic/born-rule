@@ -1,0 +1,153 @@
+\section{Sharing the same rays between light and clocks}
+\label{sec:nulldesigns}
+
+Can the missing readings be made with no new direction
+of free fall? Let $m$ denote the number of angular
+detector velocities. Charge in addition a budget
+$(r,k,l)$ of \emph{total} available rays, nonzero
+marks for the timelike supplements, and distinct levels
+of those marks. The first $m$ rays carry the detectors.
+The other two counts cover only the timelike experiment,
+after leading calibration. The comparisons needed to
+obtain each angular field in \cref{sec:masks} are
+separate. Allow the detector rays to be reused for
+timelike marks.
+
+\begin{theorem}[Minimum joint designs]\label{thm:nullbudgets}
+Four distinct rays in total are necessary and suffice.
+With four, two angular detectors suffice and are
+necessary. For fixed $2\le m\le5$ the exact minimal
+budgets are the rows below. F denotes full fields,
+D their angular differences. The number of scalar
+timelike readings needed in each row is exactly the
+one in \cref{thm:nullrank}.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrlr@{}}
+\toprule
+Detectors & $r$ & $k$ & $l$ & Timelike marks & Certificate\\
+\midrule
+2 F &4&6&4&\texttt{02 1 23 3}&473\\
+    &4&7&3&\texttt{023 13 23}&270\\
+    &5&6&3&\texttt{01 24 34}&698\\
+    &5&8&2&\texttt{01234 234}&47\\
+    &6&7&2&\texttt{0125 345}&527\\
+\addlinespace
+2 D &4&6&5&\texttt{0 1 23 2 3}&615\\
+    &4&7&3&\texttt{012 13 23}&412\\
+    &5&6&4&\texttt{01 23 4 4}&587\\
+    &5&8&2&\texttt{0234 1234}&154\\
+\addlinespace
+3 F &4&4&4&\texttt{0 1 2 3}&801\\
+    &4&5&2&\texttt{013 23}&541\\
+3 D &4&5&3&\texttt{012 3 3}&987\\
+    &4&6&2&\texttt{0123 23}&515\\
+\addlinespace
+4 F &4&3&2&\texttt{23 3}&235\\
+4 D &4&3&3&\texttt{2 3 3}&982\\
+    &4&4&2&\texttt{123 3}&222\\
+\addlinespace
+5 F &5&0&0&none&800\\
+5 D &5&2&2&\texttt{0 0}&800\\
+\bottomrule
+\end{tabular}
+\end{center}
+For one full sky use exactly the budgets of
+\cref{thm:diamondbudget}, with the detector on any
+one of the rays. One difference sky never suffices.
+\end{theorem}
+
+\begin{proof}
+\claim{Why three directions leave invisible tides.}
+Take three independent unit velocities as the first
+three basis vectors, and complete by a unit perpendicular.
+Vary just the three entries on disjoint pairs of
+bivectors, subject to the one Bianchi constraint.
+All the angular tidal forms at the first three
+velocities are unchanged. The Ricci variation on
+their span and the scalar variation vanish. Indeed
+a contraction leaving only indices in the span must
+pair the fourth with an index there, and the inverse
+metric has zero mixed entries. A scalar contraction
+has the same obstruction. Thus every timelike reading
+on these rays is unchanged. Hold $B$ fixed by varying
+the matter as in \cref{sec:nullranks}. This hides two
+parameters. Dependence cannot improve the rank for
+any finite list by continuity. Even an unlimited
+list with full rank would have a finite spanning
+sublist. With just one full sky the unknown matter
+can absorb any change in it, so timelike readings
+alone must determine curvature. This explains the
+first claims and the one-detector rule.
+
+\claim{How many settings can carry the supplements?}
+At most $\binom k2-\sum_j\binom{k_j}2$ readings are
+available when level $j$ has $k_j$ marks. This is
+maximized by balanced level sizes. Compare it with
+the required numbers from \cref{thm:nullrank}. For
+three or more detectors this gives all lower bounds
+in the table, together with $r\ge\max(4,m)$.
+
+Two detectors require at least six marks. For two
+levels the reciprocal-ratio bound of
+\cref{thm:diamondbudget} gives at most
+$\lfloor k^2/4\rfloor-\binom{(k-r)_+}2$. Four rays
+therefore give at most ten, and five rays with seven
+marks at most eleven. For six marks at three and four
+levels the balanced bounds are twelve and thirteen,
+respectively. On at most four rays at least one
+further rank must be lost when the balanced bound
+is attained. If a ray has three marks its serial
+readings are proportional. Otherwise two rays each
+have two marks. Between these rays the two serial
+parameters are known. With zero or one common level,
+at least three cross readings remain for at most two
+new parameters. With two common levels the two cross
+readings give just one new parameter by the
+reciprocal-ratio identity. This excludes precisely
+the remaining smaller budgets.
+
+\claim{Exact certificates of attainment.}
+Use the rational rays of \cref{thm:diamondbudget},
+starting with digit zero. The printed groups use the
+first $l$ levels of $1,2,5,13,30$. For a velocity
+$U=(u_0,v)$ take the nine directions of
+\cref{sec:masks} in the following order. Use the
+three positive axes, the three negative axes, then
+the three mixed directions in lexicographic order.
+Map a direction $x$ to
+\[
+              z=(v\cdot x,\ x+v(v\cdot x)/(1+u_0)).
+\]
+This maps the Euclidean unit sphere to the observer
+sphere by direct substitution. Use rows for $48D_U$
+or each of the last eight rows minus the first for
+differences.
+
+Take the twenty-one curvature columns as before,
+then the lexicographic upper triangle of $B$ omitting
+$00$, set to zero by choice of representative. Start
+with Bianchi, then all angular rows in velocity order,
+then all timelike rows in the pair order of
+\cref{thm:diamondbudget} with zero matter columns.
+Keep each row exactly when it increases rank modulo
+$1009$. All selected gaps are timelike. The last
+column in the table is the determinant of the thirty
+kept rows in order modulo $1009$. The angular ranks
+retained are those in \cref{thm:nullrank}.
+The calculation in \texttt{check\_null.py} is a
+finite part of this proof. For example, the two
+readings in the four-detector full case use the pair
+of levels one and two on ray three and a single chord
+from ray two at one to ray three at two. Together
+with the twenty-seven angular coordinates these fix
+all the fields without a fifth velocity.
+\end{proof}
+
+The calibrated light-only lower bound of
+\cite{nullphysics} and the four-direction minimum
+above have different resources. The extra readings
+see mixed entries of the Ricci correction to the
+volume clock. That correction supplies independent
+information even when it would be an error in a
+proper-time experiment.

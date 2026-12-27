@@ -1,0 +1,470 @@
+\section{Can the original clock carry the order of two changes?}\label{sec:return}
+
+We now dispense with the prescription that particular
+phases vanish. Demand that the \emph{same} working signal
+can carry the order comparison on repeated use. We allow
+arbitrary matrices on the signal, even singular filters.
+A failure of the field equations requires a large new
+multiplicity. The clock exchanges forbid it.
+
+First we remove the need to enter a relative power of any
+field, including the address change in \eqref{eq:retune}.
+Two incomplete reports of ordinary preparations suffice.
+An order effect occurs when changing a representative
+of one report and changing a representative of the other
+are performed in opposite orders.
+
+\subsection{The gain of an incomplete report}
+
+At the station keep the following data in a common clock
+frame and fixed address coordinates.
+\begin{enumerate}
+\item Retain the clock through its second derivatives up
+to a common positive gain $a$. Keep the reset and its first
+differences in the same price units, including the phase
+against a reference. Thus $aE$ compares to $E$ using
+$a^{-1/2}$ on each input of a price. For example these
+data can be read by dividing the coframe by the value of
+one positive clock length at the center, and multiplying
+the reset by the square root of that length. The length
+used to normalize the jet is one number.
+\item Take the change in a transported velocity on
+interchanging two maximizing steps $X,Y$, correcting for
+their bracket. Retain the resulting \emph{station motion}.
+The input velocity can be horizontal or entirely internal.
+With $H$ indicating a maximizing lift, this report is
+\begin{equation}\label{eq:ordermotion}
+ {\cal P}(X,Y)V=
+              \operatorname{pr}_{\rm base}
+                         \widehat R(X^H,Y^H)V .
+\end{equation}
+All three inputs are in original address or label
+coordinates. Here $\widehat R$ is the curvature of the
+price comparison at the start of \cref{sec:endpoint}.
+Indeed subtracting the two successive changes and the
+first change for the bracket gives precisely this
+commutator. A final vertical displacement is forgotten.
+\end{enumerate}
+Take the internal frame radial at the station to remove
+variations of names. In particular $A(o)=0$ in all
+representatives. Use the same spin convention for the
+clock entries. The first report comprises both items.
+
+For a \emph{second} report, keep the metric and potential
+germs up to names, and keep just the covariant first
+differences of the reset at the center after bringing
+the names back. Forget the common reset value. The
+infinitesimal changes preserving this information are
+relabellings and a change $\eta$ with $D\eta(o)=0$.
+Indeed after undoing the relabelling only a variation
+of the reset remains, and the first differences measure
+exactly its covariant derivative. The two reports are
+different losses on the same unrestricted preparations.
+
+\begin{lemma}[What the lost gain changes]\label{le:lostgain}
+Every sufficiently small change of gain is possible.
+Every representative of the first report with gain $a$
+has the \emph{same} covariant two-tensors $\Ein$ and
+$T$, with the same Weyl zero test, and the volume times
+the gauge residual changes by $a^2$. On the Weyl zero
+set the volume times the gravitational residual with both
+indices raised is unchanged. These assertions at the
+center require no equations governing the motion.
+\end{lemma}
+\begin{proof}
+Put $q=-\mathcal K$ on vertical changes. Two readings of
+\eqref{eq:ordermotion} are
+\begin{align}
+ g({\cal P}(X,Y)Y^H,X)&=g(R(X,Y)Y,X)
+                   -\tfrac34 q(\mathcal F(X,Y),\mathcal F(X,Y)),
+                                            \label{eq:sectionread}\\
+ g({\cal P}(X,Y)\xi,Z)&=
+             -\tfrac12 q(\xi,(\mathcal D_Z\mathcal F)(X,Y)).
+                                            \label{eq:mixedread}
+\end{align}
+The first is the horizontal calculation of \cref{th:endpoint}.
+For the second the horizontal part of the derivative
+of $\xi$ along $Y^H$ pairs with $Z$ as
+$q(\xi,\mathcal F(Y,Z))/2$, by the derivative of their
+zero pairing. Use parallel entries at the center and
+take the two derivatives in opposite orders. The vertical
+part of the bracket makes no contribution since the
+fibres are totally geodesic. The difference of the two
+curvature derivatives equals $-\mathcal D_Z\mathcal F(X,Y)$
+by the gauge Bianchi identity. This proves the signs with
+a negative vertical metric.
+
+The base connection and its first derivatives have not
+changed. Thus the first comparison forces the squared
+internal curvature on \emph{each} plane to scale by $a^2$.
+Polarize with $Y$ fixed and contract in $Y$ with the
+inverse metric. This preserves
+$\mathcal K(\mathcal F_{\mu\alpha},\mathcal F_\nu{}^\alpha)$
+including its off-diagonal entries. The other gauge stress
+term follows by tracing. The mixed comparison forces all
+of $\mathcal D\mathcal F$ with indices down to scale by
+$a^2$. The reset entries and their first covariant
+derivatives scale by $a^{-1/2}$. All claims follow from
+the displayed formulas in \cref{pr:four}. In particular
+one need not recover $\mathcal F$ from its squared
+lengths.
+
+For existence use \eqref{eq:retune} with $e^s=a$ in
+normal coordinates. The two curvature changes are exactly
+multiplication by $a$ and $a^2$. The sectional comparison
+suffices for all horizontal outputs on horizontal inputs
+by polarization of the curvature tensor on horizontals.
+Indeed a tensor with the curvature symmetries and zero
+sectional values has zero entries with repeated outer
+arguments by polarization. Polarizing again and using
+the cyclic identity gives three times each entry zero.
+The mixed formula covers the remaining inputs. This
+constructs representatives, realized by \cref{th:real}.
+\end{proof}
+
+Use a change of representative with derivative of log
+gain one for the first side of the phase comparison.
+Use changes preserving the second report on the other
+side, with the same seam convention as in
+\cref{th:boxphase}. All leading responses are independent
+of the first representative change with this gain.
+For the reset, the first jet of that change on $E,\psi$
+suffices in \eqref{eq:resetphase} after taking the
+divergence. For a relabelling use \eqref{eq:oscartan}.
+The lemma gives every weight there on the Weyl zero
+set. Even away from this set the extra terms are
+algebraic in the two Weyl residuals, linear in them with
+coefficients depending on undifferentiated fields and
+the coframe section. Indeed they are the signal volume
+variation, the change from the symmetric spin comparison
+to that section, and the term $C_{\rm spin}$ of
+\eqref{eq:constraintC}. Their gain derivatives are fixed
+too, since the first jets of the signal and coframe and
+the value of $A$ are fixed up to gain. Changes of
+representative at zero gain derivative give zero leading
+readings.
+
+An actual finite gain is also possible. Compare the two
+orders along a strip from gain $1$ to $a$ and differentiate
+in the second change at zero, carrying $\eta$ in the same
+price units. This gives the integral of the curvature in
+log gain by the rectangle rule. The directed area element
+times the reset pairing scales by $a^2$ and, after the
+reset test, both coordinate densities in the relabelling
+flux have this weight. Hence all these leading responses
+are multiplied relative to a unit logarithmic derivative
+by $(a^2-1)/2$. One can for example take $a=4$ with
+rational scalings on a sufficiently small preparation.
+Retention of the full internal return in
+\eqref{eq:ordermotion} would in general destroy the
+ambiguity. The projection in the first report has real
+content.
+
+\subsection{Performing both changes at a finite resolution}
+
+We spell out a finite operation. It will use no imposed
+bulk density, no pairs of histories and no requirement
+of an efficient encoding of unknown instructions. Use
+ordinary entries at the good split primes and the
+regular chart in \cref{sec:count}. Put
+\[
+ D_k=\mathcal R/\mathfrak m^{k+1},\qquad
+ d_i=\binom{i+4}{4}\ (i\ge0),\qquad d_{-1}=0 .
+\]
+Use the perfect pairing of $D_k$ with $J_k$ by $\T$.
+We describe how to read a column $b(Y)$ over $D_k$ from
+the surface orders of a retained preparation $Y$. The
+letter $b$ here denotes a column of answers, without
+choosing a metric to raise or lower these entries.
+
+Use four independent time coordinates at the center.
+There is no need for a separate choice of four
+directions. The sums of three of the four elementary
+readings, omitting each one in turn, are timelike by
+\eqref{eq:duration}. They are independent since the
+all-ones matrix minus identity is invertible. Use their
+metric duals for time conormals, holding the resulting
+coordinates fixed during each comparison. Work with
+flux per unit \emph{coordinate} area, with consistent
+orientations. The basis of conormals need not be
+orthonormal.
+
+At each center read the following entries.
+\begin{enumerate}
+\item For each elementary reset variation, parallel
+through first order there, read the total outward
+flux per coordinate volume to leading order. This
+is exactly the sum of the four transverse derivatives
+of the four face densities
+$\Omega_\Sigma(U,R_\eta)$, with unit gain derivative.
+Use a single extension of the reset across the faces.
+\item For the four time coordinates read the coefficients
+of the relabelling parameters in the face comparisons
+$\Omega_\Sigma(U,R_{X,e})$, after transferring all
+tangential derivatives off the parameters. The answer
+is a coordinate density at the center. This is just
+the face experiment with unit integral of the bump
+in rescaled coordinates.
+\end{enumerate}
+The two entries of a complex reset and its adjoint are
+read in split coordinates. Thus in the selected case
+there are $180+4(4+12)=244$ entries. Some are redundant.
+At this stage no condition is placed on their values.
+
+Here are precise ways of doing these local operations.
+Use \eqref{eq:separator}--\eqref{eq:cutblank} and take
+the two derivatives of the resulting one-form by the
+rectangle rule. One can first perform the finite
+multilinear expansion of \cref{le:cuttheta}. To extract
+a coefficient on a face in the second operation, use
+coordinates $s_1,s_2,s_3$ on that face centered at the
+station. Multiply a single parameter by
+$(s_1s_2s_3)^{p-1}$ in the three-variable box and
+take that same coefficient of the reading. Extend the
+parameters constantly in the coordinate transverse to
+the face. This uses the top coefficient rule of
+\cref{sec:count} in three variables. It kills tangential
+divergences and therefore takes exactly the required
+coefficient. No actual bump, orientation order on a finite
+field or limit in that field is necessary.
+
+All these manipulations are operations on finite tables.
+For example a derivative in a variation means coefficient
+extraction in the fixed expression after expanding sums,
+products and inverses at a unit. The needed metric jets
+can be put in normal coordinates by the connection and its
+first derivatives, and the internal changes in radial
+gauge by parallel transport on rays through the needed
+degree. Solving the geodesic and transport equations by
+equating powers for these coordinate changes only uses
+fixed low integer divisors. At the center the input
+coframe can itself identify the tangent entries with the
+clock. Unit normal roots, if used, cancel in directed
+densities. In fact $n\,d\Sigma$ is metric dual to the
+coordinate time differential times $\rho$, and each
+term of \eqref{eq:cuttheta} is linear in the unit normal
+or in the second fundamental form, which uses just that
+normal against the derivative of two fixed tangent
+fields. Alternatively choose split primes for the
+finitely many corner roots. All computations use the
+given metric and coframe section.
+
+For clarity about reduction of the argument, the
+derivative transfer in \eqref{eq:oscartan} is an identity
+of local coefficients. Over the reals integrate by parts
+on the cut in the left side with arbitrary compact
+parameters and independently specified transverse jets.
+The fundamental lemma identifies every transferred
+coefficient with that on the right, with zero coefficients
+of transverse parameter derivatives. These are algebraic
+identities on the open chart. They hold over the split
+rings after clearing fixed denominators, since one can
+use the same formal series for all inverses and for
+square roots at units with specified corner roots.
+Equivalently all the variable roots near the identity
+are uniquely obtained by equating squares with invertible
+linear coefficient. The identities hold for arbitrary
+real jets in the chart, hence for their formal Taylor
+coefficients. The surface and flux identities use finitely
+many operations and derivatives. After transfer only
+second jets of $g,A$ and first jets of the reset enter.
+Take the center to be the variable address and expand
+these answers through degree $k$, using $p>k+2$ and
+avoiding the fixed bad primes. The face variables above
+simply index coefficient calculations at each center.
+A gain or probe coefficient varying \emph{between}
+centers multiplies the answer, with no differentiation
+of this coefficient inside a single experiment.
+
+\begin{lemma}[Order of the first discrepancy]\label{le:firstdefect}
+For every $0\le i\le k$ all entries of $b(Y)$ vanish
+through $i$ precisely when all the field equations with
+$\Lambda=0$ hold through $i$. The answer depends only
+on the retained jets of \cref{th:cauchy}.
+\end{lemma}
+\begin{proof}
+Reduce the calculation to $D_i$. The reset entries are
+the two Weyl residuals paired in dual bases, times units,
+by \eqref{eq:resetphase}. Once these are zero in $D_i$,
+\eqref{eq:boxread} is valid in that very ring. No
+derivative of a vanishing equation was used to pass to
+it. The four conormals form a basis there, and trace
+reversal is invertible. This proves both implications.
+The last assertion follows from the order bounds just
+established.
+\end{proof}
+
+Prepare a gain setting $u\in D_k$ and a second setting
+$v\in J_k^{\,l}$, with $l$ the number of probe entries.
+For their interchange read one symbol
+\begin{equation}\label{eq:bill}
+              B_Y(u,v)=\T\!\left(u\sum_i b_i(Y)v_i\right).
+\end{equation}
+It is the answer for opposite orders, in the same additive
+register as \cref{th:phase}. On a nonconstant character
+the relative phase is $\xi_p(B_Y(u,v))$. The orientation
+fixes the order of the two arms. The sign or any other
+nonconstant character works for the dimension test.
+One can compare the two arms with an external reference
+using a controlled translation on the answer. The test
+below concerns whether the \emph{effect of order} can be
+carried on the original signal. It does not charge a
+classical table of settings to that signal.
+
+\subsection{Repeated use on the original signal}
+
+Here is the additional operational assumption. It asks
+for a continuation of order comparisons, without
+specifying their outcome. At a fixed public preparation,
+can each setting be given a linear operation on the
+working signal, such that putting two successive settings
+in the opposite order has the measured relative amplitude?
+The operations are fixed for a given setting, with all
+finite words possible on a successful branch. We compare
+the two orders at the same base preparation. Thus the
+settings encode the infinitesimal comparisons, with no
+drift of the base after a comparison. Only the relative
+amplitudes have to be represented. No multiplication rule
+within the second class of settings will be required.
+
+More precisely let $L_u,M_v$ be matrices on one finite
+complex space. Require every finite word to be nonzero
+as a matrix and
+\begin{equation}\label{eq:carry}
+  L_u L_{u'}=L_{u'}L_u,\qquad
+  L_u M_v=\xi_p(B_Y(u,v)) M_v L_u .
+\end{equation}
+The first relation is the zero area of two changes on
+the same gain line at each center. The second is the
+mixed order reading. Single-operation gains cancel out
+of these relations. Equality is on the input space, so
+the comparisons still agree in superposition and with
+arbitrary references. A constant answer state would erase
+all order information even in the comparison, which is
+why a nonconstant character matters.
+
+\begin{theorem}[The exact multiplicity needed to carry order]\label{th:carry}
+Let $j$ be the first degree of any failed equation, and
+put $j=k+1$ on success. On any such realization
+\[
+     \min_{\text{words }P}\rank P
+                   \quad\text{is a positive multiple of}\quad
+                        p^{d_{k-j}}.
+\]
+The bound is attained by unitaries of this dimension.
+In particular nonvanishing indefinite reuse on the
+unchanged clock signal, for $p>\dim_{\C} S$, is possible
+exactly on the solutions through degree $k$. If the
+operations are also required to carry each insertion
+and its adjoint unchanged, $p>2$ suffices once the
+two-copy clock has been obtained.
+
+Even the last equivalence needs only one first setting,
+$u=1$, with arbitrary second settings. It is then enough
+that every two-letter word $L_1 M_v$ have a nonzero
+power of exponent the available dimension.
+\end{theorem}
+\begin{proof}
+The left radical of \eqref{eq:bill} consists exactly of
+the $u$ such that $u b_i=0$ in $D_k$ for every $i$, by
+the perfect pairing. If $j\le k$ this is
+$\mathfrak m^{k+1-j}$ in $D_k$. Indeed the product
+of the first nonvanishing homogeneous parts of $u$
+and of an entry beginning in degree $j$ is nonzero
+whenever its degree is at most $k$. These degrees are
+below $p$. Hence the rank of the pairing is exactly
+$d_{k-j}$, also with the convention on success.
+
+For singular operations use the
+\href{https://github.com/Jason1649/Math/blob/c30b75d7a2024261ffdd680cd4e7749f593692ff/research/tensor-galois/stupid-questions/Powers.tex\#L355}{least-rank
+return in \emph{Powers}}. The following argument needs
+only one station and permits arbitrary products among
+the $M_v$. Choose $P$ of minimum word rank and work
+on $V=\im P$. Each $L_u$ preserves $V$ by moving it
+past $P$ using \eqref{eq:carry}, and acts invertibly
+there by minimality. For every word $Q$, the map $P Q$
+on $V$ is invertible since $P Q P$ has the same rank
+as $P$. In particular this holds for $P$ itself.
+Let $v_P$ be the sum of the second settings in $P$.
+Then $P M_v$ on $V$ moves a joint generalized eigenvalue
+tuple $(z_u)_u$ of the $L_u$ to
+\[
+              \big(z_u\,\xi_p(B_Y(u,v_P+v))\big)_u .
+\]
+Indeed commute each $L_u$ through $P M_v$. The commuting
+invertible family on $V$ has the direct sum decomposition
+by these tuples, by successive primary decomposition.
+No entry $z_u$ is zero. As $v$ varies the multipliers
+form a group of size $p^{d_{k-j}}$ acting freely on
+tuples. The dimension of the joint summand is constant
+on each orbit by invertibility. This proves divisibility.
+
+Conversely take a basis indexed by the second setting
+space modulo its right radical. Translate the index $x$
+by $v$ for $M_v$ and multiply at $x$ by
+$\xi_p(B_Y(u,x))$ for $L_u$. This realizes all the
+relations at the stated dimension. On success the
+identity operations on any signal suffice. With the
+insertion comparison fixed the operations act on the
+two copies alone by \cref{th:insertion}, so the rank
+argument applies there.
+
+Finally on failure choose $v$ with $B_Y(1,v)\ne0$.
+For $D$ available dimensions, a matrix $P=L_1M_v$
+with $P^D\ne0$ has a nonzero stable image $\im P^D$.
+Both factors preserve that image by scalar commutation
+and are invertible there since their product is. Taking
+determinants forces its dimension to be divisible by
+$p$. This is impossible at $D<p$.
+\end{proof}
+
+There is a uniform separation for approximate unitary
+comparisons. Suppose unitaries obey the mixed relation
+with operator norm error at most $\varepsilon$ for all
+$v$ and $u=1$. If $p>D$ and any equation fails, then
+\begin{equation}\label{eq:carryerror}
+                 \varepsilon\ \ge\
+              2\sin\!\left(\frac{\pi(p-1)}{2pD}\right).
+\end{equation}
+Indeed choose $v$ for which $D B_Y(1,v)=(p-1)/2$ in
+$\Fp$ with the character of \eqref{eq:phasefinite}.
+After removing the target phase all eigenangles of the
+commutator are within $2\arcsin(\varepsilon/2)$ of
+zero for $\varepsilon\le2$. The determinant of the
+unadjusted commutator is one. The sum of the adjusted
+angles must therefore have absolute value at least
+$\pi(p-1)/p$. This proves the bound. One can use
+arbitrarily accurate rational preparations of the
+reference as in \cref{sec:phase}. An absolute error
+bound of this sort for singular filters with no lower
+price would be false, by rescaling both operations.
+
+\paragraph{What has been forced.}
+A clock which works at every position and passes its
+two exchanges has only two copies for all operations
+invisible to the insertion labels. Allowing additional
+working positions with the same insertion action and
+applying the clock test to the whole enlarged signal
+still gives only two copies. The obstruction therefore
+uses precisely the earlier clock restriction. It needs
+no external numerical upper bound on memory. The
+remaining premise is that the measured order comparison
+has a reusable realization on that signal. If an
+independent carrier is allowed, the translations and
+multipliers in the proof give the exact escape. If only
+single-step probabilities are to be matched, a scalar
+of unit modulus in one arm cannot be seen at all.
+In the successful case no irrational phase gate is
+needed to carry the order. Even on failure the
+comparisons themselves are read by cyclic translations
+and the marked reference, with the exact symbol
+available before passage to a complex character.
+
+By \cref{th:cauchy,th:orbit}, precisely the earlier
+solution family and count result. In particular the
+conditions for a charged, curved, noncommuting
+development are compatible with every required return.
+The proofs use just one price and one space of charged
+positions throughout. Their conclusions concern the
+phase of an order comparison. They do not identify a
+single matrix with time evolution of all the fields.

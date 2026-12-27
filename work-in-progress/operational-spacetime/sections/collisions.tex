@@ -1,0 +1,237 @@
+\section{Counting collisions instead of thin remainders}
+\label{sec:collisions}
+
+A start with just two possible exits need not cost
+any capacity. Give it to the exit with the larger
+polar value. This is a deliberately local decision.
+Any failure to be injective puts two unimodular pairs
+in a configuration with bounded relative determinant.
+
+\begin{theorem}[Uniform in every repetition]
+\label{thm:rootloss}
+For every base interval $H>0$ of determinant $D$
+and shortest represented value $a$,
+\[
+ \boxed{\displaystyle
+       \sup_{n\ge1}\big(|E(nH)|-\kappa(nH)\big)
+             \le D^{o(1)}\min\{a^2,\sqrt D\}.}
+\]
+In particular, without repetition, the count of
+\emph{actual routes} differs from $c_aD$ by
+$O(D^{3/5})$ uniformly, as does the start count in
+\cref{thm:shortcoord}.
+\end{theorem}
+
+We first prove the counting argument. Throughout this
+section $D$ is the base determinant and $P=P_H$.
+It suffices to treat $n\le D$ for large $D$ by
+\cref{thm:perfection}. All arithmetic quantities of
+size polynomial in $n,D$ then have positive divisor
+counts at most $D^{o(1)}$ when they are nonzero
+integers.
+
+\subsection{A collision of two oriented choices}
+
+Consider only starts with $nH-r=s+h t$, where
+$B(s,t)=1$, $h=n l>1$, $l$ a positive integer.
+On the resulting edge, write $v$ for the chosen end,
+$u$ for the other. We impose $P(v)\ge P(u)$, breaking
+ties arbitrarily. Label the edge by $l$ and by whether
+$v=s$ or $v=t$. The formulas below also cover $n=1$.
+For $z=P(v)$ and $x=P(u)$, pairing or taking the
+determinant gives
+\begin{equation}\label{eq:affineend}
+      x=x(z)=
+       \begin{cases}
+         (nD+l-z)/(nl)&v=s,\\
+         nD+l-nl z &v=t .
+       \end{cases}
+\end{equation}
+The essential feature is that both slopes are strictly
+negative.
+
+\begin{lemma}[Two labels cost a subpower]\label{lem:collision}
+For each pair of labels, the number of pairs of
+distinct starts assigned to the same exit is at most
+$D^{o(1)}$, uniformly. For one fixed label, the
+number assigned to vertices with a forced loop is
+also at most $D^{o(1)}$.
+\end{lemma}
+\begin{proof}
+In a basis of columns for $u,v$, in that order,
+write $H=[z,x,W]$. Thus $|W|^2=zx-D$. For fixed
+$x,z$ this leaves $D^{o(1)}$ choices of $W$.
+Each given transformed matrix has only a bounded number
+of realizing unimodular bases. In fact their changes
+are isometries of one positive Hermitian lattice.
+For its Hermitian form on rows there are at most
+$3^4$ shortest vectors by disjoint balls of half
+the shortest length. An isometry fixing one nonzero
+row acts on its complex perpendicular by its
+determinant, with at most six unit possibilities.
+This proves the uniform bound. A label and the actual
+two ends determine the start.
+
+For a loop, $z$ divides $nD$, giving the second
+assertion by \eqref{eq:affineend}. If both competing
+edges have the same other end, their affine functions
+must agree at $z$. Equal labels would be the same
+start. Different labels give different slopes since
+$nl>1$, so at most one $z$ occurs.
+
+Suppose instead the other ends are $u,u'$, distinct.
+Let $y(z)$ be the second label's affine function.
+The angular distance formula of \cref{sec:exitgraph}
+and the triangle inequality through $v$ give
+\[
+    b=B(u,u')\le\frac{(\sqrt x+\sqrt y)^2}{z}\le4 .
+\]
+In the chosen basis $u'=[1,b,w]$ with $|w|^2=b$,
+since $B(v,u')=1$. The finitely many possible $w$
+give
+\[
+    y=x+bz-2\Re(\bar W w),\qquad
+    4b(zx-D)-(x+bz-y)^2=3Y^2
+                              \quad(Y\in\Z).
+\]
+Here $Y$ is the coefficient of $\omega$ in
+$\bar W w$. The polynomial on the left is quadratic
+with \emph{negative} leading term, since $x(z)$ has
+negative slope. After clearing denominators and
+completing the square the last equation has the form
+\[
+              (A z+B_0)^2+C Y^2=M,\qquad A,C>0 ,
+\]
+with integer parameters of polynomial size. The
+labels themselves have polynomial size since
+$nl\,P(t)\le nD$.
+
+For $M<0$ there are no solutions and for $M=0$ at
+most one. Otherwise each solution gives an algebraic
+integer $Az+B_0+Y\sqrt{-C}$ of norm $M$ in the
+maximal order of an imaginary quadratic field.
+There are at most $\tau(M)$ ideals of this norm
+by unique factorization of ideals, since above each
+rational prime of exponent $j$ there are at most
+$j+1$ distributions. Each principal ideal gives at
+most six generators. This bound is independent of
+the field. Hence the equation permits $D^{o(1)}$
+values of $z$, finishing the proof.
+\end{proof}
+
+\subsection{Keeping the vertical direction at no large cost}
+
+For later use assume $n\ge3$ and $a<D^{1/4}$.
+All edges with $t\ne e$ have $l\le a$ by
+$p=P(t)\ge D/a$. The edges with $t=e$ could have
+much larger $l$. Assign each of them to $s$.
+In the original reduced frame $s=[1,|z|^2,z]$,
+so $P(s)\ge D/a>P(e)$. No two are assigned to
+the same $s$ since $P(s)=nD-l(na-1)$ fixes $l$.
+Loop conflicts among these cost $D^{o(1)}$, since
+$P(s)\mid nD$ in that case and
+\[
+                     aP(s)=|az-Z|^2+D .
+\]
+
+Suppose an edge with $t\ne e$ is also assigned to
+this vertex $s$. Its other end $u'$ satisfies
+$B(s,u')=1$ and $B(e,u')\le4$ by the same angular
+argument as above. Write $u'=[b,|w|^2/b,w]$, so
+$1\le b\le4$ and $|w-bz|^2=b$. For fixed $b$,
+write $w=bz+w_0$ with one of finitely many $w_0$.
+Then $P(u')$ is a positive circular quadratic in
+$z$ with leading term $ab|z|^2$. But it must be
+a strictly decreasing affine function of $P(s)$ by
+\eqref{eq:affineend} for the nonvertical edge.
+After completing the square this leaves at most
+$D^{o(1)}$ possibilities for $z$ per nonvertical
+label, by the same norm bound (clear denominators
+in the Eisenstein coordinates). This costs
+$aD^{o(1)}$ over all labels.
+
+\subsection{Large repetitions}
+
+Suppose $n\ge D^\epsilon$ for some fixed $\epsilon>0$
+and $D$ large in terms of $\epsilon$. We can use
+\cref{thm:exits}. Give loops to their own vertices
+first. Assign the rest by the above rule. The total
+number of edges one has to discard to make these
+assignments injective is bounded by the number of
+colliding pairs, including collisions with loops.
+
+If $a<D^{1/4}$ the vertical calculation and
+\cref{lem:collision} with $O(a)$ remaining labels
+give a loss at most $a^2 D^{o(1)}$. Otherwise discard
+the vertical edges at the outset. By
+\eqref{eq:edgecount} there are at most
+$(1+D/a^2)D^{o(1)}\ll D^{1/2+o(1)}$.
+Also discard all nonvertical edges with $l>D^{1/4}$.
+Their $t$ ends have $P(t)<D^{3/4}$, giving at
+most $O(\sqrt D)$ directions by \eqref{eq:crudecap}.
+For each, \eqref{eq:edgecount} is $D^{o(1)}$.
+This leaves $O(D^{1/4})$ labels and
+\cref{lem:collision} gives $D^{1/2+o(1)}$ losses.
+This proves the estimate for these repetitions.
+
+\subsection{Removing the lower bound on repetition}
+
+\begin{proof}[Proof of \cref{thm:rootloss}]
+We first obtain the estimate at $n=1$. For
+$a<D^{1/4}$ use \cref{thm:lossall}. Otherwise fix
+$0<\delta<1/4$ and discard starts of residual
+determinant $h\le L=D^\delta$, including those with
+zero determinant. They cost at most
+$a(L+1)D^{o(1)}\le D^{1/2+\delta+o(1)}$ by
+\eqref{eq:rimsquare}. Among the remaining starts
+with $F(H-r)=1$ apply the same choice rule, with
+$l=h$. Discard the vertical edges and those with
+$h>D^{1/4}$ and then the collisions. The previous
+bounds hold unchanged with $n=1$. In particular
+\eqref{eq:edgecount} applies since $p\ge a\to\infty$.
+It remains to show that this partial assignment
+does not prevent use of the other starts in a
+maximal independent Hall test.
+
+Reserve both ends of every edge with $h>L$ and
+$F(H-r)=1$. Their number is
+$O((1+D/L^2+D/a^2)D^{o(1)})=o(D)$ by the same
+direction count. For an independent set of remaining
+starts with $F(H-r)\ge2$, use the load proof of
+\cref{thm:exits} with $V=D$. Here are the changes
+needed when $n=1$. All residual determinants used
+for the load bound exceed $L$. The reserved $t$
+ends have $P(t)\le D/L$, therefore are already
+outside the fixed exit cutoff. The reserved $s$ with
+vertical $t$ cost $O(f(a-1)(1+h/(a-1)))=o(h)$
+neighbours of a start with remainder determinant $h>L$.
+
+In the packing bound for nonvertical $t$ we have
+$X\le D/L$ and $n=1$. Thus the number of directions
+per dyadic band near the perpendicular to the given
+start is
+\[
+      O_\eta\left(1+\frac{X^2}{D}
+                     \left(\frac hD+\frac1X\right)\right)
+                    =O_\eta(1+h/L^2).
+\]
+There are $D^{o(1)}$ reservations per direction.
+The loss after summing the bands is $o(h)$.
+There are no reserved loops needed. This proves
+the same lower bound on available neighbours for
+near-extremal starts and the same spare capacity
+after equal splitting. The fixed-radius cap argument
+for the remaining part of the independent set applies
+since only $o(D)$ exits were reserved and $a\to\infty$.
+By \cref{eq:cut} the discarded starts suffice to bound
+the deficit. As $\delta$ can be arbitrarily small,
+this proves the required $n=1$ estimate.
+
+For $n<D^\epsilon$ apply this result directly to
+$nH$, at cost at most $D^{2\epsilon+o(1)}$ times
+the claimed minimum. For the larger $n$ use the
+large-repetition result above and \cref{thm:perfection}.
+Since $\epsilon$ can be taken arbitrarily small,
+the supremum has the asserted bound. The final
+claim follows by \cref{thm:shortcoord}.
+\end{proof}

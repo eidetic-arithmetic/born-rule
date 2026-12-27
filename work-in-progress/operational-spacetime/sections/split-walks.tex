@@ -1,0 +1,208 @@
+\section{Reading a hidden diameter by splitting one transition}
+\label{sec:splitwalks}
+
+Now the laboratory controls a transition on an
+unknown finite set of records. It sees neither
+the names of the records nor the transition
+probabilities. We assume the transition matrix
+$P$ is real symmetric stochastic with strictly
+positive spectrum. A request $(p,q)$ for positive
+integers returns whether $p$ consecutive calls
+can be matched, at every starting record, by
+$q$ independent successive uses of one unknown
+symmetric stochastic transition $R$ on the same
+records:
+\begin{equation}\label{eq:splitdecision}
+                            R^q=P^p .
+\end{equation}
+Here symmetry means reversibility with the
+uniform stationary law. The answer concerns
+existence, so in particular a negative answer
+requires more than a search of a stock of
+available devices. For odd $q$ the unique
+symmetric candidate is $P^{p/q}$ by real spectral
+calculus. It automatically preserves the constant
+vector. Only entrywise nonnegativity remains to
+be tested.
+
+For general nonnegative positive semidefinite
+$n$ by $n$ matrices, the real spectral powers
+preserving this class for all inputs are the
+nonnegative integers together with $[n-2,\infty)$
+\cite[Corollary 2.3]{gkr}. We will need the
+answer for a \emph{particular} transition, with
+no input state count.
+
+\subsection{One move at a time}
+
+Take a finite connected symmetric stochastic
+transition $P_i$ in each of several coordinates.
+Use graph distance in its off-diagonal positive
+support. Assume for each starting point $o$ the
+vectors constant on distance shells about $o$
+form an invariant space for $P_i$. This condition
+also holds if the walks have symmetries transitive
+on each such shell while fixing $o$. Allow
+singleton coordinates. In the hidden product let
+\begin{equation}\label{eq:onecoordinate}
+         P=aI+\sum_i b_i P_i^{(i)},\qquad
+         b_i>0,\quad a\ge0,\quad a+\sum_i b_i=1 ,
+\end{equation}
+where the superscript means acting on just that
+coordinate. Require only the combined spectrum
+to be strictly positive.
+
+\begin{theorem}[The sign at every pair]\label{thm:splitsign}
+In \eqref{eq:onecoordinate} let $k$ be the sum
+of the coordinate distances from $x$ to $y$.
+For $t\ge0$,
+\begin{equation}\label{eq:splitsign}
+         \operatorname{sgn} P^t(x,y)
+                =\operatorname{sgn}\prod_{j=0}^{k-1}(t-j).
+\end{equation}
+In particular, with $D$ the sum of the diameters,
+\[
+         P^t\ge0\text{ entrywise}
+       \quad\Longleftrightarrow\quad
+         t\in\Z_{\ge0}\ \text{or}\ t\ge D-1 .
+\]
+If instead the transition is the independent
+parallel product $\bigotimes_i P_i$, each factor
+of strictly positive spectrum, replace $D$ by
+the \emph{maximum} of the diameters in the last
+criterion.
+\end{theorem}
+\begin{proof}
+Fix one factor $A$, root $o$, and shell $S_k$
+of size $s_k>0$. The vectors $A^j e_o$ are constant
+on shells, zero beyond distance $j$ and strictly
+positive at distance $j$ when that shell exists.
+Triangular inversion gives
+\[
+          \mathbf1_{S_k}=\pi_k(A)e_o
+\]
+for a polynomial of degree $k$ with positive
+leading coefficient. For the spectral probability
+$\nu$ of $A$ at $e_o$, $\pi_k$ is orthogonal
+to all lower degrees because those powers miss
+$S_k$. Its squared norm is $s_k$. For any function
+$f$ on the spectrum and $y\in S_k$,
+\begin{equation}\label{eq:shellfunctional}
+       f(A)(o,y)=\frac1{s_k}\int \pi_k(v)f(v)\,d\nu(v).
+\end{equation}
+Indeed $f(A)e_o$ is constant on shells by finite
+interpolation.
+
+The polynomial $\pi_k$ has $k$ simple roots in
+the open convex hull of the support for $k>0$.
+Otherwise the product of the linear factors at
+the interior sign changes would have lower degree
+and nonzero inner product with $\pi_k$. Subtract
+from $f$ its polynomial interpolant at these
+roots. The remainder is the product of their
+monic linear factors times the divided difference
+using the roots and $v$. Thus \eqref{eq:shellfunctional}
+is integration of this divided difference against
+the positive measure $\pi_k^2\,d\nu$ divided by
+$s_k$ times the leading coefficient of $\pi_k$.
+At a repeated node use continuity. For $k=0$
+use ordinary spectral integration.
+
+Apply this identity in every coordinate to
+$f(v)=(a+\sum b_i v_i)^t$. The expression inside
+the power is positive on the entire product
+of the spectral hulls, since its minimum is an
+eigenvalue of $P$. A divided difference of order
+$j$ is an integral of the $j$th derivative at
+convex combinations of its nodes with positive
+simplex measure, by iterating the fundamental
+theorem of calculus. The successive differences
+therefore have the sign of the mixed derivative
+with orders $k_i$, whose value is
+\[
+     \left(\prod b_i^{k_i}\right)
+     \left(\prod_{j=0}^{k-1}(t-j)\right)
+            \left(a+\sum b_i v_i\right)^{t-k}.
+\]
+This proves the strict signs as well as the zeros.
+All distances up to $D$ occur. If $t<D-1$ is
+nonintegral use distance $\lfloor t\rfloor+2$
+to find a negative entry. For the parallel product,
+spectral powers factor, and all powered diagonal
+entries are strictly positive. A negative entry
+in any factor survives upon using diagonal entries
+in the others.
+\end{proof}
+
+\subsection{Sharp denominator and reading cost}
+
+For $D\ge1$ the answer to $(3j+1,3)$ is yes
+precisely when $D\le j+1$. On the promise
+$1\le D\le M$ the optimal worst-case number of
+bits is $\lceil\log_2 M\rceil$ by binary search
+and the decision-tree bound. All diameters occur
+already for cycles with positive holding probability
+large enough. Without an upper bound one can
+double before searching. If $D=0$ is possible,
+it cannot be distinguished from $D=1$ by these
+odd-denominator tests.
+
+Even every question with $q\le2$ can be useless.
+On the cycle $\Z/n\Z$ take two reflections
+$U(i)=-i$ and $V(i)=1-i$ as permutation matrices.
+For $0<c<1$ with $c\ne1/2$, the symmetric
+stochastic matrix $R=cU+(1-c)V$ satisfies
+\[
+   R^2=(c^2+(1-c)^2)I+c(1-c)(T+T^{-1}),
+\]
+where $T$ is a one-step rotation. The right hand
+side is a walk of strictly positive spectrum and
+diameter $\lfloor n/2\rfloor$ for $n\ge2$. Yet
+$R^p$ answers every square-root request for its
+$p$th power. In this example an even root can
+have negative eigenvalues. With a stronger
+positive-semidefinite promise on the root the
+principal square root would suffice.
+
+\subsection{What survives for an irregular network?}
+
+\begin{proposition}[Bipartite lower bound]\label{prop:bipartitesplit}
+If a connected symmetric stochastic $P$ of strictly
+positive spectrum has bipartite off-diagonal graph,
+\eqref{eq:splitsign} still holds at distances
+$k>\lfloor t\rfloor$ for nonintegral $t>0$.
+Consequently a yes at $(3j+1,3)$ still bounds
+the diameter by $j+1$. The converse can fail.
+\end{proposition}
+\begin{proof}
+Set $m=\lfloor t\rfloor$. Up to a strictly
+positive scalar, spectral calculus gives
+\[
+             P^t=\int_0^\infty
+        u^{t-m-1}P^{m+1}(uI+P)^{-1}\,du
+\]
+by substitution in the scalar integral. At a pair
+at distance $k>m$, polynomial division leaves
+only $(-u)^{m+1}(uI+P)^{-1}$ in the integrand
+apart from the weight, since all powers through
+$m$ vanish there. Conjugating $uI+P$ by the two
+colour signs makes its off-diagonal entries
+nonpositive. Its inverse after conjugation is
+strictly positive at every pair. Indeed subtract
+the conjugated matrix from a sufficiently large
+multiple $bI$, obtaining a nonnegative matrix
+of spectral radius below $b$, and use the geometric
+series and connectivity. The sign before conjugation
+is $(-1)^k$. This gives the claim.
+
+For failure of the converse use the four-vertex
+path with equal small off-diagonal transition
+probabilities on its edges, filling with holding
+probabilities. At $t=4/3$ the entry between
+the endpoints is negative by the result just
+proved. Join the endpoints by an arbitrarily weak
+additional edge, decreasing their holding
+probabilities accordingly. The diameter drops
+to two and both strict spectral positivity and
+the negative entry persist by continuity.
+\end{proof}

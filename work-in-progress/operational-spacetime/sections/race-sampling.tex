@@ -1,0 +1,151 @@
+\section{One stream of winner bits}
+\label{sec:racesampling}
+
+The preceding thresholds have statistical content.
+Suppose there is a finite named catalogue with at
+least one probe besides the reference. At length
+$j$ sample $N_j\ge1$ independent races per service
+and offset as in \cref{eq:diagonalraces}. All races
+are independent. The counts $N_j$ are fixed in
+advance. A consistent reader uses only data through
+the current length and estimates all laws weakly,
+normalizing the mean of the reference to one.
+
+\begin{theorem}[Replication needed in long races]
+\label{thm:racesampling}
+With a light reference satisfying \eqref{eq:cramerrace}
+and arbitrary probes, almost sure consistency is
+possible if
+\begin{equation}\label{eq:racestream}
+                    \frac{\log N_j}{j^{1/3}}\to\infty .
+\end{equation}
+If this ratio is bounded, even consistency in
+probability on the class is impossible. In particular
+for $N_j=\lceil\exp(j^a)\rceil$ the dividing point
+is $a=1/3$, with equality insufficient.
+
+On the class where all services are light, almost
+sure consistency is possible exactly when
+\[
+                \limsup_{j\to\infty}
+                   \frac{\log N_j}{\log j}=\infty .
+\]
+In both impossibility statements the reference may
+be known unit exponential.
+\end{theorem}
+
+\begin{proof}
+\claim{Why a single stream can fail.}
+For bounded ratio in \eqref{eq:racestream} use the
+two distinct probes from \cref{thm:racetail} with
+$C$ sufficiently large. For a polynomial bound on
+$N_j$ use the bounded moment-matching examples with
+order sufficiently high. In either case
+$\sum_{j,k} N_j|p_{j,k}-p'_{j,k}|^2<\infty$
+for the changed service. Its probabilities are
+strictly interior at every finite length and tend
+to $1/2$. Indeed divide the difference of the two
+reference sums by $\sqrt j$ and apply the central
+limit theorem. The added calls divided by $\sqrt j$
+tend to zero in probability. Thus the relative
+entropy between all observations through any length
+under the two models is bounded independently of
+that length. An estimator consistent at both would
+yield a binary test with both errors tending to zero
+by separating the two laws with a bounded continuous
+function. Data processing rules this out.
+
+\claim{Closed comparison tables.}
+For the positive result we give an existence argument
+for an estimator. It need not be efficient.
+Use the compactified half-line $[0,\infty]$ for
+weak convergence during fitting. For each integer
+$m\ge2$ use a compact class of reference laws with
+mean one satisfying
+\[
+       \mathbb E\exp(R/m)\le m,\qquad
+              |\phi(t)|\le 1-1/m\quad(t\ge1).
+\]
+Compactness follows by the exponential moment bound,
+which also preserves the mean in the limit, and
+pointwise continuity of characteristic functions
+under weak convergence of tight finite laws.
+The gap implies \eqref{eq:cramerrace}, since a
+point of modulus one at any positive frequency
+would give all its multiples. Allow zero durations
+in this fitting class. For light probes require
+the same exponential moment bound, but no frequency
+bound. For unrestricted probes allow all probability
+measures on $[0,\infty]$ and count infinity as a
+loss in the lane with the probe. These classes
+contain every true normalized model for large
+enough $m$.
+
+Attach the whole race probability table to each
+model and take the closure of this graph in the
+product of the compact law spaces and the countable
+product of closed unit intervals. This accounts
+for ties. In the closure, each table entry differs
+from the true fair-tie value at its attached model
+by at most the probability of a tie there.
+Indeed use convergence of the finite product laws
+and bound by strict and weak comparisons. The other
+lane is finite almost surely. The concentration
+estimate in \cref{lem:winlocal} makes this error
+exponentially small in $j$ at that model.
+In particular the uniqueness conclusions of
+\cref{thm:racetail} hold also for the closed graphs.
+For clarity, in the unrestricted case the limit of
+each probability is half the finite mass of its probe
+by the same central limit argument. These masses
+therefore agree when the probabilities agree to
+the indicated accuracy. For equal positive masses
+one may condition on finiteness, with zero durations
+allowed throughout the transform proof. A zero
+finite mass already identifies the law.
+
+\claim{Fit increasingly long prefixes.}
+For the unrestricted case use all lengths. For the
+light case take a fixed increasing subsequence on
+which $\log N_j/\log j\to\infty$. For the selected
+lengths through the current one, minimize, up to an
+additive one, the score
+\[
+             m+\max_{j,k,Y}
+                    \frac{\sqrt{N_j}}{j}
+                     |\widehat p_{j,k}(Y)-p_{j,k}(Y)|
+\]
+over the closed graphs, where the hats denote the
+observed frequencies. Output the attached laws.
+At any finite stage only finitely many possible
+observations occur, so fixed choices suffice for
+measurability.
+
+At the true table the score stays bounded almost
+surely by concentration and summability of
+$\sum_j\exp(-2j^2)$. Hence the selected $m$ stay
+bounded on such a sample path. From any subsequence
+of fits take a further convergent subsequence in
+one closed graph. At each selected length the limit
+table is within $O(j/\sqrt{N_j})$ of the truth,
+with a sample-dependent constant uniform in the
+length. The two criteria give exactly the respective
+precision needed in \cref{thm:racetail}. The
+reference means were fixed, so every limit has the
+true laws. This proves almost sure weak convergence.
+The limits give no mass to zero or infinity.
+If outputs must themselves be strictly positive
+finite laws, clip the fitted durations at length
+$l$ to $[1/l,l]$ and renormalize by the reference
+mean after clipping. This preserves the limit by the
+uniform exponential bound on the fitted references
+along the sample path.
+\end{proof}
+
+The cost in this result is per pair of terminal
+records. Counting elementary reference calls instead
+introduces a linear factor in the length for the
+two offsets, which does not change either threshold.
+The arbitrary-probe statement leaves open schedules
+that alternate between very accurate and very poor
+lengths.

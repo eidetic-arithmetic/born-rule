@@ -1,0 +1,196 @@
+\section{Keeping one coordinate discrete}
+\label{sec:shortcoordinate}
+
+Return to the single-start observable of
+\cite[\S48]{clock}. The question there is a sharp
+ellipsoid count, different from the convergence against
+general Lipschitz tests in \cite[\S47]{clock}. We can
+gain accuracy even without bounding the observer's
+boost. The essential point is to retain the entire
+contribution from one family of Fourier frequencies.
+
+\begin{theorem}[Uniform start count]\label{thm:shortcoord}
+With the discrete coefficient of \cref{thm:allshapes},
+for every integral $H>0$,
+\[
+       |E(H)|=c_a D+O\big(\min(D^{3/5},a^{2/3}D^{1/3})\big).
+\]
+There is an absolute $c>0$ with
+\[
+              c_a=c_\infty+
+               O\big(a^{-1}\exp(-c\sqrt{\log a})\big).
+\]
+\end{theorem}
+
+\subsection{A mixed sum and integral}
+
+Write $\lambda=2/\sqrt3$ for the planar lattice
+density. The column test in reduced coordinates is
+\[
+    |x|^2/a + (a/D)|y-\bar Z x/a|^2\le1,\qquad x,y\in\OO .
+\]
+For a common divisor $d$ of the two coordinates, divide
+both by $d$ and put $j=|d|^2$. This replaces the two
+radii by $A=\sqrt{a/j}$ and $B=\sqrt{D/(aj)}$. We
+shall omit $x=0$ and add back the one vertical step.
+Thus $j\le a$. In particular $A\ge1$ and $B\ge\sqrt{2/3}A$.
+
+\begin{lemma}[An ellipsoid with a shear]\label{lem:mixedsum}
+Put $V=A^2B^2$, let $\xi$ be any complex number, and
+set $L(x,y)=(x/A,(y-\xi x)/B)$. For the closed unit
+ball indicator $f$ in $\mathbb C^2$, the difference
+\[
+ \sum_{x\in\OO\setminus\{0\}}\left(
+      \sum_{y\in\OO} f(L(x,y))-
+        \lambda\int_{\mathbb C} f(L(x,y))\,dy\right)
+\]
+is $O(\min(V^{3/5},A^2B^{2/3}))$, uniformly for
+$A\ge1$, $B\ge\sqrt{2/3}A$ and all shears.
+\end{lemma}
+\begin{proof}
+The Fourier transform of a ball in dimension $m=2,4$
+has size $O((1+|u|)^{-(m+1)/2})$ for radii from
+$1/2$ to $2$. Indeed the one-coordinate profile is
+a constant times $(R^2-t^2)_+^{(m-1)/2}$. For $|u|\ge2$
+cut off strips of width $|u|^{-1}$ at the ends, bounding
+their integrals directly. In the remainder integrate
+by parts an integer number of times greater than
+$(m+1)/2$. Each derivative of the profile costs at
+most one inverse power of the distance to the end,
+including on the transition strips for a smooth cutoff.
+This gives the stated bound.
+
+For the first estimate include $x=0$ temporarily.
+Enclose $f$ between indicators of balls of radii
+$1\pm\epsilon$ convolved with a nonnegative smooth
+unit-mass bump supported on the $\epsilon$-ball,
+$0<\epsilon<1/4$. In the mixed sum and integral the
+change from either smoothing costs $O(V\epsilon)$.
+Indeed each of $O(A^2)$ possible $x$ contributes
+only a planar annulus or disk of area $O(B^2\epsilon)$
+to the error, even on the last layer.
+
+For either smooth function use Poisson summation on
+the transformed lattice. In the dual sum the mixed
+quantity is precisely the part indexed by $(u,0)$,
+with $u\in\OO^*$, where $\OO^*$ here denotes the
+Euclidean dual lattice. This follows by Poisson
+summation in the first coordinate after integrating
+the second. Both sums have prefactor $\lambda^2 V$.
+The remaining vectors are
+\[
+              (A(u+\bar\xi v),Bv),\qquad
+              u,v\in\OO^*,\quad v\ne0 .
+\]
+Their number up to length $T$ is $O(T^4/V)$.
+Below a fixed multiple of $B$ there are none, and
+otherwise there are $O((T/B)^2)$ choices of $v$ and
+$O((T/A)^2)$ of $u$ for each. This estimate is
+independent of the shear. The smoothed transform has
+the additional bound factor $(1+\epsilon T)^{-4}$
+up to a constant by integration by parts in the bump.
+Thus the total omitted contribution is bounded by
+\[
+       C\sum_{T\ {\rm dyadic},\ T\ge1}
+                   T^{3/2}(1+\epsilon T)^{-4}
+                     =O(\epsilon^{-3/2}),
+\]
+including a bounded contribution from lengths below one.
+Take $\epsilon$ a small constant times
+$\min(1,V^{-2/5})$. Removing the slice $x=0$ costs
+only $O(1+B)$ in the difference, by planar cell
+counting. This proves the first bound.
+
+For the second bound use the same smooth comparison
+on a single translated planar disk of radius $R\ge1$.
+After scaling the disk to unit size the nonzero dual
+lengths have counting bound $O(T^2/R^2)$, and the
+prefactor is $\lambda R^2$. Thus the error is
+$O(R^2\epsilon+\epsilon^{-1/2})=O(R^{2/3})$ at
+$\epsilon=\tfrac18 R^{-4/3}$. Translation changes
+only phases. Smaller disks cost $O(1)$. Sum over
+the $O(A^2)$ planar slices with radii at most $B$.
+\end{proof}
+
+\begin{proof}[Proof of the count in \cref{thm:shortcoord}]
+Apply inclusion-exclusion over common divisors up to
+units, dividing by six for the column representatives.
+Both errors in \cref{lem:mixedsum} sum with absolute
+values. Their factors in $j$ are $j^{-6/5}$ and
+$j^{-4/3}$, respectively, and the number of divisor
+classes through norm $t$ is $O(t)$.
+
+In the mixed main term return to each original
+$x\ne0$ up to units, with $p=|x|^2\le a$. For
+a divisor $d$ of this $x$, the planar area in the
+new variable is
+$\pi D(a-p)/(a^2 |d|^2)$. Thus inclusion-exclusion
+gives precisely
+\[
+      \frac{\lambda\pi D}{a^2}
+          \sum_{1\le p<a}(a-p)g(p)=c_a D .
+\]
+The vertical step is absorbed into the error.
+\end{proof}
+
+\subsection{How quickly the short-coordinate bias vanishes}
+
+\begin{proof}[Proof of the coefficient estimate in \cref{thm:shortcoord}]
+For $X\ge1$ write
+\[
+       W(X)=\sum_{j\le X}(X-j) f(j)
+             =\frac{\gamma}{2}X^2-\frac X6+O(X^{3/4}),
+          \qquad \gamma=\frac{\pi}{3\sqrt3},
+\]
+where $f(j)$ counts norm classes as in \cref{sec:capload}.
+To verify the equality, sum $(X-|z|^2)_+$ over
+$\OO$, remove the origin and divide by six.
+The scaled profile $(1-|z|^2)_+$ has one-coordinate
+integral proportional to $(1-t^2)_+^{3/2}$. As in
+\cref{lem:mixedsum} its transform decays with exponent
+$5/2$. Poisson summation therefore gives an absolutely
+summable nonzero part $O(X^2 X^{-5/4})$, using uniform
+approximation by smooth convolutions if necessary.
+
+Let $\mu$ be ideal M\"obius on the Eisenstein ring.
+In sums below $d$ runs over nonzero elements up to
+units and $j=|d|^2$. The numerator in $c_a/(\lambda\pi)$
+before division by $a^2$ is
+\begin{equation}\label{eq:shortbias}
+          \sum_{p<a}(a-p)g(p)=
+                 \sum_{j\le a}\mu(d) W(a/j),
+\end{equation}
+by expanding the product defining $g$. The sums on
+the right and below with a condition on $j$ count
+every such $d$.
+
+For this fixed field, Fujisawa and Minamide
+\cite[Theorem~1.2]{fujisawa} give
+$\sum_{j\le x}\mu(d)=O(x\exp(-c_0\sqrt{\log x}))$
+for some $c_0>0$. Any exceptional term with a fixed
+exponent below one is absorbed by this estimate.
+Partial summation gives, decreasing $c_0$ if needed,
+\[
+ \sum_{j\le x}\frac{\mu(d)}{j}
+   =O(e^{-c_0\sqrt{\log x}}),\qquad
+ \sum_{j>x}\frac{\mu(d)}{j^2}
+   =O(x^{-1}e^{-c_0\sqrt{\log x}}).
+\]
+The full first sum is zero by taking the reciprocal
+Dedekind zeta function down to its zero at one.
+The convergence just proved justifies this Abel limit.
+
+Choose $Y=\exp(c_1\sqrt{\log a})$ for sufficiently
+small fixed $c_1>0$. On $j\le a/Y$ the absolute
+sum of the $W$ errors is $O(a Y^{-1/4})$ by
+the disk count. Extending the quadratic term to all
+$d$ and dropping the linear term together cost
+$O(aY e^{-c_0\sqrt{\log(a/Y)}})$. On the remaining
+range $a/Y<j\le a$ use summation by parts directly
+with $W(a/j)$, monotone and $O(Y^2)$. The result is
+$O(aY^2 e^{-c_0\sqrt{\log(a/Y)}})$. Therefore
+\eqref{eq:shortbias} is
+$\gamma\theta a^2/2+O(a\exp(-c\sqrt{\log a}))$
+for some $c>0$. Since $\lambda\pi\gamma\theta/2=c_\infty$,
+this proves the theorem.
+\end{proof}

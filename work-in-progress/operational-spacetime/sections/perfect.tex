@@ -1,0 +1,256 @@
+\section{The last possible failure of perfect routing}
+\label{sec:lastfailure}
+
+A nonscalar receiver can lose routes at arbitrarily
+large repetitions. For each fixed receiver this
+phenomenon stops. There is a sharp uniform threshold
+in terms of its original determinant.
+
+\begin{theorem}[Eventual perfection, sharp to one repeat]
+\label{thm:perfection}
+There is an absolute $n_0$ such that for every integral
+positive definite $H$ of determinant $D$,
+\begin{equation}\label{eq:perfect}
+           n\ge\max(n_0,D-2)
+          \quad\Longrightarrow\quad
+                  \kappa(nH)=|E(nH)|.
+\end{equation}
+For arbitrarily large $D$ there is a loss at $n=D-3$.
+The deficit there can tend to infinity.
+\end{theorem}
+
+The proof will use that two very short edges meeting
+a given exit impose rigid arithmetic on the next
+choices. In particular we must consider both ways
+another edge can use that exit.
+
+\subsection{Two ways to occupy a vertex}
+
+Take $n\ge D-2$, with $n$ sufficiently large throughout.
+Use \cref{thm:exits}, say with $\epsilon=1/2$. On each
+non-loop edge write $(s,t)$ with $nH-r=s+nl t$ and
+keep $d,p,q$ of \eqref{eq:edgepq}. Thus
+\begin{equation}\label{eq:endtypes}
+         p\le D-1\le n+1,\qquad q\ge n+1,\qquad
+         d=D-lp\ge1,\quad d\ne2 .
+\end{equation}
+If there is a loop at a step $u$, its multiplier $m$
+is coprime to $n$ since $nH-mu$ is primitive.
+Consequently $n\mid P(u)$.
+
+\begin{lemma}\label{lem:forcedends}
+There is no loop at an $s$ end. A loop at a $t$ end
+requires $D=n+1$, $p=n$ and $d=l=1$.
+Every use of a vertex in both roles $s$ and $t$ requires
+$D=n+2$ and $p=q=n+1$ on the incident non-loop edges
+using these roles.
+\end{lemma}
+\begin{proof}
+For a loop at $t$ the multiple $p$ of $n$ must be $n$.
+Then $l=1$ and $d=1$ since $d\le2$. For one at $s$
+we need $n\mid l$, giving $l=n$, $p=d=1$ and
+$D=n+1$. Put $t$ at the vertical unit. Then by a shear
+$H=[1,D,0]$ and $s=[1,|z|^2,z]$ with $|z|^2=n-1$
+by \eqref{eq:edgecircle}. The putative loop has
+$m=D/2$. Hence $n$ is odd and the even norm forces
+$z\in2\OO$, so $4\mid n-1$. But $nH-ms$ has entries
+$(n-1)/2$, $mD$ and $-m z$, all even. This contradicts
+primitivity. Finally the two ranges in \eqref{eq:endtypes}
+meet only at $n+1$. For $p=n+1$ we must have $D=n+2$
+and $l=d=1$. For $q=n+1$ we already have $l=d=1$.
+This proves the last statement.
+\end{proof}
+
+Call an end $s$ \emph{shared} if two or more non-loop
+edges use it in the $s$ role. All such edges at that
+vertex have the same $d,l,p$. Indeed $q=nd+l$ with
+$1\le l\le n+1$, so the only possible ambiguity is
+between $l=1$ and $l=n+1$. The latter forces
+$d=1$, making the alternative $d=2$ impossible.
+
+\subsection{At most two edges at a shared end}
+
+Use the columns of $s,t$ as a unimodular basis.
+Then $H=[p,q,W]$, where
+\begin{equation}\label{eq:W}
+          |W|^2=A=p q-D=d(np-1).
+\end{equation}
+Every other $t'$ at this same $s$ has coordinates
+$[|w|^2,1,w]$ with $w\ne0$. It has $P(t')=p$,
+giving
+\begin{equation}\label{eq:anglew}
+                  2\Re(\bar W w)=q |w|^2 .
+\end{equation}
+Once $s,t'$ and $l$ are fixed, $r$ is fixed as well.
+It follows that
+\[
+         |w|^2\le4A/q^2<4p/q\le4 .
+\]
+Thus $|w|^2$ is one or three and $q<4p$.
+In particular $p>n/4$ and $l,d$ are bounded by
+absolute constants, using $D\le n+2$.
+
+\begin{lemma}\label{lem:shareds}
+A shared end has exactly two edges using it as $s$.
+Neither can have $p=n$ with $D=n+1$ or $p=n+1$
+with $D=n+2$.
+\end{lemma}
+\begin{proof}
+With two distinct alternatives $w$ the two equations
+\eqref{eq:anglew} are independent. Proportional nonzero
+solutions would be identical. Thus $W/q$ would be
+one of a fixed finite list of elements of the rational
+Eisenstein field. In particular $A=c q^2$ for a fixed
+positive rational from a finite list. Clear denominators
+and reduce modulo $n$ using \eqref{eq:W}. The resulting
+integer multiple of $d+c l^2$ is positive and bounded,
+impossible for $n$ large.
+
+In the two numerical cases of the statement $q=n+1$
+and $A$ is $n^2-1$ or $n^2+n-1$, respectively.
+For $|w|^2=1$, rotate by a unit to obtain
+$4A-q^2=3Y^2$ with $Y\in\Z$ from \eqref{eq:anglew}.
+The required $Y^2$ is
+$n^2-(2n+5)/3$ or $n^2+(2n-5)/3$, strictly between
+consecutive squares for large $n$. For $|w|^2=3$
+rotate to $w=\sqrt{-3}$. Then $4A-3q^2=X^2$
+would be $(n-3)^2-16$ or $(n-1)^2-8$.
+These also lie strictly between consecutive squares.
+\end{proof}
+
+Thus one can already give every edge whose $s$ end
+is unshared to that end, and each loop to its own
+vertex. No remaining $t$ is occupied, by
+\cref{lem:forcedends,lem:shareds}.
+
+\subsection{The other end and two hexagons}
+
+\begin{lemma}\label{lem:sharedt}
+At any $t$, at most two of the edges with shared
+$s$ ends use that $t$.
+\end{lemma}
+\begin{proof}
+Here $p=P(t)>n/4$. On the indicated edges
+$D=lp+d$ with $d$ bounded, hence $l,d$ and thus $q$
+are common for $n$ large. Put $t$ at the vertical
+unit with $H=[p,b',Z']$. For $s=[1,|z|^2,z]$ use
+the column $(1,\bar z)^t$ and keep the second column
+fixed. The off-diagonal in the new basis is
+$W=Z'-pz$. Therefore the edges give \emph{distinct}
+$W$ with the same residue modulo $p\OO$. They satisfy
+\[
+ \begin{gathered}
+ |W|^2=A=pq-D\equiv -d\pmod p,\qquad
+       2\Re(\bar W b)=q,\\
+ b\in\mathcal B=\{w/|w|^2:|w|^2=1\text{ or }3,\ w\in\OO\}.
+ \end{gathered}
+\]
+The last assertion is \eqref{eq:anglew} at the shared
+end. The set $\mathcal B$ consists of the six units
+and a hexagon of radius $1/\sqrt3$ rotated by $\pi/6$
+from the units.
+
+Suppose there are three such $W_i$ with corresponding
+$b_i$. If the three $b_i$ are noncollinear, the common
+residue has zero inner products modulo $p$ with two
+independent differences, after clearing fixed
+denominators. This is impossible. More explicitly the
+two equations in the integer coefficients of $W_1$
+give $C W_1\in p\OO$ by the adjugate formula, with
+a nonzero integer $C$ from a fixed finite list.
+Taking norms implies $p\mid C^2 d$, impossible since
+$d$ is bounded.
+
+If two $b_i$ agree, the two corresponding $W_i$
+are reflections across that direction. Their sum is
+parallel to $b_i$. The common residue thus has zero
+inner product, up to fixed denominators, with
+$\sqrt{-3}\,b_i$. The third direction must differ,
+since a line meets a circle at most twice. Its
+difference from $b_i$ is independent of
+$\sqrt{-3}\,b_i$. Indeed no other point in $\mathcal B$
+has the same projection onto $b_i$ as $b_i$ itself.
+For an inner vertex, dot products with outer ones
+are $0,\pm1/2$, while its own squared norm is $1/3$.
+The preceding adjugate argument again applies.
+
+It remains to treat three distinct collinear positions.
+All such lines are unit rotations of the line through
+\[
+                 \frac12+\frac{i\sqrt3}{6}j,
+                        \qquad j=-3,-1,1,3 .
+\]
+To check this, two vertices must be on the same hexagon.
+For the outer one a chord through a third vertex must
+skip one vertex, since an edge stays outside the inner
+circle and a diameter misses the rotated hexagon.
+For the inner one a diameter likewise fails. A chord
+skipping one vertex has distance $1/(2\sqrt3)$ from
+the origin, absent among the projections of the outer
+hexagon on that normal (a multiple of a $\pi/6$ angle).
+An inner edge gives the listed line.
+
+Rotate to this line. Write $W_i=(X_i+i\sqrt3 Y_i)/2$,
+where $X_i,Y_i$ are integers of the same parity.
+Then $X_i+j_iY_i=2q$. Since the $W_i$ are congruent
+modulo $p\OO$, the expressions $X_i+jY_i$ for each
+fixed odd $j$ agree modulo $2p$. Two of the three
+$j_i$ differ by two. Thus $p\mid Y_i$ for every $i$.
+One of the directions has $|j_i|=1$. At that point
+put $Y_i=m p$ and take norms to obtain
+\[
+             A=q^2\pm m p q+m^2 p^2\ge p q .
+\]
+For the inequality use $q\ge p$ when $m=0$, the
+square $(q-p)^2$ for $|m|=1$ after subtracting $pq$,
+and negative discriminant for the smaller quadratic
+when $|m|\ge2$. This contradicts $A=pq-D$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:perfection}]
+All unassigned edges have both endpoints available
+and form a graph of maximum degree two, by
+\cref{lem:shareds,lem:sharedt}. Each component is a
+path or cycle, allowing a two-edge cycle. Orient it
+consistently and use the head of each edge. This
+proves \eqref{eq:perfect} by \cref{thm:exits}.
+
+For sharpness take $N$ the product of $j$ distinct
+split rational primes, and put
+\[
+       D=4(N+1),\qquad H=[1,D,0],\qquad n=4N+1=D-3 .
+\]
+For each $z$ of norm $12N$ use the three primitive
+steps
+\[
+ \begin{split}
+ s_z&=[1,12N,z],\qquad r_z=[4N,3,-z],\\
+ r'_z&=[3N,4(N+1)^2,-(N+1)z].
+ \end{split}
+\]
+The two diagonal entries of each are relatively prime
+since $N$ is odd and $N\equiv1\bmod 3$. Directly
+\[
+          nH-r_z=s_z+n^2 e,\qquad
+          nH-r'_z=(N+1)s_z .
+\]
+Thus $2M$ starts compete for $M+1$ exits, where
+$M=6f(12N)=6\cdot 2^j$. This proves the claimed loss.
+
+In fact $\Delta(nH)=M-1$ for these examples at
+sufficiently large $n$. The only possible $t$ is $e$
+since $p<D$ and $P(t)=D t_{11}+t_{22}$. Each $s$ end
+is then used by just one non-loop edge, as $l$ is
+fixed by $s,t$ in \eqref{eq:edgepq} for $np>1$.
+The vertex $e$ cannot carry a loop. A loop at an
+$s$ end requires $n\mid l$ and $l<D=n+3$, hence
+$l=n$. The circle \eqref{eq:edgecircle} is precisely
+$|z|^2=12N$, and the displayed witnesses realize all
+these loops. Apply \cref{thm:exits}.
+\end{proof}
+
+The threshold concerns exact simultaneous use of all
+eligible starts. The inverse problem costs less. The
+second clock question in \cref{thm:sublinear} separates
+all candidate determinants even though its routes
+need not yet use every start.

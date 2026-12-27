@@ -1,5 +1,9 @@
 # The Arithmetic of de Sitter Witnesses
 
+**27 December 2026 UTC — public research-draft continuation. Jason Gray and Nick Etz • Eidetic Arithmetic.** Source pin `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486` (12:42:18 UTC). Exact source identities and changes are recorded in [the continuation ledger](../SOURCE-BLOBS-2026-12-27-1242.tsv). The earlier edition is retained in Git history. No new compile, Lean replay or independent full proof audit is asserted.
+
+[Latest compact-state text through §632](compact-charged-state/The-Compact-Charged-State-through-632.tex) (source only). See [guide](compact-charged-state/) for hypotheses and limits; the classical quotient model includes explicitly prescribed extra stress, not an M-theory realization.
+
 **Latest continuation, 27 December 2026 UTC:** [Compact Charged State §§1–423](compact-charged-state/README.md), 946 pages at the pinned source, includes coupled pressure/current and transmission bounds with explicit model assumptions. Physical I.(126), absolute stress and general M-theory realization remain open. Prior versions archived.
 
 > **Working draft.** The results apply under the specified model or field hypotheses. Neither a controlled family with arbitrarily small positive cosmological constants nor a general impossibility theorem has been established in full M-theory. The analytic proofs have not been checked in Lean and are separate from the Born rule paper.

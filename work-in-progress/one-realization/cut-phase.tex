@@ -1,0 +1,512 @@
+\section{A surface phase that detects the full equations}\label{sec:cutphase}
+
+There is a way to run the experiment without an endpoint
+Jacobian, a prescription for counting pairs of histories,
+or a minimum memory requirement. Use the mark that moved
+on the words once more, now among the independent directions
+of a cut. Read a phase around a small loop of changes of
+the preparation. We show that this phase measures the full
+local differential equations. In particular a suitable loop
+detects even a cosmological term invisible to the usual
+tangential constraints.
+
+We give the construction on ordinary smooth preparations.
+All tests are local and include changes of preparations
+that have not passed any field equation. Use the moving
+list, interval and price transports through
+\eqref{eq:weyltransport} and the first clock change in
+\eqref{eq:oddclock}. No higher part of the travel experiment
+will be used. This section works on the general two-copy
+candidates in \cref{sec:magnetic} as well as on the
+selected one. Hence it can also be used to supply the
+propagation operators in \cref{th:feedback}.
+
+\subsection{One extra mark among spatial directions}
+
+On a small spacelike cut $\Sigma$ write $n$ for its
+future unit normal. Let $h$ be its positive spatial metric,
+$d\Sigma$ its volume, and $H$ the positive price on the joint
+spatial directions. By \eqref{eq:joint},
+\begin{equation}\label{eq:cutjoint}
+       H(v,\xi)=h(v,v)+\mathcal K(A(v)+\xi,A(v)+\xi).
+\end{equation}
+Write $d=3+\dim\mathfrak g$. Advance the cut a small time $t$
+normally, moving the internal labels by the maximizing lift.
+Pull the new spatial price back along this motion, obtaining
+$H_t$. Independently vary the initial preparation by $s$,
+writing $H'_s,\psi'_s$ for its price and reset on the
+\emph{fixed} cut. Pull spin entries back by the symmetric
+coframe change. In detail the map from the original tangent
+space to one with changed metric $g'$ is
+$(g^{-1}g')^{-1/2}$ near identity. It is an isometry between
+the two metrics. Use the corresponding orthonormal frames
+and the spin lift continuous at identity. Denote variation
+in this comparison by $\Delta$. In any fixed coframe section
+it includes a spin correction, which must itself be varied
+when taking a second change.
+
+For $d$ prices $B_1,\ldots,B_d$ use the squared price of the
+fully alternating basis tensor, divided by its squared price
+when all slots have $H$. This is the single line killed by
+all neighboring losses of order in length $d$ on the joint
+spatial directions. Explicitly the answer is
+\[
+ {\cal V}_H(B_1,\ldots,B_d)=\frac{1}{d!\det H}
+ \sum_{\sigma,\tau\in S_d}\operatorname{sgn}(\sigma\tau)
+                 \prod_{i=1}^d(B_i)_{\sigma(i),\tau(i)} .
+\]
+A change of basis on every slot cancels. The expression is
+symmetric multilinear, with value $\det(H^{-1}B)$ when
+all entries equal $B$.
+
+Include one distinguished blank among the $d$ slots in
+the ordering. Before the blank use $H_t$ and after it
+use $H'_s$. Count the orders once each at equal initial
+price and then forget the order. The mean price is
+\begin{equation}\label{eq:separator}
+ V(t,s)=\frac1{d+1}\sum_{i=0}^d
+  {\cal V}_H\big(H_t^{[i]},(H'_s)^{[d-i]}\big),
+\end{equation}
+where the bracketed superscripts give the repetitions.
+Indeed each position of the blank occurs $d!$ times.
+This finite use of occurrence symmetry is independent of
+the values being compared.
+
+At the blank compare the two positions of the phase mark
+on the reset. With $P_0=0$ and $\dot P_0=E(n)$ the clock
+reading of the normal step, set
+\begin{equation}\label{eq:cutblank}
+  B(t,s)=1+\|\psi+\omega\psi'_s\|^2_{P_t}
+                  -\|\psi'_s+\omega\psi\|^2_{P_t}.
+\end{equation}
+The signed price uses the same mark and the same single
+blank unit as before. Take the mixed coefficient
+$3[ts](V B)$ per unit of original spatial volume. The
+common factor three specifies the reporting unit. Integrate
+over the cut to get a one-form $\Theta_\Sigma$ on the
+preparations. The measured phase curvature will be
+\[
+                        \Omega_\Sigma=d_{\rm prep}\Theta_\Sigma .
+\]
+Equivalently take the oriented sum around an infinitesimal
+rectangle of preparations divided by its area. This
+instruction requires no prescription of a bulk density.
+
+\begin{lemma}[The coefficients from counting orders]\label{le:cuttheta}
+Use Gaussian coordinates at the cut in the reference
+preparation, and an internal frame advanced by its
+maximizing lift. For a change $u$ of the preparation put
+\[
+ k=\tfrac12 h^{-1}\partial_t h,\qquad l=h^{-1}u h,\qquad
+ a=uA,\qquad \chi=\psi^* .
+\]
+Then
+\begin{align}
+ \Theta_\Sigma(u)=\int_\Sigma \big[&
+ \tr k\,\tr l-\tr(kl)-
+ h^{ij}\mathcal K(\mathcal F_{ni},a_j)\notag\\
+ &+3\delta(\chi E(n)\Delta_u\psi-
+                      \Delta_u\chi\,E(n)\psi)\big]\,d\Sigma .
+                                                   \label{eq:cuttheta}
+\end{align}
+\end{lemma}
+\begin{proof}
+The probability that one specified slot is before the mark
+and a different specified slot after it is $1/6$. Only
+their relative order among three items matters. Thus
+$[ts]V$ is $1/6$ of the mixed coefficient of
+$\det(I+2tK+sL)$, with $K=H^{-1}\dot H/2$ and $L=H^{-1}uH$.
+It equals $(\tr K\,\tr L-\tr(KL))/3$.
+Evaluate in the horizontal and vertical splitting at the
+base preparation, held fixed during differentiation. The
+diagonal blocks are $k,0$ and $l,0$. The lower left blocks
+are $\mathcal F_{n\cdot}/2$ and $a$ and the upper right ones
+their adjoints. Indeed $A_n=0$ in the advancing frame.
+Hence the cross term in $\tr(KL)$ contracts the electric
+reading against $a$ once with the inverse spatial price.
+
+The blank equals one on both axes. Subtracting its two
+quadratic readings gives
+$\delta(\chi P_t\psi'_s-(\psi'_s)^* P_t\psi)$, yielding
+the last line. This proves the formula.
+\end{proof}
+
+The shared mark matters. With independent fair assignments
+of each slot to the two changes the probability would be
+$1/4$. Fixing the coefficient of $\tr k\,\tr l$ at one
+would then give $2\delta$ in the blank term. Equal prices
+for occurrences do not by themselves specify which set of
+occurrences to prepare.
+
+The phase has a direct normalized-list realization even
+before deciding which preparations to retain. In a fixed
+section use $q$ for the real components of $g,A$ and
+$z=\sqrt{2\pi i\lambda}\,(\rho C^0)^{1/2}\psi$ in coordinates
+adapted to the face. Subtract
+$\operatorname{Im}(z,dz)/(2\pi)$ from \eqref{eq:cuttheta}.
+All $d\psi$ terms cancel. The rest has form
+$\int p_I\,d q^I\,\dd^3x$, since the spin correction and
+the change of the positive square root are algebraic in
+$d g$. This defines $p$ from the reading. On a sufficiently
+small cut use \eqref{eq:neutralblank} and \eqref{eq:rjoint}
+with these $p,q$. By the algebra of \cref{th:joint} the
+product of successive comparisons around a closed loop
+tends to
+\[
+              \exp\!\left(-2\pi i\oint\Theta_\Sigma\right).
+\]
+Its infinitesimal area coefficient reads $\Omega_\Sigma$.
+A reference branch and the two marked prices read the
+complex amplitude. Each cut can have its own local section.
+All the comparisons needed here occur on the same cut
+for the preparations being compared.
+
+\subsection{One retuning and a small box}
+
+At a point $o$ take normal coordinates $y$ centered there,
+a parallel spin frame along radial lines and the analogous
+internal gauge. In particular $A(o)=0$. Retune the length
+price and the address for sampling the internal changes by
+the same factor, holding the current price on each fixed
+vector unchanged. The precise instruction, in these
+coordinates, is
+\begin{equation}\label{eq:retune}
+  E_s=e^s E,\qquad
+  \psi_s=e^{-s/2}\psi,\qquad
+  A_{s,\mu}(y)=A_\mu(e^s y).
+\end{equation}
+Here $E$ is the clock coframe. Compare the \emph{entries}
+of the internal change at the new address on the same
+coordinate steps, so the last operation has no pullback
+factor. Write $U$ for the derivative at zero. Changes may
+be cut off outside the region being tested. These are
+kinematic preparations by \cref{sec:lifts}. No response
+equation has been imposed on $U$.
+
+Use a small parallelepiped about $o$ of width proportional
+to $\epsilon$, with four linearly independent future
+timelike face conormals at $o$, so every face is spacelike.
+For example take the four independent time coordinates to
+lie between $-\epsilon$ and $\epsilon$. Sum the face readings
+on the upper faces and subtract those on the lower ones.
+Use the same $U$ throughout. The other side of the
+preparation rectangle is the sum of two operations.
+\begin{enumerate}
+\item Reset the column by a test column $\eta$ throughout
+the box, without changing the coframe or connection.
+Its value is arbitrary and $D_\mu\eta(o)=0$. Denote this
+change by $R_\eta$.
+\item On any of the four upper faces relabel by an
+infinitesimal coordinate and internal change $R_{X,e}$.
+The parameters on the face are arbitrary constant entries
+times $\epsilon$ times a fixed smooth bump in the rescaled
+face coordinates, supported in its interior and of positive
+integral. Extend smoothly in a collar away from the other
+faces. The vector $X$ need not be tangent. Use ordinary
+pullback and gauge change, so
+\[
+ R_{X,e}g=\mathcal L_X g,\qquad
+ R_{X,e} A=\mathcal L_X A+\mathcal D e
+          =\iota_X\mathcal F+\mathcal D(e+\iota_X A).
+\]
+The spin change is induced by the same relabelling in the
+chosen section.
+\end{enumerate}
+All parameters may be varied independently, including
+setting them to zero. The bump size makes the integrated
+response comparable to a volume even though the
+measurement is made on a surface.
+
+\begin{theorem}[The small box criterion]\label{th:boxphase}
+The signed sum of the measured curvatures
+$\Omega_\Sigma(U,R_\eta+R_{X,e})$ is $o(\epsilon^4)$
+for all these changes at $o$ if and only if the full
+equations \eqref{eq:weyl}--\eqref{eq:einstein} with
+$\Lambda=0$ hold at $o$. A single choice of box shape
+suffices. In particular this test fixes the trace equation.
+\end{theorem}
+
+\begin{proof}
+First use the reset alone. Extend $\eta$ with the same
+scaling as $\psi$ so the two changes commute, keeping
+the address convention for $U$ fixed. The volume $d\Sigma$
+has weight three and $E(n)$ has weight zero. The spin
+part of $\Theta_\Sigma(U)$ vanishes for a real rescaling,
+and its other parts are independent of the reset. Thus
+on each face, including its edges,
+\begin{equation}\label{eq:resetphase}
+ \Omega_\Sigma(U,R_\eta)=2\Theta_\Sigma(R_\eta)
+   =\lambda\int_\Sigma
+             (\chi E(n)\eta-\eta^*E(n)\psi)\,d\Sigma .
+\end{equation}
+Take the signed sum. By the divergence theorem and
+\eqref{eq:green}, after dividing by the spacetime volume
+of the box the limit is
+\[
+       \lambda\big((D_\mu\chi) C^\mu\eta-
+                              \eta^* C^\mu D_\mu\psi\big)(o).
+\]
+Both $\eta$ and $i\eta$ are available. This gives precisely
+\eqref{eq:weyl} at $o$.
+
+We need an identity for the second operation, valid
+\emph{off shell}. For the proof only, introduce the integral
+$I$ of \eqref{eq:law} in the real, antisymmetrized
+convention, with no constant term. Write $\mathsf E$ for
+its Euler covector density in ordinary local coordinates on
+preparations. Work in a slab up to a fixed test cut, with
+changes zero near the sides and the early cut. Denote
+the bulk one-form by
+$\mathfrak a(u)=\int\mathsf E\cdot u$. Then
+\begin{equation}\label{eq:osboundary}
+ d_{\rm prep} I=\mathfrak a+\Theta_\Sigma-
+              d_{\rm prep}\!\int_\Sigma 2\tr k\,d\Sigma ,
+ \qquad \Omega_\Sigma=-d_{\rm prep}\mathfrak a .
+\end{equation}
+For clarity, one can check the metric boundary term with
+no gauge restrictions on the \emph{variation}. In Gaussian
+background coordinates put $u_0=u g_{00}$ and
+$b_i=u g_{0i}$. The Christoffel boundary vector for
+curvature, divided by the volume density, is
+$g^{ij}u\Gamma^\mu_{ij}-g^{\mu i}u\Gamma^j_{ij}$ with
+spacetime indices. Its normal component is
+\[
+ -\operatorname{div}_h b-\tr(kl)
+                       +u_0\tr k-\partial_t\tr l .
+\]
+In computing this expression, $u\Gamma^0_{ij}$ for
+spatial $i,j$ is
+$(\nabla^h_i b_j+\nabla^h_j b_i+\partial_t u h_{ij})/2
+-u_0(hk)_{ij}$, and
+$u\Gamma^\alpha_{0\alpha}=\partial_t(u_0+\tr l)/2$.
+Varying $2\tr k\,d\Sigma$ and dividing by $d\Sigma$ gives
+\[
+ \tr k\,\tr l+\partial_t\tr l+
+                       2\operatorname{div}_h b-u_0\tr k .
+\]
+Indeed the lapse varies by $u_0/2$ and the spatial shift
+by $-b^\sharp$ with $h$ used to raise the index.
+The sum agrees with the first two terms of
+\eqref{eq:cuttheta} modulo a spatial divergence. The
+gauge term is the flux of
+$\mathcal K(\mathcal F^{\mu\nu},a_\nu)$.
+For the spin term the derivative of the metric change
+cancels by the alternating contraction in \cref{pr:four}.
+The remaining derivative of the spin change gives
+the flux in \eqref{eq:cuttheta} with the symmetric
+comparison $\Delta$. This proves \eqref{eq:osboundary}
+in any coframe section. For a pair in which one change
+vanishes near the edges it suffices to cut the other off
+farther out, by locality.
+
+Let $R=R_{X,e}$ for fixed parameters, and write $C_R^\mu$
+for the coefficient of the parameter derivatives
+$\partial_\mu(X,e)$ in $\mathsf E\cdot R$, applied to
+$(X,e)$ itself. Only first derivatives occur, including
+in the spin comparison. In fact
+\begin{equation}\label{eq:constraintC}
+ C_R^\mu=2\mathsf E_g^{\mu\nu}g_{\nu\alpha}X^\alpha+
+       \mathsf E_A^\mu(e+\iota_X A)+C^\mu_{\rm spin},
+\end{equation}
+where the last term is linear in the spin residuals.
+Invariance for compact interior relabellings gives
+$\mathsf E\cdot R=\partial_\mu C_R^\mu$ identically by
+integration by parts on the parameters. In addition,
+$\mathsf E\cdot u$ transforms as a density when both the
+preparation and its tangent are transported. This follows
+by differentiating invariance with arbitrary compact
+interior variations and changing variables. Hence the Lie
+derivative of $\mathfrak a$ along $R$, evaluated on $u$,
+is the integral of the divergence of $X^\mu(\mathsf E\cdot u)$
+on the fixed slab. This use of the Lie derivative includes
+the transformation of $u$. Cartan's identity now gives
+\begin{equation}\label{eq:oscartan}
+ \Omega_\Sigma(u,R)
+   =-u(\mathfrak a(R))+(\mathcal L_R\mathfrak a)(u)
+   =\int_\Sigma\big[-u C_R^\mu+
+              X^\mu(\mathsf E\cdot u)\big](\dd^3 x)_\mu .
+\end{equation}
+Here $(\dd^3 x)_\mu$ is contraction of coordinate volume
+with $\partial_\mu$. There are no derivatives of the
+parameters left. In particular the result is independent
+of their extension away from the cut.
+
+Evaluate at $o$ after the reset test. Write
+\[
+ T=T^{\rm gauge}+T^{\rm signal},\qquad
+ Z=\Ein-\tfrac12 T,\qquad
+ \mathsf E_A^\mu=\rho j^\mu,\qquad
+ \mathsf E_g^{\mu\nu}=-\rho Z^{\mu\nu},
+\]
+where $j^\mu$ is the right side minus the left side of
+\eqref{eq:yangmills} divided by $\rho$. Spin residuals
+and their $U$ derivatives vanish at this point, since
+$D\psi$ changes by $-D\psi/2$ and $C^\mu$ by $-C^\mu$.
+Thus the metric formula can also be differentiated in
+this direction. At the origin we have
+\begin{equation}\label{eq:internalweights}
+ UA=0,\quad U\mathcal F=\mathcal F,\quad
+ U(\mathcal D_\alpha \mathcal F_{\mu\nu})
+                         =2\mathcal D_\alpha\mathcal F_{\mu\nu}.
+\end{equation}
+Indeed the undifferentiated connection vanishes, first
+and second partials of its entries have weights one and
+two, and the Christoffel symbols vanish there. The
+covariant two-tensors $T$ and $\Ein$ have weight zero.
+For the gauge stress the two factors of curvature cancel
+one inverse metric. For the signal stress the two spin
+entries cancel the coframe factor. In $\mathsf E_A$ the
+volume and two inverse metrics cancel and the source has
+weight $4-1-1=2$ as well. Consequently
+\[
+ U\mathsf E_g^{\mu\nu}=0,\qquad
+ U\mathsf E_A^\mu=2\mathsf E_A^\mu,\qquad
+ \mathsf E\cdot U=-2\rho\tr_g Z .
+\]
+Substitution in \eqref{eq:oscartan}, using
+$\rho(\dd^3 x)_\mu=n_\mu\,d\Sigma$, gives the coefficient
+on the limiting face, per unit area and applied to the
+unscaled parameters,
+\begin{align}
+ &4\big(Z-\tfrac12 g\tr_g Z\big)(n,X)-2n_\mu j^\mu(e)
+             \notag\\
+ &\hspace{32mm}=4(\Ric-\tfrac12 T)(n,X)-2n_\mu j^\mu(e).
+                                                     \label{eq:boxread}
+\end{align}
+The equality uses tracelessness of the stress under
+\eqref{eq:weyl}. Each bump contributes this value times
+$\epsilon^4$ times its positive limiting area integral,
+up to $o(\epsilon^4)$ by continuity. The four conormals
+span. Thus vanishing gives $j=0$ and $\Ric=T/2$, equivalent
+to the equations stated. The calculation in reverse proves
+sufficiency.
+\end{proof}
+
+In particular a preparation with $\Ein+\Lambda g=T/2$
+and the two other equations gives $4\Lambda g(n,X)$.
+The zero of the volume term in this experiment requires
+no prior choice of empty curvature subtraction.
+
+\subsection{Removing the relative scale convention}
+
+There is a second version in which one turns only the
+clock. It also explains the particular choice
+\eqref{eq:retune}. In fact allow
+\begin{equation}\label{eq:scalefamily}
+ E_s=e^s E,\quad
+ \psi_s=e^{b s}\psi,\quad
+ A_{s,\mu}(y)=e^{a s}A_\mu(e^{r s}y),\quad
+ w=3+2b,\quad f=a+r,\quad m=a+2r .
+\end{equation}
+Write $U$ for this change. Let $\mathcal J^\mu$ and
+$\mathcal H^\mu$ be the source and the covariant divergence
+in \eqref{eq:yangmills}, both divided by $\rho$, so
+$j=\mathcal J-\mathcal H$.
+Repeating the computation replaces the factor two in
+\eqref{eq:resetphase} by $w$. On \eqref{eq:weyl} the
+coefficient \eqref{eq:boxread} becomes
+\begin{equation}\label{eq:generalscale}
+ (4\Ric-2 f T^{\rm gauge}-w T^{\rm signal})(n,X)
+               -n_\mu(w\mathcal J^\mu-m\mathcal H^\mu)(e).
+\end{equation}
+Indeed the covariant stresses have weights $2f-2,w-2$,
+the volume times the divergence has weight $m$, and
+the volume times the source has weight $w$.
+
+\begin{theorem}[Clock change alone]\label{th:scaleonly}
+Use any \eqref{eq:scalefamily} with $w\ne0$, in particular
+$a=b=r=0$. The same equations are equivalent to the
+following three vanishing responses at $o$.
+\begin{enumerate}
+\item Use the reset test on the box.
+\item On each upper face compare \emph{two} relabellings
+preserving the cut, allowing both tangential and internal
+changes. Use arbitrary smooth compact parameters in its
+interior in rescaled face coordinates, each of size
+$\epsilon$. Require $\Omega_\Sigma$ on this pair to be
+$o(\epsilon^4)$.
+\item Take just one sum of the four upper face phases
+of $U$ against relabellings. Use zero internal parameter
+and shifts $X_i$ dual to the four limiting unit conormals
+$n_i^\flat$, times the bumps as before. Normalize the
+rescaled bumps to unit limiting area integral. Require
+the sum to be $o(\epsilon^4)$.
+\end{enumerate}
+The second test together with the first leaves exactly
+a multiple of the metric undetected in the gravitational
+equation. On an open connected region this multiple is
+constant.
+\end{theorem}
+\begin{proof}
+The first test gives \eqref{eq:weyl}. For the second,
+the fixed-cut one-form \eqref{eq:cuttheta} is invariant
+under relabellings preserving the cut. All entries and
+the symmetric spin comparison are natural under them.
+Thus for their generators
+$\Omega_\Sigma(R_1,R_2)=\Theta_\Sigma([R_1,R_2])$ with
+the field-space bracket. Furthermore
+\[
+       \Theta_\Sigma(R)=-\int_\Sigma C_R^\mu(\dd^3 x)_\mu .
+\]
+Indeed in \eqref{eq:osboundary} the slab integral and
+the correction are unchanged by a compact tangential
+relabelling, and $\mathfrak a(R)$ is the flux of $C_R$.
+
+The brackets span the required tests including the
+abelian internal ones. In rescaled coordinates $x$ on a
+face one has, with any fixed $i$ and internal element $e_0$,
+\[
+ [u\partial_i,x^i\partial_i]-[x^iu\partial_i,\partial_i]
+       =2u\partial_i,\qquad
+ [u\partial_i,x^i e_0]=u e_0 .
+\]
+Cut the auxiliary entries off outside a neighborhood of
+the support of $u$. The overall sign in passing to
+generators does not affect the span. In original
+coordinates each bracket has a single factor $\epsilon$
+since one derivative cancels the second one. At the
+limiting point $A$ and the spin residuals vanish. By
+\eqref{eq:constraintC} the second test therefore gives
+$j(n_i)=0$ and $Z(n_i,X)=0$ for every $X$ tangent to face
+$i$, and conversely. The first condition gives $j=0$.
+The $n_i$ are eigenvectors of the self-adjoint map
+$g^{-1}Z$. No two are orthogonal and they span, so
+$Z=-\Lambda g$. On an open region use
+$\mathsf E\cdot R=\partial_\mu C_R^\mu$ with compact
+parameters. Integration gives
+$\int \rho\,\Lambda\,\nabla_\mu X^\mu=0$, hence $d\Lambda=0$.
+
+For the third test $\sum_i n_{i\mu} X_i^\nu=\delta_\mu^\nu$.
+Thus \eqref{eq:generalscale} gives $4R_g$ by tracelessness
+of both stresses, independently of $a,b,r$. This forces
+$\Lambda=0$ and proves the equivalence.
+\end{proof}
+
+\begin{corollary}[If one turn must do all the work]\label{cor:oneturn}
+Among \eqref{eq:scalefamily}, the unique turn for which
+every $\Lambda=0$ solution passes \emph{all} individual
+relabelling tests in \cref{th:boxphase} is \eqref{eq:retune}.
+\end{corollary}
+\begin{proof}
+On solutions the pure gauge test gives $w=m$ since a
+nonzero charged current is possible. Take a nonzero purely
+internal electric field with zero signal. The shifts
+force $f=1$. Then a nonzero signal stress gives $w=2$.
+These choices occur by \cref{th:cauchy,th:smooth}.
+Explicitly one can choose a charged weight at the point
+for the current. For nonzero stress vary one spatial
+derivative of a nonzero signal by $i\psi$ at fixed value.
+The spatial diagonal stress changes by a nonzero multiple
+of $\chi E_i\psi$ for a spin eigenvector of $E_i$.
+The constraints leave these entries free at the corner.
+Solving $w=m=2,\ f=1$ gives
+$b=-1/2,\ r=1,\ a=0$. Sufficiency is \cref{th:boxphase}.
+\end{proof}
+
+These results exchange a dynamical input for a local
+condition on comparisons. They show exactly which
+comparison removes the constant, and why simply declaring
+coordinate changes unobservable on the observed cut would
+leave it. The vanishing tests still restrict the allowed
+preparations. Equal occurrence prices and the existence
+of a coframe alone impose no such restriction.

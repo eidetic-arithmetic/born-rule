@@ -1,0 +1,149 @@
+\section{A common stochastic clock without a watch}
+\label{sec:racebit}
+
+The two-mesh calibration in the returning laboratory
+\cite{labclock} uses a common rate. It also explains
+how allowing an independent rate at each resolution
+can hide a physical change exactly. Can one test the
+common head by watching only which service finishes
+first?
+
+In this experiment a restart draws a fresh positive
+finite duration. A race starts its competitors together
+and reports just the winner. Durations in a race are
+independent. Ties are broken uniformly, equivalently
+by independent uniform second coordinates in
+lexicographic order. The duration laws can have atoms
+and need have no moments. We first allow no serial
+addition and no storage of the contestant for a second
+race.
+
+\begin{theorem}[One bit from three starts]\label{thm:racebit}
+Given two services with distribution functions $F,G$,
+choose equiprobably which service to enter once
+and enter the other twice. Report whether the singleton
+wins. If $p$ is the probability of this bit and
+$\delta=\sup_x|F(x)-G(x)|$, then
+\begin{equation}\label{eq:racebit}
+     \frac{\delta^3}{6}\ \le\ p-\frac13\
+                       \le\ \frac{\delta^2}2-\frac{\delta^3}3 .
+\end{equation}
+Both bounds are attained for every $\delta\in[0,1]$.
+Thus $1/3$ detects exactly equality of the two laws.
+Pair races alone cannot do this. Within an exponential
+family a single pair probability does suffice.
+
+With fresh competitors and only winners reported,
+the cost of testing equality against $\delta\ge h$
+with both errors at most $\gamma$ is
+\[
+                  \Theta(h^{-6}\log(1/\gamma))
+\]
+races, for small $h>0$ and $0<\gamma\le1/4$.
+The lower bound allows any finite number of competitors
+in each race, chosen adaptively, even with their
+individual names and service counts disclosed.
+\end{theorem}
+\begin{proof}
+\claim{An exact energy.}
+For continuous laws the bit has probability
+$\tfrac12\int(1-G)^2\,dF+
+\tfrac12\int(1-F)^2\,dG$. For arbitrary laws
+put both in the rank coordinate of the equal
+mixture. At an atom spread both jumps linearly over
+the corresponding mixture interval using the tie
+coordinate. This preserves orders almost surely
+and preserves the largest distribution discrepancy,
+since linear interpolation cannot increase it.
+Indeed the mixture now has uniform rank on $[0,1]$
+by the distributional transform, or directly by
+cutting the jump at any prescribed quantile.
+Both new laws have densities bounded by two.
+
+The two cumulative functions in rank are
+$t+D(t)$ and $t-D(t)$. The function $D$ is
+$1$-Lipschitz with zero endpoints and
+$\max|D|=\delta/2$. Substitution and integration by
+parts give
+\begin{align}
+ p&=\int_0^1\big((1-t)^2+D^2+2(1-t)D D'\big)\,dt
+       =\frac13+2\int_0^1D^2\,dt .\label{eq:rankenergy}
+\end{align}
+For continuous laws this excess is also
+$\tfrac14\int(F-G)^2\,d(F+G)$. A tent of height
+$\delta/2$ with sides of slope $\pm1$ must fit
+under $|D|$ at a maximum. The pointwise upper bound
+is $\min(t,\delta/2,1-t)$. Integrate both squares.
+Either shape for $D$ gives valid distribution
+functions and hence attainment, moving the rank
+interval into the positive half-line if necessary.
+
+Two different continuous laws symmetric about the
+same positive center, supported on a common bounded
+positive interval, tie in pair probability. This
+also defeats all adaptive pair tests, including
+races within a service. For exponential waits with
+rates $r,s$, integration gives win probability
+$r/(r+s)$, detecting equality within this promise.
+
+\claim{Larger fresh races.}
+The upper bound follows from \eqref{eq:racebit}
+and concentration of the frequency. For a hard pair
+take two adjacent triangular excursions of $D$,
+one positive and one negative of equal area, each of
+height in modulus $h/2$ with slopes of modulus $1/2$.
+Center their union at $1/2$. They have total length
+$4h$, $\int D=0$, and the two densities are positive.
+A common increasing map gives full support on the
+positive half-line if desired.
+
+Suppose a race has $i,j\ge1$ entrants of the two
+kinds and $k=i+j$. Write $P$ for the probability
+that the first kind wins. The winner is uniform
+within its kind. With
+\[
+    w(t,u)=(1-t-u)^{i-1}(1-t+u)^{j-1},
+              \qquad L(t,u)=\int_0^u w(t,s)\,ds ,
+\]
+subtract the two kinds' winning integrals with
+weights $j/k$ and $i/k$. The result is
+\begin{align*}
+ P-i/k
+  &=\frac{2ij}{k}\int_0^1 w(t,D)
+                          \big((1-t)D'+D\big)\,dt\\
+  &=\frac{2ij}{k}\int_0^1
+      \big[L(t,D)-(1-t)L_t(t,D)+D w(t,D)\big]\,dt .
+\end{align*}
+The linear term inside the last integral is
+$k(1-t)^{k-2}D$. On the support of $D$ and for
+$|u|\le h/2$ both factors $1-t\pm u$ are at most
+$3/4$ for sufficiently small $h$. The remainder
+is bounded by $C k^2(3/4)^{k-4}D^2$, by differentiating
+the two powers. Subtract the value of the linear
+coefficient at $1/2$ using $\int D=0$. Its variation
+on this interval is $O(k^2(3/4)^{k-4}h)$. Thus
+\[
+ |P-i/k|\le C i j k(3/4)^{k-4} h^3 .
+\]
+Relative entropy of the alternative winner law
+against the null is at most $(P-i/k)^2 k^2/(ij)$
+by the chi-square bound. This is $O(h^6)$ uniformly
+in the race size. A race of just one kind has
+zero information. Sum conditional entropies along
+the adaptive decision tree. Data processing at the
+decision requires order $\log(1/\gamma)$ as in
+\cref{thm:rayerror}. This proves the lower bound.
+\end{proof}
+
+The cancellation in this experiment uses a new
+sample for every entrant. Copying one realized delay
+into both positions of the doubled service would
+give a fair bit for continuous laws after randomizing the roles,
+even when the laws differ. For the returning laboratory
+one can race the closing heads on two meshes and
+apply the test before interpreting the two marked
+responses. Launch across meshes with the same start,
+access to the closure itself and the fresh-draw
+assumption are the additional interventions. Equality
+of the waiting laws does not certify an exponential
+mechanism.

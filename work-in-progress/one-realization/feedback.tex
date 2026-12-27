@@ -1,0 +1,573 @@
+\section{Recovering the integer gate from its fields}\label{sec:feedback}
+
+We now start with unnamed integer substitutions of unknown
+rank. The following result replaces the cubic field, the
+primitive multiplication, activity, the size minimum and the
+five-touch test. In particular we do not assume an ambient
+minimum of a score, irreducibility, a prescribed number of
+probability laws or even a score varying with a reference.
+The new information will be indistinguishability in finite
+programs, visibility through a loss of order and the
+measurements at the end of \cref{sec:magnetic}.
+
+\subsection{Inputs before any field is known}
+
+Take a nonzero lattice $\Lambda$ with rational span $U$.
+Take any nonempty finite list of endomorphisms $D$ of
+the lattice and a designated member $D_*$. Use the gate
+\begin{equation}\label{eq:unnamed}
+  (x,y)\longmapsto
+        \big((D(x+y),D(x-y))_D,\ D_*x,D_*y\big).
+\end{equation}
+Write $\mathcal D$ for the doubled list with one further
+$D_*$. Thus $|\mathcal D|$ is the number of potentially
+occupied positions after splitting against zero. All
+multiplicities count.
+
+\paragraph{Which single labels can be told apart?}
+Let $J$ be any list of an integer basis. Write
+$x\succeq y$ when, for every positive integer $k$, some
+number $a>0$ of copies of $k[x]\sqcup J$ can be converted
+by the permitted programs, including reverse steps, into a
+list containing more than $a k$ copies of $[y]$. The extra
+basis supply is paid once per $k$ inputs. Require
+\begin{equation}\label{eq:separatelabels}
+      x\succeq y,\quad y\succeq x
+                    \quad\Longrightarrow\quad x=\pm y .
+\end{equation}
+This is separation of individual labels only. No two
+different lists of labels need be separated. We will also
+give a version requiring only separation from zero.
+
+\paragraph{What crosses a pair?}
+Solve the following rational linear equations on bilinear
+forms of two ordered inputs,
+\begin{equation}\label{eq:paired}
+               B(x,y)=\sum_{D\in\mathcal D} B(Dx,Dy).
+\end{equation}
+Both positions are run through the same split and the
+equally numbered outputs paired. Include unsymmetrized
+comparisons. Let $M$ be their rational span closed under
+precomposition by any of the substitutions on either input.
+Let $\mathcal P$ be the unital rational algebra of these
+operations on $M$. This uses only simultaneous substitution,
+individual substitution and rational linear span. It does
+not require a choice among eigenvalues of any operation.
+
+Take $r\ge1$ copies of $M$ as the letter positions $V=M^r$,
+with any positive rational symmetric price. Use the moving
+words of \cref{sec:rational}, with all individual operations
+of $\mathcal P$ allowed in the marked loss. A spanning list
+suffices. Require that a nonzero operation on $M$ can always
+be detected on one slot of some four-letter ambiguity.
+Equivalently the map
+\begin{equation}\label{eq:visiblefour}
+            u\longmapsto u_1|_{D_4}
+                   \quad (u\in\mathcal P)
+\end{equation}
+is injective into maps to the full tensor space. This is
+visibility after joining two pairs. The number of copies
+of $M$ is free.
+
+Use pair insertion and price adjoints on the moving words.
+The initial steps of the proof below give the exterior
+identification needed to insert pairs using just these
+operations. Use a faithful rational signal for the insertion
+algebra with its adjoints and the two rounds of exchanges
+on extreme compatible rational prices of positive definite
+sum. Letter symmetries are all price isometries commuting
+with $\mathcal P$. On the signal use their word action on
+every copy, as in \cref{sec:overlap}.
+As before, allow all connected internal changes preserving
+the clock under local use. Finally require the closed charge
+test \eqref{eq:chargeclosed} with zero phase differential
+and the two signs \eqref{eq:signs} of the measured response.
+
+\begin{theorem}[The gate and its charged realization]\label{th:feedback}
+Under these tests the integer label has rank three. The
+substitutions are multiplications in a pure mixed cubic
+field $K$, with the lattice a full lattice in that field.
+The scalar probabilities on actual lists are unique under
+the list rules of \cref{sec:register}. The comparison
+algebra $\mathcal P$ is the normal closure of $K$. There
+are exactly five copies of $M$ and the resolved letter
+price is Hermitian over $F=\Q(\sqrt{-3})$ in the sense
+of \cref{th:rational}.
+
+The same comparison selects the four-dimensional Lorentz
+clock, the connected local group $S(\U(3)\times\U(2))$
+and three copies of the same fifteen charged coordinates
+of \cref{th:words}. The magnetic rates with respect to $T_W$
+are $7/6,5/9,-2/3$ on the three factors. All the tests are
+attained by the gate and integral letter realization of
+\cref{sec:register,sec:integral}. No separate vector, charge
+or matter register is needed for the magnetic test.
+\end{theorem}
+
+\begin{proof}
+We separate the deductions up to the first use of a
+propagation law from those using the two measurements.
+
+\paragraph{From finite programs to commuting operations.}
+By the \secsrc{rebuild}{52}{finite reconstruction theorem},
+$x\succeq y$ is equivalent to
+\[
+    H(x,x)\ge H(y,y)\quad\text{for every real symmetric }
+                  H\ge0\text{ satisfying \eqref{eq:paired}}.
+\]
+Indeed the available subgroup after adding $J$ is the
+whole lattice. A nonzero such form has $H(J)>0$, where
+$H(J)$ is its sum on the basis. Normalizing this sum to one
+gives a compact set of forms. For fixed $k$ the price surplus
+of $k[x]\sqcup J$ over $k[y]$ is at least one throughout
+this set if the inequalities hold. Thus the strict yield
+exceeds one, including when all target prices are zero.
+A failed inequality defeats the yield test at large $k$.
+The reconstruction theorem also covers an empty normalized
+set. In particular the full cone has no common nonzero
+rational kernel by \eqref{eq:separatelabels}.
+
+Write $A$ for the unital rational algebra on $U$ generated
+by the original substitutions. Its action by precomposition
+on the first input of $M$ is faithful. If $B(ax,y)=0$ for
+every comparison then this holds on every form in the cone,
+since the real solution space of the rational equations is
+spanned by rational solutions. Hence $ax=0$ for every
+rational $x$. On each four-letter ambiguity $w$ the losses
+give $u_1 w=u_2 w$ for all $u\in\mathcal P$. Thus
+\[
+           (uv)_1 w=u_1v_2 w=v_2u_2 w=(vu)_1w .
+\]
+By \eqref{eq:visiblefour} the operations commute. Restrict
+to precomposition in the first position to see that $A$
+is commutative as well.
+
+It is also reduced. In the quotient by the kernel of any
+one $H$ the substitutions are well defined and satisfy
+$\sum D^*D=I$ for its metric. On a complex simultaneous
+generalized eigenspace with values $d_D$, an eigenvector
+shows $\sum|d_D|^2=1$. If the joint eigenspace were proper,
+choose in the next layer a vector $v$ orthogonal to it.
+Here the next layer is killed by all products of two
+$D-d_D$. Such a layer exists by simultaneous triangularization.
+Then $D v=d_D v+w_D$ with $w_D$ in the eigenspace and
+some $w_D\ne0$, contradicting
+$\sum\|Dv\|^2=\|v\|^2$. All nilpotents of $A$ therefore
+act by zero on each quotient and hence on $U$ by separation.
+This is the argument of the
+\prior{gate-next/2026-12-26-commuting.md}{52}{commuting
+gate classification}, now with commutation forced by the
+loss of order.
+
+\paragraph{The ordered pairs of embeddings.}
+We have $A=\prod_i K_i$ for number fields $K_i$ with
+$U=\bigoplus_i K_i^{\,b_i}$ and $b_i\ge1$. Each field
+has at least one embedding $\sigma$ with
+$\sum_D|\sigma D|^2=1$ (here and below the sum uses
+$\mathcal D$). Otherwise its entire summand would disappear
+on every positive quotient. In particular $K_i$ is neither
+totally real nor a CM field. Indeed in either case the
+conjugation at this embedding is induced by an involution,
+possibly identity, acting as conjugation at \emph{every}
+embedding. The equality would then hold everywhere. Every
+nonzero substitution on that field is an algebraic integer,
+and all its conjugates would have modulus at most $1/\sqrt2$
+by doubling. This contradicts its nonzero integer norm.
+
+On the set of all embeddings of these fields keep the
+ordered pairs
+\begin{equation}\label{eq:edges}
+          (\sigma,\tau)\quad\text{such that}\quad
+             \sum_{D\in\mathcal D}\sigma D\,\tau D=1 .
+\end{equation}
+Each field occurs at both ends of at least one internal
+pair $(\sigma,\bar\sigma)$. The graph is Galois invariant.
+On extending scalars to a normal splitting field,
+\eqref{eq:paired} keeps precisely all matrix entries
+on these pairs, $b_i b_j$ entries for endpoints belonging
+to $K_i,K_j$. Independent precompositions preserve this
+space, and distinguish the pairs since $A$ separates all
+embeddings. In particular the algebra $\mathcal P$ is a
+product of fields, one per orbit of ordered pairs, each
+isomorphic to the compositum of its two endpoint images.
+Indeed the stabilizer of the pair fixes precisely that
+compositum. In each slot $\alpha=(\sigma,\tau)$ the letter
+multiplicity is
+\begin{equation}\label{eq:rawmult}
+                             n_\alpha=r b_i b_j.
+\end{equation}
+
+The loss equations now give the moving words as
+$\bigoplus_{j>0,\ j\ {\rm even}}\Lambda^j_{\mathcal P} V$,
+by equality of the slots and the sign of cyclic permutation.
+The identification uses the natural quotient from the
+tensor space, invertible on each alternating ambiguity by
+nonvanishing of the factorials. The four-letter visibility
+condition gives $n_\alpha\ge4$ everywhere. Otherwise an
+entire orbit would miss degree four and its rational
+idempotent would fail \eqref{eq:visiblefour}.
+
+\paragraph{The clock rules out independent comparisons.}
+The commutant $C$ over $\Q$ of pair insertion and its
+adjoints is a subalgebra of $\mathcal P$. As in
+\cref{th:sense}, the spans of images of products of
+insertions and their orthogonal differences separate all
+degrees. In degrees two and four the common kernel in
+degree two is zero and products of pairs span degree four.
+The substitutions of $u\eta$ for $\eta$, $u\in\mathcal P$,
+therefore force $\mathcal P$-linearity there. The basis
+argument of \cref{th:insertion} in each field factor gives
+one scalar per factor, and these continue through all
+degrees by spanning. Conversely $C$ consists of the
+scalars whose adjoints are also scalars in $\mathcal P$.
+
+Thus $C$ is a product of fields stable under the positive
+adjoint. Its primitive idempotents are self-adjoint since
+opposite idempotents multiply to zero. By the double
+centralizer theorem the insertion algebra is $\End_C(W)$.
+Indeed it is adjoint closed and hence semisimple.
+On a faithful signal every factor occurs, and the
+compatible prices are direct sums of Hermitian prices on
+the respective multiplicities. Here this assertion follows
+by using matrix units over each field. Relative to the
+orthogonal sum of copies of the original word price, any
+compatible symmetric form is given by a self-adjoint
+matrix in the commutant on those copies.
+
+The involution on each field is conjugation in every
+embedding, by positive adjunction of commuting normal
+operators. If its fixed field is larger than $\Q$, a
+rational positive reading supported there is never extreme.
+Multiply by $1\pm\epsilon c$ for a nonscalar element $c$
+of the fixed field and small rational $\epsilon>0$.
+Both multipliers are positive at every place and the two
+readings are nonproportional, since multiplication by a
+nonzero field element is invertible. A reading supported
+on several factors also splits. A positive definite sum
+of extreme readings therefore requires every field to be
+$\Q$ or imaginary quadratic, with each extreme reading
+of rank one on a single multiplicity space.
+
+There can be only one factor. In units of the positive
+sum, a first replacement forces each reading to be one
+half of an orthogonal rank-one projection on its factor.
+The new sum is positive definite and doubles on every
+other factor. A second replacement on another factor would
+then be positive definite, contradicting singularity.
+The calculation of \cref{th:rational} now applies. The
+unique factor is $F=\Q(\sqrt{-3})$, with four spanning
+readings on two copies and the Lorentz determinant.
+In particular $F\subseteq\mathcal P$. In what follows take
+the slots $\alpha$ over one chosen embedding of $F$.
+Their number is
+\[
+             D_0=\dim_F\mathcal P
+                     =\tfrac12\#\{\text{ordered pairs in
+                                      \eqref{eq:edges}}\}.
+\]
+Every orbit over $F$ has size at least two. A factor equal
+to $F$ could only contain endpoint fields $\Q$ or $F$,
+both excluded. Each $K_i$ moreover supplies an orbit
+of size \emph{at least three}. Use a matched pair
+$(\sigma,\bar\sigma)$ for that field. Its compositum
+is stable under ordinary conjugation. If it had degree
+two over $F$, its real fixed field would be real quadratic,
+making the compositum CM. Every subfield of a CM field
+is totally real or CM, as follows by taking the normal
+closure, in which conjugation is central. This contradicts
+the property of $K_i$ proved above. The conjugate-pair
+qualification is important. An arbitrary extension of
+degree two over $F$ need not be CM.
+
+\paragraph{Allowing completely passive letters.}
+Let $H$ now denote the connected compact letter group.
+It is the identity component of the real price isometries
+commuting with $\mathcal P$. Its Lie algebra is the real
+extension of the rational skew commutant, by linear equations
+and Cayley approximation. Split $V$ into $V^0$, the common
+fixed space of $[H,H]$, and its price orthogonal complement
+$V^+$. Both are rational, since commutators of Lie algebra
+elements give rational equations for the first, and
+$\mathcal P$ and its adjoints preserve both.
+
+The scalar $F$ on the words preserves the orientation of
+the price on $V^+$ in the following precise sense. The
+induced adjoint on $F$ there is conjugation. Indeed apply
+the argument with the two by two minors in \cref{th:rational}
+to the complexified letter price, using its positive Hermitian
+extension. Between two slots inducing opposite embeddings
+of $F$ the pairing has rank at most one by orthogonality
+on exterior squares. Any nonzero such pairing has both
+its representing lines fixed by $[H,H]$, since each is
+$H$-invariant. It therefore vanishes on the active part.
+This proves the assertion without assuming it for $V^0$.
+
+On $V^+$ at the chosen orientation form the complex algebra
+generated by $\mathcal P$ and its price adjoints. It is a
+sum of matrix algebras. By taking the unitary commutant,
+the action on the letter slots has the form
+\begin{equation}\label{eq:incidence}
+   V_\alpha= V_\alpha^0 \oplus
+          \bigoplus_j \C^{e_{j\alpha}}\otimes\C^{k_j},
+          \qquad
+   H|_{V^+}=\prod_j \U(k_j),\qquad k_j\ge2 .
+\end{equation}
+Indeed in a simple matrix module the commuting slot
+idempotents pick subspaces of dimensions $e_{j\alpha}$,
+possibly zero. Every unitary on each multiplicity extends
+by identity elsewhere. A multiplicity one would be fixed
+by the commutator group and hence absent from $V^+$.
+On $V^0$ the connected action is abelian. No orthogonality
+between different slot idempotents is needed.
+
+The word action is infinitesimally faithful. Already a
+vanishing induced action on pairs forces each off-diagonal
+entry in a slot to vanish by testing pairs with a third
+index. Every pair of diagonal entries then sums to zero.
+Here we use $n_\alpha\ge4$. By \cref{pr:vertical} the local
+Lie algebra $\mathfrak g$ is exactly the kernel of the
+trace of that word action. It contains every
+$\mathfrak{su}(k_j)$, and their sum is its entire derived
+algebra $\mathfrak s$. This places us in the setting of
+\cref{sec:magnetic}.
+
+\paragraph{Why all active groups must meet the same slots.}
+For diagonal imaginary eigenvalues $i x_i$ of a letter
+change in a slot of size $n\ge4$, write $s=\sum x_i$.
+On all nonempty even subsets the sums of the weights and
+of their squares and cubes are respectively
+\begin{equation}\label{eq:threeweights}
+ 2^{n-2}s,\qquad 2^{n-3}\left(s^2+\sum x_i^2\right),\qquad
+ 2^{n-4}\left(s^3+3s\sum x_i^2\right).
+\end{equation}
+For each monomial this follows by counting subsets containing
+its one, two or three distinct indices. With at most three
+indices specified there remains a free index to fix parity.
+The omitted empty subset contributes zero throughout.
+
+Use central changes $i x_j I_{k_j}$ on the active factors,
+zero on $V^0$. Let $s_\alpha=\sum_j e_{j\alpha}k_j x_j$.
+They are allowed precisely when
+$\sum_\alpha 2^{n_\alpha-2}s_\alpha=0$.
+For every such choice add a real multiple of a traceless
+nonzero diagonal in factor $j$ alone. The zero charge
+condition on the return, applied to the coefficient of
+the square of that multiple in \eqref{eq:threeweights},
+requires
+\[
+               \sum_\alpha 2^{n_\alpha-4}
+                          s_\alpha e_{j\alpha}=0
+                              \qquad\text{for every }j .
+\]
+Multiply by $k_j x_j$ and sum. A positive sum of the
+$s_\alpha^2$ vanishes. Thus the kernel of just one real
+linear functional on the active centre already kills
+every $s_\alpha$. The incidence matrix has rank at most
+one. The sign test requires nonzero derived algebra, so
+the rank is exactly one.
+
+Write
+\[
+   e_{j\alpha}=e_j t_\alpha,\qquad
+   c=\sum_j k_j e_j,\qquad
+   S=\sum_\alpha t_\alpha\,2^{n_\alpha-3},
+\]
+where the $e_j$ are relatively prime positive integers
+together and the $t_\alpha$ are nonnegative integers.
+Indeed take a primitive nonzero column and use integral
+Bezout coefficients. The dimension of the active part
+in slot $\alpha$ is $c t_\alpha$. Consequently $t_\alpha$
+and $n_\alpha$ are constant on each orbit over $F$, since
+$V^+$ is rational and the slots are the idempotents of
+the rational algebra after splitting. In particular on
+every active orbit, $t_\alpha\ge1$ and
+$n_\alpha\ge c t_\alpha$.
+
+\paragraph{The two signs leave only one orbit.}
+On the simple algebra $\mathfrak{su}(k_j)$ the second
+formula of \eqref{eq:threeweights} gives $T_W$ equal to
+$S e_j$ times the defining trace cost. On the same units
+$T_{\rm ad}$ has coefficient $2k_j$, by summing the squares
+of ordered differences. Cross terms between simple factors
+vanish. Thus the eigenvalue of the \emph{difference}
+$\mathfrak d$ relative to $T_W$ is
+\begin{equation}\label{eq:signrate}
+          \frac23\left(\frac{11 k_j}{S e_j}-2\right)
+                    \quad\text{with multiplicity }k_j^2-1 .
+\end{equation}
+We need two different factors, one with each strict sign.
+Hence $c\ge4$, with equality impossible because two
+doublets at $c=4$ have equal rates. The positive factor
+uses at most $c-2$ coordinates in the primitive column.
+Since every active orbit has at least two slots,
+\[
+            11(c-2)>2S\ge4\cdot 2^{c-3}.
+\]
+This fails at $c=7$ and ever more strongly thereafter.
+
+If $c=6$, then $S<22$. An active slot of size at least
+seven costs at least $2\cdot16$ in $S$ with its orbit.
+Hence every active slot has size six, $t_\alpha=1$,
+with no passive part. If $c=5$, there must be a triple
+and a doublet, with $e_j=1$ on both. In this case the
+trace in \eqref{eq:signs} equals
+\[
+                \frac23(330/S-22).
+\]
+Thus $S<15$. An active slot of size six or more is
+impossible since its orbit costs at least $2\cdot8$.
+Every active slot has size five, $t_\alpha=1$, again
+with no passive part.
+
+In either case there is no wholly passive slot either.
+The projection to the union of the active slots would
+otherwise be a proper nonzero rational idempotent in
+$\mathcal P$ since $V^+$ is rational. On letters it is the
+orthogonal projection to $V^+$. On words its scalar action
+is the tensor power on each ambiguity, hence self-adjoint.
+This puts the idempotent in $C=F$, impossible. We conclude
+\[
+                 V^0=0,\qquad S=D_0\,2^{c-3}.
+\]
+At least one orbit has size at least three. This excludes
+$c=6$ by $S<22$. For $c=5$ we get $D_0=3$ by $S<15$.
+There is exactly one orbit over $F$.
+
+\paragraph{Back to the integer substitutions.}
+Each $K_i$ has its own internal matched orbit. There is
+therefore just one field $K$, and $r b_1^2=5$ by
+\eqref{eq:rawmult}. Thus $r=5$ and $b_1=1$.
+The ordered graph has six edges and is transitive on
+vertices. Since $K$ is neither totally real nor CM, its
+degree is at least three. The degree divides six, by
+counting outgoing edges at each vertex. A loop would
+force $\sum_D D^2=1$ in $K$. At a balanced embedding
+this equality together with $\sum_D|\sigma D|^2=1$
+forces every substitution real there. This gives a
+diagonal orbit with a field admitting a real embedding
+and hence unable to contain $F$. There are no loops.
+
+The case of six vertices would be a matching. Its
+fixed-point-free involution commutes with the Galois
+action on embeddings and hence comes from an automorphism
+$\iota$ of $K$ of order two. Indeed stabilizers of mates
+agree, so both images are the same field and all other
+pairs are conjugate to this one. Every positive conserved
+form pairs only matched slots by \eqref{eq:paired}.
+Thus multiplication by $v/\iota(v)$ for any $v\in K^\times$
+preserves every such form, since the two eigenvalues on
+any matched pair multiply to one. Choose $v$ outside the
+two eigenspaces of $\iota$. The ratio is neither sign of
+one. After clearing one denominator in the original
+lattice, the two labels contradict
+\eqref{eq:separatelabels}.
+
+Three vertices remain, with all ordered pairs of distinct
+embeddings present. Thus $K$ is a mixed cubic, and the pair
+algebra its normal closure containing $F$. The pure cubic
+argument of \cref{th:exchange} applies. The balanced
+modulus at the complex embedding gives exactly \eqref{eq:gate}.
+The endomorphisms lie in the multiplier order of the full
+lattice. The one-gate proof applies to this lattice as
+well. In particular one can embed the lattice after a
+common integer scaling into the order and run the proof
+on the descendants of each list. The reachable additive
+group of a nonzero input spans the field. The only positive
+invariant forms there are multiples of the complex squared
+modulus by the matched pairs and positivity. This gives
+both the list rule and the conversions of \cref{th:tickets}.
+
+All letters are active, so their price is Hermitian over
+$F$. Equations \eqref{eq:incidence} and \eqref{eq:threeweights}
+now give the same three plus two in each of the three
+slots and precisely the determinant restriction. This
+proves the claimed word and gauge conclusions by
+\cref{th:words}. Substitute $S=12$ in \eqref{eq:signrate}
+and restore the subtracted $2/3$. The centre has zero
+adjoint cost, giving the third rate.
+
+\paragraph{Attainment.}
+On the benchmark all six ordered comparisons occur by
+Galois conjugation of the complex modulus identity. There
+is no diagonal comparison. Thus $M$ is a line over
+$\mathcal P=L$. The $\mathcal P$ action may be identified
+with multiplication in \cref{sec:integral} on five copies.
+Clearing denominators suffices on any finite list. The
+unmarked labels pass \eqref{eq:separatelabels}. Indeed if
+$z=x/y\ne0$ has $|\tau z|=1$ then its real embedding is
+$N_{K/\Q}z\in\Q$, so $z$ is rational and $z=\pm1$.
+Visibility follows from five letters in each slot.
+The four clock readings and their exchanges have already
+been constructed. The cubic charge trace vanishes and the
+two difference rates are $1/2,-1/9$ with multiplicities
+eight and three on the derived algebra. This passes both
+signs, completing the proof.
+\end{proof}
+
+\subsection{Two ways to distinguish the last possibilities}
+
+The cost of \eqref{eq:separatelabels} can be lowered if we
+observe one more kind of arithmetic variation. Require only
+that zero can be distinguished from every nonzero label.
+At no point prior to the matching case did we use more.
+Suppose that in some integer score $f:\Lambda\to\Q$
+the sum of
+\[
+                       f(a+x)+f(a-x)-2f(a)
+\]
+is conserved at every reference $a$ under splitting against
+zero, and that the reading sometimes changes with $a$.
+By the \secsrc{recover}{88}{finite-difference lemma} this
+is a polynomial. It has degree at least three. Comparing
+the quadratic terms in $x$ at every $a$ shows that each
+Hessian satisfies \eqref{eq:paired}. A nonzero monomial in
+the leading part in embedding coordinates must therefore
+use matched slots in \emph{every} pair of its positions.
+Indeed with two slots fixed the Hessian coefficient of the
+remaining monomial comes from just that monomial. Repeated
+slots would give a loop. There must be a triangle, excluding
+the matching. The same cubic conclusion follows, and every
+such score now has leading term a nonzero multiple of the
+cubic norm. The benchmark norm supplies the test.
+
+Conversely there is a way to leave all the charged and
+gravitational readings unchanged while violating both
+distinctions. Start on $L=K(\omega)$ for the benchmark
+cubic $K$, taken in its complex embedding, with ordinary
+conjugation $\iota$ on $L$. Put $a=1+\theta+\theta^2$,
+a unit, and multiply \emph{all} gate multipliers,
+including the designated one, by $a/\iota a$. These are
+integral on a full lattice. The ratio of the first and last
+multipliers generates $K$ since it is nonrational. Then
+$a/\iota a$ supplies $\iota a$, so the generated field is $L$.
+
+Label the six embeddings by distinct ordered indices
+$(i,j)$ giving the images $a_i,a_j$ of $a,\iota a$.
+For a second embedding $(k,l)$ with $i\ne k$ the left
+side of \eqref{eq:edges} is $a_i a_k/(a_j a_l)$.
+It equals one exactly at $(k,l)=(j,i)$. Indeed the
+three products of distinct conjugates are distinct by
+the norm identity, and equality to a square of the
+remaining conjugate would make its cube one. Equality
+to a square of either factor is also impossible.
+For $i=k$ write $s_i$ for the old sum of squares at $i$.
+An edge would require
+$s_i a_i^2=a_j a_l$. If $j=l$, the transposition fixing
+$i$ contradicts this equality, since the two other
+conjugates have distinct squares. If $j\ne l$ then
+$s_i=a_i^{-3}$ by the norm one identity. This fails at
+the real embedding, where $s_i>1$ and $a_i>1$.
+Thus the new graph is exactly the matching.
+
+At the indicated embedding the ordinary complex price
+passes the split test and separates from zero. The pair
+algebra is again $L$, with $M$ a line over it. We can
+therefore use exactly the same resolved letters, prices,
+moving list, histories and magnetic responses. This asserts
+equality of the comparisons after resolving the entries.
+The compiler of \cref{sec:execute} was proved for the
+original benchmark. Multiplication
+by $\omega$ on raw labels now costs nothing in any conserved
+positive price. This is a concrete ambiguity between the
+input labels and all the later physics. The ambiguity is
+removed by either of the two tests just proved.

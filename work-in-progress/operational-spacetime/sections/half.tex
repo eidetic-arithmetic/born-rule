@@ -1,0 +1,167 @@
+\section{One middle-half bit and two opposite tests}
+\label{sec:half}
+
+A clock may separate from the rest of a service as
+one independent factor. It may instead give the
+time coordinate in which every trip has the same
+price on reversal. A single experiment detects both
+properties. It does not use derivatives or paired
+specimens.
+
+Take a nonzero positive linear reading $\lambda$
+normalized at an interior endpoint $y$, and draw
+a uniform meeting $Z\in I(y)$. Report only the bit
+\begin{equation}\label{eq:halfbit}
+              \tfrac14\le\lambda(Z)\le\tfrac34 .
+\end{equation}
+This requires access to the reading on the chosen
+meeting. It suffices to compare it to two fractions
+of the reading at the endpoint. For example, in
+\cref{sec:meetings} sample uniformly among the
+successful pairs with the same ball cutoff. The
+intermediate time is the first-leg price plus the
+chosen wait. In the prescribed clock convention the
+scaled pairs give the uniform law in the limit, by
+the same Riemann sum, since the two additional
+hyperplanes are null. A count alone need not give
+the height of a particular meeting.
+
+\begin{theorem}[Two sharp ends of one experiment]
+\label{thm:half}
+Write $p$ for the probability of \eqref{eq:halfbit}.
+On any proper cone in $n=d+1\ge2$ dimensions,
+\[
+                       \tfrac12\le p\le 1-2^{-n}.
+\]
+At the lower endpoint the cone splits as a direct
+product with a positive ray whose coordinate is
+$\lambda$, and every such splitting gives the
+lower endpoint. At the upper endpoint the cone in
+coordinates $a y+x$, $x\in\ker\lambda$, has the form
+\[
+                       a\ge s(x)
+\]
+for a norm $s$, and conversely. These are exact
+characterizations with the given reading.
+
+The lower-end readings constitute the unique set
+of all independent ray factors, each normalized
+at $y$. They are mutually uncorrelated and in fact
+jointly independent under uniform meeting sampling.
+There are $n$ of them exactly on a simplicial cone.
+Otherwise there are at most $n-3$.
+\end{theorem}
+
+\begin{proof}
+\claim{The middle and a cylinder.}
+The point $X=2Z-y$ is uniform on $B_y=[-y,y]$.
+Write $K_t=\{x\in\ker\lambda:t y+x\in B_y\}$
+and $A_t=|K_t|$ for $-1\le t\le1$. Then
+$K_{-t}=-K_t$ and $A_t^{1/d}$ is concave by
+Brunn--Minkowski. In particular
+\begin{equation}\label{eq:midshare}
+        p=\frac{\int_0^{1/2} A_t\,dt}{\int_0^1 A_t\,dt}
+                                                \ge\frac12 .
+\end{equation}
+Equality requires constant volumes, including
+the ends by compactness and convexity. For each $t$,
+$(K_t-K_t)/2\subset K_0$. The equality case of
+Brunn--Minkowski implies $K_t$ is a translate of
+$K_0$. Interpolation between the end sections already
+fills those translates, so
+\begin{equation}\label{eq:clockcylinder}
+       B_y=[-v,v]+K_0,\qquad
+       \lambda(v)=1,\qquad w=y-v\in K_0 .
+\end{equation}
+Here $[-v,v]$ denotes the ordinary segment.
+
+The polar of this cylinder is the convex hull of
+$\pm\lambda$ and the polar of $K_0$ in the hyperplane
+of functionals killing $v$. Its exposed face at $y$
+is exactly $S_y$. Indeed $\operatorname{conv}
+(S_y\cup -S_y)$ is the polar by the order inequalities
+defining $B_y$. Thus $S_y$ is the convex hull of
+$\lambda$ and a base in $\{\eta:\eta(v)=0\}$.
+The dual inequalities give the claimed product.
+Conversely a product has the cylinder and uniform
+marginal on $[-1,1]$.
+
+\claim{All ray factors.}
+In a product, an extreme dual ray belongs to just one
+of the dual factors. The cylinder argument shows that
+a successful reading must be extreme in the normalized
+dual base. Thus after splitting off one successful
+reading, all others descend to the remaining cone,
+where the marginal test is unchanged. Iteration gives
+simultaneous factors and independence, and the set
+of their rays is intrinsic. The count follows since
+every proper cone of dimension one or two splits
+completely. In a decomposition the remaining space
+is the intersection of the kernels of the selected
+readings. The ray directions are also intrinsic, since
+all other extreme dual rays must vanish on each.
+
+\claim{The middle and time reversal.}
+In the $\lambda$ convention write the nonnegative
+price as $f(x)$ and let $s(x)=(f(x)+f(-x))/2$.
+For cone measure $U$ on $s=1$ put $u=f(U)-1$.
+As in \cref{thm:sorteddetours}, conditionally on $U$
+the height of $X$ is distributed as
+$r u+(1-r)T$, with independent uniform $T$ on
+$[-1,1]$ and $r$ of density $d(d+1)r^{d-1}(1-r)$.
+For each $r$ the middle probability is nonincreasing
+in $|u|$, by intersecting two intervals.
+When $|u|\le1/2$ the two tails together have
+conditional probability given $U$
+\[
+        2^{-d-2}\big((1-u)^{-d}+(1+u)^{-d}\big).
+\]
+For example the upper tail integrates
+$d(d+1)r^{d-1}(1/2-(1-u)r)_+/2$ from zero
+to one. The displayed value is minimized exactly
+at $u=0$, where it equals $2^{-n}$. Monotonicity
+handles the remaining $u$. Equality in the bound
+on $p$ forces $u=0$ everywhere by continuity.
+\end{proof}
+
+\begin{proposition}[Sharp accuracy at the reversal end]
+\label{prop:halfeven}
+With $f,s$ as in the proof, put
+$E=\max_{s(x)=1}|f(x)-1|$. Then
+\[
+     E^{d+1}\ \lesssim_d\ 1-2^{-n}-p
+                  \ \asymp_d\ \mathbb E u^2\ \le E^2 .
+\]
+Both powers of $E$ are sharp.
+\end{proposition}
+\begin{proof}
+Use the displayed two-tail formula near zero,
+monotonicity and boundedness away from zero on the
+rest of the range. Since $0\le f\le2s$ and $f$ is
+sublinear, $u$ on the sphere is $2$-Lipschitz in
+the norm. A ball of radius $h$ there has cone
+measure at least $c_d h^{d-1}$ for $0<h\le1$.
+Indeed normalize the norm ball between two concentric
+Euclidean balls with dimensional radii, for example
+by choosing a basis of maximum absolute determinant
+in the ball. Radial projection of Euclidean directions
+onto the norm sphere is then uniformly Lipschitz and
+the angular density is bounded below. Use the ball
+of radius $E/4$ about a maximizer.
+
+For the smaller possible deficit take on $\R^d$
+\[
+           f(x)=\max(\|x\|_1,(1+h)x_1),\qquad h\downarrow0 .
+\]
+Here $E\asymp h$ and the change on the unit sphere
+is supported in two caps of angular radius $O(h)$
+after taking the even part. For the other power add
+$h x_1$ to the Euclidean price. These examples
+include $d=1$ where the powers agree.
+\end{proof}
+
+In particular, if each of the nearby observers in
+\cref{thm:finiteobservers} can choose a positive
+reading passing the upper test, its price is even
+in that convention and the finite-observer result
+applies. At one observer an arbitrary norm can pass.

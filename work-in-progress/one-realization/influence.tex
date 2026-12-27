@@ -1,0 +1,386 @@
+\section{Coherent propagation in a varying geometry}\label{sec:influence}
+
+Until now we compared the two occupations on one history.
+We can propagate them coherently on different histories,
+including ones that change the principal symbol of the
+matter equation. The relative experiment determines a
+complex kernel at arbitrary strength. Its phase derivative
+gives the coupled field law. Its loss of visibility sees
+the entire filled reference, even on an empty solution.
+These are respectively the first and second variations of
+one measured quantity.
+
+\subsection{What can be compared at flat ends}
+
+Take a smooth $b=(g,A)$ on $\R^{1+3}$ equal to the flat
+empty background outside a compact set. Use a fixed
+coframe section, trivializations and a coordinate time
+with spacelike slices and positive lapse. We also allow a
+spatial torus with stationary flat ends, putting any zero
+modes in a fixed convention. Use compactly supported
+smooth changes with common bounds on support in local
+parameter families. We compare amplitudes with common
+incoming data. No field equations are assumed for the
+background in propagating a packet.
+
+Write $S_b$ for propagation of $C^\mu D_\mu\psi=0$ over the
+slab, followed by inverse free propagation. Keep the
+coordinate norm of $z=\sqrt c\,(\rho C^0)^{1/2}\psi$ in
+\cref{sec:joint}. This is a unitary on $\mathcal H$ by
+\eqref{eq:green} and Cauchy uniqueness in both directions.
+It acts as identity on the private positions. Write
+$P$ for the occupied projection of \eqref{eq:vacuum},
+extended by zero there.
+
+\begin{lemma}[Flat ends with moving light cones]\label{lem:movesea}
+The commutator $[S_b,P]$ and the difference $S_b P S_b^*-P$
+are smooth in trace norm in smooth finite parameter families.
+Their packet blocks and all parameter derivatives map every
+$H^{-s}$ to $H^s$ for finite $s\ge0$. The compression of
+$S_b$ to $P$ is Fredholm of index zero. The same is true
+with $P$ replaced by a fixed projection differing by
+finite rank with smooth vectors in every $H^s$.
+\end{lemma}
+
+\begin{proof}
+First use a compact cut. Compare the
+\secsrc{sea-pump}{91}{stationary-end argument} for bounded
+changes of a fixed Hamiltonian. A metric variation here
+can cost a spatial derivative. On every bounded time
+interval the propagator $U(t,s)$ in the coordinate norm
+is bounded on each Sobolev space. Differentiating $k$
+times in the parameters costs at most $k$ orders by
+Duhamel's formula and the same energy estimates.
+For operator norm continuity of these derivatives one can
+allow one further order, by the difference formula with
+one more first-order insertion. These facts also follow by
+commuting spatial derivatives with the symmetric system
+and using duality and interpolation. We will have arbitrarily
+many orders in reserve at the places where they are needed.
+
+In $i\partial_t z=H(t)z$, the Hamiltonian is formally
+self-adjoint by current conservation. The Hermitian principal
+matrix $h$ has two branches
+$\beta\cdot k\pm N|k|_{g_{\rm sp}}$ for the shift in
+the symbol convention, lapse $N$ and positive spatial
+metric $g_{\rm sp}$. This follows by factoring the null
+polynomial in the time covector. Each branch is scalar on
+its spectral subspace, and their gap is bounded below by
+a positive multiple of $|k|$. No sign condition at intermediate
+times is needed. Let $p$ be the lower spectral projection
+away from the zero covector.
+
+Here are details of the symbol argument. Use ordinary
+classical pseudodifferential calculus on the torus, in
+particular multiplication of principal symbols and the
+drop of one order after subtracting the leading product.
+Choose self-adjoint $Q(t)$ of order zero with symbol $p$,
+equal to $P$ on the flat ends. This can be done by
+quantizing the difference from the flat principal symbol
+with a high-frequency cutoff and symmetrizing. Inductively
+let
+\[
+         D=Q^2-Q,\qquad R=i\dot Q-[H,Q]
+\]
+have orders $-n,1-n$ respectively, starting with $n=1$.
+The leading symbol $d$ of $D$ commutes with $p$ since
+$[Q,D]=0$. Hence $[h,d]=0$. In
+\[
+          i\dot D-[H,D]=RQ+QR-R
+\]
+the term of order $1-n$ on the left vanishes. The symbol
+$r$ of $R$ in this order is therefore off diagonal. Add a
+self-adjoint correction of order $-n$ with leading symbol
+$e$. Solve $pe+ep-e=-d$ on the diagonal blocks and
+$[h,e]=r$ on the other two by dividing by the signed
+gap. This is self-adjoint since $R$ is skew. Both orders
+improve by one. The corrections vanish on the ends and
+the construction is smooth with parameters.
+
+Stop at any finite order. Integration of the derivative
+of $U(t,s)Q(s)U(s,t)$ in $s$ gives $U P U^*-P$ at the
+ends as an integral of transported remainders of as low
+an order as desired. The free inverse commutes with $P$.
+Multiplication by the appropriate unitaries gives the
+commutator too. The preceding Sobolev estimates, including
+derivatives with one order to spare, give all stated
+mapping properties. An embedding $H^l\to L^2$ for $l>3$
+on a compact cut is trace class, by summing in a Fourier
+basis.
+
+For $\R^3$ put $T=S_b-I$. By finite propagation there is a
+compactly supported smooth cutoff $\eta$ with $T=\eta T\eta$.
+Indeed the incoming change is supported on the causal past
+on the early cut of the changed coefficients, in the sense
+that only those inputs enter the difference equation. Its
+output after free return is also supported in a fixed
+bounded set. A large torus agrees on this whole calculation,
+uniformly on smaller parameter sets. Between slightly larger
+compact cutoffs the Euclidean and torus projections differ
+by a smooth kernel. Both have exactly the same Fourier
+multiplier at high frequencies in local coordinates, and
+a bounded multiplier of compact frequency support has a
+smooth kernel locally. Equivalently periodize the high
+frequency kernel, whose derivatives decay to all orders
+away from the diagonal at infinity by integration by parts.
+For the remaining blocks of $[P,T]$, $P$ connects the
+support of $\eta$ to the exterior of a larger cutoff.
+This kernel with every derivative is square integrable
+there. For low frequencies use Plancherel in the difference
+variable, for high use the decay just proved. It gains
+arbitrarily many orders on both sides, with a compact cut
+on one side where the trace class embedding applies.
+The adjoint deals with the other block. These arguments
+allow any fixed losses from derivatives of $T$. They
+also give the trace norm assertion after multiplication
+by $S_b^*$, using the arbitrarily smoothing factor on
+the side of the differentiated evolution.
+
+Finally the compression has its adjoint for inverse
+modulo compacts. Its index is the trace of $S_b P S_b^*-P$,
+as seen on the two unmatched subspaces, the remaining
+two-dimensional angle planes having trace zero. Deform
+the lapse, shift, positive spatial metric and connection
+to their flat values within this chart. The integer is
+continuous along the deformation, hence zero. Finite
+smooth changes of projection obey the same argument.
+\end{proof}
+
+\subsection{An exact complex comparison, also at zeros}
+
+With $\Lambda=0$ write
+\[
+ I_{\rm b}(b)=\int\rho\left(R_g+
+               \tfrac14\mathcal K(\mathcal F_{\mu\nu},
+                                   \mathcal F^{\mu\nu})\right)\dd^4x .
+\]
+This is the empty-column part of \eqref{eq:law}, with flat
+value zero. Take the occupied spaces of \eqref{eq:graph}
+with reference $P$ and smooth incoming data $z$ in all
+Sobolev spaces, $\|z\|<1$. Denote their projections by
+$Q_0=Q$ and $Q_1=Q+|r\rangle\langle r|$. A fixed private
+direction as in \eqref{eq:rjoint} works unchanged. Use
+$\Phi=\Omega_1\otimes\overline{\Omega_0}$, equivalently
+the unit Hilbert--Schmidt operator
+$|\Omega_1\rangle\langle\Omega_0|$.
+
+\begin{theorem}[Propagation of a transition]\label{th:propagatepair}
+There is a canonical unitary on these operator coordinates
+given by
+\begin{equation}\label{eq:liftpair}
+ \mathcal V_b=e^{-2\pi i I_{\rm b}(b)}
+                  V(S_b)\otimes\overline{V(S_b)},\qquad
+          K(b)=\mathcal V_b\Phi .
+\end{equation}
+Here $V$ is \emph{any} unitary implementing the packet
+change on occupied states. The operators obey
+\eqref{eq:relative} for coefficient changes separated by
+a common Cauchy cut and are invariant under smooth changes
+of spacetime, spin and internal coordinates equal to
+identity near the ends and off a compact set. The vector
+$K$ is smooth in parameters. Its positive kernel is
+\begin{align}
+ (K(b_2),K(b_1))
+   &=e^{-2\pi i(I_{\rm b}(b_1)-I_{\rm b}(b_2))}
+             \det_{\im Q\oplus\C}
+            \begin{pmatrix}
+              I-C^*C & B^* Q U r\\
+              r^* U Q & r^* U r
+            \end{pmatrix},                            \label{eq:pairdet}\\
+ U&=S_{b_2}^* S_{b_1},\qquad B=QUQ|_{\im Q},
+                     \qquad C=(1-Q)UQ|_{\im Q}.          \notag
+\end{align}
+The determinant is one Fredholm determinant. No inverse
+or logarithm is used in the measurement.
+\end{theorem}
+
+\begin{proof}
+The off-diagonal Hilbert--Schmidt condition of Shale and
+Stinespring holds by \cref{lem:movesea}. For the direct
+occupation proof by rotations of planes see
+\secsrc{sea-pump}{143}{the implementation argument}.
+The only ambiguity in the implementer is scalar. Its
+action on operators by conjugation is a representation
+with exact multiplication. This explains the conjugate
+in \eqref{eq:liftpair}. It compares the preparations already
+used for the transition. On the two sides of the cut the
+one-packet propagations factor with the common ones
+cancelling in the middle. Thus they obey \eqref{eq:relative}
+and the integrated density does so additively by locality.
+A relabelling trivial on the ends induces the same propagation
+there and preserves the integral. All statements concern
+comparisons for which the charts, ends and cuts are valid.
+
+Let $W$ implement $U$. Apart from the explicit scalar the
+answer is
+\[
+   (\Omega_1,W\Omega_1)\overline{(\Omega_0,W\Omega_0)} .
+\]
+The squared modulus of the second overlap equals
+$\det(I-C^*C)$ by diagonalizing the two projections in
+the angle planes. The squared cosines are the eigenvalues
+of $B^*B$. If $B$ is singular it has a kernel by index
+zero. The second overlap vanishes, and so does the
+determinant, since the matrix in \eqref{eq:pairdet} is
+\[
+ \begin{pmatrix}B^*&0\\0&1\end{pmatrix}
+                        (Q_1 U Q_1)|_{\im Q_1},
+\]
+whose range misses a direction. If $B$ is invertible,
+subtract $U B^{-1}QUr$ from $Ur$ in $c(Ur)W\Omega_0$.
+The subtracted vector is occupied. The remainder has
+zero $Q$ component. Move the annihilator $a(r)$ across
+its creator using the anticommutator. The crossed term
+vanishes against $\Omega_0$ because the remainder lies
+in $\ker Q$. Thus the first overlap is the second times
+$r^*Ur-r^*U B^{-1}QUr$. This gives \eqref{eq:pairdet}
+by the Schur complement.
+
+The difference from identity is smooth in trace norm.
+For the upper left block use \cref{lem:movesea} for the
+product commutator and the other blocks use smooth vectors
+on the differentiated side, moving to adjoints if needed.
+The Fredholm series or continuity of exterior powers then
+gives smoothness of the kernel, including at zeros. Mixed
+derivatives in the two slots show that the vector difference
+quotients of every order are Cauchy in norm, by expanding
+their squared distances. Their limits are continuous by
+the same computation, proving smoothness of $K$.
+
+Every finite matrix of these comparisons is a Gram matrix.
+It can be approached by finite occupation comparisons. To
+see this, decompose each outgoing occupied space against
+the common reference, keep the unmatched directions and
+finitely many angle planes, and retain the phase of the
+pair by taking the outgoing write $S_b r$. Project that
+vector to the empty complement of the truncated occupation
+and normalize. The occupation error tends to zero by
+$\sum\sin^2\theta<\infty$, and so does the packet error.
+Use the common finite span of all retained directions,
+the writes and their projections to both reference sectors.
+The unchanged sea factors out. The remaining price
+measurements and scalar phases can be approximated by
+\cref{sec:execute,th:phase}. This is convergence on finite
+menus, without a complexity bound on solving for the
+approximating vectors.
+\end{proof}
+
+The index condition is essential outside this class of
+experiments. With the nonnegative half of a bilateral
+sequence filled, shift every entry up one, leaving the
+blank fixed and $z=0$. The compressed shift is an
+isometry and the determinant displayed above is one.
+The actual comparison is zero because a filled mode is
+lost. The packet commutator with the reference has rank
+one in this example. The common component of the pulses
+in \cref{lem:movesea} excludes it.
+
+\subsection{The field law and the loss of visibility}
+
+For a real compact variation $u$ of $b$, let
+\[
+ X_u=S_b^*D_u S_b,\qquad C_{j,u}=(1-Q_j)X_u Q_j .
+\]
+Use smooth vectors for the skew infinitesimal $X_u$.
+The second expression extends to a Hilbert--Schmidt
+operator by differentiating the commutator in
+\cref{lem:movesea}. Define the real one-form $\alpha$ and
+the horizontal derivative $k_u$ by
+\begin{equation}\label{eq:alpha}
+  \alpha_b(u)=-\frac{(K,D_u K)}{2\pi i},\qquad
+  k_u=(1-|K\rangle\langle K|)D_u K .
+\end{equation}
+
+\begin{theorem}[One amplitude for force and fluctuations]\label{th:force}
+Use the Weyl solution $\psi_b$ of the fixed incoming packet
+and $\chi_b=\psi_b^*$. With these two entries held fixed
+inside the partial derivative,
+\begin{align}
+ \alpha_b(u)
+  &=D_u I_{\rm b}(b)-\frac{(z,X_u z)}{2\pi i}
+    =\partial_b I(b,\chi_b,\psi_b)[u],                  \label{eq:force}\\
+ (k_u,k_v)
+  &=\Tr(C_{1,u}^* C_{1,v})+
+                      \overline{\Tr(C_{0,u}^* C_{0,v})},\label{eq:forcecov}\\
+ d\alpha(u,v)&=-\pi^{-1}\operatorname{Im}(k_u,k_v)
+             =-\pi^{-1}\operatorname{Im}(X_u z,X_v z).  \label{eq:forcecurl}
+\end{align}
+Here $I$ uses the full density \eqref{eq:law}. In particular
+the vanishing phase derivative for all changes supported
+in an open region is equivalent to the coupled
+\cref{eq:weyl,eq:yangmills,eq:einstein} there, with matter
+propagated by \eqref{eq:liftpair}. Every smooth local solution
+occurs after restriction. For the very same comparisons
+\begin{equation}\label{eq:vis}
+ 1-|(K(b),K(b+s u))|^2
+        =s^2\big(\|C_{1,u}\|_2^2+\|C_{0,u}\|_2^2\big)+o(s^2),
+\end{equation}
+where $\|\cdot\|_2$ is the Hilbert--Schmidt norm.
+\end{theorem}
+
+\begin{proof}
+At coincidence the matrix in \eqref{eq:pairdet} is identity.
+Only its bottom right entry contributes to the trace of
+the first derivative. This gives the first equality of
+\eqref{eq:force}. Put $W_b=C^\mu D_\mu$ and differentiate
+$W_b\psi_b=0$ at fixed incoming data. Integrate
+\eqref{eq:green} against $\chi_b$ over the slab. The
+early term is zero, the late one is the differentiated
+packet overlap divided by $c$, and
+\[
+    (z,X_u z)=-c\int\rho\,\chi_b (D_u W_b)\psi_b\,\dd^4x .
+\]
+The free return is unitary and the density identifications
+are fixed on the ends. This proves the second equality by
+$c=2\pi i\lambda$, since the volume variation of the
+one-sided matter term vanishes on the equation. This is a
+partial derivative. The on-shell value of that matter term
+itself is zero. Now apply \cref{pr:four}.
+
+For local realization choose a sufficiently small normal
+coordinate ball, with orthonormal and internal labels
+there. Extend the metric by cutting off its difference
+from flat in this ball, preserving the spacelike slices
+by smallness, and similarly extend the connection. Take
+the given smooth packet data on a smaller part of a
+slice and cut them off slightly farther out. Their norm
+can be made less than one by shrinking the ball. Propagate
+back to the common past cut. On a smaller domain of
+dependence forward propagation gives the original solution.
+The field law is tested only there. No gluing to flat data
+as a global solution of the constraints has been used.
+
+For the second formula compare at $b$ by undoing
+$\mathcal V_b$. Each transported occupied space is a graph
+over the original at small variation. Indeed its projection
+differs smoothly in trace norm, so the graph map obtained
+from the occupied-to-occupied corner of this projection
+is smooth. Its derivative is exactly $C_{j,u}$ by
+differentiation of the projection. In the local choice
+with positive overlap the derivative of its filled line
+is the sum of the changes replacing one occupied vector
+by its image under $C_{j,u}$. These single replacements
+are orthogonal in the mode basis and their inner products
+give the trace in \eqref{eq:forcecov}. In infinite dimension
+this argument follows by the finite graphs and the estimate
+$\sum_{l\ge2}\|\bigwedge^l D\|_2^2\le
+e^{\|D\|_2^2}-1-\|D\|_2^2$ for a graph map $D$, by singular
+values. The undetermined line phase drops out of the
+horizontal projection. In the product, replacements in
+different factors are orthogonal. The second factor is
+conjugated. This proves \eqref{eq:forcecov} and projecting
+the second arm off the first gives \eqref{eq:vis}. Finally
+differentiate both expressions in \cref{eq:alpha,eq:force}
+exteriorly using $(z,X_u z)=(S_bz,D_u S_bz)$. The vertical
+inner product contributes no imaginary part.
+\end{proof}
+
+The two occupations cancel the filled reference in the
+force and in the alternating response. Their visibility
+losses \emph{add}. At $z=0$ the loss coefficient is
+$2\|(1-P)X_u P\|_2^2$. A line or a phase attached to an
+empty history would miss this term. The result concerns
+the relative comparison of the two actual occupations.
+The absolute scalar phase of a single sea, its renormalized
+stress, and the weights for superposing different geometries
+are distinct issues.

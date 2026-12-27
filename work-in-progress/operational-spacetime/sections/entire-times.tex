@@ -1,0 +1,257 @@
+\section{Entire clocks and invisible changes of divisibility}
+\label{sec:entiretimes}
+
+An experimentalist might demand every exponential
+moment, or a generating function with no complex
+zeros. Neither restriction reduces the set of
+possibilities.
+
+\begin{theorem}[Entire realization]\label{thm:entiretimes}
+Both realizations of \cref{thm:alltimes} can instead
+have all exponential moments at every admissible
+time, with entire zero-free Laplace transforms.
+In the lattice version, before shifting the
+individual services by one, their probability
+generating functions can be entire and zero free,
+with all Taylor coefficients strictly positive.
+
+One may fix a common infinitely divisible initial
+law independently of $S$. Given any $b>0$ and
+$\epsilon>0$, all service laws can be chosen
+within $\epsilon$ of that law in the norm
+$\|\rho\|_b=\int e^{b x}\,d|\rho|(x)$.
+\end{theorem}
+
+We need a tail stronger than the analytic
+majorant in \eqref{eq:majoranttimes}. A polynomial
+will suffice for each individual logarithm, even
+if the first failed coefficient has very high degree.
+L\'evy's eventual positivity theorem
+\cite[Theorem I]{levypoly} gives a uniform
+cutoff in families with bounded coefficients and
+suitable positive lower bounds. Here we need to
+preserve a given initial segment and make every
+later coefficient positive while a block of
+logarithm coefficients tends to infinity.
+
+\begin{lemma}[Uniform polynomial completion]\label{lem:polytail}
+Let $N\ge1$ and let $p$ range over a bounded set
+of real polynomials of degree at most $N$ with
+$p(0)=0$. Suppose $\exp p$ has nonnegative Taylor
+coefficients through degree $N$. Put
+\[
+              D=2N+1,\qquad H(z)=\sum_{j=N+1}^{D}z^j .
+\]
+For all sufficiently large real $L$, uniformly
+over these $p$, the coefficients of
+$\exp(p+LH)$ are strictly positive above degree $N$.
+\end{lemma}
+\begin{proof}
+Write $B_m=[z^m]\exp(LH)$, so $B_0=1$.
+Differentiation gives
+\[
+              B_{m+j}\ \ge\ \frac{L}{m+j}B_m
+            \qquad (m\ge0,\ N+1\le j\le D).
+\]
+Every integer at least $N+1$ is a sum of these
+allowed $j$'s. Indeed they give the first $N+1$
+successive integers starting at $N+1$, and
+one can keep adding $N+1$. Thus if
+$N+1\le k\le n\le \eta L$ and $0<\eta<1$,
+then $B_n>0$ and $B_{n-k}\le\eta B_n$.
+The sum of absolute coefficients of $\exp p$ is
+bounded uniformly by a constant $A$ by exponentiating
+the sum for $p$. The constant coefficient is one
+and the first $N$ others are nonnegative. Hence
+the coefficient at $n$ is at least
+$(1-A\eta)B_n$. Fix $\eta$ with $A\eta<1/2$.
+
+For $n\ge\eta L$ set $F=p+LH=\sum f_j z^j$.
+Choose $R\ge r_0>0$ satisfying $RF'(R)=n$,
+where $r_0$ is fixed so small that
+$r_0 H'(r_0)<\eta/2$. Such an $R$ exists by
+continuity for all large $L$. Uniformly there,
+\begin{equation}\label{eq:entiresaddle}
+    n\asymp LR^D,\qquad
+    V=\sum j^2 f_jR^j\asymp n,\qquad
+                \sum j^3|f_j|R^j=O(n).
+\end{equation}
+Indeed the leading term has coefficient $L$,
+the other terms of $LH$ are nonnegative and
+the $p$ terms contribute $O(R^N)$ since
+$R\ge r_0$.
+
+Use Cauchy's coefficient formula on the circle
+of radius $R$. After factoring out
+$e^{F(R)}R^{-n}$ the integrand with angular
+measure $d\theta/(2\pi)$ is the exponential of
+\[
+   F(Re^{i\theta})-F(R)-in\theta
+            =-V\theta^2/2+O(n|\theta|^3).
+\]
+On a sufficiently small fixed arc about zero
+the real part is at most $-c n\theta^2$.
+After rescaling by $\sqrt V$, dominated convergence
+gives an integral $(1+o(1))/\sqrt{2\pi V}$
+on this arc. Convergence is uniform by
+\eqref{eq:entiresaddle}. On the complementary
+closed arc the continuous function
+$2-\cos(D\theta)-\cos((D-1)\theta)$ is bounded
+below by a positive constant, because the degrees
+are consecutive. The real part is at most
+\[
+        -c' L R^{D-1}+O(R^N)
+              \ \le\ -c'' n^{(D-1)/D}
+\]
+for all large $L$, again using $R\ge r_0$.
+This contribution is negligible. The coefficient
+is real and therefore positive.
+\end{proof}
+
+\subsection{A single excluded neighbourhood by polynomial logarithms}
+
+Use \cref{lem:finiteforbidden} on $C,B$ for
+one excluded parameter $a$. Let $\alpha$ be the
+failed index. As in the placement argument choose
+positive integers $d_j$ so that $N=d\cdot\alpha$
+has the unique representation $d\cdot\gamma$
+among nonnegative multi-indices. Complete only
+through weighted degree $N$ by the recursion of
+\cref{lem:completiontimes}. Substitution
+$x_j=z^{d_j}$ and truncation at degree $N$ give
+a polynomial $p_t$ linear in $t$ such that
+\[
+   p_c\ge0\ (c\in C),\qquad
+   [z^k]\exp p_t\ge0\ (t\in B,\ 0\le k\le N),
+          \qquad [z^N]\exp p_a<0 .
+\]
+Indeed no discarded term can contribute to a
+degree at most $N$. Since $B$ is compact and
+$|t|\ge\epsilon_0>0$ there, choose a single $K$
+so that \cref{lem:polytail} applies with $L=K|t|$
+for all $t\in B$. Then
+\begin{equation}\label{eq:singlepoly}
+        P_t=p_t+K\Big(\sum_i t_i\Big)H
+\end{equation}
+has a coefficientwise nonnegative exponential on
+$B$, on $C$ and therefore on $S$. The strict
+negative coefficient at degree $N$ persists
+throughout a relatively open neighbourhood $U$
+with compact closure as before.
+
+\subsection{Initial laws and placement}
+
+\begin{proof}[Proof of \cref{thm:entiretimes}]
+In the integer version start with a Poisson law
+of mean $u=|t|$, postponing the translation by
+$u$ as before. In the smooth version use the law
+with Laplace transform
+\begin{equation}\label{eq:entireinitial}
+      \exp\left(u\int_0^1(e^{-s x}-1)x^{-3/2}\,dx\right).
+\end{equation}
+To construct it, divide $(0,1]$ into dyadic
+bands. In each take an independent Poisson number
+of jumps with mean the integral of $u x^{-3/2}$
+on that band, each jump drawn with this normalized
+density. The sum has mean $2u$ and converges
+almost surely. Multiplication of the transforms
+gives \eqref{eq:entireinitial}, also at every real
+$s<0$ by monotone convergence. The exponent is
+entire by local uniform domination by a constant
+times $x^{-1/2}$.
+
+For $u>0$ the modulus on the imaginary axis is at
+most $e^{-c u\sqrt{|\xi|}}$ for $|\xi|\ge1$, by
+integrating $1-\cos(\xi x)$ against $x^{-3/2}$
+on $[1/(2|\xi|),1/|\xi|]$. Fourier inversion thus
+gives a smooth density on the line, necessarily
+flat at zero. Its support is the closed positive
+half-line. Indeed any positive target can be
+approximated by finitely many prescribed jumps
+strictly between zero and one. Demand those jumps
+in small open ranges, no other jumps down to a
+small cutoff and a small remaining sum, which has
+positive probability by the mean bound on the
+omitted bands. To obtain strict positivity at any
+$x>0$, convolve two copies with parameter $u/2$.
+Their positive sets in $(0,x)$ are open dense and
+remain so upon reflection about $x/2$. They
+overlap on an interval.
+
+Take a countable subcover of the excluded set by
+the $U$'s in \eqref{eq:singlepoly}. For each
+member $l$ write $P_{l,t}$ for the corresponding
+polynomial. Use a new positive integer delay $m_l$
+and rate $b_l=b+l+1$. The logarithm of stage $l$ is
+\begin{equation}\label{eq:entirepacket}
+    P_{l,t}(e^{-(s+b_l)m_l})-P_{l,t}(e^{-b_l m_l}) .
+\end{equation}
+For any $\delta>0$, by enlarging $m_l$ arrange
+\[
+     \max_i\sum_{j\ge1}|[z^j]P_{l,e_i}|e^{-j m_l}
+                                      \le\delta 2^{-l}.
+\]
+Here $e_i$ denotes the $i$th unit vector. Thus
+the signed logarithm measure of this stage has
+norm at weight $b+l$ at most $2|t|\delta 2^{-l}$.
+At each fixed weight the sum of the norms is
+finite, since the first finitely many terms
+have finite support. In particular the logarithms
+converge locally uniformly on the complex plane.
+Replacing $e^{-s}$ by $z$ gives the same conclusion
+in the entire generating function plane for the
+untranslated integer version.
+
+Before each stage the initial law convolved with
+all preceding stages has a bounded weighted norm
+on the relevant compact parameter set at
+\emph{any} finite weight, in particular $b_l+1$.
+Use \eqref{eq:olderbound}--\eqref{eq:oldleak}
+with this weight and the single index $N$ in
+place of $\alpha$. Take $m_l$ large enough for
+strict negativity on the new window and larger
+than all earlier windows. Thus the increasing
+rates here preserve all the failures. If the
+list is finite, including empty, the same proof
+just stops. The conclusions about densities,
+support, uniqueness and the local identity follow
+as for \cref{thm:alltimes}.
+
+At each unit vector the combined logarithm of
+the stages has norm at weight $b$ at most
+$2\delta$. Its convolution exponential differs
+from $\delta_0$ by at most $e^{2\delta}-1$ in
+that norm. Multiply by the fixed norm of the
+initial law including the final translation and
+choose $\delta$ sufficiently small.
+\end{proof}
+
+\begin{corollary}[A limit to finite identification]
+\label{cor:nofinitepower}
+Fix any two different sets $S$ in \cref{thm:entiretimes}.
+No experiment using at most $m<\infty$ independent
+calls can decide uniformly between these sets with
+worst case error bounded strictly below $1/2$.
+This holds even with adaptive choice of service and
+access to the exact duration on every call.
+\end{corollary}
+\begin{proof}
+For each of the two sets choose service laws
+arbitrarily close in total variation to the same
+initial law. Couple corresponding services on
+each call, keeping identical decisions while the
+histories agree. The probability of any disagreement
+is bounded by $m$ times the largest single-call
+distance and can be arbitrarily small. The sum
+of the two error probabilities is at least one
+minus this disagreement bound.
+\end{proof}
+
+The same obstruction applies to a rule stopping
+almost surely on every input when one of the sets
+is the full orthant. Run it on the initial law
+and bound its stopping time with arbitrarily high
+probability there. Couple up to that bound.
+This restriction on a decision made once is
+compatible with recovery of exact laws from
+limiting frequencies.

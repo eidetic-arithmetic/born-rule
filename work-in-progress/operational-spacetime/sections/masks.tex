@@ -1,0 +1,206 @@
+\section{A null experiment without a calibrated detector}
+\label{sec:masks}
+
+The reconstruction by ordered triples used physical
+volume. There is a different size on the light cone,
+whose comparison with that volume tests dimension and
+the calibration of a return experiment. We use the
+null measure and phase experiment of \cite{nullphysics}
+and explicitly separate three operations. A mask
+can thin individual links. A detector acts on the
+\emph{total} retained intensity. Timelike volumes
+place the marks. In particular we shall never add two
+displayed detector responses.
+
+\subsection{An exponent before any clock calibration}
+
+Let the smooth dimension $n\ge3$ be unknown. Fix a
+timelike geodesic ray with unit tangent $U$ at $o$.
+On the future null cone the stipulated measure is
+proportional to spacetime volume times
+$\delta(\sigma(o,x))$, where $\sigma$ is half the
+signed squared geodesic separation. Keep the part
+preceding the given mark on the ray. Allow a fixed
+finite nonzero angular weight and an additional retention
+factor tending uniformly to one at the tip. At each
+setting the displayed result is an unknown strictly
+increasing function of the resulting intensity. Use
+the same function along this ray, without assuming
+agreement with any other instrument.
+
+\begin{proposition}[A single shutter]\label{prop:shutter}
+Keep links independently with probability $b\in(0,1)$
+and find the earlier mark whose unthinned display agrees.
+As the original mark approaches the tip, the earlier
+timelike volume divided by the original tends to
+\[
+                         b^{\,n/(n-2)} .
+\]
+For a half shutter the limit is one quarter precisely
+in four spacetime dimensions.
+\end{proposition}
+\begin{proof}
+At true length $L$ the null coordinates $r(U+z)$,
+$z$ a unit spatial vector, have measure proportional
+at leading order to $r^{n-3}\,dr$ times the angular
+law. Indeed the spatial polar factor at radius $r$
+is $r^{n-2}$ and the delta function removes a factor
+$r$. The past cutoff is $L/2+O(L^3)$ by
+\eqref{eq:signedchord}. Thus the intensity is
+$C L^{n-2}(1+o(1))$ with $C>0$. It is continuous
+and strictly increasing near the tip by nesting and
+positive retention. Matching outputs matches intensities,
+so the length ratio tends to $b^{1/(n-2)}$. Use
+$V\sim c_n L^n$ on the timelike ray.
+\end{proof}
+
+\subsection{Which angular field is actually seen?}
+
+Return to dimension four and put $s=s_4$, $k=U+z$.
+For the material reading of \cite{nullphysics}, the
+covariant second moment $T$ of a finite positive
+momentum measure $\zeta$ with finite fourth moment
+enters as $Z=\ell^2 T$. Here $\ell$ is the phase
+calibration. Independent fair signs on a Poisson list
+of momenta and the squared modulus of the mean return
+amplitude give retention
+\[
+ \exp\left(2\int(\cos(\ell p(X))-1)\,d\zeta(p)\right)
+                    =1-Z(X,X)+O(|X|^4).
+\]
+The same calculation works whenever this last expansion
+holds. It gives no converse identification of the
+microscopic apparatus.
+
+At proper length $L$ the normalized null intensity
+per direction is $L^2+L^4 F_U(z)+O(L^5)$, where
+\begin{equation}\label{eq:nullbase}
+  48 F_U(z)=8R(z,U,z,U)-B(k,k),\qquad B=P+6Z .
+\end{equation}
+Indeed the cutoff is $L/2+L^3 R(z,U,z,U)/24+O(L^4)$
+and the normalized radial integrand is
+$8r(1-r^2(P(k,k)/6+Z(k,k))+O(r^3))$. In volume time
+the field becomes
+\begin{equation}\label{eq:nullvolume}
+    D_U(z)=F_U(z)-2A(U,U).
+\end{equation}
+This difference affects the monopole even on a perfectly
+isotropic sky. The instrumental input below is the family
+of matched displays at specified \emph{volume} times.
+If one has the entire reconstruction of \cref{thm:middle},
+one can instead use true lengths and read $F_U$ directly.
+
+\subsection{Finite masks with unknown angular sensitivity}
+
+Fix $U$ and write $D=D_U$. Let $\rho$ be the unknown
+normalized angular sensitivity, constant across sizes
+and masks at this observer. Allow any probability
+measure on the sphere. Absorb total sensitivity into
+the unknown increasing function. For a programmable
+retention probability $0\le h(z)\le1$ put
+\[
+ m_h=\int h\,d\rho,\quad d_h=\int hD\,d\rho,\quad
+       M_h(s)=m_hs^2+d_hs^4+O(s^5).
+\]
+The observer can compare values of $r_U(M_h(s))$
+at different masks and marks. This includes the
+nonlinear address clock \cite{feedback}. For the
+address realization each raw mark is retained before
+multiple appearances of an address are collapsed.
+Thinning already counted addresses would be a different
+operation.
+
+\begin{theorem}[Response and angular calibration]\label{thm:masks}
+Let $\mathcal H$ be the nine-dimensional space of
+spherical polynomials of degree at most two on $S^2$.
+With mask probabilities and products under control,
+the whole field is identifiable exactly when no
+nonzero member of $\mathcal H$ vanishes $\rho$-almost
+everywhere. After leading calibration, nine scalar
+fourth-order matches suffice. With one common unknown
+display, ten distinct masks including the reference
+are minimal for full rank in this single-observer
+matching experiment.
+\end{theorem}
+\begin{proof}
+Match mask $h$ at $s$ against the full view at $s_h$.
+For positive mass the solution exists uniquely for
+small $s$, regardless of continuity of $r_U$, by
+strict increase and continuity of the underlying
+intensities. By \eqref{eq:nullvolume},
+\begin{equation}\label{eq:matchmask}
+ s_h^2=m_hs^2+(d_h-m_h^2d_1)s^4+O(s^5).
+\end{equation}
+Hence leading matches measure the masses. A constant
+mask $b$ gives the coefficient $b(1-b)d_1$. Choose
+eight more masks which with $1$ span $\mathcal H$,
+by shifting and rescaling a basis to lie strictly
+between zero and one. Their eight coefficients give
+the remaining moments. Leading matches for products
+give the entries of the Gram matrix. Its invertibility
+is exactly the stated condition, and inversion now
+reads the field. If the condition fails all masks
+miss the vanishing polynomial. At one observer even
+a change of $B$ alone can realize any such polynomial,
+since restriction to $U+z$ has kernel precisely
+$\R g$ on symmetric forms.
+
+For any list of positive masses, matching all pairs
+through order four gives just differences of the
+numbers $d_h/m_h^2$, after known rescaling. This
+follows by using $m_h s^2$ as each mask's argument.
+Thus $N$ masks have rank at most $N-1$. The stated
+list of ten attains nine. Additional masks used only
+for leading calibration are outside that count.
+The nine independent coefficients can equally be
+selected from a larger list by row elimination.
+\end{proof}
+
+A useful variant allows even a different response
+for every aperture. Apply a single known uniform
+thinning $b$ \emph{within} the aperture and match
+against that aperture at a shorter mark. The coefficient
+of $s^4$ in the shorter squared reading is
+$b(1-b)d_h/m_h$. With known relative angular profiles
+this determines nine independent aperture averages
+using nine pairs. A single total gain per aperture
+cancels. An unknown extra factor $1+s^2 e(z)$ in
+the efficiency instead adds $e$ to the field. An
+arbitrary term of this kind destroys the inverse.
+
+\subsection{Ordinary round apertures}
+
+For uniform sensitivity write $D=D_0+D_1+D_2$ in
+harmonics of degrees zero, one and two. Its average
+over a cap of fraction $a$ about $z$ is
+\[
+       \overline D_a(z)=D_0+(1-a)D_1(z)
+                             +(1-a)(1-2a)D_2(z).
+\]
+Indeed the axial coordinate is uniform on $[1-2a,1]$.
+Average its first power and $(3t^2-1)/2$ and use
+rotation symmetry. For $0<a<b\le1$, match that cap
+to the concentric cap of fraction $b$ at $s'$. Then
+\begin{equation}\label{eq:capmatch}
+ \lim_{s\downarrow0}
+    \frac{s'^2/((a/b)s^2)-1}{(1-a/b)s^2}
+       = D_0+D_1(z)+(1-2ab)D_2(z).
+\end{equation}
+This follows by subtracting $(a/b)\overline D_b$
+from $\overline D_a$ and dividing by $1-a/b$.
+Thus one pair of sizes suffices unless $ab=1/2$,
+in which case this particular reading loses all five
+quadrupole coordinates. With just one fixed size
+$0<a<1$, comparing two centres gives differences
+of $\overline D_a$. These determine $D$ modulo a
+constant unless $a=1/2$. A hemisphere by itself
+loses the quadrupole as well.
+
+For example take both signs of three orthonormal axes
+and $(3e_i+4e_j)/5$ for $i<j$. As in \cite{nullphysics},
+the axes give the odd and diagonal terms including
+the constant, and the other three directions give the
+mixed terms. Thus even the finite-aperture experiment
+can use the resulting nine linear coordinates or
+their eight differences after inversion of the known
+harmonic multipliers.

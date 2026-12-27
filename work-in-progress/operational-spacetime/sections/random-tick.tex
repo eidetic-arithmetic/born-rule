@@ -1,0 +1,105 @@
+\section{An arithmetic date need not be a random tick}
+\label{sec:randomtick}
+
+Return to the finite station network of
+\cref{sec:returns}. Give each edge an independent
+fresh positive duration at every use, with a fixed
+law for that edge. Take equality of parallel trips
+to mean equality in duration law, accessible through
+\cref{thm:racebit} as an exact probability test.
+Composition gives convolution. Define a numerical
+semigroup to be an additive submonoid of
+$\Z_{\ge0}$ containing every sufficiently large integer.
+
+\begin{theorem}[A formal tick and its positivity test]
+\label{thm:randomtick}
+Suppose the strict triangular bound of
+\cref{thm:triangle} holds for the duration laws.
+Then there is no surviving finite tag. In a fixed
+time unit there is a unique positive function $L$
+on $[0,\infty)$ such that every circuit $X$ has
+duration transform
+\begin{equation}\label{eq:randomtick}
+       \mathbb E\exp(-s T_X)=L(s)^{\tau(X)} .
+\end{equation}
+The set of nonnegative integers $j$ for which
+$L^j$ is the Laplace transform of a probability on
+$[0,\infty)$ is a numerical semigroup. It contains
+the set of attainable root dates, itself a numerical
+semigroup.
+
+There is a single iid waiting law for the primitive
+tick on circuits if and only if
+\begin{equation}\label{eq:tickpositive}
+       \sum_{i=0}^l(-1)^i\binom li L(k+i)\ge0
+                          \qquad(k,l\in\Z_{\ge0}).
+\end{equation}
+It is then unique and strictly positive in duration.
+The same test on $L^j$ works for a block of $j$
+ticks. A choice of time unit does not affect any
+of the conclusions.
+\end{theorem}
+\begin{proof}
+The negative logarithms of the Laplace transforms
+embed duration laws into an additive real function
+space. Uniqueness follows already from the moments
+of $e^{-T}$ on $[0,1]$. This proves cancellation,
+and positivity separates a nonempty circuit from
+the empty one. The embedding extends injectively
+to the fraction group by clearing denominators.
+There is no torsion, so the finite kernel in
+\cref{thm:triangle} is trivial. The negative log
+transform on root circuits at each $s>0$ is a
+positive multiple of the primitive date. Take
+$L$ from any one nonempty root circuit by the
+positive root, with $L(0)=1$. To extend to a
+circuit at another station compare its common
+closure with the same trip omitting the circuit.
+All late dates occur. Closure of the power set under
+addition follows by convolution.
+
+For the criterion, necessity follows by integrating
+$x^k(1-x)^l$ at $x=e^{-T}$. Conversely let $A$ be
+the linear functional on polynomials with
+$A(x^k)=L(k)$. The weights
+\[
+             \binom mj A(x^j(1-x)^{m-j}),
+                            \qquad 0\le j\le m,
+\]
+are nonnegative and sum to one. Put them at $j/m$.
+Their moments of each fixed order $k$ converge
+to $L(k)$ by the binomial factorial moments, or
+by expanding the $k$th power in falling factorials.
+A subsequential weak limit gives a variable $V$
+on $[0,1]$ with those moments. For an attainable
+positive date $a$ the product of $a$ independent
+copies has moments $L(k)^a$ and hence law $e^{-T_X}$
+for a circuit of date $a$. This excludes mass at
+zero and one in $V$. Taking arbitrary real powers
+of the product now shows that $-\log V$ has the
+desired transform on the whole half-line. The same
+argument for $L^j$ uses a circuit of date $ja$.
+\end{proof}
+
+The law in this theorem refers to circuit totals.
+On individual edges there can be station potentials
+depending on $s$. More precisely the negative
+log transforms on edges differ from
+$-\tau(g_e)\log L(s)$ by $b_i(s)-b_j(s)$, by
+closing paths as in \cref{sec:returns}. In general
+these functions need not be linear in $s$. For
+example on a directed two-edge circle any two
+independent positive laws can be used. Every
+nonempty return is a power of the total law,
+but one exponential edge and one deterministic
+edge cannot each be obtained from positive powers
+of that same transform by adding constant shifts.
+
+There is a distinction between observing equality,
+which recovers dates, and testing
+\eqref{eq:tickpositive}, which requires the law
+in some common unit. With a reference as in
+\cref{thm:serialraces}, terminal winners with
+controlled serial calls supply the latter information.
+Even complete knowledge of late circuit laws may
+give a negative answer to the primitive tick test.

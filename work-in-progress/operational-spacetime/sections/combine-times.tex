@@ -1,0 +1,300 @@
+\section{Putting all tests on one time axis}
+\label{sec:combinetimes}
+
+We complete \cref{thm:alltimes}. Two losses of
+information have to be prevented. A coefficient
+outside a finite box could be negative at a required
+time. Also, once we use actual positive delays,
+different sums can produce the same delay. The
+first issue is local to a power series. For the
+second we give a construction that works even on
+the ordinary integer lattice.
+
+\begin{lemma}[Positive completion]\label{lem:completiontimes}
+The polynomials $P_i$ of \cref{lem:finiteforbidden}
+can be extended, without changing any coefficient
+inside their box, to power series $Q_i$ converging
+absolutely in some polydisc at zero such that
+\[
+         \exp Q(t)\ge0\quad\text{coefficientwise}
+           \qquad(t\in S),\qquad Q(t)=\sum_i t_iQ_i .
+\]
+The coefficient witnessing failure at $a$ stays
+negative throughout a neighbourhood of $a$.
+\end{lemma}
+\begin{proof}
+The complement of the box is closed under adding
+nonnegative indices. At each outside index $\alpha$
+choose the same nonnegative logarithm coefficient
+$u_\alpha$ for all $Q_i$. Work in increasing total
+degree. At $t\in B$ the new linear contribution
+to the exponential coefficient is $|t|u_\alpha$.
+The remaining terms, since the constant terms of
+the logarithms vanish, use only strictly lower
+degrees. Take $u_\alpha$ to be the supremum over
+$B$ of the negative part of that remainder divided
+by $|t|$. This is finite by compactness. The
+logarithm coefficients stay nonnegative on $C$,
+so the exponential is nonnegative on $C$ and on
+$B$, hence by multiplication throughout
+$C+\langle B\rangle$.
+
+For convergence put
+$V(x)=\sum_{\alpha\le\beta}\max_i|[x^\alpha]P_i|x^\alpha$.
+All absolute coefficients of each $Q_i$ are
+majorized by the solution of
+\begin{equation}\label{eq:majoranttimes}
+       W=V+\sum_{j\ge2}\frac{M^{j-1}}{j!} W^j,
+                        \qquad W(0)=0.
+\end{equation}
+Indeed the degree recursion bounds the remainder
+of order $j$ after division by $|t|$ using
+$|t|^{j-1}\le M^{j-1}$. The solution is analytic
+near zero by the implicit function theorem, since
+the nonlinear part has derivative zero there.
+It has nonnegative coefficients by recursion.
+The old coefficients of the exponential have
+not changed, including the strict violation,
+which is polynomial in $t$.
+\end{proof}
+
+\subsection{A countable list of exclusions}
+
+For every excluded $a$ choose a system as in
+\cref{lem:smallincrements,lem:finiteforbidden,lem:completiontimes}.
+On a relatively open bounded neighbourhood $U$
+of $a$ the coefficient at a fixed multi-index
+$\alpha\ne0$ in $\exp Q(t)$ is at most $-\delta$
+for some $\delta>0$. Take $U$ with compact closure
+avoiding zero and retain the bound on its closure.
+Choose a countable subcover of the excluded set.
+Each system is nonnegative at \emph{every} desired
+time. Append to each system a fresh variable $z$
+by adding $z$ to every $Q_i$, using exponent zero
+in $z$ for the old witness. The new exponential
+has a coefficient $|t|$ at the unit monomial $z$.
+Include infinitely many harmless systems with
+$Q_i=z$ alone, also when no exclusions are needed.
+Enumerate the combined list by $l=1,2,\ldots$.
+
+At stage $l$ use a number
+\[
+                  b_l=1+2^{-l}
+\]
+and positive integer delays $m_1,\ldots,m_b$ for
+the variables of that stage. Put $m\cdot\gamma
+=\sum m_j\gamma_j$. In the following formulas
+$Q_i$ and $m$ are local to the stage. Define
+\[
+ \begin{aligned}
+    x_j(s)&=\exp(-(b_l+s)m_j),\\
+    D_l(t,s)&=\exp\big(Q(t)(x(s))-Q(t)(x(0))\big) .
+ \end{aligned}
+\]
+Take all $m_j$ so large that
+\begin{equation}\label{eq:seriesweights}
+  \max_i\sum_\gamma |[x^\gamma]Q_i|\,
+                         e^{-(b_l-1)m\cdot\gamma}
+                                    \le 2^{-l}.
+\end{equation}
+This is possible by absolute convergence and zero
+constant terms. For $t$ in the orthant $D_l(t,s)$
+is the Laplace transform of a finite signed measure
+of mass one on the nonnegative integers. Apart from
+the positive normalizer the measure is
+\begin{equation}\label{eq:packet}
+     \sum_{\gamma\ge0} c_\gamma(t)
+       e^{-b_l m\cdot\gamma}\,\delta_{m\cdot\gamma},
+       \qquad c_\gamma(t)=[x^\gamma]\exp Q(t),
+                               \qquad c_0(t)=1 .
+\end{equation}
+At $t\in S$ this is a probability after normalization.
+
+\claim{Control over infinite products.}
+For a signed measure $\rho$ on the nonnegative
+half-line put $\|\rho\|_a=\int e^{a u}\,d|\rho|(u)$.
+This norm is submultiplicative under convolution.
+Each stage is the convolution exponential of a
+signed measure with norm at $a=1$ at most
+$2|t|2^{-l}$, by \eqref{eq:seriesweights} including
+the normalizing term at zero. Here the exponential
+is the absolutely convergent series of convolution
+powers divided by factorials, starting with
+$\delta_0$. Thus the entire product converges
+in this norm, uniformly on compact sets of parameters,
+and represents a signed measure of mass one.
+For a \emph{finite} initial product we may instead
+use any weight $a$ for which all its logarithm series
+still converge absolutely after replacing $b_i-1$
+by $b_i-a$ at stage $i$. We impose this also with
+\begin{equation}\label{eq:tailreserve}
+                    a_i=(b_i+b_{i+1})/2
+\end{equation}
+in place of one in \eqref{eq:seriesweights} at
+each stage $i$. Then the product before stage $l$
+has such a bound at some $a>b_l$. The strict
+decrease of the rates will protect the new failure.
+
+\subsection{An initial distribution with all its powers}
+
+We use one of two initial families of probability
+measures $F_t$, depending only on $u=|t|$ and
+multiplicative under addition of parameters.
+Both have $F_0=\delta_0$ and uniformly bounded
+norm at weight two on compact parameter sets.
+
+For the integer construction use the distribution
+with probability generating function
+\[
+                    \left(\frac{1-e^{-4}}{1-e^{-4}z}\right)^u .
+\]
+It is positive at every nonnegative integer for
+$u>0$ by the binomial series. We translate the
+\emph{finished} measure by $u$ in this version,
+so no single service has zero duration.
+
+For the smooth construction take, for $u>0$,
+\begin{equation}\label{eq:smoothseed}
+         dF_t(x)=\frac{u e^{2u}}{2\sqrt\pi}
+             x^{-3/2}\exp(-u^2/(4x)-4x)\,dx,\quad x>0 .
+\end{equation}
+Its Laplace transform is $\exp(u(2-\sqrt{4+s}))$.
+For example substituting $v=u/(2\sqrt x)$ reduces
+the calculation to
+$\int_0^\infty e^{-v^2-c^2/v^2}dv
+=(\sqrt\pi/2)e^{-2c}$ for $c\ge0$. Differentiate
+for $c>0$ and substitute $v\mapsto c/v$ to obtain
+the differential equation, then use the value at
+zero. The density and all derivatives vanish at
+zero from the right.
+
+\subsection{Placing the next negative coefficient}
+
+\begin{proof}[Completion of the proof of \cref{thm:alltimes}]
+Suppose all earlier delays have been fixed.
+Convolve $F_t$ with the first $l-1$ stages and
+denote the resulting signed measure by $\rho_t$.
+It has total mass one. If the next stage has a
+witness $(U,\alpha,\delta)$, then uniformly over
+$\overline U$,
+\begin{equation}\label{eq:olderbound}
+           \|\rho_t\|_a\le C\quad\text{for some }a>b_l .
+\end{equation}
+Use \eqref{eq:tailreserve} or weight two for
+the empty product. Choose $K<\infty$ with
+$\rho_t([0,K])\ge1/2$ throughout $\overline U$
+by bounding the absolute tail.
+
+Choose a vector $d$ of positive integers such that
+$d\cdot\alpha$ differs from $d\cdot\gamma$ at
+\emph{every} other nonnegative integer index.
+One may select a rational point of $(1,2)^b$
+off the finitely many equality hyperplanes for
+indices of total degree at most twice that of
+$\alpha$, and clear denominators. Higher degrees
+are automatically larger. Use $m=Ld$ for a large
+positive integer $L$.
+
+Test the new convolution on the window
+\[
+              [m\cdot\alpha,\ m\cdot\alpha+K].
+\]
+Before the stage normalizer and after dividing by
+$e^{-b_l m\cdot\alpha}$, the term of
+\eqref{eq:packet} at $\alpha$ contributes at most
+$-\delta/2$. Higher locations cannot contribute
+when $L>K$. The finitely many lower locations
+contribute in total absolute value at most
+\begin{equation}\label{eq:oldleak}
+ C\sum_{d\cdot\gamma<d\cdot\alpha}
+         |c_\gamma(t)|\,
+          e^{-(a-b_l)L(d\cdot\alpha-d\cdot\gamma)}
+                                  \ \longrightarrow\ 0 .
+\end{equation}
+Indeed their translates must reach the window by
+a delay of at least $m\cdot(\alpha-\gamma)$ in
+$\rho_t$. Apply \eqref{eq:olderbound}. The bound
+is uniform since each of these coefficients is a
+polynomial on a fixed compact parameter set.
+Choose $L$ so the result is strictly negative and
+so both absolute convergence requirements hold.
+All delays at this and every subsequent stage
+are required to be larger than the right endpoints
+of all \emph{earlier} windows and larger than the
+stage number. This is compatible with every choice,
+including the harmless stages.
+
+Each later stage acts on this window only by its
+positive mass at zero. Their product there is
+strictly positive by \eqref{eq:seriesweights}.
+Thus the final signed measure is negative on a
+window for every $t\notin S$, with the window
+translated too if using the integer version.
+The full product of transforms, including the
+initial factor and any translation, is
+\eqref{eq:jointpower} by linearity of each logarithm
+in $t$. At $t\in S$ the measure is a probability.
+In particular the unit vectors give the desired
+services. Uniqueness for finite signed measures
+excludes any other probability representation.
+
+\claim{Regularity and the common domain.}
+At allowed times the discrete part of the product
+has positive mass at zero before the final
+translation. This gives the stated positivity after
+the initial convolution. In the smooth version
+only finitely many integer translates of the initial
+density enter on each bounded interval, and each
+is smooth even at its left endpoint.
+The exponential representations give nonvanishing
+characteristic functions.
+
+The norm estimate gives finiteness at $\theta=1$.
+For an allowed $t\ne0$, each harmless stage has
+an ordinary Poisson number of jumps of size
+$m=m_1$ and mean $|t|e^{-b_l m}$. At any fixed
+$\theta>1$ its exponential moment tends to infinity
+along the harmless stages, since $m\to\infty$ and
+$b_l\downarrow1$. The full nonnegative sum has
+at least each of these moments. Hence the domain
+is exactly as claimed. A probability matching
+the transform locally where a moment generating
+function is given must agree with the constructed
+signed measure by analytic uniqueness and Fourier
+uniqueness. The same conclusion for the one-sided
+Laplace identity follows by tilting at any interior
+point of the interval of agreement. This concludes
+the proof.
+\end{proof}
+
+\begin{corollary}[The dimension in the realization problem]
+\label{cor:letac}
+Every closed additive submonoid of $[0,\infty)$
+containing one is the J{\o}rgensen set with zero
+adjoined of a full-dimensional law in every fixed
+positive finite dimension. Already on the line
+the law can be a positive duration readable by
+the two-lane experiment of \cref{thm:serialraces}.
+\end{corollary}
+\begin{proof}
+For the line take $r=1$ and the smooth construction.
+The law is light, absolutely continuous, and has
+the common natural domain just proved. To raise
+dimension take its independent product with
+nondegenerate Gaussian coordinates, which admit
+every positive power on the full parameter space.
+The first marginal retains every exclusion.
+\end{proof}
+
+\claim{One operational consequence.}
+For two services take
+$S=\{(u,v)\in[0,\infty)^2:u-v\in\Z\}$.
+Each service alone admits only integer powers.
+One call of each in succession admits division
+into any number of identically distributed independent
+parts, since the entire diagonal belongs to $S$.
+The full laws of their delays, and hence which
+blocks admit independent realization, are identified
+by the two terminal winners. No claim is made that
+a laboratory can actually implement every law
+compatible with its timing data.

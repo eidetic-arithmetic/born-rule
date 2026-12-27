@@ -1,0 +1,267 @@
+\section{The cube-root threshold in long races}
+\label{sec:racetail}
+
+A light tail on the reference improves the
+identification threshold. In this section a law is
+\emph{light} if some positive exponential moment is
+finite. The scales below concern the probabilities
+in \cref{eq:diagonalraces}, with fresh calls and
+offsets zero and one.
+
+\begin{theorem}[How closely can distinct clocks agree?]
+\label{thm:racetail}
+Let each reference be light and satisfy
+\eqref{eq:cramerrace}. Allow arbitrary other services.
+The laws agree up to a common scale if on each of
+the observed sequences the probability difference is
+\begin{equation}\label{eq:cubegap}
+      O_C\big(\exp(-C j^{1/3})\big)\qquad
+                                    \text{for every }C>0 .
+\end{equation}
+For every single $C>0$ there are distinct laws
+with this bound for that $C$, even with a known
+unit exponential reference.
+
+If all services are light, agreement to every inverse
+power of $j$ suffices. In this case it is enough to
+have that precision on a common unbounded subsequence.
+No one polynomial accuracy suffices, even with a
+known unit exponential reference and bounded probes.
+\end{theorem}
+
+\subsection{Why a square root appears}
+
+\begin{lemma}[The singular part of a race table]
+\label{lem:singularrace}
+Use a fixed light reference as in the theorem and
+write $L_Y(s)=\mathbb E e^{-sY}$. Put
+\[
+   F_k(z)=\sum_{j\ge1}
+        (B_{j,k}(Y)-B_{j+1,k}(Y))z^{j-1},\qquad |z|<1 .
+\]
+Near $z=1$ from below,
+\begin{equation}\label{eq:racepole}
+   F_k(z)=H_k(z)+A(z)L_R(\tau)^k L_Y(\tau),
+       \qquad \tau=\sqrt{1-z}\,a(z) ,
+\end{equation}
+where $H_k,A,a$ are analytic near one,
+$A(1)=\pi/2$ and $a(1)=1/\sqrt{\operatorname{Var}R}$.
+Only $H_k$ and $L_Y$ depend on the added service.
+\end{lemma}
+\begin{proof}
+Extend $r(t)=\phi(t)\phi(-t)$ analytically to a
+disc at zero. It is even and
+$r(t)=1-\sigma^2t^2+O(t^4)$ with
+$\sigma^2=\operatorname{Var}R>0$. Take $b$ small
+in \cref{lem:winlocal}. The exponentially decreasing
+errors give an analytic term near one. Summing the
+integrals by a geometric series and using conjugacy
+at negative frequencies gives the remaining term
+\[
+    \frac{1}{2i}\int_{-b}^b
+       \frac{(1-r(t))r(t)}{t(1-zr(t))}
+                       \phi(t)^k\psi(t)\,dt .
+\]
+Move this path onto the upper semicircle, whose
+integral is analytic near one. The added transform
+$\psi$ is continuous up to the diameter and holomorphic
+above, which suffices by taking paths from inside.
+For real $z<1$ sufficiently close to one exactly one
+pole is crossed, at $t=i\tau$ where $r(i\tau)=1/z$.
+The analytic inverse in $t^2$ gives the asserted
+$\tau$. The residue contributes the product in
+\eqref{eq:racepole} with
+\[
+      A(z)=\left.\frac{\pi(1-r(t))r(t)}
+                             {-z t r'(t)}\right|_{t=i\tau}.
+\]
+The quotient is even and regular at zero with
+limit $\pi/2$.
+\end{proof}
+
+\begin{proof}[Proof of identification in \cref{thm:racetail}]
+\claim{First identify the reference.}
+In its own two races one may drop the consecutive
+difference in \cref{eq:winlocal} and the factor
+$1-r(t)$, since $\Im(\phi^{k+1})/t$ is integrable
+at zero. The pushed densities in the coordinate $r$
+are $(1-r)^{-1/2}$ times analytic functions of
+$1-r$ near one. This follows by inverting $r$ in
+$t^2$ as in \cref{lem:singularrace} and using the
+odd Taylor series of $\Im(\phi^{k+1})$ on the real
+line. A nonzero leading difference of order
+$(1-r)^{l-1/2}$ gives a nonzero multiple of
+$j^{-l-1/2}$ to leading order in the moments.
+Indeed put $x=j(1-r)$ and dominate the resulting
+integrand by a constant times $x^{l-1/2}e^{-x}$.
+Terms bounded away from one decay exponentially.
+
+Thus under either precision promise the two densities
+agree near one. As in \cref{thm:serialraces}, their
+ratio and the measure $dt/t$ identify the reference
+up to scale. If the remaining services are light
+as well, apply the same argument to
+$\Im(\phi^k\psi)$ for each $k$. The two imaginary
+parts determine the added transform on a real
+interval. This proves the claim about subsequences.
+
+\claim{Arbitrary probes.}
+In \cref{eq:racepole} take the differences for two
+probe laws in the common unit, using $F_k,H_k$ for
+these differences and $L$ for the difference of
+Laplace transforms. By \eqref{eq:cubegap}, $F_k$
+has continuous derivatives of all orders up to
+the closed unit disc. Write $G_k=F_k-H_k$. Then
+\[
+        G_1-G_0=(L_R(\tau)-1)G_0 .
+\]
+All Taylor coefficients of $G_0$ at one vanish.
+Indeed if $G_0$ had a first nonzero term of integer
+order $l$, the right side would have leading order
+$l+1/2$ on the real line since $\mathbb E R>0$.
+This contradicts smoothness of the left side.
+
+In fact for every $B>0$ we have
+\begin{equation}\label{eq:flat}
+              |G_0(z)|\lesssim_B
+                    \exp(-B/\sqrt{|1-z|})
+          \qquad (|z|\le1,\ z\to1).
+\end{equation}
+For every $C>0$ the derivative of order $l$ of
+$F_0$ on the closed disc is bounded by a constant
+depending on $C$ times
+\[
+                (6/C)^{3l}(l!)^3 .
+\]
+Use half the exponential decay to sum the series
+and maximize $x^{3l}e^{-Cx/2}$ for the other half,
+with $x=j^{1/3}$. An analytic function on a fixed
+neighbourhood of one satisfies the same derivative
+estimate on a smaller neighbourhood, by increasing
+the constant for each $C$. Taylor's formula from
+one with zero coefficients thus bounds $G_0$ by
+a constant times $((6/C)^3|1-z|)^l(l!)^2$.
+Take $l$ the integer part of
+$(C/6)^{3/2}/(2\sqrt{|1-z|})$ and increase $C$
+to obtain \eqref{eq:flat}.
+
+For small complex $s$ with $|\arg s|\le\pi/8$,
+put $z=1/r(is)=1-\sigma^2s^2+O(s^4)$.
+It lies in the open disc and gives $\tau=s$.
+Analytic continuation of \eqref{eq:racepole}
+within this sector and \eqref{eq:flat} yield
+\[
+             |L(s)|\lesssim_B \exp(-B/|s|)
+                                     \quad\text{for every }B>0 .
+\]
+A bounded holomorphic function on the right
+half-plane with this property vanishes. Otherwise
+choose $s_0>0$ with $L(s_0)\ne0$. Use the disc
+coordinate $s=s_0(1-w)/(1+w)$. On $|w|=1-h$
+an arc of angular length at least $c h$ about
+the positive real radius lies in the designated
+sector with $|s|\le C_0 h$. The circle average
+of $\log|L|$ is at most $\log 2-c'B+o_B(1)$ as
+$h\downarrow0$, by the bound on this arc and
+$|L|\le2$ elsewhere. The submean inequality at
+$w=0$ contradicts this for arbitrarily large $B$.
+Uniqueness of the Laplace transform finishes the proof.
+\end{proof}
+
+\subsection{A matching invisible change at any fixed precision constant}
+
+\begin{proof}[Sharpness in \cref{thm:racetail}]
+Take $R$ unit exponential. There is an exact generating
+function, valid for real $0\le z<1$ and by continuation
+in the disc.
+\begin{equation}\label{eq:expgen}
+       \sum_{j\ge1} p_{j,k}(Y)z^{j-1}
+         =\frac{L_Y(\sqrt{1-z})}
+                  {2(1-z)(1+\sqrt{1-z})^k}.
+\end{equation}
+Indeed the measure of $S'_j-S_j$ summed with weights
+$z^{j-1}$ has transform $1/(1-z+t^2)$ and density
+$e^{-\sqrt{1-z}|x|}/(2\sqrt{1-z})$. Integrate its
+upper tail against the extra calls.
+
+For $A>0$ use the signed transform
+\[
+                   L(s)=\frac{s^4}{(1+s)^8}e^{-A/s}.
+\]
+This is the Laplace transform of a nonzero real
+integrable density on the positive half-line of
+total mass zero. To see this put
+\[
+           f(x)=\frac{1}{2\pi}\int_{\R}e^{itx}L(it)\,dt .
+\]
+The boundary function, with value zero at zero,
+is integrable, as are its first two derivatives
+off zero. Its first derivative is continuous across
+zero. Two integrations by parts give
+$f(x)=O_A((1+x^2)^{-1})$, and conjugacy gives reality.
+Closing to the right for $x<0$ gives zero, with a
+small indentation into the right half-plane at zero,
+where $|e^{-A/s}|\le1$. For real $s>0$ the transform
+of $f$ is the integral of $L(it)/(s-it)$ divided by
+$2\pi$, equal to $L(s)$ by the same contour and the
+pole. The limit at zero is zero. Normalize its
+positive and negative parts to probabilities.
+Their transform difference is a nonzero multiple
+of $L$. One may mix both with the same strictly
+positive density if full support is wanted.
+
+Insert this difference into \eqref{eq:expgen}.
+For the coefficient of $z^{j-1}$ deform the circle
+around zero to a fixed outer circle $|z|=1+c$ with
+a wedge removed at one. The two sides are
+$z=1+u e^{\pm i\pi/3}$, closed by a vanishing arc
+on the left of one. The square root is the branch
+with positive real part. On the two sides
+$|z|\ge1+c' u$ and
+$\Re(1/\sqrt{1-z})=1/(2\sqrt u)$. The algebraic
+factor stays bounded, and the small arc contributes
+zero in the limit. Thus, apart from exponential
+decay on the outer circle, the coefficient is
+bounded by a constant depending on $A$ times
+\[
+       \int_0^{c''}\!\exp(-c''' j u-A/(2\sqrt u))\,du
+            \ \lesssim\ \exp(-c_0 A^{2/3}j^{1/3}) .
+\]
+The last estimate uses the minimum of the two-term
+exponent cost. Choose $A$ large to meet any one $C$.
+
+Finally for any specified power choose distinct
+bounded positive probes matching their moments
+through a sufficiently large order $l$.
+For example split the signed $(l+1)$st finite
+difference on $1,\ldots,l+2$ into its two
+parts and normalize. Then their characteristic
+function difference is $O(|t|^{l+1})$ near
+zero. In the undifferenced sign integral the local
+contribution is $O(j^{-(l+1)/2})$ by
+$r(t)^j\le e^{-c j t^2}$ there. The rest is
+exponentially small as in \cref{lem:winlocal}.
+\end{proof}
+
+\subsection{Why use two offsets?}
+
+For a \emph{known} unit exponential reference,
+\eqref{eq:expgen} shows that just $k=0$ gives
+uniqueness from the complete exact table. This
+fails under even exponentially small unknown tail
+errors. For example, take a nonzero smooth real
+function $b$ compactly supported in $(T,T+1)$ with
+$T>0$ and $\int b(u)/u\,du=0$. On $x>0$ form
+\[
+             f(x)=\int b(u)\sin(ux)\,du .
+\]
+It is integrable by integration by parts, nonzero
+by Fourier uniqueness and of integral zero by
+the limit of its Laplace transform
+$\int b(u)u/(u^2+s^2)\,du$. Take the two normalized
+parts as before. In \eqref{eq:expgen} at $k=0$
+the singularity at one cancels. The difference
+extends analytically to $|z|<1+T^2$. Taking $T$
+large permits geometric decay with any prescribed
+ratio in $(0,1)$ at this offset. The second offset
+is what forced every Taylor coefficient to vanish.

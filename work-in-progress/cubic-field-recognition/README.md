@@ -1,5 +1,9 @@
 # Cubic field recognition and fixed integer Born gates
 
+**27 December 2026 UTC — public research-draft continuation. Jason Gray and Nick Etz • Eidetic Arithmetic.** Source pin `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486` (12:42:18 UTC). Exact source identities and changes are recorded in [the continuation ledger](../SOURCE-BLOBS-2026-12-27-1242.tsv). The earlier edition is retained in Git history. No new compile, Lean replay or independent full proof audit is asserted.
+
+[Latest restricted spectator-comparison results and ideal reduction](gate-next/) explicitly retain additional hypotheses; no claim of unrestricted one-total-only uniqueness.
+
 **Public research draft — 25 December 2026.** Original research: 15 and 17 December 2026. These are archival written mathematical arguments and a separate computational/formal companion, not peer-reviewed or a derivation of the physical assumptions of quantum mechanics.
 
 [46-page selected research manuscript (PDF)](Cubic-Fields-and-the-Born-Rule.pdf) · [excerpt wrapper (TeX)](Cubic-Fields-and-the-Born-Rule.tex) · [exact source sections](sections/) · [earlier mathematical context extracts](CONTEXT.md) · [minimum-output companion (PDF)](minimum-output-gate/Minimum-Output-Gate-for-the-Born-Rule.pdf)

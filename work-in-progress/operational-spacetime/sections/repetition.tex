@@ -1,0 +1,99 @@
+\section{The second reading can use fewer repeats than the first answer}
+\label{sec:repetition}
+
+Let $k=K_H(2)$ be the number reported when two copies
+of the unknown interval are laid end to end. It is an
+integer count of failures required. The second question
+asks for a count at $n$ copies. By \cref{thm:fixedmenu}
+no absolute bound on $n$ can work independently of
+$k$, even with many questions.
+
+\begin{theorem}[A sublinear second repetition]\label{thm:sublinear}
+There exists $c>0$ such that the exact adaptive
+two-reading algorithm of \cref{thm:read} can use
+\[
+                   n=O(k\exp(-c\sqrt{\log k})).
+\]
+For the class with $F(H)\ge D^{1/4}$ it can use
+$n=O(k^{3/4})$. The same $O(k^{3/4})$ works with
+any shape if $F(H)$ is separately known. With known
+bounded $F(H)$, $n=O(\sqrt k)$ suffices. All these
+bounds allow polynomial computation in the value
+of $k$.
+\end{theorem}
+\begin{proof}
+Filter the candidates as in \cref{cor:polysize},
+also imposing any stated side information. On the
+resulting finite list $D\asymp k$ by the all-shapes
+law at $2H$. Write $V=n^2 D$. From
+\cref{thm:lossall,thm:shortcoord}, uniformly on the list,
+\begin{align}
+ K_H(n)={}&c_{na}V+
+ O\left(\min(V^{3/5},(na)^{2/3}V^{1/3})+
+                       (na+D)V^{o(1)}\right),\label{eq:repcombined}\\
+ |c_{na}-c_\infty|V
+      \ll{}&\frac{nD}a e^{-c_0\sqrt{\log(na)}}.\label{eq:repclock}
+\end{align}
+Take $n$ near $k\exp(-c\sqrt{\log k})$ with
+$0<c<c_0/2$. Divide both errors by $n^2$. The first
+is $o(1)$ since $a\ll\sqrt k$, and the second is
+$O((k/n)\exp(-c_0\sqrt{\log n}))=o(1)$. Thus two
+distinct integers $D$ cannot give the same reading.
+
+For $a\ge D^{1/4}$ take $n$ near $C k^{3/4}$. Then
+$V^{3/5}/n^2\ll C^{-4/5}$ and the other errors divided
+by $n^2$ are $o(1)$, so take $C$ large. If $a$ is given
+we can simply keep the common $c_{na}$, bounded below
+for $na\ge2$. This gives the same conclusion without
+the lower bound on $a$.
+
+Finally for bounded known $a$ take $n$ near $C\sqrt k$.
+Use the second term of the minimum in \eqref{eq:repcombined},
+giving error $O_a(C^{-2/3})$ after division by $n^2$.
+For the loss term we need a little more precision than
+\eqref{eq:repcombined}. Apply
+\cref{thm:capload} at $nH$. The first threshold
+$C'(1+f(na-1))$ is then less than $n$, for large
+$k$. The residual determinants in the second exception
+are at most $na$ and all are multiples of $n$.
+At most $a+1$ circles per layer therefore suffice
+in \eqref{eq:rimsquare}. Their total count is
+$O_a(n V^{o(1)})=o(n^2)$. Taking $C$ sufficiently
+large proves separation. Constants in this last
+case may depend on the bound on $a$.
+
+In each case test consecutive $n$ by exact matching
+as in \cref{thm:read}. No value of an analytic constant
+or real coefficient has to be computed. Bounded $k$
+can be absorbed into the constants since every list
+eventually separates. The polynomial computation
+claim follows from \cref{cor:polysize}.
+\end{proof}
+
+\begin{corollary}[Uniform accuracy without side information]
+\label{cor:repeatrate}
+For either the number of starts or the number of
+simultaneously usable routes in $nH$,
+\[
+                 \frac{K}{c_\infty n^2D}=1+O(n^{-4/5})
+\]
+uniformly in $H$. For two arbitrary timelike intervals,
+even if they change with $n$, the square root of the
+ratio of their counts thus estimates the ratio of
+proper durations with the same relative accuracy.
+\end{corollary}
+\begin{proof}
+The counting terms in \eqref{eq:repcombined} and
+\eqref{eq:repclock} divided by $V$ are
+$O(V^{-2/5}+1/(na))$. If $D\ge n$ the shape bound
+for the relative loss is $V^{-1/3+o(1)}=O(n^{-4/5})$
+since $V\ge n^3$. Otherwise use the repetition bound
+$(na+D)V^{-1+o(1)}=O(n^{-1+o(1)})$ since
+$a\ll\sqrt D$ and $V\le n^3$.
+\end{proof}
+
+This improves the fixed-displacement ratio estimate
+of \cite[\S48]{clock} for the scalar count and extends
+it to actual routes. The estimate is for total mass.
+Additional uniformity would be needed to infer a rate
+for angular or spatial tests.

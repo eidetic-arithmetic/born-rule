@@ -119,6 +119,78 @@ def check_flow():
     print("Pointed counts, third difference 232 and exact composition verified.")
 
 
+def check_retention():
+    # Span the orbit of a nonhomogeneous residual under actual reversible
+    # scalar edits on a pair of coordinates. Use no derivative operations.
+    p, k = 7, 3
+    mon = [a for a in product(range(k+1), repeat=4) if sum(a) <= k]
+    index = {a: i for i, a in enumerate(mon)}
+    d = len(mon)
+    identity = np.eye(d, dtype=np.int64)
+    ops = []
+    for i in range(4):
+        unit = identity.copy()
+        for a in mon:
+            if sum(a) < k:
+                b = list(a)
+                b[i] += 1
+                unit[index[tuple(b)], index[a]] += 1
+        ops.append(unit)
+        for j in range(4):
+            if i == j:
+                continue
+            shear = identity.copy()
+            for a in mon:
+                for l in range(1, a[i]+1):
+                    b = list(a)
+                    b[i] -= l
+                    b[j] += l
+                    shear[index[tuple(b)], index[a]] += comb(a[i], l)
+            ops.append(shear)
+    generators = [np.kron(np.eye(2, dtype=np.int64), op) for op in ops]
+    generators.extend(np.kron(np.array(e), identity)
+                      for e in ([[1, 1], [0, 1]], [[1, 0], [1, 1]]))
+    rng = np.random.default_rng(238)
+    for j in range(k+2):
+        allowed = [i for i in range(2*d) if sum(mon[i % d]) >= j]
+        q = np.zeros(2*d, dtype=np.int64)
+        q[allowed] = rng.integers(1, p, size=len(allowed))
+        base = {}
+        queue = [q]
+        while queue:
+            v = queue.pop()
+            for i in sorted(base):
+                if v[i]:
+                    v = (v-v[i]*base[i]) % p
+            if v.any():
+                t = np.flatnonzero(v)[0]
+                base[t] = (v*pow(int(v[t]), -1, p)) % p
+                assert t in allowed
+                queue.extend((op@base[t]) % p for op in generators)
+        assert sorted(base) == allowed
+    print("All five failure orders give the predicted dual orbit at k=3.")
+
+    # Check the exact mark of every coset-uniform vector via shifts of a
+    # shared zero-mean answer. Entries multiplied by |V|*p are integers.
+    p = 5
+    v = np.array(list(product(range(p), repeat=2)))
+    zero_mean = p*np.eye(p, dtype=np.int64)-np.ones((p, p), dtype=np.int64)
+    for depth in (0, 1, 2):
+        y = v[:, :depth]
+        cosets = (y[:, None] == y[None, :]).all(axis=2)
+        total = np.zeros((p**3, p**3), dtype=np.int64)
+        for f in product(range(p), repeat=depth):
+            shifts = y@np.array(f, dtype=np.int64)
+            rows = np.vstack([np.roll(np.eye(p, dtype=np.int64), i, axis=0)
+                              for i in shifts])
+            proj = rows@zero_mean@rows.T
+            assert not (total@proj).any()
+            assert np.array_equal(proj@proj, p**3*proj)
+            total += proj
+        assert np.array_equal(total, p**depth*np.kron(cosets, zero_mean))
+    print("Exact joint marks work at every quotient dimension on the two-address test.")
+
+
 if __name__ == "__main__":
     check_balance()
     check_decoder(5)
@@ -126,3 +198,4 @@ if __name__ == "__main__":
     check_scalar_cuts(13)
     check_frames(13)
     check_flow()
+    check_retention()

@@ -1,0 +1,224 @@
+\section{How much competition can one exit face?}
+\label{sec:capload}
+
+Return to the unrestricted relay problem. The estimate
+of \cref{thm:allshapes} controls both counting error
+and lost routes. The causes of these two errors are
+different. We shall localize the losses much more
+tightly. A start $r$ leaves the remainder $G=H-r$.
+Write
+\[
+ h=h(r)=\det G,\qquad P_H(s)=B(H,s)=\tr((\operatorname{adj} H)s),
+ \qquad t_s=P_H(s)/D .
+\]
+The neighbours of $r$ are exactly the steps below $G$.
+For $G>0$ with $F(G)\ge2$ there are at least $c h$
+of them for an absolute $c>0$. Indeed this follows
+from \cref{thm:allshapes} for large $h$, and from
+existence of a step for bounded positive $h$.
+With $F(G)=1$ there can be just two regardless of $h$.
+
+Work in reduced coordinates $H=[a,b,Z]$ as in
+\cref{sec:cutduration}. Let $e$ be the vertical unit
+$[0,1,0]$. To avoid confusion with steps, denote by
+$f(j)$ the number of Eisenstein elements of norm $j$
+up to units (the function $r(j)$ of \cref{sec:thin}).
+
+\begin{theorem}[Localization of a cut deficit]\label{thm:capload}
+There are absolute constants $C,a_0$ such that for
+$a\ge a_0$ the deficit $\Delta=|E(H)|-\kappa(H)$ is
+at most the number of starts $r$ satisfying either
+\begin{enumerate}
+\item $h(r)\le C(1+f(a-1))$, or
+\item $H-r=s+h(r)t$ with elementary $s,t$,
+$B(s,t)=1$, $t\ne e$ and $h(r)>0$.
+\end{enumerate}
+The second case necessarily has $h(r)\le a$.
+\end{theorem}
+
+The proof routes the other starts in the end table
+with a fixed margin of spare capacity, except for a
+set that we pair exactly first. The essential estimate
+is on nearly extremal starts visible to one specified
+exit, on scales where the global lattice error is far
+larger than the expected number.
+
+\subsection{A lattice estimate on two scales}
+
+Use a complex invertible $M$ and write
+$V=|\det M|^{-2}$. In the dual row lattice of
+\cref{lem:uniform} take a shortest row of length $L$.
+The same triangular reduction gives $L\ll V^{1/4}$,
+ordinary cell diameter $O(1/L)$ for $M\OO^2$, and
+first reduced coordinate an Eisenstein integer of
+absolute value at most $C_0L$ on a ball of radius $C_0$.
+Consequently the number of \emph{primitive} columns in
+such a ball is
+\begin{equation}\label{eq:crudecap}
+                             O_{C_0}(1+V)
+\end{equation}
+without any operator norm hypothesis. Indeed if
+$C_0L<1$ only a single lattice line occurs, with at most
+six primitive columns. Otherwise count whole cells in a
+bounded enlargement. In particular the number of steps
+with $P_H(s)\le X$ is $O(1+X^2/D)$.
+
+\begin{lemma}[A shell seen through one exit]\label{lem:loads}
+Fix $0<\eta<1$. For an exit with $t_s\ge\eta$ the
+number of compatible starts with $0\le h(r)\le T$ is
+\[
+     O_\eta\left(T^{3/4}+T(T/D)^{1/4}\right),
+            \qquad 1\le T\le c_\eta D ,
+\]
+for sufficiently small fixed $c_\eta>0$.
+\end{lemma}
+\begin{proof}
+Let $\sigma=\sqrt{T/D}$. In the normalized coordinates
+of \eqref{eq:gramtest} rotate the column of $s$ to
+$(0,\sqrt{t_s})$, then expand the second coordinate
+by $1/\sigma$. Call the combined map from integral
+columns $M$ and write its output $(z,w)$. Now $V=T$.
+By \eqref{eq:gramtest} the counted points lie in
+\begin{equation}\label{eq:thinann}
+          1-C_\eta \sigma^2\le |z|^2\le1,\qquad
+          |w|\le C_\eta .
+\end{equation}
+Take $c_\eta$ small enough for $|z|\ge1/2$.
+Write the shortest dual row as $(\alpha,\beta)$.
+We may assume $L$ bounded below in terms of $\eta$,
+by the single-line case of \eqref{eq:crudecap}.
+Whole cells in the enlarged region give the first
+bound $O_\eta(T(\sigma^2+1/L))$.
+
+\claim{Why the thin coordinate cannot be frozen.}
+We have $|\beta|\ge\sigma$, apart from bounded
+$D$ which can be absorbed into the estimate. Indeed
+$\beta\sqrt{t_s}/\sigma$ is an Eisenstein integer by
+evaluation on the exit column. If this integer were
+zero, the primitive row $(\alpha,\beta)M$ would be,
+up to a unit, the determinant against that primitive
+exit column. Before the expansion the squared dual
+norm of this row is $P_H(s)=Dt_s$, by the two by
+two adjugate identity. The expansion does not change
+that norm if $\beta=0$. Thus $L^2\ge\eta D$ in
+contradiction to $L^2\ll\sqrt T$ for large $D$.
+
+\claim{Slicing on a dual row.}
+There are $O_\eta(L^2)$ possible values of
+$\alpha z+\beta w$ in $\OO$. In each complex affine
+line so obtained, the remaining lattice is triangular
+of spacing $d=L/\sqrt T$. In fact complete the row
+to the reduced dual basis of determinant of modulus
+$\sqrt T$ and invert. Its second inverse column has
+this length. Orthogonal projection to the $z$ coordinate
+on the line multiplies lengths by
+$\rho=|\beta|/L$. A bounded piece in the line projects
+inside a disk of radius $O_\eta(\rho)$. The area of
+that disk in the annulus of \eqref{eq:thinann} is
+$O_\eta(\rho\sigma^2)$, by integrating circle arcs of
+length $O_\eta(\rho)$ at each radius. Hence the area
+back in the line is at most
+$C_\eta \sigma^2/\rho\le C_\eta \sigma L$.
+
+To count cells in the line the boundary error in
+area is $O_\eta(d+d^2)$. One can intersect with a
+fixed enclosing disk there. Each boundary consists
+of a bounded number of circular arcs of bounded
+length inside that disk, including when the radius
+of the projected constraint in the line is very large.
+Enlarging by a cell diameter therefore has the stated
+cost. Summing over lines gives the second bound
+\[
+    O_\eta\big(T\sigma L+\sqrt T L+L^2\big)
+                    =O_\eta\big(T\sigma L+T^{3/4}\big).
+\]
+Combine the two bounds using
+$\min(1/L,\sigma L)\le\sqrt\sigma$.
+\end{proof}
+
+\subsection{A fractional assignment with room to spare}
+
+\begin{proof}[Proof of \cref{thm:capload}]
+Fix an independent set $J$ in \cref{eq:cut}. For
+every member in layer $a-1$ use the exact partner
+in layer one, with off-diagonal $Z-z$ as in
+\cref{sec:layer}. Reserve on the right all such possible
+partners, even of starts outside $J$. Each reserved
+off-diagonal $w$ satisfies
+\begin{equation}\label{eq:reserved}
+            Z-w\in x\OO\qquad\text{for some }|x|^2=a-1 .
+\end{equation}
+They are distinct for distinct partners. For the other
+members discard the two exceptional types in the
+statement. We show that the neighbours of these
+remaining members, outside the reservations, are
+numerous enough.
+
+Choose a small absolute $\eta>0$ as below. For each
+remaining $r$ with $h>0$ we have $F(G)\ge2$. Indeed
+$F(G)=1$ would give $G=s+h t$ by triangular reduction
+with a unimodular pair of columns. With $t=e$ the
+first diagonal of $G$ would be one, already treated.
+For the other $t$ the second exception applies. Also
+$h t\le H$ implies $h P_H(t)\le D$ by the rank-one
+test and $P_H(t)\ge D/a$ for $t\ne e$, by completing
+the square. This proves $h\le a$ in that exception.
+
+\claim{Nearly extremal starts.}
+Consider $0<h\le\delta D$ for a small fixed $\delta$
+to be chosen. Among the at least $c h$ exits for $G$,
+at most $O(1+\eta h)$ have $t_s<\eta$. Indeed rotate
+the direction of $r$ to the second axis in the
+$H^{-1/2}$ coordinates. The normalized remainder has
+eigenvalues $1,h/D$. Such exits have coordinates of
+moduli at most $\sqrt\eta,\sqrt{h/D}$ respectively.
+Rescale these radii to one and apply \eqref{eq:crudecap}.
+Choose $\eta$ small and then the exception threshold
+large so that at most a quarter of $c h$ is lost.
+
+If the first entry of $G$ is $m$, its layer one
+is contained in a disk of radius $\sqrt{h(m-1)}/m$
+by \eqref{eq:disks}. By \eqref{eq:reserved} the
+reservations there number at most
+\[
+             C_1 f(a-1)(1+h/(a-1)).
+\]
+Indeed each congruence has lattice spacing $\sqrt{a-1}$.
+Since $f(a-1)=o(a)$ we lose at most another quarter
+of $c h$ for large enough $a_0,C$. Send one unit from
+each such $r$ equally among all its remaining exits
+with $t_s\ge\eta$.
+
+By \cref{lem:loads}, from the band $T/2<h\le T$
+the load on a particular exit is
+$O_\eta(T^{-1/4}+(T/D)^{1/4})$. Sum over dyadic
+$T$ descending from $\delta D$ until the exception
+threshold is reached. The total load at each exit
+is at most
+\[
+                       C_2(\eta)(C^{-1/4}+\delta^{1/4}).
+\]
+Choose first $\delta$ small and then $C$ large
+to make it at most $1/100$.
+
+\claim{The rest of the independent set.}
+For the part $J'$ with $h>\delta D$ use the cap
+argument of \cref{prop:shell} with radius $K/\sqrt a$.
+Delete the entire right layer one in that argument.
+It has $O(1+D/a)$ points by \eqref{eq:disks}, whereas
+the mass scale in \eqref{eq:capcount} is
+$c_\infty K^2 D/a$. The leading fractions in the
+two caps are at most $3/4$ on the left and $81/100$
+on the right. Thus for sufficiently large fixed $K$,
+then $a_0$ large enough that $40K^2/a<\delta$, the
+second cap has at least $1.04$ times as many available
+points as the first has members of $J'$. Integration
+gives at least $1.04|J'|$ unreserved neighbours.
+The same inequality holds for every subset of $J'$,
+so a fractional matching can send one unit from
+each member with exit load at most $1/1.04$ by
+capacitated Hall. Together with the near-extremal
+assignment the loads are below one. Restore the
+reserved exact matches. This proves that $|J|-|N(J)|$
+is at most the number of discarded starts, as required.
+\end{proof}

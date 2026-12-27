@@ -1,0 +1,233 @@
+\section{How many phase readings are independent?}\label{sec:calibration}
+
+The invariant lift supplies a source even on a pulse
+of large amplitude. Can two prescriptions agree on the
+flat waves yet give different nonlinear matter reactions?
+There is a finite answer if we retain the scaling of the
+massless experiment.
+
+Keep the chart and the invariances of \cref{th:descent}.
+Use smooth densities for the vacuum connection and
+smooth responses on parameters and tests as in
+\cref{lem:localward}. In addition to the compact
+symmetries use covariance under rigid changes of origin,
+oriented inertial frame and constant internal frame
+when defined. Use the following scaling requirement on
+the \emph{integrated} connection. For $r>0$ put
+\[
+       b_r=(g(rx),r A(rx)),\qquad
+       u_r=(h(rx),r a(rx)).
+\]
+The value $\mathcal A_{b_r}(u_r)$ must be a polynomial
+in $\log r$ at fixed $b,u$, with locally bounded
+degree. Call this the massless prescription. It is
+satisfied by \eqref{eq:corrected} by the argument of
+\cref{lem:localward}, since scaling commutes with
+\eqref{eq:wardrepair}. The condition only concerns
+the single empty occupation. The bosonic phase of
+\eqref{eq:law} includes a dimensionful Einstein term.
+
+Write $C_g$ for the Weyl curvature in the next formulas,
+to distinguish it from the spin matrices. The following
+real functionals use full contractions with the metric.
+For an invariant symmetric form $T$ on the internal
+algebra set
+\begin{align}
+     M_T&=-\tfrac14\int \rho\, T(\mathcal F_{\mu\nu},
+                         \mathcal F^{\mu\nu})\,\dd^4x,\notag\\
+     B_2&=\int\rho\, C_{g\,abcd}C_g^{abcd}\,\dd^4x,
+          & B_0&=\int\rho\,R_g^2\,\dd^4x .
+                                                      \label{eq:threeprices}
+\end{align}
+
+\begin{theorem}[Flat calibration at arbitrary strength]\label{th:calibration}
+Normalize the invariant retarded implementers at
+the flat empty background. In the massless prescription
+their entire freedom is multiplication by
+\begin{equation}\label{eq:calibration}
+      \exp\big(-i(M_T+\alpha B_2+\beta B_0)\big),
+                   \qquad \alpha,\beta\in\R .
+\end{equation}
+There are exactly five real constants for the observed
+group. There are three if the prescription must extend
+to the full five with the \emph{same} occupied words.
+Agreement on the linear response of the force at flat
+empty data implies equality everywhere.
+
+If one allows also terms $r^{j-4}$ times polynomials
+in $\log r$ for integral $0\le j<4$, the only additional
+freedoms are real multiples in the phase of
+\[
+                  \int(\rho-1)\,\dd^4x,\qquad
+                  \int\rho\,R_g\,\dd^4x .
+\]
+The first force at flat fixes the volume freedom, and
+the order-two transverse metric response fixes the second.
+\end{theorem}
+
+\begin{proof}
+Write the difference as $\dd F$ on the contractible chart.
+We work with densities, factoring out $\rho$ when using
+an orthonormal frame. The Hessian is symmetric and
+retarded, hence diagonal by \cref{th:causallift}.
+For two backgrounds agreeing on a ball, join them
+keeping that ball fixed. The force there is unchanged,
+so it is a function of germs. Apply the cutoff scaling
+proof of \cref{lem:localward} to the force itself.
+At the center of the ball the degrees are $j-1$ on
+connection output and $j$ on metric output, with only
+$j=4$ for the massless prescription. A negative degree
+has zero coefficient by continuity. Smoothness at zero
+eliminates all logarithms successively in increasing
+degree. Taking the Taylor coefficients there gives
+polynomials of the indicated weights in derivatives
+with $g$ of weight zero, $A$ of weight one and each
+derivative of weight one. The undifferentiated metric
+can enter smoothly. These statements only require
+smooth dependence on families with fixed compact support
+after the cutoff.
+
+\paragraph{What can occur at flat.}
+The constant term is a multiple of the metric in the
+metric row and zero in the vector row by frame invariance.
+Remove the corresponding volume force if present.
+The Hessian at flat now annihilates the linearized gauge
+and coordinate directions in either slot by the Ward
+identities. Its symbol is polynomial in $k$, of degree
+at most two, three and four in vector, mixed and tensor
+blocks respectively. In a homogeneous term with weight
+$j$ the respective degrees are $j-2,j-1,j$.
+At timelike rest the transverse spaces are a spatial
+vector with internal index, and a spatial symmetric
+tensor. No mixed term is invariant under spatial rotations.
+On the vector space there is one invariant form per
+simple ideal and one on the circle. On the tensor
+space the trace and trace-free summands are irreducible
+and inequivalent. All these invariant forms are
+symmetric, so odd symbol degrees vanish by formal
+symmetry. A zeroth order symbol killing the longitudinal
+directions for all $k$ vanishes. These tests at timelike
+covectors determine the polynomials everywhere.
+
+In degree two the metric has only one possibility. Put
+$\Pi^{ab}=\eta^{ab}-k^a k^b/s$ with $s=k^2$. By the rest
+decomposition its symbol is
+\[
+       s\big(c_1\Pi^{a(c}\Pi^{d)b}
+                        +c_2\Pi^{ab}\Pi^{cd}\big).
+\]
+Polynomiality requires $c_1+c_2=0$ by the term with
+four $k$'s on the nonzero null cone. The Einstein
+functional realizes this line since its transverse
+trace-free Hessian is $-s/2$ in the conventions of
+\cref{pr:four}.
+
+In the remaining degrees the symbols of $M_T,B_2,B_0$
+are respectively
+\begin{equation}\label{eq:calsymbol}
+                      T H,\qquad J,\qquad 2 H\otimes H
+\end{equation}
+in the notation of \eqref{eq:spinproj}. For $M_T$ use
+the linearized curl. For $B_0$ the variation of scalar
+curvature is $-H^{ab}\widehat h_{ab}$. For $B_2$ at
+timelike rest only $R^{(1)}_{0i0j}$ and its symmetries
+can be nonzero, with magnitude $s\,h_{ij}/2$ up to
+a common sign. The contractions of the two linearized
+curvatures in $\mathrm{Riem}^2,\Ric^2,R^2$ therefore give
+\[
+ s^2 |h|^2,\qquad
+ \tfrac14 s^2(|h|^2+|\tr h|^2),\qquad s^2|\tr h|^2
+\]
+on spatial matrices. Use $C_g^2=\mathrm{Riem}^2-2\Ric^2+R^2/3$
+and double the quadratic coefficient. This proves
+\eqref{eq:calsymbol}, including its normalization.
+Subtracting the corresponding functionals leaves
+zero force and zero response at flat.
+
+\paragraph{How to exclude invisible nonlinear coefficients.}
+Choose normal coordinates and gauge at the point,
+so $\partial g=A=0$ there. Such jets are available
+by compact coordinate and gauge changes. To normalize
+the zeroth metric jet take an oriented orthonormal
+coframe adapted to the time slicing. The required
+linear change is connected to identity through
+slice-preserving linear parts. Infinitesimal jet
+changes can be implemented with cutoffs and iterated,
+since admissibility is open. Equivalently one can
+transform the local polynomial identities by integrating
+their infinitesimal covariance on these jet paths.
+All nonconstant variables left have weight at least two.
+The vector row has weight at most three. Each possible
+term is linear in derivatives of the fields and was
+already tested by the response at flat. Thus the vector
+row is zero everywhere. By symmetry of the Hessian
+the metric row is independent of the connection.
+
+The only remaining possibility is a metric density
+quadratic in the second derivatives of the metric.
+It has zero divergence by the coordinate Ward identity.
+Write $D$ for its second derivative in this jet and
+use covectors $x,y,k,z,l$ in dimension four. Contract
+$D$ with
+\[
+                 x^2,\qquad y^2\otimes k^2,\qquad
+                              z^2\otimes l^2 ,
+\]
+in output pairing, first and second inputs. Here
+squares denote symmetric tensor squares and the last
+pair in each input is the derivative pair. The
+resulting polynomial $p(x,y,k,z,l)$ has degree two
+in each variable. We claim the four shears
+\[
+  x\gets x+t k,\qquad y\gets y+t k,\qquad
+  x\gets x+t l,\qquad z\gets z+t l
+\]
+leave it unchanged. For the first one take the
+coefficient of the freely prescribable third metric
+jet $y^2\otimes k^3$ in the divergence and differentiate
+in the second jet $z^2\otimes l^2$. This gives zero
+on output $k\odot x$ for arbitrary $x$. For the
+second one use a coordinate generator with zero
+two-jet and third derivative $y\otimes k^3$ in
+lowered components. It adds a multiple of
+$(y\odot k)\otimes k^2$ to the second metric jet
+while keeping the output tensor and the lower jets
+fixed. Differentiate also in the other input. This
+gives zero on the indicated change for arbitrary $y$.
+The other two follow by exchange of the inputs.
+
+By the factorial inner product calculation of
+\cref{lem:wardblocks}, a shear between two equal
+degrees implies its reverse. The indicated edges
+connect all five columns, hence every elementary
+column addition preserves $p$, by taking commutators
+along paths. Five columns in four dimensions are
+dependent, so such additions can make one column
+zero. Homogeneity gives $p=0$. Squares span each
+symmetric pair separately, so $D=0$. This proves
+that the force vanishes identically after the flat
+subtractions. Integrate and use flat normalization.
+
+Conversely all the indicated functionals are invariant,
+give smooth local responses and respect the assigned
+scaling. They have independent readings by the preceding
+flat tests. The gauge algebra has three invariant forms
+on the physical subgroup, and one on $\mathfrak{su}(5)$.
+The restriction of that form is nonzero. This proves
+both counts.
+\end{proof}
+
+One can take the readings by subtracting any fixed
+retarded reference at flat and measuring on the
+transverse symbols in \eqref{eq:calsymbol}, one
+nonzero direction per ideal and a trace-free and
+a pure trace spatial test. Equivalently use compact
+tests whose pairings separate these finitely many
+independent distributions. An integrated Euler or
+Pontryagin term has zero differential for the compact
+changes here. Without a weight bound there are further
+readings, for instance curvature cubes with a free
+length squared. Extending the phase to all five
+internal indices is also an extra requirement. The
+topological use of the extension in \cref{th:descent}
+alone does not impose it on the measured response.

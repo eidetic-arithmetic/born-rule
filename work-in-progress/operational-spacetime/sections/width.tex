@@ -1,0 +1,163 @@
+\section{Removing one height from the count}\label{sec:width}
+
+Suppose that we single out one positive linear clock
+$\lambda\ne0$. Can its contribution to the count be
+removed while retaining log concavity? This question
+sets a sharp quantitative limit on local observers.
+
+\begin{theorem}[One height in up to three dimensions]
+\label{thm:oneheight}
+Let $\mathcal C$ be as in \cref{sec:observer},
+$n=d+1$. The following tests are equivalent.
+\begin{enumerate}
+\item For all interior $y$ and all $z$ with $\alpha_y(z)=0$,
+\begin{equation}\label{eq:sharpwidth}
+              d\, H_y(z,z)\ \ge\ M_y(z)^2 .
+\end{equation}
+\item For every nonzero $\lambda\in\mathcal C^*$,
+$W/\lambda$ is log concave in the interior.
+\item For every nonzero $v\in\partial\mathcal C$,
+$W^{1/d}$ is concave on each open line section
+parallel to $v$.
+\end{enumerate}
+They hold if $n\le3$, and on arbitrary products of
+such cones. For $n=3$, equality in
+\eqref{eq:sharpwidth} for even one nonzero tangent
+at one observer requires a simplicial cone. In all
+dimensions the constant is attained on the orthant.
+\end{theorem}
+
+\begin{proof}
+\claim{Equivalence in every dimension.}
+Condition 2 at $y$ for $\lambda\in S_y$ asks for
+$n h_y\ge\lambda\otimes\lambda$. Insert $a y+z$ with
+$\alpha_y(z)=0$ and minimize
+$n(a^2+H_y(z,z))-(a+\lambda(z))^2$ in $a$.
+The minimum is $n(H_y(z,z)-\lambda(z)^2/d)$.
+On the other hand, the inequality in condition 3 at
+$y$ in direction $v$ is
+\[
+        d H_y(v,v)\ \ge\ \alpha_y(v)^2 .
+\]
+If $\lambda(v)=0$ for $\lambda\in S_y$, then
+$z=v-\alpha_y(v)y$ has $M_y(z)\ge\alpha_y(v)$,
+proving $1\Rightarrow3$. Conversely, given a
+nonzero tangent $z$, change its sign if necessary
+so $v=M_y(z)y+z$ lies on the boundary. This proves
+$3\Rightarrow1$, with equality in the directional
+test if equality held at $z$. For products, the
+interval volumes multiply and the order norms take
+the maximum. Thus $-D^2\log W\ge M_y^2$ as a
+directional inequality passes to products.
+
+\claim{An integral with a common range of heights.}
+Fix $y,v$ for condition 3. Write $y=w+b v$ where
+$b>0$ is maximal with $w\in\mathcal C$. Choose
+$\lambda\in S_y$ vanishing on $v$ and a supporting
+$\eta\in\mathcal C^*$ vanishing on $w$, normalized
+by $\eta(v)=1$. This is possible since $y$ is interior.
+Write points as $r w+x+a v$, with
+$x\in\ker\lambda\cap\ker\eta$ of dimension $m=d-1$.
+On the slice $r=1$ membership in the cone means
+$a\ge p(x)$, where $p$ is a closed convex function
+with values in $[0,\infty]$, zero at the origin
+and finite near it. These facts follow from
+$v\in\mathcal C$, closedness, the inequality
+$\eta\ge0$ and interiority of $y$.
+
+For $0<r<1$ and $s>0$ put
+\begin{align}
+ \rho(r,x)&=r p(x/r)+(1-r)p(-x/(1-r)),\label{eq:perspective}\\
+ A_r(s)&=|\{x:\rho(r,x)<s\}|,\qquad
+ A(s)=\int_0^1 A_r(s)\,dr .\nonumber
+\end{align}
+In product volume the available interval of $a$ has
+length $(s-\rho)_+$. Consequently for $F(s)=W(w+s v)$,
+\begin{equation}\label{eq:widthcriterion}
+ F(s)=\int_0^s A(t)\,dt,\qquad
+ F'(s)=A(s),\qquad
+ d\, A'(s)\int_0^s A(t)\,dt\ \le\ (d-1) A(s)^2
+\end{equation}
+where the inequality is exactly the desired test.
+The derivative follows also by taking a left derivative
+of the positive part. The line is interior for all
+$s>0$ by convexity and addition of $v$.
+All integrals are finite by compactness of the
+intervals. The two derivatives of $F$ exist by
+\cref{thm:countgerm}.
+
+\claim{Intervals in the last transverse coordinate.}
+If $m=0$ then $A=1$. If $m=1$, $A_r(s)$ is the
+length of an interval containing zero and is concave
+in $s$ by convexity of $\rho$. Thus $A$ is concave.
+If $A'(s)>0$, the graph on $(0,s)$ lies below the
+tangent line, whose intercept is nonnegative.
+Integrating all the way back to that line's zero gives
+\[
+           \int_0^s A(t)\,dt\le \frac{A(s)^2}{2 A'(s)}.
+\]
+When $A'(s)=0$ the test is strict.
+
+\claim{The equality case.}
+For equality with $m=1$, $A(t)$ has to be linear
+through zero up to $s$. The two lengths on either
+side of zero in each slice are nonnegative concave
+functions of $t$. Their ratios to $t$ are nonincreasing,
+so for almost every $r$ each is itself linear through
+zero there. One can compare rational pairs of times
+and use continuity. Put
+$c=p'_+(0)-p'_-(0)$. On both sides
+$\rho(r,x)/|x|\to c$ as $x\to0$.
+If $c=0$, the lengths divided by $t$ would be
+unbounded as $t\downarrow0$. Hence $c>0$ and both
+lengths are $t/c$. It follows that
+$\rho(r,x)=c|x|$ for $|x|<s/c$ at those $r$.
+
+Each summand in \eqref{eq:perspective} dominates
+its one-sided linearization. Both bounds must now be
+equalities. Taking $r$ arbitrarily small forces $p$
+to be linear on each of the two half-lines, with
+distinct slopes. Thus the cone has just the three
+independent inequalities $r\ge0$ and
+$a\ge p'_\pm(0)x$. Its part at $r=0$ follows by
+closure, since adding a small interior vector moves
+any point to $r>0$. This proves simpliciality.
+For the converse in the sense of attainment, take
+$y=(1,\ldots,1)$ and $z=(d,-1,\ldots,-1)$ in the
+orthant. Then $H_y(z,z)=d$ and $M_y(z)=d$.
+\end{proof}
+
+\subsection{An affine form of the same question}
+
+Take $\lambda$ strictly positive and let $K$ be the
+bounded section $\{\lambda=1\}\cap\mathcal C$.
+At $y$ interior to this section let $j$ denote the
+gauge of $K-y$ in $\ker\lambda$. In the coordinates
+$a y+x$, the two inequalities for $I(y)$ are
+$j(x)\le a\le 1-j(-x)$. The change of volume to
+these coordinates is independent of $y$. Integrating
+in $a$ and then radially gives, in the corresponding
+units,
+\[
+       W(y)=\frac{1}{d+1}
+                |\{x:j(x)+j(-x)\le1\}|.
+\]
+Up to scale this is the volume of the Hilbert tangent
+ball of $K$, given by harmonic symmetrization
+\cite{harmonic}. A positive homogeneous function of
+degree $d$ is log concave if and only if its $d$th
+root is concave. Indeed rescale two arguments to level
+one and use convexity of the superlevel set. The
+root of $W/\lambda$ is homogeneous of degree one,
+so its concavity can be tested on $\lambda=1$.
+Strictly positive functionals suffice by limits.
+Thus the general question is exactly concavity of
+the $d$th root of these tangent ball volumes as
+the base point moves.
+
+For \eqref{eq:widthcriterion} in higher dimension,
+concavity of $A^{1/m}$ would suffice, by integrating
+the $m$th power of a tangent line as above. Each
+$A_r^{1/m}$ is concave by Brunn--Minkowski. Their
+$L^m$ norm in $r$ is $A^{1/m}$. The triangle inequality
+for that norm runs the wrong way to finish the proof.

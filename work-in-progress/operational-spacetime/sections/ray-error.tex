@@ -1,0 +1,327 @@
+\section{How well can a factor be detected?}
+\label{sec:rayerror}
+
+Keep the selected reading, unit and endpoint fixed.
+Measure distance of the observed cone from a splitting
+by comparing its positive readings with those of a
+product. Use the Hausdorff metric in the dual norm
+of $M_y$ on the hyperplane $\eta(y)=1$. Let $D$ be
+the infimum of distances from $S_y$ to bases of the
+form
+\[
+   \operatorname{conv}(\{\lambda\}\cup L),\qquad
+   L\subset\{\eta:\eta(y)=1,\ \eta(v)=0\},
+                 \qquad \lambda(v)=1 ,
+\]
+where $L$ is compact convex of dimension $n-2$.
+Exactly these bases describe products with the
+prescribed factor.
+
+\begin{theorem}[Sharp accuracy at the product end]
+\label{thm:rayerror}
+For the same single bit as in \cref{thm:half},
+\begin{equation}\label{eq:rayerror}
+                D^d\ \lesssim_d\ p-\tfrac12\
+                                  \lesssim_d\ D .
+\end{equation}
+Both exponents are sharp. Consequently to test
+the product against $D\ge h$ using independent
+bits, the necessary and sufficient number at error
+probability $\gamma$ is
+$\Theta_d(h^{-2d}\log(1/\gamma))$.
+For reversal against $E\ge h$ the answer is
+$\Theta_d(h^{-2d-2}\log(1/\gamma))$.
+Here $h$ is sufficiently small, $0<\gamma\le1/4$,
+and only the stated binary reading is available.
+\end{theorem}
+
+We first give a section estimate with its dimension
+dependence in the exponent.
+
+\begin{lemma}[Almost full difference body]\label{lem:almostfull}
+Let $K$ be a convex body in dimension $d$ and
+$B=-B$ a convex body containing $J=(K-K)/2$.
+If $|K|\ge(1-\delta)|B|$ with $0<\delta<1/2$,
+some translate $K-c$ satisfies
+\[
+       (1-C_d\delta^{1/d})B\ \subset\ K-c\
+                         \subset\ (1+C_d\delta^{1/d})B
+\]
+for sufficiently small $\delta$.
+\end{lemma}
+\begin{proof}
+Brunn--Minkowski gives $|J|\ge|K|$. Thus
+$J$ already contains $(1-O_d(\delta^{1/d}))B$.
+Indeed if a support of $J$ misses a fraction $h$
+of the support of $B$, a copy of $(h/3)B$ fits
+in the missing cap by contracting toward a supporting
+point. For $d=1$ we are done.
+
+\claim{Dimension at least three.}
+Take $c$ to be the centroid. Project a uniform point
+of $K$ on any line and rescale its range to $[0,1]$.
+Denote the quantile by $q$, its derivative by $v$
+and the density by $b$. The latter has concave
+$(d-1)$st root and maximum at least one. For
+$0<u<1$,
+\begin{equation}\label{eq:widthquantile}
+         v(u)=1/b(q(u))\le \min(u,1-u)^{-(d-1)/d}.
+\end{equation}
+Indeed on the increasing side of a mode at $x=q(u)$
+we have $u\le x b(x)$ and $b(x)\ge x^{d-1}$
+by comparison with the segment to the maximum.
+On the other side use reflection.
+
+Average the slices at $q(u)$ and $q(1-u)$ with the
+second reflected through the origin. The resulting
+slice of $J$ has area at least the geometric mean
+of the two areas, at a height of derivative
+$(v(u)+v(1-u))/2$. Thus
+\[
+ \frac{|J|}{|K|}\ge
+  \int_0^1\frac{v(u)+v(1-u)}{2\sqrt{v(u)v(1-u)}}\,du .
+\]
+Subtract one. By the identity for the square of
+the difference of two square roots, the integral
+of $(v(u)-v(1-u))^2/\max(v(u),v(1-u))^2$ is
+$O(\delta)$. Hence
+\begin{align*}
+ \int_0^1|v(u)-v(1-u)|\,du
+   &\lesssim_d
+    \int_0^\delta u^{-(d-1)/d}\,du
+       +\sqrt{\delta\int_\delta^{1/2}
+                                   u^{-2(d-1)/d}\,du}\\
+   &\lesssim_d \delta^{1/d}.
+\end{align*}
+We used \eqref{eq:widthquantile} at the ends and
+Cauchy--Schwarz in the middle. This bounds the
+variation of $q(u)+q(1-u)$ from its endpoint value
+one. Integration shows that the projected centroid
+is within $O_d(\delta^{1/d})$ of the midpoint of
+the projected range. Undo the scaling in every
+direction. The supports of $K-c$ differ from those
+of $J$ by at most this relative error.
+
+\claim{Dimension two.}
+Normalize $B$ between two fixed concentric discs by
+a linear map. Write the support function of $K$
+on the circle as $h_J+q$, with $q$ odd under a
+half-turn. Translate to remove the two first
+harmonics. Then
+\[
+   |J|-|K|=\tfrac12\int_0^{2\pi}(q'^2-q^2)
+                  \ge\tfrac49\int_0^{2\pi}q'^2
+\]
+since the remaining frequencies have order at least
+three. Here the area formula
+$\tfrac12\int(h^2-h'^2)$ follows by parametrizing
+the boundary as $h e+h' e'$ with $e$ the unit
+normal at angle $\theta$, and integrating by parts.
+For arbitrary bodies smooth the support by circular
+convolution with nonnegative approximate identities
+and add a vanishing disc. These are again support
+functions by positive averaging, with convergence
+uniformly and in the Sobolev norm of order one,
+so both areas and integrals converge. The zero mean
+of $q$ now gives $\|q\|_\infty=O(\sqrt\delta)$,
+as required.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:rayerror}]
+Write $\Delta=p-1/2$ and $e=\Delta^{1/d}$.
+We prove the estimate for small positive $\Delta$.
+For $\Delta=0$ use \cref{thm:half}. All distances
+are bounded in terms of dimension, since one can
+choose $n-1$ further normalized readings spanning
+the dual with $\lambda$ and take their simplex.
+Every normalized reading has dual norm one.
+
+\claim{Obtain a common transverse body.}
+Use the sections from \cref{eq:midshare}. Then
+\begin{equation}\label{eq:meanloss}
+         \int_0^1 (A_0-A_t)\,dt\ \lesssim_d\ \Delta A_0 .
+\end{equation}
+Indeed twice $\Delta\int_0^1 A_t\,dt$ is the
+difference of the integrals over the two halves.
+It controls both $\int_{1/2}^1(A_{1/2}-A_t)\,dt$
+and $(A_{1/4}-A_{1/2})/4$. By concavity of the
+root, $A_{1/4}^{1/d}$ is at least the average of
+$A_0^{1/d}$ and $A_{1/2}^{1/d}$, and
+$A_{1/2}^{1/d}\ge A_0^{1/d}/2$. This gives the
+claim, including $A_0-A_{1/2}=O_d(\Delta A_0)$.
+
+Apply \cref{lem:almostfull} at $1/2$ with $B=K_0$.
+Choose $v=y+2c$ and now take the sections relative
+to $t v$, writing
+\[
+        L_t=\{x\in\ker\lambda:t v+x\in B_y\},
+            \qquad w=y-v.
+\]
+Then $L_0=B$ and $L_{\pm1/2}$ contain
+$(1-O_d(e))B$. Write $\xi_\eta$ for the restriction
+of $\eta\in S_y$ to $\ker\lambda$, and $h_B$ for
+the support function. Thus
+\begin{equation}\label{eq:smalltilt}
+      (1-O_d(e))h_B(\xi_\eta)+|\eta(v)|/2\le1 .
+\end{equation}
+Let $\mathcal E$ consist of those $\eta$ with
+$h_B(\xi_\eta)=1$. The paired inequalities of
+$\mathcal E$ alone define $B$ in this hyperplane.
+Indeed $B^\circ=\operatorname{conv}\{\pm\xi_\eta:
+\eta\in S_y\}$ and its extreme points are among
+the listed generators and have support one.
+By \eqref{eq:smalltilt} all $\eta\in\mathcal E$
+satisfy $|\eta(v)|=O_d(e)$. It follows that
+\[
+ L_t\subset(1+O_d(e))B\qquad (|t|\le1).
+\]
+This includes $w\in L_1$. Set
+\[
+       P=\{x\in\ker\lambda:|\xi_\eta(x)|\le
+                   1-\eta(v),\quad \eta\in\mathcal E\}.
+\]
+This body lies between $(1\pm O_d(e))B$, and every
+defining positive support is attained at $w$.
+
+\claim{Control even the readings lost in projection.}
+For any $\eta\in S_y$ write $\xi=\xi_\eta$ and
+$G=h_P(\xi)-\xi(w)\ge0$. We show
+\begin{equation}\label{eq:lostreading}
+                           G\lesssim_d e .
+\end{equation}
+The key gain is that the missing region of a
+transverse section extends a fixed distance along
+a line. Suppose $G$ is larger than a sufficiently
+large dimensional multiple of $e$. Choose $x\in P$
+attaining $h_P(\xi)$. Then $\|x-w\|_P=2$, in the
+norm with ball $P$. Indeed on the line from $w$
+through $x$ some defining positive functional,
+normalized to one at $w$, must reach $-1$ at $x$.
+Otherwise the line could be extended a little
+inside $P$, by compactness of the defining set.
+In particular the segment
+\[
+        \{w+a(x-w):7/8\le a\le1\}
+\]
+has length $1/4$ in this norm, and on it
+$\xi\ge h_P(\xi)-G/8$.
+
+For $1-c_d G\le t\le1$, with a sufficiently small
+fixed $c_d>0$, the inequality at $t v$ gives
+\[
+       h_{L_t}(\xi)\le1-t\eta(v)
+            =\xi(w)+(1-t)\eta(v)\le h_P(\xi)-7G/8 .
+\]
+Here $|\eta(v)|\le2$ by \eqref{eq:smalltilt} and
+$G$ is bounded. On the other side
+$h_{L_t}(-\xi)\le h_P(\xi)+O_d(e)$ by the common
+outer bound and $h_B(\xi)\le1$. Therefore
+$J_t=(L_t-L_t)/2\subset B$ has support in direction
+$\xi$ at most $h_P(\xi)-3G/8$.
+Shrink the displayed segment toward zero by a factor
+$1-O_d(e)$ to put it in $B$. Contract again by a
+factor $1-c'_d G$ and add $c'_d G B$, with $c'_d$
+sufficiently small. This set still lies in $B$
+by convexity, and everywhere has $\xi$ strictly
+greater than $h_P(\xi)-3G/8$. Its volume is at least
+$c''_d G^{d-1}|B|$, by packing disjoint balls of
+radius comparable with $G$ along a segment of length
+bounded below in the norm of $B$. In dimension
+one the segment alone gives this bound.
+
+By Brunn--Minkowski, $A_t\le |J_t|$. Hence the
+deficit in \eqref{eq:meanloss} is at least a constant
+times $G^{d-1}A_0$ throughout an interval of length
+$c_d G$. This proves \eqref{eq:lostreading}.
+
+\claim{Return to clocks.}
+For $\eta\in\mathcal E$ put
+\[
+           \eta'=\frac{\eta-\eta(v)\lambda}{1-\eta(v)} .
+\]
+Let $L$ be the convex hull of these readings and
+$S'=\operatorname{conv}(\{\lambda\}\cup L)$.
+They differ from their originals by $O_d(e)$ in
+the dual norm, and $P^\circ$ is the convex hull
+of their restrictions and the negatives. These
+restrictions span the dual of $\ker\lambda$ and
+all equal one on $w$, so $L$ has dimension $n-2$.
+Thus $S'$ gives a product and lies within $O_d(e)$
+of $S_y$.
+
+Conversely express $\xi_\eta$ for any $\eta\in S_y$
+as a signed combination of those restrictions of
+total absolute weight $h_P(\xi_\eta)$. This is
+possible by polarity. The negative weight is
+$G/2=O_d(e)$ by evaluation at $w$. The total absolute
+weight is at most $1+O_d(e)$ since $h_B(\xi_\eta)\le1$.
+On the full space the missing term in the signed
+combination is $\eta(v)\lambda$, with
+$\eta(v)=1-\xi_\eta(w)\ge-O_d(e)$. All coefficients
+sum to one by evaluation at $y$. Dropping the negative
+ones and normalizing changes the reading by $O_d(e)$.
+This proves $D\lesssim_d e$.
+
+For the reverse continuity estimate, if the two bases
+are within $\epsilon$ then their order norms lie
+between $(1\pm\epsilon)M_y$, directly by taking
+maxima. The symmetric intervals are therefore
+within concentric dilations of relative difference
+$O(\epsilon)$ for small $\epsilon$. Their uniform
+laws differ in total variation by $O_d(\epsilon)$,
+and the middle event uses the same $\lambda$.
+Take the infimum.
+
+\claim{Sharpness.}
+For $d\ge2$ start with the orthant, $y$ all ones,
+and $\lambda=e_1^*$ the first coordinate. Add
+one positive reading to its dual base by taking
+the convex hull with
+\[
+         \eta_*=\frac{1+h}{d}\sum_{i=1}^d e_i^*
+                         -h e_n^*,\qquad h\downarrow0 .
+\]
+The cube $B_y$ loses only points where the first
+$d$ coordinates all lie within $O_d(h)$ of the
+same end. Thus $\Delta=O_d(h^d)$.
+
+Every product base within distance $\epsilon$ of
+this base has $\epsilon\gtrsim_d h$. To check it,
+use ordinary coordinates, uniformly equivalent to
+the stated norm here. All coordinates of any
+point of the product base are at least $-O_d(\epsilon)$
+except the last, which is at least $-h-O_d(\epsilon)$.
+Take $v$ killing the opposite base with $\lambda(v)=1$.
+It is bounded, since the base contains points near
+all the coordinate readings and their values on
+$v$ are in $[0,1]$. Points near $e_i^*$ for $i>1$
+use only $O_d(\epsilon)$ weight on $\lambda$, by
+their first coordinate. Hence $v_i=O_d(\epsilon)$
+there. A point near $\eta_*$ consequently uses
+at least $1/(2d)$ weight on $\lambda$, for small
+$\epsilon,h$. Its last coordinate must be at least
+$-(1-1/(2d))(h+O_d(\epsilon))$, proving the claim.
+
+For the linear example in every dimension keep the
+orthant and use $\lambda=(1-h)e_1^*+h e_2^*$.
+Taking the opposite base spanned by the other
+coordinates gives $D=O(h)$. The middle probability
+for small $h$ is $1/(2(1-h))$ by conditioning on
+the second uniform coordinate. This also covers
+$d=1$.
+
+\claim{Sampling.}
+The upper bounds follow by concentration of the
+empirical frequency at half the guaranteed gap.
+For the lower bounds use the examples here and in
+\cref{prop:halfeven}, scaling $h$ by a fixed factor
+to meet the alternatives. Both null probabilities
+are interior to $(0,1)$ in fixed dimension. The
+relative entropy per bit is at most a dimensional
+constant times the squared probability gap. A test
+with both errors at most $\gamma$ requires total
+relative entropy at least
+$(1-2\gamma)\log((1-\gamma)/\gamma)$ by applying
+data processing to its decision. This gives the two
+orders stated.
+\end{proof}

@@ -1,0 +1,341 @@
+\section{Hidden switches and redundant controls}
+\label{sec:splitbits}
+
+Suppose $m$ named controls act as commuting
+involutions on a hidden finite set of states. An
+identity control is allowed. Each orbit is a
+transitive action of $V=\mathbb F_2^m$, by the
+parity of the control word. If $L\le V$ is the
+stabilizer of one point of that orbit it is the
+stabilizer of every point there by commutativity.
+The orbit is a copy of $V/L$. No common $L$ or
+visible set of state names is required. First
+allow a call to choose any one of the named
+controls with specified probabilities and otherwise
+do nothing, with holding probability greater than
+half. We ask \eqref{eq:splitdecision} and read just
+the answer. Unused controls may be omitted.
+
+\begin{theorem}[Independence from one split]\label{thm:splitindependent}
+Use $h\ge2$ chosen controls with arbitrary strictly
+positive selection probabilities of total less
+than $1/2$. At
+\begin{equation}\label{eq:independentpower}
+                   (p,q)=(3h-5,3)
+\end{equation}
+the answer is \emph{no} exactly when on some orbit
+the chosen controls are linearly independent as
+translations. The same test works for chosen
+control words when they can be used as single
+moves.
+\end{theorem}
+\begin{proof}
+First lift the walk to $h$ independent switches,
+one per selected label. Write $P$ for this full
+walk and $t=h-5/3$. In \cref{thm:splitsign} the
+only negative coefficient of $P^t$ from zero
+is at the all-ones vector $u$. All other entries
+are strictly positive. In a quotient by a relation
+space $K$, sum the row over each coset of $K$.
+This gives the powered quotient walk, by restriction
+to functions constant on cosets, or by spectral
+interpolation.
+
+Suppose $K$ contains a nonempty relation with
+support $J$. The sum of the coefficient at $u$
+and the one at the indicator of $J^c$ is strictly
+positive. To see this let $X_i$ be independent
+fair signs. If $P$ holds with probability $a$
+and flips with probabilities $b_i$, the sum by
+Fourier inversion is
+\[
+  \mathbb E\left[
+    \left(\prod_{i\notin J} X_i\right)
+    \left(1+\prod_{i\in J}X_i\right)
+               \left(a+\sum_i b_i X_i\right)^t\right].
+\]
+Condition on the signs in $J$. The first product
+takes the successive differences in the remaining
+$|J^c|\le h-1$ coordinates. Each difference
+integrates one derivative with positive weight.
+The derivative is strictly positive since
+$t>h-2$, and the middle factor is nonnegative
+and sometimes positive. Thus the unique negative
+entry disappears even after just one relation
+and the powered quotient is strictly positive
+on its reachable classes. On multiple orbits
+the odd root is block diagonal. One free orbit
+obstructs the split and dependence on every orbit
+permits it.
+\end{proof}
+
+In particular a repeated switch need not be marked
+as such by the apparatus.
+
+\subsection{A single rank comparison without selecting a basis}
+
+Now take $m>k\ge1$ controls, allowing zero and
+arbitrary unknown dependencies. A rank comparison
+is to answer yes if and only if \emph{every}
+orbit has rank at most $k$. Measure the rarity
+of a menu by
+\[
+            B=\max_i\log_2(1/p_i)
+\]
+for its unconditional selection probabilities
+$p_i$. A missing label has infinite cost. This
+price counts orders of magnitude of probability,
+independently of the cost of the split decision.
+
+\begin{theorem}[Sharp probability cost of a single comparison]
+\label{thm:splitrarity}
+Use $3k-2$ calls and ask for three equal reversible
+steps. One menu suffices for the rank comparison.
+For fixed $k$ the least possible rarity is
+\begin{equation}\label{eq:rarity}
+      \Theta_k(\lambda_{k+1}^{\,m}),\qquad
+         \sum_{i=1}^{k+1}\lambda_{k+1}^{-i}=1,\quad
+          \lambda_{k+1}>1 .
+\end{equation}
+Dyadic probabilities suffice. At rank one
+$\lambda_2$ is the golden ratio. The lower bound
+holds for any choice of one odd-denominator
+question about one menu.
+\end{theorem}
+\begin{proof}
+Put $d=k+1$ and $t=k-2/3$, which belongs to
+$(d-2,d-1)$. On each orbit write $a_j$ for
+the unknown translation of label $j$. Work
+first with
+\[
+                 A=\delta_0+\sum_j w_j\delta_{a_j}
+\]
+as a convolution operator. Division by its total
+mass leaves the signs of its powers unchanged.
+For $\sum w_j<1$ the binomial series gives a
+sum over all ordered words, each word of length
+$l$ weighted by $\binom tl$ times its product
+of $w_j$'s.
+
+\claim{The small-rank side.}
+Suppose the rank is at most $k$. For an endpoint
+$x$ consider all inclusion-minimal sets $J$ of
+labels summing to $x$, including the empty set
+for zero. Each is independent, so $|J|\le k$.
+Every word to $x$ contains such a set, by reducing
+to parity and then deleting redundancies.
+Put $M_x=\sum_J\prod_{j\in J}w_j$.
+Lengths through $k$ contribute at least $c_k M_x$
+for some $c_k>0$ since all the corresponding
+binomial coefficients are positive. Longer words
+contribute in absolute value at most
+\[
+       M_x \sum_{l\ge k+1}\left|\binom tl\right|
+                           l^k s^{l-k},
+                       \qquad s=\sum w_j<1.
+\]
+Indeed choose a position for each letter in $J$
+and sum freely over the other positions. The sum
+is $O_k(s)$ for $s\le1/2$. Hence sufficiently
+small total weight works uniformly.
+
+\claim{The large-rank side.}
+Give the labels integer costs
+\begin{equation}\label{eq:rareweights}
+         c_j=j+\sum_{i=1}^{\min(d,j-1)}c_{j-i},
+                  \qquad p_j=\eta^{c_j}
+\end{equation}
+for a small dyadic $\eta>0$ depending only on $k$.
+Use $w_j=p_j/(1-\sum_i p_i)$, so
+$1\le w_j/p_j\le2$. On an orbit of rank at least
+$d$ take the first $d$ independent labels in greedy
+order, a set $I$. Project the translation space
+linearly onto their span fixing that span. In the
+projected basis every other label $j$ has coordinates
+$J(j)\subset I$ made up of strictly earlier labels.
+For a label rejected while choosing the basis
+this follows from dependence on the preceding
+choices. For a label after completion every basis
+label is earlier. Consequently
+\begin{equation}\label{eq:weightcharge}
+        w_j\bigg/\prod_{i\in J(j)}w_i\le 2\eta^j
+                                  \qquad(j\notin I).
+\end{equation}
+
+At $x=\sum_{i\in I}a_i$ the $d!$ orderings of
+these letters contribute
+\[
+                \prod_{i=0}^{d-1}(t-i)\prod_{i\in I} w_i<0 .
+\]
+Every word reaching $x$ covers each projected
+basis direction an odd number of times. Divide
+its weight by $\prod_{i\in I}w_i$. Mark the first
+occurrence of each basis label that occurs, say
+$h$ such marks. Their weights cancel. Each
+unmarked nonbasis letter can pay for all the
+remaining directions it covers by
+\eqref{eq:weightcharge}, since extra factors of
+$w_i$ are at most one. Thus every unmarked
+letter $j$, basis or otherwise, now costs at
+most $2\eta^j$. Apart from the displayed orderings
+there is at least one unmarked letter. With
+$u=2\sum_{j\ge1}\eta^j$, the absolute value of
+the normalized error is at most
+\[
+   \sum_{h=0}^d\binom dh\sum_{l\ge h+1}
+                   \left|\binom tl\right| l^h u^{l-h}
+                          =O_k(\eta).
+\]
+For sufficiently small $\eta$ the entry stays
+negative. This proves the comparison. Also
+$c_j=O_d(\lambda_d^j)$ by dividing the recurrence
+by $\lambda_d^j$. The normalized preceding terms
+form a weighted average with total weight at most
+one and $\sum j\lambda_d^{-j}$ converges.
+
+\claim{A dependence that hides all bad signs.}
+For the lower bound order any working probabilities
+as $p_1\ge\cdots\ge p_m$. Take $d+1$ consecutive
+labels ending at $j$ far down the list. Give the
+first $d$ independent translations and the last
+their sum. All other labels act trivially. The
+total probability on this block tends uniformly
+to zero as $j\to\infty$, since $p_i\le1/i$.
+Lift to $d+1$ independent switches. The only
+negative entries from zero at power $t$ are at
+length $d$ by \cref{thm:splitsign}. The entry
+at length $d+1$ is positive. In the quotient each
+negative entry pairs with a singleton.
+
+For sufficiently late blocks, each singleton
+entry is at least $c\,p_i$ for a constant
+$c>0$ depending only on $k$, while the opposite
+entry has absolute value at most
+$C\prod_{h\ne i}p_h$, over the remaining labels
+of the block. Indeed normalize by the holding
+coefficient, tending to one, and use the same
+marked-position bound on the binomial series.
+The singleton starts with $t w_i$ and its
+remainder is $O_k(w_i\sum w_h)$. The opposite
+words have to use all $d$ other letters. Since
+the split must fail on this rank-$d$ quotient,
+some pair has negative sum. Using the smallest
+probability on the left and the largest possible
+product on the right gives
+\[
+                  p_j\le C'\prod_{i=1}^d p_{j-i}.
+\]
+Thus $B_j=\log_2(1/p_j)$ satisfies
+$B_j\ge\sum_{i=1}^d B_{j-i}-C''$. Subtracting
+a sufficiently large constant from every $B_j$
+absorbs $C''$. The adjusted sequence is eventually
+bounded below by one uniformly since $B_j\ge\log_2 j$.
+Induction comparing with a multiple of
+$\lambda_d^j$ proves the lower bound.
+
+For any odd denominator, examples of $k$ and
+$k+1$ independent active controls with every
+other control doing nothing require
+$k-1<t<k$ by \cref{thm:splitsign}. Otherwise
+the answers would be the same. In this interval
+the sign pattern on the block of $d+1$ labels
+is unchanged. The two estimates used for the
+pair can both carry a factor $t$ with constants
+uniform throughout the interval, since
+$\binom tl/t=\binom{t-1}{l-1}/l$ for $l\ge1$
+and the tail bounds are uniform on compact
+exponent ranges including zero after this
+division. The same recurrence follows.
+\end{proof}
+
+\begin{corollary}[Reading the dimension and the relations]
+\label{cor:splitbasis}
+Among positive maximum orbit ranks at most $m$,
+$\lceil\log_2 m\rceil$ split answers are necessary
+and sufficient to read the rank. Ranks zero and
+one admit every split for the menus above.
+
+For a single orbit of known rank $2\le r<m$ the
+complete relation space on the named letters costs
+$\Theta(r(m-r))$ answers, even with unrestricted
+binary decisions for the lower bound.
+\end{corollary}
+\begin{proof}
+Use \cref{thm:splitrarity} for binary search. The
+number of possible ranks gives the lower bound.
+A walk on at most two points with positive spectrum
+has a nonnegative principal power at every
+nonnegative time.
+
+On one orbit start with the whole list and try
+removing each label in turn, retaining the deletion
+when the remaining rank is still $r$. The result
+is a basis. For any other label replace each
+basis letter in turn by that label and test
+independence by \cref{thm:splitindependent}. A
+replacement works exactly when the corresponding
+binary coordinate is one. This costs at most
+$m+r(m-r)$ answers. If the first $r$ labels
+already form a basis there are still $2^{r(m-r)}$
+different lists of coordinates to identify.
+\end{proof}
+
+Once two independent labels are known one may
+instead grow a basis greedily by independence
+alone and use equal selection probabilities on
+the tested sets. If no label is trivial, start
+even with just the first one and test pairs.
+
+\subsection{When two reversible steps suffice}
+
+The reflection ambiguity in \cref{sec:splitwalks}
+can be removed on switches by separating the
+selection probabilities.
+
+\begin{lemma}[Forcing the principal square root]
+\label{lem:splitsquare}
+Suppose no two subsets of the menu have equal
+selection weight and every diagonal entry of
+$P^p$ exceeds $1/2$. Then the question
+$(p,2)$ is equivalent to entrywise nonnegativity
+of $P^{p/2}$, even with multiple orbits.
+\end{lemma}
+\begin{proof}
+The active switches are commuting real symmetric
+involutions. On each joint eigenspace $P$ has
+eigenvalue one minus twice the weight of the
+subset with negative signs. The subset condition
+and positive spectrum make each active switch
+a polynomial in $P^p$. Thus any symmetric stochastic
+$R$ with $R^2=P^p$ commutes with all active
+switches.
+
+Each row of $R$ has a unique entry greater than
+$1/2$, since its squared norm is the corresponding
+diagonal of $P^p$. These entries select a permutation
+$\sigma$, an involution by symmetry, commuting
+with the switches. Write $S$ for its permutation
+matrix and put $B=SR$. This has diagonal above
+$1/2$ and acts within each orbit of the active
+switches. In fact $B(x,y)>0$ implies a positive
+two-step probability from $x$ to $y$ via
+$\sigma(x)$. On each orbit $B$ commutes with
+the translations and hence is a convolution.
+Every element is its own inverse, so $B$ is
+symmetric. Diagonal dominance gives positive
+spectrum. Now $B^2=B^\top B=R^2$, proving
+$B=P^{p/2}$. The converse is immediate.
+\end{proof}
+
+One can thus replace $t$ by $k-1/2$ in the rank
+experiment, using $(2k-1,2)$. All estimates in
+the upper bound hold unchanged for this fixed
+interior value. Take $\eta$ in \eqref{eq:rareweights}
+small enough that the probability of no selected
+letter in $2k-1$ attempts exceeds $1/2$. Distinct
+finite sums of the distinct inverse powers of two
+are unique. For independence of $h$ controls
+use $t=h-3/2$ in the same sign argument. Nearly
+equal odds proportional to $1+2^{-i}$ for the
+$h$ labels also have distinct subset sums and
+can be scaled down to meet the diagonal condition.

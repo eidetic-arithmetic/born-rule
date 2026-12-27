@@ -1,0 +1,201 @@
+\section{Arbitrary powers for an infinite group of readings}
+\label{sec:grouptimes}
+
+A clock might record only a phase, or it might
+accumulate replies in a group in which every
+letter cancels itself on the second call. We now
+observe distributions of such records. For laws
+on the line with nonvanishing characteristic
+functions, Albeverio, Gottschalk and Wu ask which
+sets of positive powers of their normalized
+continuous logarithms are characteristic functions
+\cite[Problem 1.3 and \S4]{agw}. Their group
+version uses a continuous logarithm vanishing at
+the trivial character with the dual group arcwise
+connected \cite[Definition 2.1]{agwgroups}.
+
+In \cref{thm:alltimes,thm:entiretimes} the same
+signed measures give the Fourier powers on the
+line by the displayed logarithms. A negative
+window excludes a probability by Fourier uniqueness,
+even if the hypothetical law could take negative
+values. This answers the real-line question for
+all closed semigroups containing one, adjoining
+zero for the empty walk.
+
+There is a stronger version using only strictly
+positive Fourier transforms. Throughout this
+section take ordinary positive real powers
+pointwise on the dual group, also when that group
+is disconnected. This specifies the convention
+without asserting uniqueness among complex
+logarithms on a disconnected dual.
+
+\begin{theorem}[The finite versus infinite distinction]
+\label{thm:grouptimes}
+Fix a locally compact Hausdorff abelian group $G$.
+For probability measures $\mu_i$ on $G$ with
+strictly positive Fourier transforms, set
+\[
+  S=\left\{t\in[0,\infty)^r :
+        \prod_{i=1}^r\widehat{\mu_i}^{\,t_i}
+             \text{ is a probability Fourier transform on }G\right\}.
+\]
+If $G$ is infinite, exactly the sets of
+\cref{thm:alltimes} occur. The $\mu_i$ may be
+symmetric, purely atomic and arbitrarily close to
+the unit mass at zero in total variation. Their
+transforms can be bounded uniformly away from
+zero. For separable $G$ they can simultaneously
+have full support, as can all nonzero allowed
+powers.
+
+For finite $G$ even the one-service sets are
+finite unions of closed intervals and points
+including a final ray. In particular the set
+$\Z_{\ge0}$ is impossible.
+\end{theorem}
+
+\begin{proof}
+Closure follows by taking pointwise limits of
+positive definite functions. The limit is continuous
+and normalized, hence a probability transform by
+Bochner's theorem. The other necessities follow
+from convolution and the unit calls.
+
+For finite $G$ write $H$ for the subgroup generated
+by the support of the one law. Its transform is
+one precisely on the annihilator of $H$. Fourier
+inversion of its powers gives real signed masses
+supported on $H$ that tend to the strictly positive
+uniform masses there as $t\to\infty$. Each is a
+finite sum of real exponentials in $t$, hence has
+only finitely many zeros in any fixed compact
+interval unless identically zero. This proves the
+assertion in the finite case.
+
+\claim{Use only square-free witnesses.}
+Let $G$ be infinite. In \cref{lem:finiteforbidden}
+all variables can be taken of square zero. The
+initial variables have that property, taking
+disjoint copies preserves it and every new
+variable has square zero. For one forbidden
+neighbourhood set the unused variables in a
+failed monomial to zero. Thus in some $h\ge1$
+variables the failed index is $\mathbf1=(1,\ldots,1)$.
+Use \cref{lem:completiontimes} to obtain
+\[
+       \exp Q(t)=\sum_{\gamma\ge0}c_\gamma(t)x^\gamma ,
+         \qquad c_{\mathbf1}(t)\le-\delta
+                      \quad (t\in\overline U)
+\]
+on the compact closure of a neighbourhood as
+before. All coefficients are nonnegative on $S$.
+Take a countable list of such tests covering the
+complement.
+
+\claim{Small symmetric steps.}
+Use the Banach algebra of absolutely summable real
+atomic measures on $G$, with convolution. Substitute
+$x_j=z\delta_{g_j}$ for some $g_j\in G$ and a
+small real $z>0$. The exponential becomes
+\[
+         A_t=\sum_\gamma c_\gamma(t)z^{|\gamma|}
+                               \delta_{\sum\gamma_j g_j}.
+\]
+When $2G$ is infinite use $A_t*\check A_t$, with
+$\check A_t$ the reflection in zero. When $2G$
+is finite use $A_t$ alone with all $g_j$ in
+the infinite kernel of doubling. This too is
+symmetric. In either case divide by the total
+mass, positive by the exponential formula.
+The resulting stage is a convolution exponential
+of a real symmetric mass-zero measure linear
+in $t$. Its norm before exponentiation is at
+most $C z |t|$ for small $z$, uniformly over
+the choices of points, by absolute convergence.
+It is a probability at each allowed parameter.
+Its Fourier transform is the exponential of a
+real function.
+
+\claim{A unique term at low total degree.}
+Write $y=\sum_j g_j$. Given any finite $D\subset G$
+including zero, choose the points so that the
+only term of total degree at most $h$ located
+in $y+D$ is the one from $\mathbf1$ in the first
+factor and the constant in the second if present.
+Here terms refer to the unnormalized expression.
+
+Indeed, when $2G$ is infinite, choose $g_j$
+independently and uniformly from a large finite
+set on which doubling is injective. With indices
+$\gamma,\beta$ in the two factors, a competing
+term would require
+\begin{equation}\label{eq:avoidgroup}
+          \sum_j(1-\gamma_j+\beta_j)g_j\in -D,
+                   \qquad |\gamma|+|\beta|\le h .
+\end{equation}
+If some position is unused its coefficient is
+one. If none is unused, each occurs once, and a
+competitor uses a reflected position with coefficient
+two. Condition on the other points. Each constraint
+has probability at most $|D|$ divided by the size
+of the sampling set. There are just finitely many.
+For $2G$ finite sample instead from its doubling
+kernel and omit $\beta$. Every competitor then
+has an unused position. The same bound applies.
+
+\claim{Allow arbitrary older records.}
+Before the new stage let $\rho_t$ denote the
+current signed measure of mass one. It depends
+continuously in norm on $t$. Choose a finite
+$K\subset G$ with $\rho_t(K)\ge 1/2$ throughout
+$\overline U$, by uniform approximation on a compact
+set by finite supports. Test the new product on
+$y+K$ before applying the stage normalizer. The
+designated term contributes at most $-\delta z^h/2$.
+All higher degrees together contribute $O(z^{h+1})$
+in absolute value uniformly by absolute convergence
+and the bound on $\|\rho_t\|$. Choose $z$ so
+small that this is less than $\delta z^h/8$.
+Next choose a finite $F\supset K$ outside of
+which the total variations of $\rho_t$ are so
+small that their products with the uniformly
+bounded absolute sum of the low degrees cost
+less than $\delta z^h/8$. Use $D=K-F$ in
+\eqref{eq:avoidgroup}. All other low degrees can
+reach $y+K$ only using this small tail. Thus the
+new signed measure has strictly negative mass on
+$y+K$ with a uniform margin on $\overline U$.
+
+\claim{Preserve the past.}
+At stage $l$ require the norm of its logarithm
+at every unit vector to be at most $\epsilon 2^{-l}$.
+Also require that at each earlier test $i<l$ the
+change of the tested mass over $\overline U_i$
+be less than $2^{i-l-1}$ times its original
+negative margin. There are finitely many such
+requirements, possible by making $z$ small before
+choosing the points. The logarithms sum absolutely
+in norm, yielding a continuous real Fourier
+logarithm bounded by $\epsilon |t|$, and at least
+half of every negative margin persists. The
+distance to the unit mass at each unit parameter
+is at most $e^\epsilon-1$ in variation norm.
+Fourier uniqueness excludes all forbidden
+parameters.
+
+For a countable dense list one can interleave
+additional stages of symmetric Poisson jumps to
+each listed point and its negative, with intensity
+a small positive multiple of $|t|$ chosen under
+the same bounds. At allowed times each ordinary
+stage has positive mass at zero from the constant
+term, and the product of these lower bounds is
+positive. Indeed the sum of absolute values of
+the logarithms of the normalizing masses can
+also be taken summable by the same $O(z|t|)$
+bound. The Poisson stages together have positive
+probability of exactly one prescribed jump and
+no others at $t\ne0$. This gives full support.
+\end{proof}

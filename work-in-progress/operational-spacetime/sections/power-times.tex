@@ -1,0 +1,143 @@
+\section{All real block times}\label{sec:powertimes}
+
+For a positive duration $T$ with transform $H$,
+let $\Lambda(H)$ consist of all $t\ge0$ for which
+$H^t$ on the positive real axis is a probability
+Laplace transform on $[0,\infty)$. Include zero
+for the empty wait. This is the nonnegative version
+of the J{\o}rgensen set in this experiment.
+
+\begin{theorem}[Exact realization of admissible times]
+\label{thm:powertimes}
+For a nonconstant compactly supported positive
+duration the possible sets are exactly
+\begin{equation}\label{eq:powerset}
+                      \Lambda(H)=q^{-1} S,
+       \qquad S\text{ a numerical semigroup},
+                         \qquad 0<q\in S .
+\end{equation}
+The representation by $q,S$ is unique. Each such
+set occurs already for a finite law on positive
+integers with rational probabilities. It can also
+be realized by a smooth compactly supported density,
+or by a smooth density positive everywhere on
+$(0,\infty)$ with all exponential moments.
+\end{theorem}
+
+The integer restriction from complex zeros and
+the semigroup form for laws on elliptic algebraic
+hypersurfaces appear in Ercan
+\cite[Theorem B and Lemma 3.1]{ercan}, together
+with a bound on the denominator in terms of the
+degree. We include the one-dimensional argument
+for our half-line definition. The converse will
+use the simultaneous construction of
+\cref{thm:prescribe}.
+
+\begin{proof}
+\claim{A zero constrains all possible blocks.}
+Suppose $H$ has all exponential moments, so is
+entire. If a nonnegative variable $Y$ has
+transform $H^t$ on $(0,\infty)$, its transform
+$F$ also extends to an entire Laplace transform.
+Indeed on its open interval of finiteness it agrees
+by real analyticity with $H^t$. If the left endpoint
+were finite, $H$ is positive there and $H^t$ is
+analytic on a neighbourhood. At a point $s$ just
+to the right of the endpoint, the Taylor series
+in $u$ of $F(s-u)$ then converges strictly across
+the endpoint. Its terms are
+$\mathbb E[e^{-sY}Y^j]u^j/j!$. Monotone convergence
+would give a finite transform beyond the endpoint.
+
+Now $F'H=tH'F$ holds on the entire plane.
+At a zero of $H$ of multiplicity $m$, the
+logarithmic derivative forces $mt$ to be a
+nonnegative integer. A nonconstant bounded $T$
+has such a zero. Otherwise write $H=e^G$ with
+$G$ entire, $G(0)=0$. On $|z|=r$,
+$\Re G\le r\|T\|_\infty$ and its circle mean is
+zero. The degree $j\ge1$ Taylor coefficient of
+$G$ is bounded by $2\|T\|_\infty r^{1-j}$ by
+taking the $j$th Fourier coefficient of the
+nonnegative function $r\|T\|_\infty-\Re G$.
+Thus $G$ is linear, forcing zero variance.
+
+In consequence $m\Lambda(H)$ is an additive
+submonoid of the nonnegative integers containing
+$m$. Divide by its gcd to get $S$ and let $q$
+be $m$ divided by the same gcd. The resulting
+monoid is cofinite, since modulo $q$ it generates
+and hence fills the finite cyclic group. Use one
+representative of each residue and add copies of
+$q$. The generated group of $\Lambda(H)$ is
+$q^{-1}\Z$, proving uniqueness.
+
+\claim{Realize the entire set.}
+Take $P$ from \cref{thm:prescribe}. It is positive
+on the nonnegative real axis, since a positive
+integer power has nonnegative coefficients and
+positive constant term. For a finite law strictly
+away from zero put
+\[
+                L(s)=e^{-s}P(e^{-s}),\qquad H=L^q .
+\]
+Then $H$ represents a probability on positive
+integers. A simple nonzero root of $P$ supplies a
+zero of order exactly $q$ for $H$, hence every
+admissible $t$ has $qt=j$ integral. Its only
+possible law has transform $L^j$. Uniqueness of
+Laplace transforms for finite signed measures forces
+the coefficient test in \cref{eq:prescribepoly},
+so this gives exactly \eqref{eq:powerset}.
+
+For either smooth version replace $e^{-s}$ in front
+of $P$ by the transform of $\epsilon V$ where $V$
+is positive, with all exponential moments. Use a
+smooth density supported in $[1,2]$ or a density
+proportional on $v>0$ to $\exp(-v^2-1/v)$, extended
+by zero. The chosen simple zero survives for small
+$\epsilon$, by convergence to one of the extra
+factor there. All allowed powers remain probabilities
+by convolution. Each excluded integer $j$ of $S$
+has a negative coefficient in $P^j$. Integrate the
+smoothed signed measure against a continuous
+nonnegative bump isolating that coefficient.
+For small $\epsilon$ the integral is still negative,
+simultaneously for the finite set of gaps. This
+proves exact exclusion. The constant coefficient
+gives positivity on the full open half-line in the
+second version.
+\end{proof}
+
+\begin{corollary}[Operational dates and possible waits]
+\label{cor:tickcalendar}
+Let $A\subset S$ be any two numerical semigroups.
+There is a one-station service satisfying
+\cref{thm:triangle} with precisely $A$ as its set
+of return dates and precisely $S$ as its set of
+nonnegative real numbers of ticks admitting a
+probability law. All nonempty returns can have
+smooth full-support densities and all exponential
+moments.
+\end{corollary}
+\begin{proof}
+Use the last construction for $S$. Take one loop
+of transform $L^a$ for each member $a$ of a finite
+positive generating set of $A$. The return laws
+distinguish precisely the dates because $0<L(s)<1$
+at each positive argument. The gcd is one and the
+growth linear. The admissible real powers of $L$
+are exactly $S$, by applying \cref{thm:powertimes}
+to $H=L^q$. Each edge qualifies as a light
+reference in the race experiment.
+\end{proof}
+
+In particular, even with a primitive arithmetic
+unit, a finite script may not offer a physical
+one-tick motion. It can happen that a one-tick
+law exists but cannot be called, or that there is
+no such probability law. Choosing the same
+$A$ and changing $S$ leaves all return equalities
+unchanged. The serial winner data distinguish these
+possibilities.

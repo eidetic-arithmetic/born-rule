@@ -1,0 +1,178 @@
+\section{How much time information can angular detectors replace?}
+\label{sec:nullranks}
+
+The five-velocity theorem of \cite{nullphysics} uses
+calibrated displays and proper lengths to recover all
+twenty curvature coordinates and the nine visible
+matter coordinates in \eqref{eq:nullbase}. We now
+price a mixed experiment with the volume clock only.
+Keep $R$ unrestricted and $Z$ unknown up to a multiple
+of $g$, equivalently use $(R,B\bmod g)$ as the
+twenty-nine parameters. The trace in $Z$ is invisible
+since every link is null. The parameter count is real
+even for positive matter. Positive combinations of
+squares of timelike covectors have interior in the
+symmetric tensors, since a quadratic form zero on
+that open cone vanishes identically. Small independent
+changes of $R$ and $B$ therefore occur near an interior
+example when the material scale is nonzero.
+
+At a detector velocity read either the full sky
+$D_U$ or just its angular differences, as in
+\cref{sec:masks}. We count independent scalar
+fourth-order data. The instruments can retain linear
+combinations of moments, and when using a finite list
+of apertures they can select actual rows of full rank
+from the list. A timelike supplement is one reading
+of $K$ in \eqref{eq:diamondsecant}. We first allow
+arbitrary additional ray settings for such supplements.
+
+\begin{theorem}[Angular ranks and timelike supplements]
+\label{thm:nullrank}
+The maximum ranks with $m$ detector velocities, and
+minimum numbers of timelike supplements for recovery,
+are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$m$ & 1 & 2 & 3 & 4 & 5 or more\\
+\midrule
+Full sky rank & 9&17&23&27&29\\
+Differences rank & 8&16&22&26&28\\
+Supplements for full skies &20&12&6&2&0\\
+Supplements for differences & impossible &13&7&3&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m\le4$ take independent velocities. For $m=5$
+add a velocity with all four coefficients nonzero
+in their basis. Whenever recovery is possible, a
+total of twenty-nine scalar data suffice and are
+necessary.
+\end{theorem}
+\begin{proof}
+\claim{Removing the dipoles.}
+Consider the kernel of the angular differences.
+Put $W=\spn(U_1,\ldots,U_m)$, first with $m\le4$.
+The odd part says $B(U_i,z)=0$ on $U_i^\perp$.
+The $U_i$ are thus eigenvectors of the raised tensor
+with a common eigenvalue, since no two are orthogonal.
+Subtract a metric multiple. The representative now
+annihilates $W$ and has $(4-m)(5-m)/2$ free entries.
+
+\claim{The remaining quadratics.}
+For each $i$ the kernel condition becomes
+\begin{equation}\label{eq:electric}
+   8R(z,U_i,w,U_i)=B(z,w)+c_i g(z,w)
+                        \qquad(z,w\perp U_i).
+\end{equation}
+Evaluating on the projection of another velocity onto
+$U_i^\perp$ gives a common $c_i=c$, by symmetry of
+the sectional numerator and equality of the two
+squared projection lengths. For one velocity simply
+use its own $c$. Extend the $U_i$ to a basis. The
+restrictions of $R$ to $U_i\wedge T_o$ specify six
+entries apiece, with exactly one overlap per pair.
+Indeed the projected basis vectors give a basis of
+each perpendicular, and only the diagonal at the
+common bivector is shared. The Bianchi relation in
+four dimensions involves only disjoint index pairs.
+Thus for every allowed $B,c$ there are exactly
+$20-6m+\binom m2$ remaining curvature degrees of
+freedom. The free $c$ itself adds one to the kernel.
+Subtracting from twenty-nine gives the second rank row.
+
+For four velocities $B=0$ in this representative.
+A constant curvature tensor
+\[
+ R_\kappa(x,y,z,w)=\kappa\big(g(x,z)g(y,w)-g(x,w)g(y,z)\big)
+\]
+realizes $c=-8\kappa$. Subtract it. The remaining three
+entries
+$H_{12,34},H_{13,24},H_{14,23}$, denoted $a,b,d$,
+satisfy $a-b+d=0$. The fifth velocity has the same $c$
+before subtraction. Writing it as $u$ in this basis,
+evaluate the residual on $(U_1,u,U_2,u)$ and
+$(U_1,u,U_3,u)$. One obtains
+$u_3u_4(b+d)=u_2u_4(a-d)=0$, forcing all three to
+vanish. This is the disjoint-pair argument of
+\cite{nullphysics}. Constant curvature itself always
+escapes the differences.
+
+\claim{One absolute coefficient.}
+Taking the spatial trace of \eqref{eq:electric} gives
+$8P(U_i,U_i)=\tr_g B+3c$ for every tested velocity.
+The $A(U_i,U_i)$ therefore agree, so in this kernel
+the full signals all equal the same constant
+$(c-96A(U_i,U_i))/48$. There is exactly one more rank.
+Indeed with $B=0$ and curvature $R_\kappa$ the value is
+$-\kappa/12$, since $A(U,U)=-\kappa/24$. The ranks
+cannot increase on dependent configurations. Larger
+minors vanish on the dense set of generic velocity
+tuples and hence everywhere by continuity in local
+frames.
+
+\claim{Paying for what is missing.}
+With the whole curvature known, one full sky determines
+$B\bmod g$ by \eqref{eq:nullbase}. Two distinct skies
+of differences also suffice. In the representative
+annihilating the two velocities, the restriction of
+$B$ to the first perpendicular must be scalar in the
+kernel and must vanish on the spatial projection of
+the second velocity. Hence $B=0$. In contrast,
+$B=U^\flat\otimes U^\flat$ gives an invisible constant
+for one difference sky even if $R$ is known.
+In every possible case the full collection of timelike
+readings spans the curvature dual by
+\cref{thm:diamondsecants}. Linear elimination therefore
+supplies exactly the missing number of readings.
+Fewer cannot suffice by the linear kernel argument
+also used in \cref{thm:diamondbudget}.
+\end{proof}
+
+\subsection{Which balance law is being tested?}
+
+Averaging over solid angle gives, by
+\eqref{eq:nullbase} and \eqref{eq:nullvolume},
+\begin{align*}
+ \overline F_U
+    &=\frac{P(U,U)}{36}-\frac{\mathcal R}{144}
+      -\frac{Z(U,U)}6-\frac{\tr_g Z}{24},\\
+ \overline D_U
+    &=\frac{P(U,U)}{90}-\frac{\mathcal R}{240}
+      -\frac{Z(U,U)}6-\frac{\tr_g Z}{24}.
+\end{align*}
+In the second line the mean is taken after recovering
+the angular polynomial, even if $\rho$ was nonuniform.
+
+\begin{corollary}[The clock changes the inferred coupling]
+\label{cor:coupling}
+Equal means across \emph{all} velocities at fixed
+volume time through the measured order are equivalent
+to $P-15Z$ being pure trace. Equal means at fixed
+proper length are equivalent to $P-6Z$ being pure
+trace. The serial reading $K(U,2U)$ converts the
+first measured mean to the second by subtracting
+$K(U,2U)/6$ at that velocity.
+\end{corollary}
+\begin{proof}
+Use the two formulas and polarize on the open timelike
+cone. The conversion follows from
+\cref{thm:diamondsecants}. In either test comparing
+ten velocities whose quadratic evaluations span the
+symmetric dual suffices, by the same polarization
+argument. Such choices exist in every open set.
+With fewer than ten, equality to a common unknown
+mean gives fewer than nine linear constraints, so
+does not force the trace-free equation.
+\end{proof}
+
+With conservation of $Z$ throughout a connected domain,
+the contracted Bianchi identity changes a pure-trace
+condition $P-bZ=\phi g$ into
+$G+\Lambda g=bZ$ for a constant $\Lambda$, with
+$G=P-\mathcal R g/2$. Equal means in a fixed material
+state are an additional dynamical law in either case.
+No equality is forced by covariance. The numerical
+difference between six and fifteen is a physical cost
+of using the wrong time calibration for that law.

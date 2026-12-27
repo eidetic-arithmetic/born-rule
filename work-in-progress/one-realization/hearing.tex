@@ -1,0 +1,507 @@
+\section{One complex measurement recovers the local experiment}\label{sec:hearing}
+
+We now give an inverse result for the measured quantum
+amplitude itself. There is no rank requirement on the
+incoming charged column. It can vanish. We will use
+neither stationarity nor a family of solutions with the
+metric jet held fixed. We vary the two backgrounds in a
+comparison at fixed input. The result will distinguish
+exactly the internal freedoms lost by this type of
+observation.
+
+In the compact laboratory of \cref{th:propagatepair} on
+$\R^{1+3}$ use a compactly supported smooth incoming $z$.
+Take a coordinate ball with fixed time orientation, spin
+and internal conventions. We are given the germ at zero of
+\begin{equation}\label{eq:hear}
+  {\cal I}(u,v)=(K(b+u),K(b+v)),\qquad u,v=(h,a)
+\end{equation}
+for arbitrary smooth compact changes on the ball. Here
+$h$ is \emph{additive in the covariant metric entries},
+$a$ additive in the potential. This calibration, the common
+action unit and the relative phase between the arms matter.
+The unperturbed entries of $b$ are unknown. We prove results
+using bounded order derivatives of \eqref{eq:hear}. Bounds
+on derivative order do not bound spatial resolution or the
+number of tests.
+
+\begin{theorem}[Metric and connection from the second comparison]\label{th:hearing}
+The second order Taylor data of \eqref{eq:hear} give the
+absolute metric and the connection locally up to gauge.
+With the internal directions of the controls kept fixed
+they give the adjoint connection exactly and the entire
+curvature, including the central part. Only a local exact
+central form is left in the potential. No source, material
+coordinate or curvature regularity condition is needed
+beyond smoothness and the spacelike chart. The zero set
+of the visibility loss alone gives the metric and curvature
+up to a common \emph{constant} positive factor and the
+adjoint connection exactly. Even that constant is fixed
+by the zeros wherever the noncentral curvature is nonzero.
+\end{theorem}
+\begin{proof}
+Write $\mathcal Z$ for the real linear space of directions
+with zero quadratic visibility loss at the origin. By
+\cref{th:force,th:reset} it is exactly the kernel of
+$a'\mapsto D_{a'} S_b$, using $a'$ for both kinds of
+entries. This is where the two occupied preparations
+give more than a ray on one solution.
+
+\paragraph{All local multiples of a silent change.}
+A smooth pair $(h,a)$ has
+\begin{equation}\label{eq:localnull}
+          f(h,a)\in\mathcal Z\quad\text{for all } f\in C^\infty_c
+       \quad\Longleftrightarrow\quad
+                   h=w g,\qquad a=0 .
+\end{equation}
+In fact apply the polarized Green formula in the proof of
+\cref{th:force} to arbitrary free incoming packets on this
+background. Zero scattering derivative implies the integral
+of their mixed stress and current paired with $f(h,a)$
+is zero. Use \cref{pr:four} to move derivatives off the
+variation. Thus the paired expression vanishes pointwise
+for all such waves. Values and spatial first derivatives
+at a point can be prescribed freely, by taking smooth
+Cauchy data near that point, cutting off and solving
+backwards. Use the same wave in both slots. Hold its
+nonzero value fixed and change its covariant derivative
+by $i k_\mu s$, where $k$ is null and $C(k)s=0$, choosing
+the value itself to be $s$. This changes no current and
+is allowable by the Weyl equation. The stress changes by
+a nonzero multiple of $k_\mu k_\nu$, since $s^* C^\mu s$
+is a nonzero multiple of $k^\mu$ for a single internal
+position and a spinor in that kernel. The last assertion
+follows immediately on a null axis in the Pauli basis.
+Hence $h$ vanishes on all null vectors. Testing $(1,n)$
+and $(1,-n)$ for every unit $n$ in an orthonormal frame
+makes $h$ a multiple of $g$.
+
+The stress term now drops out by its trace. Arbitrary values
+and polarization give $\sum C^\mu\otimes\pi a_\mu=0$.
+The four matrices are a basis and $\pi$ is faithful, giving
+$a=0$. Conversely compact conformal changes with fixed
+potential have identical $S_b$ by \eqref{eq:weights} and
+the unchanged ends. This proves \eqref{eq:localnull}.
+
+\paragraph{Recovering even the central curvature.}
+We have the metric line field by \eqref{eq:localnull}.
+For arbitrary compact internal parameters $e$ we have
+$(0,\dd e+[A,e])\in\mathcal Z$ by invariance at the ends.
+Any two candidate adjoint connections satisfying this test
+have difference killing all $e$, since their difference
+is algebraic and $e$ may be multiplied by any $f$.
+Thus the adjoint connection is unique. The value of $A$
+is fixed modulo the centre. Likewise
+\[
+          (\mathcal L_v g,\iota_v\mathcal F)\in\mathcal Z
+\]
+for all compact $v$, by a coordinate change and a
+compensating internal one. Suppose $g'=\beta g$ and $\mathcal F'$ also pass
+all these tests for the same zero space, with $\beta>0$.
+Subtract the test for $\beta v$ with the first data from
+the test for $v$ with the second data. The result is
+\[
+   \big(v(\beta)g-2\,\dd\beta\odot v^\flat,\
+                    \iota_v(\mathcal F'-\beta\mathcal F)\big)
+                                          \in\mathcal Z
+\]
+where $\odot$ is the symmetric product. It is algebraic
+in $v$. By \eqref{eq:localnull} the second entry vanishes
+and the first is pure trace. The rank of
+$\dd\beta\odot v^\flat$ is at most two, so it has to
+vanish for all $v$. Hence $\beta$ is constant and
+$\mathcal F'=\beta\mathcal F$. The known adjoint curvature
+fixes the constant wherever that curvature is nonzero.
+
+\paragraph{An absolute measurement on the silent line.}
+Choose any representative $n$ of the metric line and
+write $g=\gamma n$. Make the additive change $s f n$
+and keep $A$ fixed. Then $g_s=(1+s f/\gamma)g$. The
+packet scattering is exactly unchanged for small $s$,
+as is the integrated gauge term. Thus the negative
+argument of $\mathcal I(0,(s f n,0))$ divided by $2\pi$
+in the branch through zero is the change of the curvature
+integral. Write $q=f/\gamma$. Direct conformal change of
+the scalar curvature and integration of the Laplacian
+give
+\[
+   \int \rho_g\left(s q R_g+
+              \frac{3s^2}{2(1+s q)}
+                       g^{-1}(\dd q,\dd q)\right)\dd^4x .
+\]
+Indeed use the trace of the Schouten change in
+\cref{sec:one} with conformal exponent $\log(1+s q)/2$.
+The polarized second derivative therefore has leading
+gradient coefficient
+\begin{equation}\label{eq:scaleheard}
+          3\rho_g\gamma^{-2}g^{\mu\nu}
+                    =3\gamma^{-1}\rho_n n^{\mu\nu}.
+\end{equation}
+It is known pointwise. For instance integrate the polarized
+expression by parts in the first argument and use an
+arbitrary Hessian with zero value and first derivatives
+in the second. This determines $\gamma$. With the metric
+known, the coordinate tests determine the whole curvature
+by \eqref{eq:localnull}. Two candidate potentials now differ
+by a closed central one-form, locally an exact one, proving
+the assertion.
+\end{proof}
+
+There are two calibrations in this result. The zeros test
+only equality of comparisons. A common gain on the curvature
+term would rescale \eqref{eq:scaleheard}. If all metric
+pulses are instead specified as relative scalar gains
+$g_s=(1+s f)g$, the same phase comparison directly gives
+$3\rho_g g^{\mu\nu}$ without first finding the silent
+line. This matrix density determines $g$ by its determinant
+in dimension four. In either version no stress expectation
+of the absolute vacuum has been assigned.
+
+\subsection{How many variations reveal a charged preparation?}
+
+On the five roles of \cref{th:words} use the respective
+internal dimensions $d_j=3,6,1,3,2$ and circle weights
+$q_j=-4,1,6,2,-3$. At a cut write $Z_j(y)$ for the
+$2d_j$ by three matrix of density-normalized amplitudes of
+the propagated signal, one column for each family, and put
+\[
+                        D_j(y,y')=Z_j(y)Z_j(y')^* .
+\]
+Fix a local gauge for the connection determined above.
+
+\begin{theorem}[Recovery of all correlations seen by the field pulses]\label{th:hearstate}
+On a sufficiently small neighborhood the same Taylor data,
+now through order three in the gauge changes, determine
+all five $D_j$ on a small spatial ball. Consequently the
+signal on a smaller spacetime neighborhood is determined
+up to one constant $\U(3)$ on each of the five family
+indices. No rank assumption on any $Z_j$ is required.
+These five ambiguities really preserve even the full
+kernel \eqref{eq:hear} when applied globally. Apart from
+the metric, coordinate and frame conventions, this is
+all the ambiguity locally.
+\end{theorem}
+
+\begin{proof}
+Use two gauge changes on disjoint pieces of an earlier
+cut, then one current reading at a later point. Two
+distinct arrival directions will give both quadratures
+even though the measured derivative of the phase is real.
+
+\paragraph{Reading with spin and internal matrices.}
+Use one derivative in the second slot of \eqref{eq:hear}
+on the diagonal. By \cref{th:force} this measures the
+signal current after subtracting the now known pure gauge
+variation of $I_{\rm b}$. The same holds after any earlier
+gauge changes, by differentiating on the diagonal before
+setting the changes to zero. At a given station the
+accessible Hermitian matrices on the signal are the real
+span of
+\begin{equation}\label{eq:simplemat}
+       \sigma_i\otimes B,\qquad
+       i=0,1,2,3,\qquad B=-i\pi X,\quad X\in\mathfrak g .
+\end{equation}
+Indeed the four clock components after the density
+identification span all Hermitian two by two matrices.
+Scalar conversion factors are known and nonzero. At a
+cut the same matrices times $i$ with smooth spatial
+multipliers can be used as infinitesimal rotations before
+the reading. A connection variation in the Weyl equation
+in density coordinates is multiplication by
+$-(C^0)^{-1/2} C^\mu (C^0)^{-1/2}\otimes\pi a_\mu$ in
+$\partial_t z$. The displayed four matrices are available
+by pointwise inversion and sign choice.
+
+To make this assertion about derivatives precise, use
+smooth time bumps of integral one on disjoint successive
+intervals shrinking to the cut. Differentiating once in
+each strength inserts the corresponding multiplication
+in chronological order separated by unperturbed evolution.
+This follows by successive Duhamel formulas. Each insertion
+is order zero and its spatial Sobolev bounds after removal
+of the time bump are uniform. On smooth inputs the short
+intervening propagations tend to identity in every fixed
+Sobolev norm by the equation. Integrating the bumps
+therefore gives the ordered products, with all required
+spatial derivatives on smaller balls. The argument also
+works in the conjugate slot. One may take the last readout
+pointwise by smooth smearing and passage to the limit.
+Only derivatives at zero for each fixed bump are used.
+No infinite-energy pulse is added as a physical state.
+
+\paragraph{The three internal factors.}
+We need a homogeneous span, since the two changes will
+act on different sides of the current. Let $B,B',B''$
+range independently over the matrices in \eqref{eq:simplemat}
+on a single fifteen. Then
+\begin{equation}\label{eq:triplemat}
+    \operatorname{span}_{\C}\{ B'' B B'\}
+                   =\bigoplus_{j=1}^5\operatorname{Mat}_{d_j}(\C).
+\end{equation}
+Here is a direct proof. Complexify the two simple ideals.
+On the joint role the products with one letter from
+one ideal and two from the other give all traceless
+matrices there and vanish on the other four roles.
+Indeed two traceless matrices in either simple fundamental
+factor span all matrices by products of matrix units,
+allowing a diagonal difference for an off-diagonal entry.
+
+To obtain identities on the three roles carrying colour,
+write $E_{ij}$ for a three by three matrix unit and $Y$
+for the diagonal circle weight. Sum the three cyclic
+index changes of $E_{12}E_{23}E_{31}$. This gives identity
+in the fundamental and zero on the dual, since there the
+order reverses under negative transpose. Reverse each
+product to give zero on the fundamental and minus
+identity on each dual. Finally sum $E_{ij}E_{ji}Y$ over
+$i\ne j$. On each colour role this gives twice its circle
+weight times identity. The two dual weights differ. Thus
+we have all three separate identities. To separate the
+two traceless dual blocks take $Y^2 X$ and $Y[X_1,X_2]$
+for colour generators and subtract the known joint
+block. Commutators span the simple algebra and the two
+weights are distinct and nonzero. The weak-only role
+is now separated by the two weak factors times $Y$,
+again subtracting the joint block. Finally $Y^3$ supplies
+the last scalar. This proves \eqref{eq:triplemat}.
+For an integer check, the $12^3$ ordered products of
+the generators in \cref{lem:rankone}, omitting a common
+scalar, have rank 59 modulo 13 at $i=5$.
+
+\paragraph{Two converging rays.}
+For distinct sufficiently close points $y,y'$ on the
+earlier cut in a small ball, there is a later $x$ in
+the laboratory on both local future null cones. Take
+short timelike coordinate lines above a segment joining
+the points. The first arrival times vary continuously
+by the local null geodesic parametrization and transversality
+to a timelike line, including at each starting point by
+the local cone bounds. Their order reverses between the
+ends. Keep the entire construction in a convex normal
+neighborhood. The arrival directions are distinct, since
+a single generator traced backwards meets the cut just
+once.
+
+We describe how the variation near $y$ enters the
+reading. Use as spatial profile a bump equal to one at
+$y$ times $\cos(l\phi_0)$, where $\phi_0$ is a real
+linear phase zero at $y$ in local coordinates with
+nonzero spatial covector chosen along the required
+characteristic. First take the limit of short time
+insertions for fixed $l$, then let $l$ tend to infinity.
+At $x$ the variation for an early generator $i S\otimes B'$
+has limit on role $j$
+\begin{equation}\label{eq:onearrival}
+   i (u v^* S\otimes T_j B'_j)\,Z_j(y).
+\end{equation}
+Here $S$ is any Hermitian spin matrix. The nonzero spin
+column $u$ spans the characteristic kernel at arrival,
+$v^*$ is a nonzero row at the start, common across roles,
+and $T_j$ is the internal parallel transport. All are
+determined by the local background. A second variation
+near $y'$ has analogous data $u',v',T'_j$ and generator
+$iS'\otimes B''$. The two initial supports can be
+taken disjoint.
+
+For completeness we justify this limit. Use geometric
+optics for the two branches in the proof of
+\cref{lem:movesea}. For initial phase $\phi_0$ solve each
+eikonal equation by characteristics on a short tube. The
+projection of the ray family is nonsingular for short
+time by the inverse function theorem. In
+$e^{i l\phi}\sum_{m=0}^N l^{-m}a_m$ the highest coefficient
+sets the leading amplitude in the corresponding eigenbundle.
+The complementary component of the next amplitude is
+obtained by dividing by the spectral gap. The projected
+equation is a transport along the ray, since projecting
+a derivative of the principal matrix between the branch
+projections gives the derivative of the scalar eigenvalue
+times the projection. In particular the internal connection
+is contracted with the ray tangent. The remaining terms
+act on the spin line alone. The leading transport is
+invertible on that line times the internal fibre, giving
+exactly the rank-one spin factor and $T_j$ in
+\eqref{eq:onearrival}. For the two branches take the
+initial projections of the input, then at each higher
+order choose the two free projected initial values to
+cancel the sum of the prescribed complementary values.
+The initial data are thus matched to the required order.
+
+Only the chosen branch arrives at $x$ from the first
+support, after shrinking the bump. The phase is constant
+on each ray by homogeneity, hence zero at $x$ on the
+chosen ray. Replacing $\phi_0$ by $-\phi_0$ uses the
+opposite branch with the same ray and projected transport,
+as is also seen by negating the entire eikonal phase.
+Thus the real cosine gives the full indicated amplitude.
+For fixed spatial Sobolev order $s>3/2$ the residual
+tends to zero in that norm for $N$ sufficiently large.
+Each spatial derivative costs at most one power of $l$
+and the transport recursion cancels all preceding powers.
+Supports stay in the tubes by construction. Energy
+estimates on the short slab and Sobolev embedding give
+the assertion for exact solutions. Short times here may
+be chosen uniformly on a smaller compact patch and the
+compact set of unit directions.
+
+\paragraph{The mixed derivative.}
+No term with both early insertions on the same side
+survives, since the earlier spatial supports are disjoint
+and the short time limit was taken first. The mixed
+derivative of the current for $S_0\otimes B$ at $x$ is
+therefore twice the real part of
+\begin{equation}\label{eq:twoarrival}
+ (u'^* S_0 u)\sum_j\tr\left[
+  \big(S' v' v^* S\otimes B''_j (T'_j)^* B_j T_j B'_j\big)
+                            D_j(y,y')\right] .
+\end{equation}
+The two arrival spin lines differ by the one-to-one
+correspondence between null directions and the kernels
+of the clock on them. For independent $u,u'$,
+$u'^* S_0 u$ covers $\C$ as $S_0$ ranges over Hermitian
+matrices, by choosing an off-diagonal entry in the basis
+of these two columns. Thus the sum is measured as a
+complex number. The complex span of $S'v' v^* S$ is all
+two by two matrices. The internal triple products with
+the inserted transports still span all the role blocks.
+Indeed the transports approach identity as the small
+ball shrinks, and a nonzero minor in \eqref{eq:triplemat}
+stays nonzero. All spin and internal choices in this
+argument are independent. The nondegenerate trace pairing
+now gives every entry of $D_j(y,y')$. Smoothness gives
+the diagonal.
+
+Finally the entries of $D_j$ are the Gram data of the
+three-component rows over all the points of the ball.
+Two realizations therefore differ by one isometry on their
+spans, extending to a constant unitary of $\C^3$. Forward
+and backward uniqueness on a smaller domain of dependence
+gives the spacetime assertion. Conversely any constant
+unitary on each family space commutes with the full packet
+evolution and with the flat filled projection. It just
+conjugates the entire determinant in \eqref{eq:pairdet},
+leaving the answer unchanged. This proves necessity of
+the stated ambiguity even with arbitrarily high orders.
+\end{proof}
+
+\subsection{One additional basis is enough}
+
+The ambiguity of \cref{th:hearstate} is large compared with
+the commutant of pair insertion. We ask how many different
+extra bases the experiment actually needs in order to
+resolve it. Allow a change $V$ of basis on the internal
+words in just one of the three insertions. This replaces
+its matrix $B$ by $V^* B V$. It can be used in the
+readout, or in one of the earlier changes. Use the same
+$V$ in every such test.
+
+More explicitly the added instrument is a known smooth
+compact, order-zero skew perturbation in the density
+Hamiltonian evolution $\partial_t z$, made with the
+indicated conjugate in place of the usual generator.
+It can compare positions in different charge roles.
+It is an external packet operation in a chosen frame.
+There is no new term in $I_{\rm b}$. All the calculations
+for \eqref{eq:pairdet} apply with this insertion, since
+the principal symbol and common ends are unchanged.
+The first derivative on the diagonal for such an insertion
+is exactly its expectation in the propagated signal,
+with the same factor as in \eqref{eq:force}, by Duhamel's
+formula. In particular one can test it without assigning
+a dynamical field to the new setting. Without the
+permission for an extra basis the preceding ambiguity
+remains.
+
+\begin{theorem}[A single change of basis]\label{th:mixer}
+There is one price unitary $V$ available in the rational
+insertion algebra such that Taylor comparisons of order
+at most three, with at most one insertion in the changed
+basis per mixed derivative, determine the whole charged
+signal up to \emph{one} constant phase locally. No
+assumption that the signal spans its family space or
+meets any given role is required. One extra basis is
+minimal for a result on all signals using these controls.
+\end{theorem}
+\begin{proof}
+On the complex $45$ let $\mathfrak a$ be the complex
+span of the charge matrices, with identity on the
+families. It suffices that, writing $\mathfrak a_V=
+V^{-1}\mathfrak a V$, we have
+\begin{equation}\label{eq:mixall}
+    \mathfrak a\mathfrak a_V\mathfrak a+
+    \mathfrak a\mathfrak a\mathfrak a_V
+          =\operatorname{Mat}_{45}(\C)
+\end{equation}
+with products denoting linear spans. Indeed repeat
+\eqref{eq:twoarrival} with the full signal column and
+its outer product at $y,y'$. The two spin lines still
+give the complex coefficient, and the transports on
+the $45$ perturb the products in \eqref{eq:mixall}
+continuously from identity transports. Thus the full
+outer product at different spatial arguments is read,
+then also on the diagonal. Its only ambiguity on the
+whole ball is a common phase, including when the signal
+has zeros. Uniqueness of the Weyl evolution gives the
+same statement on a smaller neighborhood.
+
+Here is a reproducible finite certificate for
+\eqref{eq:mixall}. First allow all invertible $V$, using
+the inverse formula even when $V$ is nonunitary. Use
+three copies of the matrices of \cref{lem:rankone}
+in family order, with the ten pairs before the dual
+five. Omit the common factor $-i$. Work modulo 13 at
+$i=5$ on these Gaussian-integer matrices. For
+$0\le j,k<45$ take
+\[
+                  M_{jk}=(45j+k+11)^7\bmod 10009
+\]
+and reduce modulo 13. The following loop gives the
+certificate, with all spans by ordinary row reduction
+of flattened matrices.
+\begin{enumerate}
+ \item Invert $M$. For the twelve original matrices $G$
+ form the list $B=M^{-1}G M$ by conjugating each.
+ \item Keep the rows increasing the rank in the ordered
+ list of the 144 products $GG$, giving 57 matrices $H$.
+ \item Stack $G B G$ and $H B$ in lexicographic product
+ order. The $2412$ rows of length $2025$ have rank
+ $2025$.
+\end{enumerate}
+The complete calculation is in \texttt{check\_mixer.py}.
+In particular after clearing determinants a maximal minor
+is a nonzero polynomial over characteristic zero.
+
+The compact unitary group for the price is Zariski dense
+in the complex general linear group. For example the
+skew-adjoint real space is a real form of all matrices,
+and the Cayley map $Z\mapsto(I+Z)(I-Z)^{-1}$ is birational
+on its complexification. A polynomial vanishing on that
+real space would vanish identically by restriction to
+each coordinate line. We can moreover take $Z$ over
+$F$, since skew-adjoint matrices for the original
+$F$-price have a rational basis of real dimension
+$45^2$, by skew projection and multiplication of
+self-adjoint entries by $\delta$. In that basis the
+nonzero polynomial obtained from a minor by clearing
+Cayley denominators has degree at most $90\cdot2025$.
+Indeed $V,V^{-1}$ each have numerator and denominator
+of degree at most 45, and each row uses just one conjugate.
+Testing integer coordinates from zero to this degree
+therefore already suffices, by interpolation. There is
+also a short sampling bound. Choose the $2025$ integer
+coordinates independently and uniformly from $0$ through
+$364499$. A fixed nonzero minor as above fails with
+probability at most $1/2$, by the polynomial zero bound.
+One can test the resulting span exactly in the original
+basis, using a rational basis of the infinitesimal
+motions and field operations over $F$. The infinitesimal
+motions are given there by the linear centralizer, price
+and determinant equations. Thus the expected number of
+trials with the rank test is at most two. All denominators are invertible at skew-adjoint matrices.
+By \cref{th:insertion} the resulting unitary belongs to
+the rational algebra of the original insertions and price
+adjoints. The certificate supplies an existence and finite
+search argument. Its matrix $M$ itself is only used to
+prove nonvanishing. Minimality follows from the exact
+symmetries in \cref{th:hearstate}.
+\end{proof}

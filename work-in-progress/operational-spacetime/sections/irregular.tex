@@ -1,0 +1,213 @@
+\section{Exactly which lengths carry information?}
+\label{sec:irregular}
+
+For a known atomless reference one can give a
+criterion for \emph{every} schedule, and exhibit
+the danger of using arbitrarily high precision only
+on sparse lengths. Retain \cref{eq:diagonalraces},
+with $N_j\ge1$ independent observations at each
+offset. Assume the reference has finite positive
+variance. Its law and unit are fixed. Put
+\[
+ K_{j,k}(x)=\Pr\{S_{j+k}+x<S'_j\},\qquad
+                   x\in X=[0,\infty],\quad k=0,1.
+\]
+These are continuous on the compactified interval,
+with value zero at infinity.
+
+\begin{theorem}[A criterion for arbitrary schedules]
+\label{thm:schedule}
+For arbitrary positive finite probe laws, almost
+sure weak consistency is possible if and only if
+every nonzero finite real signed measure $\nu$ on
+$(0,\infty)$ with total mass zero satisfies
+\begin{equation}\label{eq:schedule}
+    \sum_{j\ge1}\ \sum_{k=0}^1
+              N_j\left|\int K_{j,k}\,d\nu\right|^2=\infty .
+\end{equation}
+Failure precludes even consistency in probability.
+Under the condition, expectations of continuous
+functions on $X$ can be consistently estimated by
+affine combinations of the empirical frequencies.
+\end{theorem}
+\begin{proof}
+A witness to failure gives two probabilities by
+normalizing its positive and negative parts.
+Mix both with the same law of full support to
+ensure all possible successes have positive
+probability under both models. If success is
+impossible at some entry both probabilities are
+zero. Failure is always possible by independence
+and exchangeability of the two length-$j$ sums.
+As in \cref{thm:racesampling}, the entries tend
+to $1/2$. The finite sum then bounds total relative
+entropy along the stream, proving necessity.
+
+For sufficiency work first on $X$. For a finite
+index set of coefficients $a_{j,k}$ consider the
+linear space of pairs
+\[
+       \left(c+\sum a_{j,k}K_{j,k},\
+                   (a_{j,k}/\sqrt{N_j})_{j,k}\right)
+               \quad\text{in } C(X)\times\ell^2 ,
+\]
+allowing all finite supports and constants $c$.
+Its continuous annihilators are precisely given
+by finite signed measures $\nu$ of total mass zero
+on $X$ with finite sum in \eqref{eq:schedule}, paired
+with the sequence $(-\sqrt{N_j}\int K_{j,k}\,d\nu)$.
+This follows by testing constants and individual
+coordinates, using the measure representation for
+the dual of $C(X)$. By Hahn--Banach, $(f,0)$ lies
+in the closure if every such measure annihilates
+$f$.
+
+All these measures have zero mass at infinity.
+Indeed $K_{j,0}\to1/2$ at every finite point by
+the central limit theorem, and the integrals must
+tend to zero. By the assumed criterion, evaluation
+of mass at zero is therefore injective on this
+space of measures. It has dimension at most one.
+If nontrivial, fix a generator $\nu_0$ and continuous
+functions $\chi_l$ bounded between zero and one,
+equal to one at zero and supported on $[0,1/l]$.
+Replace an arbitrary $f$ by
+\[
+            f_l=f-\frac{\nu_0(f)}{\nu_0(\chi_l)}\chi_l
+\]
+for sufficiently large $l$. The coefficient stays
+bounded since the denominator tends to
+$\nu_0(\{0\})\ne0$. Thus $f_l$ is annihilated and
+its expectations converge to those of $f$ at every
+allowed probe. In the trivial case take $f_l=f$.
+
+Approximate $(f_l,0)$ within $2^{-l}$ by a pair
+in the linear space. Apply the first coefficients
+to the empirical frequencies and add the constant.
+The bias relative to $f_l$ is at most $2^{-l}$ and
+the variance at most $4^{-l}/4$ by independence.
+Use successive approximations once the data they
+require are available, increasing the length if
+necessary. Summability gives almost sure convergence.
+For weak recovery apply this to a countable dense
+set of continuous tests of norm at most one.
+Clip the estimates to $[-1,1]$. Fit a probability
+on $X$ to the first $l$ values in a sum of absolute
+errors with summable positive weights, within
+$1/l$ of the minimum. The true law has score tending
+to zero almost surely by dominated convergence,
+so the fits converge weakly by compactness and
+uniqueness. Truncating the output to $[1/l,l]$
+does not change the limit on the allowed class.
+\end{proof}
+
+\begin{theorem}[Even exact spikes can be missed]
+\label{thm:spikes}
+Fix a unit exponential reference and $M\ge0$.
+There are distinct positive probe laws and an
+unbounded sequence $j_l$ such that both winner
+probabilities agree \emph{exactly} at every $j_l$
+and
+\[
+        \sum_{j,k} j^M |p_{j,k}-p'_{j,k}|^2<\infty .
+\]
+The $j_l$ may be chosen recursively larger than
+any prescribed finite lower bounds. The probes
+can have any prescribed finite number of moments.
+Consequently no amount of replication at those
+lengths, with $O(j^M)$ elsewhere, suffices on
+the unrestricted class.
+\end{theorem}
+\begin{proof}
+Fix an integer $m>M+1$, as large as desired.
+Write
+\[
+    A_j=K_{j,0},\qquad D_j=\sqrt j(K_{j,0}-K_{j,1}).
+\]
+For large $j$ we have
+\begin{align}
+ \|A_j^{(l)}\|_\infty+\|D_j^{(l)}\|_\infty
+                    &\lesssim_l j^{-l/2}\quad (1\le l\le m+1),
+                                     \label{eq:spikederiv}\\
+ A_j(\sqrt j\,x)&\longrightarrow\int_x^\infty g(u)\,du,
+ \qquad D_j(\sqrt j\,x)&\longrightarrow g(x),\nonumber
+\end{align}
+where $g$ is the centered normal density of variance
+two. Indeed $(S'_j-S_j)/\sqrt j$ has transform
+$(1+t^2/j)^{-j}$. Its densities and every fixed
+number of derivatives converge uniformly by Fourier
+inversion, since for $j\ge j_0$ the transforms are
+dominated by $(1+t^2/j_0)^{-j_0}$, with $j_0$
+arbitrarily large. The tail limit follows also
+by the central limit theorem. For $D_j$, integrate
+the density over a further independent exponential
+wait, using its mean one. Explicitly, with $g_j$
+the normalized density, the result in rescaled
+coordinates is
+$\mathbb E\int_0^R g_j(x+t/\sqrt j)\,dt$.
+This proves all the estimates.
+
+Begin with a nonzero signed measure supported on
+$[1,2]$ annihilating $1,x,\ldots,x^m$, for example
+a finite difference. At each finite stage the current
+measure $\nu$ has compact support and also annihilates
+$A_i,D_i$ for the lengths already selected. We show
+how to add a new arbitrarily large length $j$ with
+a correction supported outside $[1,2]$ of arbitrarily
+small norm
+\[
+                      \int(1+x^m)\,d|\nu_{\rm corr}| .
+\]
+
+\claim{Tests at a new scale.}
+On $[1,2]$ the two limiting functions in
+\eqref{eq:spikederiv} and the monomials through
+degree $m$ are linearly independent. By analyticity
+a dependence would extend to the real line, where
+the limits at the two ends separate the polynomial,
+the tail and the density. Thus there are two fixed
+signed atomic measures on this interval with
+vanishing moments through $m$ and an invertible
+matrix of integrals of the two limit functions.
+This follows by spanning the dual by point evaluations.
+Dilate them by $\sqrt j$. Their new test matrix for
+$A_j,D_j$ tends to the invertible one.
+
+\claim{Preserve all earlier cancellations.}
+Use chosen lengths at least two and separated by
+at least two. On the positive half-line,
+$A_i=e^{-x}P_{i-1}(x)$ for a polynomial of exact
+degree $i-1$, by integrating the Erlang upper tail
+at $S_i+x$. Also
+$K_{i,1}=\mathbb E A_i(x+R)$. Therefore
+$K_{i,1}-A_i/2$ has the same exponential factor
+and degree exactly $i-2$, since
+$\mathbb E e^{-R}=1/2$ and $\mathbb E R e^{-R}>0$.
+The distinct degrees imply independence of all old
+rows together with the monomials, even on $[3,4]$
+by analyticity. Fix atomic dual measures there,
+one per old row, annihilating the monomials.
+Subtract their multiples from each dilated measure
+to kill the old rows. The multipliers are
+$O_{\rm old}(e^{-\sqrt j/2})$ by the polynomial
+form. The new matrices still converge to the same
+invertible matrix. Each adjusted measure has weighted
+norm $O_{\rm old}(j^{m/2})$.
+
+Finally the current $\nu$ has new test values
+$O_\nu(j^{-(m+1)/2})$ by Taylor's formula,
+\eqref{eq:spikederiv} and its zero moments.
+Cancel them by the adjusted two measures. The
+weighted norm of the correction is $O_\nu(j^{-1/2})$.
+Take $j$ large enough to make this at most $2^{-l}$
+at step $l$, with the dilated supports beyond four.
+
+The limit signed measure is nonzero on $[1,2]$,
+has finite absolute $m$th moment, and retains all
+cancellations. Taylor's formula now through degree
+$m-1$ gives both raw test values $O(j^{-m/2})$
+at arbitrary large lengths. Normalize its two
+parts. The resulting pair satisfies the stated
+summability since $m>M+1$, and the exact zeros
+survive. Apply \cref{thm:schedule}.
+\end{proof}

@@ -1,0 +1,182 @@
+\section{An exact graph of the remaining conflicts}
+\label{sec:exitgraph}
+
+Repetition removes most of the assignment problem,
+including in variable shapes. Keep $D=\det H$ for the
+\emph{base} interval, set $V=n^2D$ and use $P=P_H$
+for its polar form on steps. We first give the finite
+graph. Isolated loops can be omitted.
+
+\begin{enumerate}
+\item For every start $r$ with $nH-r=m s$, $s$ a
+step and $m>0$ integral, place a loop at $s$. It has
+to use that exit. No two loops share a vertex, since
+$m P(s)=nD$.
+\item If $h=\det(nH-r)>0$ and $F(nH-r)=1$, write
+$nH-r=s+h t$ in a unimodular pair of steps and put
+one edge between $s,t$. Allow parallel edges. Here
+$h$ is a positive multiple of $n$. We take $n\ge3$,
+so the coefficients distinguish $s$ from $t$.
+\end{enumerate}
+These starts have precisely the exits specified.
+Call this finite multigraph $G_n(H)$, with no other
+edges. The competing starts are its edges, the
+available exits are its vertices.
+
+\begin{theorem}[Counting excesses]\label{thm:exits}
+For every fixed $\epsilon>0$, uniformly in the base
+interval for $n\ge D^\epsilon$ and $n$ sufficiently
+large in terms of $\epsilon$,
+\begin{equation}\label{eq:exitgraph}
+ \boxed{\displaystyle \Delta(nH)=
+       \sum_{C\ {\rm component\ of}\ G_n(H)}
+          \big(|E(C)|-|V(C)|\big)_+.}
+\end{equation}
+The number of non-loop edges is $O_\alpha(D(nD)^\alpha)$
+for every $\alpha>0$. One need test for loops only at
+the ends of these edges. A step $s$ carries a loop
+just when $m=nD/P(s)$ is integral and $nH-m s$
+is primitive.
+\end{theorem}
+
+\subsection{How to find the edges from the base interval}
+
+The following identities hold for all $n\ge3$.
+On a non-loop edge write $h=n l$ with $l\in\N$ positive
+and put
+\begin{equation}\label{eq:edgepq}
+       p=P(t),\qquad d=D-lp,\qquad q=P(s)=nd+l .
+\end{equation}
+Indeed $r+s=n(H-lt)$, so $B(r,s)=n^2d$ and the
+formula for $q$ follows by pairing with $s$.
+We have $d>0$. Equality would force the two primitive
+steps $r,s$ on the same line, giving $r=s$ and making
+$2r$ divisible by $n$. Also $d$ is a norm from the
+rational Eisenstein field, by taking the determinant
+of the two primitive columns and dividing by $n$
+before squaring its modulus. In particular $d\ne2$
+by inertness. Since $p\le D-1$, every $t$ lies in
+the base list $E(H)$.
+
+In a basis putting $t$ at the vertical unit, write
+$H=[p,b',Z']$. Then $s=[1,|z|^2,z]$ and
+\begin{equation}\label{eq:edgecircle}
+           |p z-Z'|^2=(np-1)d .
+\end{equation}
+This follows from the formula in
+\cref{sec:lossall} at $nH$. Conversely enumerate
+$1\le l<D/p$, solve this circle and keep precisely the
+primitive remainders $r=nH-s-nl t$. Their first entry
+is $np-1>0$ and the circle gives determinant zero.
+For a step with $m=nD/P(s)$ integral, the rank-one
+test gives $nH-m s\ge0$ of rank one, proving the
+loop test.
+
+A useful bound counts over all $l$ at once. In the disk
+of radius $\sqrt{nD/p}$ about $Z'/p$ one must have
+$nZ'-z\in x\OO$ for some $|x|^2=np-1$. Hence for
+fixed $t$ there are at most
+\begin{equation}\label{eq:edgecount}
+                    C f(np-1)(1+D/p^2)
+\end{equation}
+edges in that role. Since $p\ge a$ and at most one
+$t$ is vertical in the reduced frame, all other $p$
+are at least $D/a\gg\sqrt D$. The base list has
+$O(D)$ steps. This gives the asserted bound on the
+number of edges.
+
+\subsection{All other starts can avoid the exceptional exits}
+
+\begin{proof}[Proof of \cref{thm:exits}]
+A graph edge can be given to one of its ends, with
+each vertex used at most once. In a connected component
+a tree admits such an assignment by rooting it and
+giving each edge to the child. If there is an extra
+edge, take a spanning tree, root it at one end of
+that edge and give that edge to the root. This works
+also with loops and parallel edges and proves the
+claimed excess rule for the exceptional starts alone.
+It gives a lower bound on the full deficit.
+
+Reserve \emph{all} vertices of this graph on the exit
+side, whether or not assigned. It suffices by
+\cref{eq:cut} to match the nonexceptional members of
+every independent set of starts using only unreserved
+exits. We refine the proof of \cref{thm:capload}.
+All remaining starts have $h\ge n$ and at least $c h$
+neighbours. For them write $t_u=P(u)/(nD)$ for the
+squared length of a normalized step in the $nH$
+coordinates. Keep the same fixed small $\eta$ for the
+exit cutoff and consider $h\le\delta V$.
+
+\claim{Forced exits.}
+The bound of \cref{lem:loads} also counts columns
+near any fixed squared radius $b\in[\eta,1]$, with
+the same constant depending only on $\eta$. In
+\eqref{eq:thinann} replace the radial constraint by
+$\big||z|^2-b\big|\le C_\eta T/V$.
+The proof uses only an annulus of this thickness at
+positive radius and an integral test on the fixed
+axis column. Here use the start $r$ itself for that
+axis, $T=h$, and the Gram test to bound the transverse
+coordinate of all its neighbours. Loop exits with
+$t_s\ge\eta$ have $t_s=1/m$ for $m\le1/\eta$.
+Thus at most $O_\eta(h^{3/4}+h(h/V)^{1/4})$ such
+exits are lost for each start.
+
+\claim{Two-exit competitors.}
+The ends $t$ have $t_t\le1/n$, already outside the
+cutoff. For the other ends $s$ with $t_s\ge\eta$,
+a vertical $t$ in the reduced frame gives exactly
+the reservations bounded in \eqref{eq:reserved} and
+its proof, now costing
+$O(f(na-1)(1+h/(na-1)))=o_\epsilon(h)$.
+Here and below every fixed subpower of $nD$ in the
+sense of \cref{sec:lossall} is $n^{o_\epsilon(1)}$
+in the stated range.
+
+For the remaining $t$ group their $p$ into dyadic
+bands $X\le p<2X$, $X\le D$. Two distinct such
+rays have angular distance at least $\sqrt D/(2X)$,
+since the squared sine is
+$D B(t,t')/(P(t)P(t'))$ and $B(t,t')\ge1$.
+On the other hand $s$ is within angular distance
+$O_\eta(\sqrt{h/V})$ of the perpendicular to $r$
+if compatible with $r$. The ray of $t$ is within
+$\sqrt{D/(p q)}\le 1/\sqrt{\eta n X}$ of $s$
+since $B(s,t)=1$. Packing disjoint caps of one third
+the separation, using their squared-radius areas
+and the triangle inequality for the sine distance
+(the operator distance of line projections), gives
+at most
+\[
+ C_\eta\left(1+\frac{X^2}{D}
+             \left(\frac hV+\frac1{nX}\right)\right)
+             \le C'_\eta(1+h/n^2)
+\]
+possible $t$ per band. For each, \eqref{eq:edgecount}
+is $n^{o_\epsilon(1)}$. Even after summing the bands
+the total is $o_\epsilon(h)$.
+
+\claim{Using the margin.}
+After the small-radius exclusion, choose $\delta$
+small and then $n$ large. These reservations still
+leave at least $c h/2$ exits at every near-extremal
+start, decreasing $c$ if necessary. Equal splitting
+and the dyadic load bound in \cref{thm:capload} give
+maximum load below $1/100$ by shrinking $\delta$
+and enlarging $n$ once more.
+
+For $h>\delta V$ use fixed cap radius
+$0<\sigma<\sqrt{\delta/40}$. The counts of
+\cref{eq:capcount} have error $o(V)$ since $na\to\infty$.
+Indeed rescale the transverse coordinate by the fixed
+factor $1/\sigma$ in \cref{lem:uniform}. The reserved
+exits from non-loop edges total $O_\alpha(D(nD)^\alpha)
+=o_\epsilon(V)$ for sufficiently small $\alpha$.
+Loop exits total at most $na V^{o(1)}=o(V)$ by
+\eqref{eq:rimsquare} with residual determinant zero.
+Thus the same $1.04$ expansion and fractional matching
+as in \cref{thm:capload} still hold. This proves the
+upper bound and \eqref{eq:exitgraph}.
+\end{proof}

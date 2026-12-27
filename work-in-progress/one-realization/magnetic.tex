@@ -1,0 +1,409 @@
+\section{What a change of resolution measures}\label{sec:magnetic}
+
+So far we have selected the charged register and then asked
+about its propagation. Can the response of that propagation
+select the original register, even the scalar integer gate?
+We use two measurements on the \emph{same} magnetic field.
+One counts oscillators and packets as the resolution changes.
+The other closes a circuit and tests for charge left over.
+We will need no values of the charges, number of sectors of
+the scalar law, or number of letters as input.
+
+Let $W$ be the full space of moving words, with its complex
+price, without specifying its dimension. Let $\mathfrak g$
+be the infinitesimal internal changes invisible to the clock,
+acting faithfully by skew operators $\pi X$ on $W$. Put
+\[
+     T_W(X)=-\tr_W(\pi X)^2,\qquad
+     T_{\rm ad}(X)=-\tr_{\mathfrak g}(\ad X)^2.
+\]
+Use the two-copy oriented clock and the interval and replication
+comparisons of \cref{sec:overlap,sec:endpoint}. The calculation
+there prior to evaluation of the traces uses the insertion
+algebra $\End_F(W)$ and traceless local changes. It gives
+$\mathcal K=3T_W/\dim_{\C}W$ by polarization and the
+same \eqref{eq:law} with $\mathcal B=\mathcal K/3$.
+Use the empty subtraction for the actual group. In particular
+the vector and packet operators on any such candidate are
+already determined. In the next section we prove the required
+statements on the scalar, clock and insertion algebra
+\emph{before} using either magnetic measurement.
+
+\subsection{One signed count}
+
+Compare the physical polarizations of the internal changes
+with the individual packets in the same frequency range.
+Count the oscillators with a plus sign and the charged
+packet positions, including the holes, with a minus sign.
+We use one copy of each. Weight a position of squared
+frequency $\lambda$ by $e^{-s\lambda}$ at resolution $s>0$.
+This can be done with clock frequencies alone. For real
+frequency the weight is the Fourier transform of the
+normalized Gaussian of variance $2s$ in clock time.
+There is no choice of phase on a hole in this count.
+
+Here is a characterization of the sign convention. On a
+finite list with even and odd positions, close a product of
+two homogeneous maps in either order. Include the sign from
+interchanging the two odd marks if both change parity. Thus
+$\ell(AB)=(-1)^{|A||B|}\ell(BA)$, the cyclic comparison
+with the exterior sign of \cref{sec:packets}. The only linear
+closure, up to the price of one even position, is the even
+trace minus the odd trace. As for the ordinary cycle in
+\cref{sec:endpoint}, diagonal matrix units kill all off-diagonal
+entries. The two orders of $E_{ij}$ and $E_{ji}$ equate
+the diagonal entries with relative sign $(-1)^{|i|+|j|}$.
+This uses mark changes between the two kinds of positions.
+Equivalently one can just subtract the two lists of weighted
+counts. Total brightness without a marked cycle would give
+a different statistic.
+
+Use the spatial unit two-torus in the 12 plane and a third
+circle of length $l$. For an integral circle generator $X$
+in a maximal torus use $\mathcal F_{12}=2\pi X$, temporal
+potential zero. Locally only one potential $A_2=2\pi x^1 X$
+and a constant commuting longitudinal potential are needed.
+The magnetic seam is the corresponding change of label.
+Use a longitudinal holonomy $\exp(2\pi aX)$ and antiperiodic
+spin boundary condition along that circle. These laboratory
+conditions are for reading the operators. The field in this
+flat calculation solves the static gauge equation. Its
+energy calls for a change of metric in the full field
+equations. We treat that change below.
+
+Let $N_s(X)$ denote the signed count per spatial volume.
+In the empty comparison $N_s^{\rm flat}(X)$ remove the flux,
+keeping the same longitudinal holonomy, spatial units and
+spin boundaries. Define the quadratic reading by
+\begin{equation}\label{eq:magread}
+       \mathfrak b(X)=
+       \lim_{s\downarrow0}
+       \frac{(4\pi s)^{3/2}}{(2\pi s)^2}
+                        (N_s(X)-N_s^{\rm flat}(X)).
+\end{equation}
+Use polarization and conjugation for the full quadratic form.
+
+\begin{theorem}[The magnetic response of the measured waves]\label{th:magnetic}
+With generic $a$ and sufficiently short $l$ the comparison
+uses stable charged frequencies. It gives
+\begin{equation}\label{eq:betaform}
+       \mathfrak b=\tfrac{11}3 T_{\rm ad}-\tfrac23 T_W .
+\end{equation}
+It is independent of $a,l$. The generalized eigenvalues
+relative to the price $T_W$ are determined by this test.
+The same quadratic coefficient occurs locally in the
+logarithmic term of the coupled four-dimensional comparison
+of \cref{pr:coupledlog} on actual solutions.
+\end{theorem}
+
+\begin{proof}
+Work with one weight $iq$ of $X$ at a time, writing
+$b=2\pi q$ and $D_i$ for the spatial covariant derivatives.
+On scalars $[D_1,D_2]=ib$. The transverse square
+$-D_1^2-D_2^2$ for $q\ne0$ has energies $(2j+1)|b|$,
+each $|q|$ times. Indeed expand in the periodic second
+coordinate. The seam joins Fourier indices differing by
+$q$, giving $|q|$ copies of the real oscillator
+$-\partial_u^2+b^2 u^2$, with $u=x^1+n/q$ for index $n$.
+The longitudinal square has energies
+$(2\pi(k+aq+\alpha)/l)^2$ with $k\in\Z$ and $\alpha=0$
+or $1/2$. Thus the scalar trace per volume is
+\begin{equation}\label{eq:heat}
+    (4\pi s)^{-3/2}\,\frac{bs}{\sinh(bs)}
+                          (1+O(e^{-c_0/s})).
+\end{equation}
+In fact the transverse sum is $|q|/(2\sinh(|b|s))$.
+Poisson summation of the longitudinal Gaussian gives
+$(4\pi s)^{-1/2}$ times a series with nonconstant
+terms bounded in absolute value by
+$\exp(-l^2 k^2/(4s))$, $k\ne0$. For the zero field use
+ordinary Poisson summation in all three variables, with
+$bs/\sinh(bs)$ interpreted as one.
+
+On the internal vectors use the real trace, equivalently
+the trace over the complexification of the real adjoint
+algebra. The spatial operator on the divergence-free part is
+the restriction of
+\[
+      (L_1 u)_i=L_0 u_i-2[\mathcal F_{ij},u_j],
+                     \qquad L_0=-D_jD_j .
+\]
+This follows by differentiating \eqref{eq:yangmills} in
+temporal gauge. Commuting one derivative past the divergence
+and varying the connection acting on curvature give the two
+equal commutator terms. Also $L_1D=DL_0$ since
+$D_j\mathcal F_{ij}=0$. Thus on charged weights the
+gradient subspace subtracts precisely one scalar, by the
+isometry $D L_0^{-1/2}$. Its orthogonal complement is the
+physical space since the linear Gauss condition kills
+the longitudinal rate and residual gauge removes the
+longitudinal position. In the 12 plane the additional
+matrix has eigenvalues $2b,-2b$, and on the third component
+it vanishes. Consequently the multiplier on \eqref{eq:heat}
+is $2\cosh(2bs)$. Every $q=0$ comparison cancels, including
+the zero modes. For $q\ne0$ choose $a$ so neither $qa$ nor
+$qa+1/2$ is integral. There are only finitely many weights.
+Choose $l$ so that every charged longitudinal square exceeds
+$|b|$. This matters since the lowest transverse vector square
+is $-|b|$. Discarding its entire band would change the
+comparison.
+
+The packet operator is $H=-i\sigma_jD_j$ from
+\eqref{eq:weyl}. Its square is $L_0+b\sigma_3$ by the
+Pauli product. Its multiplier is $2\cosh(bs)$. A negative
+mode supplies one hole position and a positive mode one
+particle position by \cref{th:vacuum}, whose occupation
+argument works unchanged in an eigenbasis of this static
+operator. No extra dual copy is counted. Finally
+\[
+ \begin{split}
+  2\cosh(2x)\,x/\sinh x&=2+\tfrac{11}3 x^2+O(x^4),\\
+  2\cosh(x)\,x/\sinh x&=2+\tfrac23 x^2+O(x^4).
+ \end{split}
+\]
+Sum the differences from zero field with the specified
+signs. This proves \eqref{eq:betaform} since the integral
+generators span a maximal torus and are closed under addition.
+\end{proof}
+
+This calculation extracts the usual one-loop coefficient
+from an explicitly specified experiment. For example the
+proper-time comparison of the signed zero-point energies
+on a shell $s_1<s_2$ is
+\begin{equation}\label{eq:shell}
+  -\frac{1}{4\sqrt\pi}
+       \int_{s_1}^{s_2} (N_s(X)-N_s^{\rm flat}(X))s^{-3/2}\,\dd s
+  =-\frac{(2\pi)^2}{32\pi^2}\mathfrak b(X)
+               \log(s_2/s_1)+O(s_2^2).
+\end{equation}
+Here we used $\sqrt{\lambda}=\int_0^\infty
+(1-e^{-s\lambda})s^{-3/2}\,\dd s/(2\sqrt\pi)$ with one
+half per oscillator. The packet sign and half correspond
+to subtracting half the full spectrum in the filled
+prescription, since $E(\mathbf 1_{E<0}-1/2)=-|E|/2$.
+The subtraction in \eqref{eq:shell} specifies a difference,
+not an absolute vacuum energy. In particular the same
+coefficient is obtained with any bounded weight supported
+on a fixed compact subinterval of $s/s_2>0$ having unit
+integral in $\dd s/s$. The error bound follows from
+\eqref{eq:heat} and the fourth-order remainders.
+
+At fixed $s$ each of the sums can be computed to arbitrary
+precision by finite lists. The tails in $j$ are geometric
+and those in $k$ are bounded by Gaussian integrals after
+enlarging the cutoff by the fixed shift. Approximate the
+remaining positive weights by rational multiplicities in
+one unit, then take the signed difference. Alternatively
+the quadratic answers can be taken exactly from traces of
+rational matrices. Neither method requires a heat bath or
+a physical fourth spatial coordinate.
+
+\subsection{Letting the same magnetic field gravitate}
+
+There is a potential error in using only the previous
+calculation. A gravitational wave and a gauge wave mix
+already to first order in an applied field. We show why
+that mixing drops out of the particular coefficient we
+read, without dropping it from the measured operator.
+
+Use a local solution with zero signal depending on a
+field strength $b$. Write $k^2=b^2\mathcal K(X,X)/4$.
+In a neighborhood of the origin take
+\begin{equation}\label{eq:magproduct}
+ \begin{split}
+     g&=\cosh^2(kr)\,\dd t^2-\dd r^2
+                         -\dd u^2-\cos^2(ku)\,\dd v^2,\\
+     \mathcal F&=b X\cos(ku)\,\dd u\wedge\dd v .
+ \end{split}
+\end{equation}
+For example use $A=bX\sin(ku)\,\dd v/k$ by continuity.
+In the curvature convention of \cref{sec:endpoint} the
+two factors have constant sectional curvatures $k^2,-k^2$,
+by differentiating the two coefficients of length.
+The magnetic form is parallel. Thus $R=0$, and the two
+blocks of the Ricci tensor agree with half the gauge stress
+by \eqref{eq:einstein}. This is the local magnetic product
+solution for any circle in the measured group.
+The lifting result of \cref{sec:lifts} applies. The Taylor
+coefficients only use $b,k^2,X$ and the clock units.
+
+Specify a local four-dimensional comparison as follows.
+On the metric and internal perturbations of \cref{th:wave}
+write $M(h,a)=((h-g\tr_g h/2)/2,-a)$ for the leading
+wave coefficient, and $Q=\diag(-I,I)$ as there. Use
+\[
+      T'=Q^{-1}K^*M,\qquad
+      L=M^{-1}P+KT',\qquad D=T'K .
+\]
+Here $P$ and $K$ are restricted to neutral variables.
+The zero signal makes the other blocks independent. Moving
+the first derivatives onto $M(h,a)$ gives the same harmonic
+and divergence operators as before, plus the algebraic
+contraction from $\iota_v\mathcal F$ in $K$. Both $L$ and
+$D$ have principal part $\Box I$. Moreover
+\[
+                    LK=KD,\qquad T'L=DT'
+\]
+by \eqref{eq:complex}. On local wave solutions impose
+$T'=0$, then divide by $K$ applied to solutions of the
+parameter wave. For the local comparison include two
+subtractions of $D$ in the count of $L$.
+
+This last prescription defines the comparison of local heat
+coefficients. Its normalization can be fixed in the free
+experiment. On the metric it gives $10-2\cdot4=2$.
+On the connection the four-component vector and two scalar
+subtractions give the transverse count above with the time
+heat factor. Subtract one trace on the complex chiral square,
+using the opposite symbol as in \cref{th:wave} and normalizing
+its principal part to $\Box I$. In this static analytic
+calculation replace $t$ by $-i t_E$. This gives three operators
+of Laplace type. Only their local differential expressions
+are used. No trace on a space of periodic gravitational
+histories, boundary inverse, positive Euclidean measure or
+vacuum on the product spacetime is presumed.
+
+\begin{proposition}[Coupled logarithmic coefficient]\label{pr:coupledlog}
+Write the local signed diagonal heat trace per unit volume
+as $(4\pi s)^{-2}\sum_{j\ge0}a_{2j}s^j$ in the small-$s$
+expansion. In \eqref{eq:magproduct} one has
+\[
+                   [b^2]\,a_4=\mathfrak b(X).
+\]
+Thus the coefficient of $b^2\log(s_2/s_1)$ under integration
+with $-\dd s/(2s)$ agrees with \eqref{eq:shell} in magnetic
+units $b=2\pi$. Power terms in this comparison can change
+when the metric responds to the field.
+\end{proposition}
+
+\begin{proof}
+Write each operator in Laplace form $-(\nabla^2+\mathcal E)$
+with curvature $\Omega_{ij}$ for its completed connection.
+In the local formula for $a_4$, the terms apart from
+\begin{equation}\label{eq:heat4}
+           \tr\big(\mathcal E^2/2+\Omega_{ij}\Omega^{ij}/12\big)
+\end{equation}
+are scalar multiples of traces of $\nabla^2\mathcal E$,
+$R\mathcal E$, the identity times $\nabla^2 R$, or the
+identity times quadratic metric curvatures. See
+\href{https://arxiv.org/pdf/hep-th/0306138}{Vassilevich,
+(4.28)}, and (4.30)--(4.34) for the pure gauge calculation.
+The local formula is polynomial in the connection and
+endomorphism jets and continues to complex entries, by
+complexifying from unitary connections and Hermitian
+endomorphisms.
+
+Before completing the connection use the product of the
+metric and internal covariant derivatives. The additional
+first-order terms of $L,D$ have parallel coefficients linear
+in $\mathcal F$. The mixed terms in $P$ come from varying
+either factor of the gauge stress or the inverse metrics
+and volume in the gauge divergence. They have this form
+because $\mathcal D\mathcal F=0$ here, including the metric
+connection on the form indices. All further mixed terms
+come from $\iota_v\mathcal F$ in $K$ and its adjoint.
+The pure metric zeroth-order terms are metric curvature or
+quadratic in $\mathcal F$, by variation of the curvature
+and stress. The pure gauge block includes the commutator
+term of $L_1$ and metric Ricci terms. On gauge parameters
+the only zeroth-order terms beyond the connection square
+come from metric commutation or two algebraic factors of
+$\mathcal F$. The chiral square has the ordinary spin and
+internal curvature terms by the Clifford identity.
+
+Completing the square therefore changes the connection
+by a parallel coefficient $O(b)$ in the original derivative.
+It changes its curvature and the potential only by $O(b^2)$,
+since the differentiated coefficient vanishes. The trace
+of the resulting potential is constant, so the traced
+Laplacian on it vanishes. All metric curvatures are
+parallel and $O(b^2)$. Neither the potentials nor bundle
+curvatures have a constant term. Only the parts linear in
+$b$ inside \eqref{eq:heat4} are needed. They are precisely
+those in the flat calculation. Explicitly, per unit weight
+$q$, the two shifted vector entries contribute
+$4q^2$ to the coefficient from $\mathcal E^2/2$, and the
+connection curvature contributes $-2q^2/12$ per component.
+Four components minus two leave $11q^2/3$. The chiral pair
+contributes $q^2-4q^2/12=2q^2/3$ before the sign. This
+also proves the result independently of any choice of global
+magnetic boundary condition.
+\end{proof}
+
+\subsection{A charge and two signs}
+
+Use the same integral $X$ and magnetic seam. Change $a$ to
+$a+1$ over a finite interval with a smooth profile constant
+near both ends. Close by the corresponding large change of
+label. Test the two orders with a constant torus rotation.
+Here the charged packet equation is tested on the prescribed
+laboratory path. The path need not satisfy the source-free
+gravitational and gauge equations. The endpoint gap for
+the packet operator suffices. We make no assertion of
+stability of the vector frequencies along this path.
+
+The \secsrc{real-time}{98}{real-time return theorem} and
+\secsrc{sea-pump}{100}{smooth implementation argument}
+give, as the differential of the order phase up to common
+orientation,
+\begin{equation}\label{eq:chargeclosed}
+                   Y\longmapsto\sum_\lambda
+                          \lambda(X)^2\lambda(Y).
+\end{equation}
+The weights are on $W$, with eigenvalues $i\lambda$.
+Indeed the transverse zero levels have multiplicity $|q|$
+and signed longitudinal energy
+$-\operatorname{sgn}(q)\,2\pi(n+1/2+qa)/l$. The shift by
+$q$ changes their occupation by $-q^2$. All the paired
+levels can contribute only particle-hole pairs of equal
+weight. The proof for the high modes in the cited theorem
+is unchanged by the fixed shift and length, since the
+off-diagonal energy gaps grow comparably at infinity.
+Alternatively the smooth implementation proof applies with
+these invertible static ends. Thus no assignment of an energy
+to an infinite filled sea enters the order comparison.
+Only the common handedness and the individual occupation
+rule are used.
+
+Use the following two observations.
+\begin{enumerate}
+\item Closing this return leaves no detectable phase under
+a relabelling fixing the path. Equivalently the linear map
+\eqref{eq:chargeclosed} vanishes for the circle generators
+of a torus basis and their pairwise sums. By polarization
+and conjugacy this is precisely the vanishing of the cubic
+trace on $\mathfrak g$.
+\item On commutators of local relabellings compare the net
+magnetic response with the magnitude of the packet response
+alone. The difference is negative in some direction and
+positive on average over a price-orthonormal basis. Thus,
+writing $\mathfrak s=[\mathfrak g,\mathfrak g]$, test
+\begin{equation}\label{eq:signs}
+       \mathfrak d=\mathfrak b-\tfrac23 T_W,\qquad
+       \min_{\mathfrak s,\ T_W=1}\mathfrak d<0,\qquad
+       \tr_{\mathfrak s}(T_W^{-1}\mathfrak d)>0 .
+\end{equation}
+\end{enumerate}
+Both use the same physical fields. For the second one
+retain the two subtotals in the count before subtracting.
+The use of the packet subtotal a second time changes no
+representation and introduces no extra species.
+Only relative price units enter the signs since the actual
+vertical metric is a single positive multiple of $T_W$.
+These comparisons need no distinction between simple
+nonabelian factors in advance. A finite basis and pair sums
+on a torus determine the quadratic form there. The Lie
+bracket and invariance determine it everywhere, since
+every element is conjugate into that torus. In the rational
+register the inertia and trace in \eqref{eq:signs} can
+instead be taken directly on commutators of skew rational
+changes using \eqref{eq:betaform}.
+
+Absence of the phase in the first test is a closed-laboratory
+condition. Cancellation of a possible export of gauge charge
+to additional degrees of freedom would change it. The two
+inequalities are physical input about what was observed.
+They do not follow just from taking a heat trace. We have
+identified a local logarithmic coefficient. Iteration to a
+cutoff-independent interacting dynamics would require
+control of the other coefficients and higher orders.

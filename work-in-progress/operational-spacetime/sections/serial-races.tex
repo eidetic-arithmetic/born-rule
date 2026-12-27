@@ -1,0 +1,247 @@
+\section{Two finishers recover the laws themselves}
+\label{sec:serialraces}
+
+We now permit consecutive calls inside one entry.
+The finish of the entry is the only event visible in
+that lane. The proof uses a part of a characteristic
+function that the race probabilities determine
+even if no fixed initial segment of the table is kept.
+
+Let $R$ be a reference duration and $S_j$ the sum
+of $j$ fresh copies. Use an independent sum $S'_j$
+in the other lane. For each service $Y$, including
+$Y=R$, observe two sequences
+\begin{equation}\label{eq:diagonalraces}
+       p_{j,k}(Y)=\Pr\{S_{j+k}+Y\ \text{wins against }S'_j\},
+                    \qquad k=0,1,\quad j\ge1 .
+\end{equation}
+Ties count by halves. Every summand is fresh and
+independent. The labels of the services are fixed
+across races. All durations are positive and finite.
+
+\begin{theorem}[Two adjacent offsets]\label{thm:serialraces}
+Suppose the reference has finite second moment and
+its characteristic function $\phi$ satisfies
+\begin{equation}\label{eq:cramerrace}
+               \sup_{t\ge b}|\phi(t)|<1
+                             \quad\text{for every } b>0 .
+\end{equation}
+For example a nonzero absolutely continuous component
+suffices for \eqref{eq:cramerrace}. No moment, support
+density or regularity hypothesis is required of the
+other services.
+
+Then \eqref{eq:diagonalraces} determines all duration
+laws up to one simultaneous change of unit. More
+strongly, if two models' probabilities differ by
+$O(q^j)$ as $j\to\infty$ on each displayed sequence
+for some $q<1$ allowed to depend on the sequence,
+their probabilities agree exactly and the laws
+differ at most by that common scale.
+
+With only finite first moment and
+\eqref{eq:cramerrace} for the original reference,
+the same result holds using independent random
+batches of that reference in place of its individual
+calls, as specified below. In particular the exact
+table of ordinary two-lane serial races suffices
+also in this case.
+\end{theorem}
+
+For $Y=R$ the two races simply put one and two
+more calls on the first side than on the second.
+No comparator of intermediate ranks is used.
+The ordinal reconstruction in \cite[\S on the
+order of finishes]{tg9} instead reads shuffles of
+arbitrarily many independent histories and uses
+a dependency inside the history to recover addition.
+Here restarting in series supplies the composition
+law, and the unseen durations add. This last premise
+is physical when the experiments represent actual
+services. A restart carrying a hidden delay from a
+previous call need not satisfy it.
+
+\subsection{How slow decay locates the reference}
+
+We give the two analytic steps of the proof since
+both the restriction to a small arc and the absence
+of moment conditions on $Y$ matter.
+
+\begin{lemma}[The part of a moment measure near one]
+\label{lem:arcmoments}
+If a finite real signed measure $\nu$ on $[0,1]$
+has $\int r^j\,d\nu=O(q^j)$ with $0<q<1$, then
+$\nu$ vanishes on $(q,1]$.
+\end{lemma}
+\begin{proof}
+The transform $\int(z-r)^{-1}\,d\nu$ has series at
+infinity with these moments as the coefficients of
+$z^{-j-1}$. It continues by this series to $|z|>q$,
+taking real values on the real axis there. On the
+upper half-plane outside the disc it agrees with
+the original by analytic uniqueness. Integrate minus
+its imaginary part at $x+i\epsilon$, divided by
+$\pi$, against a continuous test function compactly
+supported in $(q,\infty)$. The result tends to zero
+by continuation and to the integral against $\nu$
+by the Poisson approximate identity. This proves
+the assertion.
+\end{proof}
+
+Write $r(t)=|\phi(t)|^2$ and let $\psi$ be the
+characteristic function of $Y$, with sign convention
+$\mathbb E e^{itY}$. We will only use the following
+properties near zero, for some $\beta>0$ and $b>0$:
+\begin{equation}\label{eq:smallarc}
+ \begin{gathered}
+     r'(t)<0,\quad \Im\phi(t)>0\qquad(0<t<b),\\
+     |1-\phi(t)|=O(t^\beta)\quad(t\downarrow0).
+ \end{gathered}
+\end{equation}
+Under the second moment hypothesis these follow
+from $r'(t)=-2\operatorname{Var}(R)t+o(t)$ and
+$\phi'(0)=i\mathbb E R$. A constant reference
+would violate \eqref{eq:cramerrace}.
+
+\begin{lemma}[Localizing a winner comparison]
+\label{lem:winlocal}
+Assume \cref{eq:cramerrace,eq:smallarc}. Put
+$B_{j,k}(Y)=\frac\pi2(1-2p_{j,k}(Y))$.
+For some $q<1$,
+\begin{align}
+ B_{j,k}(Y)-B_{j+1,k}(Y)
+  =\int_0^b r(t)^j(1-r(t))
+           \Im(\phi(t)^k\psi(t))\,\frac{dt}{t}
+                      +O(q^j).                 \label{eq:winlocal}
+\end{align}
+\end{lemma}
+\begin{proof}
+Let $Z=S_{j+k}+Y-S'_j$. The left reading before
+differencing is $\frac\pi2\mathbb E\operatorname{sgn} Z$
+with sign zero at equality. Its characteristic
+function before taking signs is $r^j\phi^k\psi$.
+We may smooth $Z$ by a symmetric independent $U/T$,
+where $U$ has density
+\[
+          g(u)=(1-\cos u)/(\pi u^2)
+                  \quad\text{and transform }(1-|t|)_+ .
+\]
+These are Fourier inverses by direct integration.
+For $h=e^{-j}$ and $T=e^{2j}$ the change in expected
+sign is at most
+$2\Pr(|Z|\le h)+2\Pr(|U|\ge hT)$.
+The second term is $O(e^{-j})$. The first also
+decays exponentially, since $g$ is bounded below
+on $[-1,1]$ and
+\[
+      \Pr(|Z|\le h)\lesssim\mathbb E g(Z/h)
+          \lesssim h\int_0^{1/h} r(t)^j\,dt
+          \le b h+\left(\sup_{t\ge b}r(t)\right)^j
+\]
+up to absolute constants. The same applies to
+the next reading with this same $T$.
+
+For a fixed real $x$ the smoothed sign times $\pi/2$
+is $\int_0^T(1-t/T)\sin(tx)\,dt/t$, by differentiation
+in $x$ and the value at zero. Take expectation
+first with lower cutoff $\epsilon$. The integrals
+are uniformly bounded in $x,T,\epsilon$ by the
+bounded primitive of $\sin u/u$ and monotonicity
+of the weight. Thus one can remove the cutoff even
+if $Y$ has no moments. Subtract the two readings.
+The factor $1-r(t)$ makes the resulting integral
+absolutely convergent at zero by \eqref{eq:smallarc}.
+Above $b$ the integral is at most
+$(\sup_{t\ge b} r(t))^j \log(T/b)$ in modulus.
+On $(0,b)$ removing $1-t/T$ costs $O(b/T)$.
+This proves \eqref{eq:winlocal}.
+\end{proof}
+
+\subsection{Recovering the parameter on the arc}
+
+\begin{proof}[Proof of \cref{thm:serialraces}]
+Use first the reference races alone. By
+\cref{lem:winlocal,lem:arcmoments}, the two signed
+measures obtained by pushing
+\[
+       (1-r(t))\Im\phi(t)\,\frac{dt}{t},
+       \qquad (1-r(t))\Im(\phi(t)^2)\,\frac{dt}{t}
+\]
+from $(0,b)$ onto the $r$-axis agree between
+competing realizations on some common interval
+$(r_0,1)$. The first is positive there. The ratio
+of the second to the first is $2\Re\phi$ in the
+coordinate $r$. The positive square root of
+$r-(\Re\phi)^2$ gives $\Im\phi$ on this same arc.
+Use continuous versions, unique by full support.
+
+Now divide the first measure by $(1-r)\Im\phi$.
+On each compact subinterval the result is the image
+of $dt/t$. For $r_1<r_2$ the mass between them
+is $\log(t(r_1)/t(r_2))$ for the inverse function
+$t(r)$. This recovers the parameter up to one
+positive multiplier. Rescale to agree. Two laws
+on the positive half-line with the same characteristic
+function on a real interval are equal. Indeed their
+difference of transforms is holomorphic in the upper
+half-plane and continuous to the boundary, where
+it vanishes on this interval. Schwarz reflection
+and uniqueness make it zero throughout. One can
+also conclude from its values at positive imaginary
+integers by moment uniqueness for $e^{-R}$ on $[0,1]$.
+
+For each further $Y$ apply the same two lemmas,
+now in the common parameter. The two continuous
+values recovered on a possibly shorter arc are
+$\Im\psi$ and $\Im(\phi\psi)$. They determine
+$\Re\psi$ by subtraction and division by $\Im\phi>0$.
+The same analytic argument recovers the law of $Y$.
+A common scaling preserves every race, which proves
+the exact ambiguity.
+
+\claim{A reference with finite mean only.}
+Let the original reference have characteristic
+function $\phi_0$ and mean $\mu>0$. For each new
+reference call use a fresh independent number $J$
+of original calls with generating function
+$1-\sqrt{1-z}$. The Taylor coefficients are positive
+for every positive index and sum to one. This is
+a finite batch almost surely, of infinite mean
+size. Its transform is
+\[
+            \phi(t)=1-\sqrt{1-\phi_0(t)}
+\]
+with the branch positive on the real interval below
+one. It satisfies \eqref{eq:cramerrace} by the
+positive coefficients. At zero from the right,
+\[
+   1-\phi(t)=\sqrt\mu\,e^{-i\pi/4}\sqrt t+o(\sqrt t),
+   \quad
+   \phi'(t)=-\tfrac12\sqrt\mu\,e^{-i\pi/4}t^{-1/2}
+                                   +o(t^{-1/2})
+\]
+by $\phi_0'(t)\to i\mu$. Thus \eqref{eq:smallarc}
+holds and the proof applies. The original service
+can be included as $Y$, or recovered from
+$\phi_0=1-(1-\phi)^2$. Every such batch race is
+a known mixture of ordinary serial races. This
+last deduction concerns exact probabilities. It
+does not charge an infinite-mean batch as one
+elementary call.
+\end{proof}
+
+The exponential tolerance in this result is a
+uniqueness statement about the infinite table.
+There is no uniform finite identification at
+fixed total variation accuracy for arbitrary
+services. For example fix the reference to be
+exponential and let a second service on $[1,2]$
+have density $1$ or $1+\frac12\sin(2\pi m t)$
+with $m$ a positive integer. Their total variation
+distance is $1/(2\pi)$, but the latter laws converge
+weakly to the former. Every fixed finite list of
+fresh serial races then has converging probabilities
+since ties have probability zero. The same holds
+for any fixed finite adaptive tree, and for its
+random mixtures by bounded convergence. The common
+unit here is fixed by the unchanged reference.
