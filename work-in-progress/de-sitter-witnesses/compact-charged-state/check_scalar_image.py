@@ -9,7 +9,7 @@ from math import ceil, comb, isqrt, prod
 
 from check_full_array import EPS, PI_HI
 from check_vertical_shape import exp_upper
-from winding_pressure import F, PI, U, V, VOLUME, W, X, Y, Z
+from winding_pressure import F, PI, U, V, VOLUME, SHEAR, W, X, Y, Z
 
 
 def root(n, up=True):
@@ -94,7 +94,7 @@ def check_holonomy():
     unit = 10**46
     lengths = U,V,Z
     axes = [[(d*i/2)**2 for i in range(1, ceil(2*R/d)+1, 2)] for d in lengths]
-    numbers = {n:0 for n in range(6,12)}
+    numbers = {n:0 for n in range(4,12)}
     for a,b,c in product(*axes):
         d = a+b+c
         if d>=R**2:
@@ -148,7 +148,7 @@ def check_long():
     print("All long images below", float(loss))
 
 
-def check_contours():
+def check_contours(moments=None):
     """Polarized trace estimates for every horizontal principal matrix in the box."""
     assert 2+8*Q("1.005")+49*EPS < Q("10.1")
 
@@ -161,16 +161,21 @@ def check_contours():
         b = Q(".985")*sig
         c = b - w*w*(1+1/u)/sig if u else b
         assert c>0 and (u or not w)
-        multiplier = root(sig**-7)/b**2/c*(Q("10.1")/c+Q(".056")/b)
+        coeff = Q("6.03") if moments and not long else Q("10.1")
+        multiplier = root(sig**-7)/b**2/c*(coeff/c+Q(".056")/b)
         sides = [root(4*PI_HI*c)/d for d in (F,W)]
         if long:
             sides.extend(root(4*PI_HI/a)/d for d in (U,V,Z))
         poly = [Q(1)]
         for n in sides:
             poly = [x+n*y for x,y in zip(poly+[0],[0]+poly)]
+        if moments and not long:
+            poly = helix_poly(c)
         def term(i):
             if long:
                 mass = 483840*PI_HI**3*VOLUME*Y**(i-11)*8*(1+Q(1,9-i))
+            elif moments:
+                mass = moments[11-i]
             else:
                 mass = (71494,10665100,1597160000)[i]
             return gamma_ratio(i)*Q(2)**(-i)*mass*root(a**(i-11))
@@ -195,10 +200,12 @@ def check_contours():
     mixed = circular(z1,w1,Q(".1"))*EPS/(z1-EPS)*disk/(1-disk)
     assert second<Q(".002446") and mixed<Q(".013223")
     assert second+mixed<Q(".01567")
+    if moments:
+        assert second+mixed < Q(".004317")
     print("Sector and strip estimates",float(second),float(mixed),float(second+mixed))
 
 
-def check_insertion(moments):
+def check_insertion(moments,helix=False):
     """Lipschitz-free comparison at a strain insertion, II §§340-341."""
     rate, mid, rad = Q(".985"), Q(".996"), Q(".01")
     assert Q(".987")/exp_upper(5*EPS) > mid-rad > rate
@@ -209,6 +216,9 @@ def check_insertion(moments):
     assert moments[6]<5800000000000000
     c = root(4*PI_HI*rate)
     poly = (1,c*(1/F+1/W),c*c/(F*W))
+
+    if helix:
+        poly = helix_poly(rate)
 
     def integral(j):
         # The extra factor is t^(j/2).
@@ -226,7 +236,8 @@ def check_insertion(moments):
         def mon(i,j):
             return prod(range(1,i+2))*p_moment(j)/rate**i
         if has_w:
-            return Q(".028")*moment(n+1,m)+(Q("10.1")-Q(".028"))*moment(n,m+1)
+            coeff = Q("6.03") if helix else Q("10.1")
+            return Q(".028")*moment(n+1,m)+(coeff-Q(".028"))*moment(n,m+1)
         return sum(comb(n,i)*mon(i,n-i+m) for i in range(n+1))
 
     omega = Q("3.4e-8")
@@ -254,7 +265,8 @@ def check_insertion(moments):
     direct = Q(".1053")+Q(".0069")-Q(".0053")
     total = sum(map(Q,(".000006",".02589",".02821",".000000002",".0005",".0058",".0056")))
     assert direct-total > Q(".0408")
-    print("Variable base total price",float(total),"gap above",float(direct-total))
+    if not helix:
+        print("Variable base total price",float(total),"gap above",float(direct-total))
     print("Strain insertion pieces", [float(prefactor*x) for x in
                                       (outside,mass,gradient(0),twist*gradient(1))])
     print("Freezing loss",float(loss),"uniform magnetic price",float(mag))
@@ -265,6 +277,10 @@ def check_insertion(moments):
         return PI_HI*(b(m)*(x*moment(1,m)+y*rad*moment(2,m))
                      +a(m)*((x+y)*moment(1,m,True)+y*rad*moment(2,m,True)))
     improved = prefactor*(outside+mass+joint(0)+twist*joint(1))
+    if helix:
+        assert improved < Q(".004062")
+        print("Helix strain insertion",float(improved))
+        return
     assert improved<Q(".01449")
     total = sum(map(Q,(".000006",".01567",".01449",".000000002",".0005",".0058",".0056")))
     assert total<Q(".04207") and Q(".0478")-total>Q(".0057")
@@ -315,6 +331,50 @@ def check_round():
     assert Q(".0057")-157000000000*Q("3e-14")>=Q(".00099")
 
 
+def check_helix(moments):
+    """II §385. Physical vertical period, reciprocal identity and phase loss."""
+    assert moments[5] < 984000000000000000
+    area = F*W
+    w2 = (F/6+SHEAR*W)**2+W**2
+    lo, high = Q("1.39"), Q("6.9")
+    assert PI*w2/area > lo and PI*area/w2 > high and w2 < area
+
+    def negexp(x):
+        return 1/sum(x**i/prod(range(1,i+1)) for i in range(21))
+
+    def rows(x):
+        a = negexp(x)
+        return 1+2*a/(1-a**3)
+
+    assert rows(lo)*rows(high) < Q("1.52")
+    assert Q(".52")*4/lo**2*negexp(2-lo) < Q(".59")
+    assert 4*Q(".48")*Q(".59") > 1
+    assert 2+49*EPS+4*Q("1.005")*(1+9*EPS) < Q("6.03")
+
+    def J(p,f):
+        return sum(m*gamma_ratio(2*p+i)*Q(2)**(-2*p-i)*moments[11-2*p-i-2*f]
+                   for i,m in enumerate(helix_poly(Q(".985"))) if m)
+
+    c = Q(".985")
+    coeff = (Q(".056")+Q("10.1")*27/(4*Q("2.718")))/(4*c**5)
+    j1, j0, jm = J(1,0), J(0,0), J(-1,1)
+    shift = coeff*exp_upper(11*EPS)*(Q("3.573e-7")**2*j1/3+(7*EPS)**2*(2*j0+jm))
+    assert j1<91357000 and j0<72476 and jm<1586610
+    assert coeff<Q("6.779") and shift<Q(".000602")
+    total = sum(map(Q,(".0058",".000602",".000006",".004317",".004062",".000000002",".0005")))
+    assert total < Q(".015288")
+    sphere_gap = Q(".0478")-total-Q("1.4e-9")
+    assert sphere_gap-Q("8e-34")>Q(".03251")
+    short_gap = sphere_gap-Q("8e-34")-Q("7.5e-8")-Q(".000092")
+    assert short_gap>Q(".03241")
+    print("Helix scalar price",float(total),"short form budget",float(short_gap))
+    print("Helix shift", [float(x) for x in (j1,j0,jm,coeff,shift)])
+
+
+def helix_poly(c):
+    return (Q(1),0,0,0,Q(".59")*(4*PI_HI*c/(F*W))**2)
+
+
 def main():
     check_matrix()
     check_kinetic()
@@ -323,6 +383,9 @@ def main():
     check_contours()
     check_insertion(moments)
     check_round()
+    check_helix(moments)
+    check_contours(moments)
+    check_insertion(moments,helix=True)
 
 
 if __name__ == "__main__":

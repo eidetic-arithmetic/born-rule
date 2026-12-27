@@ -1,5 +1,7 @@
 # The Arithmetic of de Sitter Witnesses
 
+**Latest continuation, 27 December 2026 UTC:** [Compact Charged State §§1–423](compact-charged-state/README.md), 946 pages at the pinned source, includes coupled pressure/current and transmission bounds with explicit model assumptions. Physical I.(126), absolute stress and general M-theory realization remain open. Prior versions archived.
+
 > **Working draft.** The results apply under the specified model or field hypotheses. Neither a controlled family with arbitrarily small positive cosmological constants nor a general impossibility theorem has been established in full M-theory. The analytic proofs have not been checked in Lean and are separate from the Born rule paper.
 
 [Manuscript, 321 pages](The-Arithmetic-of-de-Sitter-Witnesses.pdf) · [TeX](The-Arithmetic-of-de-Sitter-Witnesses.tex) · [De Luca, Silverstein and Torroba, v1](https://arxiv.org/abs/2612.30255v1)

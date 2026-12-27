@@ -1,0 +1,3807 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor,graphicx}
+\definecolor{ink}{RGB}{15,67,90}
+\definecolor{accent}{RGB}{148,63,28}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\hypersetup{pdftitle={A finite game at the end of a chain},
+pdfauthor={Jason Gray mathematics programme}}
+\setlength{\emergencystretch}{1.6em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathsf K}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\proj}[1]{\ket{#1}\!\bra{#1}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\dom}{\operatorname{Dom}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\ce}{c.e.}
+\newcommand{\jump}{\mathbf 0'}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\pzero}{P_{\!0}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ol}{\overline}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title{\color{ink}A finite game at the end of a chain\\[4pt]
+\large What a noncomputable Born probability would cost}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single finite game's tensor value $v$ has the degree of the
+halting problem. We put $v$ on a binary detector. A particle on a
+half-line has constant hopping, a computable finite alphabet of
+rational potentials and a unique normalizable zero mode. In that mode
+the probability of finding the first site empty is exactly $v$.
+Starting instead at that site, the probability of ever recording a
+loss is also $v$. Two free walks turn the spectral weight into
+a strictly increasing local signal in a closed, bounded-energy
+system with a single-site start. Each finite chain has an
+inverse-polynomial gap bound.
+The required box lengths and waiting times eventually exceed every
+computable function of the accuracy index.
+
+We give a converse at the level of physical records. If the masses
+of finite reports can be enumerated from below, even a fixed positive
+chance of estimating one real at every precision makes it computable.
+Runs may last forever. There is a sharp distinction between a record
+of an event and a record that the event will never happen.
+\end{abstract}
+
+\section{Which experiment?}\label{s:which}
+
+Start a particle at site zero. A counter clicks at most once.
+After a million ticks without a click, what can the observer write
+down? This question survives a change from a game to a Hamiltonian.
+In the game an improving strategy certifies a lower score. In the
+chain a click certifies a loss. In both experiments the problem is to
+finish the other record.
+
+Fix the game $G$ of \cite[Theorem 1.1]{Game}. Its questions are
+independent and uniform, its answers are bits and its symmetric
+predicate is deterministic. Write $v=\omega^*(G)$ for its tensor
+supremum over all finite quantum strategies. We use three facts.
+\begin{enumerate}
+\item The best score $a(d)$ with both local dimensions at most $d$
+is computable and algebraic. Optimize over density matrices and
+effects by real quantifier elimination. Padding shows $a(d)\uparrow v$.
+In particular a rational sequence increasing to $v$ is available
+from the game alone.
+\item For fixed rationals $A>0,B$,
+\begin{equation}\label{eq:digits}
+ y=Av+B=\sum_{e\in\K} w_e,\qquad
+ w_e=(1-1/b)b^{-\ell(e)},\qquad
+ \sum_{j>e}w_j\le w_e/(b-1).
+\end{equation}
+Here $b\ge8$ is an integer, $\ell$ is computable and strictly
+increasing, and $\K$ is the blank-input halting set in binary length
+order with a standard program language admitting literals.
+Thus $0<v<1$ and $v$ has degree $\jump$. In fact, after removing
+the earlier digits, comparison with $w_e/2$ works through digit $e$
+even with absolute error $w_e/4$ in $y$.
+\item There is no spatial optimizer, even with infinite-dimensional
+tensor factors. The commuting value is strictly larger.
+\end{enumerate}
+The clock in \cite[\S\S3--4]{Clock} computes the test times and
+delays a payment until the known cost of false activation is
+summable. It uses the normalized matrix trace. For arbitrary states
+the distribution of times itself can change to first order.
+The backward equation and the differences of projection probabilities
+in \cite[\S4]{Game} cancel that variation. Thus the digits in
+\eqref{eq:digits} concern an unrestricted game. True future payments
+occur in the analysis of its optimum. We never put them into an
+apparatus. In particular our chain can be generated without knowing
+$A,B,b$ or $\ell$.
+
+\paragraph{The reverse question.}
+What operation could one recover from \emph{every} successful reader,
+even if its inventor erased the construction? Following
+\cite[\S\S2,6]{Invention}, retain the ability to make another demand
+of the same device. For a real, the next demand is an arbitrary
+precision. For a decision, it is an arbitrary program. A real is
+computable if an algorithm on $k\in\N=\{0,1,\ldots\}$ returns a rational
+within $2^{-k}$. A left \ce\ real has computable increasing rational
+approximations with no promised error bound. Right \ce\ means the
+same from above. Throughout, monotonicity allows equality.
+
+\section{Finite records}\label{s:records}
+
+\begin{definition}\label{def:records}
+On each finite input $x$ let $p_x(y)$ be the probability of
+\emph{finishing} with discrete report $y$. Reports have effective
+codes. We assume the numbers $p_x(y)$ are uniformly left \ce\ and
+$\sum_y p_x(y)\le1$. We call this the finite record hypothesis.
+A run which never reports contributes to no $p_x(y)$.
+\end{definition}
+
+For example, enumerate disjoint terminal histories and add rational
+lower bounds on their probabilities, increasing the accuracy on
+earlier histories as well. A more general sufficient condition is a
+computable probability law on a path space and an effectively open
+set of paths for each terminal answer, pairwise disjoint up to null
+sets. Here computable includes lower approximation of the measure
+of any enumerated union of basic opens. An unending quiet history is
+generally a closed event.
+
+\begin{proposition}[The terminal law]\label{p:terminal}
+Under Definition~\ref{def:records} the following hold.
+\begin{enumerate}
+\item If termination is almost sure then the report law is uniformly
+computable in total variation. No advance tail or mean runtime bound
+is needed. If the correct bit has unconditional probability strictly
+above $1/2$ on each input, the decision is computable, even without
+almost sure termination or a known advantage.
+\item Conversely every uniformly left \ce\ discrete subprobability
+law is realized by a fair-coin machine with possible nontermination.
+In particular the possible probabilities of ever obtaining a single
+marked result are exactly the left \ce\ numbers in $[0,1]$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In the first case search until finitely many lower bounds have sum
+above $1-\eps$ and place the residual arbitrarily. In the second,
+wait until one bit's lower bound passes $1/2$. For the converse,
+lay down the successive rational increments of all the report masses
+as disjoint consecutive intervals in $[0,1]$, dovetailing the reports.
+Read fair bits of a uniform real and return the label of an interval
+once the current binary cell lies strictly inside it. Endpoints are
+null. The same argument works uniformly in $x$. See also
+\cite[Theorem 3, Lemma 4 and Corollary 5]{Icard}.
+\end{proof}
+
+There is a stronger conclusion for a fixed unknown number. Even a
+large majority of incorrect reports and missing runs can be allowed.
+This is the bounded-list principle behind Meyer's conditional
+description criterion \cite{Meyer}. We include the argument for
+real-valued reports, since the probability quantifiers matter.
+
+\begin{theorem}[A positive chance at every precision]\label{t:positive}
+Suppose on input $k$ the finite reports are rational guesses $q$.
+If for some $z\in\R$
+\begin{equation}\label{eq:chance}
+ \liminf_{k\to\infty}\ \sum_{|q-z|\le 2^{-k}}p_k(q)>0,
+\end{equation}
+then $z$ is computable. This holds relative to any oracle presenting
+the lower bounds. The assertion is about the particular $z$ and
+need not identify it uniformly from the machine.
+\end{theorem}
+\begin{proof}
+Choose a positive rational $c$ strictly below the liminf.
+Place the answers in half-open grid cells of length $2^{-k}$.
+Enumerate the centers of cells whose mass passes $c/4$. There
+are at most $\lceil 4/c\rceil$ such centers. The target interval
+meets at most three cells, so for every sufficiently large $k$ a
+center lies within $2^{1-k}$ of $z$.
+
+Among all uniformly enumerable lists with that latter property
+and a constant bound on their distinct entries per level, take one
+of least positive width $m$. For every rational open interval $I$
+containing $z$, arbitrarily late levels must list $m$ distinct
+entries in $I$. Otherwise restrict to $I$ and discard a finite
+initial segment. This still traces $z$ and decreases the width.
+
+To approximate $z$ to $2^{-n}$, search in parallel at levels $k$
+past the fixed initial exceptions with $2^{1-k}<2^{-n-1}$ until
+$m$ distinct entries lie within a range shorter than $2^{-n-1}$.
+The interval property guarantees termination. These entries exhaust
+that level, so any one works. Only finite constants and a program
+index were fixed. Two different computable answers mixed equally
+illustrate the qualification about uniform identification.
+\end{proof}
+
+In particular a protocol that could read $v$ with any fixed positive
+unconditional chance at all precisions would have to escape
+Definition~\ref{def:records}. Conversely, relative to a resource
+giving lower names for its terminal laws, such performance forces that
+resource to compute $\K$. A single exact bit with a specified finite
+input has no such implication. The quantifier over the next demand
+is essential.
+
+\section{A boundary site with the exact game value}\label{s:chain}
+
+We give a uniform physical encoding of a lower approximation. We
+specify the coefficients by an ordinary finite program. The system
+occupies an infinite half-line. No claim of preparing that entire
+line in finite time is implicit in the description.
+
+\begin{theorem}[A constant hopping chain]\label{t:chain}
+Given an increasing rational name of any $0<v<1$, one can compute
+a sequence $\rho_j\in\{a,1\}$ for one rational $0<a<1$ such that
+the positive operator on $\ell^2(\N)$ with form
+\begin{equation}\label{eq:jacobi}
+ \langle u,Hu\rangle
+ =\sum_{j\ge0}
+ \left|\sqrt{\rho_j}\,u_j-\frac{u_{j+1}}{\sqrt{\rho_j}}\right|^2
+\end{equation}
+has the following properties.
+\begin{enumerate}
+\item Its hopping is $-1$, its potentials belong to a finite
+rational alphabet and $\|H\|\le 2(1+a^{-1})$. Its kernel is a
+line with unit vector $\psi>0$. With $e_0$ the first basis vector
+and $D=I-\proj{e_0}$,
+\begin{equation}\label{eq:dual}
+ \langle\psi,D\psi\rangle
+ =\langle e_0,\id_{(0,\infty)}(H)e_0\rangle=v .
+\end{equation}
+\item Keep the first $L+1$ sites and just the $L$ internal bonds.
+The finite ground state is unique and the gap for $L\ge1$ is
+at least $2/[L(L+1)]$. The readings $v_L$ of $D$ in the finite
+ground states are rational and increase to $v$.
+\item In these presentations the normalized ground vector, its
+projection and the reading $v$ compute one another. A bound on the
+norm tail sufficient at every precision also computes all three.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The boundary equation forces the amplitude ratios. What remains free
+is the number of times the amplitude stays level before it drops.
+Choose $a$ with $a^2<v$ by waiting for a positive lower bound.
+We want $f_0=1$, $f_{j+1}=\rho_j f_j$ and
+\[
+ Z=\sum_j f_j^2=\frac1{1-v}.
+\]
+One visit to each height $a^n$, $n\ge0$, already contributes
+$Z_*=(1-a^2)^{-1}$. Compute nonnegative rationals $b_n\uparrow
+Z-Z_*$ by applying the increasing rational transformation to the
+given lower name and clipping at zero. With $s_{-1}=0$ set
+\begin{equation}\label{eq:plateau}
+ m_n=\left\lfloor\frac{b_n-s_{n-1}}{a^{2n}}\right\rfloor,\qquad
+ s_n=s_{n-1}+m_n a^{2n}.
+\end{equation}
+Write $1+m_n$ consecutive copies of $a^n$ and go on to $n+1$.
+Since $0\le b_n-s_n<a^{2n}$ the sum is exactly $Z$.
+Every finite prefix is computable. No test of equality with the
+unknown limit is involved.
+
+The diagonal entries are $\rho_0$ and
+$\rho_j+1/\rho_{j-1}$ for $j\ge1$. The norm bound follows from
+the squared two-term inequality. Vanishing of the form forces
+$u$ to be proportional to $f$, in the box as well as on the line.
+Put $Z_L=\sum_{j=0}^L f_j^2$. Then $\psi=f/\sqrt Z$,
+$v_L=1-1/Z_L$, and the zero spectral projection
+$\pzero=\proj{\psi}$ gives \eqref{eq:dual}.
+
+For the finite gap write $u_j=f_j g_j$. Subtract the best
+constant from $g$ in the weighted squared norm. Using $g_0$ as
+a competitor gives
+\begin{align*}
+ \min_c \sum_{j=0}^L f_j^2 |g_j-c|^2
+ &\le \sum_{j=1}^L j f_j^2\sum_{i<j}|g_{i+1}-g_i|^2\\
+ &\le \tfrac12 L(L+1)\sum_{i<L}f_i f_{i+1}|g_{i+1}-g_i|^2.
+\end{align*}
+The second inequality uses monotonicity of $f$ and the last
+sum is the energy. Finally $v$ computes $Z$, so one can search
+for a strict upper bound on $Z-Z_L$ as small as desired and
+normalize. Conversely the boundary measurement reads $v$.
+For the normalized tail the exact identity is
+\begin{equation}\label{eq:tail}
+ \tau_L=\sum_{j>L}|\psi_j|^2
+ =1-Z_L/Z=Z_L(v-v_L).
+\end{equation}
+Thus a tail bound suffices. The trace distance from the pure
+normalized truncation, with the factor $1/2$ convention, is
+$\sqrt{\tau_L}$ by their overlap.
+\end{proof}
+
+The first expression in \eqref{eq:dual} uses a simple measurement
+on a hard state. The second uses a simple state and a hard
+measurement. They are the same overlap with the roles of state and
+effect exchanged. This is a conversion of the number. It does not
+produce any optimal players.
+
+\begin{proposition}[A detector that really clicks]\label{p:click}
+From $e_0$ one can obtain a click at a finite step with total
+probability exactly $v$, using only local tests from a fixed finite
+alphabet. The probability of no click forever is $1-v$.
+\end{proposition}
+\begin{proof}
+On each bond project onto the line with amplitude ratio $\rho_j$,
+acting as the identity on its orthogonal site exterior. The opposite
+outcome is a click. Test all even bonds, then all odd bonds, then
+even again. Write $E,O$ for the corresponding no-click layers.
+They are orthogonal projections. On a finite-support input only
+finitely many bonds need to be visited at each step and the support
+radius grows by at most one per layer. A whole successful cycle
+acts on the unnormalized vector by $T=EOE$, a positive contraction.
+Its one-eigenspace is exactly $\operatorname{ran}E\cap
+\operatorname{ran}O=\ker H$, by equality in both contractions.
+Consequently
+\begin{equation}\label{eq:click}
+ c_n=1-\|T^n e_0\|^2 \ \uparrow\ 1-\|\pzero e_0\|^2=v
+\end{equation}
+by the spectral theorem. The bond matrices have rational entries
+since the lines are spanned by $(1,\rho_j)$. The products compute
+$c_n$ exactly. No infinite parallel machine is needed for any
+finite prefix. Conditional on silence through cycle $n$, the
+normalized vector converges in norm to $\psi$.
+\end{proof}
+
+The chance of surviving every filter is strictly positive. The
+missing operation is to announce at a finite time that all remaining
+filters will pass. In fact if $v$ is noncomputable, even adding an
+unrelated second terminal label of mass $1-v$ is impossible under
+Definition~\ref{def:records}.
+
+\section{A closed system read at one ordinary time}\label{s:closed}
+
+Is the waiting problem an artifact of destroying the losing runs?
+One can dispense with the filters, the readout of a history and
+even the need to average an oscillating signal. We use two copies
+of a free walk, one running backwards. Their return removes phases.
+A second starting point removes the oscillations in the derivative.
+
+\begin{theorem}[A monotone quantum signal]\label{t:closed}
+From a lower name of $0<v<1$ one can construct a time-independent
+one-particle Hamiltonian $K$ on a half-space lattice with finitely
+many internal labels. It has finite range, computable entries in a
+finite rational alphabet and $0\le K\le I$. Start at one site in one
+label, denoted by $o$. The yes probability of the fixed local test
+\emph{has the particle left this mode?}, in a fresh run of duration $t$,
+satisfies
+\begin{equation}\label{eq:closed}
+ p(t)=1-\abs{\bra{o}e^{-\ii tK}\ket{o}}^2,\qquad
+ p(0)=0,\qquad p(t)\ \text{strictly increases to }v .
+\end{equation}
+Each finite-time probability is computable uniformly in a name
+of $t$. The limit here is an ordinary limit. It involves neither
+a time average nor an average over detector positions.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{t:chain} for $u=1-\sqrt{1-v}$, which is left
+\ce\ uniformly in the given name. Write $H$ for this chain, $\mu$
+for its spectral probability at $e_0$, $m=\mu(\{0\})=\sqrt{1-v}$
+and $M$ for the rational norm bound. Let $B$ be the adjacency of
+$\mathbb Z$, and put $L=B\otimes I-I\otimes B$. Before a local change
+of basis take
+\[
+ K=\tfrac12 I+\eta H\otimes L,\qquad \eta=1/(8M),\qquad
+ \xi=e_0\otimes(\ket{0,0}+\ket{1,1})/\sqrt2 .
+\]
+This gives the asserted energy bound. Set
+\[
+ J_0(x)=\int_0^{2\pi}\cos(x\cos\theta)\frac{\dd\theta}{2\pi},
+ \qquad J_1=-J_0',\qquad R(x)=J_0(x)^2+J_1(x)^2.
+\]
+By Fourier transformation the diagonal and nearest off-diagonal
+entries of $e^{-\ii sB}$ are $J_0(2s)$ and $-\ii J_1(2s)$.
+In the difference walk each of the two diagonal contributions is
+a modulus square, as is each of the two cross terms. Thus
+\begin{equation}\label{eq:kernel}
+ e^{\ii t/2}\langle\xi,e^{-\ii tK}\xi\rangle
+ =a(t)=\int R(2\eta t\lambda)\dd\mu(\lambda).
+\end{equation}
+Integration by parts gives $J_1'=J_0-J_1/x$ for $x>0$. Hence
+$R'=-2J_1^2/x$, strictly negative except at isolated points by
+analyticity and $J_1'(0)=1/2$. Both functions tend to zero by
+the Riemann--Lebesgue lemma applied to the integrable arcsine
+density and its product with the coordinate. Thus $R$ decreases
+strictly from $1$ to $0$. Dominated convergence gives $a(t)\downarrow
+m$, strictly since $\mu((0,M])>0$. Now $1-a(t)^2\uparrow v$.
+
+For the single-mode version duplicate the lattice with no coupling
+between copies and take the equal superposition of the two copies
+of $\xi$. Its four coefficients are $1/2$. The rational orthogonal
+Walsh matrix of order four on just these modes carries it to one
+basis vector. Conjugate $K$ by this matrix. The range grows by a
+bounded amount and the test is now a site occupation test. Finally,
+the first $n$ powers on a basis vector involve a finite computable
+patch. The Taylor remainder for real $t$ is at most
+$|t|^{n+1}/(n+1)!$ by the integral formula and unitarity.
+This supplies the promised finite-time algorithm.
+\end{proof}
+
+\begin{proposition}[The part of the spectrum still unresolved]\label{p:window}
+With $\sigma(h)=\mu((0,h])$, the delay obeys, for $h,t>0$,
+\begin{equation}\label{eq:window}
+ 2m R(2\eta th)\,\sigma(h)
+ \ \le\ v-p(t)\ \le\
+ 2\bigl(\sigma(h)+R(2\eta th)\bigr).
+\end{equation}
+Thus a bound making $\sigma(h)$ small and a bound on the time
+to reach a given error compute each other. This holds uniformly
+given a positive rational lower bound on $m$.
+\end{proposition}
+\begin{proof}
+Separate the atom in \eqref{eq:kernel}, split the remaining integral
+at $h$, then use $v-p(t)=(a(t)+m)(a(t)-m)$. For the forward
+conversion take $h$ small first, then search at increasing integer
+$t$ until $R(2\eta th)$ is strictly small enough. For the reverse
+take $h=1/(2\eta t)$ once the supplied time has elapsed. The
+constant $R(1)>0$ is computable.
+\end{proof}
+
+In particular for a fixed noncomputable $v$ there is no spectral
+gap above this zero mode. Even an unknown positive gap would give
+a rational lower bound that could be hardwired. A measurement of
+the projector on an exact frequency is therefore a substantial
+extra operation. An instrument resolving a nonzero width has to
+deal with the omitted mass in \eqref{eq:window}.
+
+\begin{corollary}\label{c:lower}
+The limits of nondecreasing, uniformly finite-time computable
+binary probabilities are precisely the left \ce\ numbers in
+$[0,1]$. This remains true with the above locality, energy and
+initial-state restrictions, allowing constant tests for the endpoints.
+\end{corollary}
+\begin{proof}
+Take the supremum over integer times for necessity. Use
+Theorem~\ref{t:closed} for sufficiency.
+\end{proof}
+
+A finite-time calibration cannot certify that the far part of
+the chain has the intended effect. After any finite string of
+ratios one can continue by permanent geometric decay or insert an
+arbitrarily long plateau first. Both continuations are computable.
+The second makes the limiting empty probability arbitrarily close
+to one. Moving the first altered bond out to distance $n$ preserves
+the first $n-1$ powers on the start, hence makes the whole return
+curve on any fixed bounded time interval arbitrarily close. For
+prefixes of a particular chain the first continuation has limiting
+reading no larger than the intended one. This is a stability
+obstruction even when the two candidates can be manufactured from
+finite descriptions.
+
+\section{The price of finishing}\label{s:rate}
+
+\begin{lemma}[Late payments]\label{l:late}
+For the specific value in \eqref{eq:digits}, let $(r_i)$ be a
+uniformly right \ce\ sequence with $r_i\le v$. For every total
+computable $F:\N\to\N$ and all sufficiently large $k$,
+\begin{equation}\label{eq:dominance}
+ \max_{0\le i\le F(k)} r_i < v-2^{-k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is the delayed-program argument of \cite[\S7]{Game} with
+the finite maximum replaced by an arbitrary one-sided certificate.
+Make $F$ nondecreasing. Take strictly increasing computable $g(j)$
+such that $A2^{-g(j)}<w_j/4$. For each $j$ the finite maximum
+through $F(g(j+1))$, transformed by $A,B$, is right \ce\ and
+strictly below $y$, since $y$ is left \ce\ and noncomputable.
+Dovetail decreasing upper bounds with the enumeration of partial
+sums in \eqref{eq:digits} until a partial sum exceeds the upper
+bound. Let $t(j)$ bound the simulated steps of any program used
+in that sum. This is a total computable function.
+
+For $2^h\le j<2^{h+1}$, a program with $h$ hardwired in
+$O(\log(h+2))$ bits computes the maximum of $t$ on that block,
+runs longer and halts. For all large $h$ its index is below
+$2^h$. Its weight, at least $w_j$, is absent at the crossing.
+This proves the claim for every $g(j)\le k<g(j+1)$.
+\end{proof}
+
+\begin{corollary}\label{c:rates}
+For the fixed game the least box length in Theorem~\ref{t:chain},
+the least cycle count in Proposition~\ref{p:click} and the earliest
+real time in Theorem~\ref{t:closed} for error at most $2^{-k}$
+eventually exceed every total computable function of $k$.
+For any such schedule and all sufficiently large $k$, even the
+best choice of real time inside the scheduled window fails.
+Any integer majorant of any one of these resources computes $\K$,
+and $\K$ suffices to find majorants.
+\end{corollary}
+\begin{proof}
+Use the lemma with $v_L,c_n$ and $p(n)=\max_{0\le t\le n}p(t)$.
+A bound at precision $k+1$ lets us evaluate the corresponding
+approximation within $2^{-k-1}$. A name of $v$ permits strict
+search at a finer tolerance.
+\end{proof}
+
+Even for the successful runs alone, the conditional mean time to
+click is infinite. Otherwise a finite integer upper bound on
+$\E[N\id_{\{N<\infty\}}]$ for first click $N$ would give an
+effective tail by Markov's inequality. The same reasoning excludes
+every finite moment of positive order and every finite increasing
+unbounded computable cost on those times. Likewise $\psi$ has zero
+$H$-energy but infinite mean of every increasing unbounded computable
+nonnegative function of position, by \eqref{eq:tail}. Existence of
+a constant for this \emph{one} apparatus would suffice, since some
+integer above it could be built into a program. Such an argument does
+not produce uniform constants across a family.
+
+\section{A uniform spin chain with a blank start}\label{s:tape}
+
+The ratios in \eqref{eq:jacobi} are computable, but they still
+describe an infinite spatial pattern. We now remove even that
+pattern. In this section the program runs \emph{inside} the
+dynamics. The only nonblank part of the initial product state is
+a finite classical word, which can be reduced to a marked start
+site by compiling the word into the rule table.
+
+Call $z$ \emph{limit computable} if a computable sequence of
+rationals converges to $z$. This is equivalent to having a name
+computable in $\jump$. For one direction, the jump tests whether
+a proposed tail of the sequence contains a pair farther apart
+than a given rational. For the reverse, approximate the jump by
+finite enumerations in the name algorithm. At stage $s$ keep the
+longest initial sequence of precision outputs through index $s$
+that have halted within $s$ steps and whose closed error intervals
+have common intersection. Output a rational in that intersection,
+using zero for the empty list. Every fixed correct initial segment
+eventually stabilizes, which proves convergence.
+
+\begin{theorem}[Pointwise limits at one spin]\label{t:tape}
+There is a fixed finite-dimensional spin alphabet, a fixed
+translation-invariant rational nearest-neighbor interaction on
+$\mathbb Z$ (including on-site terms) and a fixed one-site
+projector with the following property. Given a program producing
+rationals $q_n\in[0,1]$ with limit $z$, an effectively chosen
+product basis state, blank except on a finite interval, gives
+\begin{equation}\label{eq:tape}
+ \lim_{t\to\infty}\langle D_0\rangle_t=z .
+\end{equation}
+The Hamiltonian on the invariant one-head sector satisfies
+$0\le K\le I$. Every finite-time probability is computable.
+If $q_n\le z$ for all $n$, the signal never exceeds $z$.
+Consequently the set of ordinary limits for these data is exactly
+the limit computable part of $[0,1]$. For the game, even allowing
+a favorable real measurement time in a computable window gives
+the obstruction in Corollary~\ref{c:rates}.
+\end{theorem}
+
+We detail the locality of the construction. It is important both
+that the clock have no unintended predecessors and that a slow
+update of the numerical answer never expose a partly written answer.
+
+\begin{lemma}[A reversible path with local gates]\label{l:path}
+A deterministic one-tape computation starting at a marked left
+end, with optional gates from a finite list on local data registers,
+admits a finite system of directed one- and two-site substitution
+rules. In the underlying undirected graph of \emph{classical}
+configurations, the component from the standard start is a
+simple path, with one edge per elementary change. This holds for
+an infinite computation as well. Gates act unitarily along edges,
+with the adjoint on reversal. The rules do not inspect the data.
+\end{lemma}
+\begin{proof}
+Use finite tracks on a line and one head. A permanent first-cell
+mark makes a one-sided tape possible on the two-sided lattice.
+Replace the initial state by a fresh state with no incoming
+transition. Add a log track with a unique end symbol at $j$,
+strictly right of the head position $i$ at every ready state.
+Initially $j=i+1$. A temporary mark track starts clear.
+
+\begin{enumerate}
+\item Perform one deterministic transition, writing the old cell
+as prescribed and moving at most one step to $i'$. Put a mark
+there and enter a right sweep carrying a tag specifying the entire
+transition, including the old state, old symbol and displacement.
+A data gate, if requested, is carried out at this step. A stationary
+instruction can be used for every gate.
+\item Sweep right to $j$ without passing the end, entering only
+unmarked cells. The start of the sweep can itself be the end.
+Replace the end by the tag and place the new end at $j+1$ on
+a blank log cell. Move the head there in a left-return state
+carrying the prescribed next state.
+\item Move left until the mark, entering only cells without an end
+symbol. At the mark clear it and enter the next ready state.
+Now $j+1>i'$. Forbid clearing into the fresh initial state.
+\end{enumerate}
+On the outward sweep the marked cell identifies the transition
+inverse, using the tag. Elsewhere the inverse is a step left. On
+the return the end identifies the turn inverse, whose tag is still
+on the left. Elsewhere the inverse is a step right. At a noninitial
+ready state there is just the inverse of clearing. These statements
+are enforced by the entry conditions above. All other tracks are
+preserved, and a move of the head requires a headless target.
+Enumerating the finitely many possibilities for the unaffected
+local symbols gives literal substitutions. Forward steps are
+unique, the initial predecessor is absent, and an infinite path
+cannot repeat, by reversing to the start. No clock material at
+infinity is required. The proof also works when started at the
+first blank after a finite word, with a read-only input track.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:tape}]
+Use a universal deterministic controller. At stage $n\ge1$ it
+computes $b_n=\lfloor 2^n q_n\rfloor$. On fresh register pairs
+it applies the rational Walsh gate
+\[
+ W=\tfrac12\begin{pmatrix}
+ 1&1&1&1\\1&-1&1&-1\\1&1&-1&-1\\1&-1&-1&1
+ \end{pmatrix}.
+\]
+Taking the first bit of each of $n$ pairs gives a uniform
+computational-basis distribution on $n$ bits. With reversible
+permutation gates compute into a clean bit the predicate that
+their integer is less than $b_n$. This needs no uniform circuit
+bound. For instance, for each accepted word apply a controlled
+flip conditioned on that word, using a chain of Toffoli gates into
+fresh bits to form the conjunction and then undoing the chain.
+The number of accepting words is finite and known to the controller.
+Route registers by adjacent swaps. A fixed number of tracks per
+cell lets the head gather any three bits at one cell and work
+there. Reserve a dedicated output track at the marked site, never
+used as transit storage. Exchange the computed bit with that output
+by a \emph{single} local swap. Store the displaced bit and all used
+data away from future clean registers. The schedule depends only
+on the finite program. All journeys and fresh addresses can be
+computed by the classical controller using its own work tape.
+In particular the controller never branches on a quantum bit.
+
+Let $C_j$ be the successive classical configurations of
+Lemma~\ref{l:path} and $\phi_j$ the successive pure data states
+along this path. At every microstep the displayed probability
+$d_j=\langle\phi_j,D_0\phi_j\rangle$ is either the initial zero
+before the first update or the \emph{last completed}
+$b_n2^{-n}$. Every stage finishes, so $d_j\to z$. The vectors
+$\xi_j=\ket{C_j}\otimes\phi_j$ are orthonormal. The compression
+of $D_0$ to their span is diagonal, since the classical tracks
+alone distinguish the $C_j$.
+
+For a directed substitution $\alpha\to\beta$ put the local term
+$\ket{\beta}\bra{\alpha}\otimes U$ plus its adjoint on every
+translate, with $U$ the indicated gate or the identity. Let $F$
+be their sum. On the space spanned by finite changes from blank
+with one head, this is a bounded self-adjoint operator. Indeed
+only rules meeting the head can act. A fixed integer $D$ bounds
+the number of incident terms at every classical configuration,
+and each nonzero block has norm at most one. The block row and
+column bounds give $\|F\|\le D$. Use $K=(DI-F)/(2D)$ there,
+implementing $I$ by the sum of head indicators. These are
+uniform finite-range terms. Equivalently, the finite-box
+Hamiltonians agree on each power at the start for sufficiently
+large boxes, with the same norm bound on the one-head sector.
+This defines the asserted dynamics without an infinite energy
+subtraction.
+
+The closed span of the $\xi_j$ is invariant, since the only
+neighbors are the forward vector and, except at zero, the backward
+vector. On this span $F$ is the adjacency of the half-line.
+This use of a computation path is related to
+\cite[\S9.2, (40)--(45)]{SM}. There the relaxation criterion
+in (5)--(6) averages time and space. Here the infinite path
+is taken first and the observation stays at the marked site.
+Up to a common phase its amplitudes from zero are
+\[
+ c_j(t)=\frac2\pi\int_0^\pi
+ \sin\theta\sin((j+1)\theta)\exp(\ii t\cos\theta/D)\dd\theta .
+\]
+This follows by the sine transform, or by differentiating the
+integral and checking the initial data and the boundary at $-1$.
+Substitution $u=\cos\theta$ and the Riemann--Lebesgue lemma give
+$c_j(t)\to0$ for each fixed $j$. Hence
+\[
+ \langle D_0\rangle_t=\sum_j |c_j(t)|^2 d_j\longrightarrow z.
+\]
+Indeed a fixed finite prefix loses all its weight and the tail
+values lie uniformly near $z$. This also proves the one-sided
+claim. The Taylor estimate of Theorem~\ref{t:closed} applies.
+The signal is $2$-Lipschitz by $\|K\|\le1$, so its maximum on
+$[0,i]$ is computable uniformly in the integer $i$ by gridding.
+For a name from below of $v$, use these maxima in
+Lemma~\ref{l:late}. Finally every converging computable
+finite-time signal gives a computable rational sequence with
+that limit by evaluating at integers to vanishing error.
+\end{proof}
+
+The same interaction serves every program. With a single fixed
+game one can instead have the head write the finite program on
+a blank tape. The number of local levels can change in that
+version. Neither statement requires a bound on how much memory
+the computation will eventually use.
+
+\begin{corollary}[Eventual decisions]\label{c:eventual}
+For a uniform input family, the predicates whose true and false
+cases eventually keep a computable finite-time signal above $2/3$
+and below $1/3$, respectively, are exactly the limit computable
+predicates. The same holds with eventual convergence to the two
+bits in the model of Theorem~\ref{t:tape}.
+\end{corollary}
+\begin{proof}
+Sample at integers to error $1/12$ and threshold at $1/2$.
+Conversely feed a sequence of provisional bits that stabilizes
+to the correct one into the controller. Both arguments are
+uniform in the input.
+\end{proof}
+
+An observer can come back again and again and eventually be
+right. The corollary supplies no observation that signals
+\emph{now the answer is stable}. The latter would change the
+decision problem.
+
+\section{One instrument, one indefinitely long run}\label{s:return}
+
+Repeated preparation is unnecessary for a weaker purpose. An
+observer can keep a tally on a single apparatus, and the fraction
+of positive readings can tend almost surely to $v$. In fact the
+apparatus can return to its known start in \emph{finite mean time}.
+We first remove the programmed spatial pattern from the zero-mode
+construction. The computation time of a successful search would
+ordinarily change the norm of its history. The solution is to
+run the path back and pay exactly for the two missing tails at
+the turn.
+
+\begin{theorem}[A return with a prescribed normalization]\label{t:return}
+Given a lower name of $0<v<1$, there are homogeneous rational
+one- and two-site positive terms on a spin chain, a blank start
+$o$ with one marked head, and a connected component $\mathcal C$
+of the substitution graph containing $o$ with the following
+properties.
+\begin{enumerate}
+\item The Hamiltonian on $\ell^2(\mathcal C)$ is bounded and
+has a unique normalized positive zero mode. Its probability of
+the starting head at the marked site is $1-v$.
+\item A reversible stochastic rule with the same moves, using
+only a bounded neighborhood of the head and rational probabilities,
+starts at $o$. Its probability of absence of the starting head
+at step $n$ increases to $v$. Its time fraction of absence converges
+to $v$ almost surely. The first return time $\tau\ge1$ has
+\[
+             \E_o\tau=\frac1{1-v}.
+\]
+\end{enumerate}
+The interaction can depend on the finite description of the name.
+The component is invariant under the moves. No operation projecting
+an unknown state onto it is assumed.
+\end{theorem}
+\begin{proof}
+For each directed substitution from a local word $\alpha$ to
+$\beta'$ with positive rational ratio $r$, use the term with
+two-by-two block
+\[
+ \begin{pmatrix}r&-1\\-1&r^{-1}\end{pmatrix}
+\]
+in that order, zero elsewhere. This is \eqref{eq:jacobi} on an
+edge, and prescribes amplitude ratio $r$. The rules will form a
+tree on the component, so the ratios determine positive amplitudes
+$f$ from $f(o)=1$. There are only finitely many local rules,
+each touching a head. The absolute row sums on the one-head
+sector are uniformly bounded.
+
+\paragraph{Branching.}
+Link $o$ to the empty word with a rational ratio $\beta>0$
+chosen below. Grow the tree of finite words over four letters.
+The node for $w$, $|w|=n$, has amplitude $u=\beta 4^{-n}$,
+by giving each append edge ratio $1/4$. The head stands on the
+first blank after the word. Writing a letter and moving the head
+right appends it, and the inverse erases only the last letter.
+The first site has a permanent mark. Only the empty tree node
+there can connect to $o$. Only $o$ has the starting head label.
+
+\paragraph{A computation at every word.}
+From each tree node enter a path of Lemma~\ref{l:path} by an
+edge of ratio one, setting the end marker just to the right of
+the head. The control and work tracks are separate from the
+read-only word. Entering the forward sheet at $F_0$, search for
+acceptance of $w$ in a set $S$ specified below. Each elementary
+step has ratio $1/2$. A rejected word runs forever. Put $C=4/3$.
+Then a nonaccepting path contributes exactly $Cu^2$ to the squared
+norm, including $F_0$.
+
+If the machine accepts at $F_T$ with amplitude $d=u2^{-T}$,
+insert three new local head labels at that halt, then enter a
+second copy $R_T$ of the halting configuration. The amplitudes
+along the turn are
+\begin{equation}\label{eq:turn}
+ \underbrace{d}_{F_T}\quad\longrightarrow\quad
+ 2d/3\quad\longrightarrow\quad d/3\quad\longrightarrow\quad
+ d/3\quad\longrightarrow\quad\underbrace{d}_{R_T}.
+\end{equation}
+Use the successive ratios in this display. Retrace the computation
+on the second sheet with ratio $2$ per step, down to $R_0$ of
+amplitude $u$. There is no launch edge on this sheet. Each sheet
+contributes $Cu^2-d^2/3$, and the three added states contribute
+$2d^2/3$. Thus the contribution so far is exactly $2Cu^2$,
+independently of $T$.
+
+Finally move the head from $R_0$ left along the $n$ letters,
+doubling at each step, then stop. The first inverse of this
+last type of move is identified by a blank immediately to the
+right, the others by a letter there. The fresh start state and
+the halt are distinguished on both sheets. The tree head, the
+three labels at the turn and the left-moving head are separate
+from both sheets. Together with Lemma~\ref{l:path} these local
+checks exclude further edges at every visited vertex, including
+when $n=0$. All moves can be translated along the chain.
+
+Those $n$ extra vertices contribute $C(4^n-1)u^2$. Thus the
+difference between an accepting and a nonaccepting branch is
+$C4^n u^2=C\beta^2 4^{-n}$. Summing the tree nodes and paths
+gives
+\begin{equation}\label{eq:treeZ}
+ \|f\|^2=1+\beta^2\left(\frac{28}9+C\sum_{w\in S}4^{-|w|}\right),
+ \qquad \frac{28}9=(1+C)\sum_{n\ge0}4^{-n}.
+\end{equation}
+
+\paragraph{Paying any lower name.}
+Choose $\beta$ small enough using a positive lower bound on $v$
+that $\beta^2(28/9)<v/(1-v)$. Solving \eqref{eq:treeZ} for the
+desired sum with $\|f\|^2=1/(1-v)$ gives a positive finite left
+\ce\ number $x$. For nonnegative rationals $b_n\uparrow x$ put
+$s_{-1}=0$ and at length $n$ accept the first
+\[
+ m_n=\min\{4^n,\lfloor 4^n(b_n-s_{n-1})\rfloor\}
+ \quad\text{words},\qquad s_n=s_{n-1}+m_n4^{-n}.
+\]
+The cap can bind only finitely often since each full level adds
+one. Thereafter $0\le b_n-s_n<4^{-n}$. Even a \emph{decidable}
+$S$ therefore suffices, using an endless loop for negative
+answers. This proves the norm identity and the first assertion
+by connectedness and the positive edge forms. In particular the
+only input to all the searches can be the finite game.
+
+\paragraph{A physical record.}
+Choose an integer $M$ larger than the absolute row bound of the
+Hamiltonian $H$. From $x$ step to a neighbor $y$ with probability
+$f(y)/(Mf(x))$ and otherwise hold. These are local ratios.
+The diagonal of $H$ is the sum of the outgoing ratios, so this
+is a stochastic rule. Detailed balance holds for
+$\pi(x)=f(x)^2/\|f\|^2$. Multiplication by $\sqrt\pi$ is a
+unitary from $\ell^2(\pi)$ to counting measure, carrying the
+transition operator to $I-H/M$. Therefore
+\[
+ u_n=\Prob_o(X_n=o)=\langle e_o,(I-H/M)^n e_o\rangle
+ \ \downarrow\ \pi(o)=1-v .
+\]
+In particular one never needs the normalization to implement a move.
+A continuous-time version uses unit-rate Poisson steps, replacing
+$(I-H/M)^n$ by $e^{-tH/M}$.
+
+For completeness, let $F(s)=\E_o[s^\tau\id_{\{\tau<\infty\}}]$,
+$0<s<1$. Decomposing at the first return gives
+$\sum_{n\ge0}u_ns^n=1/(1-F(s))$. Multiplying by $1-s$ and
+letting $s\uparrow1$ gives $\pi(o)>0$, so return is almost sure.
+Monotone convergence of $(1-s^\tau)/(1-s)$ then gives
+$\E_o\tau=1/\pi(o)$. Successive inter-return times are independent
+with this same law. The strong law and inversion of their partial
+sums give the asserted time fraction, counting holds at $o$ as
+returns.
+\end{proof}
+
+\begin{corollary}[A finite mean with no error control]\label{c:moment}
+For a noncomputable $v$ the first return has a computable
+probability law and a finite noncomputable mean. For every
+nonnegative nondecreasing unbounded computable $h$ one has
+$\E_o[\tau h(\tau)]=\infty$. No computable stopping rule on
+the tally, with access to all the moves and even fresh randomness,
+can return $2^{-k}$-accurate estimates with a fixed positive
+unconditional chance for all large $k$.
+\end{corollary}
+\begin{proof}
+Each finite tree of moves is computable. Use almost sure return
+and Proposition~\ref{p:terminal}. An integer $B$ above the
+putative moment bounds the mean beyond $N$ by $B/h(N)$ once
+$h(N)>0$, making the mean computable. The stopping rule would
+contradict Theorem~\ref{t:positive}.
+\end{proof}
+
+This is also a diagonal quantum process. One may record each
+classical substitution in an environment, after reading the local
+pattern in the computational basis, and apply its stochastic
+transition. Starting from $o$ this implements the same law on
+diagonal density operators. The unitary result in
+Theorem~\ref{t:tape} requires no such environment. In the
+stochastic version, even an observer whose empirical answer
+converges almost surely has no general test of its accuracy.
+
+\section{Which dynamics force finite records?}\label{s:dynamics}
+
+We now derive Definition~\ref{def:records} from assumptions one
+can check \emph{before} solving the experiment. Use the usual
+computable presentation of a separable Hilbert space by finite
+rational complex vectors in an effective orthonormal basis. A
+vector name gives norm errors, a density-operator name trace-norm
+errors. The corresponding finite rational matrices are dense.
+Computability on a space means uniform conversion of input names to
+output names. No complexity bound is built into this convention.
+
+\begin{theorem}[An exact generator criterion]\label{t:core}
+Let $S(t)$, $t\ge0$, be a strongly continuous contraction semigroup
+on a computable Banach space, with generator $A$. The following
+conditions are equivalent.
+\begin{enumerate}
+\item $(t,x)\mapsto S(t)x$ is computable.
+\item One has a computable sequence of pairs $(b_j,Ab_j)$ dense
+in the graph of $A$ in the product norm.
+\end{enumerate}
+The conversions are uniform. This applies to $A=-\ii H$ for
+self-adjoint $H$, including unbounded $H$, and to trace-norm
+contraction dynamics on trace class. In the Hilbert case compare
+the effective functional calculus in \cite[p.~41]{Myrvold}.
+\end{theorem}
+\begin{proof}
+From the evolution take a computable dense sequence $x_j$ and
+for each positive integer $m$ form
+\[
+ b_{jm}=m\int_0^{1/m} S(t)x_j\dd t,\qquad
+ A b_{jm}=m(S(1/m)x_j-x_j).
+\]
+The second identity follows by difference quotients and the first
+integral is computable by effective uniform continuity on a compact
+interval. For $x\in\dom A$ these formulas with $x$ in place of
+$x_j$ converge in graph norm to $(x,Ax)$ by strong continuity
+and the definition of the generator. At fixed $m$ both expressions
+are continuous in $x$, proving density.
+
+Conversely choose an integer $T>t$. Search for a polygon $w$ on
+a rational mesh of $[0,T]$ through listed graph points such that
+\begin{equation}\label{eq:defect}
+ \|w(0)-x\|+T
+ \max_{\text{segments }[a,b],\ s=a,b}
+ \left\|\frac{w(b)-w(a)}{b-a}-Aw(s)\right\|<\eps .
+\end{equation}
+Strict tests can be dovetailed. The residual is affine on each
+segment and the norm is convex. Differentiating
+$S(t-s)w(s)$ there and integrating gives error below $\eps$ at
+$t$ by contractivity. To see existence, first approximate $x$
+by $y\in\dom A$. The curve $S(s)y$ has continuous derivative
+$S(s)Ay=AS(s)y$. Interpolation on a sufficiently fine uniform
+mesh therefore has small residual. On this fixed mesh approximate
+the finitely many knots in graph norm, with value errors as small
+as needed compared with the mesh length. This preserves a strict
+margin in \eqref{eq:defect}. The search requires no supplied
+rate of core approximation.
+\end{proof}
+
+A list of formal coefficients alone says little about a domain or
+a self-adjoint extension. The graph condition includes the boundary
+conditions. It asks for no analytic vectors and no computable
+spectral gap.
+
+\begin{theorem}[Trace completion and feedback]\label{t:instruments}
+Suppose the initial state is computable and the controller is
+effective. It may select computable times for evolutions as in
+Theorem~\ref{t:core} and apply countable-outcome quantum instruments
+on separable spaces. For each instrument assume the following.
+\begin{enumerate}
+\item The maps $\Phi_i$ are completely positive on trace class
+and the sum preserves trace on positive inputs.
+\item Uniformly in $i$ and in finite rational input matrices, the
+matrix entries of $\Phi_i$ of the input are computable.
+\end{enumerate}
+Then the entire instrument with its classical record is computable
+in trace norm. Every report completed in finitely many such steps
+satisfies Definition~\ref{def:records}, allowing arbitrary classical
+feedback, unobserved outcomes, discards and retries.
+\end{theorem}
+\begin{proof}
+For a positive finite input of trace one put
+$R=\bigoplus_i\Phi_i(\rho)$. Search finite coordinate projections
+$P$ of this direct sum for $\Tr(PR)>1-\delta$. Trace preservation
+makes the search terminate. Factoring through $\sqrt R$ and using
+Cauchy--Schwarz in Hilbert--Schmidt norm gives
+\[
+ \|R-PRP\|_1\le\|(I-P)R\|_1+\|PR(I-P)\|_1\le 2\sqrt\delta .
+\]
+The finite block is computable. Extend by density using trace-norm
+contraction on self-adjoint inputs, which follows by splitting into
+positive and negative parts. Normalized finite positive approximants
+can be found by searching a dense rational family. The proof also
+works for subnormalized states by linearity, without division on
+an improbable branch. A unitary computed on vectors acts computably
+on trace class by the same density argument. Now propagate along
+each finite history with the subnormalized maps and sum lower
+bounds over disjoint terminal histories. Marginalizing unobserved
+registers is contractive. All constructions are uniform in the
+controller's finite history.
+\end{proof}
+
+Computability of the entries in the second assumption can itself
+be weakened. It suffices to enumerate lower bounds for the quadratic
+forms of each positive output on finite rational test vectors, for
+a dense family of computable positive inputs of known trace. For
+a unit test vector, complete it to a computable orthonormal basis
+in that block and sum the lower bounds on all other diagonal entries,
+including the other outcomes. This gives the missing upper bound.
+One can use unnormalized rational orthogonal vectors and divide
+by known squared norms. Polarization supplies the entries. A
+continuum report with computable measure can instead be binned
+by effectively open cells, omitting boundaries of zero measure.
+A nonzero atom on a boundary needs a separate rule.
+
+\begin{proposition}[Infinite spin systems]\label{p:spindyn}
+On a computably locally finite lattice with finite-dimensional
+sites, suppose the interactions meeting a given site are effectively
+listed \emph{to completion}, at most $D$ per site. Suppose each
+has at most $b$ sites, is computable and has norm at most a fixed
+$J$. If the initial local marginals are uniformly computable then
+finite-time local experiments with computable local instruments
+and finite terminal histories satisfy Definition~\ref{def:records}.
+No global density matrix is required.
+\end{proposition}
+\begin{proof}
+Take rational upper bounds for the constants. For a local observable
+$A$ on $s$ sites the $n$-fold commutator with the formal Hamiltonian
+is a computable finite sum and has norm at most
+\[
+ \|A\|(2JD)^n\prod_{\ell=0}^{n-1}(s+\ell b).
+\]
+At each step only terms meeting the current support contribute.
+For $2JD b|t|<1/2$ the exponential series divided by factorials
+has an effective geometric tail after a computable index, by
+the ratio bound. This proves the finite-volume limit on that
+interval with effective local approximants. Iterate in smaller
+time steps, budgeting errors by isometry of Heisenberg evolution.
+Apply local adjoint branch maps in reverse order, also contractions,
+and evaluate in the initial state. This computes every finite
+branch probability, as required.
+\end{proof}
+
+There is no restriction here on entanglement generated, or on
+whether many-body correlations are classically tractable in
+polynomial time. Effective tails for longer-range interactions can
+serve the same purpose when they yield computable local propagators.
+
+\section{An exact finite-time escape, and the operation it costs}\label{s:weak}
+
+There is a serious ambiguity in calling a quantum law computable.
+Suppose the law lets us ask for \emph{any specified matrix element},
+even exactly as a rational. Could this suffice? Here one can give
+both an exact criterion and a counterexample at time one. Neither
+a special initial vector nor an exact comparison of two real
+numbers is needed in the counterexample.
+
+\begin{theorem}[What the missing column norms buy]\label{t:column}
+Let $H$ be bounded self-adjoint, with uniformly computable matrix
+entries in the specified basis and a known norm bound $B$. Each
+of the following is equivalent, uniformly, to computability of
+the sequence $s_j=\sum_i |H_{ij}|^2$.
+\begin{enumerate}
+\item $H$ acts computably on vectors.
+\item The unitary dynamics is computable.
+\item The basis survival probabilities
+$|\langle e_j,e^{-\ii tH}e_j\rangle|^2$ are computable uniformly
+in $j$ and positive rational $t$ arbitrarily close to zero.
+\end{enumerate}
+For a positive contraction $E$ given by its entries, with $H=E$,
+the same criterion is equivalent to computability of the binary
+L\"uders instrument. It suffices to know the probabilities of
+two consecutive yes outcomes on the basis inputs.
+\end{theorem}
+\begin{proof}
+A squared column norm and partial sums supply an effective
+$\ell^2$ tail. Finite linear combinations and the bound give
+the first assertion. Power series give the second, hence the
+third. For the reverse direction let $X,X'$ be independent with
+the spectral distribution at $e_j$. If $p_j$ is survival, then
+\[
+ \left|\frac{1-p_j(t)}{t^2}
+       -(s_j-H_{jj}^2)\right|
+ \le \frac{(2B)^4t^2}{24}.
+\]
+Indeed $p_j(t)=\E\cos(t(X-X'))$ and half the second moment of
+the difference is the variance. Thus the second-order response
+recovers precisely the omitted norm. For the L\"uders update
+the probability of yes twice is
+$\|\sqrt E\sqrt E e_j\|^2=s_j$. Conversely polynomial approximation
+to the square root on $[0,1]$ computes both $\sqrt E$ and
+$\sqrt{I-E}$ on vectors when $E$ acts computably. Extend their
+branch maps to trace class by contraction and density.
+\end{proof}
+
+\begin{theorem}[A weakly specified apparatus at time one]\label{t:star}
+From the game alone one can uniformly specify a bounded positive
+Hamiltonian $0\le H\le4I$ with \emph{rational, computable entries},
+a rank-two perturbation of $2I$, such that starting at $e_0$
+the empty-mode probability at $t=1$ is exactly $v$. The couplings
+to modes $j\ge1$ can obey $|H_{0j}|\le j^{-1/2}$. For this
+apparatus the following resources compute each other.
+\begin{enumerate}
+\item A name of the probability at time one.
+\item A norm tail bound for the interactions at the start.
+\item A strong implementation of the generator, in the sense
+of its action on named vectors to requested norm error.
+\end{enumerate}
+All have degree $\jump$. The claim concerns the extra physical
+postulate that a law given only by weak data is realized in full.
+\end{theorem}
+\begin{proof}
+Set $r=(\arcsin\sqrt v)^2<4$, which has a computable increasing
+rational name. Write $r=\sum_{j\ge1}a_j^2$ with computable
+rational $0\le a_j\le1/\lceil\sqrt j\rceil$. Explicitly, at $j$
+take a rational square between half and all of the smaller of
+the squared cap and the still unassigned part of the current
+nonnegative lower bound. Use zero if that minimum vanishes.
+A positive limiting deficit would force a divergent sum since
+the squared caps have divergent sum. Thus with $a=\sum a_j e_j$,
+\[
+ H=2I+\ket{e_0}\bra{a}+\ket{a}\bra{e_0},\qquad
+ e^{-\ii tH}e_0=e^{-2\ii t}\left(\cos(t\sqrt r)e_0
+           -\ii\sin(t\sqrt r)\frac{a}{\sqrt r}\right).
+\]
+The two-dimensional invariant subspace gives the bounds and
+the reading. A name of $v$ computes $r$ and hence the tail.
+The converse follows by squaring and summing or by
+Theorem~\ref{t:column}. Cutting the couplings after $N$ changes
+the operator by \emph{exactly} $(\sum_{j>N}a_j^2)^{1/2}$ in
+operator norm. The apparatus has a known energy band but
+no effective cutoff. At the start even the energy mean is the
+known value two. Its variance is $r$.
+\end{proof}
+
+The same phenomenon separates a measurement from its disturbance.
+Use the construction with $\|a\|^2=v$ and put
+$E=(I+\ket{e_0}\bra a+\ket a\bra{e_0})/2$. Every individual
+probability $\Tr(E\rho)$ is computable for computable $\rho$,
+by finite truncation \emph{of the input} and the effect bound.
+A destructive instrument which reports the bit and resets to
+a fixed state is computable. Yet two successive uses of the
+L\"uders instrument on $e_0$ would give probability $(1+v)/4$
+of two yes outcomes. Assuming that a weak description supplies
+the ideal update already supplies an operation of halting degree.
+
+\begin{proposition}[A sharp envelope test]\label{p:envelope}
+Fix computable nonnegative rational bounds $g_j$, infinitely many
+positive, and put $W=\sum_j g_j^2$. Among computable rational sequences
+$0\le a_j\le g_j$, the finite attainable values of $r=\sum_j a_j^2$
+are as follows.
+\begin{enumerate}
+\item If $W=\infty$, every nonnegative finite left \ce\ $r$ occurs.
+\item If $W<\infty$, exactly the $0\le r\le W$ with both $r$ and
+$W-r$ left \ce\ occur.
+\end{enumerate}
+In particular computable finite $W$ precludes the escape.
+\end{proposition}
+\begin{proof}
+Necessity follows by summing the used and unused squared allowances.
+In the divergent case repeat the allocation above. A fixed
+positive deficit would force the sum of the minima of the squared
+caps with some positive constant to be finite, a contradiction.
+For finite $W$ and infinitely many nonzero caps, keep two running
+accounts. Before assigning $g_j^2$, wait for lower bounds on $r$
+and $W-r$ whose sum exceeds $\sum_{i\le j}g_i^2$. This terminates.
+Take both bounds nondecreasing from zero. Deduct what was already
+assigned to each. The remaining allowances have sum strictly
+greater than $g_j^2$. Split $g_j^2$ as $a_j^2$ and $g_j^2-a_j^2$
+within the two allowances. There is an interval of choices or
+a forced endpoint $0$ or $g_j$, so rational search works. In
+the limit both targets are met by equality of totals.
+\end{proof}
+
+For finitely many nonzero caps rational coefficients give only
+finite rational square sums. On a $d$-dimensional lattice an
+effective power envelope proportional to $(1+|x|)^{-\alpha}$
+has a computable squared tail when $\alpha>d/2$, by shell counting.
+For $\alpha\le d/2$ rational minorants of comparable size give
+the divergent case. This is a threshold for square summability
+of columns. A model can impose additional locality constraints.
+
+\subsection{Even three neighbors can conceal the operation}
+
+One might insist that each site have only finitely many neighbors
+and every nonzero hopping be exactly one. There is still a difference
+between answering whether two specified sites interact and finding
+\emph{all} interactions at a site.
+
+\begin{theorem}[A decidable edge relation]\label{t:comb}
+From the game one can specify a graph of maximum degree three
+with decidable adjacency and a marked origin such that a single
+survival probability at the rational time $1/32$ for $3I+A$,
+where $A$ is adjacency, has exactly the degree of $v$. Even the
+component of the origin is a ray with at most one extra leaf per
+vertex. In contrast, with a computable complete neighbor list
+and a fixed degree bound all finite-time measurements of this
+type are computable.
+\end{theorem}
+\begin{proof}
+Enumerate the rationals $q_n$ in $[0,1]$. Use a ray with trunk
+vertices $n=0,1,\ldots$, and potential leaves $(n,s)$ for all
+stages $s$. Attach $(n,s)$ just when stage $s$ is the \emph{first}
+at which the game's increasing rational score bound exceeds
+$q_n$. This is a finite test for every specified pair. Unused
+vertices are isolated. There is a leaf at $n$ just when $q_n<v$.
+
+Put $t=1/32$. The return amplitude $a$ for $A$ is real by
+bipartiteness and positive since $\|e^{-\ii tA}-I\|\le 3t$.
+The shift by three disappears in the survival probability $a^2$.
+Suppose the leaf bits below $n$ are known. Compute the return
+amplitude $a_{<n}$ with just those leaves, relabeling the known
+leaves consecutively. Their original names have no effect.
+With $L=2n+2$, the first possibly changed walk count is at length
+$L$, where the increase is exactly the leaf bit at $n$. At a
+longer length $m$ the added closed walks number at most
+\[
+                    2\binom mL 3^{m-L}.
+\]
+Indeed every added walk contains as an ordered subsequence the
+outward trunk path to $n$, a step to its leaf or to $n+1$, the
+reverse of that step, and the inward trunk path. Choose the
+positions of these $L$ steps and fill in the remaining steps.
+Consequently
+\[
+ \left|\,\frac{(-1)^{n+1}L!}{t^L}(a-a_{<n})
+                  -\id_{\{q_n<v\}}\,\right|
+ \le 2(e^{3t}-1)<\tfrac12 .
+\]
+This permits sequential recovery of the lower cut with strict
+slack. Conversely $v$ is irrational, so its name decides every
+comparison. For a present leaf one then finds its label by finite
+search. Complete neighbor lists compute powers and hence evolution.
+This also proves the last assertion.
+\end{proof}
+
+In fact a device allowing local preparation at any trunk site would
+make the distinction visible at \emph{constant} statistical cost
+per comparison. Subtracting the common energy shift, the curvature
+in Theorem~\ref{t:column} is the integer degree. At a small fixed
+rational time the truncation error in that curvature is less than
+$1/4$ uniformly. Estimate survival to less than $t^2/4$ error and
+round. The radius-one neighborhood itself would answer the
+comparison. Thus a rule permitting manufacture merely from the
+edge predicate would install the lower cut in the accessible
+geometry. There is no effective procedure for doing this. Both
+this example and the star use computable pairwise data and a
+basis input. Neither satisfies the effective locality requirement
+of Proposition~\ref{p:spindyn}.
+
+\section{How much can be hidden in discarded runs?}\label{s:selection}
+
+There are two physically different ways of conditioning. If a trial
+ends almost surely with a bit or a visible failure flag and the
+chance of a bit is positive, one may repeat with fresh starts.
+The repeated experiment ends almost surely. Equivalently its
+conditional probabilities are computable by division, searching
+for a strict positive lower bound on the denominator. A very small
+denominator can be disastrous for cost. It does not change the
+computability conclusion.
+
+Suppose instead a law supplies samples \emph{already conditioned
+on eventual reporting}, even when some runs never end. The general
+computational power of this rule with a fixed error margin is
+nonadaptive halting access \cite[\S\S6--7]{ABG}. We determine the
+exact tradeoff with the retained mass, then quantify the cost of
+estimating all the digits of one real.
+
+\begin{theorem}[Sharp retention threshold for a bit]\label{t:retain}
+Fix rational $0<s\le1$ and $1/2<\gamma<1$. On each input $x$
+require two finite report masses as in Definition~\ref{def:records},
+of total $T_x\ge s$, with the correct bit receiving at least
+$\gamma T_x$. The possible predicates are exactly those admitting
+a total computable sequence of provisional answers, starting with
+a computable bit depending on $x$, changing at most
+\begin{equation}\label{eq:retain}
+ m=\max\{j\in\N:s(\gamma/(1-\gamma))^j\le1\}
+\end{equation}
+times on each input, and ending at the correct bit.
+\end{theorem}
+\begin{proof}
+Let $r=\gamma/(1-\gamma)$. Choose slightly smaller rational
+$s',\gamma'$ with $\gamma'>1/2$ and $s'(\gamma'/(1-\gamma'))^{m+1}>1$.
+Enumerate both masses from below. Wait until their current sum
+exceeds $s'$ and some bit has fraction above $\gamma'$. This
+terminates and gives the first guess. Switch every time the other
+bit passes that fraction. Eventually the true bit exceeds this
+threshold permanently. If $U$ was the total at the last choice,
+the old bit had mass greater than $\gamma'U$. At a switch it has
+mass less than $(1-\gamma')U'$ for the new total $U'$. Thus each
+change multiplies total mass by more than $\gamma'/(1-\gamma')$,
+proving the bound including the equality case in \eqref{eq:retain}.
+
+Conversely put mass $\gamma s$ on the first guess and $(1-\gamma)s$
+on its opposite. At each change increase only the mass of the new
+winner, making the old winner's mass fraction $1-\gamma$.
+This multiplies the total by $r$. It stays at most one and the
+final split has exactly the required accuracy. Use
+Proposition~\ref{p:terminal} to implement the two increasing
+mass accounts.
+\end{proof}
+
+At $s=1/2,\gamma=2/3$ one change suffices for halting. Start with
+no and switch to yes upon finding a halt. The retained mass is
+$1/2$ or $1$. A larger lower bound at the same confidence forces
+computability. If $\gamma=1$, wait for any positive mass.
+
+\begin{corollary}\label{c:retain}
+If only $T_x>0$ is required with fixed $\gamma>1/2$ below one, the
+bound on the number of changes can be any computable function of
+$x$. With only strict conditional majority, even at any fixed
+rational $0<s<1$, the class is exactly the limit computable sets.
+\end{corollary}
+\begin{proof}
+In the first case search for any positive rational lower bound on
+$T_x$ and apply the theorem input by input. Conversely for change
+bound $m(x)$ take $s_x=r^{-m(x)}$. Bounded changes are equivalent
+to a computably bounded parallel list of halting queries. Ask which
+of the first through $m(x)$-th changes occur. In the other direction,
+enumerate positive replies to the parallel list, restarting the
+final computation after each addition. Retain the previous guess
+(initially zero) until the current computation finishes. This
+costs at most the list length plus one changes even if processing
+a false answer pattern would run forever.
+
+For strict majority, comparing increasing approximations eventually
+gives the right bit. Conversely begin with $s/2$ on each. At the
+initial guess and on each change top up the new winner to exceed
+the other by $\delta_j=(1-s)2^{-j-3}$ at choice $j\ge0$. The
+total added mass is at most $2\sum_j\delta_j<1-s$, and the last
+gap is positive.
+\end{proof}
+
+The one-change experiment has a uniform conditional advantage
+for every individual program. Combining many answers is much
+more expensive. The next result does not require a conditional
+majority.
+
+\begin{theorem}[The fraction that can finish]\label{t:thin}
+For the game let $g(n)$ be the least $k\ge0$ with
+$A2^{-k}<w_n/4$. Suppose a reader under Definition~\ref{def:records}
+finishes with probability $T_k>0$ and, among finished reports,
+estimates $v$ to $2^{-k}$ with probability at least a fixed
+$\gamma>0$ at every sufficiently large $k$. For any rational
+$0<c<\min(\gamma,1)$ and all sufficiently large $h$ one has
+\begin{equation}\label{eq:thin}
+ \sup_{k\ge g(2^h)} T_k
+ \ \le\ \frac{(1-c)^{M(h)}}{c},\qquad
+ M(h)=2^{\lfloor\sqrt h\rfloor}.
+\end{equation}
+More generally the conclusion holds for any computable $M(h)$
+for which the delayed programs in the proof, with literals $h$
+and $1\le j\le M(h)$, all have index below $2^h$ eventually.
+With fixed overhead for a binary payload whose length is readable,
+one can take $M(h)$ proportional to $2^h$.
+\end{theorem}
+\begin{proof}
+Let $N=2^h$. On any precision $k\ge g(N)$ decode each reported
+rational by \eqref{eq:digits} into a candidate for the first $N$
+halting bits. Use a fixed convention at ties. Each successful
+report decodes correctly.
+
+Suppose some such $k$ has total mass greater than the right side
+of \eqref{eq:thin}. The programs below all select the \emph{same}
+one by a fixed dovetailed lower-bound search for this strict
+inequality. From the time of selection use monotone rational
+approximations to all its candidate masses and their total $U$,
+starting above the indicated bound. At stage $s$ let $b_s$ be
+the string obtained by running the first $N$ programs for $s$
+steps each. Record a match if the currently enumerated mass of
+$b_s$ exceeds $cU$. Count only the first match for each distinct
+string. These are finite computations. The final true string
+eventually matches because the two mass limits have ratio at
+least $\gamma>c$.
+
+For each $1\le j\le M(h)$ write a program which performs the
+selection, waits for the $j$-th distinct match, then runs for
+more than its stage number $s$ in additional steps and halts.
+All these programs occur among the first $N$ for large $h$,
+since the fixed code and the two literals take
+$O(1+\log(h+2)+\log(j+2))=o(h)$ bits for the displayed $M$.
+If match $j$ occurs, its string is wrong on this very program.
+In particular it cannot be the final true string. Since that
+string eventually matches, there must be at least $M(h)+1$
+different matches. This argument needs no ability to recognize
+a last halting program.
+
+Write $U_0,\ldots,U_M$ for the totals at the first $M+1$ distinct
+matches. The bins are disjoint and their masses persist, so
+\[
+ U_i>c\sum_{j\le i}U_j .
+\]
+Consequently $\sum_{j\le i}U_j>(1-c)^{-1}\sum_{j<i}U_j$ for
+$i\ge1$. This gives $1\ge U_M>c(1-c)^{-M}U_0>1$, a contradiction.
+
+Here are details for the optional encoding improvement. Allow a
+fixed interpreter followed by a length-readable string of $l$
+raw payload bits, with total length at most $l+C$ for the fixed
+routine. Interpret those bits as $j-1$, take $h=l+d$ and use
+$M(h)=2^{h-d}$. The constant $d$ can also be supplied to a fixed
+routine as a self-delimiting parameter of length $O(\log(d+2))$.
+Choose $d$ larger than this overhead and the interpreter cost
+plus two. Every resulting program has length below $h$, hence
+index below $2^h$. This proves the stated conditional refinement.
+\end{proof}
+
+\begin{proposition}[Scale of the converse]\label{p:thin}
+For any rational $0<\gamma<1$ a single reader with conditional
+accuracy at least $\gamma$ can retain mass at least
+$(1-\gamma)^{2N+1}$ on every sufficiently large precision with
+$g(N)\le k<g(2N)$, $N=2^h$.
+\end{proposition}
+\begin{proof}
+Use the partial sum through index $2N$ as provisional answer on
+the scale of $y$, then undo the affine map. Once those bits have
+settled the error on the $y$ scale is at most $w_{2N}/(b-1)
+<A2^{-k}$ by minimality of $g(2N)$. The answer changes at most
+$2N+1$ times. Start with the indicated mass on the first guess.
+On each change multiply the total by $1/(1-\gamma)$ by placing
+the entire increment on the new answer. The total never exceeds
+one, and the final guess has fraction at least $\gamma$.
+Choose the dyadic block by computable search. Finitely many
+coarse requests can use the same prescription with a sufficiently
+large last index.
+\end{proof}
+
+Thus with the payload convention the logarithmic loss in retained
+mass is of order the number of digits exposed, up to constants.
+The unconditional bound \eqref{eq:thin} for the basic language is
+stated separately so that a coding convention cannot silently
+supply quantitative information. The obstruction is to
+\emph{sampling the conditioned ensemble}. A finite unsuccessful
+attempt with a visible flag could always be restarted.
+
+\section{A known optimum can hide the entire answer}\label{s:forced}
+
+The preceding examples might suggest that the difficulty is always
+in the unknown value of the optimizing functional. The simultaneous
+payoff theorem of \cite[Theorems 1.1--1.2]{Regions} permits a more
+discriminating experiment. It realizes a nested triple $P\subseteq
+K\subseteq L$ as the local, closed tensor and commuting payoff
+regions of one rational two-player game. For full dimension in the
+open square the hypotheses are a rational polytope $P$, a compact
+convex $K$ with a \ce\ dense set of rational points, and a compact
+convex $L$ with effectively open complement. Two deterministic
+win bits on the same play suffice. The graph construction in
+\cite[final corollary]{Regions} forces a computable continuous
+operation at every price in a family. We use the freedom to make
+one normal direction exceptional. We use the realization theorem
+for existence only, as it involves finite nonuniform choices.
+
+\begin{theorem}[Rational support, noncomputable response]\label{t:response}
+Let $z\in[0,1]$ be limit computable. One finite game paying two
+win bits $(X,Y)$ has the following properties. Write $(x,y)$ for
+their means and $h(a,b)$ for the closed tensor maximum of $ax+by$.
+\begin{enumerate}
+\item Every rational price has a rational maximum in each of the
+three models. The tensor and commuting maxima of $x$ are both
+$c=1/2$.
+\item The unique tensor payoff pair in the closure with $x=c$ is
+$(c,y_*)$, $y_*=1/4+z/2$. In particular
+\[
+                  \left.\frac{\dd}{\dd t}h(1,t)\right|_{t=0}=y_* .
+\]
+If $z$ is noncomputable, no normal spatial strategy attains $x=c$.
+\item Conversely, for any finite rational game and computable price
+with unique maximizing payoff in the closed tensor region, this
+payoff is limit computable.
+\end{enumerate}
+For $z=v$ the function $h$ on rational prices and any procedure
+guaranteeing an accuracy for the auxiliary readout from near-optimal
+play have at least halting degree. Both tasks can be done with
+$\jump$. More strongly, given \emph{any} positive computable
+price regret schedule $\delta(k)$, for all large $k$ some finite
+strategy satisfies
+\begin{equation}\label{eq:regret}
+           c-x<\delta(k),\qquad
+           2y-1/2<v-2^{-k}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Begin with computable rationals $q_n\in[0,1]$ tending to $z$.
+For each $m\ge4$, starting at stage $m$, remember a value of
+$q_n$. Emit a pair of points when first setting that value and
+whenever $q_n$ differs from the remembered value by more than
+$\eps=2^{-m}$, updating the memory to $q_n$. Process the
+finitely many active tests in order at every stage. Number the
+emissions $j=1,2,\ldots$ and emit
+\begin{equation}\label{eq:bracket}
+ \left(c-2^{-j}\eps,\quad \frac14+\frac{q_n\pm2\eps}{2}\right).
+\end{equation}
+Each test emits finitely often, so the points tend to $(c,y_*)$.
+At its \emph{last} emission each test has $|q_n-z|\le\eps$.
+Thus infinitely many pairs straddle $y_*$ by at least $\eps/2$
+on either side while their horizontal loss is $2^{-j}\eps$.
+The algorithm does not have to identify any last emission.
+
+Take
+\[
+ P=[1/8,1/4]\times[1/8,7/8],\qquad
+ L=[1/8,1/2]\times[1/8,7/8]
+\]
+and let $K$ be the closed convex hull of $P$ and the emitted
+points. It lies in $L$ and rational convex combinations are
+effectively dense. Apply the cited theorem. Adjoining the single
+limit point to the generators makes them compact, and their
+ordinary convex hull is then compact by the finite-dimensional
+convex combination theorem. Only that limit point maximizes $x$.
+At every fixed price $(a,b)$ with $b\ne0$, one of the points
+in a sufficiently late last pair beats the limit point, since
+$|b|\eps/2>|a|2^{-j}\eps$. A maximizing generator can therefore
+be taken rational. The horizontal prices have rational maxima as
+well. The two rectangles give the other models.
+
+At a price $(1,t)$ every optimizer tends to $(c,y_*)$ as $t\to0$
+by compactness and uniqueness. Bounding the support difference
+quotient between its $y$ coordinate and $y_*$ gives differentiability.
+A normal spatial optimizer would give a finite optimizer by the
+normal-boundary corollary of \cite{Regions}. In a fixed dimension
+the face $x=c$ is rational semialgebraic after projection. A
+singleton $y$ in such a face is algebraic. This proves the
+nonattainment. For the converse, enumerate finite-dimensional
+payoffs dense in the tensor region. Keep a nearly best price in
+the first $n$ to error $1/n$. All accumulation points maximize
+and uniqueness gives convergence.
+
+For the quantitative claim write
+\[
+ l(t)=\frac{c-h(1,-t)}t,\qquad u(t)=\frac{h(1,t)-c}t
+ \qquad(t>0).
+\]
+These bound $y_*$ from below and above and converge to it.
+For $c-x\le\delta$ we have
+\[
+                  l(t)-\delta/t\le y\le u(t)+\delta/t .
+\]
+Thus uniform access to the two supports gives $v$ and a calibration
+by strict search. Conversely a calibration gives $v$ by searching
+for finite play near the \emph{known} price optimum. The jump
+computes the bounded left \ce\ supports. Finally take computable
+rationals $0<t_k<\delta(k)$. Then $2l(t_k)-1/2$ is uniformly
+right \ce\ and at most $v$. Lemma~\ref{l:late} applies. An optimizer
+at $(1,-t_k)$ satisfies $c-x\le t_k$ and $y\le l(t_k)$, so finite
+approximations satisfy both strict inequalities in
+\eqref{eq:regret}.
+\end{proof}
+
+An equivalent spectral experiment uses the rational generators
+of $K$, including the four vertices of $P$, as the joint diagonal
+entries of two bounded commuting observables $C,D$ on $\ell^2$.
+They act computably. The top of $C+tD$ is rational at each
+rational $t$, and for $t\ne0$ it is an eigenvalue attained on a
+basis vector. At zero the spectral edge $c$ is known and
+unattained. The response of that edge to the applied field
+is $y_*$. Rationality at each setting gives no uniform way to
+find the right resonant mode. The failure in \eqref{eq:regret}
+also explains why cooling or energy calibration alone can leave
+another observable uncalibrated.
+
+\subsection{Why the rectangular outer region needs only one matrix test}\label{s:rectangle}
+
+We record the inputs to the last transfer more precisely.
+The general region theorem uses a simultaneous test for two
+disjoint \ce\ sets. In our application one of the tests is
+elementary. The following alternative establishes the required
+specialization without the general two-set compression. It
+also illustrates the different uses of matrix traces and all
+traces in \cite[\S\S2,6]{Audit}.
+
+\begin{lemma}[A fixed separating test]\label{l:separate}
+There is a fixed finite projection test with an exact tracial
+model and a positive matrix gap. The corresponding game can be
+made synchronous and free with a perfect commuting strategy and
+tensor value strictly below one.
+\end{lemma}
+\begin{proof}
+Use the program-to-projection-test reduction in
+\cite[Theorem 1.1 and the paragraph following it]{Sort}.
+Halting gives vanishing infimum loss in normalized matrix trace,
+nonhalting a positive gap. Every vanishing infimum gives a
+tracial model by taking a limit of word moments. Absence of
+\emph{any} tracial model is semidecidable. Impose the partition
+and forbidden product identities inside words, cyclicity,
+positivity of truncated moment matrices, normalization and
+unit bounds. Infeasibility at a finite level is decidable by
+real quantifier elimination. If every level is feasible, a
+diagonal limit and the cyclic representation give a tracial
+model. The generators act as bounded projections since the
+idempotence and adjoint relations give the norm decomposition
+for a projection and its complement. Pass to the faithful
+tracial quotient. If no separating test existed, the search
+for infeasibility would semidecide nonhalting, a contradiction.
+
+Require agreement on identical questions and prohibit the
+forbidden pairs in both orders under the uniform product law.
+Invalid single answers can be forbidden against a fresh question
+as in \cite[Lemma 3.1]{All}. Left and right multiplication give
+perfect commuting play. To check the tensor gap, suppose otherwise.
+Dilate finite measurements locally to projections and use Schmidt
+matrices $S\ge0$ with $\Tr S^2=1$ and the transpose convention
+for the opposite side. Agreement in the limit gives
+$\|P_i S-S Q_i\|_2\to0$ and thus $\|[P_i,S]\|_2\to0$ by
+entrywise comparison in an eigenbasis of $S$, using adjoints.
+Indeed $|y u-x v|^2+|x u-y v|^2\ge (x-y)^2|u|^2$ for $x,y\ge0$.
+Forbidden events then give $\|P_iP_j S\|_2\to0$.
+
+Cut with $R_\lambda=\id_{\{S^2>\lambda\}}$. Integration over
+$\lambda\ge0$ gives
+\[
+ \int \Tr R_\lambda\dd\lambda=1,\qquad
+ \int\|P_iP_j R_\lambda\|_2^2\dd\lambda=\|P_iP_j S\|_2^2,\qquad
+ \int\|[P_i,R_\lambda]\|_2^2\dd\lambda\le2\|[P_i,S]\|_2 .
+\]
+For the last estimate split $|s_a^2-s_b^2|$ into the product
+of the difference and sum and use Cauchy--Schwarz. Choose a
+positive-rank cut with the \emph{sum} of all relevant squared
+errors divided by the rank tending to zero. The compressions
+are then partitions up to idempotence errors tending to zero
+in normalized $2$-norm, with forbidden products tending to zero.
+Round the first effect at $1/2$ and continue on its orthogonal
+complement. Rounding costs at most twice the idempotence error,
+and compressing the remaining effects changes them by $o(1)$
+since products of different cells tend to zero. Use the remainder
+for the last cell. The test is fixed, so this gives matrix loss
+tending to zero, a contradiction.
+\end{proof}
+
+\begin{proposition}[The input for the rectangular case]\label{p:rectangle}
+The instance of the simultaneous prefix test in
+\cite[\S3]{Regions} used for Theorem~\ref{t:response} follows
+from the one-sided weighted prefix test of \cite{Left} and
+Lemma~\ref{l:separate}.
+\end{proposition}
+\begin{proof}
+Here are the two required substitutions. In the cube construction
+of \cite[\S3]{Regions}, the outer sets $F$ are dyadic rectangles
+cut out by a dyadic cube, translated and rescaled to $[0,1]^2$.
+The inner sets $E\subset F$ are lower, possibly empty.
+For the joint prefix input in \cite[\S1]{Joint}, put
+$J_i(u)=1/4+u_i/8$ for $i=1,2$ and
+$J_3(u)=3/4-(u_1+u_2)/8$. At a three-track prefix $x$ the
+matrix test must accept precisely when $x<J(u)$ coordinatewise
+for some $u\in E$, and the tracial test precisely when
+$x\le J(u)$ for some $u\in F$.
+
+The first is a uniform \ce\ predicate by strictness. Use the
+weighted prefix construction of \cite{Left}, replacing its program
+by the search for that predicate on the literal and interleaved
+prefix. The part used here is the polynomial generation of the
+projection equations before the weighted estimate. It uses the
+circuit for a program with literal input and the bounded-length
+equations of \cite[\S\S3--4]{Sort}. It needs no runtime bound for
+the search. Thus for specialized input bits we have arbitrarily
+accurate matrix models or an inverse polynomial gap. The second
+predicate has a bounded-fan-in Boolean circuit of logarithmic
+depth in the combined bit length. For $F=\prod [l_i,u_i]$ take
+$z_i=\max(l_i,8(x_i-1/4))$, check $z_i\le u_i$ and
+$z_1+z_2\le8(3/4-x_3)$. Dyadic shifts, comparisons and a fixed
+number of additions have this depth by a balanced tree for
+carry generation and propagation. Impose the circuit on scalar
+input wires by projection equations for AND and NOT, requiring
+output one. Each gate adds the residual and at most the two
+input errors in normalized $2$-norm, since all wires are contractions.
+Hence a false output forces inverse polynomial error even in an
+arbitrary tracial algebra.
+
+Impose the second test globally. Introduce one projection $Q$,
+put the first test in the $Q$ corner and the fixed separating
+test in the $I-Q$ corner. In each corner replace the identity
+by its unit, scalar inputs by the corresponding multiples of that
+unit, and require all internal variables to be supported there.
+If the first test accepts, take $Q=I$. For tracial completeness
+whenever the second accepts take $Q=0$. For matrix soundness,
+one of the two corners has normalized trace at least $1/2$.
+Compress to it. Support equations change each variable by
+$O(\delta)$ in $2$-norm at residual $\delta$, and normalization
+costs at most $\sqrt2$. Bounded word length preserves this
+order. Rounding approximate projections costs $O(\delta)$,
+including rounding $Q$ first when necessary. Either the fixed
+gap or the first test's inverse polynomial gap applies whenever
+the first predicate fails. This gives exactly the specialized
+input and robustness required at the end of \cite[\S1]{Joint}.
+Its remaining weighted proof and the payoff conversion apply
+unchanged.
+
+For the second substitution, the unavailable tensor branch of
+\cite[\S2]{Regions} needs a fixed free game of perfect commuting
+value and arbitrarily small tensor value. Start with
+Lemma~\ref{l:separate} and use the all-win repetition step of
+\cite[Lemma 3.1]{All}. The threshold there requires only a fixed
+strict tensor gap. Product commuting witnesses remain perfect.
+This completes both substitutions.
+\end{proof}
+
+The distinction between the two tests is important. If $F$
+were an arbitrary effectively closed body, the feasibility check
+above could itself require unbounded search. The rectangular
+argument makes no assertion for that case.
+
+\section{Two smooth wells in a bounded laboratory}\label{s:wells}
+
+An unbounded tape might seem indispensable. Consider instead a
+binary spin $b$ and one continuous coordinate $x\in[0,1]$, with
+ordinary Lebesgue measure and counting measure on the spin. Even
+the locations, number and energies of all minimizers may be given
+in advance. Which mixture does cooling select? For context,
+\cite[\S1]{GST} characterizes sets of accumulation measures for
+uniformly chaotic finite-range lattice models. Here the system
+has one coordinate and a \emph{convergent} thermal law.
+
+\begin{theorem}[All limiting biases with two known minima]\label{t:wells}
+For every limit computable $z\in[0,1]$ one can construct computable
+$C^\infty$ potentials $0\le V_0,V_1\le1$, strictly increasing
+on $[0,1]$ and zero only at zero, such that
+\begin{equation}\label{eq:wells}
+ p(\beta)=\frac{\int_0^1 e^{-\beta V_1(x)}\dd x}
+                   {\sum_{b=0}^1\int_0^1 e^{-\beta V_b(x)}\dd x}
+        \longrightarrow \frac12+\frac z4
+        \qquad(\beta\to\infty).
+\end{equation}
+The derivatives of every order are uniformly computable, and for
+any prescribed rational $s>1$ the construction can satisfy
+\begin{equation}\label{eq:gevrey}
+ \sup_{b,x}|V_b^{(k)}(x)|\le C^{k+1}(k!)^s
+\end{equation}
+with a computable $C$. For a name from below, $p$ is nondecreasing.
+For the game the inverse temperature needed for $4p-2$ to be
+within $2^{-k}$ of $v$ eventually exceeds every computable
+function of $k$. Conversely any existing limit in \eqref{eq:wells}
+for computable continuous potentials is limit computable.
+\end{theorem}
+\begin{proof}
+Let $q_n\in[0,1]$ be computable rationals tending to $z$, $n\ge1$.
+The construction puts the information into \emph{widths}, with
+the same energy profile at corresponding widths in the two wells.
+Write
+\[
+ w_n=2^{-n},\quad p_n=1/2+q_n/4,\quad
+ w_{1n}=w_n p_n,\quad w_{0n}=w_n(1-p_n)\qquad(n\ge1).
+\]
+Put $w_{b0}=1-\sum_{n\ge1}w_{bn}$, $w_0=1$, $p_0=w_{10}$.
+All widths are computable with geometric tails,
+$w_{bn}\ge 2^{-n-2}$, and $1/4\le p_0\le1/2$. The intervals
+\[
+ I_{bn}=[d_{b,n+1},d_{bn}],\qquad d_{bn}=\sum_{j\ge n}w_{bj},
+ \qquad n\ge0
+\]
+fill each well up to the common endpoint zero.
+
+Choose a positive integer $a$ with $2/a\le s-1$ and let
+$E_n=2^{-2^{an}}$. On $I_{bn}$ use the same increasing profile
+of the fractional position $u=(x-d_{b,n+1})/w_{bn}$,
+\begin{equation}\label{eq:wellsprofile}
+ V_b(x)=V_n^\circ(u)=E_{n+1}+(E_n-E_{n+1})\chi(u).
+\end{equation}
+Here $\chi$ runs strictly from zero to one and all its positive
+derivatives vanish at both ends. Set $V_b(0)=0$.
+The regularity estimates below justify this definition even at
+the infinitely many joins.
+
+With $J_n(\beta)=\int_0^1\exp(-\beta V_n^\circ(u))\dd u$,
+\begin{equation}\label{eq:thermalaverage}
+            p(\beta)=\frac{\sum_{n\ge0}w_n J_n(\beta)p_n}
+                                {\sum_{n\ge0}w_n J_n(\beta)} .
+\end{equation}
+Every fixed initial segment loses all normalized weight. Indeed
+the terms through $n$ have energies at least $E_{n+1}$, whereas
+the interval indexed by $n+2$ has positive length and energy
+at most $E_{n+2}<E_{n+1}$. This proves convergence and also weak
+convergence to the indicated mixture at the two minima. For an
+increasing name the $p_n$ are nondecreasing while the conditional
+mean energies in the ordered intervals are nonincreasing. The
+derivative in $\beta$ is minus their covariance under the
+normalized weights in \eqref{eq:thermalaverage}, hence nonnegative.
+Equivalently expand the covariance into the mean product of two
+differences divided by two. All sums are absolutely convergent.
+The finite-temperature integrals are computable, with strictly
+positive denominator. Lemma~\ref{l:late} applied to $4p(n)-2$
+proves the resource claim. Evaluation at positive integers with
+vanishing errors gives the converse.
+
+\paragraph{Regularity at every scale.}
+For $u>0$ set $f(u)=\exp(-u^{-a})$, and set it to zero otherwise.
+Take $\chi$ to be the integral from zero to $u$ of
+$f(r)f(1-r)$, divided by the integral from zero to one, using
+the constant extensions outside the unit interval. On a complex
+circle of radius $c_a u$ about $u>0$, with for example
+$c_a=1/(8a)$, one has $\operatorname{Re}(w^{-a})\ge u^{-a}/2$.
+Indeed $|(1+\zeta)^{-a}-1|\le(1-c_a)^{-a}-1<1/2$
+for $|\zeta|\le c_a$. Cauchy's estimate gives
+\[
+ |f^{(k)}(u)|\le k!(c_a u)^{-k}\exp(-u^{-a}/2)
+             \le C_1^{k+1}(k!)^{1+1/a}
+\]
+by maximizing $y^{k/a}e^{-y/2}$ and using $k!\ge(k/e)^k$.
+It also gives effective vanishing at the origin at each fixed
+order. Products and integration preserve this estimate with a
+larger computable constant by Leibniz's formula. Scaling an interval
+in \eqref{eq:wellsprofile} costs at most
+\[
+ E_n w_{bn}^{-k}
+ \le 4^k 2^{nk}2^{-2^{an}}\le C_2^{k+1}(k!)^{1/a}
+\]
+by the same maximization. For each fixed $k$ this bound before
+maximization tends effectively to zero with $n$. Thus every
+derivative extends by zero at the origin, successively by the
+mean value theorem. For computability one can also sum
+$(E_n-E_{n+1})\chi((x-d_{b,n+1})/w_{bn})$ over all $n$
+using the constant extensions. The series and its differentiated
+series have effective uniform tails and give exactly the stated
+potential. No comparison for equality with an interval endpoint
+is needed.
+\end{proof}
+
+\begin{proposition}[The first nonzero derivative]\label{p:jet}
+If instead both increasing potentials have a finite first nonzero
+Taylor term $c_b x^{m_b}$ at their common minimum zero, with
+computable derivatives and $c_b>0$, then the limiting spin
+probability is computable for the fixed pair. In particular this
+holds for nonconstant analytic wells.
+\end{proposition}
+\begin{proof}
+For each $b$, scaling $x=\beta^{-1/m_b}y$ gives
+\[
+ \int_0^1 e^{-\beta V_b(x)}\dd x
+ \sim \Gamma(1+1/m_b)c_b^{-1/m_b}\beta^{-1/m_b}.
+\]
+Near zero use $V_b(x)\ge c_b x^{m_b}/2$ for domination. Outside
+a neighborhood use the strictly positive minimum there. The
+larger order dominates. At equal orders divide the leading
+constants. Each fixed order is a finite integer, and its coefficient
+is computable. This last observation does not decide uniformly
+which of a list of computable derivatives vanish.
+\end{proof}
+
+In \eqref{eq:gevrey} the order can be as close to analytic as
+desired. Both constructed minima are flat. Even a tiny constant
+offset in one well, of either sign, selects a pure spin at zero
+temperature. There is no open tolerance for that offset. At a
+fixed $\beta$ a uniform energy error $\delta$ changes each
+unnormalized integral by factors between $e^{-\beta\delta}$ and
+$e^{\beta\delta}$. A guaranteed calibration must control the
+product $\beta\delta$.
+
+\begin{corollary}[A finite quantum discretization]\label{c:grid}
+For the game there are computable diagonal spin Hamiltonians
+on $2N$ levels of energy at most one with a two-valued spin
+measurement for which the two orders of limits give
+\[
+ \lim_{\beta\to\infty}\lim_{N\to\infty}p_N(\beta)
+       =\tfrac12+v/4,\qquad
+ \lim_{N\to\infty}\lim_{\beta\to\infty}p_N(\beta)=\tfrac12.
+\]
+The first answer also holds along $\beta=n$, $N=n^2$.
+\end{corollary}
+\begin{proof}
+Use entries $V_b(j/N)$ for $0\le j<N$ and the ordinary
+trace Gibbs state. At fixed $N$ there are exactly two zero
+levels. For a common derivative bound $L$, each left-endpoint
+Riemann sum divided by $N$ differs from its integral by a
+multiplicative factor between $e^{-\beta L/N}$ and
+$e^{\beta L/N}$. Dividing the two sums proves both remaining
+claims.
+\end{proof}
+
+The continuum in \eqref{eq:wells} uses a classical coordinate.
+The finite grids are genuine finite quantum systems. We have
+used no Hilbert-space trace of a multiplication operator on a
+nonatomic interval. At every finite temperature one can sample
+\eqref{eq:wells} by uniform proposals on the two intervals and
+acceptance probability $e^{-\beta V_b(x)}$. Comparison with a
+fresh uniform variable terminates almost surely. This gives a
+finite record law even though equilibration at another temperature
+may be very expensive.
+
+\subsection{Restoring the kinetic energy}\label{s:semiclassical}
+
+The same wells give a continuum quantum example with a genuine
+trace. The kinetic coefficient is an independent physical scale.
+
+\begin{theorem}[Three different limits]\label{t:schrodinger}
+Use a name from below for the game in Theorem~\ref{t:wells}.
+On $\C^2\otimes L^2[0,1]$ use the direct sum over $b$ of
+\[
+ H_{b,\nu}=-\nu\,\frac{\mathrm d^2}{\mathrm dx^2}+V_b(x)
+\]
+with Neumann conditions and $\nu>0$. For finite $\beta>0$ the
+Gibbs probability $p_\nu^{\rm qm}(\beta)$ of spin one is computable
+uniformly in the two positive parameters. Nevertheless
+\begin{align}
+ \lim_{\beta\to\infty}\lim_{\nu\downarrow0}p_\nu^{\rm qm}(\beta)
+   &=\tfrac12+v/4,\qquad
+ \lim_{\nu\downarrow0}\lim_{\beta\to\infty}p_\nu^{\rm qm}(\beta)=1,
+ \label{eq:orders}\\
+ \lim_{n\to\infty}p_{n^{-7}}^{\rm qm}(n)&=\tfrac12+v/4 .
+ \nonumber
+\end{align}
+Thus removing the kinetic term, freezing the quantum particle and
+freezing a fixed sampling grid lead to three different readings.
+\end{theorem}
+\begin{proof}
+Write $\lambda_{bj}$ for the ordered eigenvalues starting at
+$j=0$. By comparison with the Neumann kinetic operator they lie
+between $\nu\pi^2 j^2$ and $\nu\pi^2 j^2+1$. The heat trace has
+a computable Gaussian tail. For an eigenvalue itself, take the
+projection $P$ on the first $J$ cosine modes. The off-diagonal
+blocks of $V_b$ have norm at most one. Completing a square gives
+the form bound, with $Q=I-P$,
+\[
+ H_{b,\nu}\ge (P H_{b,\nu} P-\delta P)\ \oplus\
+                 (\nu\pi^2 J^2-\delta^{-1})Q .
+\]
+Take $J>j$ large enough that the second block exceeds the given
+upper bound on $\lambda_{bj}$. Min--max now traps $\lambda_{bj}$
+between the $j$-th eigenvalue of the finite compression and that
+eigenvalue minus $\delta$. Its matrix elements are computable
+integrals. This proves the finite-temperature assertion.
+
+At a common fractional position in corresponding intervals the
+coordinate in well one is at least that in well zero. Indeed
+$d_{1n}\ge d_{0n}$ for $n\ge1$, $d_{10}=d_{00}=1$, and
+interpolation preserves the inequalities. Some are strict since
+$v>0$. Hence $V_1\le V_0$ with strict inequality on an interval.
+A lowest eigenfunction of $H_{0,\nu}$ has positive mass there
+by uniqueness for the second-order initial value problem.
+Its Rayleigh quotient strictly decreases in well one. The lower
+ground energy therefore belongs to spin one, giving the second
+limit of \eqref{eq:orders}.
+
+For the other limits set $I_b=\int_0^1 e^{-\beta V_b}\dd x$
+and $Z_b=\Tr(e^{-\beta H_{b,\nu}})$. Split into $N$ equal
+intervals. Imposing Dirichlet conditions at all ends and raising
+$V_b$ to its cell maximum gives a lower heat trace. Independent
+Neumann cells and cell minima give an upper trace, by form domain
+inclusion and min--max. Their kinetic factors are the sums of
+$e^{-\pi^2 j^2\beta\nu N^2}$ over $j\ge1$ and $j\ge0$.
+Both differ from the integral $1/(2N\sqrt{\pi\beta\nu})$ by
+at most one. With $\theta=2N\sqrt{\pi\beta\nu}<1$ this proves
+\begin{equation}\label{eq:heat}
+ (1-\theta)e^{-\beta L/N}
+ \le\frac{2\sqrt{\pi\beta\nu}\,Z_b}{I_b}
+ \le(1+\theta)e^{\beta L/N}
+\end{equation}
+for a common derivative bound $L$. At fixed $\beta$ take
+$N\to\infty$ with $N\sqrt\nu\to0$. On the stated joint path
+take $N=n^2$. Both error terms vanish. The common prefactor
+cancels in the spin probability, giving the other two limits.
+\end{proof}
+
+For a particle of mass $m$, $\nu=\hbar^2/(2m)$ in the chosen
+length units. At fixed $\hbar$ the joint path thus uses unbounded
+mass even though the potentials are bounded. The estimate
+\eqref{eq:heat} prices the semiclassical approximation separately
+from the unknown accuracy of the remaining cooling limit.
+
+\section{A particle in three-dimensional space at fixed mass}\label{s:radial}
+
+The kinetic coefficient need not tend to zero. We give a fixed
+Schr\"odinger experiment with a compactly supported preparation,
+an ordinary ball detector and no thermal limit. The trick is to
+spread a new payment over a much larger volume. Its effect on the
+potential is uniformly small, including at infinity. Its effect
+on the normalization can still be large.
+
+\begin{theorem}[Analytic potential and a ball detector]\label{t:radial}
+From a lower name of $0<v<1$ one can construct an effectively
+specified real analytic radial potential on $\R^3$ with
+\[
+ |V(x)|\le \frac{6}{1+|x|^2},\qquad H=-\Delta+V\ge0 ,
+\]
+a ball $B$ of positive computable radius and a computable smooth
+radial unit vector $\phi$ of finite energy supported strictly
+inside $B$. Starting from $\phi$,
+\begin{equation}\label{eq:radial}
+ \lim_{t\to\infty}\Prob\{\text{particle outside }B
+                    \text{ at time }t\}=v.
+\end{equation}
+The potential is computable even in the global uniform norm.
+The finite-time probabilities are computable. No time or position
+averaging other than the binary position measurement is required.
+The zero eigenspace is a line. A second choice of the same
+construction gives probability $v$ outside $B$ in the zero mode
+itself, and positive-energy spectral weight $v$ on the prepared
+input.
+\end{theorem}
+
+\begin{proof}
+For now prescribe any finite left \ce\ squared norm $Z>1$.
+Write $r=|x|$ and use the positive profiles
+\[
+ g_R(r)=\frac{\sqrt R}{\pi(R^2+r^2)},\quad
+ \langle g_R,g_S\rangle=\frac{2\sqrt{RS}}{R+S},\quad
+ \frac{\Delta g_R}{g_R}=\frac{2r^2-6R^2}{(R^2+r^2)^2}.
+\]
+The inner product follows by integrating
+$4\pi r^2 g_R(r)g_S(r)$ using partial fractions, with continuity
+at $R=S$. In particular each has norm one. Take computable
+$Z_j\uparrow Z$, $Z_0=1$, with increments at most one, by
+clipping each successive lower bound to at most one above the
+previous level. Starting at $f_0=g_1$ put
+\begin{align}
+ R_j&=2^j,\qquad c_j=\langle f_{j-1},g_{R_j}\rangle,\qquad
+ b_j=\sqrt{c_j^2+Z_j-Z_{j-1}}-c_j,\nonumber\\
+ f_j&=f_{j-1}+b_j g_{R_j}.
+ \label{eq:radialpayment}
+\end{align}
+Then $0\le b_j\le1$ and $\|f_j\|^2=Z_j$ exactly. By monotone
+convergence the limit $f$ has $\|f\|^2=Z$. The cross term in
+\eqref{eq:radialpayment} matters. Omitting it would change the
+answer even for two scales.
+
+\paragraph{Effective potential.}
+The series converges effectively in the uniform norm since
+$\|g_R\|_\infty=1/(\pi R^{3/2})$. It is real analytic, as the
+same series converges locally normally at complex points
+$x+\ii y$ with $|y|<1/2$, replacing $r^2$ by the sum of the
+coordinate squares. Each denominator has real part at least
+$R^2+|x|^2-1/4$, and each summand has nonnegative real part,
+strict for the initial term. Thus $f$ is zero-free there.
+Set $V=\Delta f/f$. The displayed ratio for $g_R$ and positivity
+give the stated inverse-square bound by weighted averaging.
+On each compact ball derivatives are computable by the series
+and $f\ge g_1$. Outside, the stated bound gives effective
+uniform control. The finite potentials $\Delta f_j/f_j$ even
+converge to $V$ effectively in supremum norm by these same
+two estimates.
+
+Since $\Delta f=Vf\in L^2$, $f$ belongs to $H^2(\R^3)$, the
+operator domain. For compactly supported smooth $u$,
+\[
+ \langle u,Hu\rangle=\int_{\R^3} f^2|\nabla(u/f)|^2\dd x .
+\]
+This follows by integration by parts and gives nonnegativity.
+Approximating a zero vector of the form in $H^1$ and restricting
+to each compact ball shows that its ratio to $f$ has zero weak
+gradient. Thus the kernel is exactly $\C f$. There is no gap.
+Smooth unit packets obtained by dilation into $L<r<2L$ have
+energy $O(L^{-2})$ and go weakly to zero. In particular even
+an arbitrarily small energy expectation cannot certify a high
+fidelity with this ground state.
+
+\paragraph{Finite preparation and measurement.}
+Choose a rational $1<D<Z$ from a lower bound. Take concentric
+balls $B'\subset B$ centered at the origin with
+$\int_{B'} f^2\dd x=1$ and $\int_B f^2\dd x=D$.
+The integral is computable on finite balls, strictly increasing
+in the radius, and has limit $Z>D$. Searching for rational
+brackets with strict inequalities computes both radii.
+Choose a computable smooth radial cutoff $0\le\chi\le1$ supported
+strictly inside $B$, equal to one on $B'$. Put
+$u=\chi f/\|\chi f\|$, so $d=\langle f,u\rangle\ge\|\chi f\|>1$.
+In two disjoint annuli inside $B$ beyond this support take nonzero
+nonnegative smooth radial bumps. Their positive computable overlaps
+with $f$ give a normalized linear combination $w$ orthogonal to $f$
+and $u$. For either $\alpha=D^{-1/2}$ or $\alpha=1$ the unit vector
+\[
+            \phi_\alpha=(\alpha/d)u+\sqrt{1-(\alpha/d)^2}\,w
+\]
+has overlap $\alpha$ with $f$. Only bounded-region calculations
+enter this preparation.
+One may use the cutoff profiles of Theorem~\ref{t:wells}.
+In particular no normalization of the whole zero mode was used.
+
+The propagator is computable by Theorem~\ref{t:core}. For example
+the finite rational span of Hermite functions is a core for
+$-\Delta$ by density in Schwartz space and hence also for the
+bounded perturbation. Equivalently use the Fourier transform with
+compactly supported piecewise linear approximants dense in the
+norm weighted by $1+|\xi|^2$. Multiplication by $V$ is effective
+on $L^2$ by the uniform bound and local integration. Ball
+probabilities are computable by finite approximation in $L^2$,
+since the boundary has volume zero and the radius is computable.
+
+\paragraph{Escape.}
+We prove below that the part orthogonal to $f$ in this radial
+experiment leaves every bounded ball in local norm as
+$t\to\infty$. The stationary part is $\pzero\phi_\alpha=\alpha f/Z$.
+Hence
+\[
+ \lim_{t\to\infty}\|\id_B e^{-\ii tH}\phi_{D^{-1/2}}\|^2=Z^{-2},
+ \qquad \|\id_{B'} f/\sqrt Z\|^2=\|\pzero\phi_1\|^2=Z^{-1}.
+\]
+Use $Z=(1-v)^{-1/2}$ and $\phi=\phi_{D^{-1/2}}$ for
+\eqref{eq:radial}. For the second version take $Z=(1-v)^{-1}$,
+$\phi_1$ and the smaller detector ball $B'$. Both lower names
+come from monotone computable transformations.
+\end{proof}
+
+\begin{lemma}[Pointwise local escape]\label{l:escape}
+For a real bounded radial potential with
+$\int_0^\infty |V(r)|\dd r<\infty$ and $-\Delta+V\ge0$,
+every radial vector orthogonal to the kernel leaves each
+bounded ball in local $L^2$ norm as $t\to\infty$.
+\end{lemma}
+\begin{proof}
+The radial unitary $u\mapsto\sqrt{4\pi}\,r u(r)$ gives the
+Dirichlet half-line operator $L=-\mathrm d^2/\mathrm dr^2+V$.
+We include the positive-energy spectral argument because the
+time-averaged escape theorem alone would not imply the claim.
+For complex $k$ with $\operatorname{Im} k\ge0$, $k\ne0$, solve
+\[
+ m(r,k)=1+\int_r^\infty
+       \frac{e^{2\ii k(s-r)}-1}{2\ii k}\,V(s)m(s,k)\dd s .
+\]
+The $n$-th iterate of the integral part on one is bounded by
+$(\int_r^\infty |V|/|k|)^n/n!$ by ordering the variables.
+This gives continuity up to the positive real $k$ axis locally
+away from zero. The solution $u=e^{\ii kr}m$ satisfies $Lu=k^2u$.
+At positive real $k$, $m\to1$ and $m'\to0$ at infinity by the
+equation and its derivative. The Wronskian of $u$ and its
+conjugate therefore has modulus $2k$, so $u(0,k)\ne0$.
+
+With $s(r,k)$ the solution of the same equation starting at
+$s(0,k)=0,\ s'(0,k)=1$, the resolvent kernel for
+$\operatorname{Re}k,\operatorname{Im}k>0$ is
+\[
+ \frac{s(\min(r,r'),k)u(\max(r,r'),k)}{u(0,k)} .
+\]
+Indeed it has the boundary condition, the decaying end and the
+unit negative derivative jump. On compact spatial sets this
+kernel has continuous boundary values on every compact positive
+energy interval. By Stieltjes inversion the spectral measures of
+compactly supported vectors there are absolutely continuous
+(their densities are the boundary imaginary parts of the scalar
+resolvents divided by $\pi$). Density gives absolute continuity
+on $(0,\infty)$ for all vectors. Nonnegativity leaves only the
+zero atom to remove.
+
+The remaining evolution tends weakly to zero by the
+Riemann--Lebesgue lemma and polarization. For a domain vector
+apply this to $(L+1)$ times that vector and then use compactness
+of $\id_{[0,R]}(L+1)^{-1}$ by the local Sobolev embedding into
+$L^2$. This gives norm convergence on the interval. Approximation
+and contractivity remove the domain assumption.
+\end{proof}
+
+\begin{proposition}[Range and stability]\label{p:range}
+The radial mechanism in Theorem~\ref{t:radial} cannot use a
+bounded potential with $\int_1^\infty r|V(r)|\dd r<\infty$.
+Its limiting reading is discontinuous under arbitrarily small
+uniform analytic perturbations. Even among potentials retaining
+a positive normalizable zero mode and the same inverse-square
+bound there is no uniform finite tolerance for this reading.
+\end{proposition}
+\begin{proof}
+For the first assertion the radial zero solution $u$ after the
+half-line transformation belongs to $H^2$. Both $u$ and $u'$
+tend to zero. Integrating $u''=Vu$ twice from infinity gives
+\[
+           u(r)=\int_r^\infty (s-r)V(s)u(s)\dd s .
+\]
+The integral operator is a strict supremum-norm contraction
+sufficiently far out. Vanishing on that tail forces vanishing
+everywhere.
+
+Adding $\delta e^{-r^2}$ with arbitrarily small $\delta>0$
+preserves nonnegativity and eliminates the kernel. By
+Lemma~\ref{l:escape} the limiting empty probability becomes one.
+At every finite time the propagators differ in norm by at most
+$|t|\delta$ by Duhamel's formula. For the last assertion keep
+the first $j$ payments, then take a finite run of coefficients
+$b_i=1$ at successive larger scales, followed by zeros. Independently
+of the run length the potential converges uniformly to the original
+as $j\to\infty$, by the compact and exterior estimates in the
+proof. The new squared norm can be arbitrarily large since all
+cross terms are nonnegative. The fixed input overlap and the
+integral over the fixed ball stay bounded by local uniform
+convergence. Thus the stationary contribution inside tends to
+zero along a choice of increasing run lengths.
+\end{proof}
+
+This is a conversion to a very ordinary observable. The apparent
+paradox is that the potential, the wave packet and the ball are
+all effectively specified. The qualification \emph{late enough}
+still has the full cost. A convergence modulus for
+\eqref{eq:radial} computes $v$. Conversely the jump can find
+one by testing for strict violations at rational times with a
+smaller error allowance, using rational approximations to $v$
+fixed first by the jump. Continuity extends the bounds to all
+real times. No monotonicity of this scattering signal is claimed.
+
+\section{What a renewable source would let us do}\label{s:resource}
+
+We can now turn the question around. Suppose someone actually
+delivers the readings. What has the apparatus made available?
+A reset here means another draw at the chosen setting, with a
+fixed law independent of earlier draws. In particular copies of
+a state and fresh applications of a channel are different
+resources from one specimen.
+
+\begin{theorem}[Operational equivalence with resets]\label{t:equiv}
+For the fixed game, with effective classical control and fresh
+independent trials, each of the following resources can implement
+the others using almost surely finitely many calls.
+\begin{enumerate}
+\item A binary sampler of bias exactly $v$.
+\item A reader taking $k$ and returning an estimate to $2^{-k}$
+with probability at least $2/3$.
+\item A device deciding membership of $e$ in $\K$ with probability
+at least $2/3$ on each input.
+\end{enumerate}
+In items 2 and 3 trials return almost surely. The conversion
+back to item 1 is exact in distribution, even if the error
+probabilities in item 3 vary with the input and are unknown.
+The construction assumes no computable runtime bound on the
+supplied trials.
+\end{theorem}
+\begin{proof}
+For item 1 to item 2 take the mean of
+$\lceil 2^{2k-1}\log 6\rceil$ independent samples (or any larger
+integer), using Hoeffding's inequality. For item 2 to item 3 use
+\eqref{eq:digits} at $k=g(e)$ and decode through $e$. Majority
+or median repetition reduces either bounded error as desired.
+We prove the reverse since finite-error bits must not be silently
+treated as exact.
+
+\paragraph{An effective interior margin.}
+One can find a rational $\eta>0$ with $\eta<v<1-\eta$ even
+without sampling the source. For the lower bound enumerate scores.
+For the upper bound use a finite vector relaxation. Require a real
+unit vector $\xi$, two orthogonal vectors per question on each
+side summing to $\xi$, and nonnegative cross inner products as
+the probabilities. These are necessary by projective dilation,
+applying the projections to the state and taking real inner
+products. The Gram matrix constraints are compact semialgebraic.
+
+If this relaxation won perfectly, agreement on equal questions
+would identify the two lists. Indeed the opposite cross products
+at that question vanish, so corresponding vectors have both
+squared norms equal to their inner product. Two winning-table
+events forbidden together correspond to orthogonal vectors $u,w$.
+Then $\|u\|^2+\|w\|^2\le1$ by projection of $\xi$, with equality
+forcing $u+w=\xi$. At each question choose the larger squared
+norm, breaking ties by the larger value of one real linear form
+separating the two vectors in every tied pair. Two chosen events
+cannot be forbidden together. That would require two ties and
+complementary vectors, which cannot both win the tie break.
+This would be a perfect classical strategy, impossible since
+$v<1$. The computable relaxation optimum is thus strictly below
+one. Binary answers and synchrony of the predicate enter here.
+
+\paragraph{Recovering an exact distribution.}
+Let $p_e$ be the unknown yes probabilities in item 3 and let
+$b(p)$ be zero on $[0,1/3]$, one on $[2/3,1]$, and linear between.
+For \emph{all} arrays $p\in[0,1]^\N$ put
+\[
+ F(p)=\operatorname{clip}_{[\eta,1-\eta]}
+       \left(\frac{\sum_e w_e b(p_e)-B}{A}\right).
+\]
+The tail estimate in \eqref{eq:digits} gives effective uniform
+approximation by rational piecewise linear functions of finitely
+many coordinates. On the actual biases $F(p)=v$.
+
+Here is a direct sampling construction. Put $F_0=F$. At stage
+$n$ construct a finite coin experiment with mean $P_n(p)$ a
+rational polynomial such that
+\[
+  \sup_p |P_n(p)-F_n(p)|<\eta\,2^{-n-2},\qquad
+                      F_{n+1}=2F_n-P_n .
+\]
+By induction every $F_n$ stays in $[\eta/2,1-\eta/2]$, since
+the increments have total size at most $\eta/2$. Each $F_n$
+has computable uniform approximants involving finitely many
+coordinates, using a finite truncation of $2^n F$ and the
+previous polynomials. Clip an approximant to $[0,1]$ after
+achieving half the requested error. It has a computable
+Lipschitz bound $L$ in the sum norm on its $m$ coordinates.
+Replace each coordinate by the empirical mean of $N$ calls at
+that index. The additional mean error is at most $Lm/(2\sqrt N)$.
+On these rational empirical inputs toss a coin of the resulting
+rational probability using fair bits. Finite binomial expansion
+gives the polynomial $P_n$ explicitly. This closes the induction.
+
+Choose $n$ with probability $2^{-n-1}$ and perform that experiment.
+Its yes probability is exactly $F$ since
+\[
+ F=\sum_{n<l}2^{-n-1}P_n+2^{-l} F_l .
+\]
+The random index is finite almost surely. No demanded bit was
+ever certified error-free. The construction is a form of the
+Bernoulli factory, with a countable family of settings and an
+explicit effective tail.
+\end{proof}
+
+This theorem is a reduction between hypothetical operating
+capabilities. None of the preceding finite-time computable
+models provides any one of them. In particular
+Theorem~\ref{t:star} would qualify \emph{if} its weakly specified
+law could be run in full and reset. By contrast, even a perfect
+sample from each specified finite box in Theorem~\ref{t:chain}
+still needs a box-selection rule.
+
+\begin{proposition}[A bounded stock of specimens]\label{p:stock}
+Even a fixed arbitrary normal density operator, supplied once
+per task to an otherwise effective apparatus as in
+Theorem~\ref{t:instruments}, cannot give
+\eqref{eq:chance} for a noncomputable real or decide a
+noncomputable predicate with a uniform unconditional advantage.
+The same holds for any fixed finite stock, with arbitrary
+entanglement between specimens.
+\end{proposition}
+\begin{proof}
+For each input and each set of completed answers, the probability
+is a positive linear functional on trace class bounded by the
+trace on positive inputs. This holds first for finite subtrees
+and then by monotone limits. It is thus an effect, so the
+probability changes by at most half the trace-norm distance.
+Approximate the entire stock once by a rational finite state
+closely enough to retain a positive liminf in the real case,
+or an advantage in the bit case. The approximant can be hardwired.
+Apply Theorem~\ref{t:positive} or Proposition~\ref{p:terminal}.
+\end{proof}
+
+A promised uniform bit margin is necessary in this last statement.
+With a single coin of bias $p$, a fair mixture of it and a known
+coin of bias $1-q$ wins the comparison $p>q$ with probability
+$1/2+|p-q|/2$ for $p\ne q$. A fixed noncomputable bias would
+already be extra input. The point is that the vanishing margin
+does not survive a single finite approximation. In the computable
+record model itself, any strict unconditional majority suffices.
+
+\begin{proposition}[Exponential tail in the number of uses]\label{p:fast}
+In Theorem~\ref{t:equiv} the exact sampler from the noisy
+decision device can have an exponentially decreasing tail for
+the number of device calls. This need not bound the physical
+duration of any one call.
+\end{proposition}
+\begin{proof}
+We give a second construction, specialized to the clock digits.
+Use the fast doubling simulation of \cite[Theorem~1]{NP} for
+$q\mapsto2q$ on $0\le q\le1/2-\delta$ with any fixed positive
+rational margin. The Bernstein construction there is effective
+with fixed rational slack. Equivalently one can use its real
+lower and upper coefficients and fresh fair bits for the
+conditional splits in the proof of Proposition~3, avoiding rounding
+choices at equality. An undecided branch of positive probability
+has a strictly positive denominator for the split.
+
+This simulates any fixed nonnegative rational affine expression
+$aq+b$ with $a,b\ge0$ when the answer is bounded away from one.
+Divide by a power of two at least $a+b$ to start with an ordinary
+mixture and then double back. It also simulates $f(q)=aq+b$
+for $a>0$ of either intercept sign when the answer is in
+$[\eta,1-\eta]$. Choose a rational $K\ge\max(1,a+b)$.
+Simulate
+\[
+  1-f(q)/K=1-(a+b)/K+(a/K)(1-q),
+\]
+complement, and multiply by $K$. Each amplification has a
+fixed margin.
+
+For a noisy answer of bias $p\le1/3$ or $p\ge2/3$, two draws
+disagree with probability $u=2p(1-p)\le4/9$. Simulate
+$x=17u/8\le17/18$. Now produce a coin of bias
+\[
+       h=\frac1{8\sqrt{1-2u}}
+        =\sum_{j\ge0}\frac{\binom{2j}j}{8\cdot4^j}
+                         (16/17)^j x^j .
+\]
+The coefficients sum to $\sqrt{17}/8<1$. Draw $j$ with these
+weights, output zero on the unused mass, and require $j$ successes
+of the $x$ coin. The index has an exponential tail. With probability
+$h$ use a fresh $p$ coin, otherwise a fair coin. The resulting
+bias is
+\[
+            1/2+(p-1/2)h=7/16+\id_{\{p\ge2/3\}}/8 .
+\]
+Thus a known, small contrast survives and the unknown error
+level has disappeared.
+
+Draw $n$ with probability $(1-1/b)b^{-n}$. If $n=\ell(e)$
+use this last experiment at $e$, and otherwise use bias $7/16$.
+The image test is effective by strict increase of $\ell$. The
+result has bias $q=7/16+(Av+B)/8$. Apply the affine construction
+to $(8q-7/2-B)/A$, using the margin already proved.
+
+For a finite composition of these routines an exponential tail
+persists. Bound the chance of more than $\alpha n$ subcalls by
+the outer tail. For the first $\lceil\alpha n\rceil$ subcalls,
+padding unused ones, use a common exponential moment bound on
+their costs conditional on the earlier calls. Markov's inequality
+on the product gives an exponentially small chance of total
+cost exceeding $n$ when $\alpha$ is sufficiently small. This
+argument does not require independence of the duration and the
+answer of a call.
+\end{proof}
+
+No error-free decision follows. If only a coin with $0<v<1$
+and ordinary effective control were used to return a halting bit
+without error with positive probability on every input, some
+finite terminal transcript would exist on each input. Every
+finite string of flips has positive probability. Searching for
+a terminal transcript would therefore decide the predicate.
+The same reasoning explains why the margin in the exact sampler
+construction matters.
+
+\subsection{Precision before division and the price of a digit}\label{s:precision}
+
+Write $\Delta_e=w_e/A$. To decode the first $e+1$ digits from a
+genuine sampler it suffices to budget $\Delta_e/8$ each for
+systematic error and sampling error. For independent trials of
+one bias the sample size
+\begin{equation}\label{eq:shots}
+                      N\ge32\Delta_e^{-2}\log(2/\delta)
+\end{equation}
+makes the latter guarantee with failure probability at most
+$\delta$. No digit is infinitely expensive at a fixed index.
+The premise that the bias error is controlled to order $\Delta_e$
+is where a finite-time implementation can fail.
+
+If a normalized reading is $p=u/s$ with $0\le u\le s$, where
+$s$ is a success probability, absolute errors at most $\xi<s$
+on \emph{both raw signals} imply
+\begin{equation}\label{eq:division}
+ \left|\frac{\widehat u}{\widehat s}-\frac{u}{s}\right|
+                  \le\frac{2\xi}{s-\xi}.
+\end{equation}
+This follows by subtracting $p\widehat s$ in the numerator.
+It applies the rule of \cite[\S3]{Precision} to probabilities.
+The scale $s$ is necessary in this model. Keeping $s$ fixed,
+two conditional biases differing by $\Delta$ change the raw
+numerator by just $s\Delta$. If $2\xi\ge s\Delta$ the error
+intervals meet. Similarly a fixed unknown offset on the final
+bias prevents uniform resolution at all fine scales, regardless
+of how many independent counts are taken. A known invertible
+noise channel can be calibrated. For example symmetric flips at
+known rate $\alpha<1/2$ multiply the required sample size bound
+by $(1-2\alpha)^{-2}$ after inversion.
+
+\begin{proposition}[Which kind of access?]\label{p:precision}
+For two possible biases $p,q$ in a fixed compact subinterval of
+$(0,1)$ at distance $\Delta$, discrimination with fixed error
+below $1/2$ needs order $\Delta^{-2}$ independent binary samples.
+This order persists for arbitrary joint measurements on copies
+of the real positive amplitude state. With coherent controlled
+uses of the rotation preparing that state, the fixed-confidence
+precision cost is instead of order $\Delta^{-1}$.
+\end{proposition}
+\begin{proof}
+For an almost surely terminating sequential test with errors
+at most $\delta<1/2$ and sample count $N$,
+\[
+ \E_p N\ \ge\
+ \frac{(1-2\delta)\log((1-\delta)/\delta)}
+      {D_{\rm KL}(\mathrm{Ber}(p)\,\|\,\mathrm{Ber}(q))}
+ \ \ge\ \frac{q(1-q)}{\Delta^2}
+                 (1-2\delta)\log((1-\delta)/\delta).
+\]
+The stopped log likelihood is the sum of the individual log
+ratios. If the mean is finite, bounded increments and conditioning
+on whether draw $j$ is requested give its expectation by summing
+the individual divergences. The log-sum inequality on the two
+decisions gives the first bound and $\log x\le x-1$ gives the
+second. Ordinary sample averages give the matching upper order.
+
+Write $\theta=\arcsin\sqrt p$ and $\theta'$ for $q$. Their
+distance is comparable with $\Delta$. The trace distance on
+$n$ copies of $\cos\theta\ket0+\sin\theta\ket1$ is
+$\sqrt{1-\cos^{2n}(\theta-\theta')}\le\sqrt n\,|\theta-\theta'|$,
+an upper bound on any difference of event probabilities.
+For $n$ coherent uses of the real rotation, changing the calls
+one at a time gives the bound $n|\theta-\theta'|$, also with
+ancillas, feedback and inverse calls. For achievability apply
+controlled powers $0,\ldots,M-1$ to a known eigenvector of
+eigenvalue $e^{\ii\theta}$ in uniform superposition, using $M-1$
+controlled calls. After inverse Fourier transformation the
+probability at a bin of circular distance $d>0$ from
+$M\theta/(2\pi)$ is at most $1/(4d^2)$ by the geometric sum
+and $\sin(\pi d/M)\ge2d/M$ for $d\le M/2$. The probability of
+distance at least four is at most $\sum_{j\ge4}2/(4j^2)<1/3$.
+Thus the angle error is at most $8\pi/M$ with constant confidence.
+Since $\sin^2$ is Lipschitz with constant one this suffices.
+\end{proof}
+
+The lower bounds compare two admissible sources. For example
+one may ask for correct decoding also when a single sufficiently
+late weight in \eqref{eq:digits} is toggled. There is no
+statistical lower bound for a lone preannounced bit with no
+alternative hypothesis. Coherent interrogation requires the
+specified unitary interface. It does not follow from possession
+of samples, and it does not remove calibration error.
+
+\section{Algebraic selection and the role of normality}\label{s:compact}
+
+An alternative to running a dynamics is to postulate that nature
+selects a state satisfying a list of exact relations. This section
+and the next give three different answers for such a postulate.
+The distinctions are compactness of the admissible states, linearity
+of a one-copy score, and the use of two independent copies of the
+\emph{same} unknown normal state.
+
+\begin{theorem}[Consensus on a compact model class]\label{t:compact}
+Let $C$ be a nonempty effectively closed subset of a countable
+product of computably bounded compact boxes. That is, failures
+are enumerated as open conditions on finitely many coordinates.
+For a computable continuous real reading $f$,
+$\min_C f$ is left \ce\ and $\max_C f$ is right \ce. In particular
+agreement of all models on this reading forces a computable
+answer. No uniqueness of the state is necessary.
+
+More generally, given any particular noncomputable set $A$, some
+member of $C$ has a coordinate name that does not compute $A$.
+Even allowing separate effective protocols and separate positive
+success constants for different models, they cannot all satisfy
+Theorem~\ref{t:positive} for a common real of noncomputable degree
+if the finite report hypothesis holds relative to their names.
+\end{theorem}
+\begin{proof}
+An open cover of the ambient product can be recognized by searching
+for a finite subcover and checking just the coordinates it uses.
+For $\max_C f<q$ add the open condition $f<q$ to the enumerated
+complement, and similarly for $\min_C f>q$. For a computation
+defined only on $C$, enumerate the basic name neighborhoods where
+a finite computation certifies the strict test, working on the
+compact name space described next.
+
+Use signed or ordinary binary interval codes, interleaved into
+a single binary sequence with all valid expansions allowed.
+The decoding map to the boxes is computable and continuous.
+The preimage of $C$ is a nonempty effectively closed class of
+binary sequences. We give the cone avoidance argument
+\cite{JS}. Starting with that class, consider the oracle programs
+one by one. At program $e$, restrict to a nonempty effectively
+closed subclass on which it fails on one input. If divergence
+is possible on an input, intersect with that closed divergence
+condition. If a wrong answer is possible, intersect with a
+cylinder witnessing it. If neither were possible, the current
+program on every member would compute $A$. For each input a
+finite cover search for common termination with bit zero or
+with bit one would then decide $A$. The successive restrictions
+need not be uniformly chosen. Compactness gives a member in
+their intersection which computes no name of $A$. Apply the
+relative assertion of Theorem~\ref{t:positive} to such a name
+with $A$ a noncomputable real's binary expansion.
+\end{proof}
+
+\paragraph{Where the compactness comes from.}
+Finite local density matrices with overlap consistency form
+such a product class. Positivity and normalization are closed
+tests. So are zero expectations of specified positive local
+terms, translation invariance and the local ground inequalities
+$\omega(A^*[H,A])\ge0$ for all local $A$ in a computable
+finite-range system. Use a countable dense rational list and
+continuity on each fixed support. These are different possible
+constraints. No equivalence between frustration freeness and
+general local stability is assumed. The same argument works for
+tracial word moments and commuting measurement relations, by the
+finite tests in Lemma~\ref{l:separate}. This is the all-traces
+step of \cite[\S6]{Audit}. Restricting that step to limits of
+finite matrix models would require an effective closedness
+statement which the game itself disproves for the full tensor
+region. Its value would be right \ce\ as well as left \ce.
+
+The cover argument also gives a tolerance for \emph{finite tests}.
+If $C$ is defined by computable continuous inequalities $g_j\le0$
+and all models agree to a desired strict tolerance, use the opens
+$g_j>2^{-n}$ together with the desired open reading condition.
+A finite subcover specifies an initial list and a common positive
+tolerance that suffice. Thus there is effective convergence for
+approximants with effective eventual residual bounds on these
+tests. A promise that all subsequential limits are good supplies
+no such bounds by itself, as Theorem~\ref{t:tape} demonstrates
+already for a scalar.
+
+\paragraph{Normal states with controlled tails.}
+For a trace-class density matrix in a given basis with projections
+$P_n$ on the first $n$ modes, an effective tightness bound
+$\Tr((I-P_{N(k)})\rho)\le 2^{-k}$ restores the compact argument.
+Use matrices of entries, impose positivity and trace at most
+one on all finite sections, and impose
+$\Tr(P_{N(k)}\rho)\ge1-2^{-k}$. These closed conditions give
+trace exactly one. The trace-completion estimate in
+Theorem~\ref{t:instruments} converts the coordinates to a
+trace-norm name. This works also for a diagonal energy
+$E_j$ with a computable lower bound tending effectively to
+infinity and a finite upper bound on the mean, by Markov's
+inequality. For a fixed consensus problem even one solution
+satisfying a computable tail bound suffices. Intersect the
+constraints with that bound. Some integer energy budget can be
+hardwired when it exists. In particular finite-dimensional
+self-consistency conditions with computable continuous feedback
+and agreement of all fixed points cannot supply the missing
+bit. Infinite registers and selection among solutions require
+separate hypotheses.
+
+\begin{example}[The escaped wall]\label{ex:wall}
+Turn Theorem~\ref{t:chain} into local spin constraints, with a
+virtual one immediately before site one. Forbid $01$. On
+sites $j,j+1,j+2$ for $j\ge1$ annihilate the local vector
+$\rho_j\ket{100}-\ket{110}$ by requiring zero expectation of
+its rank-one positive term. At $j=0$ drop the virtual first
+bit, using $\rho_0\ket{00}-\ket{10}$. A wall at $n$ means
+$1^n0^\infty$. The full family of frustration-free states is
+\[
+             \lambda\,\omega_\psi+(1-\lambda)\,\omega_{1^\infty},
+                         \qquad 0\le\lambda\le1 ,
+\]
+where $\psi$ is the normalized wall superposition with amplitudes
+$f_n/\sqrt Z$.
+\end{example}
+\begin{proof}
+In the first $m$ sites the legal words are $1^n0^{m-n}$,
+$0\le n\le m$. Zero expectation of a positive rank-one term
+removes its direction from the range of the density matrix,
+including for every choice of the other sites. Among words
+$n<m$ the consecutive constraints therefore give entries
+$p f_n f_l$ for indices $n,l<m$, where $p$ is the probability
+of a zero at the first site. This includes $m=1$ by definition.
+For the cross entries with the all-ones word, trace down from
+$m+1$ sites. When $n<m$ the extra bit must be zero, so the
+other index is exactly $m$. The entry is $p f_n f_m$.
+The last diagonal is fixed by trace one. Thus $p Z\le1$ and
+these are precisely the marginals of the displayed mixture
+with $\lambda=p Z$. Both constituents satisfy the constraints.
+\end{proof}
+
+Local tests see a compact set of states. The extra stipulation
+that the wall be at a finite position with total probability one
+picks $\lambda=1$, where the single-site probability is
+noncomputable. In the product topology the escaped state cannot
+be removed by a computable closed constraint while keeping that
+reading unique. Similarly the component in
+Theorem~\ref{t:return} should not be mistaken for the whole
+space of infinite-volume ground states.
+
+\section{What exact optimal preparation can force}\label{s:copies}
+
+We ask for the power of a selection rule before asking how to
+implement it. A score is a computable effect $0\le E\le I$ on
+one or two copies of a separable system with a computable basis.
+Computability here means action on vectors. For $r=1,2$ write
+\[
+           S_r(\rho)=\Tr(E\rho^{\otimes r}) .
+\]
+A normal state is a positive trace-class operator of trace one.
+Assume a maximum over normal states is \emph{attained}. A
+computable effect $D$ on one copy gives a forced reading $z$
+if $\Tr(D\rho)=z$ for every maximizing $\rho$. We do not grant
+a procedure for preparing any maximizer. Even the distinction
+between one and two copies will matter.
+
+\begin{theorem}[One-copy selection]\label{t:single}
+The exact class of forced readings for $r=1$ consists of the
+numbers
+\begin{equation}\label{eq:ratios}
+ z=\frac{a}{a+b},\qquad a,b\ge0\ \text{finite left \ce},\quad a+b>0 .
+\end{equation}
+Equivalently these are the limits in $[0,1]$ of computable rational
+sequences of finite total variation. If $D$ is a known rank-one
+projection the class is exactly the right \ce\ numbers in
+$[0,1]$. For its complement the class is exactly the left \ce\
+numbers in that interval. All lower constructions can have a unique
+pure maximizing state and a rational maximum. For any fixed
+one-copy problem with an isolated top eigenvalue the forced reading
+is computable.
+\end{theorem}
+\begin{proof}
+Write $\lambda=\|E\|$. All maximizing normal states are supported
+on $M=\ker(\lambda I-E)$ by positivity. In particular $M\ne0$.
+For this fixed problem $\lambda$ is computable. It is left \ce\
+by finite-vector search. Choose $j$ and rational $\alpha>0$ such
+that the spectral probability at $e_j$ has mass greater than
+$\alpha$ at $\lambda$. This is possible because $M\ne0$. For
+rational $q$ the mass of $[q,1]$ is right \ce\ by continuous
+piecewise linear majorants decreasing to its indicator and
+computable continuous functional calculus. Its being below
+$\alpha$ recognizes exactly $q>\lambda$. The finite choices $j$
+and $\alpha$ here need not be uniform in $E$.
+
+On the weak unit ball form the nonempty slice
+\[
+         C=\{x\in M:\|x\|\le1,\quad \langle e_j,x\rangle=d\},
+            \qquad 0<d<\sqrt\alpha\ \text{rational}.
+\]
+Project $e_j$ onto $M$ and rescale to see nonemptiness.
+The weak ball is effectively compact in its coordinates by the
+finite squared-norm inequalities. The equations
+$\langle(\lambda I-E)e_i,x\rangle=0$ are effectively closed
+there. Pairing with a computable vector is continuous effectively
+on this ball by finite truncation of that vector.
+
+For positive computable $D$ the form $x\mapsto\langle x,Dx\rangle$
+is effectively lower semicontinuous on the weak ball. Indeed it
+is the increasing limit of the finite sums
+$\sum_{i\le n}|\langle\sqrt D e_i,x\rangle|^2$. A strict lower
+bound for its minimum over $C$ is therefore recognized by the
+cover search of Theorem~\ref{t:compact}. With
+$m=\min_C\|x\|^2\ge d^2$, the two minima for $D$ and $I-D$ are
+exactly $zm$ and $(1-z)m$, because every unit vector of $M$
+is optimal. They give \eqref{eq:ratios}. This step works even
+for an infinite-dimensional top eigenspace. For rank-one $D$
+its quadratic form is effectively \emph{continuous} on the weak
+ball. Its maximum over the full unit ball of $M$ is $z$, so $z$
+is right \ce. A spectral gap, if present, allows a rational
+interval isolating $\lambda$ to be fixed. Continuous functional
+calculus then computes the top projection on vectors. Project
+a basis vector of nonzero overlap and normalize to read $z$.
+
+Conversely if $a,b>0$ rescale by a common integer so both exceed
+one. Build two chains as in Theorem~\ref{t:chain} with squared
+norms $a,b$ before normalization, using lower names of
+$1-1/a,1-1/b$. Join their initial sites by the ratio-one edge.
+The one-dimensional kernel of the resulting $H$ has fraction
+$a/(a+b)$ of its mass on the first ray. Use the projection on
+that ray and score $I-H/M_0$ for a rational $M_0>\|H\|$. The
+single chain gives the rank-one assertion by its first site,
+with endpoint cases obtained in finite dimensions.
+
+Finally increasing rational approximations to $a,b$ give a
+quotient of finite total variation once their sum is bounded
+away from zero. Conversely let $q_i\to z\in(0,1)$ have finite
+total variation. Discard finitely many terms so $q_i$ stay
+in $[\delta,1-\delta]$ for some rational $\delta>0$. With
+$c_0=1$ put
+\[
+ c_{i+1}=c_i\max\left\{\frac{q_i}{q_{i+1}},
+                         \frac{1-q_i}{1-q_{i+1}}\right\}.
+\]
+Both $c_iq_i$ and $c_i(1-q_i)$ are nondecreasing and bounded,
+since $c_i\le\exp(\delta^{-1}\sum_j|q_{j+1}-q_j|)$.
+Their limits give \eqref{eq:ratios}.
+\end{proof}
+
+The class \eqref{eq:ratios} is also exactly the possible biases
+upon conditioning two finite reports on eventual completion.
+Divide both masses by an integer above their sum and apply
+Proposition~\ref{p:terminal}. Thus conditioning on an unobserved
+infinite future and selecting an exact linear maximizer have the
+same scalar range here, by quite different mechanisms.
+
+\begin{example}[A uniform gap without uniform preparation]\label{ex:gap}
+On input $e$ use a diagonal effect with value $1/2$ at index
+zero and at index $n\ge1$ the bit that program $e$ halts for
+the first time at step $n$, counting from one. The effect acts
+computably, has rank at most two, and has a unique top vector
+and gap at least $1/2$ on every input. Its exact maximizer
+would answer the halting question by the test of index zero.
+There is no uniform overlap bound for a computably prepared
+initial state that suffices here. For example a computable
+positive lower bound on its top spectral weight, even depending
+computably on $e$, would make the upper search in the preceding
+proof uniform and decide halting. A fixed-device theorem cannot
+silently be used as a uniform algorithm on a family.
+\end{example}
+
+\subsection{Two independent copies change the class}\label{s:two}
+
+For clarity we give the precise descriptive-set-theoretic convention.
+A bit sequence $b_1,b_2,\ldots$ is \emph{hyperarithmetic}
+(lightface $\Delta^1_1$) if there are uniformly decidable trees
+$T_{n,i}$ of finite strings of natural numbers with
+\[
+                 b_n=i\quad\Longleftrightarrow\quad
+                 T_{n,i}\text{ has an infinite path},
+                 \qquad i\in\{0,1\}.
+\]
+A tree is closed under initial segments. Branching may be
+infinite. For a real in $[0,1]$ use its binary digits, choosing
+terminating expansions at dyadics and all ones for $1$.
+Equivalently each bit value can be witnessed by an existential
+quantifier over a sequence followed by an arithmetical condition.
+To see the equivalence, put the number quantifiers in prenex form
+and store each existential numerical answer as a function of
+the preceding universal choices in the witnessing sequence.
+Check the remaining universal tests for boundedly many steps
+using the available prefix, postponing any query outside it.
+A failure is caught at a finite stage. This gives a decidable
+tree by rejecting a prefix as soon as a check fails. Conversely
+a path verifies all finite prefix conditions. See also
+\cite{Hjorth} for the recursive tree formulation.
+
+\begin{theorem}[A complete classification for two copies]\label{t:double}
+For every fixed $r\ge2$ the possible forced readings at an
+attained maximum of $S_r$ are exactly the hyperarithmetic reals
+in $[0,1]$. The lower construction uses just two copies, a
+computable diagonal effect with rational entries, known maximum
+$1/2$, and a single bit of a classical label as the readout.
+For that construction, arbitrarily close to the maximum,
+finite-support states realize \emph{every} readout in $[0,1]$.
+\end{theorem}
+\begin{proof}
+For necessity encode a normal state by a rapidly Cauchy sequence
+of finite rational density matrices in trace norm. Validity of a
+name is arithmetical. The score and the reading are computable
+in a valid name. Maximality is also arithmetical, by comparison
+against a fixed countable dense list of such finite states.
+Indeed $\|\rho^{\otimes r}-\sigma^{\otimes r}\|_1\le
+r\|\rho-\sigma\|_1$ by telescoping. For each $i=0,1$ the
+condition that some maximizing name gives bit $i$ of the
+reading at position $n$ has the required witness form, including
+the dyadic convention. Existence and agreement make exactly one
+true.
+
+For sufficiency let $z=\sum_{n\ge1}2^{-n} b_n$ have the indicated
+tree witnesses. Combine them into one decidable tree $T$. At
+level $n$ a symbol consists of a proposed bit $i_n$ and a tuple
+of $n$ natural numbers. Its $j$-th number is the next entry of
+a witness for $T_{j,i_j}$, $1\le j\le n$. Accept a finite string
+if each column, read from the level where it begins, is in the
+specified tree. The tests are finite. Paths exist by choosing
+the true bits and witnesses, and every path has precisely
+the true bit at every level. The test has used only the
+\emph{programs} deciding finite nodes.
+
+Take the Hilbert basis to be all nonempty strings of this format,
+including invalid strings, with any effective bijective indexing.
+The measurement $D$ tests whether the last proposed bit is one.
+Let $p_\sigma$ be the diagonal probabilities of a normal state.
+Impose
+\begin{equation}\label{eq:flow}
+ p_\sigma=0\quad(\sigma\notin T),\qquad
+               \tfrac12 p_\sigma=\sum_{\tau\text{ child of }\sigma}
+                                                    p_\tau .
+\end{equation}
+There is no variable for the empty string. Each equation is
+$\Tr(A_j\rho)=0$ for a computable diagonal contraction $A_j$.
+Use two indices per string, taking a zero operator for the
+first equation at a valid string. In the second equation its
+entries are $1/2$ at the string, $-1$ at its children and zero
+elsewhere. Define the \emph{one} score effect
+\begin{equation}\label{eq:producttest}
+ E=\frac12\left(I-\sum_{j\ge0}2^{-j-1}A_j\otimes A_j\right).
+\end{equation}
+This is between zero and one by the norm bound. At a specified
+basis pair only the two strings and their immediate parents can
+contribute indices. Its entries are therefore exactly computable
+rationals. The effect can be measured by reading two labels and
+tossing a rational coin. On independent copies of the same state
+twice the loss from $1/2$ is
+$\sum_j2^{-j-1}(\Tr A_j\rho)^2$. Thus saturation is equivalent
+to \eqref{eq:flow}. Arbitrarily correlated inputs would invalidate
+this calculation.
+
+A path gives a normal solution by placing mass $2^{-n}$ on its
+length-$n$ prefix. Conversely summing \eqref{eq:flow} over
+each level and using total mass one forces level $n$ to have
+mass $2^{-n}$. Every positive-mass node has a positive-mass
+child and hence extends to a path. Its bit is forced. This
+proves $\Tr D\rho=z$ for every maximizer. Extra copies can
+be ignored.
+
+Finally take two length-two strings with a common first symbol
+of arbitrarily large index and with opposite final bits.
+Their own indices and that of their parent leave every fixed
+finite list, since only finitely many first symbols occur among
+the nodes in such a list. Only these nodes can contribute
+nonzero flow errors. Any mixture supported there has score arbitrarily
+close to $1/2$, uniformly in the mixing weight, while that
+weight sets the reading at will.
+\end{proof}
+
+The increase in power is strict. For instance the halting problem
+relative to $\K$ has an arithmetical definition, as does its
+complement. Its bits placed at alternate binary positions give a
+hyperarithmetic number which cannot be computed from $\K$ by the
+relativized diagonal argument. Every number in \eqref{eq:ratios}
+is computable from $\K$. In fact even among limit computable
+numbers \eqref{eq:ratios} is a proper subclass. Effectively list
+all pairs of lower names clipped to $[0,1]$ by taking running
+maxima of enumerated rationals. Include every positive rational
+floor on the denominator, replacing $a+b$ by its maximum with
+that floor. The resulting list is uniformly computable in
+$\K$ and contains all ratios by rescaling. With $\K$ choose
+successive closed subintervals of $[0,1]$ of at most one third
+the preceding length, avoiding the next listed value with strict
+slack. Their intersection gives the assertion.
+
+\begin{corollary}[No effective confinement of exact selectors]\label{c:confinement}
+If the common response to a computable score on finitely many
+copies is noncomputable, no maximizing normal state has an
+effective trace tail. In particular no maximizer has finite
+mean of any computably coercive nonnegative diagonal energy.
+\end{corollary}
+\begin{proof}
+Intersect with a putative tail constraint of
+Theorem~\ref{t:compact} retaining even one maximizer.
+On this compact class the score and detector are computable
+continuous. The restricted maximum is right \ce. The global
+supremum is left \ce\ by dense search. Since they agree, the
+maximum is computable, so equality to it is an effectively
+closed constraint. Apply consensus. For the energy claim hardwire
+a finite integer budget and use Markov's inequality.
+\end{proof}
+
+The hyperarithmetic classification is for a mathematical
+\emph{selection rule}. It does not put a path into the initial
+state of a physical protocol. The checks are effective, but the
+hypothesis that a supplier delivers an exact normal optimizer
+of these checks would be an exceptionally strong new law.
+Even a certified arbitrarily good score in the constructed test
+leaves the requested bit completely free.
+
+\subsection{If all near optimizers work}\label{s:stable}
+
+There is a sharp intermediate case. Call a reading stable at
+the maximum when $S_r(\rho_j)\to\sup S_r$ implies
+$\Tr(D\rho_j)\to z$ for \emph{every} sequence of normal states.
+No rate is specified.
+
+\begin{theorem}[Stability without a calibration]\label{t:stable}
+For $r\ge2$ the exact class of stable readings is the limit
+computable part of $[0,1]$. Sufficiency holds with a unique
+normal maximizer of known score $1/2$, every maximizing sequence
+converging to it in trace norm, a computable rational sparse
+score and a fixed bit measurement. For classical distributions
+a diagonal score suffices. If the maximum and an accuracy
+modulus in the score deficit are both computable, the reading
+is computable.
+\end{theorem}
+\begin{proof}
+Take the best up to $1/n$ among the first $n$ states in a
+computable dense list. This produces a sequence witnessing the
+upper bound. A known optimum and a modulus let us search at
+strictly smaller score deficit and evaluate the reading.
+
+For the reverse write $z=\sum_{n\ge1}2^{-n}b_n$ and choose a
+computable array of bits $b_n(s)$ eventually equal to $b_n$
+for each $n$. For nondyadic $z$ use the binary digits of successive
+rational approximations. Dyadics can be handled separately.
+Use labels $(n,s)$ with $n\ge1,\ s\ge0$. A candidate $s$ is
+valid for $n$ if $s=0$ or $b_n(s)\ne b_n(s-1)$. There are only
+finitely many valid candidates at each $n$, but their locations
+need not be computably bounded. Read out $b_n(s)$, equivalently
+a designated bit written into the label. One may always add
+a bit register and penalize an incorrect copy of this bit.
+
+Write $q_n=2^{-n}$, $P_n$ for the level projectors and
+$p_n=\Tr(P_n\rho)$. Use four nonnegative losses on independent
+copies.
+\begin{enumerate}
+\item $\sum_n(p_n-q_n)^2$, the expectation of the diagonal
+operator with value
+$\id_{\{n=m\}}-q_n-q_m+\sum_j q_j^2$
+on levels $n,m$. The constant sum is $1/3$.
+\item The chance of an invalid first label.
+\item For first label $(n,s)$ and second level $m$, the chance
+that a change of $b_n$ occurs at a step $s<l\le m$.
+\item The off-diagonal squared mass
+$\sum_{i\ne j}|\rho_{ij}|^2$, measured in expectation by swap
+minus the projection onto equal basis labels. Omit this loss
+for classical distributions.
+\end{enumerate}
+All operators are computable with rational entries and bounded
+row size. The first has norm at most two and each other one
+at most one. Subtract the sum of the four operators divided by
+ten from $I/2$ to get an effect. The losses are nonnegative on
+the specified product inputs even when their operators have
+negative spectrum.
+
+The distribution placing $q_n$ on the \emph{last} valid $s_n$
+of each level as a diagonal state has zero loss. At zero loss
+the level masses are fixed. Every valid candidate before $s_n$
+is disqualified with positive chance by the second level
+$m=s_n$ when $s_n>0$. Thus the diagonal state is unique.
+Along any maximizing sequence $p_n\to q_n$ for each fixed $n$.
+Invalid mass vanishes. The finitely many earlier valid candidates
+at that level have total mass tending to zero by the same test
+with second level $s_n$, whose probability tends to $q_{s_n}>0$.
+It follows that the mass on $(n,s_n)$ tends to $q_n$.
+Any finite initial list of these correct labels therefore
+captures asymptotically its prescribed mass. The fourth loss
+gives convergence of every finite block, and the trace tail
+estimate of Theorem~\ref{t:instruments} gives trace-norm
+convergence by first fixing a long finite list. This proves
+stability and the asserted reading.
+\end{proof}
+
+For $z=v$ even this unique, stable, explicitly scored optimum
+has no computable accuracy modulus. The second copy supplies
+a random finite challenge to an assertion about the last
+change. Every false assertion can eventually be challenged.
+There is no uniform lower bound on the probability of the
+needed challenge. This is the distinction between qualitative
+stability and a usable preparation certificate.
+
+\subsection{A sharper stability condition for one copy}\label{s:increments}
+
+For a linear score the preceding answer would be too large.
+There is a test involving just successive increments of an
+approximation. It has consequences even among values of the
+same Turing degree.
+
+\begin{theorem}[A criterion for stable linear selection]\label{t:increments}
+At an attained one-copy maximum, the possible stable readings
+are exactly the $z\in[0,1]$ with two computable sequences of
+rationals, $q_n\to z$ and $w_n>0$, satisfying
+\begin{equation}\label{eq:slow}
+       \sum_n w_n<\infty,\qquad
+       \frac{|q_{n+1}-q_n|}{w_n}\longrightarrow0 .
+\end{equation}
+No effective tail or rate in \eqref{eq:slow} is imposed. A bounded
+nearest-neighbor operator on a half-line with computable entries,
+unique top state, known top score and a diagonal detector suffices.
+The detector can alternatively be a single spin projection. If
+the detector is compact, stability forces a computable reading.
+\end{theorem}
+\begin{proof}
+Put $A=\lambda I-E$, computable by Theorem~\ref{t:single}.
+Take a nonempty weakly compact slice
+\[
+ C=\{y\in\ker A:\langle e_j,y\rangle=1,\ \|y\|\le R\}
+\]
+with rational $R$ large enough that its unique least-norm
+element $x_*$ has norm strictly below $R$. A projection of
+$e_j$ onto the kernel and rescaling gives $x_*$. For $y\in C$,
+\[
+  \langle x_*,y-x_*\rangle
+       =\langle x_*,D(y-x_*)\rangle=0 .
+\]
+The first identity is minimality, and the second follows by
+polarization since the compression of $D$ to the kernel is
+$zI$.
+
+Set $\epsilon_n=2^{-3n}$, $n\ge1$. Find finite rational vectors
+$x_n$ of $j$-th coordinate one and norm less than $R$, with
+$\|Ax_n\|<\epsilon_n$ and
+\begin{equation}\label{eq:both}
+ \sup_{y\in C}
+ \left(|\langle x_n,y-x_n\rangle|+
+       |\langle x_n,D(y-x_n)\rangle|\right)<\epsilon_n .
+\end{equation}
+Require also that $y=x_n$ pass the preceding step's test in
+place of $y\in C$ for $x_{n-1}$. This is an effective search.
+The strict universal test in \eqref{eq:both} is semidecidable
+on the weakly compact slice, because the two testing vectors
+are computable. Vectors sufficiently close in norm to $x_*$
+work, including for the preceding strict test. We never have to
+compute $x_*$.
+
+Write $h_n=x_{n+1}-x_n$ and
+$r_n=\langle x_n,Dx_n\rangle/\|x_n\|^2$. Stability gives $r_n\to z$.
+The identity
+\[
+ \big|\|x_{n+1}\|^2-\|x_n\|^2-\|h_n\|^2\big|\le2\epsilon_n
+\]
+shows that $\sum\|h_n\|^2<\infty$. The other half of the
+simultaneous test gives
+\[
+ (r_{n+1}-r_n)\|x_{n+1}\|^2
+      =\langle h_n,Dh_n\rangle-r_n\|h_n\|^2+O(\epsilon_n).
+\]
+Take $w_n=\|h_n\|^2+2^{-n}$. If $\|h_n\|^2<2^{-2n}$ the
+right side divided by $w_n$ tends to zero along those indices.
+Otherwise $\|Ah_n\|/\|h_n\|\le2^{n+1}\epsilon_n$, so the
+normalized increments themselves are near optimizers. Their
+readings converge to $z$ by stability. This proves the same
+conclusion on the remaining indices. Approximating $r_n$ by
+rational $q_n$ to error $\epsilon_n$ preserves \eqref{eq:slow}.
+
+Conversely suppose $0<z<1$. Discard an initial segment and
+reindex from zero so that $q_n$ stay away from both endpoints,
+$\sum_n w_n<1$, and the ratios in \eqref{eq:slow} are less than
+one quarter the distance bound to the endpoints. Set
+\begin{align*}
+ f_0&=1,\qquad f_{n+1}=\sqrt{w_n},\qquad
+                 L_n=\sum_{j\le n} f_j^2,\\
+ d_0&=q_0,\qquad
+ d_{n+1}=q_{n+1}+L_n(q_{n+1}-q_n)/w_n .
+\end{align*}
+Then $0\le d_n\le1$, $d_n\to z$ and
+$\sum_{j\le n} d_j f_j^2=L_n q_n$. Let $H$ be the sum of the
+bond projections on the lines spanned by
+$f_{n+1} e_n-f_n e_{n+1}$. The even and odd layers each have
+norm at most one. The score $E=I-H/2$ has a unique top line
+$\C f$. Use the detector $D=\operatorname{diag}(d_n)$.
+
+Every sequence of unit vectors of energy tending to zero has
+a weakly convergent subsequence with limit in $\ker H$. The
+operator $D-zI$ is compact and its form vanishes on that kernel.
+Its expectation therefore tends to zero along every such
+subsequence, proving the claim for all pure inputs. For mixtures,
+the weight of components above any fixed positive energy threshold
+is bounded by the mean divided by the threshold. This gives
+stability for normal states as well. To use a spin, tensor the
+score with $\proj0$ and conjugate by a sitewise computable
+rotation taking $\ket0$ to
+$\sqrt{1-d_n}\ket0+\sqrt{d_n}\ket1$ at site $n$.
+Any near maximizer has vanishing weight outside the rotated
+subspace, so trace completion gives the same conclusion.
+The constants zero and one are immediate.
+
+Finally if the top is isolated Theorem~\ref{t:single} applies.
+Otherwise choose unit vectors in mutually disjoint spectral
+intervals approaching the top from below. These are weakly null.
+A compact detector therefore has limiting reading zero on them.
+\end{proof}
+
+\begin{corollary}[The game passes the stability test]\label{c:stablegame}
+The game has an attained, stable, one-copy realization with
+a unique maximizing state of known maximal score one. For any
+positive computable deficit schedule $\delta(k)$ and all large
+$k$, some finitely supported state of deficit below $\delta(k)$
+still reads less than $v-2^{-k}$.
+\end{corollary}
+\begin{proof}
+Enumerate halting programs without repetition, in order of
+discovery $e_n$. Take $q_n$ to be the partial sums of
+\eqref{eq:digits} on the game scale. For the increment from
+$e_n$ use allowance $b^{-\lfloor\ell(e_n)/2\rfloor}$ in
+\eqref{eq:slow}, aligning indices with $q_{n+1}-q_n$.
+These allowances are summable by strict increase of $\ell$
+in program order. Their ratios with the increments give
+\eqref{eq:slow} since $e_n\to\infty$. In the construction the
+normalized finite prefixes of $f$ read exactly $q_n\le v$.
+Their scores tend to one. For each $k$ search for such a prefix
+at strictly smaller deficit than $\delta(k)$. Its reading is
+a uniformly computable sequence below $v$. Apply
+Lemma~\ref{l:late}.
+\end{proof}
+
+\begin{proposition}[The degree does not settle stability]\label{p:separation}
+There is a left \ce\ probability $U$ of degree $\jump$ failing
+\eqref{eq:slow}. It can be forced by an attained one-copy
+optimization but never stably by such an optimization. It is
+also the tensor value of a finite binary game.
+\end{proposition}
+\begin{proof}
+Enumerate ordinary programs printing streams of nonnegative
+rational payments. Clip each stream at total one, ignoring
+malformed payments. Give stream $e$ weight $2^{-e-2}$ and
+let $U$ be the combined total. Write $U_s$ for the partial
+sum running each of the first $s$ programs for $s$ steps.
+This is a finite, uniform simulation. A name of $U$ bounds
+when a particular program could still make a first payment of
+one, by waiting until the total missing mass is smaller than
+its weight. Apply this to a program printing one just when a
+specified machine halts. Thus $U$ has degree $\jump$.
+
+Suppose \eqref{eq:slow} holds for $U$. Write $q_n=P_n-Q_n$,
+starting at $P_0=q_0,\ Q_0=0$ and adding positive increments
+to $P$ and absolute negative increments to $Q$. Both converge,
+with $P=U+Q$. For $W_n=\sum_{i\ge n}w_i$ one has
+$P-P_n=o(W_n)$ by \eqref{eq:slow}.
+
+Take a positive integer $M>\sum w_i$. One stream performs the
+following procedure for $n=0,1,\ldots$ in order. Search for
+$s\ge n$ with
+\[
+                    U_s+Q_s>P_n-2^{-n}w_n .
+\]
+This search terminates by the identity of the limits. Perform
+more than $s$ extra steps and print $w_n/M$. The simulation
+of $U_s$ includes only bounded computations, even if the
+program itself is among them. At this chosen stage none of
+this stream's payments from index $n$ on has been counted.
+Calling its index $e$, we obtain
+\[
+ P-P_n\ge U-U_s-2^{-n}w_n
+          \ge (2^{-e-2}/M)W_n-2^{-n}w_n ,
+\]
+a contradiction. Apply Theorem~\ref{t:single} for exact
+selection and the binary range theorem \cite[Theorem~1.2]{Scale}
+for the game assertion.
+\end{proof}
+
+The first game and this last one have the same halting degree.
+Only the first of these two numbers is possible as a stable
+one-copy response. In this comparison the spacing and size of
+the payments survive passage to a physical question, even though
+ordinary Turing equivalence forgets them.
+
+\section{A finite-time detector if singular backgrounds are supplied}\label{s:layer}
+
+We now give an escape with a time-independent differential law,
+a smooth compactly supported initial packet, a fixed measurement
+time and finite energy moments of every order. The distinction
+is how a background field is supplied. The procedure specifies
+every finite piece by a program. It does not prepare the complete
+singular field by a finite procedure.
+
+\begin{lemma}[What is lost in a thin layer]\label{l:layer}
+Every positive finite left \ce\ number $\Theta$ is the integral
+of a nonnegative function $a$ supported in $[0,1]$ which is
+computable with all derivatives on compact subintervals away
+from $1$, has a specified value zero at $1$, and is computable
+in measure. Its integral on each proper prefix is computable.
+For noncomputable $\Theta$ its $L^1$ name, any modulus for the
+integral of the last sliver, and a name of $\Theta$ compute one
+another. For every $p>1$, $\int a^p=\infty$ in that case.
+\end{lemma}
+\begin{proof}
+Take computable $0=\theta_0\le\theta_1\le\cdots\uparrow\Theta$.
+On $[1-2^{-n},1-2^{-n-1}]$ put a smooth nonnegative bump with
+integral $\theta_{n+1}-\theta_n$, by scaling the derivative
+of the step $\chi$ in Theorem~\ref{t:wells}. All derivatives
+match at the finite joins. Truncation after $n$ intervals
+leaves an exceptional set of length $2^{-n}$, giving an
+effective approximation in measure. Its $L^1$ error is
+\emph{exactly} $\Theta-\theta_n$. This proves the conversions.
+A finite $p$-th power integral would bound the remainder by
+a fixed integer times $2^{-n(1-1/p)}$ by H\"older, using a smaller
+rational $p>1$ if necessary.
+\end{proof}
+
+\begin{theorem}[A half-period spin measurement]\label{t:osc}
+In units $\hbar=1$ there is a two-component oscillator on
+$\R$ with local differential expression
+\begin{equation}\label{eq:osc}
+ H_a=\tfrac12\left[(-\ii\partial_x+a(x)\sigma_y)^2+
+                                             (x-\tfrac12)^2 I\right]
+\end{equation}
+and the natural covariant domain specified below, with the
+following properties.
+\begin{enumerate}
+\item The coefficient is of Lemma~\ref{l:layer}, obtained from
+the finite game. The spectrum is the ordinary half-integers,
+each twice, with gap one.
+\item A fixed smooth unit packet supported in $(-2,-1)$ in
+spin zero gives probability exactly $v$ for spin one at time
+$\pi$. All moments of $H_a$ on the input are finite and
+computable independently of $v$.
+\item The law acts computably on an effectively listed norm-dense
+set of test vectors. It has no computable graph-dense list.
+Implementing the full dynamics on named states and computing
+$v$ are equivalent in degree.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose $\Theta=\arcsin\sqrt v$ and set
+\[
+ \theta(x)=\int_{-\infty}^x a(u)\dd u,\qquad
+ W(x)=\exp(-\ii\theta(x)\sigma_y),\qquad
+ \sigma_y=\begin{pmatrix}0&-\ii\\ \ii&0\end{pmatrix}.
+\]
+These are mathematical definitions from the local coefficient,
+with the integration constant fixed to zero on the left.
+The multiplication operator $W$ is unitary and locally absolutely
+continuous as a matrix function. On locally absolutely continuous
+vectors the covariant derivative is
+$(-\ii\partial_x+a\sigma_y)\psi=W(-\ii\partial_x)(W^*\psi)$
+almost everywhere. Take the form domain of square-integrable
+locally absolutely continuous vectors with this derivative and
+$(x-1/2)\psi$ square integrable. This specification includes
+continuity across $1$. The product rule identifies the form
+with the ordinary oscillator form after multiplication by $W^*$.
+It is closed, and its self-adjoint operator is
+$H_a=W H_0 W^*$. No undefined product of distributions is used.
+
+At time $\pi$ the free oscillator reflects about $1/2$ up to
+phase $-\ii$, by parity of its Hermite eigenvectors. Take a
+fixed computable smooth bump of norm one in $(-2,-1)$, for
+example a normalized rescaling of $\chi'$ on a smaller closed
+interval. The input is unaffected by $W^*$ and the reflected
+packet is supported in $(2,3)$, where $W$ rotates by $\Theta$.
+A fixed laboratory spin test therefore has bias $\sin^2\Theta=v$.
+All energy moments are those of the unrotated input for $H_0$,
+computable by local differentiation and integration.
+
+Smooth test functions compactly supported off $1$ admit a
+computable norm-dense list with computable images. For instance
+use rational linear combinations of translates and rescalings
+of a fixed smooth bump on rational intervals avoiding $1$.
+But the list cannot be a core with computable images by
+Theorem~\ref{t:core}. Conversely a name of $v$ gives an $L^1$
+name of $a$, hence uniform control of $\theta$ and $W$. It
+computes the full evolution by the ordinary oscillator dynamics.
+\end{proof}
+
+This oscillator distinguishes mechanical energy in the stated
+law from the cost of realizing the interaction. For instance,
+at a quarter period the free packet is a rescaled Fourier
+transform up to phases and translation. For a nonnegative bump
+as above it is nonzero at $x=1$, since the phases on the input
+interval at frequency $1/2$ span less than a half circle. Thus
+the derivative of the rotated packet contains $a$ times a
+function bounded away from zero near $1$. It has infinite bare
+kinetic form $\|\partial_x\psi\|^2$ there, despite finite covariant
+kinetic energy. Also the spin axes at the two ends must have
+an independent physical meaning. Transporting the detector frame
+by the very same $W$ would erase the signal.
+
+\subsection{A gauge-invariant version on a ring}\label{s:ring}
+
+The frame issue can be removed. Use a circle of circumference
+$2\pi$ and a single scalar component. Take a fixed real smooth
+unit packet $f$ supported on $[1,2]$, strictly positive in its
+interior. Write
+\[
+             F(s)=\int_{2-s}^2 |f(x)|^2\dd x\qquad(0\le s\le1).
+\]
+The function is computable, strictly increasing from zero to
+one, and its inverse is computable by strict bracketing in the
+interior. It converts a lower name to a lower name, by listing
+rationals with $F(s)$ strictly below a lower bound.
+
+\begin{theorem}[One position measurement at a fixed time]\label{t:ring}
+On the circle give the layer of Lemma~\ref{l:layer} support
+$[3,4]$ by translation and total $\Phi=F^{-1}(v)/2$. Give
+$P_a=-\ii\partial_x+a$ the domain of periodic absolutely
+continuous functions with $P_a\psi\in L^2$. The nonnegative
+Hamiltonian $H=P_a^2$, started at $f$, has
+\begin{equation}\label{eq:ring}
+              \Prob_{t=2\pi}\{x\in[2,3]\}=v .
+\end{equation}
+This is a gauge-invariant position test. The input and its energy
+moments are computable without the holonomy. Replacing the layer
+by its computable finite prefixes gives computable probabilities
+increasing to $v$ at the very same time.
+\end{theorem}
+\begin{proof}
+Set $\alpha=\Phi/(2\pi)$ and
+$W(x)=\exp(-\ii\int_0^x a+\ii\alpha x)$. This continuous periodic
+phase gives $P_a=W(P_0+\alpha)W^*$ by the absolutely continuous
+product rule and proves self-adjointness. On Fourier mode $n$,
+\[
+ e^{-2\pi\ii(n+\alpha)^2}
+       =e^{-2\pi\ii\alpha^2} e^{-\ii n(2\Phi)} .
+\]
+Thus apart from phases the final position density is the initial
+density translated to the right by $2\Phi$. This proves
+\eqref{eq:ring}, also for any smaller prefix flux. The input
+and every local derivative thereof vanish on the layer, so
+all its energy moments are the free ones. A periodic gauge
+change transforms the preparation covariantly and cannot change
+the position probability. The integrated phase around the loop
+is invariant modulo $2\pi$, with our flux in $(0,1/2)$.
+\end{proof}
+
+\paragraph{Where the physical assumption sits.}
+A finite prescription of the bumps uses no undecidable branch.
+But supplying their exact sum as a continuous transport across
+the accumulation point supplies the noncomputable holonomy.
+The ring's gauge-invariant background already has that information.
+It would be circular to specify a solenoid merely by demanding
+this flux. What the local construction shows is precisely the
+failure of control in measure to control transport. Any two
+finite prefixes and the infinite law agree off an arbitrarily
+short region once sufficiently many initial intervals are
+fixed. By Lemma~\ref{l:late}, for the game no computable prefix
+schedule even comes within $2^{-k}$ of the target for all
+sufficiently large $k$ in this monotone realization.
+
+There is an explicit field cost in a simple flux model. On a
+disk use polar coordinates $(r,\vartheta)$ and the potential
+one-form $h(r)a(\vartheta)\dd\vartheta$ with $h=0$ near the
+center and $h=1$ near the rim, smooth and increasing between.
+Its flux is $\Phi$. The perpendicular field is
+$h'(r)a(\vartheta)/r$, whose squared integral is
+\[
+               \int \frac{|h'(r)|^2}r\dd r\ \int a^2\dd\vartheta
+                    =\infty .
+\]
+This is a field energy per unit length in a translation-invariant
+slab. More generally an effectively given field in measure on
+a finite disk with finite squared integral has computable flux.
+Truncate it at height $R$. The bounded part integrates effectively,
+and the discarded absolute integral is at most an integer upper
+bound for the squared integral divided by $R$. The argument
+requires control on the section being integrated. It does not
+infer a surface bound from an arbitrary bulk $L^2$ estimate.
+
+
+\section{What can happen at a last instant?}\label{s:endpoint}
+
+Consider a laboratory clock $0\le t<T$ with a finite computable
+$T$. Assume that the state, or just the reading under discussion,
+can be computed on each compact time interval short of $T$,
+uniformly given its endpoints. We grant a \emph{new operation} for
+this section. If the specified evolution has a limit at $T$, it
+is delivered to an ordinary detector, and can for example be held
+there with zero Hamiltonian. The issue is whether such a completion
+can implement a noncomputable law. We use $\hbar=1$ until stated
+otherwise.
+
+\begin{theorem}[A cost test at a finite endpoint]\label{t:cost}
+Suppose a signal $p(t)$ in a complete computable metric space has
+\[
+       d(p(s),p(t))\le\int_s^t g(u)\dd u,\qquad 0\le s<t<T ,
+       \qquad g\ge0 .
+\]
+Call a cost $\Psi\ge0$ effectively superlinear if given $L\in\N$
+one can compute $R(L)$ with $\Psi(x)\ge Lx$ for $x\ge R(L)$.
+If $\int_0^T\Psi(g)<\infty$ for any such cost, the endpoint exists
+and is computable. Uniformity over inputs holds given a uniform
+cost test and computable upper bounds for the integrals.
+For a single binary probability, the exact classes under three
+different assumptions are as follows.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Condition & Possible endpoint probabilities in $[0,1]$\\
+\midrule
+Effective superlinear cost finite & Computable reals\\
+Only $\int g<\infty$ required & Ratios in \eqref{eq:ratios}\\
+Only existence of the limit required & Limits of computable sequences\\
+\bottomrule
+\end{tabular}
+\end{center}
+All three lower bounds hold with one qubit, nonnegative
+Hamiltonians smooth on $[0,T)$ and convergence of the quantum
+channel on every input.
+\end{theorem}
+\begin{proof}
+For an integer $M>\int\Psi(g)$ and $L>0$,
+\begin{equation}\label{eq:super}
+           \int_{T-\delta}^T g\le R(L)\delta+M/L .
+\end{equation}
+Choose $L$ first. For a fixed problem the existence of the one
+integer $M$ suffices for computability. It need not be recoverable
+from a description of the experiment. The same proof works for
+any effectively uniformly integrable family of speeds. A convex
+computable superlinear cost with $\Psi(0)=0$ passes the stated test
+by strict search since $\Psi(x)/x$ is nondecreasing.
+
+Sample at $t_n=1-2^{-n}$ after rescaling to $T=1$. For a scalar
+probability use rational approximants in $[0,1]$ with errors at
+most $2^{-n}$. Integrable speed gives a sequence of finite total
+variation. Apply Theorem~\ref{t:single}. Mere convergence gives
+the third upper bound.
+
+Conversely take such a sequence $(q_n)$ tending to $z$. For
+$0<z<1$ we can clip to a closed rational interval inside $(0,1)$
+containing $z$ in its interior. The cases $z=0,1$ are immediate.
+Set $\theta_n=\arcsin\sqrt{q_n}$, inserting an initial zero.
+The change of variable is Lipschitz on the clipped interval.
+Interpolate from $\theta_n$ to $\theta_{n+1}$ on
+$I_n=[t_n,t_{n+1}]$ by a rescaled smooth increasing step $\chi$
+flat at both ends. Use
+\begin{equation}\label{eq:pulse}
+       H(t)=|\theta'(t)|I+\theta'(t)\sigma_y .
+\end{equation}
+Each interval has just one sign of $\theta'$. Starting in spin
+zero, the probability of spin one is $\sin^2\theta(t)$.
+Ignoring the scalar phase, the evolution is a rotation through
+$\theta(t)$ on every input. For finite variation the scalar
+phase also converges and $\int\|H(t)\|\dd t<\infty$.
+A single smooth rotation realizes a computable target with
+bounded speed.
+\end{proof}
+
+For the game use an increasing name of $\arcsin\sqrt v$ directly,
+without clipping. The action $\int\|H\|=2\arcsin\sqrt v$ is finite.
+The unitary has a norm limit. The data on each proper prefix use
+only finitely much ordinary computation. Yet the integral of
+\emph{every} effectively superlinear cost of a speed controlling
+the probability is infinite. By Lemma~\ref{l:late} every computable
+schedule of prefix cutoffs misses the requested accuracy for all
+sufficiently large indices. This includes computable times short
+of $T$, by searching for later dyadic cuts. Even a timer that
+may stop arbitrarily early within a specified error bar needs a
+noncomputable choice of error bars for this realization.
+
+\paragraph{Stability in the right norm.}
+For bounded generators on proper prefixes, variation of constants
+gives
+\[
+  \|U_H(t)-U_J(t)\|\le\int_0^t\|H(u)-J(u)\|\dd u .
+\]
+Take limits when they exist. An effective $L^1$ approximation by
+computable finite pulse trains therefore suffices. The nonnegative
+pulses in \eqref{eq:pulse} are computable in measure, with an
+effective time bound on the part omitted. They fail exactly at
+control of its integrated effect. The operation of executing an
+unbounded number of program steps in the remaining proper time
+also needs a physical clock and controller. The pulses specify a
+conditional dynamics, with no such implementation assumed.
+
+\subsection{Mean energy and the whole apparatus}\label{s:mean}
+
+For a differentiable pure state solving the Schr\"odinger equation,
+motion of its ray is bounded in trace distance by the integral of
+$\Delta H$. Indeed subtract the mean by a phase and bound the
+length of the unit vector. Mixed states follow by purifying.
+This is the implementer argument of \cite{Charged}, applied to time
+evolution. Our trace distance is half the trace norm. The argument
+requires a generator of the stated motion and the corresponding
+domain or absolutely continuous path hypotheses. In particular
+$\int\langle H^2\rangle<\infty$ suffices in Theorem~\ref{t:cost}.
+Time-independent positive energy gives a stronger estimate.
+
+\begin{proposition}[Four uses of energy]\label{p:energy}
+Suppose the pre-endpoint state is computable as above.
+Each of the following hypotheses makes the limiting state
+computable in trace norm.
+\begin{enumerate}
+\item The complete system is autonomous, $H\ge0$, and the input
+has finite mean energy. It is enough to compute the pre-endpoint
+reduced state if that is the desired output.
+\item The time-dependent $H(t)\ge0$ is bounded on each proper
+compact time interval, and for some fixed $C$,
+\begin{equation}\label{eq:fixedprobe}
+ \int_0^T \langle x,H(t)x\rangle\dd t\le C\|x\|^2
+                  \quad\text{for every fixed vector }x .
+\end{equation}
+The actual mean $m(t)=\Tr(H(t)\rho(t))$ has an effective
+integral tail at $T$, in particular if it is bounded.
+\item The system is finite dimensional, $H(t)\ge0$ is continuous
+before $T$, the unitary \emph{channels} converge on all inputs,
+and $m$ has an effective integral tail and finite integral.
+\item On a fixed trace-distance neighborhood of the initial
+state, the evolved mean of the positive Hamiltonian is bounded
+by one constant at all times.
+\end{enumerate}
+In items 2--4 assume the unitary evolution solves the equation
+on proper prefixes. The bounds may again be nonuniform constants
+for a single experiment.
+\end{proposition}
+\begin{proof}
+For item 1 the spectral theorem and $1-\cos u\le |u|$ give
+\begin{equation}\label{eq:autonomous}
+      \|(e^{-\ii H\delta}-I)\psi\|^2
+               \le 2|\delta|\langle\psi,H\psi\rangle
+\end{equation}
+in the form sense. Purify if necessary, and use contraction of
+trace distance under reduction. Thus the energy includes the
+clock, its controls and the interactions. The same argument
+applies to a computable pre-endpoint output obtained with a
+fixed channel.
+
+For item 2 purify, replacing $H$ by $H\otimes I$ which retains
+\eqref{eq:fixedprobe}. Integrate against one fixed unit vector
+$x$ and use positivity twice to get
+\begin{align}
+ |\langle x,\psi(t)-\psi(s)\rangle|
+ &\le\int_s^t
+     \langle x,H(u)x\rangle^{1/2}m(u)^{1/2}\dd u
+ \le \left(C\int_s^t m(u)\dd u\right)^{1/2}.
+ \label{eq:meanmotion}
+\end{align}
+Take the supremum over $x$. A common bound in
+\eqref{eq:fixedprobe} follows even from finiteness for every
+$x$ by uniform boundedness applied to the positive square roots
+of the integrated operators on proper prefixes.
+
+For item 3 we prove the extra conclusion $\int_0^T\Tr H<\infty$.
+Work with a purification $\psi(t)=V(t)\phi$, where
+$V=U\otimes I$ in finite dimension $d$, and write $J=H\otimes I$.
+Channels still converge by linearity on matrix units. Fix $s$
+sufficiently late that $c(t)=\langle\psi(s),\psi(t)\rangle$
+has modulus $>1/2$ for $s\le t<T$. Choose a continuous argument
+$\alpha(t)$ of $c(t)$ starting at zero. The unitaries
+$e^{-\ii\alpha(t)}V(t)$ converge. Indeed, applying the channel
+to $\ket{x}\!\bra{\phi}$ and evaluating on $\psi(s)$ gives
+$\overline{c(t)}V(t)x$. Divide by $|c(t)|$.
+The determinant of the dephased unitary consequently has a
+bounded continuous argument on the tail, since its limit lies
+in a short open arc. With $L(t)=\int_s^t\Tr J(u)\dd u$,
+Jacobi's formula gives $|L(t)+d\alpha(t)|\le C_0$ for a constant.
+But
+\[
+     |\alpha'|\le 2|c'|\le 2\sqrt{m\Tr J},\qquad
+     L(t)\le C_0+2d\sqrt{L(t)\int_s^t m(u)\dd u}.
+\]
+Hence $L$ stays bounded. Apply item 2.
+
+Finally a mixture of the initial state with weight $\eta>0$ on
+an arbitrary state is in the neighborhood for sufficiently small
+fixed $\eta$. At any time its second component can be any state
+by unitarity. Positivity therefore bounds $\|H(t)\|$ by the common
+bound divided by $\eta$, giving item 4.
+\end{proof}
+
+There is a local version of item 2. To compute a fixed
+finite-rank projection probability on a pure input it suffices
+that the integral in \eqref{eq:fixedprobe} be finite on each of
+the finitely many test vectors of a computable orthonormal basis
+of its range, together with the same tail hypothesis on $m$.
+Indeed \eqref{eq:meanmotion} bounds the motion of those amplitudes
+separately. In particular a noncomputable survival probability
+at bounded mean forces infinite integrated energy on the
+\emph{unevolved} starting vector.
+
+In particular the autonomous estimate uses no energy variance
+and no dimension bound. If a whole autonomous lab starts at
+finite energy, accomplishing an infinite list of tasks in finite
+time cannot create a noncomputable limit of its computable
+earlier observations. This statement assumes that the same
+bounded test of the lab, including its memory, is used at the
+endpoint. A fresh input at $T$ needs separate analysis.
+
+
+\subsection{A bounded mean on the moving state can miss the cost}\label{s:fresh}
+
+The dimension and the quantifier over states in
+Proposition~\ref{p:energy} are material. The following example
+has a full unitary endpoint. The control program needs neither
+an external real parameter nor an answer to a halting question.
+
+\begin{theorem}[Fresh modes and the second moment]\label{t:fresh}
+There is a time-dependent Hamiltonian on $\ell^2(\N)$, smooth and
+computable in operator norm on every proper compact subinterval
+of $[0,1)$, with these properties.
+\begin{enumerate}
+\item At every time it is positive semidefinite of rank at most
+one and supported on at most two basis vectors. The propagator
+and its adjoint have strong limits at $1$, giving a unitary.
+\item With input $e_0$ the probability of finding the initial
+mode empty increases to $v$. At and after the completion the
+fixed projection $I-\proj{e_0}$ reads exactly $v$ in probability.
+\item On this input the mean energy is at most one and
+$\sup_{t<1}\langle H(t)^p\rangle<\infty$ for every $0<p<2$.
+These suprema are also finite separately for every finite-support
+input. The evolving vector from each such input is absolutely
+continuous even on the closed interval.
+\item On $e_0$ the integrated second moment is infinite. So are
+$\int\|H(t)\|\dd t$ and $\int\langle e_0,H(t)e_0\rangle\dd t$.
+The propagator has no operator norm limit.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Choose computable $0=v_0\le v_1\le\cdots\uparrow v$ such that
+\begin{equation}\label{eq:roots}
+                      \sum_{n\ge1}\sqrt{v_n-v_{n-1}}<\infty .
+\end{equation}
+Indeed take successive finite enumerations of \eqref{eq:digits},
+subtract $B$, divide by $A$, and take the positive part.
+Apart from the initial step the sum is bounded by
+$A^{-1/2}\sum_e\sqrt{w_e}$, finite by geometric decay. The
+bound uses all potential payments. It does not control which
+ones have yet to arrive at a given stage.
+
+On $I_{n-1}=[1-2^{1-n},1-2^{-n}]$, $n\ge1$, rotate from angle
+zero to
+\[
+       \theta_n=\arcsin\sqrt{\frac{v_n-v_{n-1}}{1-v_{n-1}}}
+\]
+using the same flat step. Write $\theta$ for this local angle
+and $d=\theta'\ge0$. Since $1-v>0$, \eqref{eq:roots} gives
+$\sum_n\theta_n<\infty$. In the moving orthonormal basis
+\[
+ u=\cos\theta\,e_0+\sin\theta\,e_n,\qquad
+ w=-\sin\theta\,e_0+\cos\theta\,e_n
+\]
+use the operator, zero off the plane,
+\begin{equation}\label{eq:moving}
+ H=\begin{pmatrix}\mu&-\ii d\\ \ii d&\lambda\end{pmatrix},
+ \qquad \mu=\frac{d\,e^{-d^2}}{1+d},\qquad
+ \lambda=d(1+d)e^{d^2}.
+\end{equation}
+The joins are flat and the determinant is zero. Positivity
+follows from $\mu\lambda=d^2$. The two initial basis vectors
+$e_0,e_n$ of the interval evolve respectively to
+\[
+          e^{-\ii\int\mu}u,\qquad e^{-\ii\int\lambda}w
+\]
+with integrals from the start of the interval. This follows by
+differentiating, since $u'=dw$ and $w'=-du$. All of this is
+computable on proper prefixes, however large the numbers.
+
+At each new interval the mode $e_n$ is unoccupied for the
+specified input. Emitted components stay fixed. The squared
+amplitude at $e_0$ is multiplied by $\cos^2\theta_n$, leaving
+exactly $1-v_n$. At speed $d>0$ the nonzero eigenvalue of
+$H$ is $\Lambda=\lambda+\mu$ and
+\[
+   \langle u,H^p u\rangle=\mu\Lambda^{p-1}.
+\]
+For $1\le p<2$ this is bounded, because at infinity the
+exponential factor is $e^{-(2-p)d^2}$ times at most a polynomial.
+For $0<p<1$ use concavity and $\mu\le1$. Emitted components
+cost zero. For any finite-support input the same argument
+applies once all initially occupied modes except $e_0$ have
+passed. The initial finite part has bounded norm. The vector
+speed on the rest is at most $\mu+d$, with integral at most
+$1+\sum_n\theta_n$. This proves absolute continuity up to the
+endpoint and strong convergence by density and unitarity.
+
+For the adjoints, $U(t)^*e_j$ is eventually fixed for each
+$j\ge1$. During interval $n$ the change of $U(t)^*e_0$ from its
+initial value on the interval has norm at most
+$\int_{I_{n-1}}\mu+2\theta_n$ by the two displayed solutions.
+These bounds are summable. Thus the adjoints converge strongly
+as well. The limiting operators are mutual inverses by taking
+strong limits of their products.
+
+The finite endpoint test with $g=\sqrt{\langle H^2\rangle}$
+forces the integrated second moment to diverge. The local
+version of \eqref{eq:meanmotion} forces divergence on the
+unevolved $e_0$, hence also for the operator norm integral.
+For failure of norm convergence, infinitely many intervals
+must have $\int_{I_{n-1}}\lambda\ge\pi$. Otherwise, since
+$\lambda\ge d^2$, eventually
+$\theta_n\le\sqrt{\pi\,2^{-n}}$. This would give a geometric
+tail bound on $v-v_n$ with a finite hardwired starting index.
+In each such large interval stop when the integral of $\lambda$
+first reaches $\pi$. The image of $e_n$ is then $-w$ instead
+of its initial $e_n$, a distance tending to two since
+$\theta_n\to0$. The propagators fail the norm Cauchy test.
+Set $H=0$ at and after the endpoint with the strong limiting
+unitary as the continuation.
+\end{proof}
+
+A single moving plane would suffice if only the chosen input had
+to converge. Use \eqref{eq:moving} on one qubit with the global
+increasing angle of \eqref{eq:pulse}. The orthogonal component
+now accumulates an unbounded phase while the chosen vector
+converges with bounded mean. The channel cannot converge on all
+inputs by Proposition~\ref{p:energy}. Fresh modes permit a
+unitary limit on every fixed input by moving the large phase to
+a different direction each time.
+
+\paragraph{What the example grants.}
+This distinction survives arbitrarily accurate initial state
+preparation in trace distance as a statement about the reading,
+since the limiting channel is unitary. It fails as a uniform
+energy bound on even a tiny preparation neighborhood. It also
+fails if the time-dependent controls must themselves be produced
+by a computable-prehistory autonomous lab of finite mean energy.
+The action of arbitrarily many late pulses must actually be
+completed. No finite controller, signal bandwidth or gravitational
+model has been provided by the closed formulas for the pulses.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Game}
+Jason Gray mathematics programme, \emph{One finite game with a
+noncomputable quantum value}, \path{separable/one-game.tex},
+Theorem 1.1 and \S\S4--7, 27 December 2026.
+\bibitem{Clock}
+Jason Gray mathematics programme, \emph{One rational Bell functional
+with noncomputable synchronous value},
+\path{arithmetic/clock-payoffs.tex}, \S\S2--4, 27 December 2026.
+Both paths are under \path{research/obstructions-and-realization/}.
+\bibitem{Invention}
+\emph{Eidetic invention. A field guide to finding the missing
+operation}, \path{ops/repo-map-2026-12/program-census/eidetic-invention.md},
+\S\S2,6, 23 December 2026.
+\bibitem{Icard}
+T.~F. Icard, \href{https://stanford.edu/~icard/pcsh.pdf}
+{\emph{Calibrating generative models. The probabilistic
+Chomsky--Sch\"utzenberger hierarchy}}, \S3, 2019 manuscript.
+\bibitem{SM}
+N.~Shiraishi and K.~Matsumoto, \emph{Undecidability of the fate
+of relaxation in one-dimensional quantum systems},
+\href{https://arxiv.org/html/2012.13890v2}{arXiv:2012.13890v2},
+(5)--(6), \S9.2.
+
+\bibitem{Myrvold}
+W.~C. Myrvold,
+\href{https://publish.uwo.ca/~wmyrvold/CompQM.pdf}{\emph{Computability
+in quantum mechanics}}, pp.~40--41, Lemma~1(c) and Corollary~1(d).
+\bibitem{Meyer}
+N.~Vereshchagin, \emph{Descriptive complexity of computable sequences
+revisited}, \href{https://arxiv.org/abs/1902.01279}{arXiv:1902.01279},
+p.~2, criterion (a) attributed to A.~R. Meyer.
+
+\bibitem{ABG}
+S.~Aaronson, M.~Bavarian and G.~Gueltrini,
+\href{https://www.scottaaronson.com/papers/ctchalt.pdf}
+{\emph{Computability theory of closed timelike curves}},
+Propositions~12--13 and Theorems~14--15.
+
+\bibitem{Regions}
+Jason Gray mathematics programme, \emph{What payoffs can the same
+two players realize? The three regions of one finite game},
+\path{research/obstructions-and-realization/game-theory/payoff-regions.tex},
+\S\S1 and 5, 27 December 2026.
+
+\bibitem{Audit}
+Jason Gray mathematics programme, \emph{How many rows do Schatten
+distances require? An audit of the colouring reduction and tensor
+amplification}, \path{arithmetic/schatten-audit.tex}, \S\S2,6--8.
+This and the next four paths are under
+\path{research/obstructions-and-realization/}.
+\bibitem{Sort}
+\emph{Sorting projection data without listing the rows},
+\path{arithmetic/sorting.tex}, Theorem~1.1 and \S\S3--4.
+\bibitem{Left}
+\emph{Which reals occur as quantum Bell values? A finite verification
+of all the prefixes}, \path{arithmetic/left-values.tex}, paragraph
+\emph{A weighted prefix test}.
+\bibitem{Joint}
+\emph{Two convex regions on a common Bell section},
+\path{game-theory/joint-prefix.tex}, \S\S1--6.
+\bibitem{All}
+\emph{Exactly which pairs of values can one finite game have?},
+\path{separable/all-values.tex}, \S\S1,3.
+
+\bibitem{GST}
+L.~Gayral, M.~Sablik and S.~Taati, \emph{Characterisation of the set
+of ground states of uniformly chaotic finite-range lattice models},
+\href{https://arxiv.org/abs/2302.07326}{arXiv:2302.07326},
+\S1 and Theorem~17.
+
+\bibitem{NP}
+\c S.~Nacu and Y.~Peres, \emph{Fast simulation of new coins from old},
+\href{https://arxiv.org/abs/math/0309222}{Ann.\ Appl.\ Probab.\
+15 (2005), 93--115}, Theorem~1 and \S\S2--3.
+
+\bibitem{Precision}
+Jason Gray mathematics programme, \emph{One reading for a timing
+error and the precision needed for a whole law},
+\path{research/arithmetic-to-physics/record-precision/record-precision.tex},
+\S3, raw error lemma.
+
+\bibitem{JS}
+C.~G. Jockusch, Jr.\ and R.~I. Soare, \emph{$\Pi^0_1$ classes and
+degrees of theories}, Trans.\ Amer.\ Math.\ Soc.\ 173 (1972),
+33--56.
+
+\bibitem{Hjorth}
+G.~Hjorth, \href{https://logic.ucla.edu/greg/vienna.pdf}
+{\emph{Vienna notes on effective descriptive set theory and
+admissible sets}}, 2010, recursive trees and projections.
+
+\bibitem{Scale}
+Jason Gray mathematics programme, \emph{Prescribing the exact
+value of a binary game},
+\path{research/obstructions-and-realization/arithmetic/scaling.tex},
+Theorem~1.2. See also the earlier binary range theorem cited
+at the end of \cite{Game}.
+
+\bibitem{Charged}
+J.~Gray, \emph{The Compact Charged State},
+\path{research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex},
+proof of the dilation-level theorem, equation
+\texttt{quantumdil}.
+
+\end{thebibliography}
+\end{document}
