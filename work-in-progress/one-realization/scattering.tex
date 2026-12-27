@@ -1,0 +1,252 @@
+\section{No additional incident continuum}\label{sec:scattering}
+
+The new energy has a coordinate $u(s)$ at each mass.
+It is important to identify which directions it describes.
+A calculation of wave covariance alone could miss an
+independent incident field or spectral weight invisible
+from the wave source. We determine all the joint
+responses and the actual incoming and outgoing limits.
+
+\subsection{One spectral direction per polarization}
+
+Keep the notation of \cref{th:closedgain}. Use upper
+and lower boundary values in the variable $z$ as follows.
+\[
+ F^\pm(s)=F(-s\pm i0)=f(s)\pm i\pi h(s)^2,\qquad
+ L_I^\pm(s)=l_I(s)\mp i\pi h(s)b(s).
+\]
+Thus $l_I$ uses the principal value. Initially take
+real sources in \eqref{eq:jointres}. Define
+\begin{equation}\label{eq:transfer}
+ A_I^\pm(s)=b(s)+h(s)\frac{L_I^\pm(s)}{F^\pm(s)}
+       =\frac{f(s)b(s)+h(s)l_I(s)}{f(s)\pm i\pi h(s)^2}.
+\end{equation}
+
+\begin{theorem}[Full joint spectral matrix and minimality]\label{th:jointmeasure}
+The map on source vectors
+\begin{equation}\label{eq:diagonal}
+     \mathcal U_\pm e_I=
+                  \big(\sqrt r\,L_I(0),\, A_I^\pm(\cdot)\big)
+\end{equation}
+extends complex linearly to a unitary from
+\eqref{eq:massspace} onto the direct sum of the atom
+when present and $L^2((0,\infty),\dd s)$. It takes $L$
+to multiplication by the squared mass. In particular
+the joint continuum spectral matrix has rank one at
+each mass for these directions. For real sources,
+\begin{equation}\label{eq:resolvedjoint}
+   \Gamma_{IJ}(z)=\frac{r L_I(0)L_J(0)}{z}
+       +\int_0^\infty
+            \frac{\overline{A_I^+(s)}A_J^+(s)}{s+z}\,\dd s .
+\end{equation}
+Every positive mass-operator realization of $G$
+reduces on its cyclic wave subspace to this one,
+unitarily with the wave source fixed. Even the
+quadratic form for the resolved positions with the
+wave held at zero is determined up to unitary
+equivalence on that subspace.
+\end{theorem}
+
+\begin{proof}
+On the open cut \eqref{eq:jointres} gives
+\begin{align*}
+   -\pi^{-1}\operatorname{Im}\Gamma_{IJ}(-s+i0)
+       &= b(s)d(s)-\pi^{-1}
+                       \operatorname{Im}(L_I^+ L_J^+/F^+)\\
+       &=\frac{(fb+h l_I)(fd+h l_J)}
+                              {f^2+\pi^2 h^4}.
+\end{align*}
+This is the integrand numerator of \eqref{eq:resolvedjoint}
+by \eqref{eq:transfer}. The boundary values converge
+locally uniformly on $s>0$. Indeed for the band
+functions one subtracts their value on the diagonal
+in the Cauchy integral with a smooth cutoff there.
+For $F$ use \eqref{eq:subtractpoles} and the strictly
+positive cut density of $G$. Thus there is no missed
+singular measure on this open interval. Explicitly
+the imaginary resolvent at height $\epsilon$ recovers
+the spectral measure convolved with the Poisson
+kernel. Integrating against a smooth interior test
+and taking the limit gives the displayed density.
+At zero $z\Gamma_{IJ}(z)\to rL_I(0)L_J(0)$ along
+the positive axis. The spectral theorem for $L\ge0$
+therefore proves \eqref{eq:resolvedjoint} with the
+whole finite spectral measure.
+
+Taking total masses gives the isometry on a dense
+domain for either sign, by complex polarization of
+the real spectral pairings. Its range reduces the
+multiplication operator. Indeed for any spectral
+set the compressed multiplication projection is
+the corresponding spectral projection of $L$ by
+the just proved equality of measures. Equality of
+the norms of the projected vectors then shows that
+the multiplication projection preserves the range.
+The wave source $I=(1,0)$ has nonzero component
+almost everywhere, and at the atom when present.
+Its spectral projections span a dense subspace of
+the stated target. This gives surjectivity and
+cyclicity of the wave source.
+
+Any other such realization has precisely the same
+scalar spectral measure for that source, by uniqueness
+of \eqref{eq:clean}. Map the spectral projections
+of one source to those of the other on all Borel sets.
+This map preserves every pairing and extends to the
+unitary on the two cyclic subspaces, intertwining
+the operators and their closed forms. The condition
+of zero wave position is orthogonality to the Riesz
+vector of the source. The unitary therefore also
+identifies the restricted forms. In \eqref{eq:massform}
+this restriction is simply $\int s |u(s)|^2\dd s$,
+whose operator is the uncoupled continuum. Once this
+coordinate is fixed, a change of its spectral basis
+commuting with the free mass is fiberwise, a phase
+per mass in a simple complex channel. This last
+assertion follows by commuting with all spectral
+indicator functions on finite intervals and using
+density of simple functions.
+\end{proof}
+
+The uniqueness assertion removes the need to stipulate
+the square completion in \eqref{eq:massform} separately.
+Its inputs are positivity of the mass operator with
+the kinetic inner product, the ordinary exchange
+and removal of subspaces invisible to the tested
+source. It makes no uniqueness assertion about
+self-interactions invisible to this linear measurement.
+
+
+\subsection{The actual free directions at early and late times}
+
+Let $J_0 u=(0,u)$ and $S_0$ be multiplication by $s$
+on the band coordinates. At a fixed spatial momentum
+$\mathbf p$ put $\omega(s)=\sqrt{\mathbf p^2+s}$.
+A wave operator here compares the full and the free
+positive-frequency evolutions at the same distant
+time and transports the comparison back to time zero.
+
+\begin{theorem}[Strong scattering on the measured continuum]\label{th:strongwave}
+The limits
+\[
+  W_{\rm in/out}=\operatorname*{s-lim}_{\tau\to\mp\infty}
+       e^{i\tau\omega(L)}J_0 e^{-i\tau\omega(S_0)}
+\]
+exist and are unitary onto the orthogonal complement
+of the atom of \cref{th:closedgain}. They obey
+\begin{equation}\label{eq:scatteringphase}
+ \mathcal U_+ W_{\rm in}\phi=(0,\phi),\qquad
+ \mathcal U_+ W_{\rm out}\phi=(0,F^-\phi/F^+),\qquad
+ W_{\rm out}^*W_{\rm in}=F^+/F^- .
+\end{equation}
+Zero atom coordinates are omitted in the vector case.
+The same assertions hold in direct integral over
+spatial momenta and on each of the resolved physical
+polarizations.
+\end{theorem}
+\begin{proof}
+Take $\phi\in C_c^\infty(0,\infty)$. Its evolved
+inclusion has source $j=0$ and
+$b(r)=e^{-i\tau\omega(r)}\phi(r)$. The atomic
+coordinate in \eqref{eq:diagonal} tends to zero by
+the Riemann--Lebesgue lemma, since $\omega$ has
+positive derivative on the support. In the continuum
+the first term of \eqref{eq:transfer} returns $\phi$.
+The Cauchy integral in the remaining term has limit
+\begin{align*}
+ &\lim_{\tau\to\mp\infty}\int_0^\infty
+       \frac{e^{-i\tau(\omega(r)-\omega(s))}
+                           h(r)\phi(r)}{r-s+i0}\,\dd r\\
+ &\hspace{28mm}=
+       \begin{cases}
+               0 & (\tau\to-\infty),\\
+              -2\pi i\,h(s)\phi(s) & (\tau\to+\infty).
+       \end{cases}
+\end{align*}
+Indeed set $v=\omega(r)-\omega(s)$, subtract the
+coefficient of $(v+i0)^{-1}$ times a smooth cutoff
+equal to one near zero, and apply Riemann--Lebesgue
+to the integrable remainder. The coefficient is
+$h(s)\phi(s)$ by the Jacobian. The principal value
+term gives $-i\pi\operatorname{sgn}\tau$ in the
+limit by the sine integral, and the delta term
+$-i\pi$. This argument gives bounded integrals
+locally uniformly in $s>0$ by using fixed small
+cutoffs on each compact interval.
+
+Multiplication by $h/F^+$ now gives the asserted
+continuum limits since $1-2\pi i h^2/F^+=F^-/F^+$.
+They hold weakly by testing first against compact
+bands and then using the uniform Hilbert norm bound.
+Each limit has exactly the original norm because
+$|F^-/F^+|=1$. Thus convergence is strong. Density
+extends the result to every band vector, and
+\cref{th:jointmeasure} gives completeness. The same
+norm bound permits direct integration in spatial
+momentum. If the band coordinate originally used
+mass shell measure $\dd^3 p/(2\omega(s))$, take its
+unitary identification with unweighted measure by
+the square root of that density. This commutes with
+free evolution. All changes act scalarly on the
+physical polarization multiplicities.
+\end{proof}
+
+\paragraph{Implementation of the joint fields.}
+For any finite family of wave sources and band sources,
+the continuum part of \eqref{eq:resolvedjoint} is
+the Gram law obtained by acting on the \emph{same}
+unit incoming direction at $s$ by the coefficients
+$A_I^+(s)$. The wave coefficient has squared modulus
+$h^2/|F^+|^2=w(s)$, which agrees with
+\cref{th:physicalcut} including its normalization.
+To see the full incoming space concretely at $s>0$,
+use the spin map \eqref{eq:pairvertex} at each total
+future momentum. Its Gram matrix on the spatial
+vector and trace-free spatial tensor at timelike
+rest is the positive diagonal form of
+\cref{th:paircontinuum}. Divide by the square root
+of that form on each physical summand. This gives a
+measurable isometry into the actual two-packet
+fiber. It intertwines the free time translation
+since $p^0+q^0=\omega(s)$. One may choose rest
+frames by the usual boost or use the positive
+quotient norm \eqref{eq:contract}. Thus the domain
+of $W_{\rm in}$ already exists in the measured
+particle--hole space. Orthogonal pair directions
+are unaffected. In the tensor case include also
+the original graviton directions with the source
+factor $\sqrt r L_I(0)$.
+
+For a covariant band experiment use conserved
+spacetime smears for each source component. Contract
+the joint density with $V$ or $S_{1/3}$ in
+\eqref{eq:contract} and the tensor atom with $S_{1/2}$.
+The mass form calculation acts on individual physical
+components. For clarity about the constraint, the component
+construction with five tensor components before
+projection has five copies of the null eigenvector.
+At each nonzero spatial momentum retain all five
+components on the continuum and only the two
+screen-trace-free components at the atom. Use this
+reducing projection for $L$ on both the Riesz
+source vectors and the inclusion $J_0$. Even a
+compact-band input can have a discarded atomic
+part. Its norm tends to zero in the wave operator
+limit by the same Riemann--Lebesgue calculation,
+first on compact bands and then by density. Hence
+neither strong limit nor scattering phase changes.
+For the covariant source prescription take the
+rest-space components on the open cut and the
+screen components on the atom, as in
+\eqref{eq:stableordered}. In particular
+a spatial trace in the three-dimensional rest space
+is never assigned the massless trace coefficient.
+The Gram proof and the causal sine calculation of
+\cref{th:physicalcut} now apply also to mixed wave and
+band readings. This gives one stationary positive
+quantum linear dynamics, with the incoming free
+comparison proved by \eqref{eq:scatteringphase}.
+The permission to change the coupling on resolved
+masses is a substantive input. Nothing in this
+linear argument constructs nonlinear products of
+the quantum fields on a varying spacetime.

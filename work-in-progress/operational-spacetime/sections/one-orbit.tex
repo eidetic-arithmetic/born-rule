@@ -1,0 +1,254 @@
+\section{Testing for one specified binary orbit}
+\label{sec:oneorbit}
+
+Odd splits can test whether a quotient is
+\emph{covered} by some orbit. An even split can
+ask whether the very orbit occurs. The distinction
+persists in the presence of other components able
+to exchange records during the subdivision.
+
+\begin{theorem}[An exact presence bit]\label{thm:oneorbit}
+Let $V=\mathbb F_2^m$ act on an arbitrary finite
+set. With the independent pilot of
+\cref{thm:pilot}, for each proper subspace $H<V$
+there is a rational symmetric word menu, holding
+with probability above half, whose $(1,2)$
+answer is no exactly when $V/H$ occurs as an
+orbit. Without the pilot the same conclusion
+holds for every $H$ of codimension at least three.
+The construction needs no orbit multiplicities.
+\end{theorem}
+
+\subsection{Why the failed square cannot find a partner}
+
+\begin{lemma}[A simple binary block]\label{lem:binarypair}
+Let $P_1$ be a strictly positive stochastic
+convolution matrix on a finite binary vector
+space with strictly positive simple spectrum
+and all diagonal entries above $1/2$. Suppose
+its principal square root has a negative entry.
+This block cannot appear in any successful
+symmetric square root experiment whose other
+components are also binary convolution matrices.
+\end{lemma}
+\begin{proof}
+A singleton root can also serve as a paired
+factor with an identical component, so it is
+enough to exclude \eqref{eq:paircomponents}.
+Suppose $ZZ^\top=P_1$, $Z^\top Z=P_2$ with $Z$
+doubly stochastic. The two spectra coincide
+and are simple. Let $v$ be a character of the
+first group, a column of signs with eigenvalue
+$\lambda$. Then $Z^\top v$ is an eigenvector
+of $P_2$ with that eigenvalue and the norm of
+$\sqrt\lambda\,v$. It is therefore a vector of
+signs times $\sqrt\lambda$.
+
+The positive diagonal bound on $P_1$ also holds
+on $P_2$, since it has constant diagonal and the
+same trace. Every row of $Z^\top$ thus has a
+unique entry greater than $1/2$, by its squared
+norm. These entries define a permutation matrix
+$D$ by the column sums. They decide the signs
+of $Z^\top v$ for every sign vector $v$. On the
+character basis this gives
+$Z^\top v=\sqrt\lambda\, Dv$, so
+$Z^\top=D P_1^{1/2}$, a contradiction.
+\end{proof}
+
+\subsection{Making every larger orbit pass}
+
+\begin{proof}[Proof of \cref{thm:oneorbit}]
+Write the acting binary space as $\Gamma=W\oplus H$,
+choosing a complement. When using the pilot
+$\Gamma=V\oplus\mathbb F_2$, and $H$ denotes
+$H\oplus0$. The pilot direction is included in
+$W$. Every possible stabilizer $L$ lies in
+$V\oplus0$ in that case. We have $\dim W\ge3$
+except when the pilot is used and $H$ originally
+had codimension one.
+
+Choose two independent sign characters $X,Y$ on
+$W$ and $g\in W$ with $X(g)=Y(g)=-1$. Choose a
+small positive rational mass function $D$ away
+from $g$ with
+\begin{equation}\label{eq:cancelxy}
+        D(g)=0,\qquad \widehat D(X)=\widehat D(Y)=0 .
+\end{equation}
+For $\dim W\ge3$ give equal total mass to the
+four sign classes of $(X,Y)$ and distribute it
+positively on each class except for $g$. Each
+class had at least two points. In the exceptional
+plane use the signs of the two coordinates,
+original and pilot, and put equal mass just on
+the two points with $X\ne Y$. In both cases
+\begin{equation}\label{eq:orbitcoverage}
+ \begin{gathered}
+     D(w)>0\quad\text{if }X(w)\ne Y(w),\\
+     D(g+w)>0\quad\text{for every nonzero projection }w
+         \text{ of a possible stabilizer element to }W .
+ \end{gathered}
+\end{equation}
+In the plane the only such projection is the
+original, nonpilot direction.
+
+Let $A$ have $A(g)=0$, be strictly positive
+elsewhere on $W$, and have total mass $1-\sum D$,
+with $A(0)>0.95$. Choose it rational so the
+Fourier coefficients of $A+D$ are distinct.
+The finitely many equalities to avoid cut out
+proper hyperplanes since $W\setminus\{g\}$
+contains zero and spans $W$. Perturb $A$ by
+adding $\epsilon(\delta_0-\delta_g)$ for a
+sufficiently small rational $\epsilon>0$ and
+write $A_\epsilon$ for the result. Take the
+signed convolution root
+\begin{equation}\label{eq:binarysigned}
+           F=A_\epsilon\otimes\delta_0+D\otimes u_H ,
+              \qquad u_H\text{ uniform on }H .
+\end{equation}
+Here and below $F$ also denotes its convolution
+matrix. Its spectrum is strictly positive by
+the large mass at zero. The menu $P=F*F$ is
+strictly positive everywhere with $P(0)>1/2$,
+by continuity from $\epsilon=0$. Indeed at
+zero perturbation the support contains every
+point with opposite signs and the origin. Two
+points with opposite signs in each of their
+own sign pairs can sum to any given point
+with equal signs, including any $H$ component.
+
+The quotient by $H$ has principal root
+$A_\epsilon+D$, strictly negative at $g$, and
+simple spectrum. By \cref{lem:binarypair} it
+cannot be a singleton or a paired component
+of a successful square root. For any $L$ not
+contained in $H$, the only possible negative
+atom of $F$ at $(g,0)$ projects into a coset
+also receiving strictly positive mass from
+\eqref{eq:orbitcoverage}, uniformly for small
+$\epsilon$. Thus the principal root already
+works there.
+
+It remains to treat $L\subsetneq H$. Put
+$T=H/L$, so the quotient group is $W\oplus T$.
+Use $F$ for the projected root in
+\eqref{eq:binarysigned}, replacing $H$ by $T$.
+By \eqref{eq:cancelxy} its restriction to each
+of the two spaces
+\[
+         X\otimes\R^T,\qquad Y\otimes\R^T
+\]
+is scalar, say $aI,bI$ respectively with $a,b>0$.
+Choose a nonzero translation of $T$, pairing its
+points, with permutation matrix $S$ acting on
+the second coordinate. In these two spaces replace
+$aI,bI$ on each ordered pair by scaled rotations
+\[
+        a O_\alpha,\qquad b O_\beta,\qquad
+   \sin\alpha=\sigma/a,\quad \sin\beta=-\sigma/b
+\]
+using positive cosines for small $\sigma>0$.
+Leave the other character spaces unchanged and
+call the result $C$. It fixes the constants.
+Conjugation by $S$ reverses both rotations, so
+$SCS=C^\top$ and
+\[
+                       (SC)^2=C^\top C=F^2.
+\]
+In particular $SC$ is symmetric.
+
+We verify nonnegativity of $C$. For a displacement
+$w$ in $W$ the change in its block on the paired
+$T$ entries is
+\begin{equation}\label{eq:binaryrotation}
+        \frac{a X(w)(O_\alpha-I)+b Y(w)(O_\beta-I)}{|W|}.
+\end{equation}
+At $X(w)\ne Y(w)$ all original entries were
+strictly positive by \eqref{eq:orbitcoverage}, so
+small $\sigma$ works. At equal signs the off-diagonal
+changes cancel exactly. The diagonal changes are
+strictly positive at two minus signs, in particular
+at $w=g$, and strictly negative at two plus signs,
+where there is positive initial mass from $A$.
+Choose $\sigma$ first at $\epsilon=0$, small
+enough to preserve the latter strict inequalities.
+The corrected diagonal at $g$ now has a strict
+margin. Next take $\epsilon$ small by continuity.
+All equal-sign off-diagonal zeros are preserved
+exactly. This gives a stochastic root on every
+larger orbit. There are only finitely many
+quotients, so one rational perturbation works
+for all. The roots themselves need not have
+rational entries.
+\end{proof}
+
+\subsection{Seeing through unobserved internal records}
+
+\begin{corollary}[Presence after a binary quotient]
+\label{cor:liftpresence}
+Suppose a known finite group of controls $G$ maps
+onto $V$ by $\phi$. With the pilot, one square-root
+decision tests whether any original orbit $G/L$
+has $\phi(L)=H$ for a specified proper $H<V$.
+The original action need not factor through
+$\phi$.
+\end{corollary}
+\begin{proof}
+Use the menu $P$ on $\Gamma$ from the theorem,
+with the pilot included. Extend $\phi$ by the
+identity on the pilot bit. Write $\mathcal U$
+for lifting a mass by distributing it uniformly
+on the corresponding coset of the kernel.
+We can make all eigenvalues of $P$ greater than
+$r^2$ for $r=4/5$, and on every successful orbit
+choose the symmetric root with entries above
+$r$ along a symmetric permutation. Indeed all
+principal roots used on those orbits are close
+to the identity, and in the rotation construction
+$C$ is close to the identity before multiplication
+by $S$. Take the nonidentity masses small, then
+the rotation and perturbation small, over the
+finite list of quotients.
+
+Use on the original group enlarged by the pilot
+the menu
+\[
+           r^2\delta_e+\mathcal U(P-r^2\delta_e).
+\]
+This is a strictly positive symmetric probability
+with holding probability above half. The orbits
+project to the corresponding binary orbits with
+equal fibre sizes within each orbit. On an orbit
+with fibre size $b$, let $J_b$ denote uniform
+averaging on that fibre. The transition is
+\[
+           P_{\rm orb}\otimes J_b
+                        +r^2 I\otimes(I-J_b),
+\]
+in any separate labelling of the fibres. Indeed
+averaging the kernel randomizes uniformly within
+each fibre. On a successful binary orbit put
+$R_{\rm orb}$ for the root and $S$ for the
+symmetric permutation just described. Then
+\[
+           R_{\rm orb}\otimes J_b+
+                               r S\otimes(I-J_b)
+\]
+is a symmetric stochastic square root. The lower
+bound along $S$ ensures nonnegativity.
+
+On a failed binary orbit no pairing upstairs
+is possible. In \eqref{eq:paircomponents} the
+factor $Z$ intertwines the two positive definite
+matrices, and the spaces of eigenvalues greater
+than $r^2$ are exactly the fibre-constant spaces.
+They have equal dimensions. Thus the two binary
+bases have the same size and the two fibre sizes
+are also equal. Compress $Z$ to the normalized
+indicators of the fibres. It is still doubly
+stochastic and its two Gram matrices are the
+binary blocks, contradicting
+\cref{lem:binarypair}. This rules out singleton
+roots as well.
+\end{proof}

@@ -1,0 +1,141 @@
+\section{One phase convention shared by gravity and charge}\label{sec:blindphase}
+
+In \cref{th:calibration} five flat readings survived.
+Can their differences be tested without assigning
+values to any of them? There is an equality test
+entirely on the original occupied comparison. It even
+compares current to stress with one compact pulse
+on each side.
+
+At flat empty data call two pulse families the same
+for the following restricted report if the translated
+force vectors have identical ordered Gram matrices,
+with all relative spacetime translations retained.
+Use the horizontal changes of one occupation, before
+the change of gain in \cref{th:gain}. This is the same
+as giving the price of all coherent sums of the
+translated changes. On the span of the two reports
+equality supplies an isometry intertwining every
+translation, by extending the map of corresponding
+generators. The converse follows by taking inner
+products. An internal label distinguishing the two
+spans is not part of this report.
+
+Use one continuation requirement on the vacuum lift.
+If either report is replaced by an equal one, the
+second-order phase response between its instructions,
+including translates, must still be the same.
+Equivalently the same report must suffice for the
+retarded response $\langle v,Lu\rangle$ as well as
+for the ordered force products. We do not require
+this of the tree phase, whose two kinetic orders
+are different. The requirement on the lift is an
+extra one. The five independent choices in
+\cref{th:calibration} show that it does not follow
+from the price alone.
+
+\begin{theorem}[Four relative calibrations from one continuation test]\label{th:blindphase}
+In the invariant massless prescription this requirement
+is equivalent to
+\begin{equation}\label{eq:commonlog}
+                \widehat L(k)=
+        \frac{\mathcal P(k)}{2\pi}\log(z/\mu_*^2)
+\end{equation}
+for a single $\mu_*>0$. It suffices to compare four
+pairs of compact pulses, without translating them
+in the final phase tests. Every remaining value of
+$\mu_*$ is possible and determines the full finite
+lift by \cref{th:calibration}.
+\end{theorem}
+\begin{proof}
+For sufficiency, equality of the translated Gram
+measures means equality of the weighted Fourier
+products $\widehat f^*\mathcal P\widehat f'$ on
+the open future cone, by \eqref{eq:cspectrum}.
+For compact smooth pulses these products are real
+analytic on the entire real momentum space, so
+they agree everywhere. Multiplication by the common
+logarithm now gives the required equality, including
+the spacelike contribution and the causal sign.
+
+Conversely work at scale $\mu$ in \eqref{eq:logret}.
+First compare a nonzero pure trace metric change
+$\eta\phi$ to the zero pulse, with $\phi$ real smooth
+and compact. Both reports vanish since $J$ kills
+the trace. Its scalar-square Hessian reading is
+strictly positive for such $\phi$, since the symbol
+contains the square of $-3k^2$. This forces $\beta=0$.
+
+Use two comparisons of potentials with the same only
+component $a_0=X\phi$, first between the circle and
+weak factor and then between the circle and color.
+Choose $T_W(X,X)=1$ in each ideal. Their Gram reports
+are equal and the common local symbol reads
+$H^{00}=|\mathbf k|^2$, giving a strictly positive
+integral. Thus the three gauge forms are one multiple
+of $T_W$. Write the vector local coefficient as
+$b_V T_W H/(24\pi^2)$ and the shear local coefficient
+as $b_S dJ/(1280\pi^2)$.
+
+For the last comparison take a metric with its
+only change $h_{00}=\phi$. On the other side take
+a connection with its only change
+\[
+           a_0=\sum_{i=1}^3 X_i\partial_i\phi,\qquad
+               T_W(X_i,X_j)=\frac{d}{80}\delta_{ij}.
+\]
+Three orthogonal weak generators with this norm
+suffice. The two price densities in
+\eqref{eq:cspectrum} agree identically, since
+\[
+ \frac{d}{640\pi}J^{00,00}|\widehat\phi|^2
+       =\frac{d}{960\pi}|\mathbf k|^4|\widehat\phi|^2
+       =\frac{H^{00}}{12\pi}
+                          T_W(\widehat a_0,\widehat a_0)
+\]
+with the last price sesquilinear. The common integral
+of the polynomial term is nonzero. The required
+phase equality therefore forces $b_V=b_S$. Absorb
+the common additive constant in the logarithm by
+$\mu_*^2=\mu^2 e^{-b_V}$. This proves necessity.
+Changing $\mu_*$ adds exactly the corresponding
+multiple of \eqref{eq:dilfunctional} to the phase.
+All these choices exist by \cref{th:calibration}
+and pass every equality test as just proved.
+\end{proof}
+
+\begin{corollary}[One measured scale for both exchanges]\label{cor:commonp}
+With this test take $\mu=\mu_*$ in \eqref{eq:inverses},
+so $b_1=b_2=0$ in every row. For $t>0$ let $p$ be
+the positive zero of the raw vector inverse. Then
+\begin{equation}\label{eq:sharedscale}
+    p=\mu_*^2 e^\gamma,\qquad
+    \gamma=\frac{a_1}{tc_1}
+            =\frac{144\pi^3}{dt}=\frac{16\pi^3}{5t}.
+\end{equation}
+The tensor logarithm is $\log(z/p)+\gamma$.
+The same $p$ is the unique positive solution of
+$pG_1(p)=1/(2tc_1)$ for the \emph{stable} exchange,
+so it is measurable without using an unstable response.
+\end{corollary}
+\begin{proof}
+Use $\mathcal K=3T_W/d$ from \cref{sec:magnetic}.
+In \eqref{eq:subtractpoles} the resulting vector
+formula is
+\begin{equation}\label{eq:vectorclean}
+          tc_1 G_1(z)=
+                    \frac1{z-p}-\frac1{z\log(z/p)} .
+\end{equation}
+The apparent singularity at $p$ is removable and
+Taylor expansion gives the stated value. For $z>0$
+the function $zG_1(z)$ increases strictly by the
+positive continuum in \eqref{eq:clean}.
+\end{proof}
+
+This comparison preserves the same measured price
+for the two reports even before using a phase.
+In particular no numerical value of a subtraction
+has been encoded in the comparison. The remaining
+common scale is independent relative to the Einstein
+unit. Moving it changes both responses and preserves
+the test.

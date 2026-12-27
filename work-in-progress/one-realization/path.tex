@@ -1,0 +1,318 @@
+\section{The forced nearest-neighbor rule}\label{sec:path}
+
+We can now work out the operation behind the large
+rational matrices. In the canonical order given by
+the successive questions, it has an integer
+implementation with at most $4n+2$ equal choices
+at level $n\ge1$. The order will be the order of
+resolvent questions. It does not require an extra
+physical space coordinate.
+
+\subsection{The same connections at every resolution}
+
+Put
+\begin{equation}\label{eq:pathcost}
+ \pi_0=1,\qquad \pi_n=\frac1n+\frac1{n+1}\ (n\ge1),
+ \qquad c_n=\frac1{2(n+1)}\ (n\ge0),\qquad c_{-1}=0.
+\end{equation}
+Give the positions $0,1,\ldots$ the price
+$\sum\pi_n |v_n|^2$ and start at zero. Join $n$ to
+$n+1$ with weight $c_n$. On the finite path through
+$N$, reflect an attempted step beyond $N$ by staying
+there. Define the operator $X$ by
+\begin{equation}\label{eq:pathstep}
+   (Xv)_n=v_n+
+     \frac{c_{n-1}(v_{n-1}-v_n)+c_n(v_{n+1}-v_n)}
+          {\pi_n}
+\end{equation}
+with missing edges omitted. Use $X_N$ for the
+reflected operator. Thus on the infinite path half
+the choices stay. At $n\ge1$ the other $2n+1$ choices
+send $n$ upward and $n+1$ downward. At zero one ticket
+stays and one goes up. These are equal-occurrence
+counts. In particular the transition is a positive
+averaging operator and is self-adjoint for its
+displayed price.
+
+\begin{theorem}[One operation from the ranked returns]\label{th:rankpath}
+The powers of $X$ have return probabilities
+$(X^j)_{00}=m_j$ for all $j\ge0$. The same holds
+for $X_N$ through $j=2N$. The finite operator is
+isometric with its starting vector to the rational
+matrix in \cref{cor:rationalmass}. Both finite and
+infinite operators are forced by the respective
+spectral readings on the cyclic space, in the order
+obtained by adding successive powers of the operation.
+The positive off-diagonal, row-sum-one representation
+in this order with starting price one is unique.
+Among reversible irreducible nearest-neighbor clocks
+on a half-line started at its endpoint, the indicated
+returns alone force this rule. On a path with $N+1$
+positions the returns through $2N$ suffice.
+\end{theorem}
+\begin{proof}
+Use the spectral space of multiplication by $x$
+on $L^2(\nu)$ with starting vector $1$. Its powers
+span densely by uniform polynomial approximation.
+For the associated real orthogonal polynomials $p_n$
+of degree $n$ normalize $p_n(1)=1$. This is possible
+since the zeros are simple and interior by the
+sign-change argument. Write $h_n=\int p_n^2\dd\nu$.
+Among polynomials of degree at most $N$ with value
+one at the endpoint the minimum squared norm is
+\[
+                  \left(\sum_{n=0}^N h_n^{-1}\right)^{-1}
+\]
+by Cauchy--Schwarz with equality. By the proof of
+\cref{th:radau} this is $\alpha_N$. Taking differences
+therefore gives $h_n^{-1}=\pi_n$ exactly.
+
+Use the basis $\pi_n p_n$, of squared prices $\pi_n$.
+Multiplication by $x$ is tridiagonal by orthogonality,
+since a polynomial can gain at most one degree.
+The adjacent coefficients are positive by the leading
+coefficients, and the diagonals equal $1/2$ by the
+reflection symmetry of $\nu$ and the definite parity
+of each orthogonal polynomial about the midpoint.
+The row sums are one. Indeed the sum of the basis
+vectors through degree $j$ represents evaluation at
+one on that polynomial space. For any fixed row,
+choose $j$ one higher than the row index and apply
+this identity to $x p_n$. Equivalently multiply
+$p_n$ by $x$, expand in the $p_i$, evaluate at one
+and use self-adjointness in the rescaled basis.
+Thus consecutive symmetric edge weights $d_n$ obey
+$d_{n-1}+d_n=\pi_n/2$ with $d_{-1}=0$. Their solution
+is exactly $d_n=c_n$. This proves the infinite
+identification.
+
+The finite inner products through degree $N$ are
+unchanged since they use moments only through $2N$.
+All matrix entries except possibly the last diagonal
+are likewise unchanged by tridiagonality and degree.
+Evaluation at one is still represented and is now
+an eigenfunctional, because the finite rule includes
+one. Hence the last row sum is one as well. This
+is exactly reflection in \eqref{eq:pathstep}. Another
+way to see the moment agreement is that a reflected
+attempt followed by a return to zero takes at least
+$2N+1$ steps.
+
+For uniqueness, an irreducible tridiagonal rule with
+positive edges reaches exactly the first $n+1$ positions
+in the linear span of the first $n+1$ powers on the
+starting vector. Its reversible price is unique given
+the starting price. Orthogonalization thus gives its
+normalized position vectors with signs fixed by
+positive adjacent entries. The only possible diagonal
+rescaling to row sums one is fixed recursively by
+the eigenvector equation starting at zero. In the
+finite case the positive constant eigenvector has
+nonzero overlap with the starting vector, so it
+is precisely the minimum containing the endpoint
+in \cref{th:radau}. In the infinite case a reversible
+Markov operator is a contraction by Jensen's
+inequality and invariance of the price measure on
+nonnegative summands. The return moments determine
+its spectral measure even on $[-1,1]$, again by
+polynomial approximation. The same argument of
+successive powers proves uniqueness.
+\end{proof}
+
+This does not presume that a given arithmetic register
+is already a line. Taking the next orthogonal increment
+of the successive reports constructs a distinguished
+line on the part the return can measure. Invisible
+positions may exist in a nonminimal realization.
+
+
+\subsection{Local energy in the question order}
+
+The squared mass in physical units is
+$S=p(X^{-1}-I)$, usually dense at finite $N$.
+There is nevertheless a positive nearest-neighbor
+energy, with rational coefficients in the calibrated
+units. Use one variable $u_n$ on the edge $n,n+1$
+of price $c_n$. In the finite case include a terminal
+variable $u_N$ of price $2c_N$. Write $\mathcal H_e$
+and $\mathcal H_v$ for the edge and vertex price
+spaces. Define $C:\mathcal H_e\to\mathcal H_v$ by
+giving its adjoint on the edges,
+\[
+     (C^*v)_n=v_n+v_{n+1}\quad(n<N),\qquad
+                    (C^*v)_N=v_N
+\]
+at finite $N$, with only the first rule on the
+infinite path. Thus $C$ averages the incident
+contributions with their edge prices divided by
+the vertex price, using the terminal term once.
+
+\begin{theorem}[Local realization of both wave spectra]\label{th:pathe}
+At every finite $N$ and on the half-line, the
+common continuum wave energy in these variables is
+\begin{equation}\label{eq:pathe}
+ \frac12\int \left(\|C\dot u\|_v^2+
+       \sum_{j=1}^3\|C\partial_j u\|_v^2
+               +p\big(\|u\|_e^2-\|Cu\|_v^2\big)\right)\dd^3x .
+\end{equation}
+Only consecutive edges interact. This energy is
+nonnegative, with strictly positive kinetic form,
+and realizes the squared mass $S$ on $Y=Cu$.
+The normalized vector amplitude is read on the
+first edge alone. For the gravitational amplitude
+use \eqref{eq:samesites} on $Y$, with the limiting
+zero mode described below. The energy is common
+to the free polarization slots before the physical
+constraint at the atom.
+\end{theorem}
+\begin{proof}
+Expansion gives $CC^*=X$, including the terminal
+diagonal, since $\pi_n=2(c_{n-1}+c_n)$. Hence $C$
+is a contraction. Its kernel vanishes by starting
+at the first vertex and eliminating one edge at
+a time. The adjoint has zero kernel as well. A
+vector in it alternates in sign with constant
+magnitude, and vanishes at the finite terminal
+or is not square summable on the infinite path
+unless zero. Thus $C=X^{1/2}U$ for a unitary $U$
+by polar decomposition. The range of $C$ is
+precisely the form domain of $S$, with
+\[
+       \|S^{1/2}Cu\|_v^2
+          =p\left(\|X^{-1/2}Cu\|_v^2-\|Cu\|_v^2\right)
+          =p\left(\|u\|_e^2-\|Cu\|_v^2\right).
+\]
+This proves the energy formula including its domain.
+The completion in kinetic norm is identified with
+$\mathcal H_v$ by density of the range. No bounded
+inverse to $C$ on that completion is asserted.
+Since $Y_0=c_0 u_0$ for paths of positive length,
+the starting amplitude has the stated locality.
+For $N=0$ it is the sole terminal variable.
+The gravitational gain is a function of the
+same operation, and in general is not supported
+on a bounded number of edges.
+\end{proof}
+
+\subsection{Where the massless mode goes}
+
+Denote by $\iota_N$ extension by zero from the
+finite vertex space into the infinite one. Its
+normalized constant vector is
+\[
+            d_N=\sqrt{\alpha_N}\,(1,\ldots,1).
+\]
+Write $P_*=|d_N\rangle\langle d_N|$. The tensor
+readout \eqref{eq:samesites} uses precisely $d_N$
+as its first term. The following gives a joint
+limit in which the changing constant vectors really
+are retained.
+
+\begin{theorem}[A boundary degree of freedom from the same finite records]\label{th:boundaryatom}
+Use the isometries
+\[
+       J_N v=\big(\iota_N(1-P_*)v,\ (d_N,v)\big)
+                   \quad\text{into }\mathcal H_v\oplus\C .
+\]
+Their range projections converge strongly to one.
+The lifted $X_N$ converge strongly to $X\oplus1$,
+and so do the corresponding positive-frequency
+evolutions at each spatial momentum, uniformly on
+compact time intervals, with the last slot of mass
+zero. The source directions satisfy
+\[
+           J_N e\longrightarrow(e,0),\qquad
+           J_N e_{\rm grav}\longrightarrow
+                               \big(\sqrt{R(X)}\,e,\,1\big)
+\]
+in norm. Thus only the tensor uses that slot in
+the limiting cyclic wave space. It gives the two
+physical boundary directions after the null
+constraint. All fixed finite-position tests lose
+the normalized constant mode in the limit.
+\end{theorem}
+\begin{proof}
+The extended constants $\iota_N d_N$ converge
+weakly to zero by testing first against finite
+support and using $\alpha_N\to0$. The first
+component range projection equals truncation
+through $N$ minus their rank-one projection. This
+proves the range assertion. The simple zero
+extensions $\iota_N X_N\iota_N^*$ converge strongly
+to $X$ because the coefficients stabilize on every
+fixed set and the operators are contractions.
+Removing the constant projection from this
+extension and including the separate eigenvalue
+one now proves convergence of $J_N X_N J_N^*$.
+It gives convergence for every continuous function
+on $[0,1]$ by polynomial approximation, with
+$J_N J_N^*$ for the constant term. This proves
+the statements on the sources since $R(1)=0$.
+
+For evolution use the bounded functions
+\[
+      x\longmapsto
+      \exp\left(-i\tau\sqrt{\mathbf p^2+p(1-x)/x}\right),
+                                  \qquad 0<x\le1 .
+\]
+The possible discontinuity is confined to zero.
+There is no zero spectral atom for $X\oplus1$.
+For a fixed vector use a continuous cutoff near
+zero to make the norm of this part arbitrarily
+small for the limit and hence for all sufficiently
+large $N$. Away from zero use the preceding
+continuous calculus uniformly for bounded $\tau$,
+by compactness of the family of cutoff functions.
+Integration in spatial momentum follows by the norm
+bound. The scalar proof applies on the continuum
+components, with the reducing screen projection
+at the constant mode as in \cref{sec:scattering}.
+Finally a fixed finite-position test pairs with
+$d_N$ by $O(\sqrt{\alpha_N})$. Hence a readout
+required to stay on any fixed set of positions
+with bounded norm could not retain a nonzero
+graviton residue here.
+\end{proof}
+
+The constant direction is present in each finite
+record. At positive strength the vector source
+has vanishing limiting overlap with it, while
+the tensor source keeps a normalized copy. This
+accounts for the different boundary contributions
+in the scattering proof. It does not identify an
+extra physical spatial dimension or require a
+separate infinite supply of zero modes.
+
+
+\paragraph{What is rational at finite resolution.}
+The weights \eqref{eq:pathcost}, transition, incidence
+map, normalized starting vector and mass matrix in
+units of $p$ are rational. To implement the tensor
+source one can approximate $\sqrt R$ uniformly by
+a polynomial with rational coefficients and value
+zero at one. Indeed approximate first and subtract
+the value at one, at most doubling the uniform
+error. Apply the polynomial to the same rational
+$X_N$. The constant projection is rational as well,
+and its gain $\alpha_N^{-1/2}$ can be approximated
+to any desired precision. The resulting error on
+normalized positive-frequency resolvent fractions
+is uniform in $y>0$ by $0\le T_y\le1$ and
+Cauchy--Schwarz in the price space. Choosing source
+norm error $o((N+1)^{-2})$ preserves the estimates
+of \cref{th:sharedmom}. This requires a supplied
+calibration of $p$ relative to the Einstein unit.
+No claim of exact rational trigonometric evolution
+or exact algebraicity of the physical scale is needed.
+
+The companion \texttt{check\_path.py} verifies the
+two link forms and the returns by exact arithmetic.
+It also compares both readings to the continuum on
+121 fixed arguments with $p=t=1$ as a numerical
+test. A narrow timelike concentration matters at
+coarse resolution. For instance the maximum error
+in the normalized tensor comparison there rises
+from about $0.95$ at $N=4$ to $5.37$ at $N=16$
+before falling to about $2.6\cdot10^{-8}$ at
+$N=1024$. The uniform convergence theorem does
+not assert monotonic improvement at every step.

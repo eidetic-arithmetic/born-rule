@@ -1,0 +1,148 @@
+\section{The first population hidden even from odd splits}
+\label{sec:hiddensize}
+
+Write
+\[
+             B_d=\prod_{i=0}^{d-1}(1+2^i).
+\]
+For $h\ge1$ images, \cref{thm:fibre} and the
+population theorem in \cite[Theorem 2.1]{whole}
+give the first ambiguity $B_{h+1}$ over all
+finite holonomy groups. We now allow in addition
+\emph{every} odd split decision. This changes
+the exact threshold.
+
+\begin{theorem}[One additional free orbit]\label{thm:hiddensize}
+For $h\ge1$ set $d=h+1$. The first population
+admitting two inequivalent finite permutation
+actions with the same $h$-image probabilities
+and the same odd split answers is
+\begin{equation}\label{eq:oddsize}
+                              B_d+2^d .
+\end{equation}
+Every larger population also admits such a pair.
+This holds with or without the pilot and is
+attained by faithful actions of $d$ independent
+involutions. At equality, on restriction to
+a suitable subgroup of the common faithful
+image, one sees exactly the two binary extremal
+actions of \cite[Theorem 4.1]{whole} with a
+common regular orbit added.
+\end{theorem}
+
+The first sizes for one, two and three transported
+images thus change from $6,30,270$ to
+$10,38,286$. The additional orbit protects a
+difference at a largest orbit size. We first
+explain why such an orbit must be large.
+
+\begin{lemma}[An index in the support of the subgroup inversion]
+\label{lem:largeorbit}
+For any nontrivial finite group $J$ some subgroup
+$D$ of index at least $2^{d(J)}$ has
+$\mu(D,J)\ne0$ for the M\"obius function of
+the subgroup lattice.
+\end{lemma}
+\begin{proof}
+We use the group inputs and the intervals in the
+proof of \cite[\S5, especially Lemmas 5.1--5.2
+and Theorem 5.3]{whole}. We spell out the change
+from an estimate of the total absolute sum to an
+estimate for a single index. Write $r=d(J)$.
+Proceed by induction on the order. For $r=1$
+use a maximal subgroup. Pass to a smallest quotient
+still requiring $r$ generators, since lifting a
+subgroup from a quotient preserves its index
+and the whole interval above it. We may thus
+suppose every proper quotient has smaller rank.
+
+If $N$ is a minimal nontrivial normal subgroup
+which is abelian, then $J/N$ requires $r-1$
+generators and $N$ has a complement. Indeed lifts
+of a minimum generating set for the quotient
+generate a proper supplement, necessarily a
+complement by minimality and commutativity, and
+one nonidentity element of $N$ then suffices.
+Use induction in $J/N$ and lift the resulting
+subgroup inside this complement to $D$. Its
+index multiplies by $|N|\ge2$. By the complement
+sum in \cite[Lemma 5.1]{whole},
+\[
+       \mu(D,J)=-c_D\,\mu(DN/N,J/N),
+\]
+where $c_D\ge1$ counts the complements containing
+$D$. Thus this index works.
+
+In the remaining case $J$ has no abelian minimal
+normal subgroup. For $r=2$ some maximal subgroup
+has index at least four. Otherwise $J/\Phi(J)$
+embeds in a product of symmetric groups on at
+most three letters via the coset actions of all
+maximal subgroups. The Frattini subgroup $\Phi(J)$
+is nilpotent, so $J$ would be solvable.
+
+For $r\ge3$ the nonabelian crown case in the same
+proof applies. In its notation $J=L_k$ with common
+quotient modulo a nonabelian minimal normal
+subgroup $N$ of $L$, $|N|\ge60$ and $k\ge2$.
+For $r=3$ equating the first two coordinates gives
+a maximal subgroup of index $|N|$. For $r\ge4$
+the generation estimate used there gives
+$\lfloor k/2\rfloor\ge17\cdot60^{r-4}\ge r$.
+Equating $r$ disjoint pairs gives a Boolean
+interval of rank $r$ by the proof of
+\cite[Lemma 5.2]{whole}, of index $|N|^r$
+at the bottom. In both cases the bottom has
+nonzero top M\"obius value. This step uses the
+same finite simple group inputs as the cited
+population bound.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:hiddensize}]
+Work in the common faithful image. It can also
+be found using one transported record by asking
+whether a word fixes a uniform draw with probability
+one. Choose a subgroup $J$ minimal under inclusion
+where the two marks differ. Then $r=d(J)\ge d$.
+On restriction to $J$ every proper mark agrees.
+By \cite[Theorems 3.1 and 5.3]{whole}, after
+cancelling the common orbit copies the two
+remaining actions have size at least $B_r$ each.
+Their different orbit multiplicities are supported
+exactly at conjugacy classes with $\mu(D,J)\ne0$.
+
+Take such a class of maximum index, at least $2^r$
+by \cref{lem:largeorbit}. The corresponding orbit
+is large enough to be tested by
+\cref{thm:splitactions}. All menus on $J$ are
+available by using its words. The action with
+more copies forces a no answer for this class.
+On the other side there must therefore be an
+orbit mapping onto $J/D$. A strictly larger
+orbit occurs with equal multiplicity on both
+sides by maximality of the index. At equal size
+the orbit is itself of type $J/D$ and its copies
+on the smaller side are common. Either way the
+cancelled part has size at least $2^r$. This
+proves the bound.
+
+For equality one must have $r=d$ and the reduced
+part must have size $B_r$. Then $J$ is a $2$-group
+by \cite[Theorem 5.3]{whole}. The reduced pair
+is inflated from $J/\Phi(J)\cong\mathbb F_2^d$
+and contains a regular orbit of this quotient
+on just one side \cite[Proposition 3.2 and
+Theorem 4.1]{whole}. The common part has exactly
+$2^d$ points and maps onto that orbit, so is
+another copy of it. Faithfulness on restriction
+forces $\Phi(J)=1$, as asserted.
+
+Conversely use those binary actions with that
+one common regular orbit. Their restrictions
+to every proper subgroup are isomorphic, and
+every $h$ elements generate a proper subgroup.
+Their odd split lists agree since the regular
+orbit maps onto every other orbit. This remains
+true with the pilot. Arbitrarily many common
+fixed points may be added.
+\end{proof}

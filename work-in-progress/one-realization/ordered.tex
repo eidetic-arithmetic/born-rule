@@ -1,0 +1,273 @@
+\section{The stable quantum fields of the same preparation}\label{sec:ordered}
+
+So far the stationary question has used scalar responses
+on physical polarizations. We now give the joint ordered
+measurements, including the constraints, and determine
+their behavior at the soft end. The available states
+will be the actual occupied pair changes and the
+massless clock directions.
+
+\subsection{Arbitrary conserved tests}
+
+Work at the flat empty solution and use compact real
+test densities $f=(j,h)$ with
+$\partial_\mu j^\mu=0$, $\partial_\mu h^{\mu\nu}=0$,
+$h$ symmetric. Identify spacetime indices by $\eta$.
+Choose an orthogonal basis of the internal algebra
+adapted to the ideals and to $T_W$. Use \eqref{eq:inverses}
+for each basis vector and pair with the corresponding
+dual components of $j$. For complex Fourier values
+write
+\begin{align}
+    V(j,j')&=-\bar j_\mu j'{}^\mu,\notag\\
+    S_\gamma(h,h')&=\bar h_{\mu\nu}h'{}^{\mu\nu}
+                       -\gamma\overline{\tr_\eta h}\,\tr_\eta h' .
+                                                        \label{eq:contract}
+\end{align}
+For either contraction $Q$ write
+\begin{equation}\label{eq:shellcost}
+       I_Q(s;f,f')=\int_{\R^3}
+          Q(\widehat f(E,\mathbf p),\widehat f'(E,\mathbf p))
+                      \frac{\dd^3p}{(2\pi)^3\,2E},
+                  \qquad E=\sqrt{\mathbf p^2+s},
+\end{equation}
+selecting just the indicated components. The null
+vector and tensor prices use $V$ and $S_{1/2}$. Indeed
+at momentum $(E,0,0,E)$ conservation cancels every
+contraction with a time index against one with a third
+spatial index. The remaining price is the squared norm
+of a two-vector or of the trace-free part on the screen.
+At timelike rest the positive contractions are $V$ and
+$S_{1/3}$ on the three-dimensional spatial entries.
+This difference between the trace coefficients is
+needed for a pure massless graviton.
+
+\paragraph{The transverse scalar.}
+At non-null $k$ the metric Hessian on transverse
+tensors acts also on the trace. Its eigenvalue there
+is
+\begin{equation}\label{eq:scalarrow}
+                    -2a_2 z+6t\beta z^2 ,
+\end{equation}
+where $\beta$ is the coefficient of the scalar square
+relative to the pure logarithmic split at $\mu$.
+The tree term follows from the ratio $-2$ in the
+degree-two transverse symbol in \cref{th:calibration}
+and the other term from $2H\otimes H$.
+The occupied force has zero spectral weight in this
+row. Requiring no extra pole in the unmodified scalar
+response forces $\beta=0$. For $\beta>0$ there is an
+unstable positive zero, and for $\beta<0$ a massive
+scalar with positive residue $1/(2a_2)$. We use the
+no-extra-pole calibration here. For $\beta<0$ the extra atom is on the physical cut.
+Deleting it would be an additional spectral decision,
+outside the requirement to retain every physical
+transition. The trace
+contribution to exchange is then
+$-|\tr_\eta h|^2/(6a_2 z)$, since the scalar projector
+pairs as one third the squared trace. Combined with
+the null piece $S_{1/3}/(a_2 z)$ from the shear this
+gives exactly $S_{1/2}/(a_2 z)$.
+
+
+\begin{theorem}[Joint stable readings in the original occupied space]\label{th:physicalcut}
+For $t>0$ the following ordered two-point function
+and its Gaussian displacement law are realized by
+repetitions of the occupied preparation at flat empty
+data.
+\begin{align}
+ W_t(f,f')={}&
+     \sum_X\int_0^\infty w_{1,X}(s)\, I_V(s;j_X,j'_X)\,\dd s
+                    +\frac{I_{S_{1/2}}(0;h,h')}{a_2}\notag\\
+       &+\int_0^\infty w_2(s)\, I_{S_{1/3}}(s;h,h')\,\dd s .
+                                                       \label{eq:stableordered}
+\end{align}
+They are positive, Poincar\'e covariant, supported
+in nonnegative energy in the spectral variable and
+local in the sense of commuting at spacelike separation.
+Their commutator is $-i$ times retarded minus advanced
+exchange in angular units, with \eqref{eq:clean}
+and the specified trace. Every massive contribution
+is a change of an occupied position into an empty one.
+Only the graviton uses a separate boundary direction
+at $t>0$. This assertion is about the physical quotient
+of the linearized fields. It does not assign positive
+probabilities to unconstrained metric components.
+\end{theorem}
+\begin{proof}
+Polarize \eqref{eq:cspectrum} and disintegrate with
+respect to $s=k^2$ at positive frequency. On conserved
+tests $H$ contracts as $sV$ and $J$ as $s^2 S_{1/3}$.
+The extra factor from $\dd^4k/(2\pi)^4$ relative
+to $\dd s$ times \eqref{eq:shellcost} is $1/(2\pi)$.
+Thus the angular force with amplitude $\sqrt t$
+gives exactly the weights $\lambda_i$ of
+\eqref{eq:rawprice}. In the Hilbert--Schmidt space
+of \eqref{eq:pairvertex} the variable is concretely
+$s=(p+q)^2$ for the two future packet momenta. Multiply
+each force vector by a scalar of modulus
+$|G_i^{\rm raw}(-s-i0)|$ on that variable. Distinct
+internal axes and the metric row are orthogonal for
+every spectral band by \cref{th:paircontinuum}. Hence
+the resulting Gram matrices have precisely the two
+integral terms in \eqref{eq:stableordered}. Though
+the multiplier can be unbounded at zero, these vectors
+are genuine Hilbert--Schmidt changes. Their squared
+norms converge on exhausting compact subintervals of
+$s>0$ by \eqref{eq:retainedweights} and the bounded
+shell integrals. Indeed near $\mathbf p=0$ one can
+dominate by a constant times $1/|\mathbf p|$, and
+at large momenta use rapid decrease.
+
+The null metric term is the free clock displacement
+on the two physical polarizations with angular kinetic
+coefficient $a_2$, by \cref{th:vacuum}. In particular
+a mode of frequency $E$ gives the ordered coefficient
+$1/(2Ea_2)$, as follows also by expanding the oscillator
+product at two times. Use the private occupied input
+of \cref{th:reciprocal} for these changes, orthogonal
+to the physical occupied inputs. No additional
+continuum is required. Finite-rank approximation and
+the same rotations as in \cref{th:fluctuation} realize
+the ordered law on every finite menu. Multiplication
+by any common phase on a mass shell within one row
+is immaterial for these output readings. It can matter
+for comparisons with the incoming force.
+
+The Gram construction and the contractions at rest
+and on the null screen prove positivity. Lorentz
+covariance follows from the contractions and invariant
+mass shell measures. On a single mass shell the
+antisymmetric expectation is the difference of the
+two frequency signs, giving $-i$ times retarded minus
+advanced by the sine formula. After imposing conservation
+the contractions have constant tensor coefficients,
+so this identity and causal support survive integration
+and apply to arbitrary conserved tests. This proves
+all claims.
+\end{proof}
+
+
+\subsection{All ordered wave measurements, including the tip of the cone}
+
+\begin{theorem}[The ordered perturbation series survives]\label{th:ordersoft}
+The distributions \eqref{eq:stableordered} have an
+asymptotic expansion to every integer order in $t$
+on Schwartz tests. Their constant term is the
+\emph{whole} massless clock vacuum on the neutral
+fields. All coefficients are determined by the
+positive-frequency split of the formal commutator
+of \eqref{eq:inverses} with the specified scalar
+constraint and no distribution concentrated at
+$k=0$. The same expansion by ordered pairings holds
+for every finite product of the Gaussian fields.
+In particular the nonanalytic contact in
+\eqref{eq:costcontact} does not occur in the ordered
+two-point function.
+\end{theorem}
+
+\begin{proof}
+We prove the scalar distribution statement before
+contracting. For a Schwartz function $\phi(k)$ put
+\[
+              A(s)=\int\phi(\sqrt{\mathbf p^2+s},\mathbf p)
+                   \frac{\dd^3p}{(2\pi)^3\,2\sqrt{\mathbf p^2+s}} .
+\]
+This is rapidly decreasing at infinity in $s$, and
+$A(s)-A(0)=O(s(1+|\log s|))$ near zero with continuous
+Schwartz seminorm bounds. Indeed on
+$|\mathbf p|<\sqrt s$ both integrals are $O(s)$.
+Outside use $E-|\mathbf p|\le s/(2|\mathbf p|)$ on
+the test and the difference bound $s/(2|\mathbf p|^3)$
+on the reciprocal. The logarithm comes from the
+radial integral up to radius one.
+
+For the tensor expand $w_2$ on $0<s<t^{-1/2}$.
+There $ts(1+|\log(s/\mu^2)|)$ tends uniformly to
+zero. Taylor's formula through order $N$ leaves
+a bound by $t^{N+1}$ times a fixed polynomial in
+$1+s$ with constants depending on $N$. The omitted
+tail is of arbitrary order after testing, by the
+bounded spectral mass proved in \cref{th:allseparated}
+and rapid decrease. Thus the atom is the only term
+of order zero.
+
+For the vector one must first extract a null shell
+even though at every $t>0$ there is \emph{no} atom.
+Split $A(s)$ into $A(0)\mathbf1_{s<\mu^2}$ and
+the remainder. For small positive $t$ the first
+weight integrates to
+\begin{equation}\label{eq:softatom}
+       \int_0^{\mu^2} w_1(s)\,\dd s
+          =\frac{1}{\pi t c}
+                \arctan\frac{\pi t c}{a+t b}.
+\end{equation}
+This is analytic through zero with value $1/a$.
+For the remainder use $s<\mu^2 e^{a/(2tc)}$.
+There $a+t b-tc\log(s/\mu^2)$ is bounded away
+from zero, also with $t$ replaced by any intermediate
+value from zero to $t$. By differentiating the two
+conjugate reciprocal factors, Taylor remainders
+are bounded by a constant times
+\[
+    t^{N+1}s^{-1}(1+|\log(s/\mu^2)|)^{N+1}
+\]
+through order $N$. These bounds are integrable against
+the remainder in $A$. The far tail again contributes
+beyond every power by the total mass bound. This proves
+the expansion, including the constant term.
+
+For precision about zero momentum, each coefficient
+has scaling degree at the tip at most two in four
+momentum dimensions. In fact take $\phi(k/\epsilon)$
+without normalization for $0<\epsilon<1$. Its shell
+integral is $\epsilon^2 A(s/\epsilon^2)$. On this
+test the null term is $O(\epsilon^2)$, the vector
+remainder coefficients are $O(\epsilon^2)$ times
+a polynomial in $|\log\epsilon|$ by splitting the
+subtraction at $\epsilon^2\mu^2$, and the tensor
+integrals are $O(\epsilon^4)$ times such a polynomial.
+Thus no distribution supported only at the tip can
+occur. Antisymmetrizing the expansion agrees with the
+formal commutator by \cref{th:allseparated}. This
+identification holds first on compact spacetime
+tests, hence for the tempered coefficients. Away
+from the tip, future and past frequency supports
+are disjoint, so the split is unique. At the tip
+the stated growth bound excludes every ambiguity
+by the point-support theorem. Contract with
+\eqref{eq:contract} and use the ordered Gaussian
+pairing formula. This proves the theorem.
+\end{proof}
+
+There is a distinction between the measured weak
+limit and following a particular vector in the
+occupied Hilbert space. As $t\downarrow0$ a vector
+wave instruction with nonzero free price has nonzero
+limiting norm. Its projection onto each compact
+positive mass band tends to zero in norm by
+\eqref{eq:retainedweights}. Such bands exhaust the
+particle--hole space used in the instruction.
+By the norm bound and approximation the vector
+therefore tends weakly to zero in that space. It
+cannot approach a fixed free photon vector in norm.
+The loss of an isolated vector pole occurs for the
+massless occupied spectrum considered here. Assigning
+masses to the charges would change the infrared
+question.
+
+
+The limit is also nonuniform at exponentially fine
+mass resolution. Taking $S(t)=\mu^2 e^{-\lambda/t}$
+for fixed $\lambda>0$, the same integration as in
+\eqref{eq:softatom} gives
+\[
+               \lim_{t\downarrow0}\int_0^{S(t)}
+                              w_1(s)\,\dd s
+                              =\frac1{a+c\lambda}.
+\]
+The ordered expansion above uses fixed test functions.
+The positive stationary covariance is determined
+by its own clock condition. Its equality to the
+symmetric covariance of a particular switched
+initial-value preparation has not been assumed.

@@ -1,0 +1,439 @@
+\section{Access to the mass coordinate from the original pulses}\label{sec:access}
+
+In the preceding calculation we used resolved mass
+coordinates. Must the experiment have a separate
+knob for every band? At a stationary flat reference
+one can actually dispense with the band knobs. We
+give the precise number of pulse shapes if translations
+are the only motion, and then give the asymptotic
+cost of performing the required wave transformation
+by this method.
+
+\subsection{Local changes and coherent translations}
+
+A pulse here is an infinitesimal smooth change of the
+metric and connection entries in the compact coefficient
+experiment of \cref{sec:influence}. Its horizontal
+occupied change is \eqref{eq:pairvertex}. In particular
+it uses the same entries as the arithmetic histories.
+We allow translating a prepared shape and taking
+coherent linear combinations of the resulting changes.
+This is a statement about controlling changed histories,
+not recovering an unknown field from a single detection.
+
+\begin{theorem}[A finite set of pulse shapes]\label{th:pulseaccess}
+All the resolved pair directions of \cref{th:strongwave}
+lie in the closed complex linear span of translates of
+41 fixed compact pulses. The translation settings can
+be taken rational in any nonempty open box, however
+small. For this translation-only generation of the
+whole continuum, 41 is sharp. With all translations
+allowed the real linear span already suffices.
+If rigid spatial and internal rotations of the shape
+are available as well, a single shape suffices.
+\end{theorem}
+\begin{proof}
+At timelike $k$ take the quotient of test components
+by the null space of $\mathcal P(k)$ and use its
+positive form. This is the measured subspace of the
+pair fiber, with Lebesgue measure on the open future
+cone up to the Fourier normalization. There are
+$3\cdot12+5=41$ dimensions by \eqref{eq:spinproj}.
+The boundary has measure zero and is not part of
+this continuum. A translation acts by a scalar
+$e^{ik\cdot x}$ on the whole fiber.
+
+Choose the same real, nonzero test function of compact
+support for every pulse. Use independently the 36
+spatial potential entries and the five spatial
+trace-free metric entries. At timelike rest the
+result is a basis wherever the Fourier profile is
+nonzero. It remains a basis almost everywhere, since
+the determinant of its Gram matrix is real analytic
+on the cone and is not identically zero. Indeed the
+polynomial determinant of the component forms is
+nonzero at rest and the entire Fourier profile cannot
+vanish on an open set. The real analytic zero set
+therefore has measure zero.
+
+Suppose a square-integrable section is orthogonal to
+all the indicated translates. For each pulse pair
+the section against its fiber vector. By Cauchy--Schwarz
+this gives a finite complex measure supported in
+the closed future cone, absolutely continuous in the
+interior and with no boundary mass. Its Fourier
+transform vanishes on the translation box by continuity.
+To see why this suffices, hold the spatial shift
+in a smaller product box fixed. In the time shift
+the transform is the continuous boundary value of
+a bounded analytic function in a half-plane, by the
+energy sign. It vanishes on an interval, hence is zero
+by Schwarz reflection and uniqueness. Now restrict
+the temporal frequency measure by any smooth cutoff
+of compact support. The spatial frequencies are
+bounded by the energy. Their transform is real analytic
+in all spatial shifts and vanishes on an open set,
+so is zero everywhere. Exhausting the energy range
+gives zero original measure by Fourier uniqueness.
+The basis property proves the claim. With all shifts
+and real coefficients use the real inner product.
+The sum of the measure and its reflected conjugate
+then has zero transform. The two supports meet
+only at the origin where neither has an atom, so
+the measure is again zero.
+
+Fewer than 41 initial shapes leave a proper fiber
+span almost everywhere. On a bounded positive-measure
+set one can measurably select a nonzero orthogonal
+section, for instance by projecting the above basis
+entries and partitioning by the first nonzero
+projection. This proves sharpness under the stated
+operations. Finally take a rotationally symmetric
+spatial profile and a single coefficient with nonzero
+components in each of the three spatial-vector
+summands tensored with the three internal ideals,
+and in the trace-free spatial tensor. These four
+representations of rotations times internal frames
+are mutually inequivalent and irreducible over
+the complex numbers, also with irreducible real
+forms. The span of the orbit is the whole coefficient
+space. A finite subfamily provides the 41 shapes.
+\end{proof}
+
+Here and below a vector on a prepared occupied input
+can be multiplied by $i$ in the coherent experiment.
+For example on finite modes conjugate the change by
+the phase $i$ on the empty positions and one on the
+occupied positions. Its off-diagonal change from
+occupied to empty acquires the required phase. This
+uses precisely the known occupation, and finite
+approximations of its changes suffice in Hilbert--Schmidt
+norm. Sums are implemented by products at infinitesimal
+strength, or directly on the horizontal changes in
+\cref{th:fluctuation} with their known central phase.
+The gate implementation of \cref{sec:execute} applies
+to the finite changes. In particular translates by
+one small box with coherent access are enough in
+the sense of the theorem. The relative phase of
+occupied and empty modes need not be a spatially
+local operation. No ability to send an acausal
+signal by local unitaries is implied.
+
+It follows that joint readings including band sources
+in \eqref{eq:resolvedjoint} can be prepared on any
+fixed finite menu without a primitive band measurement.
+Approximate the designated incoming vectors by the
+above span and retain the graviton clock separately.
+All products of displacements converge by continuity
+of the finite Gram formulas. One may search enumerated
+rational linear combinations by the squared price of
+the difference whenever the target and the pairings
+are supplied effectively with arbitrarily accurate
+bounds. This argument gives no uniform bound on the
+cost of the synthesis.
+
+
+\subsection{The cost of the actual wave gain}
+
+Consider one nonzero smooth compact conserved pulse
+$f$ in a vector or a tensor channel. Normalize its
+angular force by $\sqrt t$ as in \eqref{eq:rawprice}.
+Use all translations, and charge the sum of absolute
+values of their gains. Thus the allowed filters are
+\[
+      m(k)=\sum_j a_j e^{ik\cdot x_j},\qquad
+                          \sum_j |a_j|\le K
+\]
+with finite sums. The charge is for coherent signed
+addition on this particular pulse. It is also the
+normalizing amplitude in the direct linear combination
+of controlled translations, by preparing and returning
+the arms with weights proportional to $\sqrt{|a_j|}$.
+The price does not include the travel time or a charge
+for computation of a coefficient.
+
+Fix $t>0$. For a row $n=1,2$ let $g(s)$ be the desired
+gain on the original force, so the wave has the incoming
+coefficient of \eqref{eq:transfer}. Explicitly
+\begin{equation}\label{eq:targetgain}
+      g(s)=\frac{h(s)}{\sqrt{\lambda(s)}}G(-s+i0)
+           =|G^{\rm raw}(-s+i0)|
+                           \frac{G(-s+i0)}{|G(-s+i0)|}.
+\end{equation}
+The assertions below hold also with the conjugate
+convention, or with $G^{\rm raw}(-s+i0)$ itself.
+Let $E_n(K)$ be the infimum of Hilbert norm error on
+the continuum part of the wave instruction. Its square
+is the infimum of
+\begin{equation}\label{eq:transcost}
+  \int_{k^0>|\mathbf k|}|m(k)-g(k^2)|^2\,tc(k^2)^n
+          Q(\widehat f(k),\widehat f(k))\,
+                               \frac{\dd^4 k}{(2\pi)^3}
+\end{equation}
+where $Q=V$ or $S_{1/3}$ respectively. The graviton
+atom has its own clock preparation. Write
+$A=I_Q(0;f,f)$, using $S_{1/3}$ even at zero for the
+limiting \emph{continuum} weight. Suppose $A>0$.
+This holds, for example, whenever the original free
+transverse reading of this pulse is nonzero.
+
+\begin{theorem}[Sharp translation prices at the light cone]\label{th:transprice}
+In the two respective channels,
+\begin{equation}\label{eq:transsharp}
+       \lim_{K\to\infty}(\log K)\, E_1(K)^2
+                       =\frac{2A}{t c_1},
+               \qquad
+       E_2(K)\asymp K^{-1/4}.
+\end{equation}
+The lower bounds hold with complex coefficients and
+arbitrary translation settings. The upper bounds hold
+with real coefficients and rational translation settings.
+Thus for squared error $\epsilon^2$ the logarithm of
+the vector amplitude cost is asymptotic to
+$2A/(tc_1\epsilon^2)$ and the tensor amplitude cost
+has order $\epsilon^{-4}$. These are bounds for the
+specified translation experiment. They are not circuit
+lower bounds for general gates.
+\end{theorem}
+
+\begin{proof}
+We give the details because the spatial curvature
+of the cone affects both answers. Bounding just the
+largest value of a filter misses a power.
+
+\paragraph{The target near the cone.}
+Use $c$ for the constant of the active row. From
+\cref{eq:inverses,eq:subtractpoles,eq:targetgain} we
+have
+\[
+ \lim_{s\downarrow0}s\log(1/s)g_1(s)=-\frac1{tc_1},
+             \qquad \lim_{s\downarrow0}s g_2(s)=-\frac1{a_2}.
+\]
+For every fixed $j$,
+$|(s\partial_s)^j g(s)|\le C_j/s$ for all $s>0$.
+Indeed on the open cut all denominators are nonzero.
+Near zero the relative polynomial-pole correction
+to the raw gain is $O(s(1+|\log s|))$ with the same
+bounds under logarithmic derivatives. At infinity
+$sG(-s+i0)\to -M\ne0$, with bounded logarithmic
+derivatives by the rational principal parts and
+explicit logarithms. The normalized phase in
+\eqref{eq:targetgain} therefore obeys the required
+bounds as well.
+
+\paragraph{A Fourier estimate for one band.}
+Use nonnegative smooth dyadic partitions on $k^0>0$
+and $s>0$, with pieces $\phi(k^0/R)$ and
+$\psi(s/\lambda)$ supported in $[1/2,2]$ in their
+respective variables. The inverse Fourier transform
+of
+\[
+          \phi(k^0/R)\psi(k^2/\lambda)g(k^2)
+\]
+has $L^1$ norm at most $C R^2/\lambda^2$ on every
+nonempty band, with zero extension off the band.
+Indeed scale all momenta by $R$, which preserves
+the Fourier $L^1$ cost, and multiply the symbol by
+$\lambda$. Write $d=\lambda/R^2\le 8$. For $d$
+bounded below this is a uniformly smooth compact
+symbol, hence has bounded cost by integration by
+parts. For small $d$ the spatial radius $r$ is
+bounded above and away from zero. Put
+$k^0=r+d u$ in the scaled variables. The symbol
+is a smooth function of $(r,u)$ with all derivatives
+uniformly bounded on a fixed compact set, since
+$s/\lambda=2ru+d u^2$. Radial integration in three
+spatial dimensions bounds the inverse transform at
+$(\tau,\mathbf x)$, $l=|\mathbf x|>0$, by
+\[
+     C_N\frac{d}{l}(1+d|\tau|)^{-N}
+       \sum_{\pm}(1+|\tau\pm l|)^{-N}.
+\]
+Here the angular integral gives $4\pi\sin(rl)/(rl)$,
+then integrate by parts in $r,u$. Integrating the
+bound in spacetime costs at most
+$C d\int(1+|\tau|)(1+d|\tau|)^{-N}\dd\tau=O(1/d)$
+for $N$ large. Dividing back by $\lambda$ gives the
+estimate.
+
+\paragraph{Upper bounds.}
+Keep those pairs of bands with
+$\lambda\ge\delta(1+R)^2$ for $0<\delta<1/2$.
+The total cost is at most
+\[
+       C\sum_R\frac{R^2}{\delta^2(1+R)^4}
+                         \le C'\delta^{-2}.
+\]
+The sum of inverse transforms therefore exists in
+$L^1$. Add the conjugate reflection of the symbol
+in the negative energy cone to use real coefficients,
+at most doubling the cost. A finite sum of translations
+approximates its action on the original force vector
+in norm to arbitrary precision with the same cost
+bound. Indeed first restrict the integrable weight
+to a compact set and then use strong continuity of
+translations on that vector and partition the set
+into small cells with rational representatives.
+
+The residual multiplier on the positive cone is
+bounded in magnitude by $|g|$ and supported in
+$s<C\delta(1+k^0)^2$. The error squared is therefore
+bounded by the omitted shell prices with weights
+$w_n(s)$. On $k^0\asymp R$ the shell integral without
+the weight is at most $C_N R^2(1+R)^{-N}$, by the
+radial measure and rapid decrease. For the tensor
+$w_2$ is bounded, so summing gives squared error
+$O(\delta)$. For the vector split at
+$k^0=\delta^{-\eta}$ for $0<\eta<1/2$. Above this
+energy the cost in squared error is of arbitrary
+order in $\delta$ by the finite total mass. Below
+it use $s<C'\delta^{1-2\eta}$, continuity of the shell
+integral at zero, and
+\[
+             \int_0^q w_1(s)\,\dd s
+                     \sim\frac1{tc_1\log(1/q)}
+                           \qquad(q\downarrow0).
+\]
+This follows by the logarithmic substitution of
+\eqref{eq:softatom}. Choosing $\delta$ a sufficiently
+large constant times $K^{-1/2}$ and then letting
+$\eta\downarrow0$ gives the desired upper bounds.
+
+
+\paragraph{A test of any translated synthesis.}
+Write $\mathbf k=r\omega$ with $\omega\in S^2$ and
+$k^0=r+v$. For $r$ in a compact interval of positive
+radii and $v\downarrow0$ the measure and target in
+\eqref{eq:transcost} have the forms
+\begin{align*}
+   &v^n D(v,r,\omega)\,\dd v\,\dd r\,\dd\omega,\qquad
+      D(v,r,\omega)=
+        \frac{tc\,r^2(2r+v)^n}{(2\pi)^3}
+                           Q(\widehat f,\widehat f),\\
+   &g(v(2r+v))\sim\frac{C(r)}{v L(v)},\\
+   &\quad (C(r),L(v))=
+      \begin{cases}
+        (-1/(2rtc_1),\log(1/v)) & n=1,\\
+        (-1/(2ra_2),1) & n=2.
+      \end{cases}
+\end{align*}
+The asymptotics are uniform on the interval. The
+density $D$ is smooth up to $v=0$. Take a smooth
+radial cutoff $0\le\chi\le1$ on the interval and
+define
+\[
+  A_\chi=\int \chi(r) D(0,r,\omega)|C(r)|^2\,
+                                      \dd r\,\dd\omega .
+\]
+Choose $\chi$ with $A_\chi>0$. For $n=1$ exhaustion
+by such cutoffs gives $A_\chi\to A/(tc_1)$ and the
+same holds for $A_{\chi^2}$.
+
+Fix $H>1$. Remove the weighted constant from $1/y$
+on $1<y<H$ by setting
+\[
+   \beta=\frac{\int_1^H y^{n-1}\dd y}{\int_1^H y^n\dd y},
+   \qquad P(y)=\mathbf1_{1<y<H}(1/y-\beta),\qquad
+   d_{n,H}=\int_1^H y^n P(y)^2\dd y>0.
+\]
+For small $q>0$ use the dual test
+\[
+          Z_q=\frac{\chi(r)C(r)}{q L(q)} P(v/q).
+\]
+In the weighted inner product of \eqref{eq:transcost}
+substitution $v=q y$ gives
+\begin{align}
+ \|Z_q\|^2 &\sim A_{\chi^2} d_{n,H}\, q^{n-1}/L(q)^2,
+                  \notag\\
+ (Z_q,g)&\sim A_\chi d_{n,H}\,q^{n-1}/L(q)^2 .
+                                                    \label{eq:dualvalue}
+\end{align}
+The second equivalence uses the weighted mean-zero
+identity for $P$.
+
+For a \emph{single} translate, uniformly over all its
+spacetime settings,
+\begin{equation}\label{eq:coneuncertainty}
+       \left|(Z_q,e^{ik\cdot x})\right|
+                             \le C_{\chi,H}\,q^{n+1}/L(q).
+\end{equation}
+Replacing $D(v)$ by $D(0)$ costs at most this much by
+smoothness. In the remaining integral the $y$ factor
+at time shift $\tau$ is bounded by
+$C_H\min(1,q|\tau|)$ by mean zero. The tangential
+factor is an integral of a fixed smooth amplitude
+over $r,\omega$ with phase $r(\tau-\omega\cdot\mathbf x)$.
+Its bound is $C/(1+|\tau|)$ uniformly in $\mathbf x$.
+Indeed integrate by parts twice in $r$ for the bound
+$C(1+|\tau-\omega\cdot\mathbf x|)^{-2}$. For
+$|\mathbf x|\le|\tau|/2$ this suffices directly,
+and otherwise integration in the cosine angle gives
+the required bound. This proves \eqref{eq:coneuncertainty},
+including the extra factor $q$.
+
+\paragraph{Matching lower bounds.}
+For the tensor take $q=\kappa K^{-1/2}$ with fixed
+sufficiently small $\kappa>0$. The total gain bound
+and \eqref{eq:coneuncertainty} make the absolute
+pairing of the synthesis with $Z_q$ at most half
+the leading target pairing in \eqref{eq:dualvalue}.
+Cauchy--Schwarz gives $E_2(K)\ge c'\sqrt q$ as required.
+
+For the vector take $\delta=K^{-1/2-\eta}$ for any
+$\eta>0$ and sum the tests on disjoint intervals
+$q_j=\delta H^{-j}$, $j\ge1$. They sum in Hilbert
+norm since
+\[
+        \sum_{j\ge1}\frac1{L(q_j)^2}
+             \sim\frac1{\log H\,\log(1/\delta)} .
+\]
+By \eqref{eq:coneuncertainty} the total synthesis
+pairing is $O_{\chi,H}(K\delta^2/\log(1/\delta))$,
+negligible compared with the target pairing.
+The equivalences in \eqref{eq:dualvalue} hold with
+uniform relative errors tending to zero over this
+tail. Cauchy--Schwarz thus gives
+\[
+ \liminf_{K\to\infty}(\log K) E_1(K)^2
+ \ \ge\
+   \frac{A_\chi^2}{A_{\chi^2}}\,
+     \frac{d_{1,H}}{(1/2+\eta)\log H}.
+\]
+Now $d_{1,H}=\log H-2(H-1)/(H+1)$. Let $H\to\infty$,
+exhaust the positive radii and let $\eta\downarrow0$.
+This proves \eqref{eq:transsharp}.
+\end{proof}
+
+This experiment prices coherent synthesis of a wave
+from its own force history. A device reading only the
+final squared norm or permitted to introduce unrelated
+high gain on hidden inputs would pose a different
+continuation question.
+
+
+\begin{corollary}[Recovery from scattering and price]\label{cor:phaseinv}
+Within the ordinary vector exchange of \cref{th:gain},
+the full complex scattering phase in \eqref{eq:scatteringphase}
+and the leading translation price of one pulse with
+known $A>0$ determine the entire exchange and reciprocal
+squared coupling. For the tensor the phase and the
+massless residue suffice.
+\end{corollary}
+\begin{proof}
+The analytic inverse $F$ of an exchange in the upper
+half-plane has strictly positive imaginary part and
+positive real values on the positive axis. On the
+negative axis the phase determines $\arg F^+\in(0,\pi)$
+because $F^+/F^-=e^{2i\arg F^+}$ with nonzero cut
+density. Thus for any two candidates the imaginary
+part of the difference of their analytic logarithms
+is bounded harmonic with zero boundary values almost
+everywhere. It is zero by the Poisson formula, for
+example on mapping to the disk. Their ratio is
+therefore a positive constant. For vectors
+\eqref{eq:transsharp} fixes $tc_1$ and thus the
+high-frequency coefficient $B$ by \cref{th:gain}.
+For tensors the residue fixes the ratio immediately.
+The recovered exchange determines the coupling by
+\eqref{eq:requiredgain}.
+\end{proof}

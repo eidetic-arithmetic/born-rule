@@ -1,0 +1,227 @@
+\section{What the waves must pay back to matter}\label{sec:coupling}
+
+The positive spectrum has specified the wave readings.
+We now ask for the joint dynamics of the waves and
+the resolved force, with the same coupling in both
+directions. Can it be realized on exactly the incoming
+directions that gave the readings? We prove this and
+calculate the required change in coupling. It will
+also explain why the unmodified force cannot do the job.
+
+\subsection{The inverse of the retained exchange}
+
+Work per physical polarization with unit spectral
+coordinates for the occupied changes, using $\dd s$
+on the open continuum. Such coordinates are fixed
+up to isometry by the Gram density of
+\cref{th:paircontinuum}. In particular the original
+angular coupling has squared size
+$\lambda(s)=tc s^n$ for $n=1,2$, respectively.
+Take $t>0$. For either of the $G$ in \eqref{eq:clean}
+set
+\[
+      M=r+\int_0^\infty w(s)\,\dd s,\qquad
+      B=1/M,\qquad F=1/G .
+\]
+
+\begin{theorem}[The required change of gain]\label{th:gain}
+There is a unique representation
+\begin{align}
+     F(z)&=Bz+\int_0^\infty h(s)^2
+                    \left(\frac1s-\frac1{s+z}\right)\dd s,\notag\\
+     h(s)^2&=tc\,s^n
+              \left|\frac{G^{\rm raw}(-s+i0)}{G(-s+i0)}\right|^2,
+               \qquad
+       \int_0^\infty\frac{h(s)^2}{s(1+s)}\,\dd s<\infty
+                                                      \label{eq:requiredgain}
+\end{align}
+with nonnegative spectral weights, also allowing arbitrary
+positive measures on $s>0$ in the uniqueness assertion.
+In the vector row $B=tc$, and in the tensor row
+$0<B<a$ with $B\to a/2$ as $t\downarrow0$. In both
+rows $h^2/\lambda$ tends to one at low mass and zero
+at high mass. Consequently the original resolved
+coupling cannot be retained in a reciprocal realization
+of this kind, even with additional independent positive
+channels.
+\end{theorem}
+\begin{proof}
+The Stieltjes integral is strictly positive for $z>0$
+and has imaginary part opposite the sign of
+$\operatorname{Im}z$ off the real axis. Hence $G$ has
+no zero in the cut plane. Its boundary values also have
+no zero on the open cut by strict positivity of
+\eqref{eq:retainedweights}. There
+\[
+       \pi^{-1}\operatorname{Im} F(-s+i0)
+           = w(s)/|G(-s+i0)|^2=h(s)^2 .
+\]
+At zero \eqref{eq:subtractpoles} adds a bounded term
+to a divergent $G^{\rm raw}$. At infinity it gives
+$zG(z)\to M$ uniformly up to the two edges, since
+$zG^{\rm raw}(z)\to0$ uniformly and the principal
+parts are rational. Identify the positive limit by
+monotone convergence on the positive axis. These
+observations yield the claimed low-mass limit and,
+at high mass, the estimates
+\begin{equation}\label{eq:gainsize}
+          h_1(s)^2\sim\frac{B_1^2}{t c_1}
+                              \frac{s}{\log^2(s/\mu^2)},\qquad
+          h_2(s)^2\sim\frac{B_2^2}{t c_2}
+                              \frac{1}{\log^2(s/\mu^2)} .
+\end{equation}
+Here $B_i$ denotes the kinetic coefficient of this
+paragraph, distinct from the curvature functionals
+of \eqref{eq:threeprices}. The integrability in
+\eqref{eq:requiredgain} follows.
+
+Apply the cut-plane Cauchy formula to $F(z)/z-B$.
+It tends to zero at infinity and is at worst
+logarithmic near zero. The density on the cut is
+$h(s)^2/s$ by the displayed boundary formula with
+the extra factor $1/z$. This proves the representation.
+Uniqueness follows also by recovering the constant
+at positive infinity and the measure from the remaining
+Stieltjes transform. For example after weighting
+the measure by $1/(s(1+s))$ use the compact moment
+argument of \cref{th:clockvariation}.
+The vector mass was calculated in \cref{th:retaincut}.
+The tensor has its atom $1/a$ and a strictly positive
+additional mass. For small $t$ its total is
+$-\sum_p R_p\to 2/a$ by the residue formula and
+the proof of \cref{th:allseparated}. This proves
+the kinetic assertions. Independent extra couplings
+add nonnegative measures in the inverse representation.
+They cannot reduce the original weight on a band where
+$h^2<\lambda$.
+\end{proof}
+
+The coefficient at infinity is a physical comparison.
+For a fixed spatial momentum the right derivative
+at zero delay of the retarded wave response is $M$,
+by the sine formula and dominated convergence.
+The derivative need not be a sharp-time quantum
+operator of finite price. The squared price of a
+time derivative of the amplitude at nonzero spatial
+momentum would contain
+$\tfrac12\int \sqrt{\mathbf p^2+s}\,w(s)\,\dd s$.
+This diverges for the vector by \eqref{eq:retainedweights}
+and converges for the tensor. Thus in carrying over
+the clock experiment one must distinguish an ordinary
+position reading, a short-delay commutator and a
+velocity measurement with arbitrarily short time
+resolution.
+
+
+\subsection{A common positive dynamics}
+
+Fix $h$ to be the positive square root in
+\eqref{eq:requiredgain}. A sign or a direction in
+a degeneracy space amounts to choosing the corresponding
+unit resolved force coordinate. Use the real Hilbert
+space of pairs $(y,u)$ with
+\begin{equation}\label{eq:massspace}
+       \|(y,u)\|^2=B|y|^2+\int_0^\infty |u(s)|^2\,\dd s .
+\end{equation}
+Here $y$ is one wave amplitude and $u$ uses the same
+mass coordinate and normalization as the resolved
+particle--hole directions. The comparison to those
+\emph{incoming} directions will be made by a wave
+operator below. For the spectral calculations take
+the complexification.
+
+\begin{theorem}[Two reciprocal vertices and one nonnegative energy]\label{th:closedgain}
+On the domain of finite value, the mass form
+\begin{equation}\label{eq:massform}
+       q(y,u)=\int_0^\infty
+            \left|\sqrt s\,u(s)-\frac{h(s)}{\sqrt s}y\right|^2
+                                                              \dd s
+\end{equation}
+is closed, nonnegative and densely defined. Let $L$
+be its nonnegative self-adjoint operator. Use the
+norm \eqref{eq:massspace} for both time and space
+derivatives. The resulting evolution with equation
+$\Box+L$ has retarded response to the wave source
+exactly $G$. The two vertices coupling the wave and
+resolved matter are the same real $h$. The entire
+joint resolvent on sources $I=(j,b)$, $J=(k,d)$ with
+$b,d\in C_c^\infty(0,\infty)$ is
+\begin{align}
+  L_I(z)&=j+\int_0^\infty\frac{h(s)b(s)}{s+z}\,\dd s,\notag\\
+  \Gamma_{IJ}(z)&=\int_0^\infty\frac{b(s)d(s)}{s+z}\,\dd s
+                                     +L_I(z)G(z)L_J(z).
+                                                      \label{eq:jointres}
+\end{align}
+Real sources are paired bilinearly in this formula.
+The kernel of $L$ is zero for a vector and is spanned
+for a tensor by $(1,h/s)$ of squared norm $a_2$.
+In particular the tensor obeys the exact budget
+\begin{equation}\label{eq:paidslope}
+               B+\int_0^\infty\frac{h(s)^2}{s^2}\,\dd s=a_2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The high-mass vector $e(s)=\mathbf1_{s>1}h(s)/s$
+lies in $L^2$ by \eqref{eq:requiredgain}. Write
+$u=ye+v$. Then $q$ is finite precisely when
+$\sqrt s\,v\in L^2$, since the remaining low-mass
+term is square integrable. This proves density.
+The change $(y,u)\leftrightarrow(y,v)$ is bounded
+in both directions, and the form norm is equivalent
+to $|y|+\|v\|+\|\sqrt s\,v\|$. This proves closedness.
+In particular it is unnecessary to assign a finite
+number to $\int h^2/s$ in isolation. For the vector
+that separate integral would diverge.
+
+Let $e_I=(j/B,b)$ denote the Riesz vector of the
+source, so it couples by $j y+\int b u$. For $z>0$
+solve the variational equation with left form
+$q+z\|\cdot\|^2$. The solution is
+\begin{equation}\label{eq:solvedgain}
+              y=G(z)L_I(z),\qquad
+              u(s)=\frac{b(s)+h(s)y}{s+z} .
+\end{equation}
+Indeed the second formula follows by compact-band
+variations. It gives an element of the form domain
+by \eqref{eq:requiredgain}. Substitution against an
+arbitrary domain variation $(Y,U)$ makes the terms
+with $U$ exactly $\int bU$, and the coefficient
+of $Y$ becomes
+\[
+   Bz y+\int_0^\infty
+           \left(\frac{z h^2 y}{s(s+z)}
+                                 -\frac{h b}{s+z}\right)\dd s .
+\]
+The combined integrals converge by the stated weight,
+or one can first substitute on bounded bands and
+take limits in the form pairing. This coefficient
+is $j$ by \eqref{eq:requiredgain}. Pairing the
+solution with the other source proves \eqref{eq:jointres},
+which extends by analyticity to the cut plane.
+The wave equation is the spectral superposition of
+nonnegative mass equations. The sine bound by time
+again gives a causal retarded operator on these
+sources, and the conserved energy is the sum of
+the squared time and space norms and the mass form,
+with factor one half.
+
+The equation $q=0$ requires $u=hy/s$. From the
+low-mass behavior of $h^2$ and \eqref{eq:gainsize}
+this is square integrable for $y\ne0$ precisely in
+the tensor case. There $F(z)/z\to a_2$ at zero by
+the massless atom of $G$, giving \eqref{eq:paidslope}
+by monotone convergence and hence the stated norm.
+\end{proof}
+
+Compare \prior{continuation-selected-renormalization/Shear-budget.md}{20}
+{the time-gradient budget}. In the earlier gapped
+problem the slope and the source were compared with
+a chosen reference. Here the gap is zero and both
+the surviving high-frequency coefficient and the
+integral in \eqref{eq:paidslope} are fixed by the
+prescribed exchange. The integral tends to $a_2/2$
+as $t\downarrow0$, even though its integrand tends
+to zero on each fixed compact band in $s>0$. This
+follows there from \eqref{eq:subtractpoles} and the
+pole estimates in \cref{th:allseparated}. The weak
+coupling limit is nonuniform in resolution.

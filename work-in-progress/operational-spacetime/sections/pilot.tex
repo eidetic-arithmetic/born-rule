@@ -1,0 +1,103 @@
+\section{One reference bit and a hidden holonomy group}
+\label{sec:pilot}
+
+Grant a single extra switch $B$ which flips an
+independent binary record. All old controls leave
+it unchanged. The enlarged device has state set
+$X\times\{0,1\}$. The laboratory does not need
+to see the extra record. It needs to be able to
+include the flip in its random menus. Continue
+to ask for three equal reversible steps after
+a single call.
+
+\begin{theorem}[A pilot for any finite permutation action]
+\label{thm:pilot}
+An identity test for any word $w$ costs one
+split bit. Finitely many adaptive questions
+determine the generated finite group with its
+marked generators and the minimal stabilizers
+up to conjugacy, \emph{including} the small
+orbits previously discarded if minimal. No
+group bound or state count is supplied.
+Together these data determine all odd split
+answers with the pilot. Without the additional
+bit even all odd split tests cannot in general
+detect the identity.
+\end{theorem}
+\begin{proof}
+Use the menu
+\begin{equation}\label{eq:pilotword}
+           \tfrac34 I+\tfrac18 B+
+                           \tfrac1{16}(T_w+T_w^{-1}).
+\end{equation}
+On each cycle of $w$ the walk is a single-coordinate
+mixture of a step in either direction around
+the cycle and the binary flip. Its positive
+spectrum follows from the holding term. On a
+cycle of length $l$ the diameter is
+$1+\lfloor l/2\rfloor$, also for $l=1,2$.
+By \cref{thm:splitsign} the cube-root test
+succeeds exactly when every cycle has length one.
+Without the pilot the trivial action and one
+involution on a pair always give the same odd
+split answers.
+
+Test equality by composing with a reverse. Starting
+at the empty word, follow all generator edges
+from each newly found group element, testing
+against the representatives already retained.
+The list closes in finite time and gives the
+multiplication table by following representative
+words. Write $G$ for this group. The enlarged
+group is $G\times C_2$, with stabilizers
+$H\times\{0\}$ on the enlarged orbits. Every
+proper $H$ now gives at least four states there.
+Use \cref{thm:splitactions} for each such subgroup,
+whose elements can all be implemented by the
+known words. The only lost type would be $H=G$.
+It is minimal only if the original action is
+trivial, already detected. The converse follows
+from the same theorem.
+\end{proof}
+
+\subsection{A network and two meanings of a return}
+
+Let the edges of a finite connected graph transport
+finite records by unknown bijections. Permit
+inverse transfers and the menus above on
+root-based loops. Select a spanning tree and
+identify the fibres with the root fibre by the
+tree paths. The non-tree edges in these frames
+are exactly the based generators obtained by
+closing each edge with tree paths. All changes
+of the original station frames now reduce to
+simultaneous conjugacy on the root fibre.
+
+Thus \cref{thm:pilot} reads the finite holonomy
+group with all loop words identified and detects
+trivial holonomy. It reads the whole permutation
+action up to frames for a single orbit. With
+several orbits it loses multiplicity and even
+the presence of additional quotients. This is
+an exact finite-record counterpart of the
+orthogonal experiment in \cref{sec:transfer}.
+Here a menu of reversible loops and a split
+decision replace the independent direction trials.
+
+Suppose in addition the circuit records are
+labelled by the date group of \cref{thm:triangle}
+and the permutation action factors through it
+by $\rho:K\rtimes\Z\to G$. Consider the differences
+of two returns with the same primitive date.
+Their permutation images are exactly $\rho(K)$.
+Indeed each such difference has date zero, and
+every $k\in K$ occurs by comparing two lifts of
+the same sufficiently late date. Hence the
+observed finite holonomy left at one common
+date can be smaller than the surviving trip
+information. The representation on that kernel
+is faithful precisely when $|\rho(K)|=|K|$.
+Conversely, a permutation group alone cannot
+provide the positive date. Every single return
+would eventually act like the empty trip on
+this register under repetition.

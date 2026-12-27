@@ -1,0 +1,295 @@
+\section{A necessary change in the charged field}\label{sec:locality}
+
+We now test whether the stable positive dynamics
+could keep \emph{all} the original local interpretations.
+There is an obstruction. It concerns a stronger
+condition than spacelike commutation of the wave
+outputs proved in \cref{th:physicalcut}. The condition
+is spacelike commutation of the driving force with
+the original local charged field. We will need no
+quadratic ansatz for the force, and even the particular
+choice of spectral continuation can be dropped.
+
+\subsection{Which packet comparisons determine the pair?}
+
+Use the flat occupied vacuum and the free Weyl field
+$\Psi(x)$ of \cref{th:car,th:vacuum}. Use physical
+time here. The anticommutator with its adjoint is
+scalar by free propagation of the canonical relations.
+Let $O(z)$ be a translation covariant even Hermitian
+operator distribution, allowing additional sectors,
+with the products below defined as distributions
+on the vacuum and packet states. Tensor and internal
+indices can be carried separately. Suppose
+\begin{equation}\label{eq:relativecar}
+ [O(z),\Psi(x)]=[O(z),\Psi^\dagger(x)]=0
+                          \quad\text{for }(x-z)^2<0 .
+\end{equation}
+For a generator of an actual local change this
+holds if all the original charged field readings
+spacelike to the change are left fixed. A free
+\emph{asymptotic} charged field in an interacting
+theory need not have this property.
+
+\begin{theorem}[Crossing from the excess of one packet]\label{th:pairlocal}
+Under \eqref{eq:relativecar}, the vacuum-subtracted
+matrix elements on the positive-energy one-particle
+space and the matrix elements from the vacuum to one
+particle and one hole determine each other. On a
+fixed timelike rest polarization, the positive
+spectral density from this pair has the form
+\begin{equation}\label{eq:polypair}
+                       s\,P(\sqrt{s})
+\end{equation}
+where $P$ is a real polynomial nonnegative on the
+positive axis. In particular this part cannot be
+nonzero and $o(s)$ at large mass.
+\end{theorem}
+\begin{proof}
+By translation covariance form a distribution in
+$x-z,y-z$ from
+\begin{equation}\label{eq:twocomm}
+     K=\left\langle
+      \big\{[\Psi(x),O(z)],\Psi^\dagger(y)\big\}
+                                      \right\rangle .
+\end{equation}
+Scalar anticommutation permits replacing the inner
+expression by $\{\Psi(x),[O(z),\Psi^\dagger(y)]\}$.
+Thus the support is causal in \emph{each} difference
+from $z$. The distribution satisfies the free Weyl
+equations in both variables. Consequently it has
+simultaneous equal-time data at $x^0=y^0=z^0$.
+For instance, the two characteristic conditions
+make the wave front covectors in each variable
+null or zero. A conormal to the two time slices
+has both spatial parts zero, hence both covectors
+zero if characteristic. This justifies restriction
+by the distributional pullback theorem. Equivalently
+use the distributional Cauchy evolution of the
+two first-order systems.
+
+The data are supported at the single spatial point
+$(0,0)$ by the support statement. They are a finite
+sum of derivatives of its delta function. Hence
+their spatial Fourier transform is a matrix polynomial
+$P_0(\mathbf p,\mathbf q)$, with the second momentum
+using the dual sign. Propagate these data by the
+two free equations, which determine the bisolution
+uniquely. With
+$\Pi_\pm(\mathbf p)=(1\pm\boldsymbol\sigma\cdot
+\widehat{\mathbf p})/2$ for $\mathbf p\ne0$, the
+frequency blocks are consequently
+\[
+         \Pi_\epsilon(\mathbf p)P_0(\mathbf p,\mathbf q)
+                                  \Pi_{\epsilon'}(\mathbf q) .
+\]
+The identity on internal directions is implicit.
+The $++$ block is the positive-particle matrix
+element minus the vacuum value times the identity.
+The $+-$ block is the vacuum-to-pair matrix
+element, with hole momentum $-\mathbf q$. Indeed
+in the first case the first field annihilates
+a particle and the second creates one. Expanding
+\eqref{eq:twocomm} gives the packet sandwich minus
+the scalar contraction. In the second case both
+annihilate excitations, leaving only the ordered
+two annihilations applied to $O\Omega$.
+These facts can be tested on smooth wave packets
+away from zero, with the same spatial normalization
+as \eqref{eq:pairvertex}.
+
+For fixed $\mathbf p$ and unit direction $n$ in the
+second variable, $\Pi_+(n)$ is constant on the
+positive ray $\mathbf q=r n$. Continue the polynomial
+in $r$ from positive to negative values. Then
+$\Pi_+(n)=\Pi_-(-n)$ gives exactly the other
+block. The argument is reversible. No value of
+a spinor frame at zero momentum is required.
+At timelike rest the two physical spatial momenta
+are opposite of magnitude $\sqrt s/2$. The projectors
+have degree zero along their rays. The squared
+matrix amplitude integrated over directions is
+therefore a polynomial in $\sqrt s$, nonnegative
+there. The spatial momentum integral with the two
+energy and momentum constraints gives a factor
+proportional to $s$ by the radial delta function
+$\delta(\sqrt s-2|\mathbf p|)$. This proves
+\eqref{eq:polypair} in the stated normalization.
+\end{proof}
+
+For example keeping all the one-particle excess
+measurements of \cref{th:excess} fixes the two
+pair vertices of \eqref{eq:pairvertex} if
+\eqref{eq:relativecar} is kept. It suffices to
+measure the diagonal excess for arbitrary packets,
+by polarization. A vacuum scalar phase term has
+no effect on this assertion.
+
+
+\subsection{An obstruction for every positive reciprocal exchange}
+
+Use a nonzero ordinary positive mass exchange
+$G(z)=C+\int_{[0,\infty)}(z+s)^{-1}\dd\nu(s)$
+with $C\ge0$, $\nu\ge0$ and finite value at one.
+The following reciprocal condition is the part of
+the linear reaction law we retain. The nonnegative
+spectral price of the resolved particle--hole part
+of the driving force on a physical channel is
+bounded above by the absorptive part of the inverse
+response, in the same normalization.
+\begin{equation}\label{eq:budgetlocal}
+       \rho_{\rm pair}(s)
+              \le \pi^{-1}\operatorname{Im}
+                              \big(1/G(-s+i0)\big)
+                      \quad\text{for a.e. }s>0 .
+\end{equation}
+This holds with equality when that part exhausts
+the force in \eqref{eq:requiredgain}. It holds
+with inequality if there are additional orthogonal
+positive force channels. It is not a bound on
+an undressed vertex inside an arbitrary nonlinear
+field theory.
+
+\begin{theorem}[Relative locality, charge and positivity cannot all persist]\label{th:localwall}
+Suppose the force is a Lorentz covariant conserved
+current or symmetric conserved stress. Require
+\eqref{eq:relativecar} and \eqref{eq:budgetlocal}
+on every spatial current polarization or every
+spatial trace-free stress polarization at timelike
+rest. Then the current has zero positive-particle
+excess, respectively the stress has zero forward
+energy matrix element after subtracting the vacuum.
+In particular nonzero packet charge or energy
+excludes these joint conditions. The claim for the
+stress does not require tracelessness.
+\end{theorem}
+
+\begin{proof}
+For any such exchange the inverse is analytic with
+nonnegative imaginary part in the upper half-plane.
+If the measure is nonzero this follows from strict
+negativity of $\operatorname{Im}G$ there. Its
+imaginary part is a nonnegative harmonic function.
+The mean value property on disks after mapping
+$i$ to zero, followed by Fatou's lemma, implies
+\[
+   \frac1\pi\int_{\R}
+       \frac{\operatorname{Im}(1/G(v+i0))}{1+v^2}\,\dd v
+                       \le \operatorname{Im}(1/G(i)) .
+\]
+Here the boundary values can be taken nontangentially
+almost everywhere by the positive harmonic boundary
+theorem. Singular measure on the boundary only makes
+this inequality weaker. Hence the polynomial in
+\eqref{eq:polypair} must be zero in every tested
+polarization. Any nonzero one has a positive leading
+term and even a nonzero constant would cause
+logarithmic divergence.
+
+For the current, conservation also kills the temporal
+component at timelike rest. Lorentz transformations
+therefore give a zero pair block for all noncollinear
+pairs, hence for all nonzero momenta by the polynomial
+and projector description. Crossing proves the first
+assertion.
+
+For the stress the pair matrix element $T$ at total
+timelike momentum $k$ satisfies
+\[
+                       k^\mu T_{\mu\nu}=0,\qquad
+                                  J(k)T=0 ,
+\]
+by the same argument, with $J$ from \eqref{eq:spinproj}.
+Both identities continue to the positive-particle
+matrix element at transfer $k=p-q$. Indeed the signed
+time component of $q$ in the proof of \cref{th:pairlocal}
+is just the signed radial parameter, so the extra
+factors are polynomial on the same line. Fix a
+nonzero future null $p$. Let $q$ approach $p$ along
+the positive cone with derivative a spacelike vector
+$l$ orthogonal to $p$. Every such derivative is
+possible. Divide the two identities by the corresponding
+first and fourth powers of the curve parameter.
+Continuity of the excess matrix in a smooth frame
+at $p$ gives
+\[
+           l^\mu T_{\mu\nu}(p,p)=0,\qquad
+                         J(l)T(p,p)=0 .
+\]
+The spacelike vectors in $p^\perp$ span it. Thus
+the symmetric forward matrix is proportional to
+$p\otimes p$. This tensor is trace-free and
+transverse to $l$, so $J(l)$ acts on it, with
+indices raised, by $(l^2)^2\ne0$. It follows that
+the forward matrix is zero, contradicting the
+energy reading of \eqref{eq:unitmatch} for a
+nonzero positive-energy packet. Here one integrates
+the equal-time density over space to select precisely
+the spatial diagonal of the smooth excess kernel.
+\end{proof}
+
+\subsection{When can the charged field itself change?}
+
+Even the exact one-packet \emph{price} of a local
+interpolating field has content here. Work on a
+positive Hilbert space with vacuum $\Omega$ and a
+graded local field algebra. Suppose a charged field
+$\Phi$ has canonical equal-time anticommutators in
+the packet normalization and is covariant under
+time translations. Use the following two hypotheses.
+\begin{enumerate}
+\item The vacuum is cyclic for the fields in the
+spacelike complement of every bounded double cone.
+This is the usual Reeh--Schlieder property under
+the vacuum spectrum and cyclicity hypotheses.
+\item The projections of $\Phi^\dagger_0(f)\Omega$
+and $\Phi_0(f)\Omega$ onto the known free one-particle
+and one-hole states are exactly the corresponding
+free packet vectors, in a time-translation intertwining
+identification. In particular their squared norms
+after projection sum to $\|f\|^2$ for every $f$.
+\end{enumerate}
+
+\begin{corollary}[Unit residues on the two signs force the free equation]\label{cor:unitcharged}
+With these hypotheses $\Phi$ satisfies the free
+Weyl equation as an operator distribution. If the
+force is local with respect to $\Phi$ the obstruction
+of \cref{th:localwall} therefore applies using this
+field itself. Exact saturation of both packet prices
+cannot be kept in this route to an interacting
+charged field with positive reciprocal exchange and
+nonzero charge.
+\end{corollary}
+\begin{proof}
+The two unprojected squared norms already sum to
+$\|f\|^2$ by the equal-time relations. Orthogonal
+projection can only decrease each one. Thus the
+vacuum vectors themselves are the two free vectors.
+Time covariance extends the equality to all times.
+The Weyl residual applied to the vacuum is zero,
+as is its adjoint. For any test supported in a
+bounded double cone, the smeared residual is bounded since
+the equal-time canonical relations bound a field
+by the spatial $L^2$ norm of its smearing, and we
+can integrate the corresponding bounds on derivatives
+of the spacetime test. The residual graded commutes
+with every spacelike complementary field. Acting
+on the vacuum and using cyclicity gives zero on
+a dense space, hence zero as an operator. This
+proves the equation. Free propagation now gives
+scalar unequal-time anticommutation. The vacuum
+annihilation properties on the two signs give the
+same particle and hole comparisons used in
+\cref{th:pairlocal}.
+\end{proof}
+
+The two-sided saturation and cyclic locality are
+explicit assumptions. An additional continuum in a
+charged interpolating field, a charged field localized
+by a noncompact dressing, and an asymptotic packet
+identification have different hypotheses. In the
+stationary construction above the incoming packet
+space was used to realize the \emph{resolved}
+fluctuations. Its unitary identification by scattering
+is not relative locality of the new force with that
+incoming field.

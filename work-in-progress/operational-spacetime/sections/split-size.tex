@@ -1,0 +1,232 @@
+\section{Population bounds when even splits are available}
+\label{sec:splitsize}
+
+Use \cref{sec:fibre} with $h\ge1$ images and no
+comparison population. Write $d=h+1$ and
+\begin{equation}\label{eq:alldiscount}
+ D_d^{(a)}=\sum_{j=a}^{d}2^j \genfrac{[}{]}{0pt}{}{d}{j}_2,
+                    \qquad D_d=D_d^{(1)}
+\end{equation}
+using Gaussian binomial coefficients counting
+binary subspaces of codimension $j$. Thus $D_d$
+counts one copy of each nonsingleton transitive
+action of $\mathbb F_2^d$ by its points. Allow
+every $(p,q)$ and all symmetric word menus
+with holding probability above half.
+
+A device might be required to keep each substep
+inside a connected component of the support of
+the observed full call. We call this component
+preservation. Alternatively a substep may travel
+to another component and the record return
+before the end of the full call.
+
+\begin{theorem}[The cost of missing orbit types]
+\label{thm:splitsize}
+For $d\ge8$ the following bounds hold over all
+finite groups for the first population at which
+two inequivalent actions can agree on all the
+specified data.
+\begin{enumerate}
+\item With the pilot and component preservation
+the exact population is $B_d+D_d$.
+\item With the pilot and unrestricted symmetric
+roots it lies in $[B_d+D_d,\,2(B_d+D_d)]$.
+\item Without the pilot, for unrestricted roots,
+it lies in
+\[
+                [B_d+D_d^{(3)},\, B_d+2D_d^{(2)}] .
+\]
+The excess over the mark threshold then has
+exact order $2^{(d+1)^2/4}$.
+\end{enumerate}
+The same bounds hold for every $d\ge2$ for
+finite $2$-groups. The third case also admits
+the lower bound $B_d+2^d$ of \cref{thm:hiddensize}.
+The upper examples extend to all larger sizes.
+\end{theorem}
+
+\subsection{The cost of leaving the binary case}
+
+\begin{lemma}[A gap for other groups]\label{lem:groupgap}
+In the notation of \cite[Theorem 3.1]{whole},
+a finite group $J$ other than a $2$-group has
+$M(J)\ge (31/30)B_{d(J)}$.
+\end{lemma}
+\begin{proof}
+Use the proof of \cite[Theorem 5.3]{whole}.
+For ranks one and two its strict inequality and
+integrality suffice. For higher rank first
+consider a proper quotient of the same rank.
+If that quotient is not a $2$-group, use
+induction and quotient monotonicity. Otherwise
+its kernel $N$ cannot lie in the Frattini
+subgroup, since a Sylow $2$-subgroup maps
+onto the quotient. Take a proper supplement
+$K$ with $KN=J$. For each $D\le K$,
+\[
+                \sum_{L\cap K=D}\mu(L,J)=0 .
+\]
+Indeed summing over intersections containing
+any given subgroup of $K$ gives zero, so invert
+on $K$. Subgroups containing $N$ have distinct
+intersections since $L=(L\cap K)N$ there.
+Thus the absolute M\"obius sum is at least
+twice that in $J/N$, by cancellation in each
+class. The radical of the abelianization order
+is a multiple of the corresponding radical
+downstairs. The formula for $M$ gives
+$M(J)\ge2M(J/N)$.
+
+If all proper quotients have smaller rank than
+$r=d(J)$, an abelian minimal normal subgroup $N$
+gives the factor $1+|N|^{r-1}$ over the bound
+for the quotient of rank $r-1$, by the complement
+calculation in the cited proof.
+For $|N|\ge3$ this exceeds the required factor
+$(31/30)(1+2^{r-1})$. For $|N|=2$ the quotient
+is still not a $2$-group and induction applies.
+In the nonabelian crown case the rank-three
+estimate is $M(J)\ge61/2$, hence at least
+$31$. At rank $r\ge4$ the cited Boolean interval
+gives $M(J)\ge2^{17\cdot60^{r-4}-1}$, which
+suffices since $B_r\le2^{r(r+1)/2}$.
+\end{proof}
+
+\begin{proof}[Lower bounds in \cref{thm:splitsize}]
+Again restrict to a subgroup $J$ minimal for
+a differing mark. Its rank $r$ is at least $d$.
+The reduced part on each side has at least
+$B_r$ points. When $J$ is a $2$-group that
+part is inflated from the elementary abelian
+quotient of rank $r$ by
+\cite[Theorems 3.1 and 4.1, Proposition 3.2]{whole}.
+Its difference uses every quotient orbit type.
+By \cref{cor:liftpresence}, for every nontrivial
+type an orbit with that projected stabilizer must
+also be present on the other side. Such an orbit
+is common, since after cancellation the type
+occurs on only one side. Its size is at least
+that of the quotient orbit. Summing gives at
+least $D_r$ points in the common part. The
+constructed presence tests still work under
+component preservation, since successful orbits
+were given roots individually. Without the pilot
+the same lift for codimension at least three
+gives $D_r^{(3)}$.
+
+For other groups use \cref{lem:groupgap}.
+Indeed $D_d<B_d/30$ for $d\ge8$. Each Gaussian
+coefficient is at most $4\cdot 2^{j(d-j)}$
+by the ordered basis product, since
+$\prod_{i\ge1}(1-2^{-i})>1/4$ (separate the
+first two factors and use the sum bound on
+the rest). Completing the square gives
+\[
+      D_d\le 12\cdot 2^{(d+1)^2/4},\qquad
+                 B_d\ge 2\cdot2^{d(d-1)/2}.
+\]
+The Gaussian sum here is below three by bounding
+the two tails geometrically on either the
+integer or half-integer lattice. The estimates
+give the claim from eight onwards. Each fixed
+lower cutoff in \eqref{eq:alldiscount} gives
+the same order as the bound for $D_d$ as
+$d\to\infty$, using just a largest term.
+\end{proof}
+
+\subsection{Four-point binary blocks}
+
+\begin{lemma}\label{lem:squarefour}
+For a binary convolution block of size four,
+with strictly positive spectrum, in
+\cref{thm:evenmatching}, the ability to pair with
+any other binary convolution block implies the
+ability to stand alone.
+\end{lemma}
+\begin{proof}
+Let $A$ be the powered block there. Having a
+partner implies that $A$ is nonnegative and
+the two blocks have the same spectrum. If this
+spectrum is simple, permute the states in the
+second block to make the two blocks identical.
+Every permutation of the three nontrivial
+characters is induced by a linear change in
+$\mathbb F_2^2$. The paired factor after this
+column permutation commutes with $A$, so is
+symmetric by simplicity.
+
+Otherwise, since this component is connected,
+the eigenvalue one is simple. Name the other
+characters $X,Y,XY$ with eigenvalues
+$a^2,a^2,b^2$, $0<a,b\le1$. Nonnegativity
+at the displacement with two minus signs
+requires $2a^2\le1+b^2$. Fix the constants,
+put $b$ on $XY$ and use on $X,Y$ the matrix
+\[
+        a\begin{pmatrix}
+        \cos\theta&\sin\theta\\
+        \sin\theta&-\cos\theta
+        \end{pmatrix},\qquad
+   (\cos\theta,\sin\theta)=
+   \frac{(1-b,1+b)}{\sqrt{2(1+b^2)}} .
+\]
+This is a symmetric square root. Multiply any
+entry by four. If the displacement has equal
+signs, the result is $1+b\pm2a\sin\theta$.
+If the signs differ, it is $1-b\pm2a\cos\theta$.
+Both are nonnegative by the inequality for $a$.
+\end{proof}
+
+\begin{proof}[Upper constructions in \cref{thm:splitsize}]
+Start with the binary extremal actions at size
+$B_d$ from \cite[Theorem 4.1]{whole}. In any
+one codimension $j$, each type has multiplicity
+\[
+                         e_j=2^{1+\binom j2-j}
+\]
+on one side and zero on the other. The same
+side is used throughout the codimension. All
+proper restrictions are isomorphic. We add a
+common population and sometimes double both
+actions. Neither operation changes the prescribed
+equality of the $h$-image probabilities.
+
+With component preservation, add a single copy
+of every nonsingleton type. Every type on one
+side is present on the other, except possibly
+singletons. Hence the decisions agree, since
+each walk component is tested separately. A
+singleton with the pilot contributes at most
+a two-point walk and always passes.
+
+For unrestricted roots with the pilot, double
+both of these actions. If the subgroup of active
+words projects onto a proper subgroup of the
+original binary group, the restrictions are
+isomorphic even with the pilot. Otherwise that
+active subgroup is the full product or the graph
+of a linear map to the pilot group. In the first
+case each original orbit of size $2^j$ gives
+one component of size $2^{j+1}$. In the second
+it gives two identical components of size $2^j$.
+In either case components coming from different
+sizes cannot pair. For each fixed $j>0$ the two
+inventories are both positive even multiples
+of the same list, one occurrence of each type
+before repetition. Thus \cref{thm:evenmatching}
+gives identical answers. For odd splits repetition
+has no effect either.
+
+Without the pilot add two copies of each type
+of codimension at least two to the original
+pair, without doubling. Proper restrictions
+again agree. On the full group each size can
+be treated separately. Singleton and two-point
+components always pass. The four-point types
+are all present and \cref{lem:squarefour} makes
+multiplicities immaterial. At every larger size
+$e_j$ is even, so use the even repetition argument.
+Extra common fixed points never alter these
+examples, with or without the pilot.
+\end{proof}

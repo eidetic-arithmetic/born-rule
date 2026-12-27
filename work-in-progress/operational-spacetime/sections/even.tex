@@ -1,0 +1,144 @@
+\section{Even subdivisions can pair disconnected components}
+\label{sec:even}
+
+An even denominator creates a new way to pass a
+split test. Two different components can exchange
+their records on each substep. This gives a finite
+matching criterion and changes what is observable.
+
+\begin{theorem}[A matching for reversible roots]\label{thm:evenmatching}
+Let $P$ be symmetric stochastic with strictly
+positive spectrum, $p,s\ge1$ integers and set
+$A=P^{p/s}$. The answer at $(p,2s)$ is no if
+$A$ has a negative entry. Otherwise take the
+connected components of the positive support
+of $P$, with respective blocks $A_i$ of $A$.
+The answer is yes exactly when these components
+partition into the following types.
+\begin{enumerate}
+\item Single components with $A_i=R_i^2$ for a
+symmetric stochastic $R_i$.
+\item Pairs admitting a square doubly stochastic
+matrix $Z$ with
+\begin{equation}\label{eq:paircomponents}
+             A_i=ZZ^\top,\qquad A_j=Z^\top Z.
+\end{equation}
+\end{enumerate}
+
+In particular for two copies of a device it
+suffices and is necessary that the components of
+\emph{one} copy admit a permutation matching each
+component to a compatible one in
+\eqref{eq:paircomponents}, allowing the component
+itself. All positive even numbers of copies give
+identical answers to all split tests.
+\end{theorem}
+\begin{proof}
+For a symmetric root $R$ the matrix $R^2$ is
+positive semidefinite, so $R^{2s}=P^p$ forces
+$R^2=A$. This also suffices. If $A$ is nonnegative
+it has the same components as $P$ because each
+matrix is a polynomial in the other. In a connected
+undirected graph of positive entries, even walks
+connect either all vertices or the two colour
+classes separately, according as there is an odd
+closed walk or none. Thus each component of $R$
+either gives a single square or pairs two blocks
+with off-diagonal matrices $Z,Z^\top$. The matrix
+$Z$ is square by invertibility and doubly stochastic
+by symmetry of $R$ and its row sums. Conversely
+these blocks assemble to a root.
+
+A partition on any number of identical copies
+gives a permutation of all component occurrences
+by interchanging pairs and fixing singletons.
+Each matched pair is compatible, and a singleton
+is compatible with itself. Projecting to one
+copy gives Hall's inequalities for the bipartite
+compatibility graph on two lists of components.
+Indeed take all copies of a subset on the left,
+bound their number by all copies of its neighbours
+and cancel the common multiplier. A perfect
+matching on this graph pairs two copies, hence
+also any even number. Odd-denominator tests are
+unchanged under copying by uniqueness of the root.
+\end{proof}
+
+\subsection{A rational transition that detects parity}
+
+We exhibit the phenomenon for a genuine symmetric
+word menu. All matrices below on five states
+are real. Use the column vectors
+\[
+ \begin{aligned}
+ r&=(5,-5,1,2,-3)^\top,\qquad u=(1,-1,0,-2,2)^\top,\\
+ v&=(0,0,5,-4,-1)^\top,\qquad \mathbf1=(1,1,1,1,1)^\top .
+ \end{aligned}
+\]
+Put
+\begin{equation}\label{eq:evenexample}
+ \begin{aligned}
+ S&=25(\mathbf1\mathbf1^\top-5I)+rr^\top,
+       &K&=uv^\top-vu^\top,\\
+ Z&=I+\epsilon(S+K),
+       &\epsilon&=10^{-4},\qquad P=ZZ^\top .
+ \end{aligned}
+\end{equation}
+The skew matrix $K$ annihilates $\mathbf1,r$,
+so it commutes with $S$. The off-diagonal entries
+of $S$ dominate the absolute entries of $K$,
+strictly except between the first two positions
+where both vanish. Consequently $Z$ is doubly
+stochastic, $P=Z^\top Z$ has strictly positive
+entries, and every $P_{ii}>0.98$.
+
+\begin{proposition}[One copy fails, two pass]\label{prop:evenexample}
+For the transition \eqref{eq:evenexample} the
+question $(1,2)$ succeeds on a disjoint union of
+identical copies precisely when the number of
+copies is even.
+\end{proposition}
+\begin{proof}
+Write $\Pi$ for orthogonal projection onto the
+plane of $u,v$. Its Gram determinant is $384$,
+so $K^2=-384\Pi$. The eigenvalues of $I+\epsilon S$
+are $1$ on the constants, $1-61\epsilon$ on
+$r$, and $1-125\epsilon$ on their orthogonal
+complement. Hence
+\[
+       P=(I+\epsilon S)^2+384\epsilon^2\Pi,\qquad
+       P^{1/2}=I+\epsilon S+\gamma\Pi
+\]
+where $\gamma>0$. Since $\Pi_{12}=-42/384$, the
+principal square root has a negative entry.
+
+Suppose a symmetric stochastic $R$ squares to $P$.
+It commutes with $P$ and preserves the simple
+eigenline of $r$. Thus $Rr=\pm(1-61\epsilon)r$.
+The squared norm of row $i$ exceeds $0.98$, so
+some entry there exceeds $0.98$. Then $(Rr)_i$
+is within $0.2$ of the corresponding coordinate
+of $r$, since its range has length ten. As all
+coordinates are distinct integers, that coordinate
+must equal $\pm r_i$ with the indicated global
+sign. A negative sign fails at $r_i=1$. With
+positive sign all heavy entries are diagonal.
+Strict diagonal dominance gives positive spectrum,
+contradicting the failure of the principal root.
+Each component must therefore be paired. Use
+$Z$ in \eqref{eq:paircomponents} for any pair.
+\end{proof}
+
+This example is available on the natural action
+of the symmetric group on five letters. Indeed
+$4P-3I$ is rational doubly stochastic. Decompose
+it into a rational mixture of permutations by
+successive matchings and average with the inverse
+mixture by symmetry. Hold with probability $3/4$.
+To see an additional quotient, take also a binary
+factor with its own flip control and use the same
+menu without flipping. The transitive ten-point
+product action now passes since it contains two
+walk components. Adding the five-point quotient
+where the flip is trivial makes the test fail.
+All odd splits agree by \cref{thm:splitactions}.

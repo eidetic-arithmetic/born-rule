@@ -1,0 +1,199 @@
+\section{Four letters for spatial holonomy}
+\label{sec:fourletters}
+
+With three observed spatial dimensions we can price the
+experiment in \cref{thm:loopread} exactly. A letter is a marked
+loop in a common frame. In the two-sided experiment its two
+stored ends can exchange roles. In the forward experiment the
+experimenter can read only traces of positive words. We allow
+arbitrary repetitions and charge them at full length.
+
+\begin{theorem}[Shortest trace tests]\label{thm:fourletters}
+The least worst-case maximum length determining a tuple of
+$m$ orthogonal three-dimensional matrices up to a common
+change of frame is as follows. The same frame change can
+always be taken proper.
+\[
+\begin{array}{lccc}
+\toprule
+ & m=1 & m=2 & m\ge3\\
+\midrule
+ SO(3),\ \text{two-sided} &1&2&4\\
+ O(3),\ \text{two-sided} &3&3&4\\
+ SO(3),\ \text{forward} &1&3&5\\
+ O(3),\ \text{forward} &3&3&5\\
+\bottomrule
+\end{array}
+\]
+At the tabulated length, $\Theta(m)$ exact trace queries
+suffice and are necessary with adaptation. Without adaptation
+the cost for large $m$ is $\Theta(m^3)$, also if the length
+is increased by any fixed factor.
+\end{theorem}
+
+For comparison Procesi's polynomial generators for general
+matrices under orthogonal conjugation include a bound of seven
+in size three \cite[Theorem 7.3]{procesi}. Here we ask for
+separation on orthogonal tuples. The usual sign of an ordered
+triad, as in the Pauli probe of \cite{voltwotriad}, has to
+work even when some axes have no observable arrow.
+
+\begin{proof}
+Replace each $A_i$ by $R_i=(\det A_i)A_i$ after recovering
+the signs by three powers if needed. The individual traces
+give the rotation angles $\theta_i\in[0,\pi]$. Discard identities.
+Write $u_i$ for a unit axis, directed by the right-hand rule
+except at a half turn where either sign is possible. With
+$c_i=\cos\theta_i$, form
+\[
+ P_i=u_i u_i^t=\frac{R_i+R_i^{-1}-2c_i I}{2(1-c_i)},\qquad
+ L_i=[u_i]_\times=\frac{R_i-R_i^{-1}}{2\sin\theta_i}
+\]
+where $[u]_\times x=u\times x$ and $L_i$ is used only at
+directed axes. In traces each factor costs one two-sided
+letter by expansion. A conjugation can be made proper by
+multiplying the conjugator by $-I$.
+
+\claim{Lines.}
+Put $g_{ij}=u_i^t u_j$. Traces of two and three projectors
+give $g_{ij}^2$ and $g_{ij}g_{jk}g_{ki}$. These determine
+the Gram matrix up to separate axis signs. Indeed join indices
+for nonzero dot product. Every chordless cycle of length at
+least four has Gram determinant zero by rank. In its
+permutation expansion only the two directed cycles depend
+on more than squares, and these have the same signed term.
+This determines their product of entries. A chord splits
+a longer cycle into two, with the chord squared in the
+product. Thus every cycle sign is determined. Choosing the
+axis signs along a spanning forest now determines all the
+entries. Gram factorization aligns the lines by a proper
+rotation.
+
+\claim{Arrows.}
+Compare the two aligned systems. Each directed axis has
+a possible reversal $\epsilon_i$. An orthogonal map preserving
+each line acts by a common sign on the span of each connected
+component, since nonorthogonal lines require the same sign.
+These spans are mutually orthogonal. We must realize the
+required reversals with total determinant one.
+
+In a component of rank at most two all directed signs agree.
+Indeed
+\[
+ \tr L_i L_j=-2g_{ij},\qquad
+ \tr L_i L_j P_k=g_{ik}g_{jk}-g_{ij}.
+\]
+Two orthogonal lines connected in a plane have a common
+nonorthogonal neighbour, since the component then contains
+a third distinct line. Either identity with nonzero value
+forces agreement.
+
+In a connected component of rank three every directed sign
+must be positive. Fix a directed $i$. If $u_i,u_j,u_k$ are
+independent with $g_{jk}\ne0$, use
+\[
+             \tr L_i P_jP_k=g_{jk}\det[u_i,u_j,u_k].
+\]
+Otherwise group the lines having nonzero projection to
+$u_i^\perp$ by parallel projections. There are at least
+two classes. No edges run between different classes by
+the failed condition. Connectivity therefore gives in
+each class a neighbour of the line of $i$. Take two such
+neighbours $j,k$ from different classes. Now use
+\begin{equation}\label{eq:fourletters}
+       \tr L_i P_jP_iP_k=g_{ji}g_{ik}\det[u_i,u_j,u_k]\ne0 .
+\end{equation}
+If either neighbour is itself directed, its sign is already
+forced by the preceding three-factor test using the other
+neighbour and $i$. The dot product forces the sign at $i$
+as well. Hence \eqref{eq:fourletters} is only needed with
+two half turns.
+
+In lower total rank use the unused orthogonal complement
+to fix the determinant. At full rank split as two plus one,
+the sign on the plane contributes determinant one. A directed
+axis on the remaining line has its sign forced by two
+independent nonorthogonal lines in the plane and the
+three-factor test. For three orthogonal line components
+choose any unprescribed sign to fix parity. If all carry
+arrows, their parity is fixed by
+$\tr L_i L_j L_k=-\det[u_i,u_j,u_k]$. This proves sufficiency
+using only words on at most three distinct indices. For
+two indices just the squared dot and, when applicable,
+the directed dot suffice.
+
+\claim{Forward words.}
+In a trace we may reverse order and invert every letter.
+Through length three at most one inverse remains after
+this choice. Cayley--Hamilton gives
+$R^{-1}=R^2-(\tr R)R+(\tr R)I$, at a cost of one extra
+letter. In \eqref{eq:fourletters} the two half turns are
+self-inverse, so again at most one extra letter is needed.
+
+\claim{Necessity.}
+The two cyclic shifts with opposite determinant in
+\cref{thm:loopread} require three powers. Individually
+specified proper rotations can have arbitrary relative
+angle between their axes. For two forward letters take
+both angles $2\pi/3$ and choose directed dot $g=0$ or $2/3$.
+The mixed trace is $(1-3g)^2/4-1$ in either case, by the
+rotation formula.
+
+For the obstruction on three letters let $A$ cycle the
+three coordinate vectors in order, and $B,C$ be half turns
+about the first two axes. Replace $A$ by $A^{-1}$. A proper
+rotation preserving the other two lines is a diagonal sign
+matrix of determinant one. It cannot reverse $(1,1,1)$.
+In any word with only one cyclic block of $A$ letters,
+allowing inverses, the remaining product is symmetric since
+$B,C$ commute. The trace is unchanged. This covers length
+three. At forward length four the only additional case is
+$A S A T$ with $S,T\in\{B,C\}$. Transposition and cyclicity
+again give equality. All proper subtuples are conjugate,
+since a half turn about an axis perpendicular to both
+$(1,1,1)$ and the one retained coordinate axis reverses
+the first and preserves the second as a line.
+
+\claim{Number of readings.}
+A fixed list must cover each triple together in some word.
+Put the obstruction on those three indices and set every
+other letter equal to the identity. A bounded-length word
+covers only boundedly many triples. Conversely our list on
+all triples costs $O(m^3)$.
+
+Adaptively retain a basis among the matrices already read
+for their real linear span, of size at most nine. For each
+new letter read the tabulated tests on it and the retained
+basis, and conjugate a solution so the old basis agrees
+exactly. All earlier matrices remain determined by their
+linear combinations. This is a constant number of tests
+per step, using the appropriate smaller entries for $m<3$.
+Equivalently one can solve the finite polynomial equations
+over the reals in exact arithmetic. Every index must occur
+at least once even on the identity transcript, giving the
+matching order.
+\end{proof}
+
+\begin{corollary}[Shortest station walks]\label{cor:fourstations}
+With $N$ stations, in the two-sided trace experiment of
+\cref{thm:loopread} in three dimensions the sharp universal
+length is $4N$. It suffices to make $O(m)$ adaptive readings
+for $m$ edges outside a spanning tree. The lower bound holds
+even with orientation-preserving transfers, strong connectivity
+and an arbitrary number of shorter readings.
+\end{corollary}
+\begin{proof}
+In tree frames, read any $l$ letters by joining each
+non-tree traversal directly to the next along the tree,
+cyclically. Each join costs at most $N-1$ edges, for a
+total of at most $lN$. This also improves the general
+bound to $N(2d^2-1)$.
+
+Join two ends by a path of $N-1$ identity steps with
+both orientations available. Put the loop $A$ at one
+end and $B,C$ at the other, as in the obstruction above.
+A distinguishing walk must have at least two nonempty
+blocks at each end in cyclic order, hence at least four
+full crossings and four loop uses. For $N=1$ the same
+three loops share one station. This gives the lower bound.
+\end{proof}

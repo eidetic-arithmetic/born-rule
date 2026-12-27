@@ -1,0 +1,313 @@
+\section{Keeping joint conservation beyond flat space}\label{sec:nonlinearward}
+
+The preceding obstruction concerns the \emph{operator}
+measured by the packet experiment. There is a separate
+consistency question for its mean. Can the stable
+inverse be used in the very equation which transports
+the occupied signal, even at finite gauge and
+gravitational amplitudes? A replacement made on the
+two physical polarizations separately would give
+no reason for the new induced current to gravitate
+correctly. We construct a joint retarded mean and
+locate a choice it requires. In the next section we
+will solve it order by order at fixed occupation
+strength.
+
+\subsection{A retarded second difference on curvature}
+
+Use the compact pulse chart of \cref{th:descent}.
+Let
+\begin{equation}\label{eq:twokernels}
+   K_1=\mathcal F,\quad K_2=C_g,\qquad
+   N_1=M_{T_W},\quad N_2=B_2 .
+\end{equation}
+Use the spacetime pairings $(\, ,\,)_{i,b}$ of
+\eqref{eq:threeprices} so that $N_i=(K_i,K_i)_{i,b}$.
+These include the $-1/4$ and the charge form for
+$i=1$. For metric differentiation we may use the
+whole bundle of covariant tensors of rank four for
+$i=2$. There is no positivity assumption on these
+contractions.
+
+Define a second difference of a section at $x$ by
+moving to both ends of the short radial geodesic
+with initial velocities $\pm v$, reading the section
+there and bringing it back by parallel transport.
+Use the transports of the endpoint experiment on
+each index and the adjoint transport on the charge.
+Subtract twice the central value, take the quadratic
+part, and close with the inverse metric at $x$.
+The resulting operator is exactly
+\[
+                         P_i=\nabla^\mu\nabla_\mu .
+\]
+Indeed differentiation along the radial geodesic
+after parallel return is covariant differentiation
+along it, and the acceleration is zero. Polarization
+and contraction give the formula. This rule uses
+the values themselves without any volume factor at
+the two ends. It specifies what goes inside the
+function of a wave operator. Gauge and coordinate
+invariance alone do not specify this rule.
+
+For $s\ge0$ solve with zero past and define
+\begin{align}
+  (P_i+s)U_{i,s}&=K_i, \notag\\
+  X_{i,s}(u)&=\left.\partial_b\left[
+       2(U,K_i)_{i,b}-(U,(P_i+s)U)_{i,b}\right][u]
+                                      \right|_{U=U_{i,s}} .
+                                                    \label{eq:retpartial}
+\end{align}
+The second line means integrate the varied density,
+varying at fixed $U$ with a compact test $u$. The
+unvaried integral need never exist. Taking a total
+derivative through a retarded solution in an
+integrated action would also give the wrong response.
+
+\begin{lemma}[Conservation and subtraction]\label{lem:retpartial}
+Each $X_{i,s}$ is a smooth real density in the dual
+of the two neutral fields with retarded variations.
+It annihilates their joint infinitesimal symmetries.
+On compact sets, with all smooth derivatives and
+smooth parameter variations,
+\begin{equation}\label{eq:decayX}
+  X_{i,s}=O(1)\quad(s\downarrow0),\qquad
+  X_{i,s}=\dd N_i/s+O(s^{-2})\quad(s\to\infty).
+\end{equation}
+At the empty background $X_{i,s}=0$. Its derivative
+is the retarded multiplier
+\[
+                   \frac{T_W H}{s+z},\qquad
+                   \frac{J}{s+z},
+\]
+respectively, with zero in all other blocks.
+\end{lemma}
+\begin{proof}
+The connection is compatible with each pairing.
+Hence $P_i$ is formally self-adjoint. A compact
+coordinate or internal variation applied to all
+entries of the varied expression gives zero by
+invariance. Its $U$ part is the pairing of the
+compact variation of $U$ with $2(K_i-(P_i+s)U)$,
+which vanishes. This proves the joint Ward identity.
+It includes the stress from varying the transport,
+the metric contractions and the wave operator in
+the \emph{charge} equation.
+
+Use the smooth retarded Cauchy problem on compact
+causal regions between the early flat cut and the
+tests. Integration by parts against $u$ uses only
+finitely many derivatives of $U$ there. Cauchy
+dependence gives smoothness and the small $s$ bound,
+also for variations which satisfy the differentiated
+wave equations. For the other end use the identity
+\begin{equation}\label{eq:largemass}
+ U_{i,s}=\sum_{j=0}^{m-1}\frac{(-P_i)^j K_i}{s^{j+1}}
+        +s^{-m}(P_i+s)_{\rm ret}^{-1}(-P_i)^m K_i .
+\end{equation}
+Here each coefficient vanishes in the past.
+
+For clarity, the massive inverse on a bounded slab
+costs at most a fixed power of $s$ at each fixed
+derivative order, independent of $m$. Use a positive
+Euclidean norm on the components in a local frame.
+In a normal time and spatial gradient reduction of
+the wave equation for $w$, include $\sqrt s\,w$
+in the energy for $s\ge1$. The two terms coupling
+the normal derivative to this component are opposite
+with equal lapse factor. Their order $\sqrt s$ cancels
+in the energy derivative. All undifferentiated
+connection and metric terms left in this estimate
+are bounded uniformly on a small smooth family of
+slabs. After spatial commutation, derivatives on
+coefficients in the massive coupling cost at worst
+$\sqrt s$ on \emph{lower} orders. The principal
+first-order commutators have the usual energy bound
+at the same order. Thus Gronwall and induction give
+polynomial bounds, including time derivatives from
+the equations and parameter derivatives by the
+inhomogeneous equations. We can take compactly
+supported data and right sides with a common spatial
+bound on the slab by finite propagation. Sobolev
+embedding gives the asserted local smooth bounds.
+Taking $m$ arbitrarily large now gives
+$U=K_i/s+O(s^{-2})$ to every required order.
+In \eqref{eq:retpartial} the two cross terms and the
+variation of the mass pairing give precisely
+$\dd N_i/s$. The differential part in the second
+pairing starts at $s^{-2}$.
+
+At empty data only the variation of $U$ in the
+cross term $2(U,D K_i[u])$ contributes. All flat
+derivatives commute with the scalar retarded inverse.
+Apply \eqref{eq:calsymbol}.
+\end{proof}
+
+\subsection{Use the same finite occupation}
+
+Use the common comparison of \cref{th:blindphase}.
+Choose $T_W$-orthonormal axes and write
+\[
+  a_1=6\pi/d,\quad c_1=1/(24\pi^2),\qquad
+  a_2=\pi,\quad c_2=d/(1280\pi^2).
+\]
+Let $\mathsf B_i$ denote the two kinetic coefficients
+$B$ of \cref{th:gain} at the specified $t>0$.
+Set $\nu_i(s)=h_i(s)^2/s^i$. Define
+\begin{align}
+ L_i(b)&=tc_i\int_0^\infty\left(
+          \frac{\dd N_i}{s+\mu_*^2}-X_{i,s}\right)\dd s,
+                                                         \notag\\
+ \mathcal R(b)&=t\mathcal A_b-L_1(b)-L_2(b).
+                                                   \label{eq:restvac}
+\end{align}
+Write $Z$ for the incoming packet (previously $z$),
+$p_Z=P_-Z$, $q_Z=(1-P_-)Z$. Use its admitted graph
+with $\|q_Z\|<1$ and $X_u=S_b^*D_u S_b$. In angular
+units put
+\begin{align}
+ \mathcal M_Z(b)[u]&=i(Z,X_u Z)
+             -\frac{it(p_Z,X_u p_Z)}{1-\|q_Z\|^2},
+                                                    \notag\\
+ \mathcal E_*(b,Z)&=2\pi\,\dd\!\int\rho R_g\,\dd^4x
+                 -\mathsf B_1\,\dd N_1 +\mathcal M_Z(b)
+                 +\mathcal R(b)
+                 -\sum_{i=1}^2\int_0^\infty
+                              \nu_i(s) X_{i,s}\,\dd s .
+                                                  \label{eq:finiteE}
+\end{align}
+The signal is the solution of \eqref{eq:weyl} from
+$Z$ in this very $b$. The intact measured equation
+\eqref{eq:meanreaction} in these units and on the
+Weyl solution would use $a_1$ for $\mathsf B_1$
+and $L_1+L_2$ in place of the last, negative sum.
+This follows from $\mathcal B=T_W/d$,
+\cref{eq:force,eq:realhole}. Thus the replacement
+can be made at just one site in the calculation,
+the two curvature kernels including the vector
+kinetic coefficient.
+
+\begin{theorem}[A covariant mean with the stable derivative]\label{th:jointmean}
+At fixed $t>0$, in particular for the full occupation
+$t=1$, \eqref{eq:finiteE} is a smooth retarded density
+obeying the joint Ward identity at every pulse.
+The retained remainder $\mathcal R$ is invariant as
+an integrated one-form under all rigid dilations of
+the experiment. Its value and first derivative at
+the empty flat background vanish. At $Z=0$ the
+derivative of $\mathcal E_*$ there has exactly the
+stable physical inverse \eqref{eq:clean}, with
+the massless scalar constraint of \cref{sec:ordered}.
+\end{theorem}
+\begin{proof}
+Both integrals in \eqref{eq:restvac} converge in
+the stated sense by \eqref{eq:decayX}. Both $\nu_i$
+are bounded at zero, and \eqref{eq:gainsize} gives
+$\int_1^\infty\nu_i(s)\,\dd s/s<\infty$. This proves
+the same assertion for \eqref{eq:finiteE}. The
+conservation and support statements follow from
+\cref{lem:retpartial,th:descent}, and the transported
+packet calculation in \cref{sec:reaction}.
+By \cref{eq:commonlog,eq:logsub} the empty derivative
+of $L_1+L_2$ exhausts that of $t\mathcal A$, and all
+three forces vanish there.
+
+In the dilation convention of \cref{sec:calibration},
+both $K_i$ acquire $r^2$ in components at the scaled
+point. Both wave operators acquire $r^2$ on the
+scaled argument. Thus the component solution at
+mass square $s$ is the unweighted scaled solution
+at $s/r^2$. In the integrated variation this gives
+\[
+        X_{i,s}(b_r)[u_r]=r^{-2}X_{i,s/r^2}(b)[u].
+\]
+The two $\dd N_i$ are invariant. Substitution in
+\eqref{eq:restvac} adds $2tc_i\log r\,\dd N_i$
+to $L_i$. By \cref{th:scaled} the same sum is added
+to $t\mathcal A$.
+
+At flat the gauge block is $T_W H$ times
+$-\mathsf B_1-\int\nu_1(s)\,\dd s/(s+z)$.
+On a unit transverse spatial polarization the two
+physical rows are therefore
+\[
+  \mathsf B_1 z+z\int_0^\infty\frac{\nu_1(s)}{s+z}\,\dd s,
+    \qquad
+  a_2 z-z^2\int_0^\infty\frac{\nu_2(s)}{s+z}\,\dd s .
+\]
+They equal $F_1,F_2$ by
+\cref{eq:requiredgain,eq:paidslope}. The Weyl block
+kills a trace and no scalar square has been introduced.
+This leaves $-2a_2 z$ on the transverse trace.
+\end{proof}
+
+At flat this mean therefore has the same linear
+commutator comparison and positive ordered readings
+as \cref{th:physicalcut}. The original $V_b$ continues
+to determine the entire finite remainder and the
+packet comparison. The \emph{total} mean has changed.
+A realization as the expectation of a new unitary
+experiment at arbitrary $b$ would be a further
+result. In particular \eqref{eq:retpartial} by itself
+does not provide quantum auxiliary fields of positive
+norm.
+
+\subsection{A decision visible in one mixed measurement}
+
+\begin{proposition}[The cubic choice]\label{pr:mixedchoice}
+Keep everything in \eqref{eq:finiteE} except replace
+$P_1$ by $P_1+\alpha R_g$ in both occurrences of
+$X_{1,s}$, with $\alpha$ real. All conclusions of
+\cref{th:jointmean} persist. Distinct $\alpha$ give
+different responses already with two connection
+inputs and one metric test. Using only the returned
+values in the second difference fixes $\alpha=0$.
+\end{proposition}
+\begin{proof}
+The added potential is symmetric, covariant, of
+weight two, and vanishes at flat. The same proof
+applies. Keep $g=\eta$ and vary the connection
+twice from zero. Before metric variation, $U$ is
+independent of $\alpha$ all along this family.
+In the twice differentiated response on a metric
+test $h$, the difference from $\alpha=0$ is exactly
+\begin{equation}\label{eq:mixedR}
+    -2\alpha\int_0^\infty(tc_1-\nu_1(s))
+     \big(U'_s[a],D R_\eta[h]\,U'_s[a']\big)_{1,\eta}\,\dd s,
+    \qquad U'_s[a]=(\Box+s)^{-1}_{\rm ret}\dd a .
+\end{equation}
+Use the same spatial potential in both slots, one
+constant unit internal direction, with time profile
+$e^{\lambda x^0}$, $\lambda>0$, in the causal past
+of the metric test. In that region $U'_s$ is just the
+electric field divided by $s+\lambda^2$. For a compact
+trace test $h=\phi\eta$, the scalar variation is a
+nonzero constant times $\Box\phi$. Its integral against
+$e^{2\lambda x^0}$ is nonzero for any nonzero nonnegative
+$\phi$. The electric contraction is nonzero. Finally
+\[
+   \lambda^2\int_0^\infty
+        \frac{tc_1-\nu_1(s)}{(s+\lambda^2)^2}\,\dd s
+                      \ \longrightarrow\ tc_1
+\]
+by $s=\lambda^2 v$ and bounded convergence against
+$(1+v)^{-2}\,\dd v$.
+
+These readings are limits of compact ones. Cut
+off the exponential smoothly far in the past with
+a fixed transition profile, also cutting off above
+the test. Use spatial cutoffs equal to one on the
+relevant finite past cones. On the test the retarded
+calculation is then exactly the spatially constant
+oscillator calculation. For each fixed $\lambda$
+its sine convolution converges by the integrable
+exponential tail. It is uniformly $O((1+s)^{-1})$
+by the bound by elapsed time for $s\le1$ and one
+integration by parts for $s\ge1$, using the uniform
+integral bound on the derivative of the truncated
+electric field in the past. This justifies the limit
+in \eqref{eq:mixedR}. Some finite test separates
+the choices. A pure second difference as defined
+above has no zeroth-order curvature potential in
+addition to the rough wave, proving the last claim.
+\end{proof}

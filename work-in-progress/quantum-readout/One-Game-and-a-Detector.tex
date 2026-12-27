@@ -12532,6 +12532,88 @@ using the conditional state assertion on each
 remaining copy. This proves all the claims.
 \end{proof}
 
+\subsection{How many places survive a change of experiment?}\label{s:clockcost}
+
+We can even compare the error in a particle
+photograph with the change of the local field
+reading. This matters when the screen was chosen
+for one experiment and only another is available.
+
+\begin{proposition}[A precision bound for changing instruments]\label{p:clockparticle}
+Use the data of Theorem~\ref{t:finiteclock}.
+Launch any fixed computably smooth compact packet
+$\psi$ in $B\setminus P$ and use bounded flight
+times $|t|\le T$. For nested screens as there
+and every measurable position function $|E|\le1$,
+\begin{equation}\label{eq:packetgap}
+  \left|\int_B E\left(
+           |e^{-\ii t H_1}\psi|^2-|e^{-\ii t H_2}\psi|^2
+                           \right)\dd x\right|
+                  \le C_{T,\psi}(r_1-r_2) .
+\end{equation}
+The constant is effective. On a screen made for
+Theorem~\ref{t:regularscreen} the local field
+reading therefore computes $v$ to $k$ places
+using only $k+O(1)$ binary places of that reading.
+The same precision transfer holds between any
+two of the perturbed field settings above. This
+bounds precision, leaving the classical search
+time unrestricted.
+\end{proposition}
+\begin{proof}
+Use $z=1+\ii y$ and
+$S_i(z)=(H_i-\ii z)^{-1}$, so
+$\|S_i(z)\|_{2\to2}\le1$. Factor the difference
+as in \eqref{eq:propagate}, with $1+\ii z$
+in place of $1-z^2$. Each outside factor is
+bounded on $L^\infty$ by $C(1+|y|)^2$ by
+the same mass-one resolvent estimate. Thus
+\[
+  |\langle h,(S_1(z)-S_2(z))g\rangle|
+   \le C(1+|y|)^4\|h\|_\infty\|g\|_\infty d
+\]
+by \eqref{eq:barrierclock}, where $d=r_1-r_2$.
+For $U_i(t)=e^{-\ii t H_i}$ integrate the
+Laplace transform of $\langle h,(U_1-U_2)\psi\rangle$
+by parts six times. The initial differences
+vanish since $H_i^j\psi=(-\Delta)^j\psi$.
+The resulting bound for the transform is
+\[
+ C(1+|y|)^{-2}\|h\|_\infty\|(-\Delta)^6\psi\|_\infty d .
+\]
+Use Fourier inversion for $0\le t\le T$, with
+the reversed sign for negative times. Each
+$U_i(t)\psi$ has a uniform $L^\infty$ bound by
+applying $R_i$ to $U_i(t)(1-\Delta)\psi$.
+Use these waves times $E$ or $\bar E$ for
+the bounded tests after subtracting the two
+products. This proves \eqref{eq:packetgap}.
+
+For the conversion choose $P$ containing all the
+finite outer screens of \eqref{eq:live}. Compute the
+local field reading on them until the gap from
+a supplied upper bound on the true reading is
+small enough, allowing strict slack for the
+precision of the supplied name. The comparisons
+\eqref{eq:compclock} and \eqref{eq:packetgap}
+now give the corresponding error in the photograph
+on the very same outer screen. The polynomial
+count reading $Q_K$ also works by the derivative
+bounds. To use fallible statistical estimates,
+one can use the terminating certificate protocol
+in Corollary~\ref{c:mpprobe} below. A fixed
+precision loss in the noiseless reduction does
+not itself bound the time of that protocol.
+\end{proof}
+
+The setting tolerances here ensure that the
+information persists. They do not permit an
+unknown apparatus drift to be ignored in decoding
+a number to unlimited precision. Nor do the
+estimates make a wall known only in Hausdorff
+distance a calibrated absorber. It is the
+capacity gap that controls this experiment.
+
 \section{Reading a wall with one nearby qubit}\label{s:ramsey}
 
 There is a causal way to interrogate precisely the
@@ -15450,6 +15532,1195 @@ places accounts for $|\alpha|^{-1}$ in
 Theorem~\ref{t:ramsey}. This proves the time
 claim.
 \end{proof}
+
+\section{Reading a volume density before a static field settles}\label{s:convex}
+
+There is a second use of the finite clock argument.
+In an uncut box we cannot order two arrangements
+of the same mass by inclusion. Instead subtract
+the \emph{linear} response to a change of density.
+At a smooth reference density it can be computed
+from the weak data, even when the actual reading
+cannot. What remains has a sign and measures the
+squared size of the change in the energy norm.
+This gives a bounded-time experiment for each
+of the nonexceptional couplings. It also yields
+a way of constructing a material for a specified
+instrument without having to solve a scattering
+problem for that instrument.
+
+Use a compact box $D$ strictly inside $B$ and a
+lab ball $L$ with closure in $B\setminus D$.
+Fix a nonnegative computably smooth $f$ compactly
+supported in $L$, with $\|f\|_2=1$. For a positive
+volume density $\mu$ supported in $D$ put
+\begin{equation}\label{eq:familywave}
+ \begin{split}
+   U&=1+\kappa N\mu,\qquad
+   L_\mu=-\Delta_B^D+\lambda\mu/U,\qquad
+   A_\mu^2=U^{-4} L_\mu,\\
+   g_\mu&=U^{-4} f,\qquad
+   n_\mu^2=\int_B U^{-4}|f|^2\dd x,\qquad
+   \mathcal H_\mu=L^2(B,U^4\dd x).
+ \end{split}
+\end{equation}
+We use $\mu$ also for its density. The two
+principal choices are
+\[
+  (\kappa,\lambda)=(0,1)
+             \quad\text{and}\quad
+  (\kappa,\lambda)=(4\pi,8\pi\xi).
+\]
+The first is flat space with the potential
+of Theorem~\ref{t:bulkcal}. The second gives
+the actual wave equation of \eqref{eq:mpwave}.
+The scalar return of a unit velocity packet is
+\begin{equation}\label{eq:volwave}
+ W_\mu(t)=n_\mu^{-2}
+     \langle g_\mu,\cos(tA_\mu)g_\mu\rangle_{\mathcal H_\mu}.
+\end{equation}
+All normalization and local profiles in this
+formula are computable from weak data. Indeed
+the kernel and all its derivatives are smooth
+at the required distances from $D$.
+
+\begin{theorem}[A finite clock for hidden self-energy]\label{t:volclock}
+Fix computable $\kappa\ge0,\lambda$ with
+$\Gamma=\lambda(\lambda+\kappa)\ne0$ and put
+$\sigma=\operatorname{sign}\Gamma$. There is
+a computable $M_*>0$ such that under
+$\|N\mu\|_\infty\le M_*$ one finite list of
+positive rational times $t_j$ and positive dyadic
+weights $p_j$ of sum one works for all these
+densities. In the flat case $(0,1)$ one can
+use \emph{any} prescribed finite potential bound.
+Set
+\begin{equation}\label{eq:volread}
+             P(\mu)=\tfrac12\left(1+
+                   \sigma\sum_j p_j W_\mu(t_j)\right).
+\end{equation}
+From a weak name the following are intercomputable.
+\begin{enumerate}
+\item The single number $P(\mu)$.
+\item The self-energy $I(\mu)$.
+\item The entire wave group $e^{-\ii t A_\mu}$.
+\end{enumerate}
+In particular the first two numbers are left
+\ce\ for computable weak data. Small enough
+perturbations of the times and weights preserve
+the conclusions, including averages with a
+computably given law on such settings. The clock,
+tolerances and bounds are effective independently
+of $\mu$.
+
+More precisely, for some effective $J_0\ge0$
+put
+\[
+          F(\mu)=P(\mu)+J_0\|N\mu\|_{L^2(B)}^2.
+\]
+One can take $J_0=0$ in the flat case. For every
+smooth reference density $\mu_0$ in the class
+and every $\mu$ in the class there are common
+effective constants $c,C>0$ with
+\begin{equation}\label{eq:energydefect}
+ c\, I(\mu-\mu_0)
+ \le F(\mu)-F(\mu_0)-F'_{\mu_0}[\mu-\mu_0]
+ \le C\, I(\mu-\mu_0) .
+\end{equation}
+Here $I$ on signed differences means squared
+whole-space dual gradient norm. The linear term
+at a computably smooth reference is uniformly
+computable from the weak data alone.
+\end{theorem}
+
+\subsection{The second variation seen by a static load}\label{s:convexstatic}
+
+We work first on a segment of smooth nonnegative
+densities, writing $\mu$ for a point of the segment,
+$\delta$ for the signed velocity and a dot for
+differentiation along it. Allow the support in a
+fixed slightly larger box $D'$ still separated
+from the lab and the outer wall, to permit
+mollification at the end. Write
+\[
+ P=N\delta,\qquad d=\|\nabla P\|_{L^2(\R^3)},\qquad
+ j=\|P\|_{L^2(B)}\le C d,\qquad
+ M=\sup_{\text{segment}}\|N\mu\|_\infty .
+\]
+Here $P$ with no argument denotes the potential
+of the change. By \eqref{eq:picone},
+$\int |P|^2\dd\mu\le M d^2$. Uniform constants
+below are effective from the fixed data, using
+the usual box Sobolev and Poincar\'e bounds.
+In the small-potential case first take $M\le1$
+and $|\lambda|M\le1/2$, so all spatial forms
+are uniformly coercive. We will decrease $M_*$ once
+more. For $(0,1)$ use positivity with arbitrary
+fixed $M$.
+
+Set
+\begin{equation}\label{eq:massres}
+   B_\mu(z)=L_\mu+z^2 U^4,\qquad
+   u=B_\mu(1)^{-1} f,\qquad
+   b(\mu)=\int_0^\infty e^{-t}W_\mu(t)\dd t
+                      =\langle f,u\rangle/n_\mu^2 .
+\end{equation}
+In particular $B_\mu(1)$ is a coercive operator
+$V\to V^*$ with $V=H^1_0(B)$ in the mass-one norm.
+
+\begin{lemma}[The sign of the static defect]\label{l:statdef}
+In the small-potential case let $u_0=(1-\Delta_B^D)^{-1}f$
+denote the empty-box solution. Then
+\begin{equation}\label{eq:statdef}
+  \frac12\ddot b =
+       \Gamma\|u_0 P\|_V^2+O(Md^2+dj),\qquad
+                       \|u_0 P\|_V\asymp d .
+\end{equation}
+Consequently there are effective $c,C>0$ with
+\[
+               c d^2-C j^2\le\sigma\ddot b\le C d^2
+\]
+for sufficiently small common $M$. For $(0,1)$
+one has $c d^2\le\ddot b\le C d^2$ for any
+fixed potential bound, with constants depending
+on that bound.
+\end{lemma}
+\begin{proof}
+Write $B_1=B_\mu(1)$ locally in this proof.
+For smooth inputs the ordinary derivative of
+the inverse gives
+\begin{equation}\label{eq:invdot}
+ \tfrac12\,\partial^2\langle f,u\rangle
+     =\langle\dot B_1 u,B_1^{-1}\dot B_1 u\rangle
+                     -\tfrac12\langle u,\ddot B_1 u\rangle .
+\end{equation}
+Here $\partial$ is the segment derivative and
+the first pairing uses duality. The two
+derivatives, written as multipliers, are
+\begin{align}
+ \dot B_\mu(z)
+   &=\lambda\delta/U-\lambda\kappa\mu P/U^2
+                        +4z^2\kappa U^3 P,\label{eq:dotmass}\\
+ \ddot B_\mu(z)
+   &=-2\lambda\kappa\delta P/U^2+
+        2\lambda\kappa^2\mu P^2/U^3+
+                        12z^2\kappa^2 U^2 P^2 .\label{eq:ddotmass}
+\end{align}
+
+\paragraph{Multiplier estimates.}
+For a bounded function $w$ write
+\[
+      m(w)=\|w\|_\infty+
+          \sup_{\|\varphi\|_V\le1}\|\varphi\nabla w\|_2 .
+\]
+This controls the multiplier norm on $V$ by
+the product rule and is submultiplicative.
+The Poisson test with $(U-1)|\varphi|^2$ used
+in \eqref{eq:mpex} gives $m(U-1)\le C M$.
+Indeed the source term is at most
+$\kappa^2 M^2\|\nabla\varphi\|_2^2$ and the
+cross term at most
+$2\kappa M\|\nabla\varphi\|_2\|\varphi\nabla U\|_2$.
+The same order holds for $m(U^{-1}-1)$.
+
+In the small-potential case $\|u-u_0\|_\infty\le C M$.
+In fact
+\[
+    (1-\Delta)(u-u_0)=-(\lambda\mu/U+U^4-1)u .
+\]
+The empty inverse against the absolute material
+term costs at most $|\lambda|M\|u\|_\infty$,
+and the other term costs at most $C M\|u\|_\infty$.
+Take $M_*$ small enough to absorb the sum.
+Test this equation with $(u-u_0)|\varphi|^2$.
+By \eqref{eq:picone} the source pairing is
+bounded by $CM^2\|\varphi\|_V^2$ and the gradient
+cross term is absorbed as before. Hence
+\begin{equation}\label{eq:mpmult}
+        m(u-u_0)+m(u/U-u_0)\le C M .
+\end{equation}
+Here $u_0$ has effective bounded derivatives on
+the closed cube, for example by the rapid sine
+series of the interior source.
+
+\paragraph{The two contributions at leading order.}
+Multiplication by a function of multiplier size
+$C M$ costs at most $C' M d$ on $\delta$ in $V^*$.
+Using \eqref{eq:dotmass}, \eqref{eq:mpmult} and
+Cauchy--Schwarz on $\mu$ gives
+\[
+          \|\dot B_1 u-\lambda u_0\delta\|_{V^*}
+                                            \le C(Md+j).
+\]
+In the empty equation
+\[
+       (1-\Delta)(u_0P)-u_0\delta
+                        = fP-2\nabla u_0\cdot\nabla P
+\]
+the right side has dual norm at most $Cj$ by
+moving the derivative off $P$. Moreover
+$B_1-(1-\Delta)$ has norm $O(M)$ from $V$ to
+$V^*$ by \eqref{eq:picone}. This proves
+\[
+        \|B_1^{-1}\dot B_1 u-\lambda u_0P\|_V
+                                          \le C(Md+j).
+\]
+The upper bound on $\|u_0P\|_V$ follows from
+$j\le Cd$. For the lower bound take a smooth
+cutoff $\chi$ equal to one near $D'$ and
+supported where $u_0$ has a known strictly
+positive lower bound. For each whole-space
+gradient test $\varphi$,
+\[
+   |\langle\delta,\varphi\rangle|
+    =|\langle\nabla P,\nabla(\chi\varphi)\rangle|
+    \le C\|u_0P\|_V\|\nabla\varphi\|_2
+\]
+by dividing by $u_0$ on this support and using
+the $L^6$ estimate. This proves comparability.
+
+Thus the first term of \eqref{eq:invdot} is
+$\lambda^2\|u_0P\|_V^2+O(Md^2+dj)$. In the
+second use
+\begin{align*}
+   \int P (u/U)^2\dd\delta
+       &= \int P u_0^2\dd\delta+O(Md^2)\\
+       &= \|u_0P\|_V^2
+          -\int_B P^2\big(u_0^2+|\nabla u_0|^2\big)\dd x
+          +O(Md^2).
+\end{align*}
+The first error follows by \eqref{eq:mpmult}
+on $\chi P$, and the equality is integration
+by parts. The remaining two terms of
+\eqref{eq:ddotmass} cost $O(Md^2+j^2)$ in the
+pairing. The second contribution to
+\eqref{eq:invdot} is therefore
+$\lambda\kappa\|u_0P\|_V^2+O(Md^2+dj)$, with
+the indicated positive sign on $\lambda\kappa$.
+
+Finally $n_\mu^{-2}=1+O(M)$, and its first
+and second derivatives cost $O(j)$ and $O(j^2)$.
+Indeed $P$ is harmonic on a fixed neighborhood
+of the lab and its derivatives there are bounded
+by constants times $j$ by interior averaging.
+The first derivative of $\langle f,u\rangle$
+is $O(d)$ by \eqref{eq:dotmass}. This proves
+\eqref{eq:statdef}. Choose $M_*$ small relative
+to $|\Gamma|$ and the comparison constants,
+then use Young's inequality on $dj$.
+
+\paragraph{No smallness for a positive flat potential.}
+Here $\dot B_1=\delta$, $\ddot B_1=0$ and
+$n_\mu=1$. We have $m(u)\le C_M$ by the sup
+bound and the same test with $u|\varphi|^2$.
+The source is bounded and the material term
+has good sign. On a fixed neighborhood of $D'$
+the effective lower bound \eqref{eq:lit} gives
+$m(\chi/u)\le C_M$, for $\chi$ chosen inside
+that neighborhood. Thus
+\[
+    \|u\delta\|_{V^*}\asymp d ,
+\]
+using the product rule and the cutoff equivalence
+of the dual norms in Theorem~\ref{t:bulkcal}.
+Equation \eqref{eq:invdot} and the common form
+bounds prove the remaining assertion. The same
+proof with $\dot B_1=\lambda\delta$ gives the
+bound without the $j^2$ loss also for the other
+flat cases $\kappa=0$, $\lambda\ne0$ under the
+smallness condition. There the lower bound on
+$u$ near $D'$ follows directly by the sup norm
+comparison with $u_0$.
+\end{proof}
+
+\subsection{Turning the second variation into a finite clock}\label{s:convexclock}
+
+\begin{lemma}[A uniform tail for the change in sensitivity]\label{l:voltail}
+On the smooth segments above, for $l=1,2$,
+\begin{equation}\label{eq:voltail}
+        |\partial^l W_\mu(t)|+
+        |\partial_t\partial^l W_\mu(t)|
+                       \le C e^{t/2}d^l,\qquad t\ge0 .
+\end{equation}
+At a computably smooth reference density the
+first variation on a fixed compact time interval
+can be computed uniformly from the weak data of
+the signed change with the above bounds. It is
+continuous for weak convergence of such changes.
+\end{lemma}
+\begin{proof}
+Take $z=1/2+\ii y$ and $Y=1+|y|$. The Laplace
+transform in \eqref{eq:volwave} is
+\begin{equation}\label{eq:vollaplace}
+          \frac{z}{n_\mu^2}
+                       \langle f,B_\mu(z)^{-1} f\rangle .
+\end{equation}
+We need bounds polynomial in $Y$, independent
+of the sup norm of the density. Write $B_z=B_\mu(z)$.
+The real part of its form divided by $z$ is
+\[
+     \tfrac12\big(|z|^{-2}\langle w,L_\mu w\rangle+
+                                 \|w\|_{\mathcal H_\mu}^2\big)
+\]
+on $w$. Hence $\|B_z^{-1}\|_{V^*\to V}\le C Y^2$
+and $\|B_z^{-1}\|_{2\to2}\le C$, by coercivity.
+In fact the first bound can be taken of order $Y$.
+For $u_z=B_z^{-1}h$ with $h\in L^2$,
+\begin{equation}\label{eq:volsize}
+                      m(u_z)\le C Y^2\|h\|_2 .
+\end{equation}
+Indeed the $L^\infty$ bound follows by applying the
+mass-one empty inverse to
+\[
+       h+(1-z^2U^4)u_z-\lambda\mu u_z/U .
+\]
+Use the box $L^2$ to $L^\infty$ estimate and
+absorb $|\lambda|M\|u_z\|_\infty$ as before.
+For the positive flat case use the mass-one
+\emph{loaded} inverse on $h+(1-z^2)u_z$ instead.
+It is dominated by the empty inverse on absolute
+values by the positive-part test. Smooth stages
+have bounded coefficients, so the initial sup
+norm is finite in either argument. For the
+gradient estimate test the equation against
+$u_z|\varphi|^2$ and take real parts. Bound
+$\int |h||\varphi|^2$ by $C\|h\|_2\|\varphi\|_V^2$,
+the material term by \eqref{eq:picone}, and absorb
+the cross term as before. For the $z^2$ term
+use
+$\int |u_z|^2|\varphi|^2\le
+\|u_z\|_\infty\|u_z\|_2\|\varphi\|_4^2$.
+This gives exactly \eqref{eq:volsize}.
+
+For two such solutions $u_z,v_z$ with loads
+of norm at most one (either may use $\bar z$),
+\eqref{eq:dotmass}--\eqref{eq:ddotmass} imply
+\begin{equation}\label{eq:volsize2}
+ \|\dot B_z u_z\|_{V^*}\le C Y^4 d,\qquad
+ |\langle v_z,\ddot B_z u_z\rangle|\le C Y^6 d^2 .
+\end{equation}
+For example the signed $\delta$ term in the
+first bound uses the multiplier $u_z/U$ on $V$.
+In the second use $\chi P$ in $V$ and the product
+of the two solution multipliers and $U^{-2}$.
+For the $\mu$ terms use $\int P^2\dd\mu\le Md^2$
+and \eqref{eq:picone}. The volume terms follow
+from $j\le Cd$ and the sup bounds. Differentiating
+the inverse twice as in \eqref{eq:invdot}, using
+the adjoint inverse on the left, now bounds
+the first and second segment derivatives in
+\eqref{eq:vollaplace} by
+$C Y^{11}d^l$ for $l=1,2$. For the double
+insertion the power is $1+4+2+4$. The same
+bound with $d^0=1$ holds for the transform
+itself.
+
+\paragraph{Recovering time derivatives uniformly.}
+Put $h_m=A_\mu^{2m}g_\mu$ for $0\le m\le8$.
+These are smooth tests supported in the lab.
+They are found recursively by applying
+$U^{-4}(-\Delta)$ there. Their $L^2$ norms
+and those of their derivatives of order $l=1,2$
+along the segment are bounded by $C_m$ and
+$C_m j^l$, respectively. This uses only the
+separation, the total mass bound and the
+harmonic estimates for $P$. A mass bound follows
+also from the potential bound by evaluation in
+a containing ball. Put
+$a_m=n_\mu^{-2}\langle f,h_m\rangle$ with the
+ordinary volume pairing. Subtract the polynomial
+\[
+           \sum_{m=0}^7 (-1)^m a_m t^{2m}/(2m)!
+\]
+from $W_\mu(t)$. The transform of the remainder
+is exactly
+\begin{equation}\label{eq:volrem}
+       z^{-16}\frac{z}{n_\mu^2}
+                      \langle f,B_\mu(z)^{-1} U^4 h_8\rangle ,
+\end{equation}
+by the scalar cosine identity or sixteen
+integrations by parts. By \eqref{eq:volsize2}
+and the bounds on both loads, its derivatives
+of orders $l=0,1,2$ are bounded by
+$C Y^{-5}d^l$. Fourier inversion therefore permits
+two segment derivatives and a time derivative.
+The derivatives of the polynomial also satisfy
+the required exponential bound. This proves
+\eqref{eq:voltail} without a time regularity
+assumption on a perturbed solution in the
+material.
+
+\paragraph{Why the tangent is available.}
+At a smooth reference with computable smooth
+data the inverse $B_z^{-1}$ on $L^2$ inputs is
+computable in $V$. For instance compress the
+form of $z^{-1} B_z$ to $V$ by its Riesz map
+and iterate $I-\alpha z^{-1} B_z$ in these
+coordinates with a sufficiently small positive
+step. The real lower bound and a norm bound
+give a computable contraction, and all smooth
+multipliers at this stage are computable.
+The output is computable also in the sup norm.
+Apply the empty mass-one inverse to the now
+known $L^2$ right side, using uniform sine
+approximation of the output by the summable
+squares of the inverse eigenvalues in dimension
+three.
+
+In the first derivative of \eqref{eq:volrem}
+the signed measure term of \eqref{eq:dotmass}
+is thus paired against computable continuous
+functions. The potential $P$ is computable in
+$L^2(B)$ from weak data and a common total variation
+bound. Cut the kernel smoothly at distance $r$,
+using its $O(\sqrt r)$ local $L^2$ norm uniformly
+in its center. In the lab all derivatives of $P$
+are even uniformly computable. This computes all
+first variation terms, including those of the
+loads and polynomial. The transform tail estimate
+is effective since $d$ has a common upper bound
+by the energy bounds on both positive measures.
+Truncate and integrate on a finite frequency
+interval. The same arguments show continuity
+for weak convergence, by uniform kernel
+approximation and dominated convergence. They
+define the linear term on differences with the
+limiting, possibly nonsmooth, density.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:volclock}]
+Choose $M_*$ and constants as in
+Lemma~\ref{l:statdef}. We can approximate
+$\ddot b$ by a convex combination of the second
+derivatives of $W_\mu(t)$ with error at most
+$\epsilon d^2$ for any prescribed $\epsilon>0$,
+using one finite clock independent of the segment.
+Indeed perform exactly the tail move, mesh
+quadrature and dyadic rounding in the proof of
+Theorem~\ref{t:finiteclock}, this time with
+\eqref{eq:voltail}. It justifies differentiation
+under the exponential integral too. The time
+derivative bound permits the stated perturbations
+by leaving slack. Take $\epsilon$ less than half
+the positive lower coefficient from
+Lemma~\ref{l:statdef}. The signed combination in
+\eqref{eq:volread} has second derivative at least
+$c' d^2-C'j^2$, and at most $C'' d^2$. In flat
+space with positive potential $C'=0$ is possible.
+Since the second derivative of the added term in
+$F$ is $2J_0 j^2$, an effective $J_0$ gives upper
+and strictly positive lower bounds proportional
+to $d^2$. Integrate twice on the unit segment to
+prove \eqref{eq:energydefect} for smooth densities.
+
+\paragraph{The exact physical operator at the limit.}
+Mollify a positive density using a smooth compact
+probability kernel. The support remains in $D'$
+at sufficiently small scales and the common Newtonian
+bound is preserved. By the proof of
+Theorem~\ref{t:bulkcal} the distances $d$ to
+the target tend to zero. We check convergence
+of the dynamics without assuming an effective
+rate. In general for two allowed densities,
+\begin{equation}\label{eq:weightcharge}
+ \left\|\mu_1/U_1-\mu_2/U_2\right\|_{V^*}
+                       \le C\sqrt{I(\mu_1-\mu_2)} .
+\end{equation}
+Use the multiplier bound on $1/U_1$ for the
+difference of measures and estimate the remaining
+pairing by
+\[
+ \kappa\left(\int |N(\mu_1-\mu_2)|^2\dd\mu_2\right)^{1/2}
+          \left(\int|\varphi|^2\dd\mu_2\right)^{1/2}
+\]
+on a test $\varphi$. The multiplier bound extends
+to the limit by the gradient convergence of the
+potentials, the common sup bound, and approximation
+first on smooth tests. These estimates apply
+directly to the densities since all the products
+have their volume meanings.
+
+Consequently the operators $L_\mu:V\to V^*$
+converge strongly, first on smooth tests by
+\eqref{eq:weightcharge} and then by the uniform
+form bound. The mass terms do also, by boundedness
+of the multipliers and $L^2$ convergence.
+Coercivity gives strong convergence of the
+solution operators. Identify $\mathcal H_\mu$
+unitarily with ordinary $L^2$ by multiplication
+by $U^2$. In these coordinates the mass-one
+inverse of $A_\mu^2$ is $U^2 B_\mu(1)^{-1}U^2$.
+It converges strongly. By spectral cutoff the wave
+groups and returns converge on compact time intervals.
+Thus \eqref{eq:energydefect} holds against the
+actual limiting density and actual wave experiment,
+by Lemma~\ref{l:voltail} for the tangent.
+
+\paragraph{Reading and computing the correction.}
+The smooth mollifications $\mu_i$ are computable
+from weak data alone. So are $F(\mu_i)$, the
+tangents $F'_{\mu_i}[\mu-\mu_i]$, and the added
+term in $F(\mu)$ by the truncated kernel argument.
+The numbers
+\[
+               F(\mu_i)+F'_{\mu_i}[\mu-\mu_i]
+\]
+are lower bounds for $F(\mu)$ tending to it,
+by \eqref{eq:energydefect}. Thus $P(\mu)$ is
+left \ce. A name of this number computes a
+sequence of smooth approximations with prescribed
+dual gradient norm error by the lower inequality.
+This gives $I(\mu)$. Conversely the self-energy
+gives a name in the dual norm as in
+Theorem~\ref{t:bulkcal}. Compute the weighted charge
+by \eqref{eq:weightcharge} on these approximants.
+The strong form action follows on smooth inputs
+by multiplying the charge, and on all inputs
+by the known form bound. Invert in $V$ as above
+and use the computable unitary identifications
+and the spectral calculus to obtain the group.
+It gives \eqref{eq:volread}. This proves all the
+equivalences.
+\end{proof}
+
+When $\kappa>0$ and $\Gamma=0$ the wave reading
+is computable from weak data alone.
+For $\lambda=0$ the gradient form is fixed. For
+$\lambda=-\kappa$ substitution by $U$ cancels
+the potential and gives the weighted gradient
+form by \eqref{eq:mpex}, with $4\pi$ replaced by
+$\kappa$. Its solver and both groups are computable
+from weak data as there. The term in $j^2$ in
+\eqref{eq:energydefect} is a weakly computable
+correction for changes of the metric and of
+the lab normalization. It is added by the analyst
+and never sent into the field.
+
+\subsection{Choosing the material for the detector}\label{s:volgame}
+
+Theorem~\ref{t:volclock} is a calibration result
+for an unknown material. We now specify the material,
+using the finite game and the detector. We do not
+need any spatial eigenfunction or the response of
+an infinite construction in this specification.
+
+\begin{theorem}[A finite wave experiment with the exact game bias]\label{t:volgame}
+Fix a nonexceptional pair $(\kappa,\lambda)$
+as in Theorem~\ref{t:volclock}, including either
+flat space $(0,1)$ or the charged-dust metric
+at any fixed computable $\xi\ne0,-1/2$. Fix
+the separated material and lab boxes and the
+test $f$ there. One can choose the following
+by algorithms.
+\begin{enumerate}
+\item A nonnegative density of arbitrarily small
+positive computable mass and arbitrarily small
+Newtonian bound in the material box. It has
+computable weak data, continuous potential and
+the Kato and protected smoothness properties
+of Theorem~\ref{t:kato}. In the gravitational
+case it gives the background of Theorem~\ref{t:mp}.
+\item A finite clock as in \eqref{eq:volread} and
+two positive integers $j\le m$ such that
+\begin{equation}\label{eq:volumevote}
+       \Prob\{\operatorname{Bin}(m,P(\mu))\ge j\}=v .
+\end{equation}
+\end{enumerate}
+Moreover there are smooth stages $\mu_i$ effectively
+specified in order, on which the left side increases
+to $v$. The probabilities for all sufficiently close
+computable clock settings on this same material
+have degree $\jump$. The only game information
+needed is the effective data of \eqref{eq:digits}
+and the strict margins.
+\end{theorem}
+
+\begin{proof}
+We use the positive second variation to find
+a direction of known gain at every smooth stage,
+however little mass remains to be moved. Work
+with the actual probability $P(\mu)$ of
+\eqref{eq:volread}, without the added $J_0$ term.
+
+\paragraph{A move and its price.}
+Start with a smooth compact density $\mu_0$
+equal to a small rational $\nu>0$ on a closed
+rational cube $D_0$ inside the material box.
+Choose it as in Theorem~\ref{t:kato}, with
+rational integral. Leave at least half the
+volume of $D_0$ available at all stages, by
+using that theorem's protection of the open
+covers with this volume budget. Denote the
+finite union of currently available rectangles
+by $D_i$. Use the moves \eqref{eq:kmove} on
+$D_i$ with a fraction $a>0$ of the initial
+height, a parameter $g>0$, and a fine mesh
+of side $b$. Use the smooth radial bump $W$ of
+\eqref{eq:softcell}. The change $\zeta_b$ has
+zero mass in each cell and converges weakly
+to zero for fixed $a,g$. Its energy, however,
+satisfies
+\begin{equation}\label{eq:movedcost}
+           I(\zeta_b)\longrightarrow
+                          \nu a |D_i|\,g\, I(W\dd x).
+\end{equation}
+
+Indeed a cell receives a bump of mass
+$M_b=\nu a\gamma_b b^3$ and radius $M_b/g$.
+Its self-energy is $M_b g I(W\dd x)$ by
+scaling. On the bump, the potential of the
+removed background in that cell costs
+$O(\nu a b^2)$, and the signed contributions
+of the other cells cost $O(\nu a b)$ in total,
+by the distance-shell estimate in
+\eqref{eq:selfcell}. Pairing the full change
+with the removed bounded density costs $o(1)$
+since $N\zeta_b\to0$ in $L^2(B)$ by weak
+transport. Summing over bumps proves
+\eqref{eq:movedcost}, including the factor
+$\gamma_b\to1$.
+
+By weak continuity at the fixed smooth stage
+the linear term of \eqref{eq:energydefect}
+tends to zero. So does the change of the added
+term in $F$. Consequently there is an effective
+constant $c_*>0$, independent of the stage and
+of $a,g$, such that
+\begin{equation}\label{eq:gain}
+  \liminf_{b\to0}\big(P(\mu_i+\zeta_b)-P(\mu_i)\big)
+                           \ge 2c_* a g .
+\end{equation}
+Use here the common lower bound on $|D_i|$,
+the chosen $\nu$ and the constant in
+\eqref{eq:energydefect}. We keep the sum of
+fractions below $1/4$ and use $g_i$ as in
+\eqref{eq:kcharges}, taking $\nu$ and $g_*$
+sufficiently small for the common potential
+bound by \eqref{eq:cellsup}. These choices
+precede the choice of $c_*$.
+
+In particular for any allowed fraction budget
+$a$ and desired increase $0<z<c_* a g$, a
+sufficiently fine mesh permits that increase
+to arbitrary positive tolerance using a
+fraction less than $a$. For a fixed mesh the
+reading is continuous in the fraction, also
+at zero, by the mass bound and common potential
+bound giving continuity in dual norm. At the
+full fraction the increase eventually exceeds
+$z$. Thus strict inequalities can be met by
+search over positive rational fractions and
+meshes. No rate of homogenization or even a
+formula for the limiting wave is required.
+
+\paragraph{An arbitrarily narrow probability interval.}
+We arrange $0<p_0=P(\mu_0)<1$ by retaining some
+weight on a short time with response strictly
+between $-1$ and $1$, as in
+Theorem~\ref{t:activesample}. The second derivative
+of $W_{\mu_0}$ at zero equals
+$-\|A_{\mu_0}g_{\mu_0}\|^2/n_{\mu_0}^2<0$.
+The added time and weight can be chosen
+computably within the quadrature slack of
+\eqref{eq:voltail}. Fix $\eta>0$ rational
+strictly within the game margins and put
+$Q_m(p)=\Prob\{\operatorname{Bin}(m,p)\ge j\}$.
+For any sufficiently large square $m$ choose
+$j$ with
+\[
+      K/\sqrt m<j/m-p_0<(K+1)/\sqrt m .
+\]
+Choose the positive integer $K$ large enough
+in terms of $\eta$. By the binomial bound
+\[
+   Q_m(p_0)<\eta,\qquad
+   Q_m(p_0+(2K+2)/\sqrt m)>1-\eta .
+\]
+Throughout this short interval $Q_m'\ge c_0\sqrt m$
+with effective $c_0>0$ independent of $m$.
+Indeed its derivative is $m$ times the probability
+of exactly $j-1$ in $m-1$ trials. By the factorial
+bounds of Stirling this last probability is at
+least $c m^{-1/2}\exp[-(m-1)D(q\Vert p)]$, where
+$q=(j-1)/(m-1)$ and $D$ is binary relative entropy.
+Here $D(q\Vert p)\le(q-p)^2/(p(1-p))$ by
+$\log x\le x-1$. The interval remains in a
+known compact subinterval of $(0,1)$.
+This proves the uniform derivative estimate.
+
+\paragraph{Following the witnessed scores.}
+Use $q_i$ and $\epsilon_i$ from \eqref{eq:kbudget}.
+Let $b_0'=1$ and $b_i'=q_i-q_{i-1}+\epsilon_{i-1}$
+for $i>0$. There is an effective upper bound
+for $\sum_i b_i'/g_i$ by the proof of
+\eqref{eq:kbudget}. Now fix $m$ large enough
+that
+\[
+     \sum_i a_i<1/4,\qquad
+       a_i=\frac{2 b_i'}{c_0\sqrt m\, c_* g_i}.
+\]
+Use smaller positive rational lower bounds for
+$c_0,c_*$ so all fraction budgets are rational.
+
+Write $p_i=P(\mu_i)$, kept in the short interval.
+If a rational upper estimate for $Q_m(p_i)$
+within $\epsilon_i/2$ is at least $q_i$, stay
+put. Otherwise find a rational fraction less
+than $a_i$ and a mesh $b\le 2^{-i-2}$ giving
+$p_{i+1}$ in the interior of the interval with
+\[
+    \max\{Q_m(p_i),q_i-\epsilon_i\}
+             < Q_m(p_{i+1}) < q_i .
+\]
+This is a strict finite search. Indeed the
+required increase of $Q_m$ is at most $b_i'$
+since $q_{i-1}-Q_m(p_i)\le\epsilon_{i-1}$
+after either choice, and at the first step the
+increase is at most one. By the derivative
+bound there is a target in the strict interval
+requiring an increase of $p$ of at most
+$b_i'/(c_0\sqrt m)<c_* a_i g_i$. Use
+\eqref{eq:gain} and the continuous fraction
+argument. The upper end remains available
+since $q_i\le v<1-\eta$. Thus
+$Q_m(p_i)\uparrow v$.
+
+The protected-region and convergence arguments
+after \eqref{eq:kmove} now apply without any
+auxiliary curve to control. The mass budget,
+mesh bound and $\sum g_i\le4g_*$ are the same.
+In particular there is absolute $L^1$ convergence
+and uniform convergence of Newtonian potentials.
+Dual norm convergence follows by pairing the
+difference of densities with its potential.
+This proves \eqref{eq:volumevote} and the
+regularity assertions, including the smooth
+neighborhoods of every computably compact null
+set. For the degree, $P(\mu)$ computes $v$
+by the finite polynomial, and its own upper
+bound in degree is $\jump$ by
+Theorem~\ref{t:volclock}. The same theorem
+applies to the perturbed clocks, also after
+the count test since the polynomial is strictly
+increasing with computable inverse. Finally the
+proof of Theorem~\ref{t:mp} uses just the stated
+convergences and energy degree. It applies to
+these stages with the same small mass and
+charge conclusions.
+\end{proof}
+
+\subsection{A finite quantum detector for this probability}\label{s:volcar}
+
+Here are two implementations of the linear wave
+as a one-particle law. It matters which inner
+products and which operations are assumed. In
+particular, in a curved example even the material
+term in the energy of an arbitrary test passing
+through the density can be noncomputable. We
+first give a version with a computable equal-time
+CAR space.
+
+\begin{theorem}[The finite detector in the volume model]\label{t:volcar}
+For the material of Theorem~\ref{t:volgame} there
+is a local first-order field law with a computable
+equal-time Hilbert space and nonnegative fermionic
+excitation energy. Bounded even mode operations in
+the exterior lab, fresh finite memory and a fixed
+finite propagation schedule give a binary report
+of probability exactly $v$ on every incoming
+state. The controls have computable smooth local
+profiles and computable finite bounds on the
+average energy added. One can use a common
+deterministic end time. The propagation speed
+is at most one in flat space and at most one
+in the optical metric of the dust model.
+\end{theorem}
+\begin{proof}
+For $\kappa=0,\lambda=1$ take $h=1$, $c=1$.
+In general choose
+\begin{equation}\label{eq:affinesquare}
+    h=1+a N\mu,\qquad
+           c=\lambda/U+a/h .
+\end{equation}
+For $\lambda\ge0$ use $a=0$. Otherwise take a
+positive rational $a>-\lambda$ and keep
+the common potential bound small enough that
+$c>0$ throughout. This is allowed before the
+material construction. Use the
+first-order block law \eqref{eq:mindirac} with
+\begin{equation}\label{eq:volfirst}
+ \begin{split}
+      T w &= \big(\nabla w-w\nabla\log h,\sqrt c\,w\big),\quad
+                         \dom T=H^1_0(B),\\
+      T &: \mathcal H_\mu\ \longrightarrow\
+           L^2(B,\C^3)\oplus L^2(\mu).
+ \end{split}
+\end{equation}
+The second component uses the material trace.
+Every space here has a computable presentation.
+In particular polynomials in the last space
+have computable Gram matrices in the sense of
+computable entries, and dense span by uniform
+approximation of continuous functions. One needs
+no decision of linear dependence. The two
+first-order summands have the ordinary orthogonal
+sum pairing independently of the coefficients
+in \eqref{eq:volfirst}.
+
+For smooth compact tests the product identity
+and $-\Delta h=a\mu$ give
+\begin{align*}
+  \|Tw\|^2
+    &=\int_B h^2|\nabla(w/h)|^2\dd x
+                                    +\int_B c|w|^2\dd\mu\\
+    &=\int_B |\nabla w|^2\dd x
+                                +\int_B (\lambda/U)|w|^2\dd\mu .
+\end{align*}
+Test the equation for $h$ with $|w|^2/h$.
+The multiplier estimate preceding \eqref{eq:mpmult}
+applies to $h$ too. Thus the identity holds on
+$V$ by density, and $T$ is closed since its graph
+norm is equivalent to the $V$ norm. The operator
+$T^*T$ is precisely $A_\mu^2$. For bounded
+Lipschitz multiplication by $\phi$ the commutator
+on the lower block is $w\mapsto(w\nabla\phi,0)$,
+of norm at most $\|U^{-2}\nabla\phi\|_\infty$.
+Duality gives the adjoint block. The weighted
+conjugation proof for \eqref{eq:walllaw} gives
+the speed bound, using optical lengths
+$\int U^2|\dd x|$. In the constructed material
+$U$ is continuous, so the optical distance to a
+closed set is locally Lipschitz with gradient
+bounded almost everywhere by $U^2$ by testing
+short line segments.
+
+The scalar corner of the propagator is again
+the cosine, now in $\mathcal H_\mu$. Use
+$(g_\mu/n_\mu,0)$ as both modes, including the
+sign $\sigma$ on reception. Its norm and the
+norm after applying the first-order generator
+are known from the lab alone, since the second
+component of $T w$ vanishes there. During a
+short local control window the profiles can be
+moved freely as in Theorem~\ref{t:car}. Indeed
+the coefficients in a neighborhood of these
+packets are computably smooth by separation.
+One can extend them smoothly with cutoffs to an
+ordinary box without the material component,
+keeping the weight uniformly positive. Its
+first-order group is computable, for the graph
+of the gradient is computed by the sine solver
+and the local lower order terms and metric weights
+act computably there. Equivalently compute the
+projection by the coercive normal equation for
+$T$ on $V$, as in \eqref{eq:massres}. Local
+uniqueness by finite speed gives the same moved
+profiles. Effective smoothness follows by applying
+the equation to spatial derivatives on the extended
+box away from its boundary. One may extend on a
+torus instead, commuting derivatives and integrating
+the ordinary energy estimates to any fixed order.
+
+Use the nonnegative particle and hole implementation
+and the fresh memory experiment as in
+Theorem~\ref{t:activesample}. The price of both
+rotations is controlled by the local generator
+norm just computed. The single conditional
+probability is \eqref{eq:volread}. The fixed
+count test gives \eqref{eq:volumevote}, and the
+same separate-component construction supplies a
+deterministic clock. The zero sector is harmless
+for bounded local operations. This proves the
+theorem.
+\end{proof}
+
+\paragraph{The law versus its implementation.}
+In flat space with $\lambda=1$, the entire
+forward graph on smooth scalar tests in
+\eqref{eq:volfirst} can be enumerated computably.
+The missing operation is completing the
+adjoint dynamics. In curved space the coefficient
+$U^{-1}$ on the material is fixed by the weak
+source through a singular integral. Its action
+in the material norm must itself be assumed.
+Indeed the integral of $1/U$ against $\mu$
+already gives the self-energy, using the
+capped kernels as in \eqref{eq:mpenergy} and
+the two-sided derivative bound of the reciprocal
+on $[1,\|U\|_\infty]$. We use the exact local
+law through the material and make no preparation
+of a vector involving this integral. All gates
+are on the other side of a positive distance
+from it.
+
+\paragraph{An option with discrete positive frequencies only.}
+One may instead use the same construction with
+$T$ the identity from its dense domain $V$ in
+$\mathcal H_\mu$ to the energy space
+$\mathcal E=(V,\langle\,\cdot\,,L_\mu\,\cdot\,\rangle)$,
+where the pairing means the spatial form.
+It is closed and onto, and $T^*T=A_\mu^2$.
+There is no zero sector. In the two components
+$(v,w)$ the second solves the wave equation with
+initial velocity $-\ii v$, and $v(t)=\ii\dot w(t)$.
+Consequently the evolution has the same speed.
+For the constructed material use the smooth-stage
+limit in Corollary~\ref{c:mpprobe} and
+Theorem~\ref{t:volclock}, first for the displacement
+in $L^2$ and then by distributional time differentiation
+for the velocity. The energy inner product pairs
+disjointly supported test functions to zero.
+The positive frequencies grow at least as a constant
+times the cube Dirichlet frequencies by the form
+bounds and min--max, so the positive implementation
+has finite Fock partition function at every
+positive inverse temperature. Here one must
+supply the energy inner product, including any
+noncomputable material pairing. This alternative
+illustrates the cost of eliminating the zero
+sector.
+
+Both constructions are CAR models for a specified
+one-particle equation. They do not identify a
+fundamental fermion in a Lorentz invariant vacuum
+with a spin-zero Klein--Gordon particle. We turn
+next to ordinary bosonic quantization of the wave.
+
+\subsection{Testing the same response in an unknown bosonic field}\label{s:challenge}
+
+In the scalar field a previous signal can add
+to the new one, and its unknown amplitude can
+be arbitrarily large. A second shot with a
+freshly randomized strength allows a prediction
+to be checked against such an interference.
+The second background may even depend on the
+first record.
+
+Use the usual bosonic quantization with
+Hamiltonian $\dd\Gamma(A)$, $A=A_\mu$ of
+\eqref{eq:familywave}, and take $h=g_\mu/n_\mu$.
+The following argument also works with
+$A=\sqrt{H_K}$ and $h=f$ from
+Theorem~\ref{t:finiteclock}. In both cases
+$A$ has a known positive gap, $h$ is a real
+unit mode, $\|A h\|$ has a known finite bound,
+and the lab supports short free motions of
+its Cauchy data.
+
+\begin{theorem}[A random validation of one finite flight]\label{t:validate}
+For rational $\epsilon,\delta\in(0,1/2)$,
+at any of the fixed positive clock times $t$,
+one can return a rational $s$ with
+\[
+              |s-\langle h,\cos(t A)h\rangle|
+                    \le\epsilon
+\]
+with probability at least $1-\delta$. The
+protocol terminates almost surely on every
+normal state. It uses local canonical displacements,
+a fresh ordinary pointer per shot, independent
+finite random choices, and finitely many
+pointer bins at each step. There is no reset
+or energy estimate required for the incoming
+field. Every shot has the same bounded flight
+duration. For finite incoming mean energy $E_0$
+the expected number of shots is
+\begin{equation}\label{eq:validshots}
+                       O(1+\log(1+E_0))
+\end{equation}
+uniformly in $\epsilon,\delta$, at the price
+of unbounded available drive strength and
+pointer range.
+
+If a bound $E_0\le E$ is supplied instead, one
+shot suffices with displacement
+$O(\sqrt{(1+E)/\delta}/\epsilon)$ and a pointer
+with $O(1/\epsilon)$ bins. The mean energy cost
+of that displacement, averaged over a fair
+sign, is half its squared amplitude.
+\end{theorem}
+\begin{proof}
+Put $Q(k)=a^*(k)+a(k)$ as in \eqref{eq:phaseforce},
+and use the two local observables
+\[
+       X=Q(A^{-1/2}h/\sqrt2),\qquad
+       Y=Q(\ii A^{1/2}h/\sqrt2).
+\]
+They are the field and its conjugate momentum
+smeared with the same real Cauchy mode. With
+free Heisenberg time on $Y$ we have
+\[
+ [X,Y(t)]=\ii w I,\qquad
+         w=\langle h,\cos(t A)h\rangle .
+\]
+Apply $e^{\ii b X}$ and after flight $t$ couple
+a fresh centered Gaussian pointer with canonical
+pair $(x,p)$ by $e^{-\ii Y\otimes p}$. Use unit
+order variances throughout. Before binning, its
+position has exactly the law
+\begin{equation}\label{eq:challenge}
+                        Z=bw+N,\qquad N=x+Y(t)
+\end{equation}
+on the unperturbed incoming state times the fresh
+pointer state. This follows by conjugation, or
+directly from the Weyl relations for the bounded
+exponentials. Conditional on all previous records,
+the law of $N$ is independent of the new choice
+of $b$. No common distribution of $N$ across
+shots is assumed.
+
+\paragraph{Local implementation and energy.}
+These two gates can also be spread over short
+time windows inside the lab. Evolve each
+smearing pair by the local wave equation so
+that in the interaction picture it yields the
+same fixed canonical observable throughout its
+window. Multiply by a smooth envelope of integral
+one. The interaction-picture generators within
+a window commute. Use a pointer stationary
+during the coupling, or compensate its known
+free motion. As in Theorem~\ref{t:volcar} the
+short Cauchy motions are computable and have
+support strictly inside the lab. The gates
+here are ideal linear and bilinear couplings
+of unbounded canonical variables, with well-defined
+unitaries. The readings use the spectral bins of
+the pointer alone.
+
+The number bound from the gap and the creation
+and annihilation estimates give
+$\E N^2\le C(1+E_{\rm in})$ for any state with
+incoming mean $E_{\rm in}$. In particular
+$\|A^{1/2}h\|$ is bounded by interpolation.
+Averaging the sign of $b$ cancels the energy
+cross term of the first displacement, leaving
+$b^2/2$. Discarding the pointer, including its
+unselected readout, gives a mixture of field
+displacements with parameter distributed as its
+initial momentum. Their mean energy addition is
+$\E p^2\,\|A h\|^2/2$. These formulas follow by
+conjugating $\dd\Gamma(A)$ with Weyl translations
+on the energy domain and extending by the form
+norm. For a single shot with known $E$ take
+$|b|\ge 2\sqrt{C(1+E)/\delta}/\epsilon$, measure
+to bin error at most $\epsilon|b|/2$ within
+$[-2|b|,2|b|]$, and clip the signed quotient
+to $[-1,1]$. Give any legal answer on overflow.
+Markov's inequality proves the stated guarantee.
+
+\paragraph{A fresh random challenge.}
+At round $i\ge1$ put
+\[
+       \delta_i=\delta 2^{-i},\qquad
+                \alpha_i=\epsilon\delta_i/64 .
+\]
+The two shots of the round use base scales
+$R_i,S_i$, chosen below. At base scale $R$
+bin the pointer to error at most $\alpha_i R$
+in $[-4R,4R]$ with separate overflow reports.
+First use $b=\pm R_i$ with a fresh fair sign.
+Form the candidate $s_i\in[-1,1]$ by clipping
+the binned quotient, taking zero on overflow.
+Next use $b=\pm S_i U_i$, where $U_i$ is chosen
+uniformly from $n_i$ equally spaced points of
+$[1,2]$, $n_i\ge4/\delta_i$, with a fresh sign.
+Choose a power of two for $n_i$. Accept $s_i$
+and finish just if the validation reading is
+in range and its binned quotient differs from
+$s_i$ by at most $4\alpha_i$.
+
+Condition on the candidate and the previous
+history. If $|s_i-w|>\epsilon$, acceptance
+requires
+\[
+     |N/S_i\ \mp\ U_i(s_i-w)|\le 9\alpha_i .
+\]
+Indeed the acceptance band contributes
+$4\alpha_i U_i\le8\alpha_i$ after division by
+$S_i$, and the bin error contributes at most
+$\alpha_i$ since the bin scale is $S_i$.
+For every fixed noise value and sign this
+restricts $U_i$ to an interval of length at
+most $18\alpha_i/\epsilon$. The probability is
+at most $18\alpha_i/\epsilon+1/n_i\le\delta_i$.
+Independence in \eqref{eq:challenge} permits
+integration over the unknown law, even if the
+incoming state has no finite moments. The sum
+over rounds bounds the probability of a wrong
+report by $\delta$.
+
+\paragraph{Why it stops.}
+Preselect the base scales in order. In round $i$
+take each new integer $R$ large enough that
+\begin{equation}\label{eq:validscale}
+       \alpha_i^2 R^2\ge 4^i
+                 \left(1+\sum_{\rm earlier\ shots}(1+R_{\rm old}^2)\right).
+\end{equation}
+For analysis run the entire deterministic list
+of shots, ignoring the stopping rule and keeping
+all the random choices fresh. The probability
+of reaching a given round in the real protocol
+is the probability that all the earlier rounds
+reject on this list. On the full list the
+unconditional mean before any shot is at most
+$E_0+C'\sum_{\rm earlier\ shots}(1+R_{\rm old}^2)$
+by the energy calculation. Thus, for finite
+$E_0$, each probability of $|N|>\alpha_i R$
+is at most $C''(1+E_0)4^{-i}$. If neither
+noise exceeds its bound in a round there is
+no overflow, each quotient is within $2\alpha_i$
+of $w$, and the test accepts. Consequently
+\[
+    \Prob\{\text{more than }i\text{ rounds}\}
+       \le\min\{1,2C''(1+E_0)4^{-i}\}.
+\]
+Summing gives \eqref{eq:validshots}. For any
+normal input approximate in trace norm by
+finite-energy states. Reaching a given round
+is an effect of norm at most one on the original
+input, uniformly in the round. Taking first
+the round to infinity and then the trace error
+to zero proves almost sure termination.
+\end{proof}
+
+\begin{corollary}[A bosonic decision in the same material]\label{c:bosonbits}
+The field of Theorem~\ref{t:validate} on the
+material of Theorem~\ref{t:volgame} gives an
+almost surely terminating bounded-error halting
+procedure on every normal incoming state, using
+a fixed finite set of flight times. The same
+holds on the screen of Theorem~\ref{t:activesample}.
+\end{corollary}
+\begin{proof}
+Divide the total failure allowance equally
+among the finitely many overlap estimates. The
+probability average is Lipschitz, and the
+finite count polynomial has effective bounded
+derivative, at most $m$ by its binomial formula.
+Thus any desired precision and confidence for
+$v$ are obtained by the same fixed list,
+with no uncertain stopping test involving a
+limit of spatial approximants. Use
+\eqref{eq:digits} for the program. Each positive
+probability finite branch leaves a normal
+conditional state, so successive estimations
+are permitted. For the screen use the same
+weighted cosine formula with its count rule.
+\end{proof}
+
+The growth in \eqref{eq:validscale} is severe.
+Almost sure finiteness and the expected number
+of flights do not give an expected energy bound
+for this protocol. In the curved example even
+the known-energy one-shot rule at arbitrarily
+high precision would eventually call the
+test-field approximation into question. The
+different procedure of Theorem~\ref{t:ramsey}
+places the large cost in time while keeping
+mean free field heating small. Neither procedure
+pays for manufacturing the exact material, a
+gravitating source of the drives, or protecting
+the detector against its own gravity.
 
 \section{An exact finite-time escape, and the operation it costs}\label{s:weak}
 
@@ -23733,7 +25004,1569 @@ durations is left c.e. whenever regular durations
 exist. One need only enumerate all successful
 rational truncations.
 
-\subsection{A singular time inside a computable smooth record}
+\subsection{Recovering the fields at finite precision}\label{s:invprecision}
+
+Here the stations give local ray intensities, as in
+\cite{OneLab}, \path{one-signal.tex}. Use the
+stated common polarization receivers across charges,
+including the basis measurements and the real
+and imaginary pair combinations. There is an
+important difference between a station precision
+and a derivative precision.
+
+\begin{theorem}[Effective inverse on a regular patch]\label{t:invprecision}
+Work on a compact coordinate box inside a
+larger box on a single regular branch of the
+one-column inverse of \cite{OneLab}. Fix the
+coordinate and frame conventions as there.
+Assume the rank-71 condition, nonzero gauge
+current, constant known rank of the space
+$\mathcal U$ in its scale formula, and a
+nonzero class determining the scale. Use the
+spanning and independence tests if constructing
+the frames and coordinates from the column.
+Assume the rank and nonvanishing tests on the
+enlarged patch. The metric, connection and
+column, up to a single constant phase, are
+uniformly computably smooth from computably
+smooth station data.
+
+More precisely, fix the chart of station
+coordinates, and take $m>r+4$. Given a $C^m$
+bound $B\ge1$ for the intensities on the
+enlarged patch, and fixed strict conditioning
+bounds, a mesh of spacing $h$ with absolute
+station errors $\delta$ yields $C^r$ jet
+estimates on the inner patch with error at most
+\begin{equation}\label{eq:invprecision}
+ C_r\big(B h^{m-r-4}+\delta h^{-r-4}\big)
+\end{equation}
+for sufficiently small right side. The constants
+can depend on the chart, $m$, its lower-order
+jet bounds, the path lengths for the phase, and
+the conditioning bounds. Balancing the terms
+gives order
+$B^{(r+4)/m}\delta^{1-(r+4)/m}$ with these
+constants. If the branch is fixed and smooth
+and the rational station values are uniformly
+computable, each \emph{fixed} finite-order
+reconstruction is computable even without
+supplied derivative bounds, nonuniformly in
+the branch and the order.
+\end{theorem}
+\begin{proof}
+Polarization gives the rank-one ray projector
+linearly. Normalize a nonzero column on each
+small patch to obtain a representative $s$.
+Using a known future conormal, normalize the
+one-dimensional real kernel of the station
+system
+\begin{equation}\label{eq:raymatrix}
+     \sum_\mu C^\mu\partial_\mu s+B_0s+
+              \sum_{a=0}^3\sigma_a\pi(B_a')s=0 .
+\end{equation}
+Here $B_0$ denotes the unrestricted complex
+matrix, $B_a'$ the four internal coefficients,
+and $\sigma_a$ the identity and Pauli matrices.
+There are $16+8+48=72$ real unknowns. The
+inverse proof of \cite{OneLab} now gives the
+conformal metric representative and the internal
+connection from first derivatives. The contracted
+spin connection of that representative uses
+second derivatives of the readings. Subtracting
+it from $B_0$ and expanding in the $C^\mu$
+gives the logarithmic derivative of the scalar
+multiplying $s$ in this representative, including
+its phase. The gauge equation fixes its squared
+magnitude by a nonzero current component, using
+at most third station derivatives.
+
+Write $P$ for the Schouten tensor and $M$ for
+half the total stress in the representative,
+following just the scale calculation of that
+source. The quotient formula is
+\[
+            2[d^\nabla P]=q^2[d^\nabla M],
+            \qquad g_{\rm physical}=q^{-2}g .
+\]
+The quotient kills the two indicated curvature
+and stress images $\mathcal U$, of total rank
+at most eight. Compute an orthogonal projection
+off their span in any fixed positive coordinate
+norm by selecting independent columns. Take the
+inner product with the projected right-hand
+tensor and divide by its squared norm. This
+uses at most fourth derivatives. Indeed curvature
+uses two derivatives of a first-order metric
+representative. The stress uses the amplitude
+and its already recovered logarithmic derivative
+without differentiating the third-order formula
+for amplitude. Its first derivative thus costs
+at most order four. Recover the scale by the
+positive root and multiply the column by
+$q^{3/2}$. Fix the phase at one anchor and
+integrate its recovered derivative on coordinate
+paths. A finite overlapping chart chain uses
+the known scalar transitions, and the data of
+a solution ensure consistency. Constant phase
+cannot be fixed by any of the station intensities.
+
+Strict minor and denominator tests on compact
+subboxes give all the necessary bounds by search
+when the smooth names are available. The
+algebraic slice constructions, or their finite
+dimensional implicit functions with invertible
+Jacobians on the specified branches, are
+effective by local contraction. For intrinsic
+positions use the four independent ratios and
+their inverse on the given branch. In fixed
+station coordinates one can retain the fields
+in that chart throughout. No search for a
+globally unique branch from a local derivative
+test is justified.
+
+For finite data, tensor interpolation of degree
+$m-1$ per coordinate on a stencil of diameter
+$O_m(h)$, differentiated to order $j<m$, has
+error at most
+$C_m(Bh^{m-j}+\delta h^{-j})$ by Taylor's
+formula, polynomial reproduction and rescaling
+the finite weights. Apply it at every point
+using the collar, with derivatives taken on
+each stencil. One can smooth the local
+interpolants by a scaled partition with bounded
+overlap. Derivatives on the partition cost
+$O(h^{-1})$ each, with the error for the
+correspondingly lower order on the other factor.
+The smooth formulas just listed are locally
+Lipschitz in the required jets on the compact
+conditioned ranges. Use the same choices of
+minor subsets with slack, and fix the common
+phase by the same anchor. Integrating errors
+on the paths and using the phase derivative
+equation for higher jets proves
+\eqref{eq:invprecision}. For each fixed $r$
+one may hardwire finite integer upper bounds
+and a finite collection of strict local margins
+for the fixed smooth solution on its collar.
+This proves the last claim. It does not supply
+a uniform table of such bounds over unbounded
+orders or varying preparations.
+\end{proof}
+
+\begin{corollary}[Computing finite steering settings]\label{c:finsettings}
+In the nonlinear conclusion of
+Theorem~\ref{t:localphase}, suppose the chart,
+incoming data, permitted potential charts and
+readings are computably smooth, with effective
+supports and collars. Take readings computable
+also on smooth parameter families with their
+derivatives, for example finite local jet
+integrals with supplied compact supports. Use
+a finite covering by regular forward and backward
+Cauchy boxes with causal buffers for the small
+comparison experiment. One can find effective
+ray controls, an open ball of reachable tuples
+and a computable local choice of strengths
+attaining the tuples. With full column controls
+the same holds in the finite steering theorem of
+\cite{OneLab}, without the spacelike open set.
+\end{corollary}
+\begin{proof}
+Use the harmonic coordinate and internal gauge
+wave reduction of \cite{OneLab}, \path{smooth.tex}.
+The corrected second-order spin equation has the
+same wave principal part after substitution for
+the second metric derivatives. A derivative-free
+potential changes just the lower orders, with
+the corresponding change in the first-order
+spin residual. Use the constraint-compatible
+Cauchy entries of that proof. The componentwise
+first-order reduction there is symmetric hyperbolic
+on a small chart, with the spatial gradient block
+made positive by the spatial inverse metric with
+the appropriate sign. Apply Theorem~\ref{t:bootstrap}
+to the finite buffered construction with the pulse
+strengths as extra parameters, then backwards with
+zero pulse from the future cut. Gauge matching
+uses the fixed smooth chart conventions. This
+computes the outgoing free readings and their
+parameter derivatives on a small closed rectangle.
+Search over decreasing rectangles about zero.
+Smallness and the strict buffers ensure success
+on one of them. As in the local steering
+theorem this uses a slightly larger development
+than the part being read.
+
+Enumerate smooth potential settings on the
+permitted value charts $(x,Z)$, using rational
+boxes, compact bump partitions and polynomial
+approximations. Work inside the allowed support
+collars. These settings are dense through every
+required finite order by localization and smooth
+approximation. The response matrix at zero depends
+continuously on the potentials by the linear
+equation with their first variations as sources.
+By Theorem~\ref{t:localphase} some finite tuple
+has invertible matrix. A dovetailed strict
+determinant search therefore succeeds. For the
+resulting map $H$ of strengths find a rational
+matrix $B$ and a closed ball of radius $a>0$
+about zero on which $\|I-BDH\|<1/2$. For
+$\|B(y-H(0))\|<a/2$ iterate
+\[
+                       s\longmapsto s+B(y-H(s)).
+\]
+This is effective contraction on that ball.
+The promised independence of the differential
+classes is used for existence of the finite
+certificate. It need not itself be decidable.
+\end{proof}
+
+Setting a noncomputable target by this procedure
+would still require its name. Conversely an
+effective smooth preparation and a finite list
+of regular observations do not lose computability
+when the metric responds to the preparation.
+
+\subsection{Eliminating motion while keeping an error bound}\label{s:moving}
+
+In the interval-count experiment of
+\cite{MovingLab}, eleven successive events give
+twenty curvature components from fifty-four
+intervals. A limit of this experiment is a
+useful test of the precision assumption.
+Can one remove the unknown rate of convergence
+of the \emph{shape} without assuming a rate for
+everything at once?
+
+\begin{proposition}[Curvature in the current frame]\label{p:movejet}
+Use the moving eleven-event design, its sign
+convention and its volume unit. At scale
+$\epsilon$ the actual normal-coordinate points
+are $\epsilon x_i$, $x_0=0$, with the $x_i$
+in a fixed compact set and the gaps uniformly
+timelike. Use the specified first four basis
+vectors and omit the pair $(9,10)$. Suppose
+the two inversions below have strict conditioning
+margins. Given bounds on the curvature in the
+initial chart and the fifth-order remainders
+in the squared readings, a single scale at
+absolute reading error $\delta$ gives curvature
+in the frame of the \emph{current} four events
+to error
+\begin{equation}\label{eq:moveprice}
+                     O(\epsilon+\delta/\epsilon^4).
+\end{equation}
+The bound is effective with the stated bounds
+and margins for sufficiently small right side.
+It needs no modulus of convergence of the leading
+vectors. This applies in particular to scalar
+contractions in that frame.
+
+In contrast, with only $o(\epsilon^4)$ errors
+there is no uniform stopping rule for curvature
+even with fixed known leading vectors and two
+possible smooth metrics. This holds also for
+bounded-error randomized inference.
+\end{proposition}
+\begin{proof}
+The small-diamond and signed-chord expansions of
+\cite{MovingLab} on the compact direction set
+give, with $q=-g$ on the tangent space,
+\[
+   s_{ij}^2=\epsilon^2 q(x_j-x_i,x_j-x_i)
+                  +\epsilon^4 F_R(x_i,x_j)+O(\epsilon^5)
+\]
+before observation error. Here $F_R$ is the
+explicit polynomial linear in curvature in that
+proof. In particular it is used at the actual
+positions. Form the available entries of the
+matrix
+\[
+    G_{ij}=(s_{0i}^2+s_{0j}^2-s_{ij}^2)/(2\epsilon^2)
+              =G^0_{ij}+\epsilon^2 B_{ij}
+                         +O(\epsilon^3+\delta/\epsilon^2)
+\]
+on indices $1,\ldots,10$, where $G^0$ is the
+current flat Gram matrix and $B$ the same
+polarization of $F_R$. Partition at four. Use
+$G_{11}$ as the frame Gram matrix and
+$G_{11}^{-1}G_{12}$ for the coordinates of
+the other events in that basis. Both differ
+from the actual data by
+$O(\epsilon^2+\delta/\epsilon^2)$ by the first
+conditioning margin. If desired orthonormalize
+starting with the timelike first vector, using
+the same ordered convention on the true and
+recovered data.
+
+Take the available twenty upper triangular entries
+of $(G_{22}-G_{21}G_{11}^{-1}G_{12})/\epsilon^2$.
+The flat expression vanishes identically. Its
+derivative on $B$ before division is $C^tBC$
+with
+\[
+      C=\binom{-(G^0_{11})^{-1}G^0_{12}}{I}.
+\]
+Taylor's formula on the conditioned range therefore
+gives $C^tBC$ on these entries up to
+\eqref{eq:moveprice}. Replacing the frame Gram
+matrix and all positions in this \emph{linear
+map of $R$} by the estimates just found costs
+$O(\epsilon^2+\delta/\epsilon^2)$. Solve this
+twenty-dimensional system with the second
+conditioning margin. It is available near the
+design by the nonzero minor in \cite{MovingLab}.
+All matrix bounds can also be certified on
+interval enclosures with slack. This proves the
+estimate. Reporting components in a particular
+limiting frame would require controlling its
+difference from the current one.
+
+For the negative assertion take two computable
+smooth local metrics in normal coordinates with
+the same tangent metric and separated scalar
+curvatures at the origin. For instance use
+flat space and the local quadratic normal form
+of a small nonzero constant-curvature tensor.
+Fix the design vectors. Give the displayed
+fourth-order polynomials of the first metric
+at dyadic scales until a specified program is
+seen to halt, thereafter those of the second
+metric. This is a computable stream on input
+the program. In either case the complete stream
+is admissible for one of the two metrics with
+$o(\epsilon^4)$ error, even with an eventual
+$O(\epsilon^5)$ bound. The onset is missing.
+For continuous scales one can use a smooth
+transition over one further scale after discovery.
+A uniform procedure at fixed sufficiently small
+error would decide halting by the finite record
+test.
+
+More generally inserting any bounded converging
+computable list of curvature arrays in the
+fourth-order coefficient produces admissible
+asymptotic readings for the limiting curvature
+in the same local normal form. This is a
+statement about the information in an asymptotic
+presentation. Choosing an unknown limiting
+metric as an initial condition would not realize
+this construction physically.
+\end{proof}
+
+Other operational thresholds in the same programme
+show the distinction between a finite test and a
+cheap one. With bounded overhead and the stated
+coercivity of the stable price, the detour test of
+\cite{MovingLab} gives a finite bias bound. On the
+free cycle with $m$ links and duration $T$ of
+\cite{CycleRecord}, fixed absolute accuracy in
+all rates requires worst-case raw error of order
+$e^{-Tm e_*}$, even with exact calibration and
+arbitrary adaptive queries. Conditioning can
+be expensive while remaining effective.
+
+\section{An entire outgoing field and the one phase constraint}\label{s:glue}
+
+We give a stronger answer to the control question
+in Theorem~\ref{t:localphase}. It is possible
+to join two nearby free histories by a single
+derivative-free intervention. The outgoing
+prescription can include an entire Cauchy patch.
+For ray controls one integral of the current
+must match. There is no further local condition
+on the two ends in the regular chart below.
+The proof gives an effective smooth construction
+from effective smooth data.
+
+There are two reasons to make this test. A
+theorem about finitely many readings does not
+by itself give a control meeting infinitely many
+demands on a field. Conversely even the ability
+to prescribe a whole outgoing field might
+produce no new numbers at all. It matters how
+the control is found.
+
+\subsection{The laboratory and the result}\label{s:gluestatement}
+
+Use the ordinary real form of the action in
+\cite{OneLab}, \path{endpoint.tex} and
+\path{equations.tex}, with $\chi=\psi^*$. We
+use coframes before choosing a spin section.
+Write $m>0$ for coordinate volume density and
+choose local coordinates on the coframes by
+$m$ and fifteen other entries. The latter retain
+the six spin-frame directions. Write
+\[
+         Y=(m,y,\psi),\qquad
+         y=(\text{fifteen coframe entries},A),
+         \qquad \dim_{\R}y=15+48=63 .
+\]
+Write $E_m,E_y,E_\psi$ for Euler \emph{densities}
+in these coordinates, using real components and
+the real part of the Hermitian pairing, denoted
+by a dot. Work about a smooth free solution
+$\bar Y$ in a four-dimensional coordinate box.
+Use the following open conditions, shrinking the
+box if needed.
+\begin{enumerate}
+\item The coframe and time direction are regular.
+System \eqref{eq:raymatrix} for the actual column
+has rank 71 on the reference solution.
+\item The material ratios give coordinates on
+one branch. Use the spanning and slice conditions
+of \cite{OneLab}, \path{control.tex}, so the ray
+quotient has local coordinates $(x,Z)$, with
+the four $x$ the material positions. Retain
+the strict chart and preparation inequalities.
+\item An internal current is nonzero at a point
+inside the available control region. There is
+room there also for a phase-sensitive test with
+nonzero integrated phase derivative.
+\end{enumerate}
+The last phase test follows from the same
+spanning condition by the squared determinant
+used in Theorem~\ref{t:localphase}. The absolute
+metric scale test of Theorem~\ref{t:invprecision}
+is unnecessary for this control question.
+
+Fix concentric closed rectangles $K_0$ and $K_1$
+with $K_0\subset\operatorname{int}K_1$ and
+$K_1$ strictly inside the chart, containing
+the two test supports in the interior of $K_0$.
+Take the position branch on a larger neighborhood
+with collars, so the value chart can distinguish
+these supports and all of $K_1$ from its outer
+collar, also on nearby histories. The intervention
+is the one permitted in \cite{OneLab}. Add
+$-mV(\psi)$ to the action, with $V$ real,
+spin- and internal-invariant, evaluated in
+that branch.
+
+Define the amplitude and phase rows by
+\[
+     a=\psi\cdot E_\psi,\qquad p=(\ii\psi)\cdot E_\psi .
+\]
+With the action convention absorbed in a nonzero
+real constant $c$, write
+\[
+ E_\psi=\ii c\,m\sum_\mu C^\mu D_\mu\psi,\qquad
+              J^\mu=\ii c\,m C^\mu .
+\]
+The constant is fixed by the ordinary real first
+variation of the spin term. The phase row satisfies
+\begin{equation}\label{eq:fluxglue}
+           p=\partial_\mu j^\mu,\qquad
+        j^\mu=\tfrac12(\ii\psi)\cdot J^\mu\psi .
+\end{equation}
+This follows from the Green identity in
+\cite{OneLab}, \path{endpoint.tex}, or from
+the calculation below.
+
+\begin{theorem}[Local nonlinear joining]\label{t:glue}
+Let $Y_*$ be a smooth history sufficiently close
+to $\bar Y$ in a fixed finite smooth norm, solving
+the original equations off $K_0$. Put
+\[
+                   D_*=\int p(Y_*)\dd^4 z
+\]
+over the coordinate box, with $z$ denoting
+the spacetime coordinates. The following hold.
+\begin{enumerate}
+\item A full column potential produces an exact
+solution equal to $Y_*$ off $K_1$. One may keep
+the entire prescribed coframe and the entire
+internal potential $A_*$ everywhere.
+\item With a ray potential only, such a solution
+equal to $Y_*$ off $K_1$ exists if and only if
+$D_*=0$. One may still keep the prescribed
+coframe everywhere. The internal potential
+need change at most by one real multiple of
+a fixed smooth compact test one-form in $K_0$.
+\item Without a condition on $D_*$ one fixed
+phase-sensitive column function with one adjustable
+coefficient, in addition to the ray potential,
+suffices with the same coframe and internal
+potential conclusions as in part 2.
+\end{enumerate}
+In all cases the changes can be made small in
+any specified finite smooth norm by requiring
+sufficient initial closeness in a higher finite
+norm. The solution and settings are uniformly
+computably smooth on a sufficiently small
+effective neighborhood for computably smooth
+data with the indicated strict charts, support
+and collar data. In part 2 the vanishing is a
+promise. No test of equality of arbitrary flux
+readings is required.
+\end{theorem}
+
+The choice of $Y_*$ includes interpolations of
+free incoming and outgoing histories which agree
+near the lateral sides. For this application
+$D_*$ is exactly the change of phase charge across
+the cuts, allowing for the common lateral flux.
+It is independent of how the interpolation is
+made. The test one-form in the theorem is a
+description of the \emph{solution}. The only
+applied change of the law is the scalar potential
+of the matter column.
+
+\subsection{How the uncontrolled equations determine a potential}\label{s:uncontrolled}
+
+The column-only condition on the intervention
+is crucial. First we remove exactly the equations
+on which it can act.
+
+\begin{lemma}[Fitting the value and the normal derivatives]\label{l:fitV}
+For a nearby smooth history solving the free
+equations outside a compact subset of the
+available interior, a full potential exists
+exactly when $E_y=0$. A ray potential exists
+exactly when
+\begin{equation}\label{eq:freepart}
+                        E_y=0,\qquad a=p=0 .
+\end{equation}
+The fitting is effective in the smooth charts.
+\end{lemma}
+\begin{proof}
+Necessity is variation at fixed $m$ and the
+specified matter symmetries. For sufficiency
+work first in the ray case. At a history with
+$E_y=0$, $E_\psi$ annihilates spin and internal
+gauge directions pointwise. Indeed the corresponding
+arbitrary compact frame changes preserve the
+action and volume. The coframe change pairs to
+zero and even the differentiated internal parameter
+pairs to zero in the $A$ row. The two remaining
+scalar directions are precisely those in
+\eqref{eq:freepart}. Thus the matter part descends
+to coefficients $E_x,E_Z$ on the local quotient.
+For the full case omit the scalar directions
+and use the full quotient with its additional
+coordinates in $Z$.
+
+Use $x$ to label the graph of the given history.
+On it, put $b(x)=E_m$, $c_\alpha(x)=E_{Z^\alpha}/m$
+and denote the values by $Z_*(x)$. These ratios
+of densities or scalar entries are well defined
+in the original coordinates. Set, near the graph,
+\begin{equation}\label{eq:fitV}
+      V(x,Z)=b(x)+\sum_\alpha c_\alpha(x)
+                          (Z^\alpha-Z_*^\alpha(x)).
+\end{equation}
+Cut off within the value chart, with cutoff one
+on a neighborhood of the graph over the required
+supports. The Euler densities for the modified
+action now vanish in every direction except
+possibly the four $x$ rows. Diffeomorphism
+invariance kills those as well. Indeed a compact
+vector field $u$ varies the four scalar positions
+by $u^\mu\partial_\mu x$, which can be prescribed
+arbitrarily since the Jacobian is invertible.
+Only these terms remain in the variation of the
+modified action. This argument uses conservation
+off the equations and retains the variation of
+$m$. Smooth inverse charts with collars and
+compact cutoffs give the effectivity claim.
+\end{proof}
+
+Choose a fixed full column function $H$ with
+the small test support above and
+\[
+              I(Y)=\int m\,dH_\psi[\ii\psi]\dd^4z
+\]
+nonzero at $\bar Y$, hence bounded away from zero
+nearby. Write
+\[
+    \mathcal H(Y)=
+           I(Y)^{-1}\big(m\,dH_\psi[\psi],
+                                 m\,dH_\psi[\ii\psi]\big).
+\]
+The integral of its second component is one.
+For parts 2 and 3 solve the following system on
+compact variations of $Y_*$:
+\begin{equation}\label{eq:controlledpartial}
+          \mathcal F(Y)=\big(E_y,\ (a,p)-D_*\mathcal H(Y)\big)=0 .
+\end{equation}
+The last row always has integral zero by
+\eqref{eq:fluxglue}. The fixed number $D_*$
+is held constant throughout. At a solution the
+known column term $(D_*/I(Y)) H$ accounts exactly
+for the two indicated scalar responses. Apply
+Lemma~\ref{l:fitV} to the remaining residuals,
+using that known term in the action. For part 1
+simply use $\mathcal F(Y)=E_y$.
+
+\subsection{Using the rank-71 test off the free equations}\label{s:rankdual}
+
+Here is the key use of the inverse experiment.
+It will supply a pointwise solve after eight
+specified real quantities have absorbed all
+derivatives of a spinor correction. This is
+related to solving simultaneously for inner
+products with a matrix and its four derivatives
+in \cite{NewLab}, \path{raw-jets.tex}.
+
+For a real variation $\eta$ of the complex
+column, define the two four-vectors of densities
+\begin{equation}\label{eq:twocurrents}
+        Q^\mu=\psi\cdot J^\mu\eta,\qquad
+        R^\mu=(\ii\psi)\cdot J^\mu\eta .
+\end{equation}
+The operator $L=D_\psi E_\psi$ at fixed geometry
+and internal field is complex linear, formally
+self-adjoint in the real pairing, and $L\psi=E_\psi$.
+Its pointwise Green identity is
+\[
+     u\cdot L\eta-\eta\cdot Lu
+                          =\partial_\mu(u\cdot J^\mu\eta).
+\]
+Take $u=\ii\psi$ and $\eta=\psi$ to obtain
+\eqref{eq:fluxglue}. Differentiating the two
+scalar rows gives the exact off-shell formulas
+\begin{equation}\label{eq:twoeqs}
+       D_\psi a[\eta]=2 E_\psi\cdot\eta+\operatorname{div}Q,
+       \qquad D_\psi p[\eta]=\operatorname{div} R .
+\end{equation}
+A change of the internal connection alone leaves
+$p$ fixed, also by \eqref{eq:fluxglue}.
+
+\begin{lemma}[Sixty-three equations and two currents]\label{l:63}
+For any nearby history $Y$, one can prescribe
+\[
+                D_\psi E_y[\eta]=k,\qquad Q=q,\quad R=r
+\]
+by an expression linear in $k,q,r,\partial q,\partial r$
+with smooth coefficients in the first jet of $Y$.
+This costs no differentiation of $k$. It works
+for arbitrary compact data and preserves their
+joint support.
+\end{lemma}
+\begin{proof}
+Consider $D_y E_\psi[v]$ for an arbitrary
+coframe and internal variation $v$ at fixed
+volume and column. Use an auxiliary complex
+two by two matrix $b$ replacing the variation
+of the contracted spin connection. Then
+\begin{equation}\label{eq:frozen71}
+ \mathcal M_Y(v,b)=\ii c\,m\left[
+   \sum_\mu \dot C^\mu\partial_\mu\psi+
+                  b\psi+\sum_a\sigma_a\pi(\dot B_a')\psi\right].
+\end{equation}
+Here $\dot C$ is tangent to the fixed-volume
+surface and
+$\dot B_a'=\dot e_a^\mu A_\mu+e_a^\mu\dot A_\mu$
+in the writing $C^\mu=\sum_a e_a^\mu\sigma_a$.
+This pointwise map has $63+8=71$ real columns.
+It has full column rank at the reference.
+Indeed the unreduced map of \eqref{eq:raymatrix}
+has exactly the common-scale kernel there.
+Its scale direction varies $m$ by $-4m$ and
+so misses the tangent space just specified.
+The change to the $48$ new internal entries
+is invertible at fixed coframe variation.
+Full column rank persists on a whole first-jet
+neighborhood, including histories which violate
+the Weyl equation.
+
+Write $\mathcal M_Y^t\eta=(k_0,l)$, using real
+transpose. The eight components of $l$ are just
+$(Q,R)$ in an invertible local basis. In fact
+$C^\mu,\ii C^\mu$ are a real basis of the complex
+two by two matrices. Pairing $\ii c\,m b\psi$
+with $\eta$ on these basis elements gives
+$-Q^\mu,-R^\mu$ since $J^\mu$ is skew-adjoint.
+Thus prescribed $q,r$ determine $l$.
+
+The actual variation of the contracted spin
+connection is $b=\mathcal B_Y v$ for a first-order
+linear operator in $v$. Its leading coefficients
+depend only on the coframe and its zero-order
+coefficients use at most first coframe derivatives.
+Consequently mixed variation of the action gives
+the \emph{formal} transpose identity
+\begin{equation}\label{eq:fulltranspose}
+                 D_\psi E_y[\eta]=k_0+\mathcal B_Y^*l .
+\end{equation}
+For clarity, pair with any compact $v$, commute
+the two independent variations of the action,
+substitute the actual $\mathcal B_Y v$ in
+\eqref{eq:frozen71}, and integrate by parts.
+There is no assumption that an arbitrary $b$
+can be realized by a coframe change. All the
+derivatives from the transpose land on the
+already prescribed $l$ and the known coefficients.
+Now take
+\[
+    \eta=\mathcal M_Y(\mathcal M_Y^t\mathcal M_Y)^{-1}
+                    (k-\mathcal B_Y^*l,l).
+\]
+This proves the lemma.
+\end{proof}
+
+In particular one can set both currents to
+zero. The resulting multiplication operator
+is an exact right inverse of $D_\psi E_y$ even
+away from solutions. For the ray experiment one
+must choose the currents, including their
+divergences, before the pointwise solve.
+
+\subsection{A compact right inverse with the phase row}\label{s:glueinverse}
+
+We give the estimates because mere solvability
+at the reference history would not justify a
+nonlinear conclusion. Use integer $H^k$ norms
+in the four spacetime variables, denoted by
+$\|\cdot\|_k$. Compactly supported functions
+are extended by zero. Work with rectangular
+supports $K$ between $K_0$ and $K_1$. Constants
+will be uniform in these intermediate rectangles.
+
+\begin{lemma}[A primitive that preserves the box]\label{l:gluediv}
+There is a fixed linear operator $\mathcal D$
+taking smooth scalar densities supported in
+$K$ to smooth four-vectors supported there,
+with
+\begin{equation}\label{eq:gluediv}
+  \operatorname{div}\mathcal D b=b-\rho\int b,\qquad
+        \|\mathcal D b\|_{k+1}\le C_k\|b\|_k .
+\end{equation}
+Here $\rho$ is a fixed smooth probability bump
+inside $K_0$. Each commutator with a coordinate
+derivative has the same gain of one derivative,
+also after any finite iteration of commutators.
+All operators and estimates are effective.
+\end{lemma}
+\begin{proof}
+Use the averaged segment formula for the
+Bogovski\u{\i} operator, writing $\mathcal D_\rho$
+for its dependence on the bump. For a test $v$
+define
+\[
+    \int v\cdot\mathcal D_\rho b
+      =\int b(y)\rho(z)\int_0^1
+          v((1-t)y+tz)\cdot(z-y)\dd t\dd z\dd y .
+\]
+Convexity gives support. Testing with a gradient
+gives \eqref{eq:gluediv} for the divergence, and
+differentiating simultaneous translations gives
+$[\partial_i,\mathcal D_\rho]=\mathcal D_{\partial_i\rho}$.
+
+Here is a direct norm proof. Each Fourier
+component is a difference of integrals of the form
+\[
+       \int_0^1 \widehat b_1((1-t)\xi)
+                                \widehat\rho_1(t\xi)\dd t ,
+\]
+where $b_1$ is $b$ or a coordinate times $b$,
+and similarly for $\rho_1$. For $1/2\le t\le1$
+bound $\widehat b_1$ by $C\|b\|_0$ using the
+support. The other factor decays to any power
+uniformly, giving an $H^1$ bound by integration.
+For $0\le t\le1/2$, after multiplication by
+$1+|\xi|$ the weight is bounded by
+\[
+       C\,m(t,\xi),\qquad
+       m(t,\xi)=(1+|\xi|)(1+t|\xi|)^{-6} .
+\]
+Its $t$ integral is uniformly bounded. Apply
+weighted Cauchy--Schwarz, integrate in $\xi$
+and change variables to $\eta=(1-t)\xi$. The
+Jacobian costs at most $16$, and
+$m(t,\eta/(1-t))\le2m(t,\eta)$. This gives
+the same $H^1$ bound by Plancherel. Commuting
+derivatives proves every stated bound, with
+constants obtained by differentiating the bump
+and integrating explicit majorants. Smooth
+pairings are computable from the defining
+integral. To recover strong norms, take Fourier
+series on a larger rectangular torus and use
+one extra derivative for an effective tail.
+\end{proof}
+
+Fix a smooth compact internal one-form $B$
+supported inside $K_0$ such that
+\begin{equation}\label{eq:gluecharge}
+      r_Y=D_A a[B],\qquad r_0=r_{\bar Y},
+                         \qquad \int r_0=1 .
+\end{equation}
+Indeed $a$ is twice the matter action density
+in its real symmetrized form. Equivalently
+differentiate $\psi\cdot\ii c\,m C^\mu D_\mu\psi$
+in $A$. The result is a fixed nonzero multiple
+of the matter current tested on $B$. Use the
+nonzero component with a small cutoff and
+normalize. This is the only direction of internal
+change we shall require.
+
+Let $X=(u,b)$ denote the addition $(u,bB)$
+to the column and internal connection of $Y_*$,
+respectively, with the coframe kept. Use
+$\|X\|_k=\|u\|_k+|b|$. For the full case keep
+$b=0$. Write $F(X)=\mathcal F(Y)$ at this
+history $Y$. In the ray and single additional
+function cases the range space consists of
+compact triples of $63,1,1$ components, the
+last with integral zero.
+
+\begin{lemma}[A right inverse throughout a neighborhood]\label{l:glueright}
+Fix $s=8$. For $Y_*$ sufficiently close in low
+norms, $\|X\|_{s+1}$ sufficiently small and
+$|D_*|$ sufficiently small, $D F(X)$ has a
+linear right inverse $R_X$ preserving support
+in each $K$. For smooth $h$ and $k\ge s$,
+\begin{equation}\label{eq:gluetame}
+ \|R_X h\|_k\le C_k\left(
+       \|h\|_k+(1+\|X\|_{k+1})\|h\|_s\right).
+\end{equation}
+The constants depend on fixed smooth background
+and chart bounds through finite orders including
+bounds on $Y_*$, and are effective. The inverse
+on smooth data is computable with these bounds.
+\end{lemma}
+\begin{proof}
+For the full case apply Lemma~\ref{l:63} with
+both currents zero. For the remaining cases
+write $h=(k_y,h_1,h_2)$ with $\int h_2=0$.
+Use auxiliary unknowns $z,w$ supported in $K$,
+with $\int w=0$. Determine a variation
+$(\eta,b')$ by
+\begin{equation}\label{eq:glueaux}
+ \begin{split}
+     b'&=\int z,\qquad
+     Q=\mathcal D(z-b'r_0),\qquad R=\mathcal D w,\\
+     D_\psi E_y[\eta]&=k_y-b'D_A E_y[B] .
+ \end{split}
+\end{equation}
+Use precisely the choice in Lemma~\ref{l:63}
+with these currents. The first $63$ equations
+are now exact. The remaining equations, by
+\eqref{eq:twoeqs}, are
+\begin{equation}\label{eq:auxsolve}
+ \binom zw+
+    \binom{b'(r_Y-r_0)+2 E_\psi\cdot\eta}{0}
+        -D_*\,D_\psi\mathcal H[\eta]=
+                         \binom{h_1}{h_2}.
+\end{equation}
+Here $\mathcal H$ has no $A$ dependence. The
+last term in the second row has integral zero,
+as required. For a ray alone $D_*=0$.
+
+\paragraph{Solving the two scalar rows.}
+The choice of $\eta$ is bounded in $L^2$ by
+a fixed constant times the sum of the $L^2$
+norms of $k_y,z,w$. This follows from
+\eqref{eq:gluediv} and the compact rank margins.
+At the reference $r_Y-r_0$ and $E_\psi$ vanish.
+The operator $D_\psi\mathcal H$ is multiplication
+plus a finite-rank integral operator, uniformly
+bounded on $L^2$ when $|I(Y)|$ stays separated
+from zero. Move terms involving $k_y$ to the
+right in \eqref{eq:auxsolve}. Thus on the two
+scalar unknowns we have $I+\mathcal T$ with
+$\|\mathcal T\|_{0\to0}<1/4$ by taking the
+indicated neighborhood small. Support is preserved,
+including the fixed tests in $K_0$. Solve by
+successive substitution on $L^2$. The displacement
+$D_*$ has not been differentiated. Every compact
+variation keeps the phase flux fixed.
+
+\paragraph{Keeping the loss finite.}
+We include the high norm estimates for this
+solve. Up to finite sums, the operators in
+$\mathcal T$ have the form of multiplication by
+smooth coefficients after fixed operators
+$\mathcal D,\partial_i\mathcal D$, or a pairing
+against a smooth coefficient followed by
+multiplication by another. One may also compose
+the latter with those fixed operators. Coefficients
+are smooth functions of the first jet of the varying
+spinor, the scalar $b$, the fixed fields and a
+finite number of bounded scalar integrals with
+nonvanishing denominators. This includes
+$D_A E_y[B]$, since the spin term in the
+action contains only one derivative. Consequently
+their $H^k$ norms for $k\ge s$ are bounded by
+$C_k(1+\|X\|_{k+1})$ with uniform bounds at
+the low orders. Localize coefficients by cutoffs
+equal to one on $K_1$.
+
+For detail, the product bound in dimension four
+used here is
+\[
+    \|fg\|_k\le C_k(\|f\|_k\|g\|_3+
+                                   \|f\|_3\|g\|_k).
+\]
+It follows by splitting the weight of a Fourier
+convolution and bounding the Fourier $L^1$ norm
+by the $H^3$ norm. Smooth substitution satisfies
+the indicated linear high bound by induction:
+differentiate once, apply the product estimate
+at order $k-1$ to the substituted derivative
+times the first derivative of the input, and
+start with bounded low derivatives by the chain
+rule and the $H^s$ bound on the jet. Similarly
+for $|\alpha|=k\ge1$,
+\[
+  \|[\partial^\alpha,f]g\|_0
+      \le C_k\big(\|f\|_k\|g\|_3+
+                            \|f\|_4\|g\|_{k-1}\big).
+\]
+Use the binomial difference of the Fourier
+monomials, bounded by a constant times
+$|\xi-\eta|^k+|\xi-\eta|\,|\eta|^{k-1}$ with
+$\eta$ the frequency of $g$. At low orders
+one can simply use bounded coefficient derivatives
+for the first few steps.
+
+Apply these estimates to the smooth iterates
+$Z_{n+1}=H-\mathcal T Z_n$ from $Z_0=0$, where
+$Z=(z,w)$ and $H$ is the adjusted right side.
+After differentiating $k$ times the principal
+iterate is $-\mathcal T\partial^\alpha Z_n$.
+The commutators with the fixed operators cost
+at most $C_k\|Z_n\|_{k-1}$ by
+Lemma~\ref{l:gluediv}. In a finite-rank term
+one can move a derivative off the input in the
+pairing, or use the same commutator rule.
+Thus the combined error for $k\ge s$ is bounded
+by
+\[
+    C_k\big(\|Z_n\|_{k-1}
+                 +(1+\|X\|_{k+1})\|Z_n\|_3\big).
+\]
+At orders through $s$, first obtain
+$\sup_n\|Z_n\|_s\le C\|h\|_s$ inductively,
+using the contraction on the highest derivatives.
+For instance through order three use the low
+sup bounds and thereafter the displayed
+commutator bound. The right side $H$ satisfies
+the right-hand estimate in \eqref{eq:gluetame}
+by the product estimate applied to $k_y$.
+Induction therefore gives \eqref{eq:gluetame}
+for the pair of unknowns uniformly in $n$,
+and by \eqref{eq:glueaux} for the correction.
+Convergence in every finite order follows by
+interpolating the geometric $L^2$ error with the
+uniform bound one order above the desired norm.
+All constants can be bounded by the integrals,
+finite products, Sobolev bounds, and matrix
+inversions just used. The smallness tests for
+contraction and rank are strict. This proves the
+lemma.
+\end{proof}
+
+\subsection{A convergent local correction}\label{s:gluefinish}
+
+\begin{proof}[Proof of Theorem~\ref{t:glue}]
+We finish by a smoothing iteration. We give the
+iteration rather than infer exact steering from
+formal power series. In the notation of
+Lemma~\ref{l:glueright} the variable inputs to
+$F$ are a spinor and a scalar multiplying the
+fixed smooth one-form. The spinor occurs through
+at most its first derivatives. All second
+derivatives of the fixed geometric fields,
+including those of $A_*+bB$, are harmless here.
+The nonlinear integral in \eqref{eq:controlledpartial}
+is a smooth substitution and a scalar division
+on the stated neighborhood. The product estimates
+in that lemma give, for $k\ge s$ and on a small
+fixed $\|\cdot\|_{s+1}$ ball,
+\begin{align}
+ \|F(X)\|_k &\le C_k(1+\|X\|_{k+1}),\notag\\
+ \|D F(X)V\|_s &\le C\|V\|_{s+1},\notag\\
+ \|F(X+V)-F(X)-D F(X)V\|_s
+                            &\le C\|V\|_{s+1}^2 .
+                                            \label{eq:gluenonlin}
+\end{align}
+Take the whole segment in that ball in the last
+line. The constants to each order use only finite
+derivative bounds for $Y_*$ and the fixed charts.
+Near $\bar Y$ one may fix common bounds for any
+preassigned finite list of these constants.
+
+\paragraph{Smoothing with room to spare.}
+Use computable convolutions $S_\theta$, $\theta\ge2$,
+which enlarge support by at most $\theta^{-1/2}$
+and satisfy
+\begin{equation}\label{eq:gluesmooth}
+ \|S_\theta V\|_{s+k}\le C_k\theta^k\|V\|_s,
+ \qquad
+ \|(I-S_\theta)V\|_{s+1}
+               \le C_p\theta^{1-p}\|V\|_{s+p}\quad(p\ge1).
+\end{equation}
+Leave the scalar unchanged. Take a smooth Fourier
+cutoff at radius $\theta$, equal to one up to half
+that radius. Multiply its convolution kernel by a
+smooth cutoff supported at distance $\theta^{-1/2}$
+and equal to one up to half this distance.
+The untruncated bounds follow from the Fourier
+multiplier. The discarded kernel has $L^1$
+norm with any fixed number of derivatives
+$O_N(\theta^{-N})$ for every $N$, by rescaling
+and integration by parts on the original fixed
+smooth frequency bump. This proves the estimates
+with effective constants, including the unbounded
+list of approximation orders.
+
+Put $\theta_{n+1}=\theta_n^{3/2}$, with
+$\theta_0$ large. Start at $X_0=0$ and use
+\begin{equation}\label{eq:gluenewton}
+    e_n=F(X_n),\qquad V_n=R_{X_n} e_n,\qquad
+                     X_{n+1}=X_n-S_{\theta_n}V_n .
+\end{equation}
+The support of $e_0$ lies in $K_0$, including
+the term with $H$. The intermediate rectangles
+can be enlarged at each step by $\theta_n^{-1/2}$
+on each side. The sum fits strictly inside $K_1$
+by taking $\theta_0$ large. The right inverse
+preserves these rectangles. The integral of
+the last residual row remains zero at every
+step because the corrections have compact
+support and preserve the flux.
+
+\paragraph{An effective first rate.}
+We claim $\|e_n\|_s\le\theta_n^{-8}$ throughout,
+assuming $\|e_0\|_s\le\theta_0^{-8}$ and taking
+$\theta_0$ sufficiently large independently of
+that initial smallness. In the induction,
+\eqref{eq:gluetame} at low order gives
+$\|V_n\|_s\le C\|e_n\|_s$. Hence the sum of
+the $s+1$ norms of the smoothed steps is
+bounded by $C'\sum_n\theta_n^{-7}$, as small
+as desired. This keeps the entire step inside
+the allowed ball.
+
+For any integer $p\ge1$, summing the high
+bounds from \eqref{eq:gluesmooth} for the earlier
+steps gives
+\[
+  1+\|X_n\|_{s+p+1}\le C_p'\theta_n^{2(p+1)/3} .
+\]
+Indeed each earlier step is bounded by
+$C_p\theta_i^{p+1}\|e_i\|_s$, and one can use
+$\sum_i\|e_i\|_s\le1$ over those steps, with
+$\theta_{n-1}=\theta_n^{2/3}$ for $n>0$.
+Equations \eqref{eq:gluetame} and
+\eqref{eq:gluenonlin} now give
+$\|V_n\|_{s+p}\le C_p''\theta_n^{2(p+1)/3}$.
+Using the exact right inverse to cancel the
+unsmoothed linear part of the next error yields
+\begin{equation}\label{eq:gluerate}
+ \|e_{n+1}\|_s
+   \le C_p'''\theta_n^{(5-p)/3}
+                     +C'\theta_n^2\|e_n\|_s^2 .
+\end{equation}
+Take $p=50$. The two powers are at most
+$-15$ and $-14$, both strictly below $-12$.
+Thus a sufficiently large effective $\theta_0$
+gives the induction. Fix common bounds for the
+finite number of norms used to this point
+\emph{first}, then $\theta_0$, then the initial
+closeness. The free reference has zero residual
+and zero $D_*$, so this last choice requires
+only a finite smooth neighborhood.
+
+\paragraph{Recovering all smooth orders.}
+If $\|e_n\|_s\le C_a\theta_n^{-a}$ for some
+$a\ge8$, take $p$ large enough that
+$(5-p)/3\le2-2a$ in \eqref{eq:gluerate}.
+This gives the same assertion with
+$a$ replaced by $(4a-4)/3$, increasing the
+constant to include $n=0$. These exponents
+tend to infinity. The $s+k$ norm of the $n$th
+step is therefore at most $C_{k,a}\theta_n^{k-a}$
+for arbitrarily large $a$, with computable
+constants from the higher norms of the given
+smooth data. This proves smooth convergence
+with an effective tail at every order.
+For smallness in a prescribed additional norm,
+choose the finite upper bounds needed through
+that order uniformly in advance. Require
+$\|e_0\|_s\le\theta_0^{-a}$ for the last
+desired $a$. Then the finitely
+many improved constants can be taken independent
+of large $\theta_0$, and increasing $\theta_0$
+makes the step sum small in the chosen norm.
+The Sobolev bounds give the same conclusions
+in each finite smooth norm.
+
+By continuity the limit satisfies $F(X)=0$.
+Use Lemma~\ref{l:fitV} and, in part 3, the stated
+coefficient of $H$. All formulas have effective
+smooth operations on the specified collars.
+In particular the support can be enclosed
+strictly inside $K_1$ before constructing the
+value-chart cutoffs. The potentials themselves
+are small to any prescribed finite order with
+the corresponding smallness of the inputs,
+by \eqref{eq:fitV} and the strict chart bounds.
+For ray-only necessity integrate the phase
+equation of the modified action. It is exactly
+\eqref{eq:fluxglue} with $p=0$, and a compact
+correction leaves its integral unchanged.
+This proves Theorem~\ref{t:glue}.
+\end{proof}
+
+\subsection{Keeping a compensating charge outside the observation}\label{s:balance}
+
+\begin{corollary}[An exact outgoing prescription]\label{c:balance}
+Take two nearby free histories on a small
+regular comparison slab as in
+Theorem~\ref{t:glue}, agreeing near the lateral
+boundary. Assume a compact joining region with
+the stated collars between earlier and later
+cuts and enough room for the support of the
+interpolation. One permitted full column
+potential sends the incoming history to the
+entire outgoing one, on the domain of comparison.
+A ray potential suffices exactly under the phase
+flux condition when the outside history is held
+fixed.
+
+Now require agreement with the outgoing history
+only on a specified compact observation $D$.
+Suppose there is a small regular control patch
+spacelike to $D$ with strict buffer, such that
+the causal supports of its changes on the slab
+and the resulting joining region still fit inside
+the chart with the same lateral collars.
+Then one ray potential suffices on $D$, without
+the flux restriction. These are statements on
+the nonlinear solutions. The settings are
+effective with the corresponding computably
+smooth data and buffers.
+\end{corollary}
+\begin{proof}
+Interpolate the two histories in local field
+coordinates over a fixed short time interval.
+On their common lateral collar the interpolation
+has no effect. Use part 1 or 2 of
+Theorem~\ref{t:glue}. The modified history has
+the same incoming Cauchy data and joins the
+entire prescribed outgoing history on a
+neighborhood of the later cut. Gauge uniqueness
+for the modified system in \cite{OneLab},
+\path{control.tex}, identifies it as the solution
+for the constructed potential. Free extension
+backwards from that cut recovers the outgoing
+history on the comparison region. Flux necessity
+uses \eqref{eq:fluxglue} with all side data fixed.
+
+For the local assertion, first modify the
+\emph{target} by the scattering map of a small
+phase-sensitive potential $H_0$ in the spacelike
+patch, with adjustable strength $b$. Choose its
+integrated phase derivative nonzero on the free
+target. Solve forward from the target data and
+then freely backwards, exactly as in
+Corollary~\ref{c:finsettings}. The resulting
+free history agrees with the target on $D$,
+up to gauge. Indeed the forward difference is
+in the causal future of the pulse and the
+difference from the backwards free solution
+is in its causal past. Use finite propagation
+with the strict buffer for the nearby metrics.
+
+On the later cut the change of charge equals
+\[
+             b\int m_b\,d(H_0)_{\psi_b}[\ii\psi_b]
+                                              \dd^4 z ,
+\]
+where $m_b,\psi_b$ are from the driven solution.
+Integrate the phase equation, with fixed side
+terms. Its derivative at zero strength is nonzero.
+Thus for a sufficiently near target a small
+$b$ cancels the mismatch with the incoming history,
+effectively by scalar contraction. Join this
+adjusted free target by part 2 of the theorem.
+Only the resulting ray potential is applied.
+The auxiliary phase-sensitive drive was used in
+specifying a target outside the observation.
+\end{proof}
+
+This is a local statement with a geometric
+support hypothesis. Noncompactness by itself
+does not put a prescribed large nonlinear
+experiment and its auxiliary pulse inside one
+regular chart. The distinction between actual
+late observations and a freely extended outgoing
+history is also important for interpreting the
+control experiment.
+
+\section{A computably smooth curvature clock for the game}\label{s:curvclock}
+
+We can now place the game on a clock in the
+\emph{coupled} smooth laboratory. The same example
+gives a sharp distinction between precision of
+the clock and sensitivity of the meter. We will
+allow a fixed positive duration, a positive
+spatial aperture and even timing jitter. The
+physical assumption to watch is the response
+at zero intensity.
+
+\begin{theorem}[The first quiet diamond]\label{t:curvclock}
+In a regular box of Theorem~\ref{t:glue} with a
+computably smooth free reference, use one
+computably smooth ray potential, with the
+original incoming data. Choose any specified
+finite order for control of the perturbation.
+The actual smooth coupled solution can be made
+arbitrarily close to the original in that norm
+and identical to it near the whole boundary.
+Its light cones are unchanged.
+
+There is a freely falling clock $\gamma$ with
+a proper-time interval scaled to $[0,1]$ by
+known affine constants, a fixed positive
+duration $d$, a rational $\eta>0$ and a
+computably smooth nonnegative curvature exposure
+$J(t)$ in the causal diamond from $\gamma(t)$ to
+$\gamma(t+d)$ such that
+\begin{equation}\label{eq:firstquiet}
+          J(t)>0\quad\Longleftrightarrow\quad t<v
+                 \qquad(-\eta\le t\le1+\eta).
+\end{equation}
+The exposure integrates a smooth local scalar
+with a smooth spacetime weight. All jets of the
+record are computable. In another part of the
+same short clock track one can assign each
+program a rational subinterval of positive
+length on which a similar exposure is positive
+exactly for a halting program.
+
+An instrument registering \emph{any} positive
+exposure, with a finished zero report otherwise,
+would give a game coin in one diamond with
+a uniformly randomized start. This remains
+true with independent timing jitter of mean zero
+and magnitude at most $\eta$. A fixed prescribed
+start in the program experiment would give a
+certain halting decision. No such binary instrument
+has been assumed in constructing the solution.
+\end{theorem}
+
+\begin{proof}
+\emph{Prescribing a tidal trace.}
+Choose a short timelike geodesic of the reference
+metric inside $K_0$ and use a small Fermi chart
+$(\tau,x^1,x^2,x^3)$ along it. At $x=0$ the
+metric is $\operatorname{diag}(1,-1,-1,-1)$ and
+$\tau$ is proper time. These choices are effective.
+Use the geodesic and parallel transport equations
+on a compact interior patch, then the exponential
+map in the normal spaces. Shrink until the inverse
+chart has a strict derivative certificate, for
+example by comparison with its derivative at a
+center. The time differential stays timelike.
+Use a rational change $\tau=\tau_0+a t$ with
+$a>0$ small enough to fit a fixed interval
+containing $[-1,4]$ in these units.
+
+Take a nonnegative computably smooth profile
+$F(t)$ supported in that interval. For a
+nonnegative smooth cutoff $\chi$ supported
+in the chart and equal to one near the required
+track, set
+\[
+   \Omega=1+\alpha |x|^2\chi(\tau,x)F(t),\qquad
+             g_*=\Omega^2\bar g .
+\]
+Use a sufficiently small computable constant
+$\alpha>0$. Pull this prescription back as a
+coframe, using the reference internal field
+and column for the other entries of $Y_*$.
+The change is compact inside $K_0$ and $D_*=0$
+by the flux formula. Theorem~\ref{t:glue}, part 2,
+makes exactly this coframe a solution, with just
+a ray potential and no other intervention. The
+incoming solution is unchanged. The support can
+also leave room before and after the experiment
+for the Cauchy interpretation of
+Corollary~\ref{c:balance}.
+
+The null cones are unchanged because $\Omega>0$.
+Both the factor and its first derivatives agree
+with those of one along the clock. Hence its
+path and proper time are unchanged. In the
+curvature convention of \cite{OneLab} the
+four-dimensional conformal scalar formula gives
+\begin{equation}\label{eq:curvtrace}
+ \begin{split}
+    \mathcal R_*&=\Omega^{-2}\mathcal R_{\bar g}
+                       -6\Omega^{-3}\Box_{\bar g}\Omega ,\\
+    (\mathcal R_*-4\Lambda)(\gamma(t))&=36\alpha F(t) .
+ \end{split}
+\end{equation}
+Indeed $\mathcal R_{\bar g}=4\Lambda$ on the
+free solution. At the clock only the three
+spatial second derivatives of $|x|^2$ contribute
+to the wave operator, with sum $-6$. Time
+derivatives of the profile drop out exactly.
+This computation uses the free trace identity
+only for the reference.
+
+\paragraph{The time record.}
+Take $0<2\eta<\min(v,1-v)$ rational from
+Lemma~\ref{l:table}. For the first part choose
+a uniformly computable rational sequence
+$0\le v_n\uparrow v$ from the finite game.
+Put
+\[
+   \theta(u)=
+     \begin{cases} \exp(-1/u),&u>0,\\0,&u\le0,\end{cases}
+   \qquad
+        F_0(t)=\sum_{n\ge0}2^{-n-1}\theta(v_n-t).
+\]
+Multiply $F_0$ by a computable smooth cutoff
+supported in $(-1,3/2)$ and equal to one on
+$[-\eta,1+\eta]$. The support condition also
+leaves a quiet interval beyond $1+\eta$.
+Each derivative sum converges effectively and
+uniformly. Derivatives of $\theta$ on the
+positive half-line are the exponential times
+polynomials in $1/u$, with effective global
+bounds by elementary maximization. The profile
+is positive precisely for $t<v$ on the stated
+interval. Each summand uses just the current finite
+score, with no bound on its distance from the
+optimum.
+
+For the second part take separated rational
+intervals $I_e$ in $(2,3)$ accumulating at $3$
+of lengths $l_e=2^{-e-3}$, for example starting
+at $3-2^{-e-1}$. In each insert a copy of a
+fixed smooth bump supported in $[0,1]$ and
+positive on $(0,1)$, rescaled to $I_e$, times
+\[
+    2^{-(e+1)^2}\sum_{n\ge1}2^{-n}
+              \id_{\{\text{program }e\text{ halts by step }n\}} .
+\]
+The inner sum has an effective tail and the
+outer series in every derivative of order $k$
+is controlled by
+$\sum_e 2^{-(e+1)^2} l_e^{-k}$. Thus their
+sum with the first profile gives a single
+computably smooth $F$. Each program has an
+interior start interval and a rational positive
+duration for which the whole exposure stays
+inside $I_e$ in the time coordinate. One can
+also use separate preparations with the same
+fixed time interval for every $e$, inserting
+only the corresponding bump with its computable
+coefficient. Smooth norms are uniformly bounded
+in that variant.
+
+\paragraph{A spacetime exposure.}
+Use a small causally convex normal neighborhood
+with all the indicated diamonds in its interior.
+One can work in the smaller laboratory itself.
+By the timelike coordinate and a compact speed
+bound choose $a$ and the duration $d>0$ small
+enough that the whole experiment fits, with
+$1+\eta+d<2$. A uniform normal neighborhood for
+the needed pairs follows by the same strict
+local inverse test on the exponential map with
+base point as parameter, first at the diagonal
+and then on a smaller box. These tests can be
+made with slack for the small conformal change.
+Alternatively use the free reference for the
+diamond weights, since chronology and the clock
+are unchanged.
+
+Let $\ell_+(q,z)$ be the signed squared geodesic
+separation, positive on timelike directions,
+in such a chart, and let
+\[
+   k(q,z)=
+     \begin{cases}
+      \theta(\ell_+(q,z)),&z\text{ chronologically after }q,\\
+      0,&\text{otherwise}.
+     \end{cases}
+\]
+The kernel is computably smooth. Away from the
+tip, use the time orientation and the flat
+extension of $\theta$ at zero. At the tip every
+derivative has a computable vanishing bound
+by the same exponential estimate and smoothness
+of the squared separation. Equivalently use
+future time-coordinate difference as an extra
+positive argument of a second flat factor to
+select the future, which gives the same strict
+positivity set. Define
+\begin{equation}\label{eq:quietmeter}
+       J(t)=\int k(\gamma(t),z)\,k(z,\gamma(t+d))
+                   (\mathcal R_*(z)-4\Lambda)^2
+                                 \dd{\rm vol}_{g_*}(z).
+\end{equation}
+A fixed smooth chart cutoff can be one on all
+these diamonds. This formula requires only smooth
+integration on a known compact set. When $t<v$,
+\eqref{eq:curvtrace} is nonzero at a clock point
+strictly between $t$ and $\min(v,t+d)$, hence
+on an open subset of the diamond. When $t\ge v$
+in the test interval the whole diamond has
+$\Omega=1$ with all the derivatives unchanged,
+since the time coordinate is increasing. Thus
+\eqref{eq:firstquiet} holds. The same proof works
+inside the program intervals. In particular the
+positive duration and aperture in the first test
+are independent of the desired precision.
+
+Let $T$ be uniform on $[0,1]$ and $Z$ independent
+with $|Z|\le\eta$, $\E Z=0$. An exact report
+of positivity at the end of the window gives
+\[
+      \Prob\{J(T+Z)>0\}=\E\,\Prob\{T<v-Z\mid Z\}
+                             =\E(v-Z)=v .
+\]
+One can read later to allow a local report to
+reach the observer. The formula grants the
+indicated scalar integration and exact binary
+test. It does not derive either a microscopic
+collector or a detector with no intensity floor.
+\end{proof}
+
+\subsection{A stronger obstruction than flatness at the stop}\label{s:darktail}
+
+At almost every start time the correct decision
+is constant on an open interval of start times.
+This topological fact and the jitter calculation
+give no intensity budget. In fact the last
+signals are fainter than any positive computable
+schedule, even allowing the measurement to
+change with the requested precision.
+
+\begin{theorem}[The cost of detecting the last signal]\label{t:darktail}
+Let $b_k$ be any uniformly computable continuous
+functions on $[0,1]$, with $b_k(t)=0$ for
+$v\le t\le1$. For every uniformly computable
+sequence of positive reals $\lambda_k$,
+\begin{equation}\label{eq:darktail}
+       \max_{v-2^{-k}\le t\le v}|b_k(t)|<\lambda_k
+                         \qquad\text{eventually}.
+\end{equation}
+In particular one may take the largest of all
+absolute derivatives of $J$ through order
+$F(k)$, for \emph{any} total computable $F$.
+The same conclusion holds with any uniformly
+computable gain or finite family of continuous
+diagnostics vanishing on the quiet part, using
+their largest absolute reading.
+
+A meter with an intensity floor $\lambda_k$
+on $J$ thus misses more than $2^{-k}$ of the
+ideal positive probability eventually, with
+uniform starts and no jitter, if it never reports
+positive below that floor.
+\end{theorem}
+\begin{proof}
+At each $k$ obtain an effective uniform modulus
+for $b_k$ by compactness and a rational
+$0<q_k<\lambda_k/4$. Use a finite rational
+grid finer than $2^{-k-1}$ and fine enough to
+limit oscillation to $q_k$ between neighboring
+points. Evaluate absolute values with error
+at most $q_k/2$. Take $r_k$ to be the rightmost
+grid point whose rational estimate exceeds
+$2q_k$, or zero if none does. Thus $r_k\le v$
+and the sequence is computable. A violation
+of \eqref{eq:darktail} would give
+$r_k\ge v-2^{1-k}$, impossible eventually by
+Lemma~\ref{l:late} at precision $k-1$ with
+index bound $k$. Smoothness at the quiet
+plateau gives vanishing of every indicated
+derivative. For the meter, use \eqref{eq:darktail}
+also with $k-1$ and floor $\lambda_k$. The
+whole interval of length $2^{1-k}$ preceding
+$v$ is lost.
+\end{proof}
+
+The estimate distinguishes the clock from a
+generic smooth bump. Vanishing to infinite order
+alone gives bounds by fixed powers with constants
+depending on the order. Here even a computably
+increasing order and an arbitrarily rapid
+computable sensitivity schedule do not recover
+the last interval.
+
+\begin{theorem}[Exactly what an ideal silence flag adds]\label{t:quietclass}
+Augment computable experiments by one operation
+which, on a computably specified nonnegative
+smooth exposure, reports whether it is positive
+or exactly zero. Allow a computable random tape,
+including continuous random settings, and
+adaptive finite histories with no bound on the
+number of calls before a report. Assume that
+along each fixed history the exposure is
+computable from the tape and the finite inputs
+on its domain of execution. Then
+\begin{enumerate}
+\item the decisions with unconditional correct
+probability strictly above $1/2$ on every input
+are exactly the sets Turing reducible to $\K$,
+\item the reals reportable with the positive
+chance in \eqref{eq:chance} are exactly the
+reals computable from $\K$.
+\end{enumerate}
+For the lower bounds the flag need work only
+on the one coupled laboratory of
+Theorem~\ref{t:curvclock}. For the upper bounds
+the flag can test any effectively open event
+of the random tape against its complement.
+\end{theorem}
+\begin{proof}
+The program intervals give each halting decision
+with certainty. Finite oracle computations can
+therefore be executed, giving both lower bounds.
+
+For the reverse direction unfold the finite
+control flow, guessing the discrete flag replies.
+Along a fixed branch, positivity is effectively
+open relative to the executing inputs, by strict
+approximation. Use the enumeration of all finite
+tape neighborhoods certifying it on that branch.
+Even for a partial routine, decisions reached
+on the actual domain are correct there. Intersect
+with the previous branch conditions, and for a
+zero use the complement of that open set. Ordinary
+finite tape tests are effectively open as well.
+This is the usual convention of a total flag on
+a reached input. No branch uses detection of
+nontermination of a partial routine as another
+primitive.
+
+Thus a fixed finite path to a record is described
+by finite Boolean operations on effectively open
+sets, or a countable effective union of such
+conditions by listing finite positive witnesses.
+Finite intersections of the open sets have
+uniformly left \ce\ probabilities under the
+computable tape law. A halting oracle computes
+each such probability by its lower cut, hence
+every finite Boolean probability by inclusion
+and exclusion. Taking increasing finite unions
+gives lower names relative to $\K$ for every
+terminal report. Apply Proposition~\ref{p:terminal}
+and Theorem~\ref{t:positive} relative to this
+oracle.
+\end{proof}
+
+Neither a halting set nor a noncomputable number
+was supplied as Cauchy data or encoded in the
+ray potential. The positivity half of the test
+is already semidecidable. Completing its zero
+half would add exactly one jump in this model.
+A physical theory making such a flag available
+would have to justify the discontinuity in
+intensity, even when a clock has a generous
+timing margin.
+
+\section{A singular time inside a computable smooth record}\label{s:flatclock}
 
 The distinction between computable evolution and
 a noncomputable maximal interval is classical
@@ -25292,6 +28125,26 @@ See
 \href{https://github.com/Jason1649/Math/blob/f096e26f9b153ef808133b4fd70cff95f3f16036/research/arithmetic-to-physics/one-realization/control.tex\#L213}{local steering}
 and
 \href{https://github.com/Jason1649/Math/blob/f096e26f9b153ef808133b4fd70cff95f3f16036/research/arithmetic-to-physics/one-realization/effective.tex\#L15}{finite-precision propagation on a given background}.
+
+\bibitem{NewLab}
+J.~Gray and N.~Etz, \emph{One Arithmetic Experiment},
+revision \texttt{ff7f1ec2f}. See the
+\href{https://github.com/Jason1649/Math/blob/ff7f1ec2f59ecb2476e4dba64dd32e43e0182863/research/arithmetic-to-physics/one-realization/raw-jets.tex\#L32}{rank threshold for the smooth rows}
+and the
+\href{https://github.com/Jason1649/Math/blob/ff7f1ec2f59ecb2476e4dba64dd32e43e0182863/research/arithmetic-to-physics/one-realization/reaction.tex\#L30}{occupied-state response}.
+
+\bibitem{MovingLab}
+Jason Gray mathematics programme, \emph{Operational spacetime},
+revision \texttt{ff7f1ec2f},
+\href{https://github.com/Jason1649/Math/blob/ff7f1ec2f59ecb2476e4dba64dd32e43e0182863/research/arithmetic-to-physics/operational-spacetime/sections/diamond-clock.tex\#L37}{small-diamond and chord estimates},
+\href{https://github.com/Jason1649/Math/blob/ff7f1ec2f59ecb2476e4dba64dd32e43e0182863/research/arithmetic-to-physics/operational-spacetime/sections/moving.tex\#L26}{eleven events and fifty-four intervals} and
+\href{https://github.com/Jason1649/Math/blob/ff7f1ec2f59ecb2476e4dba64dd32e43e0182863/research/arithmetic-to-physics/operational-spacetime/sections/scales.tex\#L28}{finite-scale biases}.
+
+\bibitem{CycleRecord}
+Jason Gray mathematics programme, \emph{One reading for a timing error
+and the precision needed for a whole law},
+\href{https://github.com/Jason1649/Math/blob/ff7f1ec2f59ecb2476e4dba64dd32e43e0182863/research/arithmetic-to-physics/record-precision/record-precision.tex\#L491}{fixed-duration rate precision on a cycle},
+revision \texttt{ff7f1ec2f}.
 
 \bibitem{Bar}
 C.~B\"ar, \emph{Green-hyperbolic operators on globally hyperbolic

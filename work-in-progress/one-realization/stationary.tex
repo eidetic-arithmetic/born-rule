@@ -1,0 +1,332 @@
+\section{Can the quantum response be stationary?}\label{sec:stationary}
+
+We turn to a consistency test of the same dynamics.
+It detects a failure even if one only asks to keep
+the \emph{first} correction on a small interval of
+clock frequencies. We will then show how much of the
+response survives if one keeps every resolved transition
+and changes the prescription at coincidence.
+
+\subsection{The actual transverse inverse}
+
+At flat empty data use physical spatial polarizations
+as in \cref{sec:vacuum}, a unit vector and a unit
+trace-free shear, transverse to spatial momentum.
+For the vector choose one internal direction $X\ne0$
+in one ideal. In radians, the derivative of the
+unrestricted mean with the occupation of
+\eqref{eq:meanreaction} gives the following
+inverse responses on these polarizations.
+\begin{align}
+ D_1(z)&=z\left(a_1+t b_1-t c_1\log(z/\mu^2)\right),
+   & a_1&=2\pi\mathcal K(X,X),&
+     c_1&=\frac{T_W(X,X)}{24\pi^2}, \notag\\
+ D_2(z)&=z\left(a_2+t z(b_2+c_2\log(z/\mu^2))\right),
+   & a_2&=\pi,& c_2&=\frac{d}{1280\pi^2}.
+                                                    \label{eq:inverses}
+\end{align}
+Indeed the tree coefficients are $2\pi$ times
+\eqref{eq:weight}. At empty data the signal fluctuation
+decouples, the missing occupation in \eqref{eq:realhole}
+is zero and \eqref{eq:staticlog} applies. The constants
+$b_i$ are finite real calibrations. All dependence
+on $X$ can be polarized. The trace mode does not
+enter these two tests. The regular curvature labels
+used for the nonlinear construction are singular at
+flat. Here one works directly on the physical quotient,
+where the transverse tests give scalar multipliers by
+translation, internal and rotation symmetry. This is a
+calculation of the flat linearization without a switch.
+No assertion about a long-time limit of the switched
+experiment is used.
+
+\begin{proposition}[Instability of unmodified inversion]\label{pr:pole}
+For $t>0$, neither row of \eqref{eq:inverses} has a
+tempered convolution inverse supported in the closed
+future cone, for any choice of the finite calibrations.
+For the tensor row the obstruction persists even if
+the entire positive Euclidean axis passes the sign test.
+\end{proposition}
+\begin{proof}
+The Laplace transform of such an inverse must be
+analytic for $\operatorname{Im} k^0>0$ at real spatial
+momentum, and there the transformed product must be
+one. Indeed on the forward cone the positive imaginary
+time frequency gives exponential damping, and
+convolution of forward-supported distributions becomes
+multiplication there. In the physical sectors this
+can equivalently be tested at spatial momenta in an
+open patch away from zero with smooth transverse bases.
+
+Use the cut plane $z\notin(-\infty,0]$. The first
+row has a simple zero at
+\begin{equation}\label{eq:landau}
+            p_1=\mu^2\exp((a_1+t b_1)/(t c_1)).
+\end{equation}
+For the second one set
+\[
+ u=\mu^2 e^{-b_2/c_2},\qquad
+ w=z/u,\qquad \ell=\frac{a_2}{t c_2 u}>0 .
+\]
+The equation is $w\log w=-\ell$. For $\ell\le1/e$
+there are two positive roots counted with multiplicity.
+Writing $w=r e^{i\theta}$, $0<\theta<\pi$, a nonreal
+root in the upper half would require and suffice for
+\begin{equation}\label{eq:conjugate}
+ r=e^{-\theta\cot\theta},\qquad
+ \ell=\frac{\theta}{\sin\theta}e^{-\theta\cot\theta}.
+\end{equation}
+The right side increases strictly from $1/e$ to
+infinity. Its logarithmic derivative multiplied by
+$\theta\sin^2\theta$ equals
+$(\sin\theta-\theta\cos\theta)^2+\theta^2\sin^2\theta$.
+Thus for $\ell>1/e$ there is exactly a conjugate
+pair and no positive zero. In all cases a zero $p$
+gives $k^0$ in the upper half-plane by
+$(k^0)^2=\boldsymbol k^2-p$ for sufficiently small
+nonzero spatial momentum. This proves the assertion.
+\end{proof}
+
+The upper frequency poles and the danger of a
+future boundary condition are familiar in stochastic
+gravity. See \href{https://arxiv.org/pdf/0802.0658\#page=50}
+{Hu and Verdaguer, discussion following (6.73)}. Compare
+\href{https://arxiv.org/pdf/gr-qc/0209075\#page=12}
+{Anderson, Molina-Par\'is and Mottola, (4.9)--(4.10)}
+for the scalar matter calculation and its restriction
+to long scales. The conclusion above concerns exact
+inversion at all frequencies. It does not preclude
+causal inverses of exponential growth, and does not
+imply growing low-frequency physical excitations.
+
+
+\subsection{The exact set of possible first changes}
+
+Take a nonzero spatial momentum and let $m$ be its
+squared length. Put $x>0$ for squared Laplace frequency,
+so $z=x+m$. Use real polarizations of the same amplitude
+as both drive and readout, with the commutator convention
+of \eqref{eq:reciprocalcomm} converted to radians. In
+a stationary ground preparation an ordinary retarded
+commutator gives
+\begin{equation}\label{eq:clockstieltjes}
+              G(x)=\int_{[0,\infty)}
+                         \frac{\dd\Gamma(s)}{x+s},
+              \qquad \Gamma\ge0 .
+\end{equation}
+Indeed an excitation at energy $E$ with squared matrix
+element $w$ gives $2w\sin(E\tau)$ for positive time
+$\tau$, whose transform with weight $e^{-\sqrt x\,\tau}$
+is $2Ew/(x+E^2)$. Use real polarization for simultaneous
+directions, retaining the symmetric response. This is
+also the spectral theorem for the clock generator.
+One may assume just pointwise limits of such finite
+positive readings, permitting in addition a nonnegative
+constant from infinity. Requiring these particular
+Laplace readings of the full response is substantial.
+It excludes an independently adjustable instantaneous
+response and unrestricted subtractions of a divergent
+commutator. A general spacetime distribution need not
+admit the indicated sharp-time experiment.
+
+Here is a criterion using only isolated readings in
+any open interval $I\subset(0,\infty)$. Use real
+symmetric matrices of any fixed size, with the
+scalar case included. The bare spectral weight
+$M$ is positive definite. In the present application
+$M$ is the inverse of the angular kinetic matrix on
+the physical waves, which all have the same free speed.
+
+\begin{theorem}[First variations of joint clock readings]\label{th:clockvariation}
+Fix distinct $\alpha,\beta\in I$. A matrix function $g$
+on $I$ can be realized pointwise as
+\begin{equation}\label{eq:clockderiv}
+    G_t(x)=\frac{M}{x+m}+t g(x)+o(t),\qquad t\downarrow0 ,
+\end{equation}
+by \eqref{eq:clockstieltjes} or limits of such readings
+if and only if there are two symmetric matrices $A,B$
+and a finite positive matrix measure $N$ on $[0,\infty]$
+such that
+\begin{equation}\label{eq:tangentlaw}
+ (x+m)^2g(x)
+   =A+Bx+(x-\alpha)(x-\beta)
+           \int_{[0,\infty]}\frac{1+s}{x+s}\,\dd N(s) .
+\end{equation}
+The ratio at infinity is one. The measure and the
+two matrices are unique. For sufficiency finite spectra
+at positive energies suffice, with local uniform
+convergence of the difference quotients. In particular
+no differentiability of individual energy levels or
+weights is needed.
+\end{theorem}
+\begin{proof}
+A finite limit of positive readings has the representation
+on $[0,\infty]$ with kernel $(1+s)/(x+s)$ and finite
+measure. Indeed evaluation at just one interior point
+bounds its mass and gives weak subsequential compactness,
+by taking traces in the matrix case. Write $\Gamma_t$
+for the ordinary measure at finite $s$ and $C_t$ for
+the constant. For $F_t(x)=(x+m)^2 G_t(x)$ remove the
+line interpolating $\alpha,\beta$. Polynomial division
+of $(x+m)^2/(x+s)$ gives the remaining part exactly as
+\[
+ (x-\alpha)(x-\beta)\left(
+           C_t+\int\frac{(s-m)^2\,\dd\Gamma_t(s)}
+                            {(\alpha+s)(\beta+s)(x+s)}
+                                                \right).
+\]
+The original bare term is affine in $F_0$. After division
+by $t$ the two interpolating values of the difference
+quotient converge. A third value bounds the mass of
+\[
+        \dd N_t(s)=
+        \frac{(s-m)^2\,\dd\Gamma_t(s)}
+                   {t(\alpha+s)(\beta+s)(1+s)}
+                 \quad(s<\infty),\qquad
+        N_t(\{\infty\})=C_t/t .
+\]
+A weak limit gives \eqref{eq:tangentlaw}. The two
+matrices are fixed by interpolation. Derivatives
+of the transform at any interior point $x_0$
+give all the moments of $1/(x_0+s)$ under the
+measure weighted by $(1+s)/(x_0+s)$. This is a
+strictly positive weight and a separating compact
+coordinate, so polynomial approximation gives
+uniqueness. Differentiation here concerns the limit
+representation only.
+
+Conversely approximate $N$ weakly by finite positive
+sums at $0<s<\infty$ away from $m$. The transforms
+converge uniformly on compact subintervals by continuity
+on the compactified product. For each such sum add
+to the free spectrum the finite positive measure
+\[
+       t\,\frac{(\alpha+s)(\beta+s)(1+s)}{(s-m)^2}
+                                                  \,\dd N(s).
+\]
+Only an affine discrepancy remains at first order in
+$F_t$. Write the required correction as $B'(x+m)+A'$.
+Use $M_t=M+tB'>0$ for the original mass, and diagonalize
+$M_t^{-1/2}A'M_t^{-1/2}=\sum_j\lambda_j P_j$.
+Replace that mass by weights $M_t^{1/2}P_j M_t^{1/2}$
+at $m-t\lambda_j$. These positions are positive for
+sufficiently small $t$ since $m>0$. Expanding the
+finite resolvents gives exactly the correction,
+uniformly on compact intervals. Use successively
+better finite sums as $t$ decreases, changing to the
+next one only below a threshold where its error on
+the next compact interval is small. This proves the
+converse.
+\end{proof}
+
+Thus even a limit specified on a short frequency
+interval has a unique analytic continuation as a
+first variation of such clocks. The atom at infinity
+in this theorem permits spectral weight to escape
+at first order. Suppressing it by a hidden uniform
+bound would give an unnecessarily strong test.
+
+
+\subsection{A finite exclusion at arbitrarily low frequencies}
+
+\begin{theorem}[The shear correction fails a finite clock test]\label{th:finiteshear}
+In every interval $0<L<U$, no family of positive readings
+\eqref{eq:clockstieltjes}, even allowing nonnegative limits
+from infinity, can agree to first order throughout the
+interval with the tensor response of \eqref{eq:inverses}.
+More precisely, write $a=a_2$, $b=b_2$, $c=c_2>0$.
+Take \emph{any} $n+1$ distinct points in $[L,U]$ with
+$n\ge2$ and
+\begin{equation}\label{eq:harmonic}
+    \delta=b+c\left(\log(L/\mu^2)+\sum_{j=1}^n j^{-1}\right)>0 .
+\end{equation}
+On those points agreement even up to $o(t)$ with
+\begin{equation}\label{eq:tensortarget}
+      G_{\rm tar}(x)=\frac1{a(x+m)}
+              -\frac{t}{a^2}\big(b+c\log((x+m)/\mu^2)\big)
+\end{equation}
+is impossible. For equally spaced points the maximum
+error is at least
+\begin{equation}\label{eq:errorfinite}
+       \frac{t\delta\, n!}{a^2 U^{n-2}(U+m)^2}
+                          \left(\frac{U-L}{2n}\right)^n .
+\end{equation}
+Adding any affine function divided by $(x+m)^2$
+to the target does not affect the conclusion.
+\end{theorem}
+\begin{proof}
+Let $[x_0,\ldots,x_n]$ denote the divided difference
+of order $n$. A positive reading must satisfy
+\[
+ [x_0,\ldots,x_n]\big(x^{n-2}(x+m)^2 G(x)\big)\ \ge\ 0.
+\]
+For the kernel at $s$ this is just
+$s^{n-2}(m-s)^2/\prod_{i=0}^n(x_i+s)$, by division,
+with the zeroth power interpreted as one. A nonnegative
+constant also passes. The bare pole gives zero.
+
+At $m=0$ the $n$th derivative of
+$x^n\log(x/\mu^2)$ divided by $n!$ is
+$\log(x/\mu^2)+\sum_{j=1}^n 1/j$, by differentiating
+the power formula in its exponent. For $m\ge0$ put
+\[
+     F(x,m)=x^{n-2}(x+m)^2\log((x+m)/\mu^2).
+\]
+The same normalized derivative only increases, since
+\[
+  \frac1{n!}\partial_m\partial_x^n F(x,m)
+        =2\int_0^\infty\frac{s(s+m)^{n-2}}
+                                  {(x+s+m)^{n+1}}\,\dd s>0.
+\]
+Indeed differentiate first in $m$, discard a polynomial
+of degree less than $n$, and use \eqref{eq:logsub} on
+the remaining logarithm. Divide the polynomial
+$x^{n-2}(x+m)$ by $x+s+m$ before taking the $n$th
+derivative. The displayed integrand has an integrable
+tail locally uniformly in the other parameters.
+The divided difference mean value theorem now gives
+at most $-t\delta/a^2$ on \eqref{eq:tensortarget}.
+The absolute sum of the divided difference coefficients
+at spacing $h$ is $2^n/(h^n n!)$. Bound the polynomial
+multiplier by $U^{n-2}(U+m)^2$ to get
+\eqref{eq:errorfinite}. The additional affine numerator
+is annihilated.
+\end{proof}
+
+A finite sum of differentiable contact terms cannot
+rescue an interval of these tests. Indeed, suppose the
+target for the ordinary positive reading itself has
+an extra polynomial at first order. By
+\cref{th:clockvariation} its first change times $(x+m)^2$
+must extend analytically to $x>0$, be convex by
+the divided differences of order two, and be $O(x^2)$
+at infinity by \eqref{eq:tangentlaw}. A nonconstant
+polynomial violates the growth bound. A constant
+just shifts $b$ and fails \cref{th:finiteshear}.
+This argument presumes the bare reading is the
+displayed pole. It permits new positive channels at
+arbitrary energies and even a change of the mass and
+residue of the pole to first order.
+
+The conclusion is stronger than finding a pole after
+extrapolating the unmodified inverse to large complex
+frequency. It also has a sharper hypothesis. It is a
+test of retaining the specified first variation of the
+\emph{whole} Laplace response, including contact
+calibration. It creates no contradiction with positivity
+of the switched formal Gram construction in
+\cref{th:reciprocal}. That construction has no such
+stationary clock hypothesis.
+
+
+For a sense of the precision issue take $\mu^2=1$,
+$b/c=-1/2$, $m=1/100$ and eight equally spaced arguments
+from $1/8$ to $1/4$. After dividing by the absolute
+sum of the actual weights the violation is greater
+than $8\cdot10^{-7}tc/a^2$. With $b=0$, $m=10^{-4}$
+and 65 points from $1/100$ to $1/50$ the corresponding
+violation is between $2.19$ and $2.20$ times
+$10^{-59}tc/a^2$. The companion
+\texttt{check\_stationary.py} uses rational weights and
+interval logarithms. The test is finite at low energy.
+Its precision cost can be severe.

@@ -1,0 +1,155 @@
+\section{A four-state comparison for counting a population}
+\label{sec:fourregister}
+
+We next remove direct comparisons of records,
+even equality. Permit one additional kind of
+preparation. Attach the same small register to
+every unknown record and adjoin a finite list of
+known comparison records. A call acts by a word
+and a chosen register permutation on the original
+part. It acts separately by prescribed permutations
+on the comparison part. The menu may mix these
+choices, with inversion symmetry and holding
+probability above half. The full call never
+carries an unknown record into the comparison
+part. Its \emph{possible substeps} may do so.
+
+The only question will be whether the resulting
+transition has a symmetric stochastic square
+root. We shall need a pair of components such
+that one cannot pass alone, one can, and they
+can pass together. The second kind is a resource
+that one may count out exactly.
+
+\begin{lemma}[The smallest asymmetric pair]\label{lem:fourregister}
+There is a rational doubly stochastic matrix $Z$
+of order four such that
+\[
+                 P_+=ZZ^\top,\qquad P_-=Z^\top Z
+\]
+are strictly positive with simple positive
+spectra. The first has a strictly positive
+principal square root. The second has no
+symmetric stochastic square root and cannot
+pair with another copy of itself. We can take
+$Z$ and the first root to have diagonal entries
+above $0.9$, with both $P_\pm$ having all
+eigenvalues above $0.9$.
+
+For order at most three both Gram matrices of
+every doubly stochastic matrix have nonnegative
+principal square roots.
+\end{lemma}
+\begin{proof}
+Use indices $0,1,2,3$ and put
+\begin{equation}\label{eq:fourZ}
+\begin{gathered}
+ Z=I+\epsilon A+\epsilon^2 C,\qquad \epsilon=10^{-6},\\
+ A=\begin{pmatrix}
+ -5&1&0&4\\
+ 0&-2&2&0\\
+ 0&1&-4&3\\
+ 5&0&2&-7
+ \end{pmatrix},\qquad
+ C=-2(e_1-e_3)(e_1-e_3)^\top .
+\end{gathered}
+\end{equation}
+The row and column sums give double stochasticity.
+All pairs of rows and all pairs of columns
+have common positive support. Write $D=A+A^\top$.
+Its off-diagonal support is a cycle of successive
+weights $1,3,5,9$, with no nontrivial permutation
+symmetry. Its characteristic polynomial is
+\[
+             x(x^3+36x^2+344x+888),
+\]
+with nonzero roots in $(-23,-22),(-10,-9),(-5,-4)$
+by signs. Each $(P_\pm-I)/\epsilon$ differs
+from $D$ by less than $205\epsilon$ in maximum
+absolute row sum, hence also in spectral norm.
+So both spectra are simple and close to one.
+
+In the two orders of multiplication the positive
+square roots are
+\[
+      I+\frac{\epsilon}2D+\epsilon^2
+       \left(C+\frac12 A_\pm-\frac18D^2\right)
+                         +E_\pm ,
+       \qquad A_+=AA^\top,\quad A_-=A^\top A.
+\]
+The maximum absolute row sum of $E_\pm$ is below
+$27000\epsilon^3$. Indeed $\|A\|_\infty,
+\|A^\top\|_\infty\le14$, $\|C\|_\infty=4$,
+$\|P_\pm-I\|_\infty\le29\epsilon$.
+The binomial tail from degree three costs at
+most $(29\epsilon)^3/(1-29\epsilon)$, and replacing
+the first two orders costs at most
+$(113/2+205\cdot57/8)\epsilon^3$.
+All cycle edges stay positive. At the two
+missing edges $02,13$ the quadratic coefficients
+are respectively
+\[
+                        (1/2,1),\qquad (-1,5/2).
+\]
+Thus only the first principal root works.
+
+If $R$ were a symmetric stochastic root of $P_-$,
+its row maxima would exceed $1-29\epsilon$ by
+their squared norms. They select a permutation
+matrix $T$ with
+$\|R-T\|_\infty<58\epsilon$. Since $R$ commutes
+with $(P_--I)/\epsilon$, the integer commutator
+$TD-DT$ has norm at most
+$2\cdot58\epsilon\cdot28+410\epsilon<1$ and
+vanishes. Hence $T=I$, forcing positive spectrum
+by diagonal dominance. This contradicts the
+computed negative entry. A paired factor with
+both Gram matrices $P_-$ would commute with
+$P_-$ and therefore be symmetric, by its simple
+spectrum. This too is impossible.
+
+\claim{Why three states cannot do this.}
+In order two all doubly stochastic matrices lie
+on the segment from identity to exchange and
+the claim follows immediately. In order three
+identify the plane perpendicular to the constants
+isometrically with $\mathbb C$ so that permutations
+act by multiplication by cube roots of unity
+and by such rotations composed with conjugation.
+The restriction of $Z$ has the form
+$z\mapsto u z+v\bar z$. By decomposition into
+permutations, fixing the constants and acting on
+the plane by this formula gives a doubly stochastic
+matrix precisely when
+\begin{equation}\label{eq:trianglegauge}
+      h(u)+h(v)\le1,\qquad
+        h(w)=\max_{\omega^3=1}(-2\Re(\omega w)).
+\end{equation}
+Indeed $h$ is the gauge of the triangle with
+vertices the cube roots of unity, and the two
+summands give the minimum masses needed for
+rotations and reflections. Unused mass can
+average to zero on the plane.
+
+Let $c=\max(|u|,|v|)>0$, the zero case being
+immediate. On the plane the principal root of
+$ZZ^\top$ acts by $z\mapsto c z+(uv/c)\bar z$,
+as follows by squaring and checking its eigenvalues
+$c\pm |uv|/c$. For $Z^\top Z$ use $\bar u v$
+in place of $uv$. If $\theta$ has distance
+$s\in[0,\pi/3]$ from zero modulo $2\pi/3$, then
+\[
+                  h(e^{i\theta})-1=2\cos(\pi/3-s)-1 .
+\]
+This function of $s$ is nonnegative, increasing
+and concave from zero. Thus it is subadditive
+under addition of angles by the triangle inequality,
+extending it constantly beyond $\pi/3$. Multiply
+the angle inequality by $\min(|u|,|v|)$ and
+use $h(w)\ge|w|$ to obtain
+\[
+         c+h(uv/c)\le h(u)+h(v),
+          \qquad c+h(\bar u v/c)\le h(u)+h(v).
+\]
+Apply \eqref{eq:trianglegauge} to both roots.
+\end{proof}

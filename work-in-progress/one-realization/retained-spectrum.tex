@@ -1,0 +1,236 @@
+\section{Stationary continuation of every resolved transition}\label{sec:retainedspectrum}
+
+There is a different way to ask the continuation
+question which avoids any choice of cutoff profile.
+At each positive invariant mass resolve the outgoing
+wave excited by the measured particle--hole source.
+Retain all these prices. Retain also the light-cone
+residue, if present. Require an ordinary stationary
+commutator of this same output with no instantaneous
+term. The answer is unique. It changes the inverse
+equations at nonzero strength. We determine exactly
+where the change first appears, and how to distinguish
+it from changing the vacuum subtraction.
+
+\subsection{The price after a wave has propagated}
+
+Use \eqref{eq:inverses} for $t>0$ and write $a,b,c$ for
+the three constants of the row under consideration.
+For positive squared mass $s$ put
+\begin{align}
+  \lambda_1(s)&=tc\,s,&
+  \lambda_2(s)&=tc\,s^2,&
+  G_i^{\rm raw}(z)&=1/D_i(z).
+                                                     \label{eq:rawprice}
+\end{align}
+Thus $\lambda_i$ is the strength of the force spectrum
+in squared-mass units. In fact $\pi\lambda_i$ is the
+imaginary part of $D_i(-s+i0)$ and the positive
+frequency pairing of the occupied line in radians
+has weight $2\pi\lambda_i$ by \eqref{eq:cspectrum}.
+The factor $t$ in these prices is the square of the
+amplitude strength in \cref{th:reciprocal}. In a
+timelike band the formal stationary particular solution
+multiplies each force amplitude by $-1/D_i(-s-i0)$
+at positive frequency. This is a well-defined band
+calculation regardless of the unstable poles.
+It does not presume a stable initial value solution.
+
+\begin{theorem}[The unique ordinary exchange retaining the spectrum]\label{th:retaincut}
+Require the positive-frequency prices on each open
+timelike band to be exactly those after this multiplication,
+with only the null atom
+$r_i=\lim_{z\downarrow0}zG_i^{\rm raw}(z)$ in addition.
+Then the unique ordinary positive clock exchange, with
+no independent contact, is
+\begin{equation}\label{eq:clean}
+      G_i(z)=\frac{r_i}{z}+\int_0^\infty\frac{w_i(s)}{s+z}\,\dd s,
+      \qquad r_1=0,\qquad r_2=\frac1{a_2},
+\end{equation}
+where, using the constants of each row,
+\begin{align}
+ w_1(s)&=\frac{tc}{s\big((a+t b-tc\log(s/\mu^2))^2+
+                                           \pi^2 t^2 c^2\big)},\notag\\
+ w_2(s)&=\frac{tc}{(a-ts(b+c\log(s/\mu^2)))^2+
+                                           \pi^2 t^2 c^2s^2}.
+                                                        \label{eq:retainedweights}
+\end{align}
+These are finite measures on the entire half-line.
+At the level of retarded response this is the precise
+operation
+\begin{equation}\label{eq:subtractpoles}
+ G_i(z)=G_i^{\rm raw}(z)-
+                \sum_{p}\operatorname{pp}_{p}G_i^{\rm raw}(z)
+\end{equation}
+where the sum takes the principal parts at all the
+zeros in the cut plane found in \cref{pr:pole}, with
+multiplicity. The retarded boundary value of $G_i$
+is tempered and supported in the future light cone in
+spacetime. No negative spectral transition or new
+timelike spectral channel is used.
+\end{theorem}
+\begin{proof}
+The two weights are just
+\[
+ w_i(s)=\lambda_i(s)\,|G_i^{\rm raw}(-s-i0)|^2
+        =-\pi^{-1}\operatorname{Im} G_i^{\rm raw}(-s+i0).
+\]
+The vector integral has mass $1/(tc)$ by using
+$\log(s/\mu^2)$ as variable. The tensor density is
+bounded near zero and is $O(1/(s^2\log^2 s))$ at
+infinity for fixed $t$. In particular the sharp-time
+reading at every nonzero spatial momentum makes sense.
+The clock formula \eqref{eq:clockstieltjes} gives
+\eqref{eq:clean} with $s$ shifted by squared spatial
+momentum for the energy-squared variable. Conversely
+all its spectral weights are prescribed. This gives
+uniqueness also for jointly read polarizations by
+polarization. At real positive frequency the lower
+edge $-s-i0$ gives positive imaginary part for the
+response, consistent with the measured commutator.
+
+For \eqref{eq:subtractpoles} use Cauchy's formula on
+the cut plane, subtracting first the null atom and the
+principal parts at interior poles. The outer circle
+gives zero in the limit since the functions are
+$O(1/|z|)$ there. The remainder at zero is
+$O(1/(|z||\log|z||))$ for the vector and
+$O(1+|\log|z||)$ for the tensor. The inner circle
+therefore gives zero as well. The two edges contribute
+the displayed densities. The principal parts have
+real sum on the real axis away from their poles and
+no discontinuity across the cut. For the vector
+the residue at $p_1$ is $-1/(tc)$. At a simple tensor
+zero $p$ it is
+\begin{equation}\label{eq:residue}
+                       R_p=\frac1{-a+tc\,p} ,
+\end{equation}
+by differentiation at the zero. The same contour
+argument uses the whole principal part at the double
+zero. Finally \eqref{eq:clean} superposes ordinary
+retarded wave kernels. The bound by time in the proof
+of \cref{pr:split} and finiteness of the masses justify
+the superposition in tempered distributions and give
+the support assertion.
+\end{proof}
+
+This selection retains the spectrum of the \emph{waves}.
+It cannot at the same time retain the unmodified inverse
+kernel and exact stationarity, by \cref{pr:pole}. It
+is more restrictive than preserving the existence of
+a finite shear budget or a limiting exponent in
+\prior{continuation-selected-renormalization/Resolution-flow.md}{40}
+{the earlier resolution law}. It asks for the full
+resolved continuum of the actual occupied comparison,
+including the relative weights of the two spins.
+
+
+\subsection{Exactly what changes at coincidence}
+
+Use $\Box$ with symbol $z$ and write $G_i^{[N]}$ for
+the formal retarded sum through $t^N$ obtained from
+\eqref{eq:inverses}. Thus with
+\[
+       F_1(z)=b_1-c_1\log(z/\mu^2),\qquad
+       F_2(z)=z(b_2+c_2\log(z/\mu^2))
+\]
+the sum is
+\[
+             G_i^{[N]}(z)=\frac1{a_i z}
+                         \sum_{n=0}^N(-t F_i(z)/a_i)^n .
+\]
+These expressions are retarded distributions, equivalently
+defined by convolution of the retarded factors. Such
+convolutions are defined because the addition map on
+a product of closed forward cones is proper. They
+are tempered as well, since the norms of the two
+summands on this product are bounded by a constant
+times the norm of their sum. One can insert a smooth
+cutoff equal to one on the cones with the same bound
+up to an additive constant on its support.
+
+\begin{theorem}[All orders away from coincidence]\label{th:allseparated}
+For each fixed $N\ge0$, as kernels on compact spacetime
+tests as $t\downarrow0$,
+\begin{align}
+ G_1&=G_1^{[N]}+O(t^{N+1}),\notag\\
+ G_2&=G_2^{[N]}+\sum_{j=0}^{N-1} d_j(t)\Box^j\delta_0
+                   +O\big((t\log(1/t))^{N+1}\big),\notag\\
+ d_j(t)&=\sum_{p}\frac{R_p}{p^{j+1}}
+                 =O\big((t\log(1/t))^{j+1}\big).
+                                                   \label{eq:localtail}
+\end{align}
+Here $p$ runs over the two tensor poles for small $t$.
+In particular, with $\ell$ as in \cref{pr:pole},
+\begin{equation}\label{eq:costcontact}
+        d_0(t)=\frac{2tc_2}{a_2^2}
+             \left(\log\ell-\log\log\ell-1+o(1)\right).
+\end{equation}
+All separated response tests therefore have the
+original asymptotic expansion to every order. The
+same holds for retarded minus advanced on \emph{all}
+compact tests. For the tensor the first derivative
+of the ordinary retarded reading including coincidence
+does not exist at zero strength.
+\end{theorem}
+\begin{proof}
+For small $t$ the vector pole is exponentially far
+away. The tensor poles form a simple conjugate pair.
+Write $v=\log(p/u)$ for the pole in the upper half-plane.
+Then
+\[
+    v e^v=-\ell,\qquad 0<\operatorname{Im}v<\pi,\qquad
+         p=-\frac{a}{tc\,v},\qquad R_p=-\frac{v}{a(v+1)} .
+\]
+By \eqref{eq:conjugate},
+$\operatorname{Im}v\to\pi$ and $\operatorname{Re}v\to\infty$.
+Hence $\operatorname{Re}v=\log\ell-\log|v|
+=\log\ell-\log\log\ell+o(1)$. In particular the
+residues are bounded, and $|p|^{-1}=O(t\log(1/t))$.
+The first coefficient follows since
+$R_p/p=tc(v-1+1/(v+1))/a^2$.
+For the vector the residue costs $1/(tc)$ but every
+inverse power of its pole beats every power of $t$.
+
+Here are details which permit the expansion on
+\emph{spacetime} tests. Take the frequency contour
+$k^0=\omega+i\eta$ with $\eta>0$ fixed. This is
+ordinary Fourier transformation after multiplying
+the retarded distributions by $e^{-\eta x^0}$, and
+the inverse weight is harmless on a compact test.
+We have $|z|\ge\eta^2$. The exact $G_i$ are bounded
+there by the total spectral masses divided by $\eta^2$.
+These masses are $O(1/t)$ for the vector and $O(1)$
+for the tensor. To see the latter use monotone
+convergence in $zG_2(z)$ as positive $z\to\infty$
+and \eqref{eq:subtractpoles}, giving $-\sum_p R_p$.
+The finite formal sums on this contour have fixed
+polynomial growth for bounded $t$.
+
+For $|(\omega,\boldsymbol k)|\le t^{-1/8}$ the two
+geometric ratios $|tF_i(z)/a_i|$ and $|z/p|$ are
+less than $1/2$ for small $t$. Expand the raw function
+through $N$ and the subtracted poles through degree
+$N-1$ in $z$. Subtracting $R_p/(z-p)$ adds the
+polynomial with coefficients in \eqref{eq:localtail}.
+The remainders are bounded by the stated powers
+of $t$ and $t\log(1/t)$ times a fixed polynomial in
+$|(\omega,\boldsymbol k)|$ by the geometric remainder
+formula. Integrate against the rapidly decreasing
+transformed test. Outside that ball estimate only
+the exact spectral response, finite formal sums
+and displayed polynomials. Their bounds give decay
+of arbitrary order after testing. This avoids integrating
+a pole on the displaced contour. It proves
+\eqref{eq:localtail}, including the empty sum for
+$N=0$.
+
+The polynomial kernels have diagonal support and
+equal their formal transposes, so they disappear
+on separated tests and from the difference with the
+advanced response. To see the failure at coincidence
+pair with a test nonzero at the origin and use $N=1$.
+Equivalently the same expansion holds at any fixed
+positive $z$, where it explains precisely how the
+finite exclusion in \cref{th:finiteshear} is evaded.
+\end{proof}

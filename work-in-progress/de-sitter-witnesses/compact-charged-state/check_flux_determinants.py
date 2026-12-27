@@ -1,4 +1,4 @@
-"""Exact algebra for The Compact Charged State, §§621–632."""
+"""Exact algebra for The Compact Charged State, §§621–632 and 638–644."""
 from math import comb
 
 from sympy import Rational as Q, diff, exp, integrate, simplify, symbols
@@ -76,8 +76,40 @@ def check_reflection():
     print("Internal reflection signs and weighted heat commutator verified.")
 
 
+def check_electric_square():
+    from sympy import I, Matrix, eye, zeros
+    a, E, G, d, p, Ft, y, theta = symbols("a E G d p Ft y theta")
+    # a=(xi-3z)/z, d=z n', p=z^2 n'' - d.
+    full = -54*G + 18*E - 2*E*(a+6)**2 + (d+p)*a**2 - 6*d*a
+    core = -54*(G+E) + 18*(G-E)*a - 3*(G+E)*a**2
+    assert simplify(full.subs(d, -3*G-E+Ft/3) - core -
+                    p*a**2 - Ft*(a**2-6*a)/3) == 0
+    assert simplify(core.subs(a, 3*(G-E)/(G+E)) +
+                    54*(G+E) - 27*(G-E)**2/(G+E)) == 0
+    assert 53*2 > 9**2
+    # Real electric gauge block and imaginary symmetric off-diagonal entries.
+    L = Matrix([[2, -1], [1, 3], [-3, 1]])
+    D = Matrix([[2, 1], [1, -2], [3, 0]])
+    P = D.T*D
+    Pi = D*P.inv()*D.T
+    assert Pi**2 == Pi and Pi.T == Pi
+    H = Matrix([[3, -1], [-1, -2]])
+    B = I*y*L.T*D/Q(2)**Q(1, 2)
+    S = H + y**2*L.T*(Pi/2-eye(3)/4)*L
+    assert (H-y**2*L.T*L/4 - B*P.inv()*B.T - S).applyfunc(simplify) == zeros(2)
+    f = S.det()
+    g = f.expand().subs(y**2, theta)
+    assert simplify(y**2*diff(diff(f, y)/f, y) - y*diff(f, y)/f -
+                    4*y**4*diff(diff(g, theta)/g, theta).subs(theta, y**2)) == 0
+    split = sum(y/(1+y**2)**j for j in range(1, 4))
+    assert simplify(split + 1/(y*(1+y**2)**3) - 1/y) == 0
+    assert simplify(sum(y/(1+y)**j for j in range(1, 7)) + (1+y)**-6 - 1) == 0
+    print("Electric square, omitted action, indefinite Schur sign and resolvent splits verified.")
+
+
 if __name__ == "__main__":
     check_directions()
     check_cutoff()
     check_ghosts()
     check_reflection()
+    check_electric_square()

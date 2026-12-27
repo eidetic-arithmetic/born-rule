@@ -1,0 +1,223 @@
+\section{Full permutation holonomy by square decisions alone}
+\label{sec:compareregister}
+
+Use the preparation in \cref{sec:fourregister}.
+Control words, probabilities and numbers of
+comparison records are unrestricted and finite.
+The original records have no visible names. Let
+$N$ be their unknown positive number.
+
+\begin{theorem}[Four levels suffice and are necessary]
+\label{thm:compareregister}
+The answer at $(1,2)$ alone, for adaptively chosen
+menus with a four-state register and known comparison
+records, determines the complete permutation action
+up to relabelling. The procedure terminates without
+a bound on $N$ or on the order of the group.
+With fewer register states even the number of
+records carrying a trivial action cannot be read,
+also allowing all subdivision denominators.
+
+For a fixed finite marked group $G$ with $c$
+conjugacy classes of subgroups and a known bound
+$1\le N\le M$, the optimal worst-case number of
+binary answers is
+\begin{equation}\label{eq:costallmarks}
+                   c\log_2 M+O_G(1).
+\end{equation}
+If $N$ itself is known, the price is
+$(c-1)\log_2 N+O_G(1)$. The leading constants
+also hold on faithful actions.
+\end{theorem}
+
+\begin{proof}
+Take $r=4/5$. For the two matrices of
+\cref{lem:fourregister} form the blocks
+\begin{equation}\label{eq:twoblocks}
+        B_\pm(n)=P_\pm\otimes J_n+
+                      r^2 I\otimes(I-J_n),
+\end{equation}
+where $J_n$ averages on $n$ points. They are
+strictly positive stochastic matrices. Indeed
+$B_\pm(n)=r^2 I+(P_\pm-r^2 I)\otimes J_n$,
+with strictly positive remainder. Each plus
+block can pass by itself using
+$P_+^{1/2}\otimes J_n+r I\otimes(I-J_n)$.
+A plus and a minus of the same size can pair by
+\[
+                        Z\otimes J_n+r I\otimes(I-J_n).
+\]
+Its entries are nonnegative by the diagonal
+bound on $Z$. A minus block cannot pass by
+itself or pair with another minus. Compress to
+the eigenvalues above $r^2$ as in
+\cref{cor:liftpresence} to obtain a prohibited
+factorization in order four. Unequal sizes
+cannot pair by invertibility.
+
+\claim{A threshold for every fixed set.}
+Suppose we can draw a uniform element of a subgroup
+$J$ as a random word. On the unknown records
+with the register apply, with probability $1-r^2$,
+this random word and an independent permutation of
+the register with mean matrix
+\[
+                       (P_--r^2 I)/(1-r^2).
+\]
+Otherwise hold. The displayed matrix is rational
+doubly stochastic, so decompose it into permutations,
+symmetrizing by reversal. A uniform group element
+takes any one point uniformly over its $J$-orbit.
+Thus each orbit of size $n$ contributes exactly
+one minus block in \eqref{eq:twoblocks}.
+On the comparison side supply any chosen number
+$b_n$ of plus blocks at each size, with finite
+total. Implement them by the same holding coin
+and the corresponding independent permutations
+and uniform averages on the known sets. The
+entire menu is rational and can be symmetrized
+as a list of words and inverses without changing
+the transition.
+
+If $a_n$ counts the original $J$-orbits of size
+$n$, the answer, by \cref{thm:evenmatching}, is
+\begin{equation}\label{eq:inventorythreshold}
+                   \text{yes}\quad\Longleftrightarrow\quad
+                        a_n\le b_n\quad\text{for every } n .
+\end{equation}
+Take $J$ trivial to test $N\le b_1$. Doubling
+and then binary search give $N$. Subsequently
+take $b_n=\lfloor N/n\rfloor$ for $2\le n\le N$.
+The only effective inequality is then
+$m_J(X)\le b_1$. In fact all unnecessary sizes
+can be omitted once $J$ is known by using
+only possible subgroup indices.
+
+\claim{Learning which words are the group.}
+Even before knowing the group, for any word $w$
+one can draw uniformly from its cyclic subgroup
+by choosing a uniform power with exponent from
+$0$ through $N!-1$. The action is by permutations
+of $N$ points. One test at $b_1=N-1$ then fails
+exactly for the identity word. This supplies
+the finite group search of \cref{thm:pilot} with
+square questions alone. With representatives
+for every element we can draw uniformly from
+every subgroup. Binary search on each fixed
+count and inversion of \eqref{eq:markmatrix}
+complete the reconstruction. The procedure
+charges no bound on individual word lengths
+or on the comparison populations.
+
+\claim{Optimal costs.}
+For known $G$, take one threshold search per
+conjugacy class of subgroups, using the trivial
+one first for the population if needed. This
+gives the two upper bounds. For the lower bounds
+choose each of the $c$ orbit counts independently
+between one and $\lfloor M/(c|G|)\rfloor$, for
+large $M$. All actions are faithful since the
+regular orbit occurs, and all lists are distinct.
+For known $N$ vary the $c-1$ counts other than
+the singleton count in the same range with $N$
+in place of $M$ and fill with singletons. The
+decision-tree bounds give the stated constants.
+
+Finally consider any trivial action on $N$
+unknown records with at most three register states.
+Every walk component there has at most three
+points and is repeated independently of $N$.
+For odd roots and for the preliminary power in
+\cref{thm:evenmatching} copying changes nothing.
+Any paired component of size at most three
+already works alone by \cref{lem:fourregister},
+as does its partner. No larger component can
+use a smaller partner. Thus the answer to every
+test, including any known added population,
+is independent of positive $N$. This proves
+the minimum register size.
+\end{proof}
+
+In the network interpretation, transport around
+a loop must be a permutation and reverse transport
+must be available. Once these conditions and the
+comparison operation are granted, neither local
+frame labels nor a numerical observation is needed
+to recover the whole finite transport law up to
+station frames. A restriction that possible
+substeps must preserve the separation of the two
+populations would remove the pairing used in
+\eqref{eq:inventorythreshold}.
+
+\subsection{The size of the comparison side}
+
+\begin{proposition}[Cost in known records]\label{prop:comparisoncount}
+For $1\le N\le M$ and $M\ge3$, using the four
+register levels, the least worst-case maximum
+number of added comparison records in any one
+test lies between $4(M-2)$ and $4M$.
+For fixed $G$ the leading constant four and
+the leading bit constant $c$ in
+\eqref{eq:costallmarks} can be achieved together.
+\end{proposition}
+\begin{proof}
+For the upper bound first recover $N$. For each
+unknown orbit inventory on restriction to $J$
+test all candidate lists $b_n$ with
+$\sum n b_n=N$. Then \eqref{eq:inventorythreshold}
+is equality of lists because both weighted
+sums are $N$. This costs $4N$ added records
+at any one request and also works in the word
+identity test.
+
+For the lower bound compare two trivial actions
+of sizes $M-2$ and $M$. Components of size at
+most three cannot use or supply a necessary
+partner. If a component of size four occurs
+on the unknown side, it is repeated once per
+record. If it cannot pair with its own type
+then it cannot be single either, and fewer than
+$4(M-2)$ added records cannot help either action
+pass. If it can pair with itself, two extra copies
+may always be matched together. Conversely in
+any successful matching at size $M$, strictly
+fewer than $M-2$ copies can be paired outside,
+so at least two internally assigned copies
+can be omitted, rematching the remainder of
+their type if needed. The preliminary power and
+odd subdivision tests do not depend on the
+positive number of copies. Thus this pair cannot
+be distinguished below the bound.
+
+\claim{Simultaneous leading costs.}
+For fixed $G$ determine marks in increasing
+subgroup order. When reaching a nontrivial $J$,
+its proper marks are known and its orbit counts
+are affine functions of the one missing mark
+by \eqref{eq:markmatrix} applied within $J$.
+Hence all $a_n$ are affine functions of that
+integer. Their nonnegative integral possibilities
+are a finite list along one line. Testing any
+interval of the list takes the componentwise
+maximum $b$ of its two endpoint inventories.
+Here the list is ordered by the mark, and
+we may keep all feasible $J$-actions with the
+known proper marks. The $a_n$ cannot all be
+constant since $a_1$ is the missing mark.
+As $\sum n a_n=N$, some slopes are positive
+and some negative. Thus precisely the interval
+passes, and
+\[
+        \sum n b_n\le N+C_G\cdot
+                           \text{length of the mark interval}
+\]
+for a constant depending only on $G$.
+First locate the mark in one of
+$\lceil\sqrt{\log_2(M+1)}\rceil$ successive
+ranges of equal length up to rounding by trying
+the ranges one at a time. Bisect inside the
+successful range. This uses $\log_2 M+o(\log M)$
+answers per mark and at most $4M+o(M)$ added
+records in any test. Use ordinary binary search
+for $N$ first.
+\end{proof}

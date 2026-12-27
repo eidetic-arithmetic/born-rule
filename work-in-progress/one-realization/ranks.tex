@@ -1,0 +1,269 @@
+\section{The wave spectrum from equal tickets}\label{sec:ranks}
+
+There is a finite arithmetic route to the stable
+response which requires neither translating a force
+with exponentially large gain nor postulating a
+continuous distribution of spectral positions. We
+recover the vector exchange from the chance of a
+return in an ordering experiment. The same table
+determines the tensor exchange. The ordering test
+and the spectral calculation can be performed
+separately on the original register, so their equality
+is a consistency prediction.
+
+\subsection{A return with no prescribed waiting law}
+
+At the start of a block retain one distinguished
+ticket. Read fresh tickets one step at a time until
+one precedes the distinguished ticket in a uniform
+ranking. End the block there. Start the next block
+with a new distinguished ticket and new readings.
+Count the steps, with no extra step charged for the
+distinguished ticket. At a specified horizon use
+just one list with equally priced occurrences, one
+for each permutation of all the required tickets.
+Allocate disjoint rows to the successive blocks,
+long enough to reach the horizon. This supplies
+uniform rankings in each row and independent relative
+orders between rows by the permutation count. Adding
+more unused tickets leaves all earlier readings
+unchanged. Thus even the independence used here has
+a finite list realization.
+
+Let $m_j$ be the chance that step $j$ ends a block,
+counting zero as a return. The first block survives
+$j$ steps with probability $1/(j+1)$, since the
+distinguished ticket must be first among $j+1$.
+Consequently
+\begin{equation}\label{eq:renewrank}
+       m_0=1,\qquad m_j=\sum_{l=1}^j\frac{m_{j-l}}{l(l+1)} .
+\end{equation}
+The same probabilities can be computed with much
+smaller lists by using this recurrence. All are
+rational. Reordering and reading a group of equal
+outputs uses \cref{th:tickets}.
+
+\begin{theorem}[One ticket law and the full vector exchange]\label{th:renewrank}
+In the units of \cref{cor:commonp}, set
+$x=p/(p+s)$ for squared mass $s$. The normalized
+positive vector spectrum $\dd\nu=tc_1 w_1(s)\,\dd s$
+satisfies
+\begin{equation}\label{eq:rankspectrum}
+          \int x^j\,\dd\nu=m_j\qquad(j\ge0) .
+\end{equation}
+Conversely the finite return chances at all horizons
+force that entire probability measure on $[0,1]$,
+hence the stable exchange in the assigned units.
+Specifically
+\begin{align}
+ tc_1 p\,G_1(p y)
+      &=\int_0^1\frac{x}{1+(y-1)x}\,\dd\nu(x)\notag\\
+      &=\sum_{j=0}^\infty m_{j+1}(1-y)^j
+                                     \qquad (|1-y|<1).
+                                                       \label{eq:clockmoments}
+\end{align}
+No endpoint atom is prescribed in the converse.
+Both endpoint masses vanish in the limit.
+\end{theorem}
+\begin{proof}
+Let $B(u)=\sum_{j\ge0}u^j/(j+1)$. The generating
+series of the first block length is $1-(1-u)B(u)$.
+Thus the renewal formula gives
+\[
+    \sum_{j\ge0}m_j u^j=\frac1{(1-u)B(u)},\qquad
+              B(u)=-\frac{\log(1-u)}u .
+\]
+Subtract one and divide by $u=1-y$. The result is
+$1/(y-1)-1/(y\log y)$, with the removable value
+at one. This is exactly \eqref{eq:vectorclean}
+in the displayed units. The constant moment is one
+by \cref{th:retaincut}, so comparison of coefficients
+proves \eqref{eq:rankspectrum}. Equality on all
+polynomials determines a finite measure on the
+compact interval by uniform approximation. In
+particular the absolutely continuous answer
+\[
+         \dd\nu(x)=
+          \frac{\dd x}{x(1-x)
+                       \big(\log^2((1-x)/x)+\pi^2\big)}
+                            \qquad(0<x<1)
+\]
+obtained by substitution in \eqref{eq:retainedweights}
+is forced. This also proves the endpoint assertion.
+\end{proof}
+
+The converse needs a positive mass representation
+and the identification of the clock reading
+$x=p/(p+s)$. This is the normalized Euclidean
+resolvent reading of a free mass at $p$. The
+\prior{continuation-selected-renormalization/Resolution-flow.md}{11}
+{earlier resolution flow} used the complementary
+coordinate $s/(s+p)$. Giving the return chances
+without identifying which future operation they
+measure would not determine a physical spectrum.
+
+
+\subsection{The sharp finite residual at zero mass}
+
+At finite resolution keep the first $2N+1$ moment
+readings $m_0,\ldots,m_{2N}$ exact. Ask how many
+spectral positions are necessary, and what becomes
+of the original free vector direction at $s=0$.
+Put $H_N=\sum_{j=1}^N1/j$, $H_0=0$ in this section.
+
+\begin{theorem}[Exact finite clock with a massless direction]\label{th:radau}
+Among all positive measures with the specified
+readings the greatest possible normalized mass at
+$s=0$ is
+\begin{equation}\label{eq:radauatom}
+                    \frac1{H_N+H_{N+1}} .
+\end{equation}
+There is exactly one maximizer. It uses $N+1$ mass
+positions, the minimum possible, and is the only
+such minimum with a massless direction. Its resolvent
+is rational with rational coefficients in the scaled
+variable. All its other masses are positive and
+finite. Thus the greatest surviving free fraction
+is asymptotic to $1/(2\log N)$, with an exact
+increment $1/N+1/(N+1)$ of the inverse fraction
+from the preceding resolution for $N\ge1$.
+\end{theorem}
+
+\begin{proof}
+For $Z$ off $[0,1]$ write
+\[
+     L(Z)=\int_0^1\frac{\dd v}{Z-v},\qquad
+     M(Z)=\int_0^1\frac{\dd\nu(x)}{Z-x}.
+\]
+The generating identity at $u=1/Z$ gives
+\begin{equation}\label{eq:dualclock}
+                  M(Z)=\frac1{Z(Z-1)L(Z)} .
+\end{equation}
+The reciprocal has a useful effect on a finite
+quadrature. Use the uniform Gauss--Radau formula
+with $N+1$ points, one of them zero. We include
+its construction. Let $P_j$ be the shifted
+Legendre polynomial on $[0,1]$ with $P_j(1)=1$.
+The denominator
+\[
+              D_N=(P_{N+1}+P_N)/2
+\]
+vanishes at zero. The polynomial $D_N(v)/v$ is
+orthogonal to degrees below $N$ for the weight
+$v\,\dd v$. Thus it has $N$ simple zeros in $(0,1)$
+by the sign-change argument. Integrating the
+Lagrange basis at the roots of $D_N$ gives exactness
+through degree $2N$, by division by $D_N$ and
+orthogonality. Each weight is strictly positive
+by applying exactness to the square of the corresponding
+cardinal polynomial.
+
+Call the resulting transform $L_N(Z)$. The rational
+expression
+\[
+        L_N(Z)=\frac1{D_N(Z)}
+                \int_0^1\frac{D_N(Z)-D_N(v)}{Z-v}\,\dd v
+\]
+follows from exactness, and has rational coefficients.
+It has exactly one simple zero in each successive gap
+between the nodes since it is strictly decreasing
+there from $+\infty$ to $-\infty$. Define
+\begin{equation}\label{eq:dualfinite}
+                  M_N(Z)=\frac1{Z(Z-1)L_N(Z)} .
+\end{equation}
+The pole of $L_N$ at zero cancels the corresponding
+factor. The $N$ interior zeros give simple poles
+with positive residues by $Z(Z-1)<0$ and $L_N'<0$.
+The last pole at one has positive residue $1/L_N(1)$.
+At infinity $M_N\sim 1/Z$ and
+$M_N-M=O(Z^{-2N-2})$ since $L_N-L$ has that order.
+Thus these residues give a positive rule $\nu_N$
+with all required moments.
+
+To compute the endpoint weight observe
+\[
+              \int_0^1\frac{1-P_j(v)}{1-v}\,\dd v=2H_j .
+\]
+Indeed $(v-1)(P'_j+P'_{j-1})=j(P_j-P_{j-1})$
+for $j\ge1$. By integration by parts the left
+side is orthogonal to degrees at most $j-2$,
+using $P_j(0)+P_{j-1}(0)=0$. The leading term
+and the value at one then prove the identity.
+Integrating the difference quotient gives the
+successive increment $2/j$. Applying the formula
+to $D_N$ gives $L_N(1)=H_N+H_{N+1}$.
+
+For optimality, the degree-$N$ moment matrix is
+positive definite by the strictly positive density
+of $\nu$ in the interior. Hence $N+1$ positions
+are necessary. Let $Q$ be the degree-$N$ polynomial
+equal to one at one and zero at all other nodes
+of $\nu_N$. In any matching measure the mass at one
+is bounded above by the integral of $Q^2$, which
+is \eqref{eq:radauatom} by exactness. Equality
+forces support on the indicated nodes and then
+all the weights by interpolation. Finally in any
+minimum with the endpoint present, take the
+cardinal polynomial there. It minimizes the squared
+integral among polynomials of degree at most $N$
+with value one at one, by direct evaluation on
+that minimum. This minimization depends only on
+the moments. Its value is exactly the computed
+maximum, so the rule must coincide with $\nu_N$.
+\end{proof}
+
+
+\begin{corollary}[A rational kinetic matrix at every resolution]\label{cor:rationalmass}
+In units of $p$ for squared mass and $tc_1$ for
+normalization, no eigenvalue has to be entered in
+the register. The minimal rule has a rational positive
+price, rational nonnegative mass operator and rational
+source. The prices at the first $2N+1$ questions and
+the massless residue are exact.
+\end{corollary}
+\begin{proof}
+Write $L_N(Z)=Q_N(Z)/D_N(Z)$ using the integral
+numerator above. The node polynomial of $\nu_N$
+is proportional to $(Z-1)Q_N(Z)$ and has nonzero
+constant term. In the rational polynomial quotient
+by this polynomial write $X$ for multiplication
+by $Z$. Give $1,Z,\ldots,Z^N$ the Gram matrix
+$(m_{i+j})_{0\le i,j\le N}$. This is exactly the
+integral of products under $\nu_N$ by exactness.
+Consequently $X$ is self-adjoint for this price
+with $0<X\le I$. Use
+\begin{equation}\label{eq:kineticN}
+       S_N=X^{-1}-I,\qquad e=1,\qquad
+       (e,(y+S_N)^{-1}e)
+             =\int\frac{x}{1+(y-1)x}\,\dd\nu_N(x) .
+\end{equation}
+This proves the claim. In particular the nonnegative
+mass operator and all the resolvent readings at
+positive rational $y$ are rational data even if
+some individual spectral positions are irrational.
+\end{proof}
+
+On any fixed finite set of spatial and mass modes
+the norm-preserving propagation is accessible by
+the original gate. For instance approximate the
+Hermitian frequency divided by $\sqrt3$ by a
+rational polynomial $P$ of the rational self-adjoint
+mass operator. This is possible by real polynomial
+approximation and then coefficient approximation
+on a bounded interval. Use rational time steps $h$
+and powers of
+\[
+              (1-\sqrt{-3}\,hP/2)(1+\sqrt{-3}\,hP/2)^{-1}
+\]
+with the sign of the chosen embedding giving forward
+evolution. The matrices are exact price isometries
+in \cref{th:rational} and converge to the desired
+evolution as the polynomial and time errors vanish.
+The same approximation applies to the required
+oscillator gains away from zero frequency. The
+finite synthesis of \cref{sec:execute} works on
+the whole finite input with a common success price
+arbitrarily near one. This uses access to the
+resolved registers and prepares their program.
+It does not implement an unbounded gain on an
+unknown force input at unit success probability.

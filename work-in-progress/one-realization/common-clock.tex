@@ -1,0 +1,176 @@
+\section{One finite spectrum for gauge fields and gravity}\label{sec:commonclock}
+
+The momentum of a pair in the original register is
+the same whether a current or a stress component
+is read on it. We keep this fact in the finite
+realizations. At a given resolution they use the
+very same mass matrix for the two exchanges. Their
+difference is a calculated gain and the physical
+projection at zero. No tensor mass list needs to
+be fitted. We will give uniform bounds including
+the limit of very low momentum.
+
+\subsection{The two readings of a position}
+
+Put $y=z/p$, $s=p(1-x)/x$ and define
+\[
+     T_y(x)=\frac{yx}{1-x+yx},\qquad
+     R(x)=\frac{a_2 tc_2\,s\big(\log^2(s/p)+\pi^2\big)}
+                 {\big(a_2-tc_2 s(\log(s/p)+\gamma)\big)^2+
+                                                    (\pi tc_2 s)^2}.
+\]
+Use $R(0)=R(1)=0$ by continuity. The phase comparison
+has fixed $\gamma$ in \eqref{eq:sharedscale}. Once
+the one physical scale $p$ has been read, $R$ contains
+no new reading. Indeed $\dd\nu=tc_1w_1(s)\dd s$ and
+$R\dd\nu=a_2 w_2(s)\dd s$ by the two contractions in
+\eqref{eq:retainedweights}. Thus
+\begin{align}
+   tc_1 zG_1(z)&=\int T_y\,\dd\nu, \notag\\
+   a_2 zG_2(z)&=1+\int R T_y\,\dd\nu .
+                                                      \label{eq:sharedmom}
+\end{align}
+This is the common spectral variable inherited from
+\eqref{eq:pairvertex}. The tensor readout at zero
+uses the existing graviton directions.
+
+In the finite experiment use $\nu_N$ of \cref{th:radau}.
+For a fixed polarization the normalized vector and
+tensor source directions in the rational price space
+of \cref{cor:rationalmass} are
+\begin{equation}\label{eq:samesites}
+          e,\qquad
+          e_{\rm grav}=\frac{P_* e}{\sqrt{\alpha_N}}
+                              +\sqrt{R(X)}\,e,
+       \qquad \alpha_N=\frac1{H_N+H_{N+1}} ,
+\end{equation}
+where $P_*$ projects onto the eigenspace $X=1$.
+Use mutually orthogonal physical polarizations as
+in \cref{th:physicalcut}. In particular the two
+directions in \eqref{eq:samesites} specify gains
+on different polarization slots. There is no mixed
+force contraction. The first term of $e_{\rm grav}$
+has squared price one. The second is orthogonal to
+it. Use the appropriate screen at the massless point.
+For timelike masses the tensor uses five components
+and each internal axis three. This uses a single
+scalar mass register with the multiplicities of the
+measured occupation.
+
+\begin{theorem}[Two exchanges at all positive resolutions]\label{th:sharedmom}
+Write $G_{i,N}$ for \eqref{eq:sharedmom} with $\nu_N$
+in place of $\nu$. They are positive exchanges with
+the stated joint implementation and obey
+\begin{align}
+ 0&\le tc_1 z(G_{1,N}-G_1)(z)\le\alpha_N,\qquad
+          \sup_{z>0}tc_1 z(G_{1,N}-G_1)(z)=\alpha_N,\notag\\
+ &\sup_{z>0}\left|a_2 z(G_{2,N}-G_2)(z)\right|
+                  \le C\,\frac{1+\log^2(N+1)}{(N+1)^2}.
+                                                       \label{eq:sharedbound}
+\end{align}
+Here $C$ is finite for fixed calibrations and $t>0$.
+Even when only the moments through $2N$ are available,
+the tensor error bound holds for \emph{every} positive
+rule matching them. At fixed spacetime smears the
+ordered Gaussian wave laws converge, including their
+commutators and the massless trace constraint.
+\end{theorem}
+\begin{proof}
+Functional calculus in \eqref{eq:kineticN} proves
+the implementation and positivity. For the vector
+we prove the stronger fact that the width of the
+possible answers with those moments is at most
+$\alpha_N$, with sharp supremum. Reflect $\nu_N$
+by $x\mapsto1-x$ to get a rule $\nu_N^-$ with
+the endpoint zero. It matches the same moments
+by the symmetry of $\nu$. The $(2N+1)$st derivative
+of $T_y$ is nonnegative for all $y>0$. Indeed
+$T_y'=y/(1+(y-1)x)^2$ and the remaining number
+of derivatives is even. Interpolate through the
+interior nodes of $\nu_N$ with values and derivatives,
+and with value at $1$. The interpolation remainder
+has the sign of $x-1$, by the product formula
+with the squared interior factors and the derivative
+of order $2N+1$. This formula follows by subtracting
+a multiple of the node product to create one more
+zero and applying Rolle's theorem with multiplicities.
+Thus the interpolation polynomial majorizes $T_y$.
+Using the other rule gives a minorant. Their integrals
+are fixed by the $2N+1$ readings, so every admissible
+answer is between the two rules.
+
+For $0<y\le1$ set $u=1-y$. Write the difference of
+the two extreme answers over a common denominator.
+For the $2N$ interior nodes $\xi_j$ of the rules
+listed with repetitions it has the form
+\[
+        C_N\,\frac{u^{2N}}{\prod_{j=1}^{2N}(1-u\xi_j)} .
+\]
+In fact the endpoint one contributes a constant,
+the endpoint zero contributes zero and the remaining
+terms have linear numerators. The numerator degree
+is at most $2N$, and the moment agreements cancel
+all powers below $2N$ by expanding
+$(1-u)x/(1-u x)$. This also handles $N=0$.
+The difference is nonnegative, increases with $u$
+and tends to the endpoint weight $\alpha_N$.
+For $y\ge1$ use $T_y(x)=1-T_{1/y}(1-x)$. The upper
+rule itself differs from the exact vector answer
+by $\alpha_N$ in the limit $y\downarrow0$, since
+$\nu$ has no mass at one. This proves the first line.
+
+\paragraph{Uniform approximation for the tensor.}
+Put $x=(1+\cos\theta)/2$. The even periodic function
+$D_y(\theta)=R(x)T_y(x)$ has continuous first derivative
+and, away from the endpoints, satisfies
+\begin{equation}\label{eq:smoothprice}
+       |D_y''(\theta)|\le C(1+|\log|\sin\theta||^2)
+                                                   \quad(y>0).
+\end{equation}
+To see this, $s/p=\tan^2(\theta/2)$.
+At distance $u$ from a nearest endpoint, $R$ and
+its first two $\theta$ derivatives are
+$O(u^{2-j}(1+|\log u|^2))$ for $j=0,1,2$.
+At zero this follows by the factor $s$ in the
+numerator and nonzero limiting denominator. At
+$\pi$ divide numerator and denominator by $s^2$
+and use boundedness of the ratio of the two log
+squares and its logarithmic derivatives there.
+On the other hand $T_y=1/(1+\tan^2(\theta/2)/y)$.
+Its $j$th derivatives for the same orders are
+$O(u^{-j})$ uniformly in $y$, by differentiating
+first with respect to the logarithm of the odds.
+This proves \eqref{eq:smoothprice} and continuity
+through both endpoints.
+
+The symmetric second differences of $D_y$ at step
+$h$, $0<h<1/2$, are bounded by
+$C h^2(1+|\log h|^2)$ by integration of
+\eqref{eq:smoothprice}. Convolve on the circle with
+the even kernel proportional to
+\[
+            \left(\frac{\sin((N+1)\theta/2)}
+                             {\sin(\theta/2)}\right)^4
+\]
+of integral one. Its degree is $2N$. Its normalized
+values on $[-\pi,\pi]$ are bounded by
+$C(N+1)(1+(N+1)|\theta|)^{-4}$ by estimating
+the normalizer on the central interval and using
+the elementary sine bounds. Integrating the second
+difference bound now gives a uniform approximation
+of order $(1+\log^2(N+1))/(N+1)^2$. The even
+polynomial in angle is a polynomial of degree at
+most $2N$ in $x$. The two probability measures
+agree on it, proving the second line.
+
+Finally positivity and moment agreement give weak
+convergence on the compact interval. The shell
+integrals of \cref{th:ordersoft} are continuous there
+with value zero at infinite mass. Multiply by the
+continuous $R$ for the tensor continuum. At the
+tensor atom use the unchanged $S_{1/2}$, and at
+the vector atom $V$ gives precisely the two screen
+components on conserved sources. This proves convergence
+of the ordered pairings and hence of their Gaussian
+products.
+\end{proof}
