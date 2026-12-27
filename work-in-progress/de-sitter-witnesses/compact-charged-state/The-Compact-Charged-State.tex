@@ -75273,4 +75273,2044 @@ cuts needs their transmitted data.
 In particular the inequality by
 itself makes no assignment of a
 physical stress to a quantum core.
+
+\section{One wall variation recovers most of the localization loss}
+\label{optmovewall}
+
+There is an important difference between the curvature
+of a wall gauge field and the curvatures of the two
+circle connections in the metric. We will allow both to
+move. A single test of the first one determines how much
+can be lost on the walls when testing the other two.
+
+Retain the whole regulated array, $K$ and the box
+\eqref{optbasebox}. The connections $e$ in the metric
+may be arbitrary basic changes of the original pair
+$e_0$. For tangential two-forms on a true wall use the
+flat coefficient pairing and write
+\[
+ M_T=\log m_T,\quad
+ d_T=\tfrac12\operatorname{tr}M_T,\quad
+ B_w=d_T+\sigma/3-2c-M_T^{[2]},\qquad
+ H_w=K^{-1}e^{B_w}.
+\]
+Here $m_T$ is the restriction before taking the logarithm.
+In particular $\|M_T\|\le\epsilon$. Up to a fixed
+positive constant the leading wall action on basic
+curvatures is $\tfrac12\langle\mathcal F,H_w\mathcal F\rangle_0$
+integrated in flat measure. Indeed the volume contributes
+$u^{-10}K_c^2 e^{d_T+\sigma}$ and the two inverse metrics
+supply $u^4K_c^{-2}$ and $e^{-M_T^{[2]}}$.
+This computation holds for any connection shear.
+
+\begin{lemma}\label{optmovewalllem}
+Write $E=E^{13}$ and $D_w=\mathcal F-t E$ on each wall,
+where $t=1+f_{\rm D}$. Suppose that on each wall
+\begin{equation}\label{optmovewalltest}
+ \langle\mathcal F_{13}\rangle_w=1,\qquad
+ \left\langle\langle D_w,H_w\mathcal F\rangle_0\right\rangle_w
+                                                       \le 0 .
+\end{equation}
+Then
+\begin{align}
+ \|\mathcal F-K E\|_{2,w}&<31\epsilon,\qquad
+ \left|\frac{\mathcal V}{L}\sum_w
+        \langle e^{d_T}h_w/q\rangle_w-2W_*\right|<0.065 .
+                                                     \label{optmovewallprice}
+\end{align}
+In particular these estimates hold for stationarity in
+the family \eqref{optgaugeF} on the whole periodic wall
+with the leading action and fixed differential character.
+\end{lemma}
+
+\begin{proof}
+For the last statement, $j-t$ depends only on $x$
+and has mean zero. Take a periodic primitive with
+first physical derivative $j-t$. Adding it to $\phi$
+makes $D_w$ itself an admissible curvature variation.
+The transgression vanishes pointwise as in
+Section~\ref{optgaugevar}. One can test on the
+translation cover when the first variation is invariant,
+by averaging the variation over the identifications.
+
+On the whole wall one has
+\[
+ \|t-K\|_{2,w}\le7\epsilon+99\sqrt{2.31\cdot10^{-15}}
+                  <12\epsilon
+\]
+by Lemma~\ref{optmeanmodeslem} and the interval trace
+estimate of Lemma~\ref{optwholedatalem}. The normal
+derivative of $t$ is zero. The signed eigenvalue count
+on the four tangential slots gives $\|B_w\|\le5\epsilon$.
+Since $\langle\langle D_w,E\rangle_0\rangle_w=0$, the
+two tests give
+\[
+ \|D_w\|_{2,w}
+ \le 1.005 e^{5\epsilon}\|H_w tE-E\|_{2,w}
+ \le 1.005 e^{5\epsilon}
+   \left\{\frac{12\epsilon e^{5\epsilon}}{0.987}
+                      +e^{5\epsilon}-1\right\}<19\epsilon .
+\]
+This also covers $D_w=0$ and proves the first bound.
+
+Put $D=\mathcal F-K E$. Its $13$ mean has magnitude
+below $4.2\cdot10^{-10}$. Expand the square, pairing
+the linear term with $K^{-1}-1$ after taking out its mean.
+Thus
+\[
+ \left|\langle |\mathcal F|_0^2/K^2\rangle_w-1\right|
+ \le 8.4\cdot10^{-10}
+    +2(31\epsilon)\frac{0.00343}{0.987}
+    +\frac{(31\epsilon)^2}{0.987^2}<2.18\cdot10^{-7}.
+\]
+The matrix in the wall reading, after removal of
+$LH/K^2$, is $e^{B_w+\sigma/3-2c}$. Its eigenvalues
+are between $e^{-8\epsilon}$ and $e^{8\epsilon}$.
+Now use $2W_*<7801.58$ to obtain
+\eqref{optmovewallprice}.
+\end{proof}
+
+Under \eqref{optmovewalltest}, Theorem~\ref{optmeanfreethm}
+therefore holds at the printed connections with $0.13$
+in place of $0.04$. The proof of the lemma also gives
+the same wall price when the first bound of
+\eqref{optmovewallprice} and the mean condition are
+known directly. An additional wall interaction could
+alter the variation in \eqref{optmovewalltest}. Its work
+in precisely this direction would then enter the estimate.
+
+\section{Maxwell relaxation when the two metric connections move}
+\label{optmovefield}
+
+The magnetic class has to be fixed in coordinate forms
+as the metric moves. Fix the \emph{same} $B_*$ as in
+Section~\ref{optwholefield}, including its original
+adjustment. Use the same relative correction space,
+Bianchi source, zero additional Maxwell current and
+metric box. In the optical metric replace $e_*$ by
+\begin{align}
+ e=e_0+\eta,\qquad
+ \left(\sum_a|\eta^a|_0^2\right)^{1/2}\le 7\epsilon ,
+ \qquad \epsilon=10^{-6}.
+                                                \label{optmovebox}
+\end{align}
+Use global basic one-forms on the translation cover,
+periodic in the four tangential variables. We impose
+no bound on their derivatives. In this and the following
+sections $\eta$ denotes a connection change only.
+Write $\eta_*=e_*-e_0$, $\delta=\eta-\eta_*$.
+All unscaled norms below use the flat base slots
+and the \emph{moving} pair $e$ as orthonormal, with
+flat probability measure. Put $U=B-B_*$ and use
+$(U_0,U_X,Z)$ for its coefficients as in
+\eqref{optlongforms}. Thus
+\[
+ Y_*=-*_0dK,\qquad B^{(0)}=Y_*-\delta\wedge\mathsf X+U_0,
+ \qquad X(B)=\mathsf X+U_X,\qquad Z_B=Z ,
+\]
+where a wedge between two lists here sums over like
+indices. In particular $B^{(0)}$ need not stay fixed
+even for $U=0$.
+
+\begin{lemma}\label{optmovefieldlem}
+The stationary form exists uniquely, is translation
+invariant in the two circles and satisfies
+\begin{equation}\label{optmoveU}
+   \|U\|_2<5.4\cdot10^{-12},\qquad
+   \|B^{(0)}\|_2<4.82\cdot10^{-8}.
+\end{equation}
+The estimate \eqref{optwholeperiod} holds with $U_X$
+as just defined, including the restriction on the
+second-row $125$ component.
+\end{lemma}
+
+\begin{proof}
+Write $k_-=0.987$, $k_+=1.005$, and use
+\[
+  p=8.3\cdot10^{-9},\quad r=5.9\cdot10^{-9},\quad
+  s=3.59\cdot10^{-7},\quad y=4.81\cdot10^{-8}
+\]
+as upper bounds for $|P_0|$, $|\mathsf X_2|$,
+$|\mathsf X|$ and $\|dK\|_2$. Here and below a
+subscript on $\mathsf X$ selecting a single row
+is distinguished from the homogeneous list $\mathsf X_0$.
+By the entries in Lemma~\ref{optmeanfinite},
+$|(P_0)_\perp|<5.9\cdot10^{-9}$.
+The primitive of the adjustment in
+Lemma~\ref{periodremainder} gives
+\[
+ \|\eta_*\|_\infty\le 750|(P_0)_\perp|<4.5\epsilon,\qquad
+ \|\eta_*\|_2\le \frac X{4\pi}\,0.0034 |(P_0)_\perp|
+                                   <2.7\epsilon .
+\]
+The second estimate uses its zero mean and lowest
+nonzero physical frequency $4\pi/X$.
+Put $b=11.5\epsilon$, $b'=9.7\epsilon$, bounding
+$\|\delta\|_\infty,\|\delta\|_2$ respectively.
+
+Write
+\[
+ R_\delta Z=(\delta^2\wedge Z,-\delta^1\wedge Z),
+ \qquad C_\delta Z=\delta^1\wedge\delta^2\wedge Z .
+\]
+The coefficients of $U$ in the printed frame are
+\[
+  (U_0+\delta\wedge U_X+C_\delta Z,\ U_X+R_\delta Z,\ Z).
+\]
+In the original frame replace $\delta$ by $\eta$.
+This proves the period estimate by the same closed
+pairing as in Lemma~\ref{optwholedatalem}, with error
+at most $7\epsilon\|Z\|_2$ times the test norm.
+
+Let $W_j$ be the three positive matrices
+\eqref{optbaseW} in the moving frame. After removing
+$K^{j-2}$, their logarithms have norms at most
+$8.5\epsilon,7.5\epsilon,6.5\epsilon$ for $j=0,1,2$
+respectively. Use $\|d-M^{[i]}\|\le2.5\epsilon$ and
+the two eigenvalues as in Lemma~\ref{optchargeddual}.
+Thus minimization and uniqueness work as before.
+The printed closed subtraction $d\chi+\Pi_0$ of
+Lemma~\ref{optwholedatalem} is still available. Its
+pairing with $U$ is zero. By \eqref{optmomentref} its
+pointwise pairing, in flat density units, is
+\begin{align*}
+ &\langle K^{-2}Y_*, U_0+\delta\wedge U_X+C_\delta Z\rangle_0\\
+ &\quad+\langle K^{-1}(\mathsf X-tP_0),U_X+R_\delta Z\rangle_0
+                    +\langle P_0,U_X+R_\eta Z\rangle_0 .
+\end{align*}
+In particular the last two terms use different
+connection changes.
+
+Subtract this pairing from the one with $W B_*$.
+Call the resulting coefficients of $U_0,U_X,Z$
+respectively $D_0,D_1,D_2$ in this proof. With
+$e_{\rm err}=7\epsilon$ denoting the numerical
+bound for $\|t-K\|_2$, we have
+\begin{align*}
+ \|D_1\|_2
+ &\le (e^{7.5\epsilon}-1)s/k_-+e_{\rm err}p/k_-+b y/k_-^2
+                                                <3.36\cdot10^{-12},\\
+ \|(D_0,D_2)\|_2
+ &\le \frac{e^{8.5\epsilon}}{k_-^2}b'(s+r)
+       +\frac{e^{8.5\epsilon}-1}{k_-^2}y
+       +4.5\epsilon p + b^2 y/k_-^2+b e_{\rm err}p/k_-
+                                                <4.10\cdot10^{-12}.
+\end{align*}
+For clarity, the two large connection terms in the
+second line are $-W_0(\delta\wedge\mathsf X)$ and
+$-R_\delta^*(\mathsf X/K)$. The part from row one
+uses only $\delta^1$ in the former and $\delta^2$
+in the latter. The joint bound uses $|\delta|s$
+before the common weight. The same argument on
+row two costs $|\delta|r$. The remaining terms in
+$D_2$ are $-R_{\eta_*}^* P_0$,
+$-C_\delta^*(Y_*/K^2)$ and $R_\delta^*((t/K-1)P_0)$.
+
+By stationarity the pairing of these errors with
+$-U$ is its positive quadratic form. Divide the
+Euclidean combination of the two bounds by
+$k_+^{-2}e^{-8.5\epsilon}$. This gives the first
+claim in \eqref{optmoveU}. The second follows by
+adding $b's+\|U\|_2$ to $y$.
+\end{proof}
+
+\subsection{An exact test in the one unprotected slot}
+
+Write $u_a=(U_X)_{a,125}$ and let $s_3$ be the
+first-row homogeneous $125$ coefficient. The
+corresponding second-row coefficient vanishes.
+The absence of a period for $u_2$ has a useful
+converse. Its mean is an admissible Maxwell
+variation.
+
+\begin{lemma}\label{optmove125}
+With $z=5.4\cdot10^{-12}$ and $p_1=5.84\cdot10^{-9}$,
+one has
+\begin{align}
+ \left|\left\langle (1-t)u_1/K\right\rangle\right|
+    &<1.51\cdot10^{-15},&
+ \left|\left\langle t u_2/K\right\rangle\right|
+    &<4.04\cdot10^{-13} .                         \label{optmove125bounds}
+\end{align}
+In particular the charged square and shear cross
+terms satisfy
+\begin{align}
+ \mathcal V\left|\left\langle
+         \langle tP_0/K^2,U_X\rangle_0\right\rangle\right|&<0.005,
+                                                    \label{optmovecross6}\\
+ \tfrac{\mathcal V}2|s_3|
+    \left|\left\langle t u_2/K\right\rangle\right|&<0.54 .
+                                                    \label{optmovecrossS}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Test with $g e_0^a\wedge E^{125}$ for $(a,g)$
+equal to $(1,1-t)$ and $(2,t)$. These forms are
+relative exact. Indeed, writing $de_0^1=a_0' E^{12}$
+and $I'=f_{\rm D}$ in the coordinate $x$,
+\[
+ d(-X I e_0^a\wedge E^{25})=f_{\rm D} e_0^a\wedge E^{125},
+ \qquad
+ d\left((a_0')^{-1}e_0^1\wedge e_0^2\wedge E^5\right)
+                         =e_0^2\wedge E^{125}.
+\]
+Both primitives have zero tangential wall trace.
+In the moving coframe the test includes
+$-g\eta^a\wedge E^{125}$. Hence
+\begin{align*}
+ \left|\left\langle \frac gK
+             (u_a+\delta_{a1}t s_3)\right\rangle\right|
+ &\le\|g\|_2\left\{
+     7\epsilon\frac{e^{8.5\epsilon}}{k_-^2}
+                                     (4.82\cdot10^{-8})
+     +\frac{\|((e^{B_X}-1)X(B))_{a,125}\|_2}{k_-}\right\}.
+\end{align*}
+Here $k_-,s$ are as in Lemma~\ref{optmovefieldlem}.
+The norm in the numerator is at most
+\[
+ 7.5\epsilon(1.008p_1+z)
+   +\epsilon(6\cdot10^{-9})+0.501(7.5\epsilon)^2(s+z).
+\]
+In the linear term the $345$ slot differs from $125$
+in two places and cannot contribute. The sum of the
+remaining $235$ and $145$ magnitudes in either
+reference row is below $6\cdot10^{-9}$ by the
+entries in Lemma~\ref{optmeanfinite}. The braces
+are thus below $4\cdot10^{-13}$. In row one, since
+$\langle 1-t\rangle=0$, the reference term costs
+at most $\|1-t\|_2 p_1(7\epsilon)/k_-$.
+Use $\|1-t\|_2<0.0034$, $\|t\|_2\le1.008$.
+
+For \eqref{optmovecross6} apply the protected pairing
+with $g=1/t$ as in Lemma~\ref{optwholeA6lem}.
+In the first-row $125$ slot take out the additional
+coefficient $(1-t)/K$, using
+\[
+   t/K^2-1-(1-t)/K=(1+K)(t-K)/K^2 .
+\]
+The remaining parallel reference slots have joint
+norm below $4.4\cdot10^{-11}$. Thus the cost is below
+\[
+ \mathcal V\left\{
+ z\left[(2.2\cdot7\epsilon+7.2\epsilon)p+
+                       0.0036\cdot4.4\cdot10^{-11}\right]
+          +p_1(1.51\cdot10^{-15})\right\}<0.005 .
+\]
+Here $p$ is as in Lemma~\ref{optmovefieldlem}.
+The second claim follows directly from
+\eqref{optmove125bounds}.
+\end{proof}
+
+\section{A simultaneous lower bound for arbitrary circle curvatures}
+\label{optmovetwist}
+
+A small change of a connection need not have small
+curvature. Estimating the change of each pressure in
+absolute value would require a derivative bound which
+we do not have. There is, however, a positive twist
+term in the combination selected by the moving means.
+We can minimize in the curvature after protecting the
+right periods. We will need neither mixed Einstein
+equation.
+
+\subsection{Two complementary families of periods}
+
+Retain Section~\ref{optmovefield}. Use $\mathfrak R_6$
+and $\mathsf R$ with the actual metric connections,
+also in the displacement vectors and in the magnetic
+splitting. Write
+\[
+ S=\begin{pmatrix}\alpha&\beta/2\\
+             \beta/2&4\gamma-\alpha\end{pmatrix},\qquad
+ D_S=\tfrac12(S e^{B_L}+e^{B_L} S),\qquad
+ T=*_0 d\delta,\qquad *_0 F=L_F+T.
+\]
+Here $\alpha,\beta$ are \eqref{optmeanmult},
+$\gamma=D_6/D_2$ as in Theorem~\ref{optwholeconflict},
+and $L_F=*_0F_*$ still uses the printed adjusted
+connections. The symbols $S,D_S$ act on pairs of
+three-forms and $S:Q=\sum_{ab}S_{ab}Q_{ab}$ on a
+matrix $Q$. In particular $S:\mathsf R=
+4\gamma\mathsf R_{22}+\mathsf L(\mathsf R)$.
+
+The period calculation for $U_X$ in
+Lemma~\ref{optmovefieldlem} protects arbitrary
+functions of $x$ on the slots \emph{without} a
+first leg, with the restrictions there. For $T$
+the roles are reversed. For constant three-form
+pairs $P$ with a fifth leg and any smooth function
+$g$ of $x$,
+\begin{equation}\label{optmovetwistperiod}
+ \left\langle\langle T,P_\perp+gP_\parallel\rangle_0\right\rangle=0 .
+\end{equation}
+Indeed the second argument is closed and its
+tangential wall trace vanishes. Apply Stokes to
+its wedge with $\delta$. There is no exception
+in slot $125$ for this pairing.
+
+Use $X=X(B)$ in the next formulas and write $C=C_6$,
+$Z'=Z_6$ for the commuting logarithms of
+Section~\ref{optwholechargeprice}. For a trial
+curvature dual $L'$ define
+\begin{align*}
+ Q(L')&=\frac1{2K^2}|X+e^{Z'}L'|_{e^C}^2,\qquad
+ |v|_A^2=\langle v,Av\rangle_0,\\
+ Q_*^{\rm lin}&=\frac1{K^2}\left\{
+   \langle tP_0,X+e^{Z'}L_F\rangle_0
+                         -\tfrac12 |tP_0|_{e^{-C}}^2\right\}.
+\end{align*}
+Thus $Q(L_F+T)=e^d\mathcal A/q$, and $Q_*^{\rm lin}$
+is the lower test in Lemma~\ref{optwholeA6lem} made
+on the actual moving-frame field at the \emph{printed}
+curvature. That substitution is purely algebraic.
+It requires no new Maxwell solution.
+
+\begin{lemma}\label{optmovetwistlem}
+For every change in \eqref{optmovebox},
+\begin{align}
+ \mathcal V\left\langle Q(L_F+T)
+        +\frac1{2K}|L_F+T|_{D_S}^2\right\rangle
+ &\ge \mathcal V\left\langle Q_*^{\rm lin}
+        +\frac1{2K}|L_F|_{D_S}^2\right\rangle-0.178 .
+                                                   \label{optmovetwistprice}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+The bound $|\gamma-1|<9\epsilon$ follows as in
+Theorem~\ref{optmeanfreethm}. Direct two by two
+determinants give
+\[
+     0.00074\,\mathbf1<S<4\,\mathbf1,\qquad
+     \|D_S-S\|<0.000031 .
+\]
+Indeed $\|B_L\|\le 7.5\epsilon$ by the signed
+base count. In particular $D_S$ is positive even
+when the two matrices in its definition fail to
+commute.
+
+Put $f'=f_{\rm D}$ for the remainder of this proof.
+Choose a constant pair $R$ supported on two slots,
+\[
+   R_{1,345}=-7.36\cdot10^{-11},\qquad
+   R_{2,235}=3.531\cdot10^{-9}.
+\]
+It approximates the solution of the small linear
+system
+\[
+   (\mathbf1+S)R=S(P_\perp-L_0)-P_\perp,\qquad
+   P_\perp=(P_0)_\perp,\quad P_\parallel=(P_0)_\parallel.
+\]
+More precisely we use the following bounds:
+\begin{align}
+ |R|&<3.532\cdot10^{-9},&
+ |P_\perp-R|&<2.4\cdot10^{-9},\nonumber\\
+ |SL_0|&<7.1\cdot10^{-10},&
+ |S(P_\perp-L_0-R)-P_\perp-R|&<3.1\cdot10^{-12}.
+                                                    \label{optmoveR}
+\end{align}
+Substitute the entries in Lemma~\ref{optmeanfinite}
+at the two endpoints for $\gamma$ and the two
+endpoints for $\pi$ used there. The expressions
+are separately affine in $\gamma$ and $\pi^3$
+before taking norms.
+
+\textbf{The two squares.}
+Set
+\begin{align*}
+ Y'&=X+e^{Z'}L_F-e^{-C}tP_0,\qquad
+ L'=L_F-f' R,\qquad \Pi=P_\perp+P_\parallel/t+S L_0,\\
+ J'&=tP_0/K^2+e^{-Z'}(K^{-1}D_S L'-\Pi).
+\end{align*}
+In the difference on the two sides of
+\eqref{optmovetwistprice}, before the allowance,
+the integrand after dropping the mean-zero
+$\langle T,\Pi\rangle_0$ is exactly
+\begin{align*}
+ \frac1{2K^2}|Y'+e^{Z'}T|_{e^C}^2
+  +\langle J',e^{Z'}T\rangle_0
+  +\frac1{2K}\left\{|T+f'R|_{D_S}^2-|f'R|_{D_S}^2\right\}.
+\end{align*}
+Use \eqref{optmovetwistperiod} for the dropped
+term. Complete the first square and use positivity
+of the last one. The loss is bounded above by
+\begin{equation}\label{optmoveJcost}
+ \mathcal V\left\langle
+   \tfrac12 K^2|J'|_{e^{-C}}^2+\frac1{2K}|f'R|_{D_S}^2
+                 +\langle J',Y'\rangle_0\right\rangle .
+\end{equation}
+All curvature derivatives have disappeared.
+
+\textbf{An orthogonal error in the dual.}
+Use $k_-,k_+,p,r,z$ as in Section~\ref{optmovefield},
+$a_0=3.574\cdot10^{-7}$ to bound both $|L_F|,|L_0|$,
+and write
+\[
+ b=7.5\epsilon,\quad c'=12.5\epsilon,\quad
+ j=5.5\epsilon,\quad w=0.0034,\quad t_-=0.992,\quad
+ R_+=3.532\cdot10^{-9}.
+\]
+We claim that
+\begin{align}
+ J'&=f'R/t+J'_{345}+J'_{\rm rem},\nonumber\\
+ \|J'_{345}\|_\infty&<2.18\cdot10^{-12},
+      &\|J'_{\rm rem}\|_2&<2.5\cdot10^{-13},
+                                                  \label{optmoveJerror}
+\end{align}
+where $J'_{345}$ has only the second-row $345$ entry
+$S_{22}(H_v)_{21}(L_0)_{1,345}/(2K)$.
+In particular it is pointwise perpendicular to $R$.
+
+To see this, first set $K=t,Z'=0,D_S=S$ in the formula
+for $J'$, leaving $S$ unchanged. The result is
+$f'\{S(P_\perp-L_0-R)-P_\perp\}/t$.
+Now expand $D_S-S$. In
+$K^{-1}e^{-Z'}(D_S-S)L'$ the only term to keep is
+$J'_{345}$. In fact deleting the $22$ entry of $S$
+leaves norm below $0.0023$. Since $L_0$ has only
+row one and $B_L$ changes its row only through
+$H_v$, the remaining part of
+$(S B_L+B_L S)L_0/2$ has norm at most
+$0.0023 b a_0$. The total remainder here is bounded
+by
+\begin{align*}
+ \frac{e^j}{k_-}
+   \left\{0.0023 b a_0+4\cdot0.501 b^2a_0
+       +0.000031\cdot0.008\cdot2.4\cdot10^{-9}\right\}
+  +(e^j-1)2.18\cdot10^{-12}<7\cdot10^{-15}.
+\end{align*}
+The last two claims used $L'-L_0=f'(P_\perp-R)$.
+Using $|SL'|<8\cdot10^{-10}$ and $|\Pi|<9.1\cdot10^{-9}$,
+the full remaining error has second norm at most
+\begin{align*}
+ &2.2(7\epsilon)p+1.04(7\epsilon)8\cdot10^{-10}
+             +(w/t_-)3.1\cdot10^{-12}\\
+ &\qquad +(e^j-1)(8\cdot10^{-10}/k_-+9.1\cdot10^{-9})
+                                      +7\cdot10^{-15}.
+\end{align*}
+Here the first two terms replace $K$ by $t$ in
+$t/K^2$ and $1/K$, and the third uses
+\eqref{optmoveR}. This proves \eqref{optmoveJerror}.
+
+The joint second norm of the two perpendicular
+terms is below $1.231\cdot10^{-11}$ by squaring.
+Thus the first two terms of \eqref{optmoveJcost}
+together cost at most
+\[
+ \frac{\mathcal V}2\left\{
+ k_+^2e^{c'}(1.231\cdot10^{-11}+2.5\cdot10^{-13})^2
+                 +\frac{4.001}{k_-}(w R_+)^2\right\}<0.168 .
+\]
+
+\textbf{The pairing.}
+We have
+\[
+ \|Y'\|_2\le z+(e^j-1)a_0+(e^{c'}-1)1.008p
+                                     <7.48\cdot10^{-12}.
+\]
+This suffices against the two errors of
+\eqref{optmoveJerror}. In the main term, use the
+protected pairing of Lemma~\ref{optmovefieldlem}
+for $(f'/t)R$ against $U_X$. Furthermore
+$(Z'L_0)_{2,235}=0$ since a linear change cannot
+switch both the row and the base slot starting
+from $1,345$. With $u'=w R_+/t_-$ the total
+absolute cost of the last term in
+\eqref{optmoveJcost} is therefore at most
+\begin{align*}
+ \mathcal V\Big\{&
+    (2.43\cdot10^{-12})(7.48\cdot10^{-12})
+                         +u'(7\epsilon) z\\
+ &+u'\left[(e^{c'}-1)1.008p+
+              (e^j-1)0.008 r+0.501 j^2 a_0\right]\\
+ &+\frac w{t_-}|R_{1,345}|j a_0\Big\}<0.0091 .
+\end{align*}
+For the second line use $|L_F-L_0|\le0.008r$.
+Adding proves the result. The calculations are
+included in \texttt{check\_full\_array.py}.
+\end{proof}
+
+The proof uses the two different kinds of closed
+pairing on the same base. Treating the twist and
+one-circle field as independent pointwise variables
+would discard both. The discarded positive squares
+also specify how a change of connection would have
+to be correlated with the magnetic field to approach
+the loss.
+
+\section{A full curvature obstruction with both connections free}
+\label{optmoveconflict}
+
+\begin{theorem}\label{optmovethm}
+Take the smooth regulated translation cover, the
+box \eqref{optbasebox} and arbitrary basic changes
+\eqref{optmovebox} of both metric connections. There
+is no derivative or mean restriction in these bounds.
+Use the stationary magnetic field of
+Section~\ref{optmovefield} in the same coordinate
+relative class. On each wall assume \eqref{optmovewalltest}.
+Then for every curvature one has
+\begin{align}
+  \mathfrak R_6-S:\mathsf R
+       >0.025+\mathcal V\langle e^d|\vartheta|_m^2/q\rangle .
+                                                    \label{optmovegap}
+\end{align}
+In particular the simultaneous equations and
+junctions excluded by Theorem~\ref{optmeanfreethm}
+remain impossible when both connections move in
+this class, under the indicated wall test. This
+includes the original wall family made stationary
+for the stated leading action.
+\end{theorem}
+
+\begin{proof}
+Let $\widetilde{\mathsf A}$ denote
+\eqref{optmeanA} with $X(B),Z_B$ in the moving
+frame but $L_F$ in place of the actual curvature
+dual $L_F+T$. Use
+$\widetilde{\mathsf R}=\Lambda D_2\mathbf1+
+\langle\widetilde{\mathsf A}-\mathsf J\rangle$.
+Likewise in $\mathfrak R_6$ replace only
+$e^d\mathcal A/q$ by $Q_*^{\rm lin}$ and denote
+the result by $\widetilde{\mathfrak R}_6$.
+The matrix multiplication in $S:\mathsf A$
+is a scalar quadratic form in the curvature,
+with its negative sign from \eqref{optmeanA}.
+Thus Lemma~\ref{optmovetwistlem} gives
+\[
+ \mathfrak R_6-S:\mathsf R
+    \ge\widetilde{\mathfrak R}_6-
+                    S:\widetilde{\mathsf R}-0.178 .
+\]
+These replacements refer to the same field and
+the same displacement lengths throughout.
+
+We list the changes in the estimates since
+Theorem~\ref{optmeanfreethm}. All winding estimates
+are unchanged. Their proofs use only the pointwise
+bound on the shift from $e_0$, and cancellation
+under reversal at zero shift. For the magnetic
+terms use $z=5.4\cdot10^{-12}$ from
+Lemma~\ref{optmovefieldlem}. The estimates
+$\|B_X\|,\|B_L\|\le7.5\epsilon$ allow $b_0=7.5\epsilon$
+in the linear estimates of Lemmas~\ref{optmeannewprices}
+and \ref{optmeanotherlem} for the vertical matrix.
+
+\begin{enumerate}
+ \item For $\mathcal V\langle Q_*^{\rm lin}\rangle$
+ the lower bound is $2h_*+a_6(\bar\xi)-0.008$.
+ The losses on the constant, linear and exponential
+ terms are still $0.0008,0.0017,0.00004$ respectively,
+ and the last cross term costs $0.005$ by
+ \eqref{optmovecross6}.
+ \item For $\langle\widetilde{\mathsf A}_{22}\rangle$
+ the upper bound is $M_2+a_2(\bar\xi)+0.0095$.
+ In the calculation in Lemma~\ref{optmeannewprices}
+ the mean error, cross and quadratic prices are
+ $0.00038,0.00021,0.00666$. The diagonal and
+ off-diagonal linear prices are $0.00032,0.00185$.
+ Keep $0.00004$ for the exponential remainder.
+ \item In \eqref{optmeanotherA} the constant error
+ remains below $0.0014$. The protected cross terms
+ cost below $0.013$ and the extra off-diagonal cost
+ is now below $0.54$ by \eqref{optmovecrossS}.
+ The quadratic, linear strain and exponential costs
+ are bounded by $0.00666,1.583,0.005$ respectively.
+ Thus the two allowances in \eqref{optmeanotherA}
+ become $1.61$ on the diagonal and $2.15$ off it.
+\end{enumerate}
+By the winding part of Lemma~\ref{optmeanotherlem}
+and \eqref{optmeanmoment}, it follows that
+\begin{align*}
+ |\widetilde{\mathsf R}_D-\mathsf b_D(\bar\xi)|
+   &<2(1.61+0.071+0.01)+6.25<9.64,\\
+ |\widetilde{\mathsf R}_S-\mathsf b_S(\bar\xi)|
+   &<2.15+0.071+0.01+2.35<4.59 .
+\end{align*}
+Hence the error in $\mathsf L$ is below $0.024$.
+
+Finally apply Lemma~\ref{optmovewalllem}. With
+$v_*=0.00336^2$ set
+\begin{align*}
+ C_6''&=2\cdot11639.531-23325.973+17750v_*
+                                  -0.008-0.065-0.040 ,\\
+ C_2''&=7824.660-7812.934+10675v_*-0.0095-0.007 .
+\end{align*}
+As in Theorem~\ref{optmeanfreethm}, the curvature
+cancels. After keeping $E_\vartheta$ the remaining
+lower bound exceeds
+\[
+ C_6''+4e^{-8\epsilon}C_2''-0.024-0.269
+              -4(e^{8\epsilon}-1)0.182-0.178>0.025 .
+\]
+All substitutions are checked in
+\texttt{check\_full\_array.py}.
+For the last assertion apply the two source
+comparisons \eqref{optwholedeviate} and their
+matrix extension in the actual moving frame.
+\end{proof}
+
+In particular, freeing the connections to correct
+the mixed Einstein equations alone cannot restore
+the frozen model in this neighborhood. For a
+different physical stress the same inequality prices
+the signed change in the sources. The use of a
+coordinate relative class through the smooth cores
+and the wall test should be distinguished from the
+absence of any constraint on connection derivatives.
+
+\section{Differentiating the joint pressure before taking absolute values}
+\label{optmovewind}
+
+The wall variation in Theorem~\ref{optmovethm} could
+depend on the coupling to other fields. We now remove
+it. The main improvement comes from computing a
+\emph{mixed} derivative. How does localization change
+the ability of a given logarithmic strain to pay for
+the simultaneous measurements?
+
+At zero strain and zero shift from $e_0$ denote
+the winding matrix by $J_V(K)$, so $J_V(1)=J^0$,
+$(J_V(K))_{22}=J_s(K)$. Write
+\[
+   W(K)=2J'(K)+S:J_V(K)
+\]
+and let $G_K(\xi)$ be the first strain derivative of
+$J_6^h+S:\mathsf J$ at these same data at fixed $K$.
+In this derivative $S$ is held fixed at the value
+for the actual array. Thus $G_1=j_6+S:j$.
+Use $G'_1$ for the derivative with respect to $K$
+evaluated at one.
+
+\begin{lemma}\label{optmovesignedlem}
+Uniformly for $|\gamma-1|\le9\epsilon$ and
+\eqref{optbasebox},
+\begin{align}
+ |G'_1(\xi)|&<0.832,\qquad
+                \mathsf L(J_V''(1))>-112,              \label{optmoveKG}\\
+ \left|\left\langle J_6^h+S:\mathsf J-W(K)\right\rangle
+                              -G_1(\bar\xi)\right|&<0.0069 .
+                                                       \label{optmoveWerror}
+\end{align}
+The last estimate allows \eqref{optmovebox}.
+Moreover, with $v_K=\langle (K-1)^2\rangle$,
+\begin{align}
+ \langle W(K)\rangle-W(1)
+             &\ge (17750+4\gamma\cdot10675-86)v_K ,
+                                                        \label{optmovewindlower}\\
+ 2h_*+2W_*+2J'(1)+4(J_s(1)-M_2)&>-0.0029,\qquad
+                    v_K>0.003366^2 .                  \label{optmovefit}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+\textbf{A six-label calculation.}
+Use the labels $z_i$ of Lemma~\ref{optmeanfinite}
+and $z_0=1$. At general $K$ include $K$ in the
+three horizontal squared entries and in the
+corresponding part of the denominator. Put $r=z_4+z_5$.
+For $z_i z_j$ let $n$ count the nonzero indices with
+multiplicity and $v$ those in $\{4,5,6\}$. Including
+the outside weight $K^p D^{-11/2}$, the monomial
+is a constant times
+\[
+   K^{p+n-v}(K|h|^2+|w|^2)^{-11/2-n},
+\]
+where $h,w$ are the two parts of the displacement.
+The first $K$ derivative at one therefore replaces
+the moment $m_{ij}$ of $z_i z_j$ by
+\begin{equation}\label{optmovejetreplace}
+ (p-11/2-v)m_{ij}+(11/2+n)m_{ij}^{r},
+ \qquad m_{ij}^{r}=\sum_\ell \mathcal V d_\ell\,r_\ell z_{i,\ell} z_{j,\ell} .
+\end{equation}
+Here the sum runs over displacements, with
+$d_\ell$ denoting their original weights
+at one, independently of the label indices.
+Use $p=3/2$ on the first line of
+\eqref{optwholewindjet} and $p=5/2$ on the second
+and its matrix versions. In particular no
+differentiation of a fitted minimum is involved.
+
+Use the same radius, integer weights and powers of
+two as Lemma~\ref{optmeanfinite}. After
+\eqref{optmovejetreplace} the sum of the absolute
+nineteen coefficients of $G'_1$ is below $0.831$
+at each endpoint for $\gamma$, before the tails.
+This suffices for all $\gamma$ by convexity.
+For the truncated errors the absolute polynomial
+coefficient bound of one in the proof of
+Lemma~\ref{optmeanfinite} increases by at most
+$6+2(7.5)<30$. The moment errors there also apply
+to $m_{ij}^r$, by the same rounding estimate on
+products of at most three factors with $r$ the sum
+of two labels. At one the omitted mass costs at
+most $7200\epsilon$ per unit of mass on each scaled
+axis. Indeed by the derivative estimates in
+Lemma~\ref{optwholewindlem} the multiplier in
+units of $\epsilon$ is at most
+\[
+ 4\cdot178.5+561/4+
+             4.006\cdot11(4\cdot30+9.75+12)<7200 .
+\]
+The matrix version here uses the full vertical
+squared fraction for either product, as in
+Lemma~\ref{optmeanotherlem}. Add
+$19(7200\epsilon\cdot0.000448+30\cdot10^{-12})$.
+
+For the other claim in \eqref{optmoveKG} the
+second derivative of a vertical entry at one
+uses $11 z_i(20-65r+48.75 r^2)$ for $i=4,5,6$.
+The signed combination before tails lies in
+$(-111.06,-111.05)$. The absolute tail and
+rounding cost is below
+\[
+    (2\alpha+|\beta|)11
+         (20\cdot0.000448+1000\cdot10^{-12})<0.001 .
+\]
+These finite calculations are given in
+\texttt{check\_full\_array.py}.
+
+\textbf{Control away from one.}
+For the monomial above put $B=11/2+n$,
+$A=p-11/2-v+B r$. Multiplication by
+$A(A-1)-B r(1-r)$ gives $K^2$ times its second
+derivative. Its absolute value as a multiplier is
+at most $42$ for $p=3/2$ and $30$ for $p=5/2$.
+Indeed $B\le7.5$, $A\ge-6,-5$ respectively and
+$A\le p+2$. We can group signed summands with
+common $n,v$ before taking absolute values.
+
+In the first line of \eqref{optwholewindjet} the
+braces are
+\[
+ d_6(11r-6)+33\beta-71.5 r\beta+11rb ,
+\]
+using the length derivative $\beta$ of that formula.
+The horizontal and vertical parts of $\beta$ have
+absolute values summing to at most $3\epsilon$.
+The sum of the absolute terms after this splitting
+costs at most $(9.5\cdot17+33\cdot3+
+71.5\cdot3+33)\epsilon$. In the second diagonal
+entry the corresponding bound after summation
+is $(30\cdot8700+3\cdot21300)\epsilon$, using
+Cauchy--Schwarz on the mixed numerator and
+$\sqrt{8700(43000+8700)}<21300$. For all
+other uses of the vertical matrix we may take
+$33\cdot11\cdot13000\epsilon$ per entry. Here the
+bounds on the sums of the directional fractions
+are those of Lemma~\ref{optmeanotherlem}. Thus
+the uniform bound on $K^2|G_K''(\xi)|$ is
+$\epsilon$ times
+\begin{align*}
+ &42(9.5\cdot17+33\cdot3+71.5\cdot3+33)13000\\
+ &\quad+4.001\cdot30(30\cdot8700+3\cdot21300)
+       +(2\alpha+|\beta|)30\cdot33\cdot11\cdot13000 ,
+\end{align*}
+where in the last line $\beta$ is again the
+fixed shear multiplier. After multiplication by
+$0.00342^2/(2\cdot0.987^2)$ the cost is below
+$0.00191$. The first derivative costs at most
+$0.832\cdot0.00342$ in the mean. The remaining
+strain and shift remainders are at most
+$5.01\cdot0.00042$ by the proofs of
+Lemmas~\ref{optwholewindlem} and
+\ref{optmeanotherlem}. This proves
+\eqref{optmoveWerror}.
+
+\textbf{Variance and the reference value.}
+The first two unstrained contributions $2J'$ and
+$4\gamma J_s$ retain the bounds from
+Lemmas~\ref{optwholewindlem} and
+\ref{optmeanmodeslem}. For $\mathsf L(J_V)$ the
+linear term again has mean zero. The quadratic
+coefficient is greater than $-56$. The cubic
+remainder costs less than $30v_K$, since the same
+third derivative polynomial as for $J_s$ multiplies
+each vertical product and
+\[
+  \{\alpha(43000+8700)+|\beta|19500\}
+      \frac{120\cdot0.013}{6\cdot0.987^3}<30 .
+\]
+This proves \eqref{optmovewindlower}.
+
+The constant in \eqref{optmovefit} before the
+displacement tail is in $(-0.000190,-0.000189)$.
+Use the magnetic entries of Lemma~\ref{optmeanfinite}
+and $2W_*=4\mathcal V q_{\rm mag}/(3ZX^2U_0^2)$.
+The omitted winding multiplier $11r-6+44z_5$
+is at least $-6$. Thus the tail costs at most
+$6\cdot0.000448$ from below, with less than
+$10^{-10}$ of rounding as above. For the last
+claim use the first twelve modes instead of six
+in Lemma~\ref{optmeanmodeslem}. The same support
+and sign estimate holds since $4\pi n\cdot
+0.0001<0.016$ throughout this range. In particular
+\[
+ \frac{1.2768\cdot10^{-13} X^2}{8\pi^2}
+ \left\{\sum_{n=1}^{12}
+       \frac{(1-(4\pi n\cdot0.0001)^2/2)^2}{2n^4}\right\}^{1/2}
+                     -4.4\cdot10^{-7}>0.003366 .
+\]
+\end{proof}
+
+\section{The whole moving box with only the wall means}
+\label{optmovemeans}
+
+\begin{theorem}\label{optmovemeansthm}
+Retain the regulated geometry and relative Maxwell
+hypotheses of Theorem~\ref{optmovethm}. Replace
+\eqref{optmovewalltest} by just
+$\langle\mathcal F_{13}\rangle_w\ge1$ on each
+true wall. Then at every curvature
+\begin{equation}\label{optmovemeansgap}
+  \mathfrak R_6-4\gamma\mathsf R_{22}-\mathsf L(\mathsf R)
+               >0.015+E_\vartheta .
+\end{equation}
+With \eqref{optmovewalltest} the bound is
+$0.105+E_\vartheta$. In particular the frozen
+displacement stress with the signed calibrated
+wrapped source, horizontal magnetic walls and
+zero tangential horizontal four-form on the walls
+cannot solve the trace-reversed external and
+vertical null equations and their junctions in
+the stated class, even allowing arbitrary
+redistribution of the given wall fluxes.
+\end{theorem}
+
+\begin{proof}
+Use the comparison readings of
+Theorem~\ref{optmovethm}. In the estimate for
+$\mathsf L$ retain the full winding matrix for
+Lemma~\ref{optmovesignedlem}. This leaves the
+magnetic and homogeneous error
+\begin{align*}
+ \left|\mathsf L\big(
+   \langle\widetilde{\mathsf A}\rangle-J^0-a(\bar\xi)
+                                    \big)\right|
+ &<2\alpha(1.61+0.01)+|\beta|(2.15+0.01)<0.0103 .
+\end{align*}
+Here $\mathsf L$ annihilates the scalar part
+of $A^0-J^0$. The terms on $\bar\xi$ now add up
+to $b_6(\bar\xi)-S:\mathsf b(\bar\xi)$, bounded
+below by $-0.269-4(9\epsilon)0.182$. The difference
+between $4\gamma$ and $4$ in the homogeneous
+second reading costs at most $4(9\epsilon)12$
+since $|J_s(1)-M_2|<12$.
+
+Apply \eqref{optwholewallbound} with the actual
+horizontal curvature on each wall. Its proof
+uses the inverse form on basic two-forms, unchanged
+by the metric connections. Collecting
+\eqref{optmovetwistprice}, the magnetic estimates
+of Theorem~\ref{optmovethm} and
+Lemma~\ref{optmovesignedlem} gives, after removing
+$E_\vartheta$, the lower bound
+\begin{align*}
+ &-0.0029+\{17750+4(1-9\epsilon)10675-86\}
+                    \cdot0.003366^2\\
+ &\quad-0.269-4(9\epsilon)(12+0.182)-0.0069-0.0103\\
+ &\quad-0.008-4.001\cdot0.0095-0.178-0.155>0.0153 .
+\end{align*}
+See \texttt{check\_full\_array.py}. For the stronger
+wall condition add $0.090$ by
+Lemma~\ref{optmovewalllem}. On the specified
+equations all comparison residuals would vanish,
+contradicting \eqref{optmovemeansgap}.
+\end{proof}
+
+The quantitative assertion also tests unfrozen
+sources. Let $\Delta_6$ denote the first right hand
+side of \eqref{optwholedeviate}, and $\Delta_V$ the
+full matrix version of the second right hand side,
+including the true faces. For the same geometric
+and field hypotheses a solution must supply
+\[
+                 S:\Delta_V-\Delta_6>0.015+E_\vartheta .
+\]
+The bound applies to the sum of the corrections.
+In particular a regular winding correction, a
+different core equation of state and a change in
+a wall junction can compensate one another. The
+test neither assigns an independent sign to each
+one nor proves that the calibrated frozen stress
+is conserved. A change of relative class, an
+additional current or actual cuts requires keeping
+the corresponding work in the magnetic argument.
+
+\section{One physical metric variation for the missing stress}
+\label{optmoveaction}
+
+Which experiment on a replacement for the winding
+stress would decide the inequality just proved?
+There is a single direction in the metric variables.
+In fact it is tangent to an explicit curve of
+constant four-dimensional gravitational coefficient.
+
+Use the translation cover, $g_{11}=u^{-2}(g_4+h)$,
+and the variables of Theorem~\ref{optwholediv}.
+In this section $w=1/q$ and $S$ is the fixed matrix
+of Section~\ref{optmovetwist} at the starting metric.
+Use the sign of the Lorentzian action per unit
+reference external volume, in gravitational units.
+For an externally invariant stress with external
+mixed block $-\rho\mathbf1$, the bulk work is
+\begin{align}
+ {\cal P}_T(\delta)
+  =\mathcal V\left\langle e^d K_c u^{-2}
+  \left\{-\tau\,\delta\log u+
+          \tfrac12\operatorname{tr}(T_{\rm int}h^{-1}\delta h)
+                                               \right\}\right\rangle .
+                                                     \label{optmoveactionwork}
+\end{align}
+Here $T_{\rm int}$ is the mixed internal block.
+For a wall use the same formula on tangential
+directions, replacing $\mathcal V e^d K_c u^{-2}$
+by $\mathcal V e^{d_T}\sqrt{K_c}u^{-1}/L$ and
+using the wall trace. These are the physical
+volume factors since
+$u^{-9}\sqrt{\det h}=e^d K_c$ in the invariant
+frame. For an action with this stress the variation
+is the sum of the indicated works. We use fixed
+coordinate fields during the metric variation.
+
+\begin{theorem}\label{optmoveactionthm}
+For small real $s$ set
+\begin{align}
+ b_s&=-\tfrac12\log(1-2\gamma s),&
+ A_s&=\exp\{b_s(\mathbf1+S/\gamma)\},\nonumber\\
+ q_s&=q-2s,&G_s&=A_s^t G A_s,\qquad m_s=m,\qquad e_s=e .
+                                                     \label{optmovepath}
+\end{align}
+Take $K_{c,s}=q_s e^{\sigma_s/3}$,
+$u_s=K_{c,s}^{1/6}e^{\sigma_s/9}$ and keep $g_4$
+fixed. This path preserves $D_2$ exactly.
+Writing $\mathcal D$ for its derivative at zero,
+\begin{align}
+ {\cal P}_T({\cal D})
+   =\mathcal V\left\langle e^d K_c u^{-2}
+        \left\{S:N(T)-P_6(T)/q\right\}\right\rangle ,
+                                                    \label{optmovesourceD}
+\end{align}
+with $N(T)=T_V+\rho\mathbf1$ on the two marked
+circles. The same assertion holds on either wall
+with the wall measure above.
+\end{theorem}
+
+\begin{proof}
+We have $\operatorname{tr}S=4\gamma$, hence
+$\sigma_s=\sigma+6b_s$ and
+\[
+ \langle e^d K_{c,s}\rangle
+             =e^{2b_s}(D_2-2sD_6)=D_2 .
+\]
+At zero the changes of $\log K_c,\log u$ are
+$2(\gamma-w)$ and $\gamma-w/3$ respectively.
+The horizontal optical half variation is
+$(\gamma-w)\mathbf1$. On the circles the change
+is the congruence generated by $\gamma\mathbf1+S$.
+Since $T_V$ is self-adjoint in $G$ and $S$ is
+symmetric in the marked basis, its contribution
+is $\gamma\tau_V+S:T_V$, even when $GS\ne SG$.
+Consequently the work per unit physical volume is
+\begin{align*}
+ &-(\gamma-w/3)\tau+(\gamma-w)(\tau+4\rho-\tau_V)
+                               +\gamma\tau_V+S:T_V\\
+ &\qquad=S:T_V+4\gamma\rho-w(4\rho+2\tau/3-\tau_V).
+\end{align*}
+There are still four external directions and
+two circles on the wall, so the same computation
+applies there.
+\end{proof}
+
+\subsection{Normalization and the true wall term}
+
+Define three comparison actions along this path,
+using the same coordinate magnetic field and the
+same displacement labels as before:
+\begin{align}
+ {\cal I}_{\rm f}&=\mathcal V
+  \left\langle e^{d+\sigma}K_c^{5/2}
+                     \sum_j A_*|v_j|_h^{-11}\right\rangle ,
+                                                     \nonumber\\
+ {\cal I}_{\rm c}&=-\tfrac{\mathcal V}2
+                 \langle e^d\mathcal J_m/q\rangle,\qquad
+ {\cal I}_{\rm w}=-\frac{\mathcal V}{2L}
+                     \sum_w\langle e^{d_T}h_w\rangle_w .
+                                                    \label{optmovecompareI}
+\end{align}
+Use $w$ in a sum as a wall index. The first action
+gives \eqref{optfrozenmixed} on variation with fixed
+marked vectors. The sign is positive because the
+energy is negative. In the other two expressions
+$e^d\mathcal J_m$ is the signed horizontal
+Bianchi density and $h_w$ is proportional to
+$q^{-1}|\mathcal F|_{m_T}^2$ with fixed wall curvature.
+In particular their derivatives are
+\begin{align}
+ {\cal D}{\cal I}_{\rm f}
+      &=-\left\langle J_6^h+S:\mathsf J\right\rangle,\nonumber\\
+ {\cal D}{\cal I}_{\rm c}
+      &=-\mathcal V\langle e^d\mathcal J_m/q^2\rangle,\qquad
+ {\cal D}{\cal I}_{\rm w}=-\frac{\mathcal V}{L}
+                   \sum_w\langle e^{d_T}h_w/q\rangle_w .
+                                                    \label{optmovecompareD}
+\end{align}
+For the first identity one may also differentiate
+the length directly. In a displacement the log
+length derivative is
+$\gamma-w(1-r_j^h)+S:(v_j^a(Gv_j)_b/|v_j|_h^2)_{ab}$,
+while the log density derivative is $11\gamma-5w$.
+
+Write $\mathcal I_{\rm grav,B}$ for the
+Einstein--Hilbert action including the boundary
+term and the ordinary magnetic action in the same
+units. More explicitly the curvature and four-form
+terms in physical volume are $R_{11}/2$ and
+$-|B|_{g_{11}}^2/4$, and the boundary term is the
+outward mean curvature in physical wall volume.
+Set
+\[
+ \mathcal I_0=\mathcal I_{\rm f}+\mathcal I_{\rm c}
+                           +\mathcal I_{\rm w},\qquad
+ \mathcal Y=\frac{\mathcal V}{L}
+        \sum_w\langle e^{d_T}Y(n_m)/q^2\rangle_w .
+\]
+
+\begin{theorem}\label{optmoveoffthm}
+With the given symmetry and external Einstein
+metric, independently of stationarity,
+\begin{equation}\label{optmoveoff}
+ \mathcal D(\mathcal I_{\rm grav,B}+\mathcal I_0)
+                  =-\mathfrak R_6+S:\mathsf R-\mathcal Y .
+\end{equation}
+Under the hypotheses of Theorem~\ref{optmovemeansthm}
+and $\mathcal Y=0$, this derivative is less than
+$-0.015-E_\vartheta$. For any different action
+$\mathcal I_{\rm ex}$ of the extra sectors, stationarity
+of $\mathcal I_{\rm grav,B}+\mathcal I_{\rm ex}$ in
+this direction requires
+\begin{equation}\label{optmovephysicalneed}
+   \mathcal D(\mathcal I_{\rm ex}-\mathcal I_0)
+                    >0.015+E_\vartheta .
+\end{equation}
+With the stronger wall condition both statements
+hold with $0.105$.
+\end{theorem}
+
+\begin{proof}
+Regard the ordinary Einstein tensor minus the
+magnetic stress as the extra bulk stress $T$ and
+the physical second fundamental form minus its trace
+times the induced metric as $T_w$. With these
+definitions the equations used for
+\eqref{optwholedeviate} and its matrix version
+hold identically. Their derivation does not use a
+matter equation. The negative of the total work
+\eqref{optmoveactionwork} for this pair is
+$\mathcal D\mathcal I_{\rm grav,B}$ by metric
+variation with the boundary term. In particular
+no normal derivative of the metric variation
+remains. By \eqref{optmovesourceD} and
+\eqref{optmovecompareD}, contracting the matrix
+comparison with $S$ and subtracting the parallel
+comparison gives
+\[
+ \mathfrak R_6-S:\mathsf R
+   =-\mathcal D\mathcal I_{\rm grav,B}
+                         -\mathcal D\mathcal I_0-\mathcal Y .
+\]
+The last term comes from the wall trace of the
+horizontal four-form. This proves
+\eqref{optmoveoff}. Now apply
+Theorem~\ref{optmovemeansthm}.
+\end{proof}
+
+A change in the stationary Maxwell representative
+induced along the path contributes no first-order
+work if the total magnetic variation is stationary
+in the fixed relative class. The same observation
+applies to a stationary wall variation when it is
+admissible. Alternatively \eqref{optmoveoff} uses
+only the metric test at fixed coordinate fields.
+The numerical box is a hypothesis at the evaluation
+point. It need not contain the path on either side
+to test unrestricted stationarity. If only a
+quotient variation is allowed, the test on the
+translation cover follows by averaging its tangent
+when the full first variation is invariant.
+
+This is a way to use an absolute stress reconstructed
+from the forward derivative of
+Theorem~\ref{optreturnforwardthm} in a physical model.
+The normalization of that derivative and the common
+physical fields must be matched. In particular a
+pure difference of two cover measurements can miss
+a common metric-dependent action. Even after fixing
+$D_2$ exactly a local physical volume term can do
+work, since its density has log derivative
+$2(\gamma-w)-2(\gamma-w/3)=-4w/3$.
+
+\section{A conserved winding action from the periods of the base}
+\label{optharmwind}
+
+A fixed vector at every point stores much more
+information than a winding class. It also enters the
+bulk conservation law, as \eqref{optfrozenidentityeq}
+shows. Can a stress obtained using only the periods
+pass the new test? We give an explicit nonlocal
+replacement. It agrees through first order at the
+homogeneous reference, is conserved on general
+metrics in the symmetry class, and has an exactly
+computable response to \eqref{optmovepath}. It
+provides a way of separating the issue of
+conservation from the size of the missing work.
+
+\subsection{Replacing the local marking}
+
+Use the marked absolute one-form classes $[E^i]$,
+$1\le i\le4$, on the five-base and the relative
+class $[E^5]$ between its walls. On each of the
+two spaces put the normalized quadratic form
+\begin{equation}\label{optharmmatrix}
+ p^t C_m p=
+    \frac{\displaystyle\min_\phi
+             \left\langle e^d|p_i E^i+d\phi|_m^2\right\rangle}
+         {\displaystyle\langle e^d\rangle}.
+\end{equation}
+The absolute minimization is over all periodic
+potentials modulo constants and the relative one
+over those with zero trace on both walls. Form
+the block diagonal sum, also denoted by $C_m$,
+and put
+\[
+        m_{\rm H}=C_m^{-1},\qquad M_{\rm H}=\log m_{\rm H}.
+\]
+These matrices live on the marked finite-dimensional
+spaces. In particular $m_{\rm H}$ is constant on
+the base. It is positive by the cohomology classes
+or by comparison with the flat minimum.
+
+Use the same half-class period labels $h_j,w_j$
+as in \eqref{optwholewindjet}, in the same length
+units. Here $h_j$ is a list of base periods, with
+zero first two entries, and $w_j$ a pair of vertical
+periods. Define the action
+\begin{align}
+ {\cal I}_{\rm H}
+  &=\mathcal V\left\langle e^{d+\sigma}K_c^{5/2}
+               \sum_j A_* D_{{\rm H},j}^{-11/2}\right\rangle,\nonumber\\
+ D_{{\rm H},j}
+  &=K_c m_{\rm H}[h_j,h_j]+G[w_j,w_j].
+                                                   \label{optharmI}
+\end{align}
+In this formula $K_c$ is recovered from the
+physical warp and optical circle area, as in
+Section~\ref{optbaseRic}. There is no extra
+fixed reference function in the action. In
+particular $K$ enters the estimates by the
+choice of neighborhood only. The connection is
+absent from the length in \eqref{optharmI}.
+We will compare the result to the frozen law
+\emph{including} its actual connection shifts.
+The action keeps distinct dependences on the local
+redshift, local circle matrix and integrated base
+metric.
+
+\begin{theorem}\label{optharmWard}
+On smooth invariant metrics with positive warp,
+\eqref{optharmI} has a smooth bulk stress in the
+sense of \eqref{optmoveactionwork}, with zero
+external mixed currents and scalar external block.
+It has no singular wall variation. Its physical
+divergence vanishes in the interior and its
+normal-tangential traction on each wall is zero.
+At constant $m$ respecting the tangential and
+normal splitting, constant $K_c,G$ and $e=e_0$,
+the value and the entire first metric variation
+agree with $\mathcal I_{\rm f}$.
+\end{theorem}
+
+\begin{proof}
+The minimizers in \eqref{optharmmatrix} solve
+coercive scalar problems on the indicated spaces,
+with the natural zero normal component for the
+absolute one-form. They are smooth up to the walls
+and depend smoothly on a smooth family by inversion
+on the fixed spaces. For their first variation
+differentiate the coefficients with the minimizing
+one-form held fixed. The term with the derivative
+of the potential vanishes by stationarity, also on
+the absolute space. Thus every matrix derivative
+is an integral of the metric variation against a
+smooth tensor, with no derivative of that variation.
+Inverting the matrix has the same property. The
+series in \eqref{optharmI} and its metric derivatives
+are locally dominated by a constant times the
+summable inverse eleventh powers of the fixed
+period lengths. These facts prove the assertion
+about bulk variation. In recovering the stress
+from independent variations of $h$ and $\log u$,
+the former determine the internal block, and the
+latter determines the total trace. This fixes the
+scalar external block.
+
+The action is invariant under flows of invariant
+internal vector fields tangent to the walls. They
+preserve the two circle generators, induce flows on
+the base preserving the marked classes, and pull
+back the integrands and the minimization problems.
+For the relative class this follows also from
+Cartan's formula since $E^5$ annihilates all wall
+tangents. The volume normalization in the averages
+is fixed. Hence the physical work vanishes on these
+Lie derivatives. The stress is invariant under circle
+translations, so averaging any internal vector test
+over the circles gives the same work. Integration
+by parts against interior tests and then arbitrary
+tangential boundary values proves the two Ward
+statements. The external divergence vanishes by
+the scalar external block, external independence
+and absence of mixed currents.
+
+Finally at the stated constant data the representatives
+in \eqref{optharmmatrix} are already minimizing. Direct
+variation gives
+\[
+     m_{\rm H}=m,\qquad
+     \delta m_{\rm H}=\operatorname{bd}\langle\delta m\rangle ,
+\]
+where $\operatorname{bd}$ deletes the entries mixing
+the normal with a tangential direction. The volume
+and normalization variations in the ratio cancel.
+At these data all frozen weights are constant.
+In the sum the deleted terms vanish by reversal
+of the normal label. The first connection derivative
+vanishes by simultaneous reversal of the two
+vertical labels. Hence even spatially varying
+metric derivatives agree after integration.
+\end{proof}
+
+This construction meets a further test which
+distinguishes it from a local integral. On the
+product family of Section~\ref{optnormreturn},
+take the normal multiplier $r(z)$ and plane
+variation $b(z)$, with all other product data
+fixed as there. For constant multipliers the action
+is exactly \eqref{optnormF}. Its tangential first
+derivative at a constant product agrees on
+arbitrary tests by Theorem~\ref{optharmWard}.
+Under a change of the normal coordinate fixing
+the ends the periods are unchanged. Hence
+Theorems~\ref{optnormmean} and \ref{optnormseparate}
+apply. In particular the two separated second
+variations missing from the frozen prescription,
+with coefficients above $20838$ and $40610$,
+are both present in this action. They coexist
+with the small difference in a particular first
+variation proved below.
+
+\subsection{A quadratic error for a global period measurement}
+
+\begin{lemma}\label{optharmclose}
+Under \eqref{optbasebox},
+\begin{align}
+ \|M_{\rm H}-\operatorname{bd}\langle M\rangle\|_{\rm op}
+       <16\epsilon^2,\qquad
+       \|M_{\rm H}\|_{\rm op}<1.001\epsilon .
+                                                     \label{optharmmean}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Work on one block, with $|p|_0=1$.
+The constant representative is orthogonal in
+flat mean to every allowed differential. For the
+first block this uses the tangential period and
+for the second the two zero traces. Put
+$A=e^{d-M}$, $a=2.5\epsilon$. The logarithm has
+norm at most $a$. By testing the minimizing equation
+with the correction, the energy decrease from the
+constant representative before normalization is
+\[
+ \left\langle |d\phi|_A^2\right\rangle
+   =-\left\langle\langle d\phi,(A-\mathbf1)p\rangle_0\right\rangle
+                     \le e^a(e^a-1)^2 .
+\]
+Write $\bar M_b$ for the block of $\langle M\rangle$.
+The linear terms in the numerator at the constant
+representative and in
+$\langle e^d\rangle(\mathbf1-\bar M_b)$ agree.
+Using the exponential remainder once on each,
+\[
+ \|C_m-(\mathbf1-\bar M_b)\|_{\rm op}
+ \le e^a\{e^a(e^a-1)^2+2\cdot0.501a^2+
+                                  \epsilon(e^a-1)\}
+                      <15.1\epsilon^2
+\]
+on the block. Since $\|C_m-\mathbf1\|<1.001\epsilon$,
+the additional error in using $-\log C_m$ is
+below $0.51\epsilon^2$ by the log series. Take
+the larger of the two bounds on the two blocks.
+\end{proof}
+
+The invariance of $m$ along \eqref{optmovepath}
+is useful twice. It fixes the Hodge minimizers
+and it eliminates even differentiation of their
+energy matrices. In particular
+\begin{equation}\label{optharmread}
+ -\mathcal D\mathcal I_{\rm H}
+   =\mathcal V\left\langle e^{d+\sigma}K_c^{5/2}
+      \sum_j A_*D_{{\rm H},j}^{-11/2}
+       \left\{\frac{11r_{{\rm H},j}-6}{q}
+                              +11s_{{\rm H},j}\right\}\right\rangle ,
+\end{equation}
+where $r_{{\rm H},j}=G[w_j,w_j]/D_{{\rm H},j}$
+and $s_{{\rm H},j}=G[w_j,S w_j]/D_{{\rm H},j}$.
+This identity uses the actual mixed shear, with no
+commutation between $S$ and $G$. It follows by
+the length calculation of \eqref{optmovecompareD}.
+
+\section{Conservation does not suffice to restore stationarity}
+\label{optharmcost}
+
+We can allow uncertainty in the operation
+assigning a period matrix. Suppose
+$\widehat m=e^{\widehat M}$ is a constant positive
+matrix assigned to the metric, unchanged to first
+order along \eqref{optmovepath}, and
+\begin{equation}\label{optharmalternative}
+ \|\widehat M-\operatorname{bd}\langle M\rangle\|_{\rm op}
+                                      \le 30\epsilon^2 .
+\end{equation}
+Use $\mathcal I_{\widehat m}$ for
+\eqref{optharmI} with this matrix in the lengths.
+We require the same local volume, $K_c$ and $G$.
+These conditions hold, in particular, for the
+conserved model of Theorem~\ref{optharmWard}.
+For the more general test no Ward identity is
+assumed.
+
+\begin{lemma}\label{optharmderiv}
+With the geometry of Theorem~\ref{optmovemeansthm},
+\begin{equation}\label{optharmderivbound}
+ \left|-\mathcal D\mathcal I_{\widehat m}
+             -\langle W(K)\rangle-G_1(\bar\xi)\right|<0.0057 .
+\end{equation}
+Consequently
+$|\mathcal D(\mathcal I_{\widehat m}-\mathcal I_{\rm f})|
+<0.0126$.
+\end{lemma}
+
+\begin{proof}
+Use \eqref{optharmread} with hats.
+In the mixed derivative estimates of
+Lemma~\ref{optmovesignedlem} replace the
+logarithmic base matrix \emph{in the length}
+by $\widehat M$, and retain $d$ in the density.
+In particular the outside factors still contain
+$d_6=d+3c+4\sigma/3$ and $d_2=d+5c+\sigma$.
+We detail the price of separating these two inputs.
+
+Write $\widehat d=\tfrac12\operatorname{tr}\widehat M$,
+$\widehat\xi=(\widehat M,H_v,c)$ and let
+$\widehat G_K$ denote the actual linear term in this
+calculation. It is
+\[
+    \widehat G_K=G_K(\widehat\xi)
+                            +(d-\widehat d) W(K).
+\]
+At $K=1$ the mean of $\widehat G_1$ differs from
+$G_1(\bar\xi)$ only through the length derivative.
+By independent sign changes of the horizontal
+labels only diagonal entries of this matrix
+difference occur. The change of the horizontal
+directional quotient in the mean has magnitude
+at most $30\epsilon^2$. Thus the cost by
+\eqref{optwholewindjet} and its matrix version is
+below
+\[
+ 30\epsilon^2\{(5.5\cdot6+11/4)13000
+                      +6.5\cdot4.006\cdot11\cdot13000\}<0.00013 .
+\]
+Indeed $d$ in the density has retained its exact
+mean.
+
+For the next term $\langle (K-1)\widehat G'_1\rangle$,
+the constant inputs $\widehat M,\widehat d$ drop out.
+By \eqref{optmoveKG} the contribution from
+$H_v,c$ is at most $0.832\cdot0.00342$.
+For the other contribution use
+\[
+ |W'(1)|<33000 .
+\]
+In fact $9177.61<J''(1)<9177.66$ by the proof
+of Theorem~\ref{frozenwindfit}. Combine
+$2J''(1)+4\gamma J_s'(1)$ using
+Lemma~\ref{optflowwindbound}, and allow at most
+$4\{\alpha(43000+8700)+|\beta|19500\}$
+for the remaining term. Hence the cost for $d$
+is at most $2.5\epsilon\cdot33000\cdot0.00342$.
+
+For the Taylor remainder in $K$, use the bound on
+the second derivative of the linear term in
+Lemma~\ref{optmovesignedlem} with $1.001\epsilon$
+in place of $\epsilon$. The proof there uses only
+the sizes of $d_6,d_2$ and the two directional
+quotients, separately, so it gives the cost
+$1.001\cdot0.00191$ even with these independent
+inputs. Here $\|\widehat M\|<1.001\epsilon$ by
+\eqref{optharmalternative}. For the remaining
+nonlinear strain error interpolate the density
+and the two length matrices at the same parameter.
+The exponential rates of the squared lengths are
+at most $3(1.001\epsilon)$ in absolute value.
+Thus the strain part of the proof of
+Lemma~\ref{optwholewindlem} gives the cost
+\[
+ \frac{5.01}2\,13100\cdot15000(1.001\epsilon)^2<0.0005 .
+\]
+There is no connection change in these lengths.
+The four costs together are below $0.0057$.
+For the last conclusion subtract
+\eqref{optmoveWerror} using \eqref{optmovecompareD}.
+\end{proof}
+
+\begin{theorem}\label{optharmobstruction}
+Use Theorem~\ref{optmovemeansthm} with
+$\mathcal Y=0$. Then
+\begin{align}
+ \mathcal D\big(\mathcal I_{\rm grav,B}+
+     \mathcal I_{\rm c}+\mathcal I_{\rm w}+\mathcal I_{\widehat m}\big)
+                  &<-0.0165-E_\vartheta .
+                                                 \label{optharmgap}
+\end{align}
+With the extra wall test \eqref{optmovewalltest}
+the bound is $-0.1065-E_\vartheta$.
+In particular replacing the frozen law by the
+conserved stress of $\mathcal I_{\rm H}$ gives
+no stationary solution in this neighborhood with
+the same other sources. An additional term in
+the action has to supply the opposite derivative
+if the field hypotheses persist.
+\end{theorem}
+
+\begin{proof}
+Apply \eqref{optmoveoff}. In the negative of
+the derivative, $\langle J_6^h+S:\mathsf J\rangle$
+is replaced by $-\mathcal D\mathcal I_{\widehat m}$.
+Retain the common leading terms rather than
+subtracting two separately rounded residuals.
+In the final lower bound of
+Theorem~\ref{optmovemeansthm} the cost $0.0069$
+is now $0.0057$ by Lemma~\ref{optharmderiv}.
+Thus the lower bound exceeds
+$0.0153+0.0069-0.0057=0.0165$ in addition to
+$E_\vartheta$. The stronger wall condition saves
+another $0.090$. See \texttt{check\_full\_array.py}.
+\end{proof}
+
+The agreement through one derivative in
+Theorem~\ref{optharmWard} is at the homogeneous
+reference only. In particular the short periods
+in \eqref{optharmI} couple distant changes of
+the base. The result rules out an explicit
+conserved nonlocal completion of the homogeneous
+fit, and a class of related length functionals.
+It does not identify the compact vacuum with
+any of them. A response involving the local
+curvature of the connection, the spin and gauge
+transport of propagating modes, or a different
+core class need not satisfy
+\eqref{optharmalternative}. The comparison with
+the action derivative in \eqref{optmovephysicalneed}
+is the point at which such a contribution matters.
+
+\section{A winding can sample a different metric at each time}
+\label{optpaths}
+
+There is a more substantial change of the model
+than using a new period matrix. Allow a winding to
+propagate. Even for Gaussian momenta, the average
+of an inverse metric during propagation enters
+\emph{inside} a determinant and an exponential.
+Averaging the final local action instead would
+leave its integral unchanged. We compare the two
+operations, including their pressure derivatives,
+through arbitrarily short and long propagation times.
+
+\subsection{Two kinetic matrices and the same experiment}
+
+Let $\nu=11/2$ and, for a positive seven by seven
+matrix $A$, set
+\begin{equation}\label{optpathsF}
+ F_{j,t}(A)=(\det A)^{-1/2}
+           \exp\{-v^t A^{-1}v/(4t)\},\qquad v=v(j).
+\end{equation}
+Use the physical geometry in
+Theorem~\ref{optmovemeansthm}. Take
+$a=1/K_c$, $C=G^{-1}$, and use one of the
+following choices of $A,v$, probability measure
+$\mu$ and scalar $b$.
+
+\begin{enumerate}
+ \item In the marked calculation use flat probability,
+ $b=1$, $v=(h_j,w_j)$ and
+ \begin{equation}\label{optpathslocal}
+ R_\eta=\begin{pmatrix}\mathbf1&0\\-\eta&\mathbf1\end{pmatrix},
+ \qquad A=R_\eta\operatorname{diag}(a m^{-1},C)R_\eta^t .
+ \end{equation}
+ Thus $A$ is the inverse optical metric in the
+ original coframe. Here $R_\eta$ denotes a matrix,
+ separately from the wedge map of
+ Section~\ref{optmovefield}.
+ \item In the harmonic calculation use
+ $b=\langle e^d\rangle$, $d\mu=e^d d\mu_0/b$
+ with $\mu_0$ flat probability,
+ $v=(m_{\rm H}^{1/2}h_j,w_j)$ and
+ $A=\operatorname{diag}(a\mathbf1_5,C)$.
+\end{enumerate}
+In each case $b,\mu,v$ stay fixed along
+\eqref{optmovepath}. Both the interval and the
+reflected double can be used. On the double take
+the corresponding probability and reflected
+coefficients. In the first case simultaneous
+reflection of the matrix and normal label leaves
+the full local sum unchanged. For symmetry of a
+path experiment one also transports the law under
+the label change. The estimate itself needs no
+such symmetry. In the second case use
+the period matrix of the interval, respecting
+the normal splitting.
+
+For each displacement $j$ and each $t>0$ take a
+random probability measure $\lambda$ on the base
+with
+\begin{equation}\label{optpathsmean}
+                \mathbb E\lambda=\mu .
+\end{equation}
+We require a measurable family and a law fixed
+along \eqref{optmovepath}. The measures may be
+occupation measures of paths, with no restriction
+on the number of points visited or independence
+of different times. Put $\bar A_\lambda=\int A\,d\lambda$.
+The action to be tested is
+\begin{equation}\label{optpathsI}
+ \mathcal I_{\rm path}=
+  \frac{\mathcal V b A_*}{4^\nu\Gamma(\nu)}
+    \sum_j\int_0^\infty
+       \mathbb E F_{j,t}(\bar A_\lambda)\,\frac{dt}{t^{\nu+1}} .
+\end{equation}
+Replacing $F_{j,t}(\bar A_\lambda)$ by
+$\int F_{j,t}(A)\,d\lambda$ gives exactly
+$\mathcal I_{\rm loc}=\mathcal I_{\rm f}$ or
+$\mathcal I_{\rm loc}=\mathcal I_{\rm H}$ respectively.
+This follows from \eqref{optpathsmean} and integration
+in $t$. In particular the absolute normalization
+of this comparison is fixed.
+
+The kinetic interpretation is the identity
+\begin{align}
+ F_{j,t}(\bar A_\lambda)
+   =\left(\frac t\pi\right)^{7/2}
+      \int_{\mathbb R^7} e^{i p\cdot v}
+        \exp\left\{-t\int p^t A(y)p\,d\lambda(y)\right\}dp .
+                                                    \label{optpathsFourier}
+\end{align}
+It keeps the same momentum at all points of the
+path. The resulting Gaussian is evaluated before
+integrating in $t$. In particular no absolute
+interchange of the Fourier integral with the
+ultraviolet integral is asserted.
+
+\begin{theorem}\label{optpathsthm}
+For each of the two models, suppose that
+\begin{equation}\label{optpathsbudget}
+   \mathbb E\operatorname{Var}_\lambda K
+         \le d_0^2\epsilon^2+d_1 t(2.31\cdot10^{-15})
+\end{equation}
+at all labels and times. Then
+$\left|\mathcal D(\mathcal I_{\rm path}
+                      -\mathcal I_{\rm loc})\right|$ is
+strictly below the corresponding entry:
+\[
+\begin{array}{c|cc|c}
+       &d_0&d_1&\text{absolute cost}\\ \hline
+ \text{marked} &1.51&1/6&0.0136\\
+ \text{marked} &0&0.34&0.012\\
+ \text{harmonic}&0&0.34&0.0041\\
+ \text{harmonic}&0&5&0.0121 .
+\end{array}
+\]
+There is no spatial derivative bound on the
+metric perturbations or on the two connection
+changes.
+\end{theorem}
+
+We prove the theorem in the following section.
+It treats the joint distribution of the geometry
+seen by a single winding. The condition on $K$
+only prices motion through the large part of
+the inhomogeneity. Neither the small strains
+nor their action derivatives are required to
+vary slowly along a path.
+
+\section{Pricing the entire path by two inverse powers of length}
+\label{optpathsproof}
+
+\begin{proof}[Proof of Theorem~\ref{optpathsthm}]
+Write $B'=-\mathcal D A$ here, independently of
+the magnetic form. By \eqref{optmovepath} this is
+\[
+ B'=R_\eta\operatorname{diag}\left(
+     2(\gamma-1/q)a m^{-1},\,2\gamma C+SC+CS\right)R_\eta^t
+\]
+in the marked case. Omit $R_\eta$ and replace
+$m^{-1}$ by $\mathbf1$ in the harmonic case.
+The quantity to average in the negative action
+derivative is
+\[
+     \Phi(A,B')=D F_{j,t}(A)[B'].
+\]
+It will be evaluated both on the mean of the two
+matrices and on their pointwise values. All the
+differentiations under \eqref{optpathsI} are justified
+by uniform ellipticity in a small path neighborhood.
+With $x=|v|^2/(4t)$ the differentiated integrands
+are bounded by fixed polynomials in $x$ times
+$e^{-c x}$ for some $c>0$, integrable with total
+cost bounded by a constant times $\sum_j|v(j)|^{-11}$.
+
+\textbf{Matrix estimates.}
+Write $|\cdot|_F$ for the Frobenius norm,
+$\|\cdot\|$ for the operator norm and
+$\|\cdot\|_*$ for the sum of singular values.
+At the point of evaluation and throughout the
+convex hull of the pairs $(A,B')$ we have
+\begin{align}
+ 0.985\,\mathbf1<A<1.015\,\mathbf1,\qquad
+   1.016\|B'\|<10.2,\qquad 1.016\|B'\|_*<13 .
+                                                     \label{optpathsbox}
+\end{align}
+Indeed the norms of $R_\eta^{\pm1}$ are at most
+$1+7\epsilon$, the horizontal eigenvalues before
+congruence lie in
+$[e^{-3\epsilon}/1.005,e^{3\epsilon}/0.987]$,
+and $|\gamma-1/q|<0.014$. For the vertical
+part use $\|S\|<4$, $\|S\|_*=4\gamma$ by positivity,
+and $\|C\|\le e^{3\epsilon}$.
+
+For a matrix $D$ define
+\[
+  V_D^2=\mathbb E\int |D-\bar D_\lambda|_F^2\,d\lambda,\qquad
+  U_D=1.016 V_D,\qquad
+  \omega^2=d_0^2\epsilon^2+d_1 t(2.31\cdot10^{-15}).
+\]
+Use the following estimates:
+\begin{align}
+ V_A^2&\le (h\epsilon+2.31\,\omega)^2+(r\epsilon)^2,\nonumber\\
+ V_{B'}^2&\le (16\epsilon+4.9\,\omega)^2+(44\epsilon)^2,
+                                                    \label{optpathsV}\\
+ (h,r)&=(6.9,11)\ \text{in the marked case},\qquad
+ (h,r)=(4.6,4.3)\ \text{in the harmonic case}.\nonumber
+\end{align}
+To check these, take as horizontal comparison
+matrices
+\[
+    K^{-1}\mathbf1_5,\qquad
+             2(\gamma-1/K)K^{-1}\mathbf1_5 .
+\]
+Their Lipschitz constants in Frobenius norm as
+functions of $K$ are below $2.31,4.9$. Use the
+two-point formula for variance. The remaining
+horizontal errors have uniform Frobenius bounds
+$h\epsilon,16\epsilon$. Indeed set
+$k_-=0.987$, $g=e^{3\epsilon}$,
+$u_0=(g-1)/k_-$ and $b_0=2\cdot0.014g/k_-$.
+The bounds before multiplication by $\sqrt5$
+are $u_0$ and $2(0.014u_0+(g-1)/k_-^2)$.
+For the harmonic first estimate replace $g-1$
+in $u_0$ by $e^{2\epsilon}-1$. Apply the
+triangle inequality to the centered horizontal
+blocks.
+
+For the other slots subtract the constant
+vertical blocks $\mathbf1_2$ and $2\gamma\mathbf1+2S$.
+With $l=7\epsilon$ the respective uniform squared
+errors on those slots including both off-diagonal
+blocks are bounded by
+\begin{align*}
+   2(lg/k_-)^2+2(g-1+l^2 g/k_-)^2,\qquad
+   2(lb_0)^2+2\{(2\gamma+8)(g-1)+l^2 b_0\}^2 .
+\end{align*}
+In the harmonic case set $l=0$. Centering cannot
+increase the cost against a constant. This proves
+\eqref{optpathsV}.
+
+\textbf{The pressure derivative.}
+Put $F=F_{j,t}$ and use the polynomials
+\begin{align*}
+ u_1&=1.33+1.016x,\qquad u_2=0.5+2.032x,\qquad
+ u_3=1+6.096x,\\
+ p_2&=u_1^2+u_2,\\
+ p_3&=(6.5+10.4x)p_2+
+                10.2\{2(1.33+2.032x)u_1+u_3\}.
+\end{align*}
+If $H,J$ are two matrix increments, write
+$h'=1.016|H|_F,j'=1.016|J|_F$. We claim
+\begin{align}
+ |D^2 F[H,J]|&\le F p_2 h'j',&
+ |D^3 F[B',H,H]|&\le F p_3 (h')^2 .
+                                                    \label{optpathsD}
+\end{align}
+For the logarithm use
+$-\tfrac12\log\det A-v^t A^{-1}v/(4t)$.
+Normalize all inserted matrices by congruence with
+$A^{-1/2}$. The corresponding vector square divided
+by $4t$ is at most $1.016x$. The first and second
+log derivatives on general increments cost $u_1h'$
+and $u_2 h'j'$, since $\sqrt7/2<1.33$ for the
+first trace and one uses Frobenius Cauchy--Schwarz
+for the second. In the $B'$ slot the first log
+derivative costs at most $6.5+10.4x$ by
+\eqref{optpathsbox}. The mixed second log derivative
+costs at most $10.2(1.33+2.032x)h'$, using the
+operator norm for the distinguished slot. The
+third log derivative with $B',H,H$ costs at most
+$10.2 u_3(h')^2$. In fact the two cyclic traces
+carry a factor $1/2$ and there are six ordered
+products in the inverse derivative. These estimates
+give \eqref{optpathsD} by exponentiation.
+
+At each realization of $\lambda$ expand $\Phi$
+at $(\bar A_\lambda,\bar B'_\lambda)$ and integrate
+against $\lambda$. The first variation cancels
+exactly. The second directional derivative is
+$D^3 F[B',H,H]+2D^2F[H,J]$ at the intermediate
+pair. Since $F\le1.055e^{-0.985 x}$ throughout,
+the absolute difference in the expected pressures
+is at most
+\begin{equation}\label{optpathsJensen}
+  1.055e^{-0.985x}\left\{
+         \tfrac12 p_3(x) U_A^2+p_2(x)U_A U_{B'}\right\}.
+\end{equation}
+This uses Cauchy--Schwarz over the random occupation
+and its points together. There is no assertion
+of convexity of the pressure.
+
+\textbf{The two moments.}
+For $i=3,2$ and $l=0,-1$ let
+\[
+ M_{i,l}=\frac{1.055}{\Gamma(\nu)}
+    \int_0^\infty p_i(x)e^{-0.985x}x^{\nu+l-1}\,dx .
+\]
+Then
+\begin{align*}
+ M_{3,0}<9000,\qquad M_{3,-1}<1340,\qquad
+ M_{2,0}<78,\qquad M_{2,-1}<13 .
+\end{align*}
+Integrate the monomials using
+$\Gamma(\nu+n)/\Gamma(\nu)$ and
+$0.985^{-1/2}<1.008$. Further,
+\begin{equation}\label{optpaths9}
+  \mathcal V b A_*\sum_j |v|^{-11}<11630,\qquad
+  \mathcal V b A_*\sum_j |v|^{-9}<4.26\cdot10^8 .
+\end{equation}
+For the unperturbed labels use
+Lemma~\ref{windsignedfit} for the first bound.
+For the second multiply the integer weight of
+Lemma~\ref{optmeanfinite}, increased by one unit
+before rescaling, by the exact squared length.
+This is an upper bound since the square root in
+the denominator was rounded down. Include the
+tail of Lemma~\ref{windsignedfit} at power nine,
+dimension five and radius 3600. The result is
+below $425400000$ including $\mathcal V A_*$.
+In the harmonic case use
+\eqref{optharmmean} and multiply both upper
+bounds before rounding by at most
+$e^{(2.5+5.5\cdot1.001)\epsilon}$.
+
+To finish, write $(m_0,m_1)=(9000,1340)$ for
+$i=3$ and $(78,13)$ for $i=2$. Define
+\begin{align*}
+ P_i&=11630\,m_0\epsilon^2,\qquad
+ Q_i=d_0^2 P_i+
+         \tfrac14(4.26\cdot10^8)m_1d_1(2.31\cdot10^{-15}),\\
+ L_i(a',b',c')&=
+   1.016\left\{(a'\sqrt{P_i}+b'\sqrt{Q_i})^2+
+                                (c')^2 P_i\right\}^{1/2}.
+\end{align*}
+With $x=|v|^2/(4t)$, integration in
+\eqref{optpathsI} of $1.055 p_i e^{-0.985x}$
+against $\epsilon^2$ costs at most $P_i$.
+Against $\omega^2$ it costs at most $Q_i$, since
+a single $t$ supplies $|v|^2/(4x)$.
+Apply Minkowski to the first parenthesis of
+each bound in \eqref{optpathsV}, and then
+Cauchy--Schwarz to the product in
+\eqref{optpathsJensen}. The final bound is
+\begin{equation}\label{optpathsfinal}
+ \tfrac12 L_3(h,2.31,r)^2+
+              L_2(h,2.31,r)L_2(16,4.9,44).
+\end{equation}
+It is below $0.01353,0.01187,0.00403,0.01204$
+respectively in the four cases.
+The rational bounds, including the ninth power
+sum and upward rounding of the square roots,
+are in \texttt{check\_full\_array.py}.
+\end{proof}
+
+\section{Shifted bridges and a covariant diffusion of winding modes}
+\label{optpathsprop}
+
+We give two realizations of the estimates. Throughout
+use $t$ as heat time with generator minus the
+nonnegative Laplacian. The occupation of a path
+$X_u$, $0\le u\le t$, means $t^{-1}\int_0^t
+\delta_{X_u}\,du$.
+
+\begin{theorem}\label{optpathsreal}
+Use the metric, field and wall hypotheses of
+Theorem~\ref{optmovemeansthm}. For the derivative
+of the total action set
+\[
+  \mathcal Z=-\mathcal D\big(
+          \mathcal I_{\rm grav,B}+\mathcal I_{\rm c}
+                   +\mathcal I_{\rm w}+\mathcal I_{\rm path}\big)
+                            -\mathcal Y-E_\vartheta .
+\]
+The following strict bounds hold.
+\begin{enumerate}
+ \item On the flat five-base of the reflected double
+ start uniformly and use a lifted Brownian bridge
+ from $y$ to $y+h_j$ in time $t$, then project to
+ the base. For the marked kinetic matrices,
+ $\mathcal Z>0.0017$.
+ \item For the harmonic kinetic matrices use the
+ stationary reflecting diffusion of $m$ on the
+ interval base, at speed
+ \[
+   \ell\,\zeta,\qquad
+   \zeta=\frac{\langle e^d\rangle}{D_2},
+ \]
+ where $\ell$ is a fixed positive number.
+ For $\ell=1$ one has $\mathcal Z>0.0124$.
+ For all $0<\ell\le14$ one has $\mathcal Z>0.0044$.
+\end{enumerate}
+Each bound increases by $0.090$ under the additional
+wall test \eqref{optmovewalltest}. In particular
+there is no stationary point for these models if
+$\mathcal Y=0$.
+\end{theorem}
+
+\begin{proof}
+\textbf{The bridge.}
+In lifted flat coordinates write
+\[
+  X_u=y+(u/t)h_j+\beta_u ,
+\]
+where the centered bridge increments have covariance
+$2s(1-s/t)\mathbf1$ for $s=|u-v|$.
+The start $y$ is independent of the centered bridge.
+This gives \eqref{optpathsmean} after projection,
+and the law is independent of the varying metric.
+The translation by $h_j$ misses both long coordinates.
+
+Let $K_{xy}$ be the part of $K$ in the two long
+coordinates, including the constant. The rest has
+flat second norm below $1.51\epsilon$ by
+Lemma~\ref{optmeanmodeslem}. In the expected
+variance the mixed term is zero by orthogonality
+after integrating the common starting point. The
+cost of the remainder is at most its squared norm.
+For $K_{xy}$ the expected squared difference
+at $u,v$ is at most
+\[
+       2s(1-s/t)\left\langle|d K_{xy}|_0^2\right\rangle .
+\]
+Indeed in each Fourier mode the deterministic
+translation has zero phase and the Gaussian
+multiplier is $\exp(-s(1-s/t)|k|^2)$ for physical
+frequency $k$. Take half the average over the
+square $[0,t]^2$ to obtain the cost
+$t\langle |dK_{xy}|_0^2\rangle/6$. This proves
+the first occupation bound in
+Theorem~\ref{optpathsthm}. The actual bridge
+can have arbitrarily large short displacement.
+The short-mode estimate is independent of its
+length.
+
+\textbf{The stationary diffusion.}
+The probability is $e^d d\mu_0/\langle e^d\rangle$.
+Both the speed and the entire path law stay fixed
+along \eqref{optmovepath} since $D_2$ and $m$
+stay fixed. If $\Delta_m^N$ denotes the nonnegative
+Neumann Laplacian, reversibility gives
+\begin{align*}
+ \tfrac12\mathbb E|K(X_u)-K(X_v)|^2
+    &=\langle K,(I-e^{-s\ell\zeta\Delta_m^N})K\rangle_{L^2(\mu)}\\
+    &\le s\ell\zeta\int|dK|_m^2\,d\mu .
+\end{align*}
+The right side uses the form domain only.
+Average in $u,v$. The coefficient of
+$t(2.31\cdot10^{-15})$ is at most
+$\ell e^{8\epsilon}/(3\cdot0.987)<0.34\ell$,
+using $m^{-1}\le e^\epsilon\mathbf1$,
+the normalized density bound $e^{5\epsilon}$
+and $\zeta\le e^{2\epsilon}/0.987$.
+This proves the last two harmonic cases needed
+in Theorem~\ref{optpathsthm}.
+
+Finally, \eqref{optmoveoff} and the proof of
+Theorem~\ref{optmovemeansthm} give
+$\mathcal Z>0.0153$ for the local marked action.
+For the local harmonic action the proof of
+Theorem~\ref{optharmobstruction} gives
+$\mathcal Z>0.0165$ with the same subtraction
+of $\mathcal Y$, since the replacement changes
+only the winding term. Apply the absolute
+prices in Theorem~\ref{optpathsthm}.
+\end{proof}
+
+\subsection{The operators realizing the two averages}
+
+For fixed real momentum $p$ put $V_p(y)=p^t A(y)p$.
+In the marked case the expectation of the
+exponential in \eqref{optpathsFourier} is the
+flat starting-point average of
+\[
+   \frac{k_t^{\Delta_0+V_p}(y,y+h_j)}
+        {k_t^{\Delta_0}(y,y+h_j)}
+\]
+on the universal flat base with lifted coefficients.
+In the harmonic case it is the matrix element
+\begin{equation}\label{optpathsheat}
+    \left\langle 1,
+      e^{-t(\ell\zeta\Delta_m^N+V_p)}1\right\rangle_{L^2(\mu)} .
+\end{equation}
+These identities follow by conditioning the
+Feynman--Kac formula on the two endpoints or
+starting with the stationary probability and
+integrating the free final point, respectively.
+The potential is a bounded multiplication
+operator at each fixed momentum. The latter
+experiment uses the full propagator between
+constant states. It permits arbitrary excursions
+through nonconstant modes.
+
+These are explicit kinetic models. The first
+retains a fixed flat marking for the bridge.
+The second transports the preparation with the
+base metric. Neither calculation replaces the
+virtual bundle trace of
+Theorem~\ref{optreturnheatvirtualthm} by a scalar
+identity. For example a matrix transport around
+the path or a local curvature potential can alter
+the integrand in \eqref{optpathsFourier}. A
+variation of the path probability itself would
+also contribute even if every starting point
+had the same marginal distribution. The use of a
+law fixed in the measured direction, including
+the factor $\zeta$, is substantive.
 \end{document}
