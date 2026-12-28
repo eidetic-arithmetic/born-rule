@@ -22,3 +22,5 @@ The [source ledger](SOURCE-BLOBS.tsv) records the exact Math pin b673abfb6d. The
 
 
 [Finite signed clearing and transfer-pressure tests](FINITE-CLEARING-AND-PRESSURE.md) gives a corrected exact signed-packet recursion and negative-sum count, cylinder–torus variational duality, conditional heat-trace contraction under a single hypercontractive estimate, and finite two/three-slice information bounds. It excludes the new spatial-twist and diffusion-spectrum claims; no continuum gap or uniform hypercontractivity is asserted. Source-pinned scoped derivative and fresh exact/numerical diagnostics.
+
+[Weighted mixed-trace continuation](WEIGHTED-MIXED-TRACE.md): conditional local two-loop estimate plus a weighted counting/derivative argument gives an integrated O(log(2+β)/β) mixed-trace bound on slow gradients, including the restricted rough inverse by variational order. No pointwise gradient bound or identification with the interacting covariance is asserted. See the [pinned finite Lean replay](WILSON-LEAN-REPLAY-2026-12-28.md) and two exact source modules; the source-side replay does not check the new analytic bound or continuum claims.
