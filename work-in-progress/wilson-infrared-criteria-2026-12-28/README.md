@@ -14,3 +14,8 @@ The [source ledger](SOURCE-BLOBS.tsv) records the exact Math pin b673abfb6d. The
 **Boundary:** physical four-dimensional Yang–Mills gap, the needed infrared logarithmic estimate and compatible spectral visibility bound remain open. No Clay prize claim.
 
 **Reason for the scoped excerpt.** The omitted general twisted comparison needs more than nonzero center flux and a flat lift to imply a finite centralizer. For SU(4) with only m₁₂=2 mod 4, use Pauli X⊗I₂ and Z⊗I₂, which have determinant +1 and commutator −I₄, and identity for the remaining generators. Their common centralizer contains I₂⊗SU(2), hence continuous toron directions remain possible. The issue does not affect the finite-spectrum identity in the excerpt; the general twisting assertions and fixed-scale reduction are not part of this release.
+
+
+## Later checkpoint
+
+[Wilson area and finite information tests](AREA-AND-FINITE-TESTS.md) removes the logarithmic losses from the thermal entropy estimate and includes separately valid finite information/matching inequalities. The required physical gap estimate is still open; the stronger array and diffusion-space claims are not included.

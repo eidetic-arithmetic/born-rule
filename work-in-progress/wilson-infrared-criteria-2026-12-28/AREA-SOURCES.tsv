@@ -1,0 +1,5 @@
+Public path	Original path	Source commit	Git blob	Scope
+Wilson-area.md	research/arithmetic-to-physics/purity-and-confinement/Wilson-area.md	403863fbc8fa66d3530b5ccf84a6ad2e728fe927	ba8b662ecf3e8c729db1357ce46ca0d6c7df9fad	Exact
+checks/check_wilson_area.py	research/arithmetic-to-physics/purity-and-confinement/checks/check_wilson_area.py	403863fbc8fa66d3530b5ccf84a6ad2e728fe927	3f05362aa5231add4fbbb26c487d2e3cebd5711c	Exact
+finite-information-and-matching.md	research/arithmetic-to-physics/purity-and-confinement/Wilson-signs.md	403863fbc8fa66d3530b5ccf84a6ad2e728fe927	f6419764b73381bb87f88ba547ac1a51a94b6f90	Sections 2 and finite part of 6; excerpt
+finite-information-and-matching.md	research/arithmetic-to-physics/purity-and-confinement/Wilson-matching.md	403863fbc8fa66d3530b5ccf84a6ad2e728fe927	71710449d48778cb087aa0eb88009b85f2d6d2be	Section 3; excerpt
