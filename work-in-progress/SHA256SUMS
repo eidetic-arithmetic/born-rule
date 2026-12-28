@@ -428,6 +428,13 @@ a49688e4f7bc401ca27b5f7a82f7a2940bc8771e1e7ed63a52e3ac11b7408804  ./de-sitter-wi
 8708d0509fb4657018f33fa3cd67555a86bbed3b7d033815d92c92a69549f523  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State-through-651.tex
 be6613362e53491408f6f3d3bbf756ef9d096b7bc39ca35f073ef342fc3dcc43  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State.pdf
 fb24299bc91f25945a72dc5be50d526a1a0d31ef11cdb0d45d87a0afcfb448f5  ./de-sitter-witnesses/compact-charged-state/The-Compact-Charged-State.tex
+f3d10528a55aa13baa935e7bed487702b598ca830c0f58215662392bc64d5100  ./de-sitter-witnesses/compact-charged-state/thermal-wall-and-compact-probes-2026-12-28/README.md
+67743a36405f5e6a9b853a284ac787d173260b3612b50a569c5d50e64806fa76  ./de-sitter-witnesses/compact-charged-state/thermal-wall-and-compact-probes-2026-12-28/SOURCE-BLOBS.tsv
+b6eea6213c3e59b808c3648d4d8c438fe7783a27f58e7c19265170d1f065beb7  ./de-sitter-witnesses/compact-charged-state/thermal-wall-and-compact-probes-2026-12-28/through-21/check_thermal_wall.py
+80330b7b2f612c4869fbd3fef40d6689a4793db3799fd3b8e98197a1d409c34d  ./de-sitter-witnesses/compact-charged-state/thermal-wall-and-compact-probes-2026-12-28/through-21/README.md
+6af4c316399e530123ea778e51e26f7c623fcf5ff392c19829be864be11cadb3  ./de-sitter-witnesses/compact-charged-state/thermal-wall-and-compact-probes-2026-12-28/through-21/SHA256SUMS
+14de6bea44e68b4769de1771bfc9a930d33ee5a2896a0f4c064c267e2529d30c  ./de-sitter-witnesses/compact-charged-state/thermal-wall-and-compact-probes-2026-12-28/through-21/Thermal-Wall-Reconstruction.pdf
+5f64c8399c5a18bb70056f579ee3a5a213c5e01d0ff2c9f7803fceb947b49f8c  ./de-sitter-witnesses/compact-charged-state/thermal-wall-and-compact-probes-2026-12-28/through-21/Thermal-Wall-Reconstruction.tex
 96b39f705368278bad10288e1baf7e8fbb07e455be55ca345ecbb90d24c9de8c  ./de-sitter-witnesses/compact-charged-state/winding_pressure.py
 63881845f0861f3d52ef17114ffcd504a51887730477666e232f7b9284ff7e72  ./de-sitter-witnesses/README.md
 3a4ff57ff236769d5964f5cdb8565840a24ceafe790bb08ee3121308b8da2a8a  ./de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.pdf
@@ -625,7 +632,7 @@ e3d260e9bda6e44dacf10b5b589f3b44d0c70de2dc1203b913b57bf84ae738f4  ./quantum-grav
 8a8ec310fe0effb864ab03f215f3df5b622e5b1f8999235352183a5c1f82be61  ./quantum-readout/source-editions/2026-12-27-0831/One-Game-and-a-Detector.tex
 125a24be041093bf0a54ae98a8bc8dbed330095c6147d98d0f70e83ad51b7a6a  ./quantum-readout/source-editions/2026-12-27-1242/One-Game-and-a-Detector.tex
 c3334ef117dbff2ab27bc999bbf8617ae00c4845a75c182338de91b806cca512  ./quantum-readout/source-editions/2026-12-27-1442/One-Game-and-a-Detector.tex
-65e4e920444e2ab7d85bb95b02cfff10038c17c915ef761266190a311be73253  ./README.md
+2c196a0fed0a726d417acbfbadf9b3485039893f14fa89ef2c4cf35b62ec634c  ./README.md
 d8ceab8d7f21ab0a775572eee59f8e60ee08b4ab07d53210baa2929933fa3d63  ./record-precision/dependencies/carry-noise.tex
 bb3062dbb2c0abd94198bf581c09abf3ae0e3874a03bc9da9534fc79e5f1d073  ./record-precision/dependencies/casimir-excerpt.tex
 ed886365dfa2ba2a63aa3c9a1b6de9aa780d96043bcfeb50b082841d208c70d0  ./record-precision/dependencies/clock-transfer.tex
