@@ -1,0 +1,627 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={How Far Can One Local Experiment See?},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{How Far Can One Local Experiment See?}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WC}[2]{\href{https://github.com/Jason1649/Math/blob/18f5b2a8a7d127ead772b85e4dfff3b171b67743/research/arithmetic-to-physics/de-sitter-witnesses/What-the-Compact-Experiments-Determine.tex\#L#1}{#2}}
+\newcommand{\TB}[2]{\href{https://github.com/Jason1649/Math/blob/72acba9c185cf9ef8fa7e3f5d1888bd10d84c28f/research/arithmetic-to-physics/de-sitter-witnesses/Two-Branches-with-the-Same-Static-Tests.tex\#L#1}{#2}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\eps}{\epsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\YM}{Y}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\boxx}{\square}
+\newcommand{\MP}[2]{\href{https://github.com/Jason1649/Math/blob/db55781ade8c1ec4d7fdb37debc529290d845630/research/arithmetic-to-physics/de-sitter-witnesses/One-Mixed-Metric-Pulse-for-the-Missing-Pressure.tex\#L#1}{#2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\TF}{\operatorname{TF}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\TC}[2]{\href{https://github.com/Jason1649/Math/blob/4579dac1290c1df46d1dceaef4deab8f13c4d911/research/arithmetic-to-physics/de-sitter-witnesses/Two-Curvatures-Behind-the-Same-Transverse-Response.tex\#L#1}{#2}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\VL}[2]{\href{https://github.com/Jason1649/Math/blob/7d78ec22e70f2e5026ce74a6398c3f6f1c557e30/research/arithmetic-to-physics/de-sitter-witnesses/The-Volume-Mode-and-the-Lapse-Constraint.tex\#L#1}{#2}}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ddt}{\partial_t}
+\newcommand{\OC}[2]{\href{https://github.com/Jason1649/Math/blob/0843351e6187ae0435a246fd9332b4e853e7cd48/research/arithmetic-to-physics/de-sitter-witnesses/An-Odd-Charge-on-the-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\NC}[2]{\href{https://github.com/Jason1649/Math/blob/41d3b435a8fddccc0edfd25cc661b2729e6528f4/research/arithmetic-to-physics/de-sitter-witnesses/Nested-Charges-at-a-Spatial-Cutoff.tex\#L#1}{#2}}
+\newcommand{\HG}[2]{\href{https://github.com/Jason1649/Math/blob/e94e21f754049b52fa2ded392d6e9a242d888674/research/arithmetic-to-physics/de-sitter-witnesses/A-Hidden-Ground-Pair-and-the-Returning-Modes.tex\#L#1}{#2}}
+\newcommand{\TD}[2]{\href{https://github.com/Jason1649/Math/blob/050c1a01c15d187ca50aabc66e6137d1d68a9144/research/arithmetic-to-physics/de-sitter-witnesses/Only-Transverse-Electric-Drives.tex\#L#1}{#2}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\sX}{\mathsf X}
+\newcommand{\sY}{\mathsf Y}
+\newcommand{\sP}{\mathsf P}
+\newcommand{\sB}{\mathsf B}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\sU}{\mathsf U}
+\newcommand{\sF}{\mathsf F}
+\newcommand{\sA}{\mathsf A}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\GP}[2]{\href{https://github.com/Jason1649/Math/blob/ef616d7a8d364a9e850345aaaac44d7a1ccf4099/research/arithmetic-to-physics/de-sitter-witnesses/Two-Ground-Preparations-at-Every-Cutoff.tex\#L#1}{#2}}
+\newcommand{\sJ}{\mathsf J}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\bF}{\mathfrak F}
+\newcommand{\bL}{\mathfrak L}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Vten}{\mathcal V_{10}}
+\newcommand{\DC}[2]{\href{https://github.com/Jason1649/Math/blob/5a41ce120767794d8d22c721a9a564df96175af8/research/arithmetic-to-physics/one-realization/distant-copy.tex\#L#1}{#2}}
+\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\sM}{\mathsf M}
+\newcommand{\sQ}{\mathsf Q}
+\newcommand{\sT}{\mathsf T}
+\newcommand{\abs}[1]{\left|#1\right|}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two preparations agree to error $\sigma$ on complex ordered returns of
+one translated charge, over a small open rectangle in angle and time.
+How well can they disagree at the opposite side of the circle? A lower
+bound on energy in terms of momentum gives an explicit answer. Up to a
+power of $\sigma$ the price is the spectral tail above a constant times
+$\log(1/\sigma)$, with the proper normalization by the two local squares.
+For sharp time this rate is optimal under a polynomial moment bound.
+With a fixed smooth pulse the tail is smaller than every inverse power
+of the logarithm. Real returns alone admit an exact counterexample even
+on the light cone. No assumption on spacelike commutation is used.
+\end{abstract}
+
+\section{Which measurement is compared?}\label{sec:experiment}
+
+The \DC{49}{separated-copy argument} continues an exact complex overlap
+by positive energy. It asks for equality of local operators and uses
+separation of the vacuum. We need just one distant number with an error
+bar. Our two worlds may act on different Hilbert spaces. The relevant
+positive-energy condition is on the spectrum seen by one vector.
+
+Let $a$ be a smooth real profile in a small arc of the first angle
+$\theta$ of a spatial torus. Write $a_x(\theta)=a(\theta-x)$ and
+$b=1-a_\pi$. The \GP{325}{nested line masks} have these properties.
+Write $q$ for a Hermitian charge linear over real profiles, with known
+total $Q=q(1)$. The ground vector $\Omega$ has fixed translation
+momentum. Subtract its energy and momentum when writing the generators
+$H,P$. Assume they commute strongly, with
+\[
+   q(a_x)\Omega=e^{ixP}v,\qquad v=q(a)\Omega,\qquad \|v\|<\infty.
+\]
+This fixes the sign convention for $P$. The measured complex return is
+\begin{equation}\label{eq:orbit}
+ G(t,x)=\langle v,e^{itH+ixP}v\rangle
+       =\sum_{j\in\mathbb Z}\int_0^\infty e^{itE+ijx}\,\dif\rho(E,j).
+\end{equation}
+The positive measure $\rho$ has mass $\|v\|^2$. Mixtures of ground
+vectors diagonal in momentum work by adding these measures, with
+relative momenta taken componentwise. One can place both masks in
+the same laboratory for $|x|\le w$ with $w>0$ small. The menu includes
+both time orders and their phases for $|t|\le T$, $T>0$. It does not
+include an operator translating the entire laboratory in the middle
+of a history.
+
+Smear each charge with a real probability weight $u_\delta$ in time,
+allowing the point mass at zero. We also allow signed weights of finite
+total variation and compact support. Put $\nu=\check u_\delta*u_\delta$
+where the check is reflection. For the transform
+$\widehat u_\delta(E)=\int e^{itE}\,\dif u_\delta(t)$, one has
+$\widehat\nu=|\widehat u_\delta|^2$. The real mixed entry obeys
+\begin{equation}\label{eq:cross}
+ M_\delta(a,b)=\Real\langle q_\delta(a)\Omega,Q_\delta\Omega\rangle
+                    -\Real\int G(t,\pi)\,\dif\nu(t).
+\end{equation}
+Here the first term is a separate local-to-total comparison. We must
+measure it or bound its error independently. If $[Q,H]=0$ and the
+pulse has integral one, that term is the sharp comparison on the
+ground preparation. We study the uncertainty of the second term.
+No Ward contact is imposed.
+
+\section{An explicit error bound}\label{sec:main}
+
+Let $F=G_1-G_2$ and $\mu=\rho_1-\rho_2$. Write $M>0$ for any known
+bound on $\|\mu\|_{\TV}$, for instance the sum of upper bounds on the
+two local squares. The result also holds for complex measures of that
+total variation. Assume
+\begin{equation}\label{eq:data}
+      |F(t,x)|\le\sigma\le M\qquad (|t|\le T,\ |x|\le w).
+\end{equation}
+If both candidates lie within error $\sigma/2$ of the same data, this
+condition follows. An error bound between samples is needed if only a
+grid is measured.
+
+\begin{theorem}\label{th:continue}
+Suppose the support of $|\mu|$ satisfies
+\begin{equation}\label{eq:cone}
+       E\ge0,\qquad E+b_0\ge c|j|,\qquad c>0,\quad b_0\ge0 .
+\end{equation}
+For a target time interval $[-S,S]$ put
+\[
+ d=\min(T/2,w/(2c),1/2),\qquad
+ D=(S+3+\pi/c)/2,\qquad
+ \gamma=\left(\frac{d}{\pi((D+d)^2+1/4)}\right)^2 .
+\]
+For every $L\ge1$ satisfying
+\begin{equation}\label{eq:threshold}
+           4L+b_0\le\gamma\log(M/\sigma)
+\end{equation}
+and every finite measure $\nu$ supported on $[-S,S]$,
+\begin{equation}\label{eq:modulus}
+ \sup_{x\in\mathbb R}
+ \left|\int F(t,x)\,\dif\nu(t)\right|
+   \le 5 M\|\nu\|_{\TV}e^{-L/2}
+               +\sum_j\int_{E>L}|\widehat\nu(E)|\,\dif|\mu|(E,j).
+\end{equation}
+At $\sigma=0$ all $L$ are allowed, so the distant return is unique.
+\end{theorem}
+
+The constants use dimensionless time. If the threshold fails even
+for $L=1$, the trivial bound $M\|\nu\|_{\TV}$ still applies.
+The geometry can make the continuation expensive. Small error on
+a short time interval alone does not imply precision at the opposite
+point without comparing these numbers.
+
+\begin{proof}
+First control an interior time. Write $t=u+v'$ and $x=c(u-v')$.
+The function
+\[
+          e^{ib_0t} F(t,x)
+\]
+is holomorphic and bounded by $M$ on the product of two upper half
+planes, since the frequencies are $E+b_0+cj$ and $E+b_0-cj$.
+It is continuous up to the real edges. On the real square
+$|u|,|v'|\le d$ it is bounded by $\sigma$. For a bounded holomorphic
+function of one variable, the logarithm of its modulus is subharmonic.
+The Poisson comparison with boundary values $\log\sigma$ on
+$[-d,d]$ and $\log M$ elsewhere gives an exponent equal to the
+harmonic measure of the interval. One can first increase $\sigma$
+slightly and then pass to the limit. At imaginary part $1/2$ and
+real part bounded by $D$, this measure is at least
+\[
+ \int_{-d}^d \frac{1/2}{\pi((D+d)^2+1/4)}\,\dif s=\sqrt\gamma .
+\]
+Apply this twice, first for each fixed real $v'$ in the small
+interval, then for the second variable at the resulting interior $u$.
+Using periodicity to take $|x|\le\pi$ yields
+\begin{equation}\label{eq:interior}
+ \sup_{|t|\le S+3,\,x\in\mathbb R}|F(t+i,x)|
+         \le e^{b_0} M(\sigma/M)^\gamma\le M e^{-4L}.
+\end{equation}
+
+We next recover the low energies without continuing point values to
+the real edge. Let $g_L$ be the centered Gaussian density of variance
+$L$ and set
+\[
+  \eta_L=\id_{[-L,2L]}*g_L,\qquad
+  k_L(s)=\frac1{2\pi}\int_{\mathbb R}\eta_L(E)e^{(1-is)E}\,\dif E .
+\]
+Then $0\le\eta_L\le1$ and $1-\eta_L\le 2e^{-L/2}$ on $[0,L]$.
+Taking the Gaussian transform gives
+\[
+ |k_L(s)|\le\frac{3L}{2\pi}e^{5L/2-Ls^2/2},\quad
+ \|k_L\|_1\le 2\sqrt L\,e^{5L/2},\quad
+ \int_{|s|>3}|k_L(s)|\,\dif s\le \pi^{-1}e^{-2L}.
+\]
+Fourier inversion now gives
+\begin{equation}\label{eq:filter}
+ \int_{\mathbb R} k_L(s)F(t+s+i,x)\,\dif s
+       =\sum_j\int \eta_L(E)e^{itE+ijx}\,\dif\mu(E,j).
+\end{equation}
+For $|t|\le S$ the left side is bounded by
+$M(2\sqrt L\,e^{-3L/2}+\pi^{-1}e^{-2L})$, using
+\eqref{eq:interior} for $|s|\le3$ and the bound $M$ elsewhere.
+Integrate against $\nu$ and use the approximation to one below $L$.
+The remaining part has precisely the tail bound in \eqref{eq:modulus}.
+This proves the theorem.
+\end{proof}
+
+\subsection{Missing observations and leakage beyond the cone}
+
+Two extensions are useful when deciding how the hypotheses could
+be tested. Neither needs a Hamiltonian reconstruction.
+
+\begin{corollary}\label{cor:area}
+It suffices to bound the average of $|F|^2$ by $\sigma^2$ on a
+measurable subset of the real $(u,v')$ square in the proof having
+area fraction $\beta>0$. Use Lebesgue measure divided by the area of
+that subset. Replace $\gamma$ by $\beta\gamma$.
+\end{corollary}
+\begin{proof}
+Iterating the subharmonic bound without first taking a supremum
+bounds the interior logarithm relative to $M$ by its real boundary
+average against the product of the two Poisson kernels. To avoid
+zeros apply the argument to the maximum of this logarithm and a
+negative constant, then let the constant decrease. The integrand
+is nonpositive. Retain just the measured subset and replace the
+kernel there by its lower bound $\gamma/(4d^2)$. Jensen's inequality
+on the subset gives at most $\beta\gamma\log(\sigma/M)$.
+The rest of the proof is unchanged.
+\end{proof}
+
+\begin{corollary}\label{cor:excess}
+Instead of \eqref{eq:cone}, keep $E\ge0$ and suppose
+\[
+     A_c\ \ge\ \sum_j\int \exp((c|j|-E)_+)\,\dif|\mu|(E,j),
+                  \qquad A_c\ge M .
+\]
+Use $\gamma_s=(d/\cosh(\pi(D+d)))^2$.
+Then \eqref{eq:modulus} holds if
+\begin{equation}\label{eq:leak}
+         4L+(1-\gamma_s)\log(A_c/M)
+                          \le \gamma_s \log(M/\sigma).
+\end{equation}
+The mean-square version holds with $\gamma_s$ replaced by
+$\beta\gamma_s$ throughout.
+\end{corollary}
+\begin{proof}
+On $0\le\im u,\im v'\le1$ the magnitude of a Fourier exponential is
+bounded by the indicated weight. Indeed at most one of $E+cj,E-cj$
+is negative. Apply the comparison to $F$ itself on the product of
+strips. The bottom boundary kernel at the midpoint of a unit strip
+is $1/(2\cosh(\pi s))$, by the map $z\mapsto e^{\pi z}$ to the
+upper half plane. Use $A_c$ as the bound on all other edges. The
+interior bound is $A_c^{1-\gamma_s}\sigma^{\gamma_s}$, which is
+at most $M e^{-4L}$ by \eqref{eq:leak}. The estimate outside the
+time interval on the line $t+i$ still uses $M$ by positive energy.
+\end{proof}
+
+Thus a polynomially bounded spectrum in total mass with a small
+exceptional part need not be tested by a strict support condition.
+The exceptional part must be priced with its momentum. If only
+$|\mu|$-mass $\xi$ is known to lie outside a cone, another option
+is to remove it, increase the local error to $\sigma+\xi$ and pay
+$\xi\|\nu\|_{\TV}$ at the end. The two estimates can have very
+different sizes.
+
+\subsection{Finite sample spacing}
+
+The orbit itself can supply the cost of passing from samples to
+\eqref{eq:data}. If the two preparations have measured derivative
+norms, set
+\[
+ B_t=\sum_{i=1}^2 \|v_i\|\,\|H_i v_i\|,\qquad
+ B_x=\sum_{i=1}^2 \|v_i\|\,\|P_i v_i\|.
+\]
+The two derivative vectors, up to phases, are those of the time
+derivative and of the translated-mask derivative at zero. For
+every point within coordinate distances $\Delta t,\Delta x$ of
+a measured sample in the rectangle, the error grows by at most
+\begin{equation}\label{eq:grid}
+                         B_t\Delta t+B_x\Delta x .
+\end{equation}
+This follows by integration of the two first derivatives and
+Cauchy--Schwarz. One may use the componentwise square means in
+a mixture. These are additional bounds. A finite sampling identity
+for arbitrary spectra would be false.
+
+For example, on the angular grid $2\pi k/h$ with $h$ odd the two
+probability atoms at $(E,j)=(c(h+1),1)$ and $(c(h+1),h+1)$ have
+identical complex data for all times. At $(0,\pi)$ they differ
+by two. They obey the cone with $b_0=0$ and can be realized by
+the two sectors in \eqref{eq:aux} below, giving the two occupied
+slots unit created norm when $A_1 A_{h+1}\ne0$. For the masks
+there, arbitrarily large such odd $h$ exist, since $a+a_\pi$
+vanishes on an open arc without vanishing everywhere, hence
+has infinitely many nonzero even Fourier coefficients.
+
+\section{Resolution, the cutoff and a physical margin}\label{sec:scale}
+
+For a sharp target and
+$\sum_j\int E^p\,\dif|\mu|\le M_p$, $p>0$, the tail is at most
+$M_p L^{-p}$. For a real smooth pulse $u$ supported on $[-1,1]$
+and $u_\delta(t)=\delta^{-1}u(t/\delta)$, use $S=2\delta$ and
+$\nu=\check u_\delta*u_\delta$. For every integer $k\ge0$ the tail
+is at most
+\begin{equation}\label{eq:pulse}
+          M\,\|u^{(k)}\|_1^2(\delta L)^{-2k}.
+\end{equation}
+This follows by integration by parts. In particular, if a single
+pulse is used at every size the constants in this formula are known.
+If $\|u^{(k)}\|_1\le C B^k(k!)^s$, choosing $k$ of order
+$(\delta L/(2B))^{1/s}$ and using $k!\le k^k$ gives
+$C' M\exp(-c'(\delta L)^{1/s})$ when $\delta L\ge1$.
+
+\begin{theorem}\label{th:cutoff}
+Let $T,w,c$ be fixed and $M\le C N^m$, $M\ge1$. Suppose
+$\sigma\le C' e^{-\kappa N^\lambda}$ for some $\kappa,\lambda>0$.
+Allow $b_0=o(N^\lambda)$ in \eqref{eq:cone}, or
+$\log(A_c/M)=o(N^\lambda)$ in Corollary~\ref{cor:excess}.
+For $0<\delta\le\delta_0$ with $\delta N^\lambda\ge N^\eta$
+for some $\eta>0$, the difference of the distant pulse readings
+is $O_J(N^{-J})$ for every $J>0$. The conclusion holds with a
+fixed positive measured area fraction. For a sharp target the
+corresponding bound is
+$O(M_p N^{-\lambda p})+O_J(N^{-J})$ under the moment bound above.
+\end{theorem}
+\begin{proof}
+Use $S=2\delta_0$ and $L$ a sufficiently small fixed positive
+multiple of $N^\lambda$. In \eqref{eq:pulse} take $2k\eta>m+J$.
+Use the sharp tail bound for the last assertion.
+\end{proof}
+
+For example take the \NC{509}{flat collar normalization}
+$r=sR$, $\epsilon=r^{-3}$,
+$\mathcal M_\delta=c_i R^{-9}M_\delta/((2\pi)^5s^3)$ with fixed
+$s,c_i>0$, and $N=\lfloor R^\xi\rfloor$ for constant $\xi>0$.
+The terms on the right of \eqref{eq:cross} must be controlled on
+the dimensionless scale $R^3$. Under Theorem~\ref{th:cutoff} the
+distant difference at fixed positive duration costs $o(\epsilon^2)$
+in physical units. The local-to-total comparison must separately
+have error $o(R^3)$ for the same conclusion about the mixed entry.
+At sharp time $M_p=o(R^3N^{\lambda p})$ suffices. No identification
+of the value with the \Iref{13246}{gravitational flux} follows.
+
+There is an inverse use of this theorem. Suppose two worlds with
+polynomial $M$ and exponentially close local returns
+($\lambda=1$) have a fixed-duration discrepancy of order $N^8$.
+Then for every fixed $c>0$ there is $\xi_c>0$ such that, for all
+large sizes with this discrepancy,
+\begin{equation}\label{eq:escape}
+  \sum_j\int \exp((c|j|-E)_+)\,\dif|\mu|(E,j)
+                                  \ \ge\ \exp(\xi_c N).
+\end{equation}
+Indeed choose $\xi_c$ so small that \eqref{eq:leak} would allow
+$L$ proportional to $N$ if the bound failed. Equation
+\eqref{eq:pulse} would then contradict the discrepancy. This
+diagnosis concerns the measured spectral difference. It allows
+very small mass at very large excess momentum.
+
+
+\section{Two attempts to improve the bound}\label{sec:examples}
+
+For the examples take an even smooth mask $a$ supported in
+$|\theta|<\alpha<\pi/6$, valued in $[0,1]$ and equal to one
+near zero. Write $A_j=\widehat a(j)$ with normalized circle
+measure. Then $A_1,A_2>0$.
+We give positive realizations of the data. These are elementary
+charge experiments with a common spectral law, without the
+nonlinear dynamics of the torus regulator.
+
+\paragraph{A common realization.}
+Use two orthogonal even vacua $\Omega_\pm$ of energy and momentum
+zero, one for each sign. For each included $j\ne0$ use odd vectors
+$e_{s,j}$ and even partners $e'_{s,j}$ of momentum $j$ and energy
+$\omega_j>0$ in sector $s=\pm1$. They are all orthonormal. The odd
+total $Q$ kills the vacua and exchanges partners with coefficient
+$\sqrt{\omega_j}$, so $H=Q^2$. Keep only $(-1)^j=-s$ in each
+sector. For a real smooth $f$ and real coefficients $v_j$ use
+\begin{align}
+  T(f)&=\sum_s\sum_{(-1)^j=-s,\,j\ne0}
+          v_j\widehat f(-j)\,|e_{s,j}\rangle\langle\Omega_s|,\nonumber\\
+  q(f)&=\widehat f(0)Q+T(f)+T(f)^* .                         \label{eq:aux}
+\end{align}
+This is a single translation covariant law for the two vacua.
+With countably many slots and polynomial coefficients the addition
+is bounded for every smooth profile. These nonzero modes have a
+periodic primitive, so one can conserve the density by subtracting
+its primitive's time derivative from the spatial current.
+This prescription does not imply causal locality.
+
+\subsection{Logarithmic sharpness even inside the energy cone}
+
+\begin{proposition}\label{prop:lower}
+Fix $0<w<\pi-2\alpha$, $p\ge0$ and $c>0$. There are experiments
+obeying $E\ge c|j|$ with bounded local squares and bounded $p$-th
+energy moments whose complex local difference is at most
+$C e^{-\kappa n}$ for all times and $|x|\le w$, yet the sharp
+mixed difference is at least $c_0 n^{-p}$. Here $n$ is an
+arbitrarily large integer.
+\end{proposition}
+\begin{proof}
+Let
+\[
+ b_{n,j}=\binom{2n}{n+j}\big/\binom{2n}n,\qquad
+ h_n(x)=\sum_{|j|\le n} b_{n,j} e^{ijx}
+       =\frac{4^n}{\binom{2n}n}\cos^{2n}(x/2) .
+\]
+In \eqref{eq:aux} take $0<|j|\le n$,
+$\omega_j=cn$ and $v_j=n^{-p/2}j^2\sqrt{b_{n,j}}$.
+The two local squares sum to
+\[
+        n^{-p}\sum_{|j|\le n}j^4 b_{n,j}|A_j|^2
+                   \sim n^{-p}\sum_j j^4|A_j|^2 .
+\]
+The limit constant is strictly positive by $A_1>0$, and multiplication
+by $(cn)^p$ gives a bounded moment. In the two sectors respectively
+$q(b)\Omega_s=s q(a)\Omega_s$. Thus the sum displayed above is the
+difference between the two sharp mixed readings.
+
+For the return difference the alternating sign yields
+\[
+       F(t,x)=-n^{-p}e^{icnt}
+                 (h_n^{(4)} * a * \check a)(x+\pi),
+\]
+with convolution taken in normalized circle measure. On $|x|\le w$
+the integrand is bounded by
+$C n^{4+1/2}\sin((w+2\alpha)/2)^{2n-4}$ for $n\ge2$.
+Indeed the central binomial prefactor is $O(\sqrt n)$, and at
+most four factors are differentiated. This proves the assertion.
+\end{proof}
+
+Choosing $n$ a sufficiently large multiple of $\log(1/\sigma)$
+gives the lower bound of order $(\log(1/\sigma))^{-p}$ for the
+worst possible diameter at error $\sigma$ and fixed upper bounds
+on the two masses and moments. For $p=0$ this diameter need not
+tend to zero. The constant energy $cn$ in the example also
+explains why a fixed smooth pulse suppresses its discrepancy.
+
+\subsection{What the phase does}
+
+\begin{proposition}\label{prop:real}
+For $w+cT+2\alpha<\pi$, even exact real returns in the local
+rectangle allow different sharp and fixed small positive duration
+mixed readings. The two spectra can be supported on $E=c|j|$
+with all energy moments finite.
+\end{proposition}
+\begin{proof}
+In \eqref{eq:aux} use all $j\ne0$,
+$v_j=j^2$ and $\omega_j=c|j|$. Set
+$H_a=(a*\check a)^{(4)}$, supported on $|\theta|\le2\alpha$
+modulo $2\pi$. The ordered returns satisfy
+\begin{equation}\label{eq:real}
+   \Real F(t,x)=-\tfrac12\big(H_a(x+\pi+ct)+H_a(x+\pi-ct)\big).
+\end{equation}
+This follows by pairing opposite labels. The right side vanishes
+on the whole measured rectangle. At the opposite point and at
+sharp time its magnitude is $\sum_j j^4|A_j|^2>0$. For the pulse
+the mixed difference is
+$\sum_j j^4|A_j|^2|\widehat u(\delta c|j|)|^2$, positive for
+all sufficiently small $\delta$ by the first harmonic. Smoothness
+of $a$ gives all the moment bounds. Truncating at $|j|\le n$ gives
+errors smaller than every inverse power of $n$ in \eqref{eq:real}.
+\end{proof}
+
+These last data are the real two-point returns. No equality of
+all multitime experiments is asserted. The missing phase can be
+tested by interference with two distinct quadratures. Conversely,
+an exact equal-time graded locality law for disjoint masks would
+give \eqref{eq:cross} directly at sharp time with the distant
+term zero. The examples in this section fail that law.
+\Iref{13259}{Conservation and causal separation} constrain the
+time extension of an existing contact identity. The spectral
+comparison here uses neither that identity nor local commutation.
+
+\paragraph{What to test in a candidate regulator.}
+Measure the complex overlap of two nearby copies, the two local
+squares and the overlap with the total on the same preparation.
+Test the energy and angular momentum of the created vectors, including
+any unused spin directions. Apply \eqref{eq:modulus} with the actual
+time profile. The \GP{650}{ground-pair construction} shows why
+control of unused spins matters. Its hypotheses give only separate
+histories for a fixed profile and its distant complement. They do
+not supply \eqref{eq:data} on an open rectangle.
+The finite checks in \texttt{check\_local\_continuation.py} verify
+the spectral filter, the alternating examples and the two different
+time resolutions.
+
+
+\section{Does the standard regulator have this cone?}\label{sec:actual}
+
+An independent objection is visible in the
+\NC{121}{free spectral weights of \emph{Nested Charges at a Spatial
+Cutoff}} (NC). In its notation take $p=e^2$, $\ell=m e^1$,
+$k=p+\ell$, where $e^1,\dots,e^{10}$ are orthonormal coordinate
+covectors. The joint closed three-form and unused four-form contribution
+for $\zeta=1$ at energy one is $21m^2/(1+m^2)$ before multiplying by
+$|A_m|^2$. Even the part proportional to $28$ in that formula survives
+at $\zeta=0$. A single spin mode suffices to retain the obstruction
+in the nonlinear theory at $\zeta=1$.
+
+\begin{proposition}\label{prop:actual}
+Use the \GP{109}{projected nonlinear torus} at zero periods, background
+and canonical harmonic momentum, trivial character, with the
+\NC{72}{standard full charge $q^1$}. On the active system take a
+translation eigenstate in the ground space and on the unused spin
+factor the independent normalized trace. Suppose
+$\sqrt N\,\alpha_g\to0$ with $\alpha_g=|g|N^{10}$. For all large
+$N$, \emph{uniformly} for $1\le m\le\sqrt{N^2-1}$, the positive
+measure of the mask $a$ satisfies
+\begin{equation}\label{eq:lowmass}
+   \rho\big(\{1/2\le E\le3/2,\ |j|=m\}\big)
+                                      \ge |A_m|^2/16 .
+\end{equation}
+Thus there is no uniform cone \eqref{eq:cone} for this measure
+along the growing lists. For the full sequence of integer cutoffs
+and each fixed $c>0$ its exponential excess moment is not polynomially
+bounded in $N$.
+\end{proposition}
+\begin{proof}
+Resolve the translated mask into its separate angular Fourier labels.
+Distinct labels land in orthogonal relative momentum sectors. For
+one sign choose a complex spin wave at $k=m e^1+e^2$ on the unit
+polarization
+\[
+ U=\frac{m e^2-e^1}{\sqrt{1+m^2}}\wedge e^3\wedge e^4\wedge e^5 .
+\]
+It lies in the unused four-form space since $\iota_k U=0$.
+The paired magnetic wave at $-e^2$ uses the three-form polarization
+$e^3\wedge e^4\wedge e^5$. Their sum momentum is $m e^1$, with
+the sign of the relative label immaterial in \eqref{eq:lowmass}.
+For that mask component and spin wave this is the only magnetic
+coordinate that contributes, in a frame including this polarization.
+The contraction has magnitude $m/\sqrt{1+m^2}$.
+
+In the Hilbert space of the unused trace the complex spin wave
+applied to the trace vector has norm one. It is orthogonal to
+the identity and the other spin waves, including its conjugate.
+Equivalently these are Hilbert--Schmidt inner products in normalized
+trace. The unused spin space is stationary under the Hamiltonian, so
+this component can be retained as a lower bound even after an energy
+projection. In the full charge the selected vector is, up to phase
+and the spin factor,
+\[
+          A_m\frac{m}{\sqrt{2(1+m^2)}}\,X_{-e^2}\psi,\qquad
+         X_{-e^2}=(X_{\cos}+i X_{\sin})/\sqrt2 ,
+\]
+where $\psi$ is the active ground state. Signs can equally be reversed
+in the two Fourier conventions.
+
+For clarity take a smooth filter $0\le h\le1$ supported in
+$[1/2,3/2]$ with $h(1)=1$. The norm of
+$h(H_g-e_g)X_{-e^2}\psi$ is $1/\sqrt2+O(\alpha_g)$.
+Indeed the \NC{646}{free graph estimate} and
+\GP{572}{coordinate estimate} replace $\psi$ by its free ground
+projection with error $O(\alpha_g)$ after the coordinate acts.
+On the resulting one-quantum vector use the
+\NC{925}{Dirac group comparison} for the Schwartz multiplier
+$h(v^2/2-e_g)$, at another cost $O(\alpha_g+e_g)$.
+The free norm is $1/\sqrt2$ times the norm of the ground projection
+and $e_g=O(\alpha_g^{10})$. This proves the claim uniformly, since
+the coordinate never changes with $m$. Squaring, using
+$m^2/(1+m^2)\ge1/2$ and taking $N$ large proves \eqref{eq:lowmass}.
+
+The smooth mask has infinitely many nonzero Fourier coefficients
+since it vanishes on a nonempty open arc. If the excess moment were
+bounded by $C N^l$, take $N=m+1$ in \eqref{eq:lowmass}. Then
+$|A_m|^2\le16 C (m+1)^l e^{3/2-cm}$, giving a real analytic
+mask, an impossibility.
+\end{proof}
+
+The proposition concerns each positive measure. The continuation
+theorem needs the bound only on their \emph{difference}, where a
+common component cancels exactly. A spectral obstruction on the
+individual states is not a pair with different readings. Indeed
+\NC{576}{NC's direct fixed-duration estimate} still controls the
+standard charge on its ground preparations. One must test which
+part is genuinely unknown before using a cone or its failure.
+
+\end{document}

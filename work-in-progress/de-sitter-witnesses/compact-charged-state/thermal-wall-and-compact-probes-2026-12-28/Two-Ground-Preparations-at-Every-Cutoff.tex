@@ -1,0 +1,687 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Two Ground Preparations at Every Cutoff},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{Two Ground Preparations at Every Cutoff}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WC}[2]{\href{https://github.com/Jason1649/Math/blob/18f5b2a8a7d127ead772b85e4dfff3b171b67743/research/arithmetic-to-physics/de-sitter-witnesses/What-the-Compact-Experiments-Determine.tex\#L#1}{#2}}
+\newcommand{\TB}[2]{\href{https://github.com/Jason1649/Math/blob/72acba9c185cf9ef8fa7e3f5d1888bd10d84c28f/research/arithmetic-to-physics/de-sitter-witnesses/Two-Branches-with-the-Same-Static-Tests.tex\#L#1}{#2}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\eps}{\epsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\YM}{Y}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\boxx}{\square}
+\newcommand{\MP}[2]{\href{https://github.com/Jason1649/Math/blob/db55781ade8c1ec4d7fdb37debc529290d845630/research/arithmetic-to-physics/de-sitter-witnesses/One-Mixed-Metric-Pulse-for-the-Missing-Pressure.tex\#L#1}{#2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\TF}{\operatorname{TF}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\TC}[2]{\href{https://github.com/Jason1649/Math/blob/4579dac1290c1df46d1dceaef4deab8f13c4d911/research/arithmetic-to-physics/de-sitter-witnesses/Two-Curvatures-Behind-the-Same-Transverse-Response.tex\#L#1}{#2}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\VL}[2]{\href{https://github.com/Jason1649/Math/blob/7d78ec22e70f2e5026ce74a6398c3f6f1c557e30/research/arithmetic-to-physics/de-sitter-witnesses/The-Volume-Mode-and-the-Lapse-Constraint.tex\#L#1}{#2}}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ddt}{\partial_t}
+\newcommand{\OC}[2]{\href{https://github.com/Jason1649/Math/blob/0843351e6187ae0435a246fd9332b4e853e7cd48/research/arithmetic-to-physics/de-sitter-witnesses/An-Odd-Charge-on-the-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\NC}[2]{\href{https://github.com/Jason1649/Math/blob/41d3b435a8fddccc0edfd25cc661b2729e6528f4/research/arithmetic-to-physics/de-sitter-witnesses/Nested-Charges-at-a-Spatial-Cutoff.tex\#L#1}{#2}}
+\newcommand{\HG}[2]{\href{https://github.com/Jason1649/Math/blob/e94e21f754049b52fa2ded392d6e9a242d888674/research/arithmetic-to-physics/de-sitter-witnesses/A-Hidden-Ground-Pair-and-the-Returning-Modes.tex\#L#1}{#2}}
+\newcommand{\TD}[2]{\href{https://github.com/Jason1649/Math/blob/050c1a01c15d187ca50aabc66e6137d1d68a9144/research/arithmetic-to-physics/de-sitter-witnesses/Only-Transverse-Electric-Drives.tex\#L#1}{#2}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\sX}{\mathsf X}
+\newcommand{\sY}{\mathsf Y}
+\newcommand{\sP}{\mathsf P}
+\newcommand{\sB}{\mathsf B}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\sU}{\mathsf U}
+\newcommand{\sF}{\mathsf F}
+\newcommand{\sA}{\mathsf A}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\op}{\mathrm{op}}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At every full Fourier cutoff from the second shell onward, eight ordered
+insertions determine the signed scale derivative and the real mixed charge
+product for the usual masked Clifford charge. We use the total odd operation
+coherently among transverse electric insertions. We then change the charge
+density by a single conserved improvement with zero integral. In this law
+two ground preparations agree on every history using either cut separately,
+the reference current, the total charge, electric measurements and scale
+variations. They disagree on the mixed product. The difference exceeds the
+collar error even after smooth time resolution on growing lists with nonzero
+physical interaction. One preparation passes the flat zero comparison at
+both time resolutions. A third spatial test separates the two with an
+explicit margin. The construction uses unused spin directions already in
+the full four-form list and is spatially nonlocal. It does not implement a
+microscopic gravitational dressing.
+\end{abstract}
+
+\section{One experiment, two possible laws for the density}\label{sec:experiment}
+
+Which physical input decides whether the two charges in
+\Iref{13249}{I.(126)} agree with the metric and magnetic flux on the
+same preparation? We test a flat control, in which the comparison value
+is zero. A mismatch much larger than $\epsilon^2$ is a failure of that
+control. Passing it establishes no nonzero flux law. We will distinguish
+a fixed, known operator formula from the weaker assumption that the
+density is linear in its mask, has a specified total, and is conserved.
+
+Use the \NC{535}{interacting system of \emph{Nested Charges at a Spatial
+Cutoff}} (NC). The torus has ten angles of period $2\pi$. Start in radius
+one units. Retain all three- and four-form modes at integer momenta
+$|p|\le N$. Use zero background and periods, zero canonical harmonic
+momentum and trivial character. On the projected Gauss space $T$ denotes
+the nonzero transverse three-forms, $S$ the closed ones, including all
+harmonic triples. Let $X\in T$, $A=|\dd||_T=(\dd^*\dd)^{1/2}|_T$,
+and use real orthonormal axes $A e_i=\omega_i e_i$.
+Write $F=\dd X$, $u_i=\dd e_i/\omega_i$ and
+\begin{align}
+ B_X(l)&=\int X\wedge\left(\tfrac13 T l+\tfrac12 S l\right)\wedge\dd X,
+   & P&=(-i\nabla_X,0)-g B_X .                         \label{eq:gauss}
+\end{align}
+Here $T,S$ also denote projections. Let $C$ be the three-form Clifford
+field and $Y=Y_d+Y_\perp$ the four-form Clifford field split by exact
+projection. Clifford generators on orthogonal real axes anticommute,
+with the square equal to the squared norm. Put $\eta_i=Y(u_i)$. Use
+the \OC{174}{canonical square} and the \OC{292}{full scale family}
+\begin{align}
+  E&=C\cdot P,\qquad M=\eta\cdot AX,\qquad Q=(E+M)/\sqrt2,\nonumber\\
+  H&=Q^2,\qquad H_t=(e^{-2t} E+e^t M)^2/2,\qquad
+  \Pi=\langle H'_0-2H\rangle .                            \label{eq:total}
+\end{align}
+Dots here contract the mode lists. The three-form momenta include the
+closed rows. The two states below use this same $H_t$, with the same
+energy origin. The spin directions $Y_\perp$ commute with $H_t$ and
+anticommute with its odd square root.
+
+In the standard law use the \NC{72}{NC masks}
+\begin{equation}\label{eq:nc}
+ q^\zeta(f)=2^{-1/2}\int f\big(C\cdot P+
+                           (Y_d+\zeta Y_\perp)\cdot F\big)\,\dif x .
+\end{equation}
+Here dots are pointwise and $\zeta$ is fixed. In particular $q^\zeta(1)=Q$.
+The comparison with the new law uses $\zeta=1$. Set
+$M(a,b)=\tfrac12\langle\{q(a),q(b)\}\rangle$. A time resolution $\delta$
+means replacing each cut by an integral of its Heisenberg evolution
+against $\delta^{-1}u(t/\delta)$, for real smooth $u$ supported on
+$[-1,1]$ with integral one. Use $\delta=0$ for sharp time.
+
+\begin{theorem}\label{th:short}
+Let $N\ge\sqrt2$ and $g\ne0$. For \eqref{eq:nc}, sharp-time $M(a,b)$
+and $\Pi$ are determined on any finite spectral preparation by complex
+ordered words of length at most eight. The letters are transverse
+electric momenta, the total $Q$ and either one of the two cut charges.
+At most two odd letters occur in any word, and no word uses both cuts.
+For $\zeta=0$ one can omit both cut charges. This also holds for arbitrary
+$\zeta$ if the unused spin factor is independently tracial.
+\end{theorem}
+
+The word count measures length, with no bound of eight on the number
+of readings. These are coherent insertions on a common state.
+Separate probabilities with an intervening reset do not supply them.
+
+\begin{theorem}\label{th:pair}
+There is another single density $\widetilde q$ on the same system,
+translation covariant and linear in the profile, with $\widetilde q(1)=Q$.
+For each $N\ge\sqrt2$ and real $g$, two ground preparations have identical
+records in both of the following experiments at all lengths:
+\begin{itemize}
+ \item use arbitrary electric histories, $Q$, $H_t$, the reference
+ $q^1(f)$ for all profiles depending on the first angle, and
+ $\widetilde q(a)$,
+ \item keep all those common operations and replace $\widetilde q(a)$ by
+ $\widetilde q(b)$.
+\end{itemize}
+Here $a,b$ are smooth nested masks with disjoint transition zones.
+The records include adjoints, time translations and products. The paired
+part of the reference can be used with arbitrary profiles. The states
+have the same pressure $\Pi$ and different sharp-time mixed readings.
+The same agreement holds after time smearing.
+\end{theorem}
+
+There is a stronger asymptotic distinction. Write $r=sR$ for a fixed
+positive ratio $s$, $\epsilon=r^{-3}$, restore the physical radius $R$
+and use the \NC{509}{normalization of NC}
+\[
+      \mathcal M_\delta=\frac{c_i}{(2\pi)^5s^3}R^{-9}M_\delta(a,b),
+                        \qquad c_i>0.
+\]
+\begin{theorem}\label{th:scale}
+Take fixed $\lambda_C\ne0$, $g=\lambda_C R^{-9/2}$ and
+$N=\lfloor R^\nu\rfloor$ with $3/8<\nu<12/29$.
+At both $\delta=0$ and every sufficiently small fixed $\delta>0$
+the two preparations in Theorem~\ref{th:pair} satisfy
+\[
+        \mathcal M_\delta^{(-)}=o(\epsilon^2),\qquad
+        \mathcal M_\delta^{(+)}\asymp R^{-9}N^8\gg\epsilon^2.
+\]
+The physical pulse width is proportional to $R$. The physical positive
+part of the signed scale insertion on both is at most
+$C R^{-1}(|g|N^{10})^{14}$. No rule for changing the absolute
+gravitational subtraction is used.
+\end{theorem}
+
+The density will be an explicit improvement of \eqref{eq:nc}. It contains
+momentum projections, products of unused spin directions and a scalar
+selector made from these directions. Its time-dependent part is coupled
+to the actual magnetic coordinates. The cost is loss of spatial locality
+and a preferred direction. In particular, the result gives an adverse
+test of the assumed charge law at a spatial cutoff. It does not exhibit
+two states of ordinary M theory.
+
+\section{Eight insertions for the standard density}\label{sec:eight}
+
+Use the \OC{807}{curvature commutator}
+\[
+ [P_i,P_a]=i F_{ia},\qquad
+       F_{ia}=g\sum_{j\in T} f_{iaj}X_j,\qquad
+       f_{iaj}=\int e_i\wedge e_a\wedge\dd e_j ,
+\]
+where $a$ may be closed. Real fields can be complexified by bilinear
+extension. An expression costs $k$ if it is a known linear combination of
+words of length at most $k$. The identity has cost zero.
+
+\begin{lemma}\label{lem:odd}
+Each three-form Clifford generator has cost three, using one $Q$.
+Each exact four-form generator has cost at most five, again with one $Q$.
+\end{lemma}
+\begin{proof}
+The two identities are
+\begin{align}
+ \sqrt2[P_i,Q]&= i\sum_a C_a F_{ia}-i\omega_i\eta_i,\nonumber\\
+ \sqrt2[P_j,[P_i,Q]]&=g\sum_a C_a f_{iaj}.                  \label{eq:odd}
+\end{align}
+We show that the second line spans every three-form axis, including each
+closed one. For an output Fourier label $l$ choose nonzero $p,q$ with
+$p+q=l$ in the ball. Up to the sign for the Hodge ordering and the
+nonzero factor $i|q|/\sqrt{\vol}$, one obtains at $l$
+\[
+       *(u_p\wedge\widehat q\wedge v_q),\qquad
+       u_p\in\Lambda^3 p^\perp,\quad v_q\in\Lambda^3 q^\perp .
+\]
+The output is the Clifford argument, using the bilinear pairing of
+opposite Fourier labels. For each such choice this spans
+$\Lambda^3 q^\perp$: in $q^\perp$ use eight orthonormal directions
+also perpendicular to $p$, and one more. Split the complementary six
+to a desired coordinate triple into three for $u_p$ in the eight and
+the remaining three for $v_q$. This works also for parallel $p,q$.
+
+To see the conditioning, take the following list of $q$.
+\begin{itemize}
+ \item If $l=0$, use all ten unit axes. For $|l|=1$ use the nine
+ perpendicular axes. In this second case the other length is $\sqrt2$.
+ \item If $|l|>1$, use one signed unit toward each nonzero component.
+ Fix one such unit $e$. For every zero component $k$ add
+ $e+e_k$ and $e-e_k$. All other legs are retained since
+ $|l-e\mp e_k|^2=|l|^2-2|l\cdot e|+2\le |l|^2$.
+\end{itemize}
+None has $p=0$. The sum of the orthogonal projections onto
+$\Lambda^3q^\perp$ is diagonal in coordinate triples. Indeed a projection
+is $1-\widehat q\wedge\iota_{\widehat q}$ and the signs cancel the
+off-diagonal entries. For each triple its diagonal value is the sum of
+the weights on its seven missing axes in
+$\sum\widehat q\widehat q^t$. It is at least six for a unit $l$ and
+at least seven otherwise. Inverting this diagonal and using the splits
+above proves the assertion uniformly in $l$.
+
+Each $X_j$ costs two by the \OC{883}{two-probe construction}. Hence $F_{ia}$
+costs two and the first line of \eqref{eq:odd} gives the second assertion.
+All products hold on the invariant Schwartz core and, by the
+\TD{298}{finite spectral regularity argument}, on the stated preparations.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:short}]
+The transverse $P$ cost one and closed $P$ cost at most four by
+\eqref{eq:gauss}. The signed scale operator is $-3\{Q,E/\sqrt2\}$,
+by differentiation of \eqref{eq:total}. Its cost is at most eight.
+For the charges write $q^\zeta(f)=q^0(f)+r_f$. The paired and closed
+part $q^0(f)$ costs at most seven by Lemma~\ref{lem:odd}.
+Its mixed half anticommutator with $q^0(h)$ has a shorter expansion
+than direct multiplication would suggest. For Clifford generators
+$C_i,C_j$ and commuting-with-spin field operators $L_i,L_j$,
+\[
+ \{C_i L_i,C_j L_j\}
+    =\tfrac12\{C_i,C_j\}\{L_i,L_j\}
+            +\tfrac12[C_i,C_j][L_i,L_j].
+\]
+Use the same formula for $\eta$. The scalar part costs at most eight.
+Two $C$ slots cost six plus at most two for $[P,P]$.
+A $C,\eta$ pair costs eight times a scalar commutator, and two $\eta$
+slots have $[X,X]=0$. Every coefficient, including the mask matrix,
+is known. In particular no cut is needed so far.
+
+Write $r_f=\sum_s Y_{\perp,s}(D_f X)_s$ with the known coefficient
+matrix from \eqref{eq:nc}. Then
+$\tfrac12\{r_a,r_b\}=(D_a X,D_b X)$ costs at most four.
+Use the bilinear identity, with $B(U,V)=\{U,V\}/2$,
+\begin{align}
+ B(q^\zeta(a),q^\zeta(b))
+  &=B(q^\zeta(a),q^0(b))+B(q^0(a),q^\zeta(b))\nonumber\\
+  &\qquad-B(q^0(a),q^0(b))+B(r_a,r_b).                   \label{eq:polar}
+\end{align}
+Each of the first two terms costs at most eight using just one cut.
+If the unused factor is independently tracial, every term with one
+$Y_\perp$ has zero expectation. Then only the paired and residual
+self-comparisons are needed. This proves the theorem.
+\end{proof}
+
+These are identities before any optimization over states. For additive
+errors $\sigma_w$ on the actual ordered words and coefficients $d_w$
+after expansion of an identity, the error is bounded by
+$\sum_w |d_w|\sigma_w$. The coefficients are constructive. For example,
+in the frame of Lemma~\ref{lem:odd} there are at most nineteen $q$'s,
+each expansion in eighty-four triples has coefficient one-norm at
+most $\sqrt{84}$ for a unit input, and the inverse frame norm is at
+most $1/6$. The commutator in \eqref{eq:odd} costs a further factor
+$4\sqrt{2\vol}/|g|$ for complex unit modes before conversion to
+standing waves. There is no assertion of uniform precision as $g\to0$.
+The polarization identity is also a diagnostic. For another law,
+after all single-cut comparisons the unanswered question is the
+real Gram entry between the two residuals.
+
+\section{Spin directions missed by a whole line of masks}\label{sec:line}
+
+Put $\theta=x^1$, with unit coordinate covectors $e^1,\ldots,e^{10}$.
+Let $a$ be a smooth even cutoff supported in $|\theta|<\pi/6$, with a
+nonempty plateau of value one about zero and values in $[0,1]$.
+It can be decreasing on its transition on the positive half axis. Set
+\[
+  b(\theta)=1-a(\theta-\pi),\qquad
+  \widehat f(j)=\int f(x)e^{-ij\theta}\frac{\dif x}{\vol}.
+\]
+The two transition regions are disjoint. In particular $A_j=\widehat a(j)>0$
+for $j=1,2$ and $\widehat b(j)=(-1)^{j+1} A_j$ for these two labels.
+
+At any nonzero spin momentum $k$ a four-form polarization $U$ with
+$\iota_k U=\iota_{e^1}U=0$ is unused by $H$ and by every $q^1(f(\theta))$.
+Indeed a paired magnetic momentum $p$ must satisfy $p+k=j e^1$ for
+some $j$, so $\iota_p U=0$. At zero spin momentum just impose the
+second condition. There are at least $\binom84=70$ real polarization
+choices at every label. Use mutually orthogonal directions whenever
+labels coincide up to sign. At each nonzero pair write a complex spin
+coefficient as
+\[
+          Z_k=(U_{\cos}-i U_{\sin})/\sqrt2 .
+\]
+It has momentum $k$, its square is zero and its squared norm in the
+normalized spin trace is one. The paired real generators have square
+one. A magnetic coordinate will instead be denoted by
+$W_p=X_{p,\cos}-i X_{p,\sin}$ with no factor of $\sqrt2$.
+
+We use two families of added terms. Both have zero integral and can be
+made into conserved current improvements explicitly. If $D(\theta)$
+is such an added density with nonzero frequencies along $e^1$, take
+its periodic mean-zero primitive $B(\theta)$ in this variable and add
+$-\dot B$ to the first spatial current. This leaves the continuity
+equation unchanged. All densities below use normalized spatial measure
+for these additions, equivalent to dividing by $\vol$ in proper
+coordinate measure. For any operator $Z$ write
+$\Real Z=(Z+Z^*)/2$. Products of Fourier coefficients with total
+momentum $j e^1$ enter a density as $\sqrt2\Real(e^{ij\theta}Z)$.
+Its value on $f$ is $\sqrt2\Real(\widehat f(-j)Z)$. This convention
+makes the formulas translation covariant. It does not make them local.
+
+\subsection{The part which changes between the two states}\label{sec:low}
+
+Let $\Lambda_8$ consist of one representative, first nonzero component
+positive, from each nonzero pair of lattice labels in the eight directions
+$2,\ldots,9$ with $|p|^2+1\le N^2$. Write $L_N=\#\Lambda_8$.
+Use the transverse frequency-one coordinate $W=W_{e^1}$ with polarization
+$e^2\wedge e^3\wedge e^4$. For each $p\in\Lambda_8$ choose independent
+complex spin coefficients
+\[
+      U_p,\quad V_{0,p},\quad V_{1,p}\qquad
+      \text{at }p,\ -p,\ e^1-p
+\]
+from the invisible directions above. Use distinct polarizations for the
+first two. Choose a harmonic invisible real generator $\gamma$ and
+a selector $K=i\gamma_1\gamma_2$ on two other orthogonal such axes.
+Write $P_\pm=(1\pm K)/2$. Define
+\begin{align}
+  Z_{j,p}&=i\gamma U_p V_{j,p}\quad(j=0,1),&
+  b_0(K)&=P_++P_-/\sqrt2,\quad b_1(K)=P_-/\sqrt2,\nonumber\\
+  L(f)&=\sum_{j=0}^1\frac{b_j(K)}{A_{j+1}}
+       \sum_{p\in\Lambda_8}\sqrt2\Real\big(\widehat f(-j-1)
+                                                   Z_{j,p} W\big).
+                                                            \label{eq:L}
+\end{align}
+This is a single polynomial in spin operators and field coordinates,
+with the same rule in every sector. Each summand uses total label one
+or two. In particular $\widetilde q(1)$ will be unchanged.
+
+Take any common ground state on the active system. On the unused
+directions take normalized trace conditioned on $K=\pm1$, respectively.
+These are two actual density matrices on one Hilbert space. The ground
+space is nonempty by the \OC{226}{confining square}. The states preserve
+fermion parity. If desired, also condition a disjoint harmonic pair on
+the opposite sign to keep the same selector parity. No extra spin beyond
+the NC list has been added. The conditional choice relaxes NC's optional
+tracial preparation on the unused multiplicity. The common reference
+line does not see the selector.
+
+\begin{lemma}\label{lem:orthogonal}
+In either state let $W_\delta$ be the time average of $W$ and
+\[
+    B_\delta=\tfrac12\langle W_\delta^* W_\delta+
+                              W_\delta W_\delta^*\rangle .
+\]
+The two cut squares of the smeared $L$ have expectation $L_N B_\delta$.
+Their real mixed product is zero on the minus state and $L_N B_\delta$
+on the plus state. Any product of one $L$ with operations using none of
+the displayed spin families has zero expectation.
+\end{lemma}
+\begin{proof}
+In the normalized trace
+$\langle Z_{j,p}^* Z_{k,q}\rangle=\delta_{jk}\delta_{pq}$,
+$\langle Z_{j,p} Z_{k,q}\rangle=0$ and the reversed adjoint pairing is
+the same. These follow by tracing the independent Clifford planes.
+The selector commutes with every $Z_{j,p}$. The two cut vectors of
+coefficients in the $j$ slots are $(b_0,b_1)$ and $(b_0,-b_1)$.
+Their squared lengths are one and their inner product is $P_+$.
+The two orders of the field coordinates give the two terms of
+$B_\delta$. A sign flip on the $U_p$ plane kills any unpaired term.
+\end{proof}
+
+\subsection{A common correction to the sharp edge}\label{sec:high}
+
+For the fixed-duration distinction this entire paragraph can be omitted.
+We include it to put the zero comparison and the failure on the same
+respective states at both resolutions. The coefficient will cancel
+the known free edge for \emph{every} smooth nested pair of line masks.
+It is independent of the coupling, radius, cutoff and chosen masks.
+
+Let $\Lambda_7$ use the positive representatives in the seven directions
+$2,\ldots,8$. Take all $p\ne0$ in this half lattice. Use $W_p$ with
+polarization $e^1\wedge e^9\wedge e^{10}$. For each $j\ge1$ with
+$|p|^2+j^2\le N^2$ choose a separate invisible spin coefficient $D_{j,p}$
+at $j e^1-p$ orthogonal to all previously used axes. For fixed label
+this needs at most one further complex plane. Set
+\begin{align}
+    C_7&=|S^6|/16,\qquad E_*=\frac{21|S^8|}{11},\nonumber\\
+    D(f)&=\left(\frac{2E_*}{C_7}\right)^{1/2}
+       \sum_{j,p} j^{3/2}|p|\sqrt2\Real
+                       \big(\widehat f(-j)D_{j,p} W_p\big),\nonumber\\
+    \widetilde q(f)&=q^1(f)+D(f)+L(f).                         \label{eq:law}
+\end{align}
+The symbol $D$ here denotes the common addition, not a Dirac operator.
+All axes can be chosen consistently on the infinite lists before
+truncation. The cutoff keeps a term only when all its spin and field
+arguments are present. This explains the rule $|p|^2+1\le N^2$ for
+the two-channel block in \eqref{eq:L}.
+
+\section{Equality of histories and the first separating profile}\label{sec:histories}
+
+\begin{proof}[Proof of Theorem~\ref{th:pair}]
+The density is \eqref{eq:law}. The same $U_p$ occurs with both $V$'s
+in \eqref{eq:L}. Rotate the two $V$ planes by a real two by two
+rotation, the same on their cosine and sine components. This is an
+even Clifford rotation and leaves the trace invariant. For the inner
+experiment choose it to carry the unit two-vector
+$(1/\sqrt2,1/\sqrt2)$ to $(1,0)$. For the outer experiment instead
+carry $(1/\sqrt2,-1/\sqrt2)$ to $(1,0)$. Apply this rotation at
+every $p$. Also flip the selector by an even rotation reversing
+$\gamma_1$ and an unused harmonic axis, or one axis of the compensating
+pair. On the selected sectors the resulting unitary intertwines the
+respective cut. It preserves $D(f)$, every operation in the common
+list, and takes the initial density matrix to the final one.
+
+Every allowed operation preserves its selected sector. The two
+intertwiners therefore prove equality of arbitrary uninterrupted
+histories in the respective experiments, including their Gram entries.
+One can work with bounded spectral operations. For example a cut is a
+first-order symmetric system with constant differential matrices in
+$X$ and a smooth Hermitian polynomial multiplier. Essential
+self-adjointness on compact tests follows by the deficiency equation
+and scalar cutoffs of gradient $O(1/R')$ on balls of radius $R'$.
+For this argument locally smooth the deficiency vector first:
+the differential matrices commute with convolution and the commutator
+of the multiplier tends to zero on each compact set. Thus integration
+by parts against the cutoff is valid even if the differential symbol
+has null directions. Polynomial words can be taken on their smooth
+domains. Time smearing on a ground vector is well defined by the spectral
+theorem. The intertwiners commute with all the even evolutions in
+\eqref{eq:total}.
+
+Write $M_{\rm ref,\delta}$ for the reading of $q^1$ alone and
+$M_{D,\delta}$ for that of $D$ alone. By orthogonality of the unused
+spin planes and Lemma~\ref{lem:orthogonal} the exact readings are
+\begin{equation}\label{eq:exact}
+      M_\delta^{(\pm)}=
+          M_{\rm ref,\delta}+M_{D,\delta}
+                     +\tfrac{1\pm1}{2} L_N B_\delta .
+\end{equation}
+At sharp time $B_0=\langle X_{e^1,\cos}^2+X_{e^1,\sin}^2\rangle>0$
+since a normalized wavefunction cannot be supported on the joint
+zero set of these coordinates. There is already a label in $\Lambda_8$
+at $N=\sqrt2$. This proves the strict gap.
+\end{proof}
+
+\paragraph{A single new spatial reading.}
+Suppose the classical branch weight on the plus state is $t$. All
+previous disclosures remain the same and the last term of
+\eqref{eq:exact} becomes $tL_N B_\delta$. Use instead the single
+additional inner profile
+\[
+               a'(\theta)=\tfrac12\big(a(\theta)+a(\theta-\pi/2)\big).
+\]
+It stays inside the plateau of $b$. The multipliers of its first two
+Fourier coefficients have squared moduli $1/2$ and $0$. Its cut square
+therefore changes from the minus state by
+\begin{equation}\label{eq:separate}
+                  t L_N B_\delta/4 .
+\end{equation}
+All cross terms involving the changing family vanish as before.
+Thus an absolute error below $L_N B_\delta/8$ separates the two pure
+branch choices on this single reading, with the common part known.
+Given the minus baselines, the inferred mixed value costs four times
+the error on this square. This also specifies the exact attainable
+interval of the mixed reading on the convex hull of these two states.
+No optimality over all states is needed for the lower bound on ambiguity.
+
+Changing the common operation list can have the same effect. A unitary
+implementing all spatial translations on the spin fields can move
+$a$ to $\pi$ and hence to $1-b$. Such a unitary is withheld. Translation
+covariance of the law does not imply the ability to insert that
+unitary in a word. Exact equal-time graded locality would also rule
+out the discrepancy: if $a$ and $1-b$ anticommute as charges, then
+$B(\widetilde q(a),\widetilde q(b))=B(\widetilde q(a),Q)$.
+This last product is already in the inner experiment.
+The extra terms cannot have that locality. At a time window with
+causal current conservation the corresponding
+\Iref{13259}{separation argument of I} is another obstruction.
+
+\section{The normalization on growing lists}\label{sec:growing}
+
+We now prove Theorem~\ref{th:scale}. We use the
+\NC{576}{bounds on the actual interacting ground subspace in NC}.
+Let $\alpha=|g|N^{10}$ and assume $\sqrt N\alpha$ small. The active
+state is common. On the unused directions entering $q^1(a),q^1(b)$
+the restriction is exactly the trace, since the conditioned planes
+are invisible there. Thus the NC reference estimates apply with
+$\zeta=1$. In particular, writing
+\[
+          J(a,b)=-\sum_{\ell\in\mathbb Z}
+               |\ell|^3\overline{\widehat a(\ell)}\widehat b(\ell)>0,
+\]
+the \NC{176}{free edge} and its interacting error give
+\begin{align}
+  M_{\rm ref,0}&= E_* N^8 J(a,b)
+               +O(N^7+N^9\alpha^2+N^5\alpha),\nonumber\\
+  M_{\rm ref,\delta}&=O_\delta(1+N^9\alpha^2)\qquad(\delta>0).
+                                                               \label{eq:old}
+\end{align}
+Constants can depend on the fixed masks and pulse. We supply the
+estimates for the two new families.
+
+\begin{lemma}\label{lem:W}
+For either fixed $\delta>0$ or sharp time,
+\begin{align}
+ L_N&=\tfrac12 |B^8|\, N^8+O(N^7),\qquad
+ B_\delta=|\widehat u(\delta)|^2+O_\delta(\alpha),\nonumber\\
+ M_{D,0}&=-E_* N^8 J(a,b)+O(N^7+\alpha N^8),\nonumber\\
+ M_{D,\delta}&=O_\delta(1+\alpha^2 N^8)\quad(\delta>0).
+                                                               \label{eq:new}
+\end{align}
+Here $B^8$ is the Euclidean unit ball, and
+$\widehat u(t)=\int u(s)e^{its}\,\dif s$.
+\end{lemma}
+\begin{proof}
+Both lattice estimates used below follow by covering with unit cubes,
+with the boundary in a shell of bounded width. For the seven-dimensional
+half lattice this gives
+\begin{equation}\label{eq:lattice}
+  \sum_{p\in\Lambda_7:\ |p|^2+j^2\le N^2}|p|
+         = C_7 N^8 +O((1+j)N^7)
+\end{equation}
+uniformly for $j\ge1$. Indeed the integral on half a ball of radius $N$
+is $|S^6|N^8/16$. The loss of radius is at most $j$ for $j\le N$,
+and the error bound suffices also for the empty sum.
+
+Let $D_g=\sqrt2 Q$ and let $\psi$ be a unit ground vector.
+By \NC{646}{the low-state estimate} $\|D_0\psi\|=O(\alpha)$.
+The free ground projection $\psi_0$ then gives a remainder of
+norm $O(\alpha)$ and the same bound in the graph norm of $D_0$,
+by its gap. The free total occupation weighted by frequency is
+$D_0^2/2$. Consequently each real coordinate $X_{p,r}$ of frequency
+$\omega=|p|$ satisfies
+\[
+       \|X_{p,r}(\psi-\psi_0)\|\le C\alpha/\sqrt\omega,\quad
+       \|X_{p,r}\psi_0\|^2=\|\psi_0\|^2/(2\omega).
+\]
+For a fixed positive duration the created vector is
+$f_{\delta,e_g}(D_g)X_{p,r}\psi$ with
+\[
+     f_{\delta,e}(v)=\int u(s)e^{i\delta s(v^2/2-e)}\,\dif s .
+\]
+On $X_{p,r}\psi_0$, the
+\NC{925}{first-order Duhamel estimate} for occupation at most one
+allows replacement by $f_{\delta,0}(D_0)$ at cost
+$C_\delta\alpha/\sqrt\omega$. Indeed the free Dirac group preserves
+this occupation bound, the difference of Dirac operators there has
+norm $O(\alpha)$, and the Fourier transform of the scalar function
+has bounded first absolute moment at fixed $\delta>0$.
+The free multiplier is $\widehat u(\delta\omega)$.
+At zero duration no replacement is needed. This proves the estimate
+for $B_\delta$ after summing the two real coordinates at $\omega=1$.
+The proof works on mixtures by linearity.
+
+For the high modes use the same estimate on the two coordinates at
+each $p$. Distinct complex spin planes of $D$ are orthogonal in trace.
+Hence their contribution to a real Gram entry is the sum with weights
+\[
+        \frac{2E_*}{C_7}\,j^3
+         \Real\big(\overline{\widehat a(j)}\widehat b(j)\big)\,|p|^2
+\]
+times the sum of the two squared coordinate norms after time averaging.
+At $\delta=0$ this sum of norms is $(1+O(\alpha))/|p|$. Use
+\eqref{eq:lattice} and rapid Fourier decay. The two signs of each
+nonzero integer frequency in $J$ supply the factor two, giving
+the negative leading term in \eqref{eq:new}.
+At fixed $\delta>0$ the sum of norms is bounded by
+$C_\delta(|\widehat u(\delta |p|)|^2+\alpha^2)/|p|$.
+The first part is summable even on the infinite seven-dimensional
+list, while the second costs $O_\delta(\alpha^2 N^8)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:scale}]
+Insert \eqref{eq:old} and \eqref{eq:new} into \eqref{eq:exact}.
+All terms left in the minus reading are $o(R^3)$.
+Indeed the powers of $R$ in $N^7$, $N^9\alpha^2$, $N^5\alpha$
+and $\alpha N^8$ are $7\nu,29\nu-9,15\nu-9/2,18\nu-9/2$,
+all below three. The condition $\sqrt N\alpha\to0$ holds as well.
+On the plus state the extra term is asymptotic to
+$|B^8|\,|\widehat u(\delta)|^2N^8/2$,
+strictly larger in order than $R^3$ for the pulse widths in the
+theorem. The physical factor is $c_i R^{-9}/((2\pi)^5s^3)$ and
+$\epsilon^2=s^{-6}R^{-6}$. These powers give both conclusions.
+The signed insertion follows from \NC{576}{NC} on the same active
+ground preparation. The unused factors, even when conditioned, do not
+enter that operator.
+\end{proof}
+
+\paragraph{Which hypothesis would exclude the example?}
+The bad reading survives a pulse because many orthogonal products of
+unused spin modes carry no energy in \eqref{eq:total}. Only the single
+low magnetic excitation has to survive the pulse. No vacuum expectation
+of a quadratic field is inserted as an adjustable number. The common
+correction $D$ removes the free edge at sharp time and is negligible
+at fixed positive duration. Its deletion leaves the positive-duration
+comparison intact. Its fractional Fourier weight and the selected spin
+products require a nonlocal operator prescription. A physical theory
+with fixed local current, a different spin spectrum or the
+\Iref{13249}{calibrated gravitational Ward identity} has additional
+input. No equality of all such experiments has been asserted.
+
+The companion file \texttt{check\_ground\_preparations.py} checks the
+finite projection frames, a Clifford realization of the masking
+mechanism, both lattice constants and the strict inequalities on the
+growth exponents.
+
+\section{A small witness inside the full table}\label{sec:small}
+
+At $N=\sqrt2$ there are precisely eight choices in $\Lambda_8$.
+The common channels can be read as references or subtracted in the
+analysis. For the real Gram of the changing channel $L$, the measured
+identity and the two cuts in that order give the following matrices at
+sharp time:
+\[
+      G_-=\begin{pmatrix}1&0&0\\0&8 B_0&0\\0&0&8 B_0\end{pmatrix},
+ \qquad
+      G_+=\begin{pmatrix}1&0&0\\0&8 B_0&8 B_0\\0&8 B_0&8 B_0\end{pmatrix}.
+\]
+Here $B_0$ is measured without either charge, since each $X$ costs
+two electric letters. The matrices are positive. The changing channel
+is orthogonal to the common reference and $D$ in these entries.
+For the actual $\widetilde q$ table add their common real Gram on the
+two cuts. With $a'$ the two changing squares are $2B_0$ and $4B_0$.
+All the numbers multiply the same magnetic variance at nonzero coupling.
+There is no oscillator level truncation in these formulas.
+
+If the experiment also insists on the unconditional normalized trace
+on every unused direction, the two conditional preparations are no
+longer both allowed. One can then compare two different laws in that
+same trace by freezing $b_0,b_1$ at the two respective values in
+\eqref{eq:L}. The same separate rotations and readings work. Only the
+conditional version above gives two preparations of a single law.
+
+\end{document}

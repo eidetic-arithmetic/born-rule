@@ -1,0 +1,2639 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,mathtools,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{HTML}{183D56}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink,
+ pdftitle={Thermal reconstruction at a reflecting wall},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}Thermal reconstruction at a reflecting wall}
+\fancyhead[R]{\small\color{ink}Compact charged state \enspace / \enspace T09}
+\fancyfoot[C]{\thepage}\setlength{\headheight}{15pt}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}\newtheorem{rem}[thm]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\CC}{\textup{CC}}
+\newcommand{\amb}{\mathrm{amb}}
+\newcommand{\pair}{\mathrm{pair}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diff}{\mathcal D}
+\title{\color{ink}\bfseries Thermal reconstruction at a reflecting wall\\[5pt]
+\large Thermal probes, dynamical gravitons and charged walls}
+\author{Jason Gray \quad and \quad Nick Etz\thanks{With research and writing assistance from OpenAI Astra. Private companion to \emph{The Compact Charged State}, II, \S\S154--158.}}
+\date{27 December 2026 \quad $\cdot$ \quad Extended private draft}
+\begin{document}
+\maketitle
+\begin{abstract}
+A thermal law weighs a whole configuration. A point of the wall chamber is
+a label of an observable, not a configuration of the system. This distinction
+decides transfer T09. All unmarked temperatures leave a continuum of
+localizations indistinguishable. For a marked instrument we prove a
+uniform comparison at fixed physical temperature in the interacting
+radiative model. On any open interior interval two temperatures separate
+the paired and ambient prescriptions and recover analytic reflected angular
+factors. They identify the two quadratic metric parameters at fixed
+background. At fixed full mean the compensating term erases both.
+One even harmonic at a sequence of temperatures suffices for continuous
+angular factors. A phase example shows why this still falls short of
+operator tomography.
+
+For the gravitational question we derive the bulk and wall metric
+variation. In an exact eleven-dimensional classical sector with
+nine-torus symmetry we solve the nonlinear constraints and prove
+global future evolution in orbit-volume time. A positive square in
+the wall acceleration measures incoming radiation. We characterize
+the two null stresses in weak limits and construct exact waves realizing
+both streams with fixed wall charges. The full quantum metric response
+remains open.
+\end{abstract}
+
+\section{Which energy occurs in the exponential?}\label{sec:blind}
+
+Write $b>0$ for inverse temperature in original frequency units. Let
+$E(f)$ be a linear reading of a spatial test $f$. We call it marked when
+the experiment specifies the insertion $E(f)$, including how it depends
+on the choice of density. Knowing the state on a fixed algebra lets us
+evaluate \emph{both} candidate insertions. The designation of one of them
+as the instrument is additional information.
+
+\begin{prop}[Two different kernels of the observation map]\label{prop:kernel}
+On a labelled configuration space let
+$P_b=Z_b^{-1}e^{-bH}\mu$ with real measurable $H$, positive finite
+normalizers and a fixed nonzero sigma-finite prior. Allow a second model
+to use a different prior, also fixed across temperatures. Equality of the
+laws at $b_1\ne b_2$ is equivalent to
+\[
+ H'-H=c,\qquad \mu'=a\mu,\quad a>0
+\]
+up to null sets. If $H=E(1)$, the full ambiguity for $E$ within any
+admissible class consists of its allowed changes $D$ with $D(1)$ constant.
+The same localization statement holds for finite-dimensional quantum laws
+$\rho_b=\exp(A-bH)/\tr\exp(A-bH)$ with a fixed unknown Hermitian $A$,
+with constants interpreted as scalar matrices.
+\end{prop}
+
+\begin{proof}
+At one temperature equivalence of the positive densities gives
+$\mu'=a_b e^{b(H'-H)}\mu$. Divide the two identities. Conversely the
+constants cancel on normalization. In the matrix model take the unique
+Hermitian logarithm at each temperature and subtract. The two equations
+determine both $H$ and $A$ modulo scalars without commuting them.
+The localization assertion is the inverse image of these equivalences
+under evaluation at $1$.
+\end{proof}
+
+This is the joint-law form of \href{https://github.com/Jason1649/Math/blob/0169ba8701ac3b0a19cbaeef1d38d233542dbfc0/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/flagships/physics-adelic-rg/dynamical-adelic-renormalization/Dynamical-Adelic-Renormalization.tex#L458-L491}{UI09}.
+No independence occurs in the division. For ordinary trace Gibbs states
+one already knows $A=0$. A single faithful thermal state then determines
+$H$ modulo scalars by functional calculus, also for a trace-class heat
+operator with unbounded generator. Even absolute partition functions
+cannot distinguish two localizations of the very same $H$.
+
+\begin{thm}[All-temperature obstruction in the target model]\label{thm:no}
+Use the radiative lists and the two prescriptions of
+\href{https://github.com/Jason1649/Math/blob/f186d0a3dad92234bd0172bf33f68464202e8597/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex#L41826-L42175}{\CC~II, \S156}.
+All unmarked thermal data agree at every regulator and temperature, including
+any common observations of the same underlying fields. The conclusion
+persists under every common observation map and every simultaneous limit
+where those data exist. Yet in the interacting window of that theorem
+the limiting interior expectation difference in low eigenstates is
+nonconstant. There is a continuum of indistinguishable readings already
+among the permitted polarization maps.
+\end{thm}
+
+\begin{proof}
+For one species the sum of the squared annihilation fields after integration
+has coefficient $|k|q_0(|k|/L)\sum_j U_j(u)^*U_j(u)$ at momentum $k$.
+Orthogonality on the lifted torus, equivariance and quotient normalization
+give the same formula after projection. The sum of matrices is the identity.
+The ordered vacuum term is fixed by the same trace. The common interaction
+insertion integrates to the same operator. This is an equality of quadratic
+forms on the finite-particle core. The Hamiltonian used to prepare the state
+is common. In particular the outer filter in the measurement need not equal
+one on every thermally occupied spectator. If one wants its integral to be
+the physical Hamiltonian on all states, add the same missing spectator
+energy to both readings with any common localization. Nothing below uses
+equality of the filtered integral to the unfiltered Hamiltonian on excited
+states.
+
+For $0\le t\le1$ concatenate the paired and ambient lists scaled by
+$\sqrt{1-t}$ and $\sqrt t$. This preserves equivariance and the isometry
+identity and realizes the convex combination of the two densities, including
+the common interaction. The free stress and positivity properties pass
+through the same combination. All unmarked data coincide term by term.
+In contrast, after common periodic calibration the expectation difference
+of the endpoints at fixed positive wall distance tends by \CC~II,
+Theorem 156.1, to
+\[
+ F(z)=\sum_{x\in\mathcal R_\infty(z)}K(x),\qquad
+ F(z)=360\,\frac{\Gamma(11/2)}{\pi^{11/2}}(2z)^{-11}+O(1)
+ \quad(z\downarrow0).
+\]
+Here the second limit is taken after the interior limit. In particular
+one must not integrate this formula to the wall to check the zero integral.
+A nonnegative smooth test of mass one supported in a sufficiently small
+fixed interior collar has strictly positive limiting difference.
+\end{proof}
+
+The error in the last expectation before the long-image limit is
+$O_\delta(Lg B_*R)+O_{\delta,A}(L^{-A})$ uniformly over low eigenstates.
+It follows by convexity that changing the temperature of a trace restricted
+to the same low band changes the \emph{difference} by at most twice this
+bound, even with arbitrary temperature sequences. The leading reflected
+term cancels. An absolute local reading separates the pair there. A
+difference of two such temperatures loses precisely the leading signal.
+
+\section{What weak convergence preserves}\label{sec:weak}
+
+Here is a sharp form of the separate weak-limit issue. Put $h=b_2-b_1>0$
+and center energies by arbitrary constants. Under the first laws let
+$(X_n,U_n)$, the retained observation and centered energy, converge in
+law to $(X,U)$ on a Polish space times $\R$. Suppose $e^{-hU_n}$ are
+uniformly integrable. Then the second observed laws converge and
+\begin{equation}\label{eq:cond}
+ \frac{dP_2^X}{dP_1^X}(x)=
+ \frac{\E[e^{-hU}\mid X=x]}{\E e^{-hU}}.
+\end{equation}
+Indeed test against a bounded continuous function of $X_n$, truncate the
+weight, and remove the truncation in numerator and denominator.
+For a candidate $V(X)$ the exact criterion for obtaining its tilt is
+$\E[e^{-h(U-V(X))}\mid X]$ constant almost surely. The actual energy
+is a function of the observation exactly when the conditional energy laws
+are point masses. With a bounded energy, agreement with the same candidate
+for every $h$ in an open interval is equivalent to a common residual law
+of $U-V(X)$ independent of $X$, provided $V$ is bounded too. Use a countable
+dense set of $h$, continuity and uniqueness of the Laplace transform on a
+compact interval. This still allows hidden fluctuations.
+
+\begin{prop}[Loss with complete prelimit labels and bounded interactions]
+On a fixed compact configuration space there are two bounded interacting
+energies at each stage with the same fixed prior whose complete Gibbs
+laws have identical weak limits at every temperature. The energies remain
+separated modulo constants and their conditional limiting spectra differ
+at fixed observed labels.
+\end{prop}
+\begin{proof}
+Take $(x,s)$ uniform on $[0,1]\times\{-1,1\}$. Put
+$r_n(x)=(-1)^{\lfloor 2nx\rfloor}$ and choose distinct $0<a<a'$.
+Use $H_n=V(s)+as r_n(x)$ or the same expression with $a'$.
+For either amplitude, each continuous spatial test on either spin sees
+the average of the two signs in the limit, by uniform continuity on
+successive pairs of cells. The common factor $\cosh(ba)$ or $\cosh(ba')$
+cancels. The limit is uniform in $x$ times the Gibbs law of $V$ on $s$.
+The energies differ in both signs by magnitude $a'-a$ and the hidden
+conditional gaps are $2a$ and $2a'$. This loss occurs even with uniformly
+bounded likelihood ratios at each fixed pair of temperatures.
+\end{proof}
+
+
+\section{A thermal comparison on the interacting quotient}\label{sec:thermal}
+
+We now keep the full Gibbs trace. A bounded perturbation estimate at fixed
+matrix size cannot justify the following step. The oscillator fields
+are unbounded, the number of modes grows, and even small free-energy
+corrections per degree of freedom can overwhelm a local winding term.
+
+\paragraph{Model and units.}
+Use exactly the Hamiltonian, filters, identifications and unmarked
+symmetries of \CC~II, \S\S154--156. Here and below the source for the
+estimates is the \href{https://github.com/Jason1649/Math/blob/972928b63888b8232642149554e473ffe6268c41/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex#L39032-L42175}{checked proof chain}.
+There are five orthogonal large circles of lengths comparable to $T$
+and five short ones of limiting nonsingular shape. The short lattice is
+$\Lambda=\Lambda_\parallel\oplus Z\Z e_z$, with simultaneous half shift
+$\tau=(\tau_\parallel,Z/2)$ in a period basis. Use reflection in $z$
+and the half shift, positive on bosons and negative on fermions.
+The nonzero transverse lists have $44,84,128$ annihilators before
+projection. The graviton is free. The three-form has the ordinary shifted
+momentum square and the electric and magnetic linear couplings to Majorana
+bilinears, with the permitted direct contact. Use the smooth symbols,
+fixed equivariant coefficients and finite momentum range of \S155.
+Fix bosonic constants. Omit constant fermions or use the permitted bounded
+even list with its symmetry-preserving zero free operator. There is no
+restriction to a symmetry sector in the trace.
+
+In the expansion $H_{\rm sc}=H_{\rm phys}/L$. Use
+\[
+ N=L^{10},\quad R=LT,\quad B_*=1+\log(2+mT),\quad
+ g=\frac{\lambda_C^2 L^9}{(2\pi)^{10}\ell^9},\quad 1\le m\le L .
+\]
+For $b$ in a compact subinterval of $(0,\infty)$ the time circle has
+length $\theta=bL$. In particular $\theta/R\to0$. The low-state
+conclusion of \S156 and the hypothesis $\theta\ge R$ printed in
+Theorem 154.1 cannot simply be invoked. Put
+\[
+ S=L(1+\log(2+T)),\qquad \lambda=C_0gB_* .
+\]
+All constants below may depend on the compact temperature range and
+the uniform shape and symbol bounds. The ordinary volume convention
+is used in physical densities.
+
+\begin{thm}[Local comparison at fixed physical temperature]\label{thm:local}
+Suppose $\lambda S$ is sufficiently small. Write $D$ for the ambient
+minus paired density of \S156. For a test supported on interior patches
+of common embedding radius $\delta\le1$, with absolute integral $W$,
+\begin{equation}\label{eq:bound}
+ \big|\langle D(f)\rangle_{b,g}-\langle D(f)\rangle_{b,0}\big|
+ \le C W\delta^{-10} Lg B_*^2 .
+\end{equation}
+For the difference of the restricted lapse insertion of \S\S157--158
+and the paired density, in common units (divide out $\kappa^2$), the
+right hand side can be taken to be
+\begin{equation}\label{eq:lbound}
+ C W\delta^{-10} Lg(B_*^2+B_*S).
+\end{equation}
+Use fixed split coefficients and fixed background. These estimates
+hold pointwise with unit mass. Both errors tend to zero on compact
+interior sets throughout the window $\ell^{-9}L^{11}TB_*\to0$
+of \S155, and more generally if the corresponding bounds vanish
+and the expansion remains small.
+\end{thm}
+
+\begin{proof}
+We give the thermal extension in detail. First compare \emph{one}
+insertion, subtracting its free thermal value on each space, with the
+transplanted insertion on an ordinary periodic torus. The common
+unmarked rules are those before spatial periodization. We only need
+a difference of insertions at the end.
+
+\paragraph{Time and space estimates.}
+Let $C_F$ denote a normalized ordered fermion contraction and use absolute
+envelopes, summed over the boundedly many lifted choices when necessary.
+On a dyadic annulus $r\asymp |k|$ the single-image bound is
+\[
+ C_p N^{-1}r^{10}(1+r|x|)^{-p}
+       \exp(-c r d_\theta(t,0)/L).
+\]
+Indeed the forward time multiplier is
+$e^{-t|k|/L}/(1+e^{-\theta|k|/L})$, the other uses $\theta-t$.
+Scaled annular derivatives retain the estimate with smaller $c$.
+Integrate by parts and unfold. The spatial integral has a time
+envelope whose total mass is bounded by
+\[
+ \frac C N\sum_{c/T\lesssim r\lesssim C L}^{\rm dyadic}
+        \min(\theta,L/r)\le CS/N .
+\]
+Below radius one we paid at most $\theta$ per annulus. Above it the
+sum is geometric. A constant fermion contraction costs $C/(NV_Y)$
+pointwise and $C\theta/N$ after integration, where $V_Y$ is normalized
+volume. It can therefore be included directly in the thermal covariance.
+For the envelope $K_F$ at each fixed pair of times,
+\begin{equation}\label{eq:l2}
+ \sup_y\int K_F(t,y;t',y')^2\dd y'\le C/N
+\end{equation}
+in either direction, by Parseval, bounded multipliers divided by $N$,
+$O(NV_Y)$ modes and squared point evaluation $O(1/V_Y)$.
+For distance at least $d\le1$ the pointwise cost is $C d^{-10}/N$.
+Use the whole reciprocal cell count for $|k|\lesssim1$ and sum the
+higher annuli by packing the images in unit balls. The same small bound
+holds for the difference in a common patch with $d$ the separation
+scale of nonidentity images. There the Euclidean high-frequency identity
+terms cancel.
+
+For the oscillator exchange $D_B$, normalized as $N$ times a quadrature
+contraction, periodize the line estimate in time \emph{before} estimating
+its time integral. At radius $r$ the spatial envelope is the preceding
+one without $N^{-1}$ and with time factor
+\[
+ G_r(t)=C(r/L)\sum_{a\in\Z}\exp(-cr|t+a\theta|/L),\qquad
+ \int_0^\theta G_r(t)\dd t\le C'.
+\]
+The instantaneous projection uses a unit atom instead. Thus the spatial
+integral has a time envelope of mass $CB_*$ through the coupled support.
+The far kernel, or the patch difference, is bounded by $Cd^{-10}G$
+with $\int G\le CB_*$. At low radii the sum of the spatial image
+envelopes $r^{10}(1+r|x|)^{-p}$ is bounded by packing, at high radii
+use the separation. No pointwise bound uniform in $r\theta/L$ on the Bose
+occupation itself has been assumed.
+
+\paragraph{Connected integral.}
+For precision we recall the expansion used in \CC~II,
+\href{https://github.com/Jason1649/Math/blob/972928b63888b8232642149554e473ffe6268c41/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex#L39115-L39243}{the thermal forest proof}
+and \href{https://github.com/Jason1649/Math/blob/972928b63888b8232642149554e473ffe6268c41/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex#L39395-L39470}{the oscillator trace proof}.
+At fixed cutoff the ordered heat expansion is legitimate since each
+linear perturbation followed by free heat of duration $s$ costs
+$O(s^{-1/2})$ on a bounded time interval. Reserving half the heat for
+trace H\"older yields a summable simplex bound proportional to
+$C^j/\Gamma(1+j/2)$ with cutoff-dependent constants. Pair the linear
+oscillators first. Each pair becomes one vertex with its two even ends
+joined by an exchange, including the factor $1/2$ from pairing.
+Contact and instantaneous terms are already vertices. Each vertex
+carries $N$ and its coefficient, its individual points joined by a tree
+of boson edges. Bound each such edge by its integral cost $CB_*$ in
+the vertex weight. Unmarked types sum to at most $\lambda$.
+
+The connected logarithm uses a tree of selected fermion pairs between
+vertices and a remaining interpolated Pfaffian. This follows by applying
+the forest identity to the intervertex contraction variables, with
+path-minimum interpolation, then exponentiating disjoint components
+(the vertices are even). The interpolation matrix is an average of
+connectivity matrices and hence Gram with unit diagonal. Any remaining
+cofactor on $k$ fields costs $C^k$ also after further Gram multipliers
+and convex interpolation of the two local covariances. Tensor the fields
+with the Gram vectors in independent copies, and for a mixture use the
+direct sum with square-root weights. In the ordered trace use operator
+norm on time-zero fields and Schatten exponent $\theta/s$ on heat
+intervals of length $s$. Their norms cancel the partition function.
+This includes constant Majoranas. With one mark of weight $a'$ the
+uncompared bound at order $j$ is
+\[
+ C\theta N W a'(C_1\lambda S)^{j-1}.
+\]
+Indeed the full tree on points has $j-1$ selected fermion edges, each
+costing $CS/N$, and the root test costs $\theta W$. Tree counts divided
+by the labelled factorial and choices of fields cost only an exponential.
+This also gives convergence of the connected expansion, by exponentiation
+and agreement of the Taylor coefficients at zero.
+
+\paragraph{The gain of $1/N$.}
+We spell out why the spatial comparison still works on this time circle.
+For each internal boson edge set to zero the remaining Pfaffian entries
+across its tree cut by an operation $T_e$. Replace the Pfaffian $P$ by
+$\prod_e(1-T_e)P$ under the integral, before any localization. In each
+nonempty set of cuts a component leaf away from the mark has only one
+open boson index. Its integrated tensor at fixed times is invariant,
+so its projection vanishes. Indeed translations force a purely normal
+momentum on the wall space. The three tangential polarization indices
+use at least one and omit at least one of the seven unsheared axes.
+Reversing such a pair negates the component, including when the magnetic
+polarization appends the normal. On the periodic reference all translations
+are available and the boson zero mode is absent. This is precisely the
+unmarked symmetry condition. The forest parameters are spatially constant.
+Cuts are Gram multipliers by equality of components and their expansion
+costs at most an exponential.
+
+Within the common ball of radius $\delta/4$ telescope tree factors and
+the projected Pfaffian between the spaces. A changed Pfaffian entry gives
+the gain $C\delta^{-10}/N$ directly by interpolation. Outside the ball
+a tree edge has distance at least $c\delta/j$. Use the small bound on
+that edge on the single space. For this edge or a changed tree edge
+inside, put $d=c\delta/j$. If fermionic, deleting it leaves odd remaining
+counts on each side. Interpolation of cross entries from zero to one
+extracts a crossing that restores the tree at cost $CS/N$, leaving the
+small prefactor $Cd^{-10}/N$. If bosonic, retain its $1-T_e$ while
+expanding the other cuts. The counts are even on each side. The constant
+term is removed and the first derivative at zero vanishes. The second
+derivative extracts two crossings. Their product costs at most half the
+sum of their squares. Either square completes the spatial tree with cost
+$C/N$ by \eqref{eq:l2}, while the original time tree retains the
+$Cd^{-10}G$ bound. Integrate space first and then time, including the
+instantaneous edges. Cross interpolation is a Gram multiplier given by
+two unit vectors with the indicated inner product. Thus the compared
+bound divided by $\theta$ is
+\[
+ C W a'\delta^{-10} j^{C_2}(C_1\lambda S)^{j-1}.
+\]
+This is summable, gaining another $\lambda S$ if the single-vertex
+term was removed. The proof uses the cuts of \S154 and the two-crossing
+estimate of \S153 with the thermal envelopes proved above.
+
+\paragraph{Insertions and cancellation on the reference.}
+For $D$ the common interactions and the odd reading cancel. The
+graviton is a spectator. For either three-form quadratic mark, vary the
+free quadrature matrix by the test. The ordered covariance derivative
+is $-D_B f D_B$ (with the appropriate matrices at its two ends), by
+differentiating the inverse periodic first-order oscillator operator
+as in \CC~II, \S152. Equivalently the two legs at the mark must attach
+to two linear interactions after the free contraction cancels. The
+weight is $a'\le CgB_*^2$. A free spectator in a mixed term has zero
+one-point function, and pure spectator contractions cancel against
+their \emph{thermal} free value. Hence in this correction only the coupled
+support is needed. The analytic variation can be restricted to a
+cutoff-dependent neighborhood of zero where the oscillator quadratic
+form stays positive.
+
+For the lapse of \S158 the two legs of the shifted momentum square
+can each contribute an instantaneous transverse kernel or an exchange
+ending on a bilinear. Their cost is again $CgB_*^2$. Other interaction
+marks cost $CgB_*$ or less. The odd kinetic mark has weight $O(1)$
+but its free term is removed, giving $O(\lambda S)$. The split-dependent
+graviton terms have exactly zero interacting correction. In particular
+no test derivatives from these terms enter the error.
+
+On the periodic reference, translation invariance makes each correction
+constant in space. Their integrals coincide because the constant test
+gives the same integrated reading, including the shifted square and the
+same inactive-mode convention. The multipliers of \S156 can be applied
+there before making any wall projection. The periodic corrections
+therefore cancel in the difference. Multiply by $L$ for physical units.
+The integral bound extends to point evaluation by approximation at each
+cutoff. Finally $B_*\lesssim S\lesssim R$, which proves the window claim.
+\end{proof}
+
+
+\section{The surviving observable}\label{sec:survive}
+
+Set $v=2z$, $q_n=2\pi n/Z$, and let $\Lambda_\parallel^*$ be the
+reciprocal lattice with the $2\pi$ convention. Write $V_s$ for the
+ordinary five-dimensional short covolume before projection. Define
+\[
+ w_{np}=1+(-1)^n e^{i p\cdot\tau_\parallel}\in\{0,2\},\quad
+ s=(q_n^2+|p|^2+|\xi|^2)^{1/2},\quad a=q_n^2/s^2,\quad
+ n_b(s)=(e^{bs}-1)^{-1}.
+\]
+The long momentum is $\xi\in\R^5$. Use two fixed inverse temperatures
+$0<b_1<b_2$ and put $h(s)=n_{b_1}(s)-n_{b_2}(s)>0$.
+For a bounded continuous $P$ on $[0,1]$ vanishing at zero define
+\begin{align}
+ A_n(P)&=\frac{2}{V_s}\sum_{p\in\Lambda_\parallel^*} w_{np}
+       \int_{\R^5} s P(a)h(s)\frac{\dd^5\xi}{(2\pi)^5},
+                                                    \label{eq:an}\\
+ \mathcal T P(v)&=\sum_{n\ne0} A_n(P)e^{i q_n v} . \label{eq:TP}
+\end{align}
+Thus $sP(a)$ denotes a \emph{vacuum} reflected multiplier, including
+its half-quantum factor. The $2$ in \eqref{eq:an} converts it to the
+thermal increment. In particular there is no assumption of independent
+spatial sites.
+
+\begin{thm}[Two fixed temperatures on the actual quotient]\label{thm:survive}
+In the window of Theorem~\ref{thm:local} where the corresponding error
+vanishes, form the hot minus cold expectation of the difference of
+readings. On each compact interior set this converges uniformly to
+$\mathcal T P(2z)$, with
+\begin{align}
+ P_{\amb-\pair}(a)&=(16a^2-196a)/9,\label{eq:ambient}\\
+ P_{\rm lapse-\pair}(a)&=\tfrac89(c_1a+c_2a^2+c_3a^3),\label{eq:lapse}\\
+ (c_1,c_2,c_3)&=(7,-5,-2)+\alpha(70,25,4)+\eta(567,252,72).
+                                                        \nonumber
+\end{align}
+Here $\eta$ is the second metric parameter called $\beta$ in \CC~II.
+Any temperature-independent scalar distribution added to either
+density cancels under the test. For \eqref{eq:ambient} every nonzero
+harmonic is strictly negative. The limiting contrast is negative on
+a fixed interior collar, positive somewhere else, and nonzero on a
+subinterval of \emph{every} open interior interval.
+\end{thm}
+
+\begin{proof}
+Theorem~\ref{thm:local} reduces this calculation to the free thermal
+trace at the same regulators. For a mode of frequency $s$, the symmetrized
+boson expectation multiplies its vacuum value by $1+2n_b(s)$, as follows
+by summing the geometric occupation law. The same factor applies to
+the momentum and gradient squares and to the metric-split quadratic
+terms. The odd thermal sign multiplier is $\tanh(bs/2)$ on the signed
+vacuum covariance, so the vanishing odd reflected trace in \S\S156--157
+remains zero. Equivalently, take the thermal contraction of the
+antisymmetrized Majorana quadratic in the two frequency spaces.
+Translation terms agree mode by mode in expectation. They measure the
+same diagonal energies, including each species separately, and the
+split derivatives have zero transfer momentum there.
+
+For clarity, the two ambient boson traces use the compression
+eigenvalues $(1^8,t)$ with $t=2a-1$. Their sum less the paired trace is
+$36+8t+t^2-(8+t^2)/9-56-28t=(32a^2-392a)/9$.
+Multiplication by $s/2$ gives \eqref{eq:ambient}. For the lapse use
+\href{https://github.com/Jason1649/Math/blob/972928b63888b8232642149554e473ffe6268c41/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex#L42320-L42450}{\CC~II, Theorem 157.1}.
+Writing $\zeta=1-2a$, the unsplit overlap is $s(1+\zeta)(H-28)/4$
+with $H=(252+112a+32a^2)/9$. The change is
+$2sa[\alpha(H-H_n)+9\eta H]$ with $H_n=-(1-a)(4-8\zeta/9)$.
+Expansion gives \eqref{eq:lapse}.
+
+The finite image projector contributes the two reflected phases
+$e^{iq_nv}$ and $e^{iq_nv}(-1)^ne^{ip\cdot\tau_\parallel}$.
+Its group divisor cancels against the change to quotient volume.
+The initial long-volume normalized sum tends to the displayed integral.
+Indeed $n=0$ drops out, and $|q_n|$ for $n\ne0$ has a uniform positive
+lower bound. On that range $h(s)\le C e^{-b_1s}$. Unit-cell bounds
+control all tails uniformly, including after any fixed number of
+$v$ derivatives of the free answer. On compact momentum sets use
+ordinary Riemann sums and $q_0(s/L)\to1$. If the short shape varies,
+identify lattice labels in period bases first. The limiting series is
+holomorphic for $|\operatorname{Im}v|<b_1$ by the same majorant with
+any strictly smaller strip. This analytic continuation is asserted for
+the limit, without an analytic bound on the interacting error.
+
+For each $n\ne0$ there are allowed $p$ since the parallel half shift
+is nontrivial. The ambient polynomial is strictly negative for
+$0<a\le1$. Thus $A_n<0$ and the continued series at zero is strictly
+negative. Its mean over $0<v<Z$ is zero, forcing a positive value as
+well. Real analyticity excludes vanishing on an interval. We use
+continuity to choose the collar \emph{before} taking the interacting
+limit at fixed positive distances. No wall value of an interacting
+density has been inferred.
+\end{proof}
+
+The sign therefore depends on the measurement location. Even the ambient difference
+has a blind point by continuity. A smooth nonnegative bump in an interval
+of strict sign does work. A nonzero covariance somewhere in a temperature
+interval alone would not prove this, since its integral could vanish.
+
+\section{Recovery of the angular multiplier}\label{sec:angular}
+
+The positivity argument does not cover changes of split with sign-changing
+angular factors. The large normal harmonics distinguish these as well.
+
+\begin{thm}[Endpoint recovery and the limit of support]\label{thm:tail}
+Knowledge of $\mathcal T P$ on any open normal interval, even modulo
+a constant, determines a real analytic $P$ on a neighborhood of $[0,1]$
+with $P(0)=0$. More generally the map separates any two continuous
+symbols whose nonzero difference has one weak sign in a left neighborhood
+of the supremum of its nonzero set, including that endpoint.
+For such a difference, denoted again by $P$, put
+$u=\sup\{a:P(a)\ne0\}$. Then, with $q=|q_n|$,
+\begin{equation}\label{eq:rate}
+ \lim_{|n|\to\infty}-q^{-1}\log|A_n(P)|=b_1/\sqrt u .
+\end{equation}
+If $P(a)=c(1-a)^j+o((1-a)^j)$ at $1$ with $c\ne0$ and $j$ a
+nonnegative integer, the more precise limit is
+\begin{equation}\label{eq:tail}
+ \lim_{|n|\to\infty} e^{b_1 q}q^{j-11/2} A_n(P)
+  =\frac{2c}{Z(2\pi)^9}\int_{\R^9}|x|^{2j}e^{-b_1|x|^2/2}\dd^9x .
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Holomorphic continuation determines all nonzero Fourier coefficients.
+For \eqref{eq:rate} the support forces $s\ge q/\sqrt u$. For every
+$\epsilon>0$ one can reserve $e^{-\epsilon s}$ for absolute summation
+and integration and bound the remainder by $e^{-(b_1-\epsilon)q/\sqrt u}$
+when $0<\epsilon<b_1$. After reversing the sign if necessary the
+negative part is supported on $a\le u-\delta$ for some $\delta>0$
+or is absent. Choose a closed band $[a_0,a_1]\subset(u-\delta,u)$
+on which $P$ is bounded below by a positive number, with $a_0>0$ as
+close to $u$ as desired. For each parity use one fixed allowed $p$.
+The long momenta in this band have volume at least $c' q^5$ for large
+$q$ by taking the difference of the two five-ball volumes.
+There $h(s)\ge c''e^{-b_1s}$ for large $q$, giving a lower bound
+$Cq^6e^{-b_1 q/\sqrt{a_0}}$. The opposite sign has strictly faster
+decay by the preceding upper estimate with small enough $\epsilon$.
+Let $a_0\uparrow u$ and $\epsilon\downarrow0$. This proves eventual
+nonvanishing and the rate, including when the endpoint is flat.
+
+For \eqref{eq:tail} rescale $(p,\xi)=\sqrt q\,x$. Then
+\[
+ s-q=\frac{|x|^2}{\sqrt{1+|x|^2/q}+1},\qquad
+ q(1-a)=\frac{|x|^2}{1+|x|^2/q}.
+\]
+On bounded sets $s/q\to1$, $e^{b_1q}h(s)\to e^{-b_1|x|^2/2}$,
+and $q^jP(a)\to c|x|^{2j}$ uniformly. The weights $w_{np}$ double
+one of two index-two cosets. Both rescaled Riemann sums have the
+same limiting density after doubling, namely
+$\operatorname{covol}(\Lambda_\parallel)/(2\pi)^4$ after division by
+$q^2$. The continuous five directions supply $q^{5/2}/(2\pi)^5$.
+Including $s$ gives the power $11/2$. Since $|P(a)|\le C(1-a)^j$
+and $s-q\ge c_0\min(|x|^2,|x|)$ for $q\ge1$, a polynomial times
+this exponential decay controls the tails uniformly by cell counting.
+This proves the constant in \eqref{eq:tail}. A nonzero analytic
+difference has finite vanishing order at $1$. One can recover successive
+Taylor coefficients by subtracting the exact contribution of previously
+recovered terms in \eqref{eq:an} for $n\ne0$, then applying the limit
+at the next order. Analytic continuation finishes the reconstruction.
+\end{proof}
+
+\begin{cor}[The metric question and exact probe counts]\label{cor:split}
+At fixed background the two-temperature marked experiment distinguishes
+every split in \eqref{eq:lapse}, the ambient reading and the paired
+reading. At fixed full metric mean with the compensating classical term
+of \S157, all the splits have the additive answer. This last degeneracy
+holds already at regulated order.
+\end{cor}
+
+\begin{proof}
+The parameter vectors in \eqref{eq:lapse} are independent
+($70\cdot252-25\cdot567=3465$). The functional
+$8c_1-28c_2+35c_3$ equals $126$ on their affine plane, $0$ on
+the paired symbol and $-252$ on the ambient symbol in the same
+$8/9$ units. Apply Theorem~\ref{thm:tail}. For the mean calculation,
+the change of the quadratic background term is linear in the same
+regulated covariance as the split insertion. With
+$M=\langle(1-\alpha)h_{\rm met}^2-\eta|h_{\rm met}|^2 I\rangle_b$,
+the mean correction adds the insertion of the linear scalar-curvature
+variation on $M$ as in \S157. This supplies the missing coefficients
+$(1-\alpha,-\eta)$ at \emph{each} temperature. The graviton is free,
+with zero linear mean. Thus each answer reduces to $(1,0)$ in split
+coordinates, or $(77,20,2)$ in polynomial coordinates. A difference
+of temperatures cannot undo this equality.
+\end{proof}
+
+\paragraph{Finite tests and stability.}
+For any affine family with $d$ independent polynomial directions $P_i$,
+use a nonnegative smooth weight $\chi$ supported in the given open interval
+and strictly positive on a smaller interval. Set $F_i(z)=\mathcal T P_i(2z)$,
+subtract its $\chi$-weighted mean to get $G_i$, and set
+$M_{ij}=\int\chi G_i G_j\dd z$. By Theorem~\ref{thm:tail} this Gram
+matrix is positive definite. The signed tests
+$\chi\sum_j (M^{-1})_{ij}G_j$ recover all coefficients after removing the
+known affine origin. They reject even a spatially constant offset
+different at the two temperatures. For uniform profile error $\varepsilon$
+the Euclidean coefficient error is at most
+$\varepsilon(\int\chi/\lambda_{\min}(M))^{1/2}$ by weighted orthogonal
+projection. For the finite model include the free Riemann-sum and filter
+errors in $\varepsilon$ along with the two bounds of
+Theorem~\ref{thm:local}. A fixed experiment therefore works for all
+sufficiently large regulators. Conditioning depends on the interval
+and temperatures. No uniform stability of analytic continuation is implied.
+
+Fewer than $d$ scalar linear contrasts cannot be injective on a parameter
+set with relative interior by rank, even adaptively by following the tests
+at an interior point and perturbing in their common nullspace. Thus one
+contrast suffices on the paired--ambient segment, two for the split
+plane, and three on the unrestricted cubic span with zero constant
+coefficient. Here a contrast uses the same spatial test twice. In a model
+allowing an arbitrary unknown temperature-independent scalar profile
+on the observed patch, one temperature alone is insufficient even with
+all local means, since that profile can absorb the difference. If a
+zero spatial integral is required it can be restored outside a proper
+observed patch. With a calibrated local zero the one-temperature
+obstruction need not hold.
+
+
+\section{Beyond analytic symbols and below the level of operators}\label{sec:beyond}
+
+A countable temperature experiment gives a different inversion. It
+needs only one normal harmonic. The parity of that harmonic matters
+because of the half shift.
+
+\begin{thm}[One even harmonic for continuous angular factors]\label{thm:all}
+In the transform \eqref{eq:an} let $P$ be continuous on $[0,1]$ with
+$P(0)=0$. Fix an even $n\ne0$ and $b_0>0$. Its harmonic for the
+temperature pairs $(b_0,kb_0)$, $k=2,3,\ldots$, determines $P$.
+One may obtain that harmonic by continuation from any open interval
+of the respective limiting profiles. For an odd $n$ alone, even all
+temperatures leave invisible exactly the continuous changes vanishing on
+$[0,q_n^2/(q_n^2+p_{\min}^2)]$, where $p_{\min}$ is the least allowed
+parallel length for that parity.
+\end{thm}
+\begin{proof}
+Write $q=|q_n|$. Push the measure in \eqref{eq:an} without $h$ forward
+by $s$, obtaining a signed measure $\nu$ on $[q,\infty)$. It has
+polynomial growth and away from the lower endpoint its density is
+\[
+ \frac{2|\mathbb S^4|}{V_s(2\pi)^5}
+ s^2 P(q^2/s^2)
+ \sum_p w_{np}(s^2-q^2-|p|^2)_+^{3/2}.
+\]
+Indeed the radial volume element in the five long directions is
+$|\mathbb S^4|r^4\dd r$ with $r\dd r=s\dd s$. Denote by $B_k$ the
+integral of $n_{kb_0}$ against $\nu$. Since $B_k\to0$, the differences
+$B_1-B_k$ determine each $B_k$. Now
+\[
+ m_k=\int e^{-kb_0s}\dd\nu(s)
+     =\sum_{j\ge1}\mu_{\rm ar}(j)B_{jk},
+\]
+where $\mu_{\rm ar}$ is the integer M\"obius function. Expand the Bose
+factor as a geometric series and use the divisor sum of $\mu_{\rm ar}$.
+The gap $q>0$ and polynomial growth give absolute convergence even with
+the divisor multiplicities. The numbers $m_{l+1}$, $l\ge0$, are the
+moments of the finite signed pushforward of $e^{-b_0s}\nu$ by
+$s\mapsto e^{-b_0s}$ on $[0,e^{-b_0q}]$. Polynomial approximation
+determines this measure and hence $\nu$ uniquely. For even $n$ the term
+$p=0$ is present and the known density factor is strictly positive on
+$(q,\infty)$. For odd $n$ it is positive exactly above the higher
+threshold $\sqrt{q^2+p_{\min}^2}$. Divide and use continuity in the
+angular variable. This also proves necessity of the stated invisible
+space for odd $n$.
+\end{proof}
+
+This is an inverse theorem for the limiting transform. It takes each
+fixed temperature pair to the limit separately. It needs neither a
+uniform bound as $k\to\infty$ on the interacting remainders nor a claim
+that arbitrary continuous symbols are admissible microscopic couplings.
+
+\begin{prop}[The complete thermal means do not identify the operator]\label{prop:phase}
+Within the permitted measurements of \S156 there exist genuinely
+different density operators with coincident local thermal means at
+every temperature and every sufficiently large regulator, even at
+nonzero coupling in the indicated Hamiltonian.
+\end{prop}
+\begin{proof}
+Use the ambient inclusion on the free graviton. Replace it by the
+same inclusion multiplied by $e^{i\phi(u)}$ with $\phi$ smooth, real,
+invariant under normal reflection and nonconstant on the tangential
+sphere. Leave the other lists unchanged. This is allowed for the
+annihilation fields, whose adjoints carry the conjugate phase. It
+preserves the isometry condition. The free thermal contraction on the
+cover after projection joins only equal or reflected momenta, since
+translations act by phases. Those phases from the change of frame
+therefore cancel. The graviton is an exact tensor factor of the Gibbs
+state in this model. This argument also preserves the vacuum term.
+
+For an explicit distinction choose two different nearby tangential
+directions along allowed momenta with zero short labels, for example
+a long reciprocal direction and a large integer multiple of it plus
+a second long basis vector. Use the same off-diagonal symmetric
+polarization in two unused long directions. It has unit norm after
+normalization, is transverse and traceless at both momenta and is even
+under reflection. Both half-shift characters are positive. Choose
+$\phi$ to distinguish these directions modulo $2\pi$ (a small multiple
+of the second unit coordinate suffices). The one-particle matrix
+element of the density between these two states is a nonzero Fourier
+wave times the two mode factors, multiplied under the change by
+$e^{i(\phi(u')-\phi(u))}\ne1$. Take momenta inside the plateau.
+A suitable coherent superposition of the two one-particle vectors
+and a spatial test distinguish the operators. Here the underlying
+labelled fields are held fixed.
+\end{proof}
+
+\section{Scope and provenance of the thermal comparison}\label{sec:scope}
+
+The original \href{https://github.com/Jason1649/Math/blob/a157667c646b027e5c442c4d7ee0d4da5a1ccbb2/research/architecture-of-walls/campaigns/26-sigma-bridge-graph-and-top25-transfers/REPORT.md}{Campaign 26, T09}
+suggested using two temperatures to break a prior ambiguity.
+The donor proof is correct in its scope. The first missing hypothesis
+in the transfer is that the disputed term change the energy of a
+configuration in the exponent. In the target even a spatially varying
+difference can have identically zero integrated operator.
+\href{https://github.com/Jason1649/Math/blob/d71d1aec99491ad09ccbbca7d12dd55490dda998/research/architecture-of-walls/campaigns/38-tier-a-transfers-t09-t17-t12-t24/REPORT.md}{Campaign 38, \S2}
+already observed global blindness and studied a marked covariance,
+a free half-space and a finite example. Its bounded perturbation
+estimate does not give the uniform oscillator estimate needed here.
+Our comparison uses a thermal trace on the projected geometry itself.
+No step depends on Campaign 35.
+
+A physical choice of lapse coupling, a specified localization instrument,
+or an independent stress principle supplies information absent from
+the unmarked ensemble. Nothing here selects the Hilbert stress of a
+nonlinear constrained theory. New graviton exchange edges would require
+control of invariant one-ended contributions at the cut used in
+Theorem~\ref{thm:local}. The full mean compensation must also be
+specified before interpreting split parameters. On the inverse side the
+two-temperature result leaves open injectivity on arbitrary continuous
+angular factors whose difference oscillates in sign arbitrarily near
+the upper end of its support. Theorem~\ref{thm:all} shows exactly how
+additional temperatures bypass this question.
+
+\clearpage
+\section{Varying the gravitational field itself}\label{sec:hilbert}
+
+There are three different variational questions. Vary the spacetime
+metric in the complete action and one obtains an equation, with a
+second equation at a free boundary. Vary an independent background
+metric in a specified fluctuation action and one obtains a background
+source. Vary the metric of a lower-dimensional base while retaining
+the propagating shapes of the other directions and one obtains a
+Hilbert tensor for those shapes. We calculate all three, specifying
+the action each time. The third calculation below admits genuinely
+nonlinear wave evolution with two charged walls.
+
+\subsection{The nonlinear equation and its surface part}
+
+Use signature $(-,+,\ldots,+)$, outward spacelike unit normal $n$ and
+$K_{ab}=\tfrac12(\mathcal L_n g)_{ab}$ on a timelike boundary, with
+induced metric $\gamma$. Work downstairs, with one copy of the bulk.
+Take compact variations away from time corners. In conventions with
+$|G|^2=G_{ABCD}G^{ABCD}/4!$, the bosonic action under consideration is
+\begin{align}
+ I={}&\frac1{2\kappa^2}\int_X (R-\tfrac12|G|^2)\dd V
+ -\frac1{12\kappa^2}\int_X C\wedge G\wedge G
+ +\frac1{\kappa^2}\sum_j\int_{W_j} K\dd V_\gamma \nonumber\\
+ &-\sum_j\frac1{4e_j^2}\int_{W_j}\operatorname{tr}(F_{ab}F^{ab})
+       \dd V_\gamma+I_{\rm rest}.                         \label{eq:action}
+\end{align}
+Use a positive inner product on gauge coefficients. The formula is
+local in form potentials, with $G=dC$ on ordinary patches. Topological
+completion, boundary restrictions on $C$, fermions and higher terms
+must be specified when relevant. We first take the independent inverse
+metric derivative, holding covariant forms fixed. Denote other Hilbert
+terms by $T^r,S^r$ with convention $-2\delta I_{\rm rest}/\delta g^{AB}$
+per volume and similarly on a wall, assuming ordinary surface terms.
+A derivative of a test normal to the wall would require additional data.
+
+\begin{thm}[Bulk and wall variation]\label{thm:var}
+For independent variations the metric derivative is
+\[
+ 2\kappa^2\delta_g I=\int_X {\cal E}_{AB}\delta g^{AB}\dd V+
+          \sum_j\int_{W_j}{\cal B}_{ab}\delta\gamma^{ab}\dd V_\gamma,
+\]
+where
+\begin{align}
+ {\cal E}_{AB}
+ &=\operatorname{Ein}_{AB}
+ -\tfrac1{12}\big(G_{ACDE}G_B{}^{CDE}
+                   -\tfrac18 g_{AB}G_{CDEF}G^{CDEF}\big)-\kappa^2T^r_{AB},
+                                                        \label{eq:bulk}\\
+ {\cal B}_{ab}
+ &=K_{ab}-K\gamma_{ab}-\kappa^2(S^{\rm YM}_{ab}+S^r_{ab}),\nonumber\\
+ S^{\rm YM}_{ab}
+ &=e_j^{-2}\operatorname{tr}
+ (F_{ac}F_b{}^c-\tfrac14\gamma_{ab}F_{cd}F^{cd}).          \label{eq:wall}
+\end{align}
+If the pullback of $C$ is prescribed as $\mathcal C_j(\gamma,A,\ldots)$,
+one must additionally pull back the boundary momentum. In oriented
+integration the displayed form terms add to $2\kappa^2\delta I$ the work
+\begin{equation}\label{eq:work}
+ \int_{\partial X} D\mathcal C_j[\delta\gamma,\delta A,\ldots]\wedge
+                 \left(-{*G}-\tfrac13 C\wedge G\right)
+\end{equation}
+with the pullbacks understood and the wall index taken componentwise.
+The independent surface equation is modified by the adjoint of this
+map and by any other surface momenta. The total lapse variation of a
+stationary solution vanishes, including the junction when the wall
+metric is free.
+\end{thm}
+
+\begin{proof}
+The two derivatives on the variation of scalar curvature integrate to
+the normal derivative canceled by $2\delta\int K$ and a tangential
+divergence, leaving $(K_{ab}-K\gamma_{ab})\delta\gamma^{ab}$.
+For the sign, in Gaussian distance $s$ increasing outward the normal
+kinetic part after this subtraction is
+$\sqrt{|\gamma|}(K^2-K_{ab}K^{ab})$ with $K_{ab}=\partial_s\gamma_{ab}/2$.
+Its endpoint momentum contracted with $\delta\gamma_{ab}$ has the
+stated inverse-metric sign. Vary the four inverse metrics in $|G|^2$
+and the two in the gauge square and use
+$\delta\log\sqrt{|g|}=-g_{AB}\delta g^{AB}/2$. The wedge term has
+no independent metric derivative. In the form variation use
+\[
+ \delta(C\wedge G\wedge G)=3\delta C\wedge G\wedge G
+                     -2d(C\wedge\delta C\wedge G).
+\]
+The kinetic part contributes $-\delta C\wedge *G$ at the boundary,
+giving \eqref{eq:work}. The bulk form equation is
+$d{*G}+G\wedge G/2=0$ in the absence of other currents. A constrained
+variation substitutes the derivative of the prescribed pullback.
+Finally an interior lapse variation at fixed spatial metric and shift
+has $\delta g^{AB}=2u^Au^B\delta N/N$ for the future unit normal
+$u$. This is the normal Einstein constraint. For an orthogonal wall
+the analogous contraction applies to $\mathcal B$, with the pullback
+work included. Test away from the boundary first and then on it.
+\end{proof}
+
+The classical wall setting and its limitations are important here.
+See \href{https://arxiv.org/abs/hep-th/9603142}{Ho\v rava and Witten},
+\href{https://arxiv.org/abs/hep-th/0403106}{Moss, Appendix A}, and
+\href{https://arxiv.org/abs/0810.1662}{Moss, equations (30)--(36)}
+for the gauge and gravitational Chern--Simons data and the curvature
+squared completion at the orders treated there. We fix our coefficients
+by \eqref{eq:action}. Vanishing of a characteristic four-form alone
+does not imply vanishing of the metric variation of a curvature square.
+
+\subsection{Which quadratic reading is selected?}
+
+At a flat flux-free interior point use the same gauge and canonical
+normalization as \CC~II, \S157. For a spatial metric
+$G_{\rm sp}=I+2\kappa\epsilon h+\epsilon^2 k+O(\epsilon^3)$ take
+first-order transverse traceless data and first-order matter as there.
+The coefficient of $\epsilon^2$ in the lapse constraint has the form
+\begin{equation}\label{eq:splitconstraint}
+ -\frac{\mathcal R(k)}{2\kappa^2}
+ +\tfrac12(|p|^2+|\partial h|^2)+\mathcal R(h^2)
+ +{\cal H}^{(2)}_{\rm matter}=0,\quad
+ \mathcal R(k)=\partial_i\partial_j k_{ij}-\Delta\operatorname{tr}k .
+\end{equation}
+Here $k$ includes all second-order spatial fields in additive variables.
+The expansion is local and presupposes a solution to this order when
+the right hand side is set to zero. Indeed the exponential path has
+$k=2\kappa^2 h^2$ and its quadratic curvature contribution to the
+Hamiltonian is $|\partial h|^2/2$ by the transverse cancellation of
+\S157. The difference to any other path is the linear term in $k$.
+The kinetic square at vanishing background momentum sees only the
+first-order momentum. This proves \eqref{eq:splitconstraint} before
+eliminating the dependent variables.
+
+Consequently the source for the fixed additive mean in this chart,
+after moving its linear Einstein operator to the other side, is the
+\emph{additive lapse insertion}. With the radiative matter and
+subtraction of \S157 its reflected polynomial has coefficients
+$(77,20,2)$, distinct from both $(0,0,0)$ and $(-49/2,2,0)$.
+The solved constraint contains also $\mathcal R(k)$. Deleting it
+and calling the remaining source the value of the full constraint
+would contradict \eqref{eq:splitconstraint}. A compact constant test
+also requires the zero-mode compatibility of this equation. Arbitrary
+positive transverse data need not lift about a time-symmetric flat
+compact slice.
+
+\begin{prop}[An exact pure gauge test with the walls fixed]\label{prop:gauge}
+The second-order Einstein source obtained by moving the linear metric
+term to the left cannot by itself be a gauge-independent local stress
+on the physical solution space. This fails even for a flat slab with
+unchanged boundary data and with every order of the constraint satisfied.
+\end{prop}
+\begin{proof}
+Take $x^1,x^2,x^3$ tangential. Pull the flat metric back by $x^3\mapsto x^3+\epsilon f$, where $f$
+is independent of $x^3$ and time, smooth and supported away from
+the walls in the normal coordinate. Take $f$ periodic in the remaining
+torus variables and invariant under any required free translation by
+copying a small supported patch. The exact first change is
+$2\epsilon\,dx^3 df$ and the second is $\epsilon^2 df^2$.
+The full metric is flat for every $\epsilon$. The time-time quadratic
+Einstein coefficient built from the first change alone is therefore
+\[
+ -\tfrac12\mathcal R(df\otimes df)
+       =-\tfrac12\big((\Delta f)^2-|\partial^2 f|^2\big).
+\]
+The equality follows by two product derivatives. At a point take the
+only nonzero Hessian entries to be $f_{11}=1$ and $f_{22}=\pm1$.
+Both signs occur while the physical geometry is unchanged. The example
+changes gauge and makes no claim to preserve the transverse slice.
+It proves precisely why that choice or another relational prescription
+is needed for an unaveraged gravitational source.
+\end{proof}
+
+
+\section{A closed nonlinear graviton and wall system}\label{sec:areal}
+
+We next give an exact sector of \eqref{eq:action} in which one can
+both solve the constraints and retain a local gravitational energy.
+The independent metric for this Hilbert derivative is the metric of
+the two-dimensional quotient. The shape of each nine-torus orbit is
+a propagating field. No polarization frame or short-wave averaging
+is needed. We allow all $44$ components of a positive unimodular
+symmetric $9$ by $9$ matrix. The fields are invariant under the torus
+and have only one inhomogeneous spatial direction. This restriction
+is substantial.
+
+Take $I_{\rm rest}=0$, $C=G=0$, the independent form problem with zero
+boundary momentum, and no fermions. Put a gauge field with positive
+coupling on each of two timelike boundary components. This defines the
+Einstein--Yang--Mills boundary problem used in the rest of this section.
+All the solutions below obey the unreduced bulk and boundary equations
+of that problem. We do not impose the higher curvature wall action.
+An imposed topological boundary condition would also require its
+global trivialization, not just a local calculation of its four-form.
+
+\subsection{The source seen by the quotient metric}
+
+Use unit coordinate torus volume, vanishing twists, base metric $h$
+of signature $(-,+)$, and
+\begin{equation}\label{eq:orbit}
+ g=h_{ab}dx^a dx^b+H_{ij}dy^i dy^j,\quad
+ H=r^{2/9}M,\quad \det M=1,\quad
+ J_a=M^{-1}\partial_a M,\quad r>0 .
+\end{equation}
+Thus $r$ is the orbit volume. Use $\langle X,Y\rangle=\operatorname{tr}(XY)$
+on traceless $M$-self-adjoint endomorphisms, which is positive definite
+by conjugation with $M^{1/2}$. In particular $\|J\|^2=\tr J^2$ in
+one real direction. The signed contraction on base indices uses $h$.
+
+\begin{thm}[Exact Hilbert tensor of the propagating shapes]\label{thm:shape}
+Before fixing the base coordinates, the gravitational action per coordinate
+torus volume equals
+\begin{equation}\label{eq:reduced}
+ \frac1{2\kappa^2}\int\left(rR_h+\frac89\frac{|\nabla r|^2}{r}
+       -\frac r4\tr(J_aJ^a)\right)\dd V_h
+       +\frac1{\kappa^2}\sum_j\int r k_h\dd\tau .
+\end{equation}
+Here $k_h$ is the trace of extrinsic curvature of the boundary worldline,
+and time-end terms are suppressed. The metric derivative of the shape
+term at fixed $r,M$ gives
+\begin{equation}\label{eq:theta}
+ \Theta_{ab}=\frac r{4\kappa^2}\left\{\tr(J_aJ_b)
+                  -\tfrac12 h_{ab}\tr(J_cJ^c)\right\}.
+\end{equation}
+In particular $\Theta_{UU}=r(\|J_U\|^2+\|J_n\|^2)/(8\kappa^2)$
+for an orthonormal timelike and spacelike pair. The base equation is
+\begin{equation}\label{eq:base}
+ h_{ab}\Box_h r-\nabla_a\nabla_b r+
+ \frac{8}{9r}\left(r_a r_b-\tfrac12 h_{ab}|\nabla r|^2\right)
+                 =\kappa^2\Theta_{ab}.
+\end{equation}
+Its trace is $\Box_h r=0$. The bulk shape equation is
+$\nabla_a(rJ^a)=0$.
+\end{thm}
+
+\begin{proof}
+Write $L_a=H^{-1}\partial_aH$. The extra connection entries are
+$\Gamma^i{}_{aj}=(L_a)^i{}_j/2$ and
+$\Gamma^a{}_{ij}=-\partial^a H_{ij}/2$. Substitution gives
+\[
+ R^{(11)}_{ab}=R_{ab}(h)-\nabla_a\nabla_b\log r
+                      -\tfrac14\tr(L_a L_b),\qquad
+ (H^{-1}\operatorname{Ric}_{\rm tor})^i{}_j
+                 =-\tfrac1{2r}\nabla_a(r L^a)^i{}_j .
+\]
+Mixed components vanish. Since $\tr L_a=2\partial_a\log r$, the
+scalar is $R_h-2\Box_h r/r+8|\nabla r|^2/(9r^2)-\tr(J_aJ^a)/4$.
+The extra surface derivative cancels the $n(\log r)$ in
+$K=k_h+n(\log r)$. Direct inverse-metric variation gives
+\eqref{eq:theta} and \eqref{eq:base}, using that the two-dimensional
+Einstein tensor vanishes. The shape equation follows from the
+trace-free orbit equation or by varying $M$ with trace-free logarithmic
+increment, since the commutator term vanishes under the contracted trace.
+The remaining volume equation follows from the base diffeomorphism
+identity wherever $dr\ne0$ once the base and shape equations hold.
+Equivalently use the displayed Ricci equations and the contracted
+Bianchi identity. The mixed equations lost by setting the twists to
+zero have already been checked.
+\end{proof}
+
+\subsection{The charged walls}
+
+Use proper time $\tau$ and future unit tangent $U$ on a boundary
+worldline. For each of finitely many orthogonal commuting gauge
+generators use either a homogeneous electric field or a time-independent
+simple magnetic two-form on the torus. Only as many directions as the
+chosen gauge algebra admits are needed. One electric generator at
+each wall suffices for the wave construction. Magnetic periods, if
+used, must be those of an allowed bundle. For one electric direction
+the field equation integrates to $q^i=r H^{ij}F_{\tau j}/e^2$ constant.
+For a magnetic direction $F=B$ take a nonzero constant decomposable
+two-form. The magnetic equation holds by tangential homogeneity with no
+electric component. The gauge Gauss laws and the Bianchi identities
+are then automatic, and the spatial momentum density on the wall is zero.
+Orthogonality of colors eliminates mixed terms. In particular
+$\operatorname{tr} F\wedge F=0$ for these lists.
+
+Let $\rho_l$ be a channel energy, $p_l$ its mixed orbit pressure
+matrix, and $\Pi_l$ the $H$-orthogonal projector specified below.
+The norms of two-forms include $1/2$. Directly by \eqref{eq:wall},
+\begin{align}
+ \rho_E&=\frac{e^2}{2r^2}q^t H q,&
+      p_E&=\rho_E(I-2\Pi_E),&\Pi_E&=\operatorname{proj}_{q},\nonumber\\
+ \rho_B&=\frac{|B|_H^2}{2e^2},&
+      p_B&=\rho_B(2\Pi_B-I),&
+      \Pi_B&=\operatorname{proj}_{\operatorname{im}(H^{-1} B)} .
+                                                        \label{eq:colors}
+\end{align}
+The second projector has rank two. These formulas follow also by
+varying at fixed electric momentum after the Legendre transform.
+Substitution of the electric solution into the untransformed Lagrangian
+would reverse its work. Write
+\[
+ \rho=\sum_l\rho_l,\qquad p=\sum_l p_l,\qquad
+ \bar p=\tr(p)/9,\qquad D=(p-\bar p I)/(2\rho).
+\]
+Assume positive energy on each wall. Thus $D$ is the convex combination
+with weights $f_l=\rho_l/\rho$ of
+$D_E=I/9-\Pi_E$ and $D_B=\Pi_B-2I/9$. Differentiation of
+\eqref{eq:colors} along the wall gives exactly
+\begin{equation}\label{eq:fluid}
+ U\log\rho=-(1+\bar p/\rho)U\log r-\tr(D J_U).
+\end{equation}
+For instance the logarithm of the magnetic norm square contributes
+$-4U\log r/9-\tr(\Pi_B J_U)$ by variation on its two-plane.
+
+\begin{prop}[Every component of the wall equation]\label{prop:wallfull}
+Where $Ur\ne0$, the complete gravitational junction in this sector is
+equivalent to
+\begin{equation}\label{eq:junction}
+ n\log r=\kappa^2\rho,\qquad J_n=4\kappa^2\rho D .
+\end{equation}
+The resulting exchange law is
+\begin{equation}\label{eq:exchange}
+ U(r\rho)+\bar p\,Ur=-\Theta_{Un}.
+\end{equation}
+\end{prop}
+\begin{proof}
+In the wall rest frame the orbit block of the mixed second fundamental
+form is $(n\log r) I/9+J_n/2$. Its trace is the $UU$ component of
+$K_{ab}-K\gamma_{ab}$ with both indices down. Its trace-free part gives
+the second equation. The remaining mixed entries vanish. The residual
+after these equations has only an isotropic orbit block $bI$.
+The contracted Codazzi equation in a vacuum bulk and wall conservation
+\eqref{eq:fluid} give zero tangential divergence of the residual.
+Its time component is $-b\,U\log r$, so $b=0$. This supplies the
+wall acceleration equation. It cannot be discarded when $Ur=0$.
+Finally $\Theta_{Un}=r\rho\tr(J_U D)$ by the shape junction.
+\end{proof}
+
+\subsection{The constraints in orbit-volume time}
+
+On an expanding region with timelike volume gradient set $t=r$ and
+choose its harmonic conjugate $z$ so that
+$h=e^{2A}(-dt^2+dz^2)$. We construct solutions directly on a strip
+$Z_-(t)\le z\le Z_+(t)$, $t\ge t_0>0$. Set $v_j=Z'_j$, and let
+$\sigma=-1,+1$ at the left and right walls respectively. Equations
+\eqref{eq:base} and \eqref{eq:junction} become
+\begin{align}
+ &\partial_t(tJ_t)-\partial_z(tJ_z)=0,\qquad
+     \partial_tJ_z-\partial_zJ_t=-[J_t,J_z],                \label{eq:wave}\\
+ &A_t=-\frac4{9t}+\frac t8(\|J_t\|^2+\|J_z\|^2),\qquad
+     A_z=\frac t4\tr(J_tJ_z),                             \label{eq:constraints}\\
+ &v_j=\sigma\tanh w_j,\qquad
+     \sinh w_j=\kappa^2 t e^A\rho_j,\qquad
+     J_z+v_j J_t=\frac{4v_j}{t}D_j .                     \label{eq:speed}
+\end{align}
+Indeed $n=\sigma e^{-A}(1-v_j^2)^{-1/2}(v_j\partial_t+\partial_z)$.
+The second equation of \eqref{eq:wave} is the matrix identity for
+$M^{-1}dM$. It makes \eqref{eq:constraints} compatible by cyclicity of
+trace and the first equation. These are the matrix-valued orbit
+equations in the spirit of the
+\href{https://arxiv.org/abs/gr-qc/0206083}{polarized Gowdy reduction},
+here with moving timelike endpoints. The interior equations already
+reconstruct the local tensor,
+\[
+ \kappa^2\Theta_{tt}=\kappa^2\Theta_{zz}=A_t+4/(9t),\qquad
+ \kappa^2\Theta_{tz}=A_z.
+\]
+The volume fixes the clock and $e^{-2A}=-|\nabla r|_h^2$. In
+particular the definition of $w_j$ uses geometric data. The rapidity
+is relative to the volume foliation.
+
+
+\section{What the motion of a charged wall measures}\label{sec:motion}
+
+Put $C_0=A+(4/9)\log t$ in this section only. A dot denotes differentiation
+in $t$ following the indicated wall. Set
+\[
+ X=J_t+vJ_z,\quad J_{\rm in}=J_t-\sigma J_z,\quad
+ J_{\rm out}=J_t+\sigma J_z,\qquad
+ {\cal V}=\sum_l f_l\|D_l-D\|^2 .
+\]
+The incoming characteristic travels from the bulk to the wall.
+All these norms are computed at the instantaneous shape.
+
+\begin{thm}[A sharp wall law]\label{thm:monotone}
+Every smooth solution satisfies
+\begin{align}
+ J_{\rm out}-4D/t&=e^{-2w}(J_{\rm in}-4D/t),               \label{eq:reflect}\\
+ \frac{d}{dt}\log(t^3\sinh w)
+     &=\frac t8 e^{-2w}\|J_{\rm in}-4D/t\|^2+
+                                \frac2t{\cal V}.          \label{eq:mono}
+\end{align}
+Consequently $t^3\sinh w$ is nondecreasing. At a single-channel wall
+the metric clock and motion determine exactly the squared incoming
+deviation from $4D/t$. For mixed walls the known channel variance must
+first be removed. Constancy on an interval requires identical active
+$D_l$ and $J_z=0$, $J_t=4D/t$ along that interval, and these conditions
+suffice.
+\end{thm}
+
+\begin{proof}
+By \eqref{eq:speed}, $J_z=-v(J_t-4D/t)$, giving
+\eqref{eq:reflect} and $X-4D/t=(1-v^2)(J_t-4D/t)$.
+Equations \eqref{eq:constraints} and \eqref{eq:fluid} give
+\[
+ \dot C_0=\frac t8\left(\|X\|^2+
+               \frac{v^2}{1-v^2}\|X-4D/t\|^2\right),\qquad
+ (\log\sinh w)^{\displaystyle\cdot}
+   =\dot C_0-\tr(DX)-\frac{4/9+\bar p/\rho}{t}.
+\]
+Complete the square in $X$. The electric channel has
+$(\bar p_l/\rho_l,\|D_l\|^2)=(7/9,8/9)$, the magnetic channel
+$(-5/9,14/9)$. In either case $4/9+\bar p_l/\rho_l+2\|D_l\|^2=3$.
+Average and subtract $2\|D\|^2$ to obtain the variance correction.
+The square is $t\|X-4D/t\|^2/(8(1-v^2))$, as claimed.
+\end{proof}
+
+\paragraph{Equality is attained with two nonzero wall fields.}
+Take aligned single electric charges along the first axis and set
+\[
+ M=\operatorname{diag}(t^{-32/9},t^{4/9},\ldots,t^{4/9}),\quad
+ e^A=a_*t^{4/3},\qquad
+ Z'_j=\sigma_j c_j/\sqrt{t^6+c_j^2},\quad
+ c_j=\kappa^2 a_* e_j^2 |q_j|^2/2 .
+\]
+Here $|q_j|$ is the coordinate amplitude. Then $tJ_t=4D$,
+$J_z=0$, $\rho_j=e_j^2|q_j|^2 t^{-16/3}/2$ and $\sinh w_j=c_jt^{-3}$.
+Direct substitution verifies every equation. In proper bulk time
+the Kasner exponents are $-5/7$, eight copies of $1/7$, and $4/7$ in
+the interval direction. Both Kasner sums are one. The wall energies
+are positive, the interval expands and the future coordinate travel
+of each endpoint is finite. No negative-tension wall was introduced.
+
+\subsection{Global evolution of the expanding strip}
+
+\begin{thm}[Arbitrary smooth compatible waves]\label{thm:global}
+Prescribe a positive initial interval length, smooth positive unimodular
+shape and tangent velocity there, and one initial value of $A$.
+Integrate the spatial constraint for $A$. Use the charges of
+\eqref{eq:colors}, positive in total at each wall. Require the initial
+corner conditions obtained by differentiating \eqref{eq:speed} to
+every order with the evolution equations. Then the expanding strip
+has a unique smooth solution for every finite $t\ge t_0$ in these
+coordinates. Its shapes need not commute at different points.
+There is no assertion of past extension through $t=0$. Future affine
+length is treated in Section~\ref{sec:affine}.
+\end{thm}
+
+\begin{proof}
+We include details of the continuation argument because a solution of
+the bulk wave equation with a prescribed boundary trajectory would
+not prove this statement.
+
+\paragraph{Local construction.}
+Give the space of shapes the metric $\tr((M^{-1}dM)^2)$.
+In local coordinates $x$ on this space put $P_\pm=x_t\pm x_z$.
+The trace-free part of \eqref{eq:wave} is the wave map equation with
+the extra term $x_t/t$, as follows by varying its kinetic integral.
+In covariant notation it reads
+\begin{equation}\label{eq:null}
+ \nabla_{t\mp z} P_\pm=-(P_++P_-)/(2t),
+ \qquad \partial_{t\mp z}:=\partial_t\mp\partial_z .
+\end{equation}
+The connection term in coordinates is the same
+$\Gamma(x)(P_+,P_-)$ in both equations. Thus these are semilinear
+transports with smooth right sides. The conversion of the tangent
+vector $P_\pm$ to an endomorphism is $M^{-1}dM[P_\pm]$.
+Advance $x$ by $(P_++P_-)/2$, and $A$ by \eqref{eq:constraints}.
+Subtraction of the transports propagates
+$x_z=(P_+-P_-)/2$. The spatial constraint propagates by the compatibility
+already proved. On a growing strip one also needs these identities
+on newly entered points. In fixed strip coordinates below we evolve
+$x,A$ along the strip lines using their prescribed spatial derivatives.
+The defects then propagate along those lines from the initial interval.
+
+More explicitly, put $z=Z_-+y\,l$, $l=Z_+-Z_-$, $0\le y\le1$,
+$V=(1-y)v_-+yv_+$. Replace physical transports of speed $\pm1$
+by speeds $(\pm1-V)/l$. Advance $Z_j$ by \eqref{eq:speed} and use
+\[
+ x_t\big|_y=(P_++P_-)/2+V(P_+-P_-)/2,\qquad
+ A_t\big|_y=F+VG ,
+\]
+where $F,G$ are the two right sides in \eqref{eq:constraints}.
+Indeed $\partial_t|_y[x_y-l(P_+-P_-)/2]=0$ by subtraction.
+Once this vanishes, $\partial_t|_y[A_y-lG]=0$ follows from
+$\partial_tG=\partial_zF$ in physical coordinates.
+The boundary rule \eqref{eq:reflect} expresses the field entering the
+strip in terms of the exiting one and the boundary values of $x,A,t$.
+
+Here are details of a local integral iteration. Use a short time slab
+on which the chart ranges stay compact, the length stays bounded away
+from zero and $|v|\le1-\epsilon$. One may use the global matrix logarithm
+as chart. Freeze the speeds and transport sources at the previous
+iterate. Integrate the ordinary equations for the new $x,A,Z_j$ by
+the old right sides. Trace the transport characteristics backwards.
+An exiting trace is given directly by initial data and a source integral
+if the slab is shorter than a crossing. At a boundary hit use that
+new exiting trace and the new ordinary variables in the reflection
+rule, then the source integral on the remaining segment. No boundary
+value of the old transported field is copied without integration.
+
+For clarity about convergence, on a bounded Lipschitz ball the
+characteristic displacement of two iterations is at most
+$C\Delta t$ times the uniform distance of their inputs by the flow
+inequality. Transversality gives the same bound for the change of a hit
+time. The new ordinary variables and the exiting traces differ by at
+most this bound times a fixed constant, by Lipschitz continuity of
+initial data and sources. The boundary map is smooth on this range,
+so the entering traces have the same estimate. When one path hits
+the initial line and the other the boundary, split at the corner,
+where the assigned values agree. The resulting map contracts for
+small $\Delta t$. A uniform Lipschitz ball is obtained by the same
+flow estimates: for the exiting trace the bound is an initial-data
+constant plus $O(\Delta t)$ times the input Lipschitz bound, the
+ordinary time derivatives are bounded by the values, and the entering
+trace uses those two bounds multiplied by a fixed transversality
+constant. Spatial derivatives of the speeds use only $l,v_\pm$.
+Choose the ball first and then shorten the slab.
+
+For smoothness, differentiated transport integrals have the same
+structure. In particular the exiting spatial jets involve the initial
+jets and integrals of derivatives of the sources. At a wall obtain
+the entering time jets by differentiating the reflection and convert
+to spatial jets by the nonzero transport speed. The $k$th time jets
+of $x,A,Z$ use at most $k-1$ derivatives of the transported fields.
+Thus at order $k$ the highest unknowns enter linearly under the
+integrals, with an initial and lower-order bound and one bounded
+reflection factor on a short slab. This gives the derivatives by
+successive linear Volterra iteration (equivalently, difference quotients
+satisfy these equations with coefficients converging by the preceding
+order). At the characteristic from a corner the two jets agree by
+the compatibility conditions. These arguments give local smooth
+existence and uniqueness, and a continuation criterion involving
+finite chart range, positive length, bounded first shape derivatives
+and strict timelikeness on each finite time interval.
+
+\paragraph{A bound unaffected by the number of reflections.}
+Let $K_0$ be the maximum of both initial null norms and
+$4\sqrt{14/9}/t_0$. The norm in \eqref{eq:null} satisfies along each ray
+\[
+ \frac{d}{dt}\|P_\pm\|\le\frac{\|P_\mp\|-\|P_\pm\|}{2t}
+\]
+with upper right derivatives at zero. At each wall the entering
+field is a convex combination of the exiting field and $4D/t$,
+of norm at most $K_0$ for the latter. Comparison with the strictly
+increasing barrier $K_0+\epsilon(1+t-t_0)$, then $\epsilon\downarrow0$,
+bounds both norms by $K_0$ for all existing times. A first contact
+on an exiting ray is covered by the interior inequality and the other
+trace by convexity.
+
+Consequently the shape stays in a compact part of its target on every
+finite time interval. Indeed along each fixed $y$ its speed is bounded
+by $K_0$, so the logarithmic change of every quadratic form
+$b^t M b$ is bounded by $K_0$ times the elapsed time.
+The constraints bound $A$ there. The charges and \eqref{eq:speed}
+therefore keep $|v|$ strictly below one, uniformly on such an interval.
+The length never decreases and grows at most twice the elapsed time
+above its initial value. For higher derivatives, partition a putative
+finite existence interval into slabs shorter than a crossing, using
+these uniform bounds. The differentiated integral estimates above
+give a linear Gronwall bound at each order, successively. Thus no
+finite continuation obstruction occurs.
+\end{proof}
+
+Smooth corner conditions leave considerable freedom. Keep the explicit
+electric equality data near both ends and perturb $M$ and its velocity
+arbitrarily in the interior within the shape target. Integrating $A_z$
+can change the constant $a_*$ at the second end, but the collar solution
+exists for every such constant. Hence all corner conditions still hold.
+One can choose two noncommuting traceless symmetric directions there,
+or create a pure momentum wave with initially constant shape in space.
+For paired identical wall data a reflection of the interval accompanied
+by a tangential half shift is also allowed when the initial fields
+respect it, by uniqueness.
+
+
+\subsection{Can radiation permanently miss a receding wall?}
+
+\begin{thm}[Every orthogonal null ray reaches the opposite wall]\label{thm:horizon}
+On the expanding solutions of Theorem~\ref{thm:global},
+\[
+  t-Z_+(t)\longrightarrow+\infty,\qquad
+  t+Z_-(t)\longrightarrow+\infty .
+\]
+Thus every orthogonal null signal emitted into the strip reaches the
+other wall in finite orbit-volume time, however large the initial
+shape velocity. This includes mixed electric and magnetic channels.
+\end{thm}
+\begin{proof}
+Write $Y=\sinh^2 w$. Since $Y'=2Y[(\log(t^3\sinh w))'-3/t]$, $\mathcal V\le14/9$ and
+$Ye^{-2w}\le1/4$, \eqref{eq:mono} gives
+\begin{equation}\label{eq:rapidity}
+ \dot Y\le \frac{2}{9t}Y+\frac{t}{16}\|J_{\rm in}-4D/t\|^2 .
+\end{equation}
+The global null bound first gives $Y=O(1+t^2)$, which alone would
+allow a horizon. We improve it under the assumption of a horizon.
+
+On each wall $C_0$ is nondecreasing, with $\dot C_0\ge t\|X\|^2/8$.
+The fluid equation and Cauchy--Schwarz give, writing $u=\log(t/t_0)$
+and $D_0=C_0(t,Z_j(t))-C_0(t_0,Z_j(t_0))$,
+\[
+ |\log(\rho(t)/\rho(t_0))|\le C u+C\sqrt{uD_0}.
+\]
+Since $\log\sinh w=C_0+(5/9)\log t+\log(\kappa^2\rho)$,
+the first bound on $Y$ yields $D_0\le C(1+u)+C\sqrt{uD_0}$.
+Absorb half of $D_0$ to obtain $D_0=O(1+u)$.
+
+Suppose $t-Z_+(t)$ stayed bounded. The right-going characteristic
+ending at $(t,Z_+(t))$, followed backwards, either reaches the initial
+line or starts at the left wall at time $s$ satisfying
+$s-Z_-(s)=t-Z_+(t)$. All such starting times are bounded, since the
+left wall moves left. Along this ray
+\[
+ \frac{dC_0}{ds}=\frac{s}{8}\|P_+\|^2,\qquad
+ \left\|\nabla_{t+z}(\sqrt{s}\,P_-)\right\|
+                     =\frac{\|P_+\|}{2\sqrt{s}},
+\]
+where the covariant derivative is along the ray at time $s$.
+Consequently $\int s\|P_+\|^2\dd s=O(1+u)$ along it. Integrating
+the second identity with parallel transport and using
+$\int_{t_0}^\infty s^{-2}\dd s<\infty$ gives
+$\|J_{\rm in}\|^2=O((1+u)/t)$ at the right wall. Now
+\eqref{eq:rapidity} and the integrating factor $t^{-2/9}$ give
+$Y=O(t(1+u))$ there. But
+\[
+ 1-Z'_+(t)=1-\sqrt{Y/(1+Y)}\ge\frac1{2(1+Y)} .
+\]
+Its integral diverges, a contradiction. Interchange the two null
+directions for the other wall.
+\end{proof}
+
+\begin{cor}[Reconstruction from boundary histories]\label{cor:sideways}
+In the fixed torus labels, know the charges, initial separation,
+the two proper clocks as functions of $t$ and the two wall energy
+densities for all $t\ge t_0$. The induced shape history on the right
+wall alone then determines the metric and the listed field strengths
+up to the common origin of $z$.
+\end{cor}
+\begin{proof}
+The two wall speeds are
+$v_j=\sigma_j\kappa^2 t\rho_j\,d\tau_j/dt$, so both trajectories
+and the wall values of $A$ are known. On the right the shape derivative
+gives $X$ and the junction gives $J_z+vJ_t$. Their determinant is
+$1-v^2>0$, giving both null fields.
+
+The wave equation in target coordinates is a semilinear wave system
+in one space and one time dimension. It has uniqueness also from
+these timelike data in the region swept out by the two inward
+characteristics from the ends of a wall segment. For a point $P$
+use the two null lines from $P$ to the right wall, one forward and
+one backward. In the triangle bounded by these lines and the wall,
+integrate the difference of the two transport equations back to that
+wall, in the appropriate direction for each family. The shape difference
+is bounded by the integral of its spatial derivative at fixed $t$ to
+the wall. Each of these segments stays inside the triangle. In the
+coordinate $Z_+(t)-z$ the integration speeds are bounded away from
+zero on the compact triangle. The supremum of the differences at depth
+at most $s$ is therefore bounded by a constant times its integral from
+zero to $s$, and is zero. Integrate the constraints for $A$ from its
+wall value.
+
+The future line reaches the right wall by Theorem~\ref{thm:horizon}.
+The past line does so when $t+z\ge t_0+Z_+(t_0)$. Since
+$t+Z_-(t)\to\infty$, a whole sufficiently late slice is recovered.
+On the intervening finite strip the boundary reflection is invertible,
+with inverse slope $e^{2w}$ bounded on compact time intervals.
+The same short-slab uniqueness argument as in
+Theorem~\ref{thm:global}, run backwards on the known strip, recovers
+the earlier solution. This is an exact data theorem without a uniform
+conditioning claim.
+\end{proof}
+
+A scalar history cannot in general replace the labelled shape. For
+example take both electric charges along the first axis and an
+orthogonal signed permutation of the remaining axes. Conjugate an
+asymmetric interior shape perturbation by it. All scalar wall data
+and $A$ are unchanged. In a fixed marked basis the two shapes differ.
+The observation just proved uses the tensor, including its frame.
+
+
+\section{A gravitational stress surviving weak convergence}\label{sec:defect}
+
+There is a second, intrinsic way the waves enter the Einstein equation.
+A sequence of metrics may converge while their quadratic energies do
+not. In this sector the missing tensor and its reflection law can be
+calculated together. The limit below is classical, with a uniform
+first derivative bound. It differs from taking a Gibbs trace.
+
+\begin{thm}[Two positive radiation densities and their wall law]\label{thm:defect}
+Consider the solutions of Theorem~\ref{thm:global} with common initial
+interval, time and fixed nonzero channel lists, initial shape values
+in a common compact set, and uniformly bounded initial null norms and
+initial $A$ at one endpoint. On every bounded future time interval
+there is a common subsequence with locally uniform metric convergence
+up to the moving walls and $C^1$ convergence of their trajectories.
+The limit shape solves the same wave equation. Write $P_{\pm,k}$ for
+the sequence of characteristic fields and $P_\pm$ for those of its
+limit. There are bounded nonnegative functions
+\begin{equation}\label{eq:defect}
+ d_\pm=\mathop{\mathrm{w}^*\!-\!\lim}_{k\to\infty}t\|P_{\pm,k}\|^2
+                         -t\|P_\pm\|^2,\qquad
+       (\partial_t\mp\partial_z)d_\pm=0 .
+\end{equation}
+Here limits are in the interior with boundary traces as described below.
+In the physical coordinates $(t,z)$ the limiting base equation
+\eqref{eq:base} acquires, in addition to the smooth-form expression
+$\Theta[M]$ evaluated on the limit, the Hilbert stress defect
+\begin{equation}\label{eq:radiation}
+ \Theta^{\rm rad}=\frac1{16\kappa^2}
+ \left\{d_+(dt+dz)^{\otimes2}+d_-(dt-dz)^{\otimes2}\right\}.
+\end{equation}
+Equivalently the extra eleven-dimensional source has these base entries
+divided by $t$ and zero orbit and mixed entries. At either wall let
+$d_{\rm in}$ refer to the field arriving from the bulk. Then almost
+everywhere in wall time
+\begin{align}
+ d_{\rm out}&=e^{-4w}d_{\rm in},\qquad \Theta^{\rm rad}_{Un}=0,
+                                                        \label{eq:deft}\\
+ \frac{d}{dt}\log(t^3\sinh w)
+  &=\frac t8 e^{-2w}\|J_{\rm in}-4D/t\|^2+
+       \frac2t{\cal V}+\frac18e^{-2w}d_{\rm in}.           \label{eq:defw}
+\end{align}
+In particular the radiation missed by substituting the weak limit
+in the wall square has a specified sign and coefficient.
+\end{thm}
+
+\begin{proof}
+The uniform bounds in Theorem~\ref{thm:global} require no higher
+initial derivatives. They give uniform Lipschitz bounds on the metric
+variables on a fixed strip and strict timelikeness on finite time
+intervals. The speed law gives uniformly Lipschitz wall velocities.
+Compactness, a diagonal extraction and weak star compactness give
+the asserted uniform limits and bounded weak first derivatives.
+Positive quadratic defects follow by lower semicontinuity tested
+with nonnegative functions, using uniform convergence of the target
+metric. Work first on compact rectangles inside the limiting domain.
+
+\paragraph{The mixed product has no defect.}
+In target coordinates $x^i$ the functions
+$B x^i_k$, where $B=\partial_t^2-\partial_z^2$, are bounded by
+\eqref{eq:null} and the first derivative estimates. Thus they converge
+weak star to $B x^i$ after extraction. The identity
+\[
+ 2(x^i_{k,t}x^j_{k,t}-x^i_{k,z}x^j_{k,z})
+   =B(x_k^i x_k^j)-x_k^i Bx_k^j-x_k^j Bx_k^i
+\]
+passes to the limit by uniform convergence. The same identity holds
+for the limit by local mollification, since $Bx^i$ is bounded and
+the first derivatives converge strongly under mollification in local
+$L^2$. This handles every symmetric target contraction of opposite
+null derivatives, in particular the Christoffel term and the metric
+pairing. Hence the limiting shape satisfies the wave equation.
+
+\paragraph{The two squares travel.}
+By metric compatibility in \eqref{eq:null},
+\[
+ (\partial_t\mp\partial_z)(t\|P_{\pm,k}\|^2)
+                          =-\langle P_{+,k},P_{-,k}\rangle .
+\]
+The same equality holds for the limit: its coordinate fields are
+absolutely continuous along almost every transport line with bounded
+directional derivative by \eqref{eq:null}, so the chain rule applies.
+Subtract to get \eqref{eq:defect}. Expanding \eqref{eq:theta} in
+the null fields gives \eqref{eq:radiation}, with the same defect in
+the two diagonal entries. The volume variation of \eqref{eq:reduced}
+has no quadratic shape defect since it uses only the mixed product.
+Indeed after writing $h=e^{2A}\operatorname{diag}(-1,1)$ the curvature
+density is linear in the second derivatives of $A$ and the conformal
+factors cancel from the two other kinetic densities. The trace-free
+shape equation and the orbit-volume equation therefore have no added
+source. Varying $h$ at fixed $H$ integrates the eleven-dimensional
+base stress against orbit volume $t$, proving the conversion claimed.
+
+\paragraph{Identifying the traces.}
+Weak interior convergence by itself says nothing about the trace of
+a square. Here every coordinate null field and each weighted square
+has bounded derivative along its corresponding straight characteristic.
+It has a one-sided value on almost every transverse boundary line by
+integration along rays, since the characteristic intercept map on a
+wall has derivative bounded away from zero. The boundary values of
+the sequence converge weak star to these traces for the linear fields
+and to the traces of the \emph{weak squares} for the quadratic ones.
+Indeed integrate each transport equation against a smooth test on the
+moving strip with support away from the time ends. The volume integrals
+converge by interior convergence and the uniform bounds, discarding
+a strip of arbitrarily small measure near each wall. In the boundary
+integrals the factors are signed relative speeds $\pm1-v_j$ up to
+orientation, converging uniformly and bounded away from zero. Localize
+to one wall and divide by the limiting factor. The transport identity
+for the limit follows by integrating along the same straight lines.
+In particular there is no independent concentration measure on a wall.
+
+Pass to the limit in the affine relation \eqref{eq:reflect}, then
+in its square. All coefficients including the target metric and $D$
+converge uniformly. Subtracting the square of the limiting relation
+gives $d_{\rm out}=e^{-4w}d_{\rm in}$. Contraction of
+\eqref{eq:radiation} with $U,n$ is proportional to
+$(1+|v|)^2d_{\rm out}-(1-|v|)^2d_{\rm in}$, which vanishes.
+Taking distributional derivatives on the left of \eqref{eq:mono}
+and the just established trace limits on the right proves
+\eqref{eq:defw}. The linear shape junction passes by the same traces.
+For another check, the missing contribution in $\dot w$ is
+$|v|e^{-2w}d_{\rm in}/8$. In the wall acceleration
+$e^{-A}(1-v^2)^{-1/2}[\dot w+\sigma(v A_t+A_z)]$
+it cancels the contribution from the two metric constraints:
+$\sigma[v(d_++d_-)+d_+-d_-]/16=-|v|e^{-2w}d_{\rm in}/8$.
+Thus the new interior energy does not require adding a fictitious
+surface energy.
+\end{proof}
+
+\begin{cor}[A nonzero defect with a charged boundary]\label{cor:actual}
+There are smooth exact solutions in this class with the same initial
+shape values and the same initial base metric as the equality family,
+but a nonzero limiting radiation defect that reaches a wall.
+\end{cor}
+\begin{proof}
+At $t_0$ keep the spatially constant equality shape and add to $J_t$
+the velocity $E f(z)\cos(kz)$, where $E$ is a fixed unit diagonal
+trace-free matrix and $f$ is smooth and supported strictly inside the
+strip. Take $k\to\infty$. Then $J_z=0$, so the initial $A_z$ constraint
+and both collar data are unchanged. The initial weak velocity is the
+old one, and the two initial defects are $t_0 f^2/2$ by integration
+against tests. The proof of the trace assertion works on the initial
+line too, with unit relative speed. Thus these defects propagate along
+the straight rays until the first hit. To ensure a hit on a fixed
+finite interval take the support sufficiently near the right wall:
+on $[t_0,t_0+1]$ the common speed bound is strictly below one, depending
+only on the initial value bounds and $\|f\|_\infty$, independently of
+the support width and $k$. Choose the support inside the resulting
+positive travel margin. Equation \eqref{eq:defw} then has a strictly
+positive last term on a set of positive measure.
+\end{proof}
+
+
+\subsection{The converse with both moving boundaries}\label{sec:reverse}
+
+Call the effective system \eqref{eq:wave}, \eqref{eq:speed} and
+\eqref{eq:constraints} with $(d_++d_-)/16$ added to $A_t$ and
+$(d_+-d_-)/16$ to $A_z$, with transport \eqref{eq:defect} and
+reflection \eqref{eq:deft}. The transport equations make the new
+constraints compatible. The two null components of the effective
+energy are thus determined by their initial values and successive
+reflections once the geometry is known.
+
+\begin{thm}[Realization of both radiation streams]\label{thm:converse}
+At $t_0>0$ prescribe any smooth initial shape and tangent velocity,
+one initial value of $A$ at the left endpoint, and any two bounded
+measurable nonnegative initial densities $d_\pm$. Fix the wall lists
+as in Theorem~\ref{thm:global}. There are smooth solutions without
+extra radiation matter, with exactly those wall lists, admitting a
+subsequential weak limit solving the effective system with those initial
+data. Initial $A$ in the limit is the primitive of the \emph{effective}
+spatial constraint. If a smooth effective solution with the prescribed
+data exists on a finite interval, the approximations converge to it
+there in the sense of Theorem~\ref{thm:defect}, without passage to a
+subsequence. Thus every such smooth effective solution occurs.
+\end{thm}
+
+\begin{proof}
+We construct the initial data first.
+
+\paragraph{Independent initial energies.}
+Use logarithmic coordinates $x$ on the target. Along the given shape
+choose a smooth unit vector $E(z)$ for the target metric. Choose
+smooth uniformly bounded amplitudes $a_{\pm,m}$, compactly supported
+in the interior, converging in $L^2$ to $(2d_\pm/t_0)^{1/2}$. Write
+$u_\pm=a_{\pm,m} E\cos(k_m z)$. Add $(u_++u_-)/2$ to the initial
+coordinate velocity, and add to the initial coordinate position
+\[
+       \frac{(a_{+,m}-a_{-,m})E}{2k_m}\sin(k_m z).
+\]
+Choose $k_m\to\infty$ so the differentiated amplitude error is $o(1)$
+uniformly. The null fields then differ by $u_\pm+o(1)$ respectively.
+The coordinate perturbation tends uniformly to zero, so the changing
+target metric introduces no error in the limiting squares. The linear
+increments tend weak star to zero and their squared norms to $d_\pm/t_0$
+by the double-angle identity and the $L^2$ approximation of amplitudes.
+These limits follow first against bounded tests by the oscillatory
+integral lemma and then against all $L^1$ tests by uniform boundedness.
+The effective spatial constraint follows by taking the difference of
+the two null squares. Its initial primitives converge uniformly by
+equicontinuity and weak convergence. Independent choices of phase are
+unnecessary.
+
+\paragraph{Exact collars, including mixed colors.}
+We justify the corner conditions without constraining the desired
+limiting data. At either endpoint choose the prescribed initial value
+of $M$. For any initial $A=a$ in a compact interval there is an
+analytic wall germ solving the original equations, with this shape
+and value of $A$ at the corner. Indeed prescribe along the wall
+\[
+ M^{-1}\dot M=4D(M,t)/t,\qquad
+ \dot A=-4/(9t)+2\|D(M,t)\|^2/t,\qquad
+ Z'=\sigma\tanh(\operatorname{arsinh}(\kappa^2 t e^A\rho)).
+\]
+These analytic ordinary equations stay on the shape target. Assign
+$J_z=0$ there, so $J_t=4D/t$. This gives the required noncharacteristic
+analytic Cauchy data for the shape wave equation: in coordinates
+$(t,z-Z(t))$ the coefficient of the second normal derivative is
+$v^2-1\ne0$. The Cauchy--Kowalevski theorem gives a local analytic
+solution on both sides. Integrate the compatible constraints from
+the corner. Their tangential derivative agrees with the assigned
+$\dot A$, hence all wall conditions hold. The analytic construction
+has a common small neighborhood and continuous dependence for $a$
+in a compact interval, by applying the analytic theorem with $a$ as
+a parameter locally and using a finite subcover.
+
+Take collars of widths tending to zero, disjoint from the oscillatory
+supports. Join their initial positions and velocities to the preceding
+data by smooth cutoffs in the logarithmic chart. Initial positions
+agree at the endpoint, hence their difference in a collar of width
+$\delta$ is $O(\delta)$, and the cost in spatial first derivatives is
+bounded uniformly. Velocities require only a uniform value bound.
+For the left germ use the assigned initial $A$. At the right allow
+$a$ to range one unit either side of the desired limiting right value.
+The integrated initial spatial constraint from the left gives a continuous
+function of $a$ converging uniformly to that limiting value: the
+right collar costs only $O(\delta)$ and the remainder was already
+controlled. By the intermediate value theorem it equals $a$ for
+some choice. Thus the actual integrated metric matches the analytic
+germs throughout both end collars. All corner conditions hold exactly.
+The shrinking collars change none of the weak data.
+
+Apply Theorems~\ref{thm:global} and~\ref{thm:defect}, including the
+initial trace argument, to get the asserted effective solution.
+
+\paragraph{Uniqueness against a smooth solution.}
+For detail, straighten both strips to $0\le y\le1$ as in
+Theorem~\ref{thm:global}. Append the two radiation transports, with
+boundary multiplier $e^{-4w}$. The unknowns are the shape, its null
+fields, $A$, the endpoints and the two radiation densities. The metric
+and endpoint equations along fixed $y$ use only their values, with
+the added terms in the two constraints. On a compact time slab all
+values are bounded and all boundary speeds strictly subluminal.
+Subtract the smooth equations from the weak equations, transporting
+the differences along the weak speeds. The extra terms are speed
+differences times spatial derivatives of the smooth solution. Thus
+all transport sources in the difference system cost at most a fixed
+constant times the supremum difference of the unknowns. The same
+bound holds for the ordinary right sides. These transport statements
+hold along almost every characteristic by the bounded right sides
+and the affine Lipschitz speeds in $y$.
+
+Start with equal data. On a slab shorter than a crossing, both exiting
+trace differences are at most $C\Delta t$ times the essential supremum
+difference, by integration from the bottom. The same holds for the
+continuous ordinary variables. The boundary maps are Lipschitz in
+these quantities and the exiting traces, so the entering differences
+obey the same estimate with an enlarged constant. Integrating back
+to the bottom or the entering wall gives $B\le C'\Delta t\,B$
+for the supremum difference $B$. Shortening and iterating proves
+uniqueness throughout the smooth interval. Compactness then gives
+convergence of the full sequence.
+\end{proof}
+
+For context, the two directions of the high-frequency problem in
+vacuum general relativity are discussed by
+\href{https://arxiv.org/abs/2404.07659}{Huneau and Luk}. Compare
+\href{https://arxiv.org/abs/2403.03470}{their generalized wave
+coordinate result} and the
+\href{https://arxiv.org/abs/2506.21779}{reverse construction under
+circle symmetry}. Our argument uses the two characteristic families
+of the orbit quotient. It also imposes moving charged junctions on
+each approximant and follows the quadratic boundary traces. It does
+not assert a general higher-dimensional boundary version of those
+theorems.
+
+
+\section{Which quantum derivative would finish the identification?}\label{sec:quantum}
+
+The sources in \eqref{eq:splitconstraint}, \eqref{eq:theta} and
+\eqref{eq:radiation} are operationally distinct. In particular the
+positive last tensor is produced by classical waves. There is no
+positivity implication for a renormalized zero-point energy. We now
+isolate the missing terms in a quantum calculation with constraints.
+
+\begin{prop}[Variation of a physical trace]\label{prop:trace}
+At a finite regulator let $s$ vary an independent external metric or
+wall source, with a differentiable orthogonal physical projector $P_s$
+of constant rank and a differentiable Hermitian $H_s$ on a fixed
+finite-dimensional space. Write $U_s$ for an isometry onto its range,
+$K_s=U_s^* H_s U_s$, and include a positive scalar normalization
+$m_s(b)$ in $Z_s=m_s(b)\tr e^{-bK_s}$. With brackets taken in the
+normalized compressed Gibbs state,
+\begin{align}
+ \partial_s(-b^{-1}\log Z_s)
+ ={}&\langle U_s^* H'_s U_s\rangle
+ +2\operatorname{Re}\langle U_s^*H_s(1-P_s)P'_sU_s\rangle
+ -b^{-1}\partial_s\log m_s(b).                            \label{eq:trace}
+\end{align}
+In particular preservation of the physical subspace by $H_s$ kills
+the middle term. A change of frame within it makes no contribution.
+\end{prop}
+\begin{proof}
+Differentiate $P_sU_s=U_s$ and $U_s^*U_s=I$. Thus
+$U'_s=P'_s U_s+U_s B_s$ for $B_s$ anti-Hermitian and
+$P_s P'_s P_s=0$. The two frame terms give $[K_s,B_s]$ whose
+thermal trace vanishes. Duhamel differentiation of the exponential
+and cyclicity give \eqref{eq:trace}. For example if
+$P_s=\operatorname{proj}\ker L_s$ with $L_s$ surjective, the normal
+velocity is $P'_s U_s=-L_s^*(L_s L_s^*)^{-1}L'_s U_s$ by
+differentiating the constraint. Boundary rows of $L_s$ enter exactly
+like bulk rows.
+\end{proof}
+
+\paragraph{A fixed constraint can still change the quadratic kernel.}
+Here is the corresponding issue before forming a Gaussian determinant.
+In a finite-dimensional real stationary problem impose
+$F_s(x)=0$ with full row rank and use the Lagrangian
+$I_s(x)+\lambda_s\cdot F_s(x)$ at a critical branch $x_s$. In an
+orthonormal basis $V_s$ of the tangent kernel the physical Hessian is
+\begin{equation}\label{eq:hess}
+ Q_s=V_s^t\left(I_{s,xx}+\sum_j\lambda_{s,j} F^j_{s,xx}\right)V_s .
+\end{equation}
+Indeed differentiating a feasible curve twice eliminates the
+acceleration against $I_{s,x}=-\lambda_s^t F_{s,x}$. If $Q_s>0$
+and the remaining prefactor is $J_s>0$, the negative log Gaussian
+weight has derivative $\tfrac12\tr(Q_s^{-1}Q_s')-\partial_s\log J_s$.
+This follows by diagonal Gaussian integration. Differentiation of
+\eqref{eq:hess} is along the whole branch. For example,
+$F=y-sx^2/2$ and $I=x^2/2+\lambda y$ have the same origin,
+tangent line and ambient Hessian for all $s$, but the restricted
+Hessian is $1+s\lambda$. Knowing the transverse propagator at $s=0$
+does not determine its metric derivative. This is one reason the
+restricted \S157 calculation cannot silently stand for the entire
+one-loop determinant. Ghost, fermion and zero-mode factors, if present,
+must be included with their own measures and signs.
+
+\begin{prop}[A remaining external-source ambiguity]\label{prop:improve}
+Even on a dynamical constrained field space, all physical measurements
+performed with one external source switched off can fail to determine
+the Hilbert response to that source. A generally covariant example
+exists for both a bulk and an intrinsic wall probe.
+\end{prop}
+\begin{proof}
+Distinguish the external metric $\bar g$ from the dynamical integration
+variables. Add to one coupling prescription the term
+$\lambda\int\sqrt{|\bar g|}\,\bar R\,O$ on a flat reference laboratory,
+where $O$ is a scalar of the dynamical fields independent of $\bar g$
+and the variations have compact interior support. At the flat source
+this functional vanishes identically for every history, so even its
+derivatives in dynamical directions there vanish. The change in the
+external Hilbert derivative at that source is
+\[
+ 2\lambda(\partial_A\partial_B-\eta_{AB}\Box)O .
+\]
+This follows by integrating the linear scalar curvature variation
+twice. It is identically conserved. Its time-time component integrates
+to zero for periodic data or vanishing boundary flux. For a nonconstant
+spatial Fourier component of $O$ it has a nonzero local matrix element
+whenever that component does. The same computation on a flat wall with
+its intrinsic probe metric gives an independent surface improvement.
+One can already take a prescribed scalar profile in the probe apparatus,
+transforming it as a scalar. If the external metric is identified with
+the fluctuating metric inside the action, the added term generally
+changes the dynamics. This example then ceases to be an equivalence.
+\end{proof}
+
+There is also a simpler bookkeeping freedom even with the \emph{total}
+action fixed. Adding a functional to the part called gravity and
+subtracting it from the part called matter moves the separately named
+Hilbert tensors by opposite derivatives, including their surface terms.
+It leaves the total equations and every solution unchanged. This does
+not license a change in a specified microscopic probe.
+
+\paragraph{Answer for the compact-state problem.}
+For an independent lapse coupled as in \S157 at fixed additive metric
+mean the quadratic answer in that chart is $(77,20,2)$. Neither
+polarization prescription gives it. For the full dynamical metric,
+the total interior lapse derivative on a solution is the vanishing
+constraint, accompanied by its surface equation. For invariant
+propagating shapes the quotient Hilbert tensor is
+\eqref{eq:theta}, augmented in a weak limit by \eqref{eq:radiation}.
+These facts do not pick a gauge-independent local graviton operator
+from the two thermal candidates.
+
+For the original eleven-dimensional quantum state the unsupplied
+calculation is the response to a specified physical metric probe,
+including the constraint and boundary data in \eqref{eq:work}, the
+change of the physical quadratic form and measure, and the interacting
+state with all spatial modes. The expanding solutions here are outside
+the stationary thermal ansatz. They do not contain the magnetic
+background of the compact-state example or its supersymmetric wall
+completion. An absolute prediction for that state requires a
+renormalized bulk and wall action and an actual implementation of its
+constraints. In particular neither the sign of its local gravitational
+source nor an M-theory vacuum follows from the present results.
+
+\clearpage
+\section{No loss of future affine time}\label{sec:affine}
+
+Global orbit-volume time and unbounded affine time are different
+assertions. The danger is a particle with momentum in a shrinking
+orbit direction, travelling almost parallel to a null characteristic of
+the base. An estimate on the time component of its velocity alone loses
+a factor near that characteristic. The sum of two square roots removes
+the loss.
+
+\begin{thm}[A dimension-dependent affine estimate]\label{thm:affine}
+For the smooth expanding solutions of Theorem~\ref{thm:global} let
+$\lambda$ be an affine parameter on a future causal geodesic, with
+specular reflection at impacts. Write $E=dt/d\lambda$,
+$s=dz/dt$ and $\mathcal L=E(1+\sqrt{1-s^2})$.
+Then $t^{-8/9}\mathcal L$ is nonincreasing. In particular
+\begin{equation}\label{eq:length}
+ \lambda(t)-\lambda(t_0)\ \ge\
+ \frac{9t_0}{\mathcal L(t_0)}
+          \left[(t/t_0)^{1/9}-1\right].
+\end{equation}
+This includes all orbit momenta. The estimate holds also for smooth
+effective solutions with either or both nonnegative radiation streams.
+It needs no upper bound on their size. In orbit dimension $d$ the
+exponents are $1-1/d$ and $1/d$, with prefactor $d$ in place of $9$,
+provided the same block metric and the null inequalities below hold
+and the walls recede. No wall is required for the interior estimate.
+\end{thm}
+
+\begin{proof}
+Set $c=(d-1)/(2d)$ and $P_\pm=J_t\pm J_z$, identifying tangent
+vectors with endomorphisms. All we require from the field equations is
+\begin{equation}\label{eq:nullcone}
+ A_t\pm A_z\ge -c/t+(t/8)\|P_\pm\|^2 .
+\end{equation}
+This follows from \eqref{eq:constraints}, including the nonnegative
+correction in \eqref{eq:radiation}. More generally it follows directly
+from $\operatorname{Ric}^{(d+2)}(\partial_t\pm\partial_z,
+\partial_t\pm\partial_z)\ge0$ by the base Ricci formula of
+Theorem~\ref{thm:shape}, with $H=t^{2/d}M$. In fact the null Ricci
+component equals $2(A_t\pm A_z)/t+2c/t^2-\|P_\pm\|^2/4$.
+
+The conserved torus covector is $p=H\,dy/d\lambda$. Write
+$m^2=-g(V,V)$ for the affine tangent $V$, $Q=p^t H^{-1}p$,
+and $E_\pm=E(1\pm s)$. Then $E_+E_-=e^{-2A}(m^2+Q)$.
+First assume $m^2+Q>0$. Set $f=Q/(m^2+Q)$ and let $B$ be the
+$H$-orthogonal projector onto $H^{-1}p$ minus $I/d$ for $p\ne0$.
+Then $\|B\|^2=2c$. Take $B=0$ for $p=0$. Put
+$L_\pm=2/(d\,t)+\tr(BP_\pm)$. The geodesic equations give
+\begin{equation}\label{eq:affnull}
+ \frac{d}{dt}\log E_\pm
+ =-(1\pm s)(A_t\pm A_z)-\frac f2(1\mp s)L_\mp .
+\end{equation}
+Indeed the orbit terms in the two affine accelerations are
+$-e^{-2A}Q(2/(d\,t)+\tr(BJ_t))/2$ and
+$e^{-2A}Q\tr(BJ_z)/2$ for nonzero $p$, and vanish otherwise.
+
+Let $a=\sqrt{1+s}$, $b=\sqrt{1-s}$ and $\alpha=a/(a+b)$.
+Since $2\mathcal L=(\sqrt{E_+}+\sqrt{E_-})^2$, take weights
+$\alpha,1-\alpha$ on \eqref{eq:affnull}. The negative squares in
+\eqref{eq:nullcone} control the opposite linear terms. For instance
+the $P_+$ terms are bounded by
+\[
+ -\frac{t\alpha a^2}{8}\|P_+\|^2
+ -\frac{f(1-\alpha)a^2}{2}\tr(BP_+)
+ \ \le\ \frac{cf^2}t\,\frac{(1-\alpha)^2a^2}{\alpha}.
+\]
+Add the other sign. The three coefficients are
+\[
+ \alpha a^2+(1-\alpha)b^2=2-ab,\quad
+ \frac{(1-\alpha)^2a^2}{\alpha}
+     +\frac{\alpha^2b^2}{1-\alpha}=ab,\quad
+ \alpha b^2+(1-\alpha)a^2=ab .
+\]
+Consequently
+\begin{equation}\label{eq:sharpclock}
+ t\frac{d}{dt}\log\mathcal L
+ \le 2c-ab\{c(1-f^2)+f/d\}\le 2c .
+\end{equation}
+If $m=p=0$ the ray has $s=\pm1$ and the nonzero null component
+satisfies the bound directly. At an impact the change of the tangent
+vector $V$ is $-2g(V,n)n$. Here $g(V,n)\ge0$ and the outgoing
+wall normal has $n^t\ge0$. Thus $E$ cannot increase, and
+$\mathcal L-E=e^{-A}\sqrt{m^2+Q}$ is unchanged. Integrate
+$d\lambda/dt\ge1/\mathcal L$ to finish.
+\end{proof}
+
+In the general class \eqref{eq:nullcone} the exponent is optimal.
+On a periodic base with constant $M$ and $A=-c\log t$, the vacuum
+equations hold and an orthogonal null ray has $E$ proportional to
+$t^{2c}$. This sharpness example does not impose charged endpoints.
+For the classical closed three-dimensional spatial Gowdy problem
+compare \href{https://arxiv.org/abs/1403.6252}{LeFloch and Smulevici}.
+The proof here uses the null inequalities pointwise and requires
+neither a late-time expansion of the waves nor diagonal orbit metrics.
+
+\subsection{What is meant by continuation at a wall?}
+
+A spacetime with timelike boundary admits geodesics that end on it.
+Continuation calls for a boundary rule. At accumulating tangencies
+we allow a continuous inward normal reaction supported on contact.
+
+\begin{prop}[Continuation including grazing]\label{prop:grazing}
+Every initial causal direction into the closed strip admits a future
+continuation for all $t$, affine on free segments, with elastic jumps
+and at most a nonatomic measure of normal reaction at tangency.
+Every such continuation obeys \eqref{eq:length}. For timelike data the
+ordinary specular trajectory has only finitely many collisions on each
+compact time interval and needs no grazing convention, provided it
+starts in the interior or strictly into the strip. The latter assertion
+uses the wall stresses of \eqref{eq:colors}.
+\end{prop}
+\begin{proof}
+Orthogonal null rays have a positive time between successive hits on
+a compact slab by the positive width. Otherwise put $s=\tanh u$.
+The free equation for $u$ is the half difference of \eqref{eq:affnull},
+\[
+ u'=F(t,z,u)=-A_z-s A_t+
+ \tfrac f2\{\tr(BJ_z)+s(2/(d\,t)+\tr(BJ_t))\}.
+\]
+It is smooth and bounded on finite slabs uniformly in $u$.
+At a wall let $r=\sigma u-w$. For an approaching particle $r\ge0$,
+and the elastic rule is $r\mapsto-r$ by a Lorentz boost.
+Precisely, allow $du=F\,dt-\sum_j\sigma_j\,d\mu_j$ with nonnegative
+locally finite measures supported on the respective contacts.
+Their atoms give the elastic rule and their nonatomic parts are
+supported at $u=\sigma_j w_j$ up to measure zero. The remaining
+coordinates follow from $z'=\tanh u$, $d\lambda/dt=1/E$ and
+$dy/d\lambda=H^{-1}p$.
+
+For existence use a minimum recoil $\epsilon>0$ at a hit, replacing
+$r$ by $-\max(r,\epsilon)$. This includes an initial tangent direction.
+There is no finite accumulation for fixed $\epsilon$, since $r'$ is
+bounded between hits and switching walls requires crossing the strip.
+On any finite slab there are uniformly few switches between the two
+walls. In each run at one wall $r$ changes by bounded drift and
+downward jumps. The absolute value after a jump is at most the larger
+of its preceding absolute value and $\epsilon$. Thus $u$ stays bounded,
+and summing the signed jumps on each run bounds their total variation
+uniformly. Compactness for functions of bounded variation, uniform
+convergence of positions and weak convergence of measures give the
+stated equation on a diagonal subsequence as $\epsilon\downarrow0$.
+The initial right limit uses the prescribed inward value. For an
+initial tangency the total change in a short interval is bounded by
+a constant times its duration plus $O(\epsilon)$.
+
+To check the jump rule, in a short interval meeting one wall the
+oscillation of $|r|$ is at most a drift bound times the interval length
+plus $\epsilon$: the jumps replace the magnitude by its maximum with
+$\epsilon$. Thus $|r|$ has continuous limiting representative there.
+Any limiting downward jump reverses the sign with equal magnitude.
+Away from $r=0$ hits are isolated by the drift bound, so any remaining
+reaction is at zero. This verifies the convention. For the affine bound
+the continuous reaction contributes
+$-\sigma e^{-A}\sqrt{m^2+Q}\sinh(u)\,d\mu_j^{\rm cont}\le0$
+to $d\mathcal L$, by the chain rule for functions of bounded variation.
+The atoms were dealt with in Theorem~\ref{thm:affine}.
+
+Finally suppose timelike ordinary impacts accumulate on one wall at
+finite time. The preceding velocity bounds apply to every finite
+prefix and the relative velocities tend to zero by the drift bound.
+Use signed outward Gaussian distance $x\le0$ to that wall.
+For a unit timelike tangent $V$ the free acceleration of $x$ at
+tangency is
+\[
+ K(V,V)=\kappa^2\{S(V,V)+\operatorname{tr}_\gamma S/9\}
+                 \ge 5\kappa^2\rho/9>0 .
+\]
+Indeed each principal pressure is at least $-\rho$ and the full
+wall trace is at least $-4\rho$. The relevant unit velocities lie
+in a compact set. In proper time the free arcs near accumulation
+therefore have $0<c_1\le x''\le c_2$ and bounded third derivative.
+If an arc starts at speed $-a$ and next hits in duration $h$,
+Taylor's formula gives $h\asymp a$ and $x'(h)=a+O(a^2)$.
+Reflection preserves the magnitude, so consecutive positive speeds
+satisfy $a_{k+1}\ge a_k-Ca_k^2$. Their reciprocals grow at most
+linearly and the durations cannot sum to a finite value. On a finite
+slab the proper time and $t$ increments are comparable by the
+velocity bounds. This excludes accumulation.
+\end{proof}
+
+\section{Which charges force the interval to open?}\label{sec:price}
+
+Here an electric vector on one wall can interact with a magnetic
+plane on the other in an obstruction to confinement, even though
+their fields have no common support. We use the fixed translation
+labels of the torus, identifying their Lie algebras across the strip.
+Write $l(t)=Z_+(t)-Z_-(t)$. In the expanding gauge $dz$ is the
+harmonic conjugate of the orbit volume differential up to orientation.
+Thus $l$ is a geometric separation in that gauge. It is distinct
+from the proper width $\int e^A dz$, discussed below.
+
+For every nonzero channel on either wall continue its algebraic
+energy formula to every point of the strip using the actual metric
+there. Write $C=A+(4/9)\log t$ in the rest of this work. The continued
+quantities are
+\begin{equation}\label{eq:potential}
+ L_i=\kappa^2 t^2 e^A\rho_i
+    =c_i e^C t^{a_i} N_i(M),\quad
+ \begin{cases}
+ a_i=-2/9,\quad N_i=q_i^t M q_i&\text{(electric)},\\
+ a_i=10/9,\quad N_i=|B_i|_M^2&\text{(magnetic)}.
+ \end{cases}
+\end{equation}
+Here $c_i>0$ are fixed and the norm of the covariant two-form uses
+the inverse metric twice. Each channel is assigned to its actual
+wall in taking a boundary value. On wall $j$, $\sum_{i\in j}L_i=t\sinh w_j$.
+No fictitious bulk field is inserted in the equations.
+
+\begin{lem}[Transport of a charge test]\label{lem:charge}
+On every future base causal path, $t^2L_i$ is nondecreasing.
+For a fixed spatial line from the initial interval, with $u=\log(t/t_0)$,
+\begin{equation}\label{eq:dist}
+ C(t)-C(t_0)\ge\frac{\operatorname{dist}(M(t),M(t_0))^2}{8u}.
+\end{equation}
+Here distance uses the trace metric of \S9.
+\end{lem}
+\begin{proof}
+At path slope $s$ put $X=J_t+sJ_z$. Then
+\[
+ \frac{dC}{dt}\ge\frac t8(\|X\|^2+(1-s^2)\|J_z\|^2),\qquad
+ \frac{d\log N_i}{dt}=-\tr(D_i X).
+\]
+The first inequality includes the effective radiation system.
+The second follows from \eqref{eq:colors}. Since $a_i=2\|D_i\|^2-2$,
+completion leaves $t\|X-4D_i/t\|^2/8$ in the derivative of
+$\log(t^2 L_i)$, plus nonnegative terms. Integration of the first
+inequality and Cauchy--Schwarz prove \eqref{eq:dist}.
+\end{proof}
+
+\subsection{A finite exponent from the charge data}
+
+Choose a volume-one reference frame, using the initial shape on one
+fixed interior line as the identity. For an orthonormal basis in this
+frame keep a letter $E_j$ if a vector has a nonzero $j$ component
+and a letter $B_{jk}$ if some form has a nonzero $jk$ component.
+For this paragraph do this for a chosen nonempty set of channels.
+In the trace-zero hyperplane of $\R^9$ attach the vectors
+\[
+ d_{E_j}=\mathbf1/9-e_j,\qquad
+ d_{B_{jk}}=e_j+e_k-2\mathbf1/9 .
+\]
+For the resulting nonempty support $S$ let $R(S)$ be the radius of
+its smallest enclosing Euclidean ball. Define
+\begin{equation}\label{eq:gamma}
+ \gamma=\min_{\text{orthonormal bases}}\{2R(S)^2-2\}.
+\end{equation}
+There are only finitely many patterns. The minimum is attained.
+Equivalently for a given basis minimize over $\sum x_j=0$ the maximum
+over the support of
+\[
+ \tfrac18|x|^2+a_i-d_i\cdot x
+                     =\tfrac18|x-4d_i|^2-2 .
+\]
+In particular $-2\le\gamma\le10/9$. A test of realizability of a
+support uses polynomial equations for orthogonality, prescribed zeros
+and strict inequalities for the sums of squared active components.
+For algebraic input this is a finite exact procedure by real quantifier
+elimination. Enclosing balls can be found by enumerating affinely
+independent active subsets and checking their centers and radii.
+
+\begin{thm}[A sharp algebraic exponent and a dynamical bound]\label{thm:price}
+For the chosen channels at the fixed interior point,
+\[
+ \sum_i L_i(t)\ge c_* (t/t_0)^\gamma .
+\]
+The exponent is optimal for the cost \eqref{eq:dist} and
+\eqref{eq:potential} considered alone. It depends only on the charge
+list, independently of the reference shape. With all channels included,
+for large $t$,
+\begin{equation}\label{eq:width}
+ l(t)\ \gtrsim\
+ \begin{cases}
+ t^{\min(\gamma,1)}&\gamma>0,\\
+ \log(t/t_0)&\gamma=0 .
+ \end{cases}
+\end{equation}
+With only the channels of one wall used, the analogous bounds apply
+to its outward travel. If the single-wall exponent is greater than
+one then that wall has speed tending to one.
+\end{thm}
+\begin{proof}
+In the reference frame diagonalize $M(t)$ with eigenvalues
+$\exp(ux_j)$, $\sum x_j=0$. The distance in \eqref{eq:dist} is $u|x|$.
+Indeed the sum of squares of derivatives of the log eigenvalues is at
+most the trace metric speed squared by retaining the diagonal in an
+instantaneous eigenbasis, diagonalizing the derivative within a repeated
+block. Integrate along a path and use the exponential segment for equality.
+Each summand in $N_i$ is a squared component times the exponential of
+$-u d_i\cdot x$. Small nonzero components cannot be discarded without
+care. Around each fixed basis retain its active components, one witness
+per letter, on a neighborhood where they are bounded away from zero.
+A finite subcover gives a common lower bound and at least one such
+whole pattern at every basis. The maximum for any retained pattern is
+at least $\gamma$, proving the assertion.
+
+Conversely, choose a minimizing basis and center and follow the exponential
+segment with $x$ four times that center and $C=C(t_0)+u|x|^2/8$.
+The sum is then $O(e^{\gamma u})$. This establishes optimality for the
+stated cost only. To check reference independence, this segment has
+distance $u|x|+O(1)$ from a second initial shape by the triangle
+inequality. Replacing the distance cost by the new one changes its
+value by $O(1)$ for $u\ge1$. The lower bound in the new frame applied
+to this path gives one inequality between exponents. Reverse the frames.
+
+For the width, if $l(t)>t/4$ the claim already holds at $t$.
+Otherwise every endpoint at every time $s\in[3t/4,t]$ can be
+reached from the fixed interior point at time $s-t/3$ by a causal
+path in the strip. Go towards the endpoint at light speed until
+contact, then follow it. The transport lemma gives
+$\sum_j s\sinh w_j(s)\gtrsim t^\gamma$. Thus
+$l'(s)\gtrsim\min(1,t^{\gamma-1})$ throughout that interval.
+Integrate for $\gamma>0$. At $\gamma=0$ apply the estimate to all
+earlier dyadic times $r$ between $8l(t)$ and $t$. Either
+$l(t)\gtrsim\sqrt t$ or there are order $\log t$ such disjoint
+intervals, each giving a fixed positive increase. The single-wall
+argument uses its distance from the chosen point in place of $l$.
+For the last assertion apply the algebraic bound along the wall
+itself, using the first inequality in the proof of
+Lemma~\ref{lem:charge} with its moving path and the initial wall
+shape. Thus $\sinh w\gtrsim t^{\gamma-1}$.
+\end{proof}
+
+\begin{thm}[The exact sign test across both walls]\label{thm:incidence}
+For the specified vectors and nonzero simple two-forms,
+\begin{equation}\label{eq:incidence}
+ \gamma<0
+ \quad\Longleftrightarrow\quad
+ \iota_q B=0\ \text{for every electric--magnetic pair},\qquad
+ B\wedge B'=0\ \text{for every magnetic pair}.
+\end{equation}
+The two requirements on the right are simultaneous. If they hold then
+$\gamma\le-2/9$. If either fails, bounded harmonic width is impossible.
+The test includes pairs on different walls and involves no relative
+choice of field strength normalization.
+\end{thm}
+\begin{proof}
+If a contraction is nonzero, in every basis at least one active vector
+index belongs to an active magnetic pair. The two corresponding $d$'s
+have squared distance four. If a wedge is nonzero, every basis contains
+two disjoint active magnetic pairs, again at squared distance four.
+Either gives $R\ge1$.
+
+Conversely the two-planes in the cotangent space of the simple magnetic
+forms meet pairwise. They either contain a common line or lie in a
+common three-space. Indeed take two distinct planes, with intersection
+$L$ and sum $W$. A third missing $L$ lies in $W$ by its two intersections.
+If such a third exists, every plane through $L$ must also lie in $W$
+to meet it. Coincident planes or a single plane present no difficulty.
+Take the span of all magnetic covectors first. In the common-line case
+choose the first basis covector along that line. In the three-space
+case use at most three basis covectors. Complete orthonormally. All
+electric vectors lie in the annihilator of the magnetic span by
+simplicity and the contraction hypothesis. Hence any two different
+active letters have squared distance two. There are at most nine
+such letters: a star on $k$ covectors contributes at most $k-1$,
+a triangle at most three on three, and the remaining electric axes
+at most $9-k$. The purely electric case is immediate as well.
+For $m$ equidistant letters their barycenter has squared distance
+$(m-1)/m$ from each, which is optimal by averaging squared distances.
+This gives the claimed gap.
+\end{proof}
+
+The sign test characterizes the algebraic cost, without postulating that
+every list of negative exponent admits a bounded-width evolution.
+For example a single incident electric and magnetic pair with the
+electric direction in the magnetic plane in a reference orthonormal
+frame has $\gamma=0$. At the other extreme six commuting magnetic generators suffice
+to attain $\gamma=10/9$ at one wall. Use the three coordinate planes
+$12,34,56$ with weights $2/9$ each and $78,89,79$ with weights $1/9$
+each. Their projectors average to $2I/9$. For $M=e^X$ and a unit
+coordinate form $B$ the spectral theorem and Jensen's inequality in
+the second exterior power give
+$\log |B|_M^2\ge-\tr(\Pi_B(I) X)$. Thus the weighted geometric
+mean of the six squared norms is at least one for every shape. By
+algebraic optimality this forces the maximal exponent. With those
+relative energies on both walls, $M=I$, $A=A_0-(4/9)\log t$ solve
+the equations, since $D=0$. The wall laws give $\sinh w_j=c_j t^{1/9}$
+for positive constants $c_j$. Flux amplitudes in ratio $\sqrt2$ can
+equivalently be replaced by equal fluxes with the appropriate fixed
+diagonal torus lengths in the initial frame. This is an exact
+expanding solution and $t-\sigma Z_j(t)\asymp t^{7/9}$. For
+arbitrary waves on the same charge list the upper bound
+$t-\sigma Z_j(t)=O(t^{7/9})$ follows from the pointwise single-wall
+bound and $1-\tanh w\le 1/(2\sinh^2 w)$.
+
+
+\section{Radiation and the alternative to confinement}\label{sec:action}
+
+The charge test uses pointwise geometric costs. There is a second
+obstruction even when all those charges are compatible. Its invariant
+is a square root of the weak energy, rather than the energy itself.
+Here and below a statement for a smooth effective solution concerns its
+whole future when it exists. We address the weak regularity separately.
+
+\begin{thm}[A conserved integral forces growth of proper width]\label{thm:action}
+For the effective system the number
+\[
+ {\cal I}=\int_{Z_-}^{Z_+}(\sqrt{d_+}+\sqrt{d_-})\,dz
+\]
+is constant. If it is positive, then for all sufficiently large $t$
+\begin{equation}\label{eq:decompact}
+ l(t)\gtrsim {\cal I}\sqrt{t/\log t},\qquad
+ \int_{Z_-}^{Z_+} e^A dz\gtrsim
+                     {\cal I}\,t^{1/18}/\sqrt{\log t}.
+\end{equation}
+In particular no nonzero bounded weak radiation in \S11 can be
+confined in a strip of bounded proper width for all future time.
+\end{thm}
+\begin{proof}
+The square roots are constant along their rays. At either wall
+$(1+|v|)\sqrt{d_{\rm out}}=(1-|v|)\sqrt{d_{\rm in}}$, exactly
+the cancellation of the relative transport fluxes. This proof also
+works for bounded measurable data by straight characteristic change
+of variables. Cauchy--Schwarz gives
+\[
+ {\cal E}(s):=\int_{Z_-(s)}^{Z_+(s)} C_t(s,z)\,dz
+              \ge\frac{{\cal I}^2}{32l(s)} .
+\]
+The limits produced by Theorem~\ref{thm:defect} have $C$ bounded
+below and $C$ on each wall bounded above by $O(1+\log t)$, with
+constants uniform on the approximants by the proof of
+Theorem~\ref{thm:horizon}. The estimates pass at every finite time.
+For a smooth effective solution the same proof uses
+$t\|J_{\rm in}-4D/t\|^2+d_{\rm in}$ in the rapidity inequality,
+with both null fields bounded by the same maximum argument and the
+radiation densities bounded by their initial supremum.
+
+If $l(t)\le t/4$, every point at time $3t/4$ can reach a wall by
+time $t$. In fact a ray to the right has to meet the right wall
+since its final position otherwise would be at least $Z_+(t)$.
+The function $C$ is nondecreasing on causal paths. Thus throughout
+the strip up to $3t/4$ it is bounded above by $O(1+\log t)$, by
+following a vertical segment first. Integration on vertical lines
+from their entry into the strip gives
+\[
+ \frac{t{\cal I}^2}{128l(t)}
+ \le\int_{t/2}^{3t/4}{\cal E}(s)\,ds\le C_* l(t)(1+\log t).
+\]
+All the monotonicity statements for weak solutions follow also by
+uniform convergence, or by interior mollification of the null
+inequalities. For $l(t)>t/4$ the desired asymptotic bound is automatic.
+Finally $e^A\gtrsim t^{-4/9}$ throughout. This gives the second bound.
+\end{proof}
+
+\begin{cor}[A local test on the boundary for an interior invariant]
+If $\mathcal I>0$, each complete sweep of the initial rays past one
+fixed wall measures exactly $\mathcal I$. More precisely take a ray
+leaving that wall at $a$, let it hit the opposite wall, and let $b$
+be its first return. Then
+\[
+ \int_a^b(1-|v|)\sqrt{d_{\rm in}}\,dt=\mathcal I.
+\]
+For a smooth effective solution the measured quantity under the square
+root is obtained from \eqref{eq:defw} using the induced shape and
+the junction. The crossing times are finite.
+\end{cor}
+\begin{proof}
+At time $a$ divide the strip into the two directed copies carrying
+the respective densities. Those heading toward the chosen wall arrive
+first. The others reflect once at the far wall and then arrive up
+to time $b$. On each characteristic segment its intercept labels
+have Lebesgue differential $(1-|v|)dt$ at arrival or $(1+|v|)dt$
+at departure. The factors cancel at the far wall as above.
+For completeness the no-escape proof extends to effective solutions.
+On a putative horizon the incoming shape still has the same
+$O((1+\log t)/t)$ squared norm bound because $C$ pays at least the
+same characteristic cost. The added $d_{\rm in}$ in the bound for
+$Y'$ costs $O(1)$. This yields the same contradiction. The null
+identities used here may also be integrated for almost every ray
+using the traces in Theorem~\ref{thm:defect}.
+\end{proof}
+
+\section{Rigidity of a bounded interval}\label{sec:rigidity}
+
+The previous theorem eliminates weak radiation under confinement.
+Ordinary nonlinear waves are more subtle. We now show that bounded
+harmonic width removes all leading spatial energy even for smooth
+solutions with arbitrarily large initial waves. No asymptotic
+diagonalization of the shape is assumed.
+
+\begin{thm}[Asymptotic Kasner relations in a bounded strip]\label{thm:kasner}
+Suppose a smooth solution of Theorem~\ref{thm:global} has
+$l(t)\to l_\infty<\infty$. Write $x$ for its shape map, $U=x_t$,
+$V=x_z$ in the target metric, and use radial parallel transport to
+the shape at one fixed interior coordinate $z_0$ to compare vectors
+on each slice. Denote this transport by a tilde, and put
+$B(t)=l(t)^{-1}\int t\widetilde U\,dz$. Then for some $b\ge0$
+\begin{align}
+ &t w_\pm(t)\to0,\qquad
+ \sup_{z,z'}\operatorname{dist}(x(t,z),x(t,z'))=O(1/t), \label{eq:comp}\\
+ &\int^\infty\!\int
+   \big(\|t\widetilde U-B\|^2+t^2\|V\|^2\big)\,dz\,\frac{dt}t<\infty ,
+                                                        \label{eq:relax}\\
+ &\|B(t)\|^2\to8b,\qquad
+ A(t,z)=(b-4/9)\log t+o(\log t)                         \label{eq:meanexp}
+\end{align}
+uniformly in the last formula. In fact the spatial energy and the
+velocity variance in \eqref{eq:relax} tend to zero in sum on each
+slice. In a frame parallel along a suitable mean curve, the averaged
+logarithmic velocity converges as a vector. The instantaneous limiting
+principal expansion rates normalized by the mean proper-time exponent
+satisfy both vacuum Kasner relations, in the averaged sense specified
+below. This does not assert convergence of the metric divided by any
+one Kasner metric.
+
+\end{thm}
+\begin{proof}
+We first show that the integer power of $t$ in \eqref{eq:relax}
+is available at all.
+
+\paragraph{Conformal energy and boundary work.}
+Let $u_j=|v_j|$, $W=\sum_j w_j$, and $\mathcal E=\int C_t\,dz$.
+Since $\int\sum u_j\,dt<\infty$ and $t^3\sinh w_j$ is nondecreasing,
+comparison on $[t,2t]$ gives $tu_j(t)\to0$ and $\int W\,dt<\infty$.
+Equations \eqref{eq:wave} and \eqref{eq:constraints} give
+$C_{tt}-C_{zz}=(\|V\|^2-\|U\|^2)/8$. At the endpoints, writing
+$J_z=v(4D/t-J_t)$ gives
+\[
+ \sigma(C_z+v C_t)=\frac{2u_j}t\|D\|^2
+       -\frac{u_jt}{8}(1-v^2)\|J_t-4D/t\|^2
+       =-\dot w_j+\frac{u_j}t(-4/9-\bar p_j/\rho_j).
+\]
+The last equality is \eqref{eq:mono}. Consequently for
+$\mathcal H=t(\mathcal E+W)$,
+\begin{equation}\label{eq:virial}
+ \mathcal H'=\frac t4\int\|V\|^2dz+
+        \sum_j\big\{w_j+u_j(-4/9-\bar p_j/\rho_j)\big\}.
+\end{equation}
+The sum is absolutely integrable. The vertical integration in
+Theorem~\ref{thm:action} gives $\int_{t_0}^T\mathcal E\,dt=O(1+\log T)$
+for bounded width. Thus the logarithmic averages of $\mathcal H$
+are bounded. Subtracting the primitive of the integrable sum leaves
+a nondecreasing function. It must have a finite limit. In particular
+\begin{equation}\label{eq:fast}
+ \int(\|U\|^2+\|V\|^2)dz=O(t^{-2}),\qquad
+             \int^\infty t\int\|V\|^2dz\,dt<\infty .
+\end{equation}
+This proves the diameter estimate by Cauchy--Schwarz.
+
+\paragraph{A two-point test for kinetic energy.}
+For large time let $F(x,y)=\operatorname{dist}(x,y)^2/2$ and set
+\[
+ R(t)=\iint\langle\nabla_1 F(x(t,z),x(t,y)),U(t,z)\rangle\,dz\,dy .
+\]
+The two variables $z,y$ range over the same moving interval.
+The target has uniform normal charts by transitive isometries
+$M\mapsto S^tMS$, $\det S=1$. On the balls of radius $O(1/t)$,
+the two Hessian blocks $F_{11},F_{12}$ in the radially transported
+frames are $I+O(1/t)$ and $-I+O(1/t)$ by the diagonal values
+and smoothness. Thus $R=O(t^{-2})$, and differentiating gives
+\begin{align}
+ R'={}&l\int\left(\|\widetilde U-B/t\|^2-\|V\|^2\right)dz
+               +O(t^{-3})+\mathcal B(t),               \label{eq:rr}\\
+ &\int^\infty t|\mathcal B(t)|\,dt<\infty . \nonumber
+\end{align}
+Indeed the two time Hessians give the variance. In the remaining
+term use $\nabla_t U=\nabla_z V-U/t$, integrate by parts in $z$
+and use \eqref{eq:fast}. The moving $z$ endpoint and the spatial
+integration by parts give $V+vU$ there, whose norm is at most
+$C u_j/t$ by \eqref{eq:speed}. The moving $y$ endpoint costs at
+most $Cu_j/t^2$ as well. This checks \eqref{eq:rr} without a
+pointwise estimate on endpoint velocities. Integrate after multiplying
+by $t$, using $tR\to0$ and $\int|R|dt<\infty$. The lower bound on
+$l$ and \eqref{eq:fast} give \eqref{eq:relax}.
+
+\paragraph{Convergence of the mean momentum.}
+Choose $m(t)$ minimizing $\int F(m,x(t,z))dz$ in
+a small normal ball about the slice. A ball of radius three times
+the diameter suffices by comparison with a point of the slice.
+The Hessian there is $l(I+O(1/t))$, giving uniqueness and smooth
+dependence by the critical point equation. At zero diameter use a
+fixed small ball. Differentiating $\int\nabla_1 F(m,x)\,dz=0$ gives
+$\|m'\|\lesssim t^{-1}$ by \eqref{eq:fast} and the endpoint bounds.
+Write $P(t,z)$ for radial transport from $x(t,z)$ to $m(t)$. Its
+covariant derivative on either variable is bounded in norm by
+$C\operatorname{dist}(m,x)$ times the sum of the endpoint speeds.
+Indeed the transport is smooth near the diagonal and its covariant
+first derivatives vanish there, as seen in normal coordinates.
+Uniformity again follows by homogeneity.
+
+Differentiate $p(t)=\int t P U\,dz$ covariantly along $m$.
+The equation $\nabla_t(tU)=\nabla_z(tV)$ leaves boundary terms
+$\sigma_j tP(V+v_j U)$ of size $O(u_j)$, and the errors from
+derivatives of $P$ cost at most
+\[
+ C\int\big(\|U\|^2+\|V\|^2+\|m'\|\|U\|\big)\,dz=O(t^{-2}).
+\]
+Thus $p$ converges in a parallel frame. Dividing by $l$ and transporting
+between the two centers changes the comparison with $B$ by $o(1)$
+by smoothness and \eqref{eq:fast}. Set $8b$ equal to the squared
+norm of the limiting mean. Since $tW\to0$, the sum of the two
+nonnegative slice errors in \eqref{eq:relax} has a limit by
+$8\mathcal H-8tW-l\|B\|^2$. Its logarithmic integrability forces
+that limit to be zero.
+
+Finally $\int |C_z|dz\le\mathcal E=O(1/t)$. The derivative of the
+spatial average of $C$ differs from $\mathcal E/l$ by
+$O(\sum u_j/t)$. Thus $C=b\log t+o(\log t)$ uniformly.
+In particular the mean lapse integrates to proper time
+$t^{1+b-4/9+o(1)}$ on any fixed interior base worldline.
+\end{proof}
+
+\paragraph{Precisely which Kasner data converge.}
+Take the eigenvalues $\nu_i$ of the limiting mean tangent endomorphism
+in a parallel frame. Parallel transport on this matrix space preserves
+the endomorphism spectrum: writing $J=M^{-1}M'$ along the curve,
+a parallel endomorphism $L$ solves $L'+[J,L]/2=0$, by the trace
+metric connection (or by differentiating the congruence transport).
+Thus $\sum\nu_i=0$ and $\sum\nu_i^2=8b$. The spatial logarithmic
+rates of the orbit lengths are the eigenvalues of $I/9+tJ_t/2$,
+and that of the normal length is $t A_t$. The former converge in
+spatial $L^2$ by the slice conclusion and the symmetric eigenvalue
+inequality, and the latter in $L^1$ by the constraints. With
+$D_*=1+b-4/9>0$ the normalized list is
+\[
+ p_z=(b-4/9)/D_*,\qquad p_i=(1/9+\nu_i/2)/D_* .
+\]
+It satisfies $\sum p=1$ and $\sum p^2=1$ exactly.
+This is a conditional asymptotic rigidity theorem for all bounded
+harmonic widths, with no assumption that the polarizations commute.
+
+
+\section{Closure of the nonlinear weak evolution}\label{sec:closed}
+
+The convergence theorem in \S11 left two issues. It used subsequences
+and compared a rough solution with a smooth one. Even a step function
+of incoming radiation need not stay close in uniform norm when evaluated
+at two slightly different arrival times. We remove both restrictions
+by using the incoming ray itself as boundary coordinate.
+
+\begin{thm}[A deterministic evolution for bounded weak data]\label{thm:closed}
+Fix the charges of \S9, the initial time and interval. Prescribe a
+Lipschitz positive unimodular initial shape, an essentially bounded
+tangent velocity, two arbitrary nonnegative $L^\infty$ initial
+radiation densities, and one initial value of $A$. Set the rest of
+the initial $A$ by the effective spatial constraint. There is a unique
+global future effective solution in the following class:
+\begin{itemize}
+\item $M,A$ are locally Lipschitz up to the walls, which have locally
+Lipschitz velocities, positive separation and strict timelikeness.
+\item Shape fields have bounded first derivatives on compact time slabs.
+Their null transports and the two bounded radiation transports hold
+in distributions with the characteristic initial and boundary traces
+of \S11. Both constraints hold almost everywhere and the speed and
+reflection laws hold in traces.
+\end{itemize}
+No compatibility at isolated corner points is required. Every such
+solution is a limit of smooth exact solutions of the original system
+without added radiation. Under the uniform bounds of
+Theorem~\ref{thm:defect}, convergence of the initial shape, weak star
+convergence of its velocity, convergence of the two initial null squares
+weak star and convergence of the initial metric constant suffice to
+give convergence of the entire evolution on compact time slabs.
+The limit is independent of all microscopic choices realizing these
+data.
+\end{thm}
+
+\begin{proof}
+We construct a limit and then identify it without a smooth comparison.
+
+\paragraph{Existence.}
+Use the construction of Theorem~\ref{thm:converse}, first smoothing the
+initial logarithmic shape in $W^{1,2}$ and uniformly, with uniformly
+bounded first derivatives, and the coordinate velocity in $L^2$ with
+uniform bounds. Constant extension of the position outside the interval
+and convolution suffice. One can fix its endpoint values by adding
+affine corrections tending to zero in $C^1$. Now use the oscillatory
+increments there, choosing their frequencies after smoothing. The
+background first derivatives converge strongly in $L^2$, so the two
+cross terms with the oscillations still tend weakly to zero. The
+collar germ construction has the same uniform bounds because it uses
+endpoint positions and first derivative bounds only. No bound on
+second derivatives is needed. The spatial constraint fixes the
+limiting metric primitive. Apply Theorem~\ref{thm:defect} on successive
+finite slabs with diagonal extraction. The transport argument gives
+the initial traces, including the two prescribed radiation densities.
+
+\paragraph{The known interior.}
+In a target chart use coordinate null fields. On a sufficiently short
+time slab starting at $t_*$ the two regions reached from the walls
+are disjoint. In the region whose two past null lines hit the bottom,
+bounded solutions agree for the same bottom data. Indeed integrate
+\eqref{eq:null} in coordinates along the two characteristics, and
+the shape and metric time equations on vertical lines. The radiation
+is just translation of the two initial profiles. The difference is
+bounded by a constant times the slab duration times the essential
+supremum difference. Use shorter slabs if needed. Coordinate null
+fields have bounded directional derivatives in their transport directions,
+so these integrations, including exiting traces, are legitimate by
+one-dimensional absolute continuity on almost every line. The shape
+image on a compact slab lies in a compact subset of the global
+logarithmic chart.
+
+\paragraph{One moving corner.}
+Use $\sigma$ for this wall's sign. Put
+\[
+ x=t-\sigma z,\quad y=t+\sigma z,\qquad
+ x_*=t_*-\sigma Z(t_*),\quad y_*=t_*+\sigma Z(t_*).
+\]
+In this paragraph $x,y$ are null coordinates. In the affected region
+the boundary is $y=W(x)$ with
+\begin{equation}\label{eq:graph}
+ W(x_*)=y_*,\qquad W'(x)=\frac{1+|v|}{1-|v|}=e^{2w}.
+\end{equation}
+The known region ends at $y=y_*$. An arriving field $I$ in chart
+coordinates corresponds to $J_{\rm in}$ and travels along increasing
+$y$ at fixed $x$. A departing field $O$ corresponds to $J_{\rm out}$
+and travels along increasing $x$ at fixed $y$. Write the chart shape
+as $m$. Straighten just the outgoing labels by $y=W(\eta)$, keeping
+$x$ unchanged. The triangle is now
+$x_*\le\eta\le x\le x_*+\delta$, with $t=(x+W(\eta))/2$.
+In particular the boundary is the diagonal. Both candidate solutions
+can be compared on such a triangle with the same $\delta>0$ since
+their wall speeds have a common strict subluminal margin locally.
+All transformations used are bi-Lipschitz.
+
+The incoming radiation $d_{\rm in}=D_*(x)$ is exactly the same known
+function for the two solutions. The outgoing radiation throughout
+the triangle is
+\[
+ d_{\rm out}(x,W(\eta))=W'(\eta)^{-2}D_*(\eta).
+\]
+No rough function has a moving argument in this formula.
+Let $\mathcal F=-(I+O)/(2t)-\Gamma(m)(I,O)$ in chart coordinates.
+The transport and constraint equations in these variables are
+\begin{align}
+ \partial_\eta I&=\tfrac12 W'(\eta)\mathcal F,&
+ \partial_x O&=\tfrac12\mathcal F,\nonumber\\
+ \partial_\eta m&=\tfrac12 W'(\eta)O,&
+ \partial_\eta A&=W'(\eta)\left\{-\frac{2}{9t}+
+      \frac{t}{16}\|O\|_m^2+\frac{D_*(\eta)}{16W'(\eta)^2}\right\}.
+                                                        \label{eq:triangle}
+\end{align}
+The data of $I,m,A$ at $\eta=x_*$ come from the known region. For
+$O$ use \eqref{eq:reflect} at $x=\eta$, converting $4D/t$ to the
+chart vector there. The initial-edge trace of $I$ comes from integration
+in the transverse direction and is independent of any value assigned
+on a single characteristic. All diagonal traces below are in the same
+sense. The smooth formula for $W'$ uses only $m,A,t$ on the diagonal,
+by \eqref{eq:speed}.
+
+Let $B_0$ bound the differences in essential supremum of
+$I,O,m,A,W,W'$ on the triangle and its base parameter interval,
+taking the actual maximum of those norms. Integration from $\eta=x_*$
+bounds differences in $I,m,A$ by $C\delta B_0$, including their
+diagonal traces for almost every $x$. The constants use the common
+$L^\infty$ bound on $D_*$, never its modulus of continuity.
+Also $|\Delta W|\le\delta B_0$. The speed formula now gives
+$\|\Delta W'\|_\infty\le C\delta B_0$. The affine boundary formula
+bounds the difference in $O$ on the diagonal by the same quantity.
+Integrating $\partial_xO$ gives $B_0\le C'\delta B_0$.
+This proves equality on both corner triangles for short enough
+$\delta$. They cover the wall-affected portions of a common shorter
+horizontal slab, since $x-x_*\le2(t-t_*)$ there.
+On any finite interval the bounds used and the minimum separation
+are uniform for the two candidates. Iteration proves uniqueness.
+One can restart on ordinary horizontal slices since the transports
+have canonical traces there; integration along the null lines also
+gives continuity in local spatial $L^1$ under time translation.
+
+\paragraph{No subsequence choice.}
+For any sequence in the theorem, apply Theorem~\ref{thm:defect} to
+each subsequence. The initial defects are the prescribed weak limits
+of $t_0\|P_{\pm,k}\|^2$ minus the respective squares of the weak
+initial fields. Every subsequential limit has the same initial
+metric constant and the same effective solution by uniqueness.
+Compactness on finite slabs gives convergence of the whole sequence.
+\end{proof}
+
+\begin{cor}[No additional unresolved quadratic data]\label{cor:iterate}
+The weak state can equivalently be stored as the shape, its velocity,
+one metric constant, the interval and the two \emph{total} directed
+energies $R_\pm=t\|P_\pm\|^2+d_\pm$, with fixed charges and initial
+time understood. On any later slice the same rule suffices to restart
+evolution. Taking weak limits again under the same uniform bounds
+adds the new variance to the weak limit of the old defect. No higher
+moment of the incoming waves is needed for these fields.
+\end{cor}
+\begin{proof}
+The constraints use $R_++R_-$ and $R_+-R_-$ in place of the two
+quadratic combinations. The transport source for either $R_\pm$ is
+$-\langle P_+,P_-\rangle$, unchanged. If $O=aI+B$ at a wall with
+$a=e^{-2w}$, then the total outgoing energy is
+\[
+ R_{\rm out}=a^2R_{\rm in}+2ta\langle I,B\rangle+t\|B\|^2.
+\]
+This is affine in the incoming total and the incoming field, with
+coefficients continuous under compactness. The same mixed-product
+proof and transport trace argument of \S11 apply to a sequence of
+effective solutions: the null bound is unchanged, the transported
+$d_\pm$ cannot increase at reflection, and the bounded total energies
+give the same compact-slab metric bounds. Subtracting the square
+of the limiting field gives the addition rule. On horizontal slices,
+the transport integral against any smooth spatial test has a uniformly
+bounded time derivative on compact slabs, using the bounded sources
+and endpoint traces. Thus convergence of the weak data extends to
+each restart time. Uniqueness gives the composition assertion.
+\end{proof}
+
+This closure concerns the geometry, field means and their total
+quadratic stress. It does not identify the microscopic probability
+law of a wave or the outcome of an arbitrary nonlinear detector.
+
+\end{document}

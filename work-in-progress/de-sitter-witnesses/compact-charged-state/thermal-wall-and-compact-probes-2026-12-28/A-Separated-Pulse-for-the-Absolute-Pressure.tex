@@ -1,0 +1,1071 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={A Separated Pulse for the Absolute Pressure},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{A Separated Pulse for the Absolute Pressure}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WC}[2]{\href{https://github.com/Jason1649/Math/blob/18f5b2a8a7d127ead772b85e4dfff3b171b67743/research/arithmetic-to-physics/de-sitter-witnesses/What-the-Compact-Experiments-Determine.tex\#L#1}{#2}}
+\newcommand{\TB}[2]{\href{https://github.com/Jason1649/Math/blob/72acba9c185cf9ef8fa7e3f5d1888bd10d84c28f/research/arithmetic-to-physics/de-sitter-witnesses/Two-Branches-with-the-Same-Static-Tests.tex\#L#1}{#2}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\eps}{\epsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MP}[2]{\href{https://github.com/Jason1649/Math/blob/db55781ade8c1ec4d7fdb37debc529290d845630/research/arithmetic-to-physics/de-sitter-witnesses/One-Mixed-Metric-Pulse-for-the-Missing-Pressure.tex\#L#1}{#2}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\C}{\mathbb C}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\CF}[2]{\href{https://github.com/Jason1649/Math/blob/043718929af6c13424a4b6f8a85ef40069465d19/research/arithmetic-to-physics/de-sitter-witnesses/Can-Internal-Forces-Fix-the-Pressure.tex\#L#1}{#2}}
+\newcommand{\SP}[2]{\href{https://github.com/Jason1649/Math/blob/daa1a42a3ea14f5a1e892032abddb4b0e5532851/research/arithmetic-to-physics/one-realization/single-phase.tex\#L#1}{#2}}
+\newcommand{\DR}[2]{\href{https://github.com/Jason1649/Math/blob/cc55ac521c7bc7a056cf9c81ec576dc10931a411/research/arithmetic-to-physics/de-sitter-witnesses/A-Distant-Curvature-Response.tex\#L#1}{#2}}
+\newcommand{\Mix}{\mathsf M}
+\newcommand{\Kin}{\mathsf K}
+\newcommand{\N}{\mathsf N}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\rot}{\mathsf J}
+\newcommand{\fr}{\mathfrak f}
+\newcommand{\pin}{\mathrm{pin}}
+\newcommand{\anc}{\mathrm{flat}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\calI}{\mathcal I}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calO}{\mathcal O}
+\newcommand{\calY}{\mathcal Y}
+\newcommand{\calQ}{\mathcal Q}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\p}{\partial}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dt}{\mathrm dt}
+\newcommand{\dV}{\mathrm dV}
+\newcommand{\om}{\omega}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can two incoming states with the same retained gravitational
+equations agree on time-separated stress experiments and require
+different external curvatures? We give a test on a closed warped
+compactification. Prescribe one finite change of the metric in a
+small region, leaving a nearby reference region out of causal reach.
+Inside the changed region a single early metric pulse effects
+five simultaneous local Lorentz transformations. One later mixed
+stress reading recovers the otherwise missing diagonal trace up to
+one contraction of the retained forces. Conservation transports
+this number back to the original metric. The inserted pulse and
+its detector have strictly separated supports. The pulse has
+nonzero linearized curvature. The preparation may be interacting,
+and need not retain any symmetry during the experiment.
+We give the source, detector, error formula and ordinary electric
+evolution at fixed Page integer. The retained contraction is an
+absolute first force on the new metric. An explicit counterexample
+shows why some such calibration is necessary even with all
+separated response data. In a second experiment, changing a
+clock and an internal volume replaces even the separated
+response by a single retained first force on an arbitrarily
+nearby time-dependent metric.
+\end{abstract}
+
+\section{The decision and the price of the experiment}\label{sec:start}
+
+Use the sign convention of the
+\MP{56}{mixed metric comparison}. The unknown residual is
+\[
+                    S=T-\Ein(G)
+\]
+with one index raised. Work in geometric units, including the
+entire stress of the prepared fields in $T$. The Einstein part
+can always be computed separately. A difference of two residuals
+obeys the same formulas. On the original geometry let
+\begin{equation}\label{eq:initial}
+ G_0=w_0(y)\bar g(x)+h_0(y),\quad
+ S_0=(-a_0(y)\id_4)\oplus P_0(y),\quad
+ U_0=\int_Y w_0\,\dV_{h_0}.
+\end{equation}
+Here $Y$ is connected, closed and seven dimensional, $w_0>0$,
+and $\bar g$ is a Lorentz four-space form of curvature $k\ge0$.
+Use a globally hyperbolic laboratory with an incoming Cauchy
+surface. Only a short time slab of the original history is needed.
+Write $W_0=w_0^2$.
+
+On a second history the metric will again have product form
+$G=w\bar g+h$ on the reading window. Use \emph{no} symmetry of
+the stress there. On either window write
+\begin{equation}\label{eq:retained}
+ a=-\tfrac14 S^\mu{}_\mu,\quad P^i{}_j=S^i{}_j,\quad
+ \Mix^\mu{}_i=S^\mu{}_i,\quad
+ D=P-\tfrac19(\tr P-4a)\id_7,\quad
+ \N=D+\tfrac12(\tr D)\id_7=P+2a\id_7 .
+\end{equation}
+Greek indices refer to the four-dimensional factor, Latin to $Y$.
+The retained equations are the internal trace-reversed and mixed
+equations. Their residuals give $\N,\Mix$. The omitted external
+equation on the original product is $q_0=a_0-\tr\N_0/9=0$.
+The integrated signed shortfall in the
+\IIref{125781}{pressure test of \emph{The Compact Charged State}
+(II)} is measured by
+\begin{equation}\label{eq:B}
+  \calB_0=9\int_Y W_0 q_0\,\dV_{h_0}
+           =9U_0\bar A_0-\int_Y W_0\tr\N_0\,\dV_{h_0},\qquad
+  \bar A_0=\int_Y W_0 a_0\,\dV_{h_0}/U_0 .
+\end{equation}
+For its equality to supply minus demand, including the ordinary
+mean field, see the \MP{78}{off-shell pressure identity}.
+In particular $\calB_0<0$ is a shortfall. If $\N_0=0$,
+conservation makes $w_0a_0$ constant, so $\calB_0=0$ decides
+the entire omitted equation. No external equation is imposed
+on either history.
+
+\subsection{What must be available}\label{sec:assumptions}
+
+\begin{enumerate}
+\item Use the same incoming preparation, with the same period
+data, under prescribed metric histories. Assume a symmetric
+conserved stress, as a smooth expectation or classical field,
+on the two reading windows. All dynamical fields, including
+the ordinary form, evolve. Any other external source must
+be absent on the test patch or be included with its required
+variation. In particular a fixed, untransformed measuring
+material entering the dynamics is an additional source.
+\item Assume causal dependence on the prescribed metric. For
+the finite change we need equality of the stress where the past
+data coincide. For a linear pulse $u$ write $R[u]$ for the
+response of $S^M{}_N$. We need retarded support and the compact
+coordinate identity
+\begin{equation}\label{eq:ward}
+                R[\calL_\xi G]=\calL_\xi S
+\end{equation}
+for generators zero in the past. This includes the transport of
+the preparation and all fields. The detector uses fixed tensor
+components, with the known metric for raising indices.
+\item In addition to $\N_0$, read one integrated first force
+on the second geometry with a specified absolute subtraction,
+using only $\N,\Mix$. A contraction against arbitrary known
+profiles $H$ self-adjoint for $h$ and $B_\mu{}^i$,
+\[
+          \int(\N:H+\Mix^\mu{}_i B_\mu{}^i)\,\dV_G ,
+\]
+is twice the pairing with the metric direction
+\begin{equation}\label{eq:strain}
+  \delta h=hH,\qquad \delta G_{\mu\nu}
+        =-\tfrac12(\tr H)G_{\mu\nu},\qquad
+  \delta G_{\mu i}=\tfrac12 h_{ij}B_\mu{}^j .
+\end{equation}
+We use the convention that the action variation has factor
+$1/2$. The geometric term is subtracted in this convention.
+The independent external trace is withheld. The new metric
+is off shell, so the first force there cannot be set to zero
+by appealing to the original field equations.
+\item Read one integrated linear response of a mixed force on
+this second geometry to an earlier metric pulse. The pulse
+vanishes on a neighborhood of the detector. No term of the
+response supported on the spacetime diagonal contributes.
+\end{enumerate}
+
+\begin{theorem}[A separated test]\label{th:main}
+Under these hypotheses one can choose the second metric, the
+first force, and the earlier pulse and later detector to give
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+      \bar A_0=\calR+\calA+T_0 .}
+\end{equation}
+Here $\calR$ is the single separated response, $\calA$ the
+single first force, and $T_0$ a known linear functional of
+$\N_0$. All weights depend only on the prescribed geometries
+and smooth detector profiles. When the retained equations hold
+exactly at the original configuration, two candidates with
+different pressure deficits must differ on $\calR$ or $\calA$.
+The new first force can be supported inside one small internal
+coordinate ball and one external laboratory. The early source
+is not a compact coordinate change even locally on the larger
+flat patch.
+\end{theorem}
+
+Here one force counts an integrated direction in a response
+experiment. Repeated preparations or finite differences needed
+to estimate a response are a separate resource. The theorem
+makes no assumption of finite differential order, analyticity,
+or a local functional of the metric for the prepared stress.
+It trades the overlapping mixed contact of the
+\MP{137}{earlier test} for the new first force and causal
+transport to a region of different geometry.
+
+
+\section{Making one flat region with a protected reference}\label{sec:build}
+
+Choose two disjoint small internal patches in one connected
+coordinate ball. Call them the flat patch and the reference
+patch. Use coordinates $(s,z^0,\ldots,z^5)$ on the first one.
+All $z^a$ are spatial. Install there
+\begin{equation}\label{eq:flat}
+         h=\dd s^2+\sum_{a=0}^5(\dd z^a)^2,\qquad
+         w=(b+\sqrt{k}\,s)^2,\qquad b>0 .
+\end{equation}
+Use $b+\sqrt k\,s>0$. This piece of the eleven-metric is flat.
+For $k>0$ let $n(x)$ be the usual unit spacelike embedding
+of de Sitter space into $\R^{1,4}$, normalized by
+$\eta(\dd n,\dd n)=k\bar g$. Set
+\[
+             X^A=(b/\sqrt{k}+s)n^A(x),\quad
+             \eta=\diag(-1,1,1,1,1).
+\]
+Then $\eta(\dd X,\dd X)=\dd s^2+w\bar g$. For $k=0$ take
+$X^\mu=b x^\mu$ in flat external coordinates, $X^4=s$ and
+$n=e_4$. In both cases the projection within the five $X$
+coordinates onto the external tangent space is
+\begin{equation}\label{eq:proj}
+                \Pi^A{}_B=\delta^A_B-n^A n_B,\qquad
+                n_B=\eta_{BC}n^C .
+\end{equation}
+Capital indices range from 0 through 4.
+This form of the construction has no lower bound on $k$.
+
+Use smooth spatial cutoffs to return to the original positive
+$w_0,h_0$ outside a slightly larger patch still separated from
+the reference. Interpolate the positive data smoothly in time
+from the original metric to this one, hold it throughout the
+experiment, and return to the original afterwards if desired.
+The switch uses only a prescribed metric. In coordinates
+$\bar g=-\dd t^2+a_4(t)^2 g_{\Sigma}$ the entire history can
+use $w_t(y)\bar g+h_t(y)$, with no time shift. A spatial cutoff
+in the external laboratory can also be used outside the domain
+of dependence of the experiment, keeping the metric unchanged
+on the full internal reading region for the external window.
+We can use a translation invariant switch in the external
+spatial directions for the ordinary form calculation below.
+
+For the fixed spatial interpolation there is a constant $C$
+independent of the duration of switching such that every causal
+curve in the slab has
+\[
+              |\dd y/\dd t|_{h_0}\le C .
+\]
+Indeed use bounded $w_t$ and uniform positivity of $h_t$ relative
+to $h_0$. If the internal distance from the reference support to
+the changed region is at least $d_*>0$, use less than
+$d_*/(2C)$ from first switch to last detector time. Choose a
+sufficiently small flat spacetime box and sufficiently short
+external observation window within that time. They can be chosen
+after the spatial interpolation. The metric histories and all
+incoming data then coincide in the relevant past of the reference
+detector. Consequently
+\begin{equation}\label{eq:pin}
+                    S=S_0
+       \quad\text{on the reference during the reading.}
+\end{equation}
+We use only the unpulsed second history in this identity. The
+extra pulse will take a derivative at that history.
+
+\section{A physical source earlier than the detector}\label{sec:pulse}
+
+\subsection{A local coordinate action from one real pulse}
+
+Write $T=X^0$ with origin shifted to the center of the experiment.
+Use an inertial spatial radius $r_{\rm sp}$ about that center.
+Choose $\delta>0$ small enough for a causally convex neighborhood
+inside the flat region containing
+$|T|\le 5\delta$, $r_{\rm sp}\le 10\delta$. Take the reading
+inside $|T|<\delta$, $r_{\rm sp}<\delta$.
+Let $\chi_-(T)$ rise smoothly from zero to one between
+$-4\delta$ and $-3\delta$, and $\chi_+(T)$ fall from one
+to zero between $3\delta$ and $4\delta$. Let $\psi$ equal one
+for $r_{\rm sp}\le7\delta$ and vanish for $r_{\rm sp}\ge9\delta$.
+
+For any Killing field $K$ of this flat chart use the source
+\begin{equation}\label{eq:pulse}
+     u_K=\psi\,\chi'_-(T)
+       \big(\dd T\otimes K^\flat+K^\flat\otimes\dd T\big)
+\end{equation}
+extended by zero. The source and detector are strictly ordered
+in inertial time. The chart can be centered where the external
+time direction is parallel to $\p_T$. Shrinking the box makes
+the time order strict also in the external time coordinate:
+the spatial gradient of $t$ vanishes at the center and
+$\p_T t>0$, so the error from its linear approximation is
+$O(\delta^2)$ against a gap of order $\delta$.
+
+\begin{lemma}\label{lem:early}
+On the detector, $R[u_K]=\calL_K S$. For nonzero $K$ the pulse
+has nonzero linearized curvature somewhere in the flat box.
+\end{lemma}
+\begin{proof}
+Put $\xi=\psi\chi_-\chi_+ K$. The difference
+$\calL_\xi G-u_K$ is supported either later than the detector,
+or on the side $r_{\rm sp}\ge7\delta$ with
+$|T|\le4\delta$. A side point is at spatial distance more than
+$6\delta$ from the detector and has time difference at most
+$5\delta$. Causal convexity excludes a shortcut outside the chart.
+Thus the difference has zero retarded response there. Apply
+\eqref{eq:ward} and use $\xi=K$ near the detector.
+
+If $u_K=\calL_Z G$ on the box, $Z$ is Killing on the connected
+open region outside the closed early pulse cylinder
+$[-4\delta,-3\delta]\times\{r_{\rm sp}\le9\delta\}$.
+In flat coordinates a Killing field there is affine, as seen
+by differentiating the Killing equation and adding its cyclic
+permutations with signs. Subtract its affine extension. Now
+$Z$ is zero both before and after the pulse. In the connected
+inner cylinder $r_{\rm sp}<7\delta$ the field $Z-\chi_-K$ is
+Killing and zero before the pulse, hence identically zero. This
+contradicts $Z=0$ afterwards. Finally zero linearized curvature
+on this convex flat box would give such a $Z$. Indeed zero
+curvature makes each linearized connection one-form closed.
+Integrate once, then use lower-index symmetry to integrate
+again to a vector with that connection variation as Hessian.
+The remaining metric variation has zero connection variation,
+so by metric compatibility is constant and is the symmetric
+gradient of a linear vector field.
+\end{proof}
+
+The physical source \eqref{eq:pulse} has no late compensating
+pulse. The full coordinate change is used only in the proof.
+A measurement of the outgoing scattering operator for a completed
+coordinate change would give a different experiment.
+
+
+\subsection{Using five of the six transverse coordinates}
+
+Choose a single Killing field. Write $X_*^A$ for the coordinates
+of the center and use $z^a=0$ there. For $0\le A\le4$ let
+$i_A$ denote the internal direction $\p_{z^A}$. Set
+\begin{equation}\label{eq:K}
+ K=\sum_{A=0}^4
+      \left(z^A\p_{X^A}
+        -\eta_{AA}(X^A-X_*^A)\p_{z^A}\right).
+\end{equation}
+The five terms are one boost and four spatial rotations.
+Use ordinary component sums in the specified inertial chart.
+In particular $S^B{}_{i_A}$ refers to the $X^B$ output component
+on input $\p_{z^A}$. The mixed-index Lie derivative gives
+\begin{equation}\label{eq:rotate}
+ R[u_K]^B{}_{i_A}
+    = K(S^B{}_{i_A})+S^B{}_A-S^{i_B}{}_{i_A}
+\end{equation}
+on the detector. Only $\p_{z^A} K^C=\delta^C_A$ and
+$\p_{z^C} K^B=\delta^B_C$ enter the algebraic terms, also
+for the boost. Now
+\begin{align}
+ \sum_{A,B}\Pi^A{}_B\big(S^B{}_A-S^{i_B}{}_{i_A}\big)
+  &= -4a-\sum_{A,B}\Pi^A{}_B
+             (\N^{i_B}{}_{i_A}-2a\delta^B_A)\nonumber\\
+  &=4a-\sum_{A,B}\Pi^A{}_B\N^{i_B}{}_{i_A} .            \label{eq:trace}
+\end{align}
+The first contraction is the external trace, even when that block
+is anisotropic. The second uses $\tr\Pi=4$. Pairing distinct
+internal directions with all five ambient coordinates lets us do
+this in \emph{one} pulse.
+
+Choose smooth nonnegative normalized profiles
+$f(x)\dV_{\bar g}$ and $j_p(y)\dV_h$ whose product support is
+inside the detector. Set $\phi=f j_p/w$. The measured response is
+\begin{equation}\label{eq:reading}
+       \calR=\tfrac14\int
+          \sum_{A,B}\phi\Pi^A{}_B R[u_K]^B{}_{i_A}\,\dV_G .
+\end{equation}
+Since $\Pi$ removes the radial component, this detector is purely
+external-internal mixed. Raising an index causes no response
+contact as $u_K$ vanishes near it. The needed first-force term is
+\begin{align}
+ C_p=\tfrac14\int\sum_{A,B}\big\{
+      \phi\Pi^A{}_B\N^{i_B}{}_{i_A}
+           + K(\phi\Pi^A{}_B)S^B{}_{i_A}\big\}\,\dV_G .
+                                                       \label{eq:cp}
+\end{align}
+Every $S^B{}_{i_A}$ here is known as a linear contraction of
+$\Mix,\N$. Indeed the $X$ output has just the tangential part
+from $\Mix$ and the radial part $n^B S^s{}_{i_A}$, with
+$S^s{}_{i_A}=\N^s{}_{i_A}$ by distinct internal directions.
+No derivative of the observed stress is required. The divergence
+of $K$ vanishes. Integrating \eqref{eq:rotate} by parts and using
+\eqref{eq:trace} gives
+\begin{equation}\label{eq:here}
+        \int f j_p w a\,\dV_{\bar g}\dV_h=\calR+C_p .
+\end{equation}
+
+\section{Recovering the pressure on the first history}\label{sec:transport}
+
+On the second window the internal divergence equation reads
+\[
+ 0=\divg_h P+2(P+a\id_7)\dd_Y\log w+
+                    \bar\nabla_\mu\Mix^\mu{}_{\cdot}.
+\]
+Indeed the volume derivative uses $\sqrt{|G|}=w^2
+\sqrt{|\bar g|}\sqrt h$, and the mixed connection
+$\Gamma^\mu_{\nu i}=(\p_i\log w)\delta^\mu_\nu/2$ sees only
+the external trace. Thus
+\begin{equation}\label{eq:general}
+  2\dd_Y(wa)=w^{-1}\divg_h(w^2\N)+
+                  w\bar\nabla_\mu\Mix^\mu{}_{\cdot}.
+\end{equation}
+A specified internal force $\fr_i=\nabla_M S^M{}_i$ would add
+$-w\fr$ to the right. We use conservation of the entire stress.
+
+Let $j_q\dV_h$ be a probability profile inside the protected
+reference patch. It is identical for $h_0$ and $h$. Solve
+\[
+          \divg_h V=j_p-j_q,\qquad
+          \divg_{h_0} V_0=w_0/U_0-j_q .
+\]
+The first vector can be supported inside the connected coordinate
+ball containing both profiles. The compactly supported top form
+$(j_p-j_q)\dV_h$ has integral zero, so is exact there with
+compact support. Use its primitive as $\iota_V\dV_h$. For example
+in coordinates on $\R^7$ subtract from the density its integral
+in the first variable times a one-variable bump of integral one.
+The difference has a compact primitive in that variable. Repeat
+on the remaining integral in six variables down to the last
+variable where total integral zero suffices. The second divergence
+equation is global and can use a scalar Poisson solution.
+
+Define the linear functionals
+\begin{align}
+ T_1={}&\tfrac12\int\left\{
+     f w^2\N:\nabla(V/w)
+       + w(\p_\mu f)\Mix^\mu{}_i V^i \right\}
+                        \dV_{\bar g}\dV_h,\nonumber\\
+ T_0={}&\tfrac12\int_Y W_0\N_0:\nabla^{h_0}(V_0/w_0)\,\dV_{h_0}.
+                                                        \label{eq:T}
+\end{align}
+Indices in each internal strain use the appropriate internal
+metric and only the symmetric part contributes. In particular
+$T_1$ includes a flux across external time. Ignoring this term
+after a finite switch would require an extra assumption.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Pair \eqref{eq:general} with $-f V/2$ and integrate by parts
+in both factors. This gives
+\[
+           \int f(j_p-j_q)wa\,\dV_{\bar g}\dV_h=T_1.
+\]
+By \eqref{eq:pin} and $\int f=1$ the reference term is exactly
+$\int j_q w_0 a_0\,\dV_{h_0}$. On the original history the
+analogous calculation with $V_0$ has $\Mix_0=0$ and gives
+$\bar A_0-\int j_q w_0a_0\,\dV_{h_0}=T_0$. Therefore
+\begin{equation}\label{eq:oneforce}
+          \calA=C_p-T_1,\qquad
+          \bar A_0=\calR+C_p-T_1+T_0
+\end{equation}
+by \eqref{eq:here}. Combine both integrands of $C_p-T_1$
+using $\dV_G=w^2\dV_{\bar g}\dV_h$. They form exactly one
+direction of \eqref{eq:strain}, supported as claimed.
+\end{proof}
+
+
+\subsection{Noise and controlled failures of causality}
+
+Suppose the two measured numbers have absolute errors $e_R,e_A$,
+and $\|\delta\N_0\|_{\rm HS}\le\eta$ pointwise. Then the error
+on $\calB_0/(9U_0)$ is at most
+\begin{equation}\label{eq:error}
+ e_R+e_A+\eta\left(
+    \tfrac12\int_Y W_0|\nabla^{h_0}(V_0/w_0)|\,\dV_{h_0}
+     +\frac{\sqrt7}{9U_0}\int_Y W_0\,\dV_{h_0}\right).
+\end{equation}
+A reference mismatch of absolute value $e_q$ in the pairing of
+$f j_q wa$ adds $e_q$. A defect in the detector integral of
+Lemma~\ref{lem:early} adds its absolute value. For instance,
+measure the retarded response to the known side source
+$\calL_\xi G-u_K$ restricted to the side and subtract its
+effect with the appropriate sign: the corrected reading is
+$\calR[u_K]+\calR[\calL_\xi G-u_K]$, with the same detector
+and the response to the late part zero for forward time
+evolution. This correction uses another disjoint source.
+An anomaly in \eqref{eq:ward} needs a separate bound.
+These are real assumptions. For example, the
+\DR{126}{spacelike bracket in a class with reference fields}
+is nonzero even though the reduced principal speeds are at most
+one. A speed calculation alone cannot justify dropping the side.
+
+\section{A finite pulse and a small change of the metric}\label{sec:finite}
+
+\subsection{No differentiation of the response is necessary}
+
+Assume finite covariance under compact diffeomorphisms equal to
+the identity in the past and causal dependence for sufficiently
+small finite perturbations. In place of \eqref{eq:pulse} take the
+flow $\Phi_\alpha$ of $\xi=\psi\chi_-\chi_+K$ for a small nonzero
+parameter $\alpha$. The change $\Phi_\alpha^*G-G$ is supported
+on the two switching bands and the side, after a small enlargement.
+Indeed on every compact subset where $\xi$ agrees with a Killing
+field throughout the flow, this change vanishes identically.
+Multiply by a smooth time cutoff equal to one on the early band
+and zero before reaching the detector, with the cutoff transition
+strictly after the early band. The only discrepancy with the full
+pullback before the detector is on the side with its strict
+spacelike margin. These support assertions hold with, for
+example, all band enlargements smaller than $\delta/5$ by taking
+$|\alpha|$ sufficiently small. No new causal path reaches the
+detector from the side: up to first hitting a discrepancy,
+a past path is a path for the pullback metric, whose cones in
+the box are uniformly close to the flat cones. The box can
+be placed inside a larger flat diamond so such a path stays
+in the chart over this short time. Thus on a smaller detector
+the pulsed tensor is exactly
+\[
+                  S_{\rm pulsed}(p)=L^{-1}S(q)L,\qquad
+            q=\Phi_\alpha(p),\quad L=\dd\Phi_\alpha|_p .
+\]
+This uses no transformation of a fixed extra background.
+
+In external-internal block coordinates write
+\[
+          L=\begin{pmatrix}A&B\\C&D_1\end{pmatrix},\qquad
+          L^{-1}=\begin{pmatrix}E&F_1\\ *&*\end{pmatrix}.
+\]
+The map $E$ is invertible and $B$ has rank four throughout
+the small region. Indeed $B/\alpha$ tends to the transverse
+derivative of the external component of $K$, of rank four
+by projection of the five $X$ directions. Work in product
+coordinates for this limit. Take a smooth right inverse $J$
+of $B$ and set $Z=J E^{-1}$. The mixed block of the pulsed
+tensor is
+\begin{equation}\label{eq:finite}
+ \Mix_{\rm pulsed}
+     = E S_{\rm ext} B+F_1 P D_1
+                 +E\Mix D_1+F_1\Mix^\dagger B ,
+\end{equation}
+where $\Mix^\dagger$ is the other block by metric symmetry and
+all entries on the right refer to $q$ apart from the maps of
+frames. Pair the matrix with $Z$ by $\tr(Z\Mix_{\rm pulsed})$.
+The first term gives $\tr S_{\rm ext}=-4a$ because $BZE=\id_4$.
+Substitute $P=\N-2a\id_7$ and use $F_1D_1=-EB$ to obtain
+$8a$ more. Everything else uses only $\N,\Mix$.
+Pull back the desired profile at $q$ including the Jacobian.
+This again reads the integral of $4a$ up to one first force.
+One can use the \emph{difference} of the two mixed readings
+at $p$ by restoring the unpulsed term in the first force.
+The right inverse generally costs order $1/|\alpha|$.
+This version is exact for small finite amplitudes, with no
+unknown finite-difference remainder.
+
+\subsection{A smaller switch when second derivatives can change}
+
+More generally a Killing field of a product region suffices if
+the four by seven matrix
+\[
+                        B^\mu{}_i=\p_i K^\mu
+\]
+has rank four there. In product coordinates the algebraic
+terms of $(\calL_K S)^\mu{}_i$ involving the two diagonal
+blocks are $S_{\rm ext}B-BP$. Pairing with a right inverse
+of $B$ leaves $4a$ plus a retained term as above. All other
+terms are linear in $\Mix$ or its derivative along $K$,
+which can be integrated onto the detector. The time cutoff
+construction only needs a local Killing field and a side
+outside the causal past. One can use normal coordinates and
+slightly larger side radii for a curved region.
+
+Here is a supply of such patches matching the original metric
+through its first derivatives. Pick a critical point of $w_0$,
+take $b^2=w_0$ there and install on a small ball
+\begin{equation}\label{eq:small}
+  h=\dd s^2+\frac{\sin^2(\sqrt{\kappa}\,s)}{\kappa}g_{S^6},
+ \qquad w=b^2\cos^2(\sqrt{\kappa}\,s),\quad \kappa=k/b^2 .
+\end{equation}
+Here $s$ is internal radial distance and the flat limit is
+understood. The \CF{345}{warped curvature calculation} gives
+full constant curvature $\kappa$. At the center choose a
+Lorentz generator taking four internal axes onto the external
+ones. Its Killing field vanishes at the center and has that
+derivative there. For instance act linearly in exponential
+coordinates, in which the space-form metric depends only on
+the quadratic form and the radial direction. Rank persists
+on a smaller neighborhood. The early source still breaks
+constant curvature somewhere. In normal coordinates rescaled
+to a fixed box, its metric and pulse converge smoothly, after
+constant metric rescaling, to the flat metric and the pulse
+of the linear generator. The linearization of curvature minus
+the space-form curvature tensor is nonzero there by
+Lemma~\ref{lem:early} and continuity.
+
+With internal radius $\eta$ in original normal coordinates the
+metric change is $O(\eta^2)$ and its gradient $O(\eta)$.
+Smooth cutoffs in space and time on fixed multiples of this
+scale keep these bounds and have second derivative cost $O(1)$.
+Place the reference at a larger fixed multiple of $\eta$ and
+the reading box at a smaller one to retain the causal margin.
+Thus the switch tends to zero in $C^{1,\beta}$ for
+$0<\beta<1$. The profiles and time resolution need not have
+bounded cost as $\eta$ decreases.
+
+
+\section{The ordinary form really can move}\label{sec:form}
+
+All these comparisons use prescriptions for the metric. They do
+not prescribe the value of the electric field at the detector.
+It is useful to verify directly what happens to the period in
+the classical form sector of II.
+
+Take first the unpulsed history $w_t(y)\bar g+h_t(y)$ with
+$\bar g=-\dd t^2+a_4(t)^2 g_\Sigma$ and oriented spatial
+three-volume $\omega_\Sigma$. Put
+\[
+           C=\varphi(t,y)\omega_\Sigma,\qquad F=\dd C .
+\]
+Initially $\dot\varphi=m_e a_4^3$ and $\dd_Y\varphi=0$, giving
+the ordinary external form in \eqref{eq:initial}. The Bianchi
+identity is automatic and $F\wedge F=C\wedge F=0$. With
+$\nu_t=\sqrt{\det h_t}$ the full remaining form equation is
+\begin{equation}\label{eq:Max}
+ \p_t\left(a_4^{-3}\nu_t w_t^{-2}\p_t\varphi\right)
+    =\p_i\left(a_4^{-3}\nu_t w_t^{-1}h_t^{ij}\p_j\varphi\right).
+\end{equation}
+Indeed the inverse spatial volume contributes $a_4^{-6}w_t^{-3}$
+and the spacetime density $a_4^3w_t^2\nu_t$ apart from the
+fixed spatial metric. Raising the temporal leg contributes the
+extra $-w_t^{-1}$. The Hodge dual has only internal and time
+indices, so there are no omitted components. This is a linear
+strictly hyperbolic scalar equation on compact $Y$ with smooth
+coefficients. Integrating over $Y$ gives
+\begin{equation}\label{eq:charge}
+ \int_Y a_4^{-3} w_t^{-2}\dot\varphi\,\dV_{h_t}
+                           =m_e\int_Y w_0^{-2}\,\dV_{h_0}.
+\end{equation}
+Up to the fixed orientation and units this is exactly the
+\IIref{121568}{ordinary Page integral}. If quantized with a
+fixed offset initially, it stays at that integer. Replacing
+$\dot\varphi$ everywhere by the instantaneous static value
+would in general violate \eqref{eq:Max}.
+
+For general small compact metric pulses the ansatz need not
+persist. Use
+\begin{equation}\label{eq:full}
+      \dd F=0,\qquad \dd * F=-\tfrac12 F\wedge F .
+\end{equation}
+Thus the seven-form $*F+C\wedge F/2$ is closed and the Page
+integral stays fixed on homologous copies of $Y$ by Stokes.
+The initial purely electric example has a global primitive.
+An exact initial spatial class stays exact by integrating the
+time component of the Bianchi identity. This justifies using
+the global formula on the slab. In other flux sectors a common
+Page trivialization must be supplied.
+
+For clarity the required local existence and causality in this
+example concern a semilinear matter problem, with no inversion
+of a gravitational constraint. Split into the spatial four-form
+and the electric three-form $\iota_{\mathbf n}F$ for the unit
+normal $\mathbf n$. In an orthonormal frame the spatial symbol
+of the two evolution equations at covector $\zeta$ is, up to
+a common sign,
+\[
+                \begin{pmatrix}
+                  0&\zeta\wedge\\ \iota_{\zeta^\sharp}&0
+                \end{pmatrix}.
+\]
+Indeed the time component of the Bianchi equation differentiates
+the electric part by the spatial exterior derivative, and the
+spatial components of the divergence equation pair by its
+contraction. The two entries are adjoints. The norm is at most
+$|\zeta|$. Lapse multiplies this matrix by a positive scalar
+and shift adds scalar transport. All connection and Chern--Simons
+terms are lower order, with at most quadratic nonlinearity in $F$.
+The two spatial constraint forms propagate: the first residual
+is closed identically and the second has exterior derivative
+$\dd F\wedge F$, zero once the first equation holds.
+The evolution sets the time contractions of these residuals
+to zero, so Cartan's formula transports their spatial restrictions.
+
+Here are the estimates needed from symmetric hyperbolic evolution.
+On a compact ten-dimensional spatial domain without boundary,
+commute up to $m\ge7$ spatial derivatives through the evolution
+and integrate the principal pair by parts. Bounded derivatives
+of the prescribed metric and Sobolev multiplication give
+\[
+  \frac{\dd}{\dd t}\|F\|_{H^m}\le C_m(\|F\|_{H^m}+\|F\|_{H^m}^2).
+\]
+The linear energy estimate and iteration with the quadratic term
+evaluated at the preceding iterate give local existence:
+on a bounded ball the inhomogeneity is Lipschitz in $H^m$,
+so its integrated linear solution map contracts for sufficiently
+short time. The energy estimate on a backwards cone for a
+difference has nonnegative outward flux by the symbol bound,
+giving uniqueness and causal dependence. Higher orders propagate
+by the product estimate with one factor in $L^\infty$. For
+nearby coefficients subtract the smooth unperturbed solution
+first. The equation for the difference has an additional
+inhomogeneity bounded by the coefficient difference through
+order $m+1$ times a fixed higher norm of that solution.
+Gronwall and continuation on finitely many intervals thus give
+existence on the full finite comparison slab for sufficiently
+small pulses. Differencing the equation again, with extra
+regularity, gives the linear response. For a noncompact external
+chart one may work in the domain of dependence of a larger
+compact patch, continuing smooth evolution data to a closed
+auxiliary space for the estimate. Constraints are needed only
+in the original domain.
+
+The order of the choices matters. For the two prescribed product
+switches, including \eqref{eq:small}, use the spatially homogeneous
+external switch and solve \eqref{eq:Max} first, for each fixed
+internal radius separately. Arbitrarily large derivatives of that
+smooth switch are allowed in the linear equation. Only then
+take the extra pulse small about this particular solution. The
+permitted pulse amplitude need not be uniform in the shrinking
+radius. For the clock construction below the entire change
+converges in each required norm, so continuation directly from
+the initial history applies.
+
+Finally compact diffeomorphisms zero in the past pull the solution
+to the corresponding solution by covariance and uniqueness.
+This verifies the transport condition for the ordinary field
+alone, including the linearization in \eqref{eq:ward}. A
+fixed dynamical background field cannot simply be left out
+of that transformation. The calculation proves neither causal
+evolution of extra sectors nor the availability of external
+metric controls in a quantum gravity theory.
+
+
+\section{A second test using only a first force}\label{sec:clock}
+
+We can remove the separated reading as well if the laboratory
+can vary the external clock differently over $Y$. This construction
+uses no local Killing symmetry of the eleven-metric. It works
+arbitrarily close to the input in any fixed smooth norm. Its cost
+is a small signal and a precise specification of the force to
+be measured. We exhibit its equivalence under compact coordinate
+changes explicitly.
+
+\begin{theorem}[One retained direction]\label{th:oneclock}
+Keep \eqref{eq:initial}, conservation on the changed history and
+causal equality at the reference. No linear response or state
+covariance under metric variations is required. There are
+compactly supported smooth two-parameter changes $G_{\epsilon,\delta}$
+of $G_0$, leaving a protected reference unchanged, and a smooth
+metric direction $H_{\epsilon,\delta}$ at each changed history,
+such that
+\begin{align}
+ H_{\mu\nu} &=-\tfrac12\tr_h(H_{YY})G_{\mu\nu},\nonumber\\
+ \tfrac12\int S:H_{\epsilon,\delta}\,\dV_G
+   &=2\epsilon\delta\, I_\epsilon
+                \int_Y j_q w_0 a_0\,\dV_{h_0},\qquad I_\epsilon>0 .
+                                                       \label{eq:clock}
+\end{align}
+Here $j_q$ is a fixed probability profile at the reference,
+$S:H$ denotes contraction with $S^{MN}$, and $I_\epsilon$ is
+known and bounded away from zero for small parameters. The left
+side uses only $\N,\Mix$ of the changed history. Both changes
+can be made arbitrarily small. The same $T_0$ of \eqref{eq:T}
+restores $\bar A_0$. The construction applies also at $k=0$.
+\end{theorem}
+
+In this section the external metric block may depend on $y$.
+We use \eqref{eq:retained} and \eqref{eq:strain} with that
+actual block. The splitting is by the original product coordinates
+and the background has zero mixed metric. The direction tested
+may have mixed entries.
+
+\subsection{An external clock and an internal volume}
+
+Use a local chart where
+\begin{equation}\label{eq:conf}
+        \bar g=L(t)(-\dd t^2+\gamma_{ab}(x)\dd x^a\dd x^b),
+          \qquad L>0,\quad L'>0 .
+\end{equation}
+For $k>0$ take the expanding flat slicing, $L=1/(kt^2)$,
+$t<0$. For $k=0$ use a patch of the future cone in Minkowski
+space, with hyperbolic spatial metric, proper radius $e^t$ and
+$L=e^{2t}$. Only a small interior box is used. The latter
+choice is a coordinate chart on the original flat metric.
+
+Choose disjoint internal active and reference patches inside
+one ball as before. Write $\nu_0=\sqrt{\det h_0}$ in that
+ball and $p_0=w_0\nu_0$. Choose a smooth internal vector $V$
+and function $\sigma_0$ supported in the active patch with
+\begin{equation}\label{eq:lambda}
+         \p_i(p_0 V^i)=0,\qquad \lambda=V\sigma_0\not\equiv0 .
+\end{equation}
+For example use $p_0(V^1,V^2)=(\p_2 b,-\p_1 b)$ for a
+supported bump $b$, other entries zero, and take $\sigma_0$
+equal to $y^1$ on its support. Let $\omega(t,x)\ge0$ be a
+nonzero compact smooth function inside the external box.
+Choose compact smooth functions $f,\beta$ there with $f=1$
+near $\supp\omega$ and $\beta=1$ near $\supp f$.
+Here $f$ is a cutoff, unrelated to the probability in
+\eqref{eq:reading}. Use
+\begin{equation}\label{eq:time}
+ \sigma=\epsilon\sigma_0,\qquad
+ T=t+\sigma f(t,x),\qquad J=\p_t T=1+\sigma\p_t f,\qquad
+ m=1+\delta\lambda\omega .
+\end{equation}
+For small parameters $J,m>0$. Change the metric to
+\begin{equation}\label{eq:clockmetric}
+        G=w_0 L(T)\big(-(\dd_X T)^2+\gamma\big)
+                      +m^{2/7}h_0,\qquad
+        \dd_X T=J\,\dd t+\sigma\,\dd_x f .
+\end{equation}
+Only external differentiation occurs in $\dd_X$. In particular
+there is no $\dd_Y\sigma$ in this formula. We are changing the
+metric physically, not just pulling the full product back by
+the change of clock. The internal volume density is $\nu=m\nu_0$.
+Use the original metric elsewhere. The data are smooth in both
+parameters on fixed compact supports, so converge to the original
+in every fixed finite norm. The support can be chosen in a
+short enough external time interval to keep the reference out of
+causal reach. More explicitly, take the whole box in a causally
+convex external chart and use the speed bound of
+Section~\ref{sec:build}, with a uniform margin for the small
+changes of cones. A time function agreeing with $t$ locally
+can also be replaced for this estimate by the original laboratory
+time with the whole box in a short slab. The incoming metric and
+preparation remain unchanged.
+
+\subsection{The scalar left by a coordinate variation}
+
+Write a compact vector field as $\xi=X+Y_v$ with external and
+internal parts. Suppose
+$(\calL_\xi G)_{\rm ext}=\chi G_{\rm ext}$.
+The internal trace of the Lie derivative is
+$2(\divg_h Y_v+X\log\nu)$. Thus
+\begin{equation}\label{eq:leak}
+    b_\xi=\chi+\divg_h Y_v+X\log\nu,\qquad
+    H=\calL_\xi G-b_\xi G_{\rm ext}
+\end{equation}
+gives exactly a retained strain, with $G_{\rm ext}$ extended
+by zero in all other slots. By conservation and compact support
+\begin{equation}\label{eq:integral}
+        \tfrac12\int S:H\,\dV_G=2\int a b_\xi\,\dV_G .
+\end{equation}
+This is true without any external isotropy. The problem is to
+make $b_\xi$ vanish except at the reference and give a nonzero
+integral there against the original unknown.
+
+First take
+\begin{equation}\label{eq:xi0}
+       X=-\frac{\epsilon\lambda f}{J}\p_t,\qquad
+       Y_v=\beta V .
+\end{equation}
+Then $\xi T=0$. Also
+$(\calL_\xi\dd_X T)_{\rm ext}=\dd_X(\xi T)
+     -(\dd_X\beta) V(T)=0$ since $f\dd_X\beta=0$.
+The external spatial metric $\gamma$ is fixed, and
+$\chi=\beta V\log w_0$. Consequently
+\[
+          b_\xi=(\beta V+X)\log m .
+\]
+Here we used \eqref{eq:lambda}. In particular this is supported
+in the core $f=\beta=1$, where $J=1$, and
+$G_{\rm ext}=w_0 L(t+\sigma)(-\dd t^2+\gamma)$ on the entire
+internal ball. Put $p=w_0 L(t+\sigma)\nu$ on this core.
+There we have
+\begin{equation}\label{eq:Braw}
+ p b_\xi=p_0 L(t+\sigma)
+       \left(\delta(V\lambda)\omega
+                           -\epsilon\delta\lambda^2\p_t\omega\right).
+\end{equation}
+
+An arbitrary smooth vertical addition $W$ supported in this core
+leaves the external variation conformal and adds
+$\p_i(pW^i)$ to $p b_\xi$. This follows by adding
+$W\log(w_0 L(t+\sigma))$ to $\chi$ and $\divg_h W$ to
+the internal term. In particular take
+\[
+                   W_1=-\delta\lambda\omega V/m .
+\]
+After this addition \eqref{eq:Braw} becomes
+\begin{equation}\label{eq:beta}
+       B_*=-\epsilon\delta p_0\lambda^2
+                                 \p_t\big[\omega L(t+\sigma)\big].
+\end{equation}
+The term in $V\lambda$ cancels. The remaining derivative of
+$L$ uses $V\sigma=\epsilon\lambda$. This is why the same
+internal profile $\lambda$ is used in the clock derivative
+and in the change of volume.
+
+
+\subsection{Moving the last term to the original preparation}
+
+Let
+\begin{align}
+ Q_\epsilon(t)&=\int p_0\lambda^2 L(t+\epsilon\sigma_0)\,\dd y ,
+ &\zeta(t,x)&=-\epsilon\delta\,\p_t(\omega Q_\epsilon) .
+                                                        \label{eq:Q}
+\end{align}
+Then $\int B_*\,\dd y=\zeta$. Choose the last vertical addition
+$W_2$ by
+\begin{equation}\label{eq:move}
+        \p_i(p W_2^i)=\zeta j_q\nu_0-B_* .
+\end{equation}
+The right side has zero integral for every external point.
+The coordinate integration construction of
+Section~\ref{sec:transport} is linear, commutes with smooth
+parameters and gives support in a fixed internal ball. Thus
+$W_2$ is smooth and supported in the core, of order
+$O(|\epsilon\delta|)$ in every fixed norm there.
+Take the final vector in \eqref{eq:leak} to be
+$\xi=X+\beta V+W_1+W_2$.
+
+\begin{proof}[Proof of Theorem~\ref{th:oneclock}]
+Now $p b_\xi=\zeta j_q\nu_0$ on the core and $b_\xi=0$ outside.
+The volume there is
+$\dV_G=w_0 L(t+\sigma)p\,\dd t\,\dV_\gamma\,\dd y$.
+On the support of $j_q$ one has $\sigma=0$ and
+$a=a_0$ by causal equality. Substituting in
+\eqref{eq:integral} and integrating by parts in $t$ gives
+\eqref{eq:clock} with
+\begin{equation}\label{eq:I}
+           I_\epsilon=\int L'(t)\,\omega(t,x)\,
+                         Q_\epsilon(t)\,\dd t\,\dV_\gamma .
+\end{equation}
+It is positive by \eqref{eq:conf}, \eqref{eq:lambda} and the
+choice of $\omega$. The compact supports give a uniform positive
+lower bound for small $\epsilon$.
+\end{proof}
+
+For example, if $L'\ge c>0$ and $L\ge b>0$ on the required
+compact intervals, then
+\[
+          I_\epsilon\ge cb\int\omega\,\dd t\,\dV_\gamma
+                           \int p_0\lambda^2\,\dd y .
+\]
+For equal small amplitudes $\epsilon=\delta=\tau$, an error
+$e$ on the force costs $e/(2\tau^2 I_\tau)$ in $\bar A_0$
+in addition to the original retained error in \eqref{eq:error}.
+The quadratic dependence is exact for the prefactor apart
+from $I_\tau$. In particular the force at either zero parameter
+is zero. The mixed coefficient of the measured scalar as a
+function of both strengths at the origin equals
+$2 I_0\int j_q w_0a_0\,\dV_{h_0}$. It is essential here to
+differentiate the \emph{whole} measurement, including the strain
+profile and volume. The finite identity needs no differentiability
+of the prepared stress with respect to backgrounds.
+
+\paragraph{What is being spent.}
+The two changes of \eqref{eq:clockmetric} are independent controls.
+In particular we change the internal volume at fixed external
+metric in the core. We do not read the first force of that
+change separately. The measured direction \eqref{eq:leak} has
+zero independent external trace component in the retained menu.
+Its class modulo compact metric Lie derivatives is precisely
+$-b_\xi G_{\rm ext}$ on the reference. This equivalence is
+the mechanism of the proof. If an experimental prohibition on
+external forces includes their \emph{entire class modulo coordinate
+changes}, this direction is prohibited too. It belongs to the
+menu when the apparatus supplies internal and mixed strain
+pairings in the specified split. No choice of coordinates alone
+establishes that such an apparatus exists.
+
+
+\section{What separated experiments alone cannot determine}\label{sec:adversary}
+
+Consider the following stronger negative comparison. Even the
+full set of off-diagonal response kernels on every prescribed
+metric history need not supply the first force in either of
+our tests.
+
+\begin{proposition}\label{prop:negative}
+Across actions one can keep the same ordinary form dynamics and
+any common incoming matter preparation, every normalized matter
+history at prescribed metric, every stress response to metric
+changes disjoint from its detector and every retained static
+force on the original warped-product neighborhood, while changing
+$\calB_0$. Local calibrations on an open flat-jet neighborhood
+can remain exactly unchanged as well.
+\end{proposition}
+\begin{proof}
+Use the \CF{944}{metric action from \emph{Can Internal Forces Fix
+the Pressure?}}. At an initial product with distinct positive
+external and internal Ricci eigenvalues, form the local spectral
+projector onto the external cluster and use its contracted Gauss
+curvature, with coefficient $\alpha$ and a smooth cutoff in
+the Ricci polynomial coefficients. On every nearby warped
+product this is the scalar curvature $12k/w_0$ intrinsic to the
+external leaves times $\alpha$. The
+\CF{1004}{full Hilbert variation} gives
+\[
+     \Delta a_0=-6\alpha k/w_0,\qquad
+     \Delta P_0=(12\alpha k/w_0)\id_7,\qquad
+     \Delta\N_0=0,\qquad \Delta\calB_0=-54\alpha k U_0 .
+\]
+The action vanishes in an open set of flat jets. On any metric
+its variation is local, of finite differential order, so every
+change to a stress response kernel is supported on the diagonal.
+Even finite changes off the detector leave its addition there
+unchanged. The action is scalar at prescribed geometry and has
+no effect on the normalized evolution of the other fields.
+This includes the two switches above. In the separated test
+the entire difference $\Delta\bar A_0=-6\alpha k$ is paid in
+$\calA$, since $\Delta\calR=\Delta T_0=0$. In the clock test
+the difference of the first forces is
+$-12\epsilon\delta\, I_\epsilon\alpha k$.
+\end{proof}
+
+In the classical extension with a scalar having two stationary
+values of the coupling, the \CF{1046}{two constant branches}
+give the same comparison in one action on the specified
+branch histories. They keep the ordinary integer fixed. The
+additional scalar is outside the test, and no stability or
+positive quantum realization of this extension is assumed.
+
+\paragraph{Relation to a normalized phase measurement.}
+For a smooth family of unit vectors $\Psi_b$ representing pure
+preparations, use $A_b(v)=i\langle\Psi_b,D_v\Psi_b\rangle$
+with the inner product linear in the second argument. The
+antisymmetric derivative on constant variations is
+\[
+      \dd A(u,v)=-2\operatorname{Im}
+      \langle(1-P)D_u\Psi,(1-P)D_v\Psi\rangle,\qquad
+      P=|\Psi\rangle\langle\Psi|.
+\]
+This follows by differentiation. It is unchanged by a choice of
+lift and can be read from the phase of an oriented small triangle
+of overlaps, with sign fixed by the displayed formula. If a
+retarded lift represents the physical first force on these
+variations, the reversed derivative is zero for $u$ entirely
+earlier than $v$. Hence $\dd A(u,v)=D_u A(v)$ is exactly the
+separated response in that normalization. This is the part of
+the \SP{39}{single occupied state construction} that needs only
+time order. That construction uses its own packet dynamics and
+regularization. We assume no transfer of those dynamics to II.
+Adding an exact phase differential leaves $\dd A$ unchanged.
+A local action has a diagonal Hessian, so even retardation does
+not remove its freedom. Proposition~\ref{prop:negative} makes
+this failure apply to a nonzero pressure deficit.
+
+\paragraph{Which experiment costs less?}
+On the original fixed metric the
+\MP{137}{overlapping mixed test} needs a specified response
+contact. The separated test above needs a change of curvature,
+a retained first force during a transient and the causal
+support hypothesis. The clock test can use a small smooth
+change and just one retained first force with a quadratic
+loss in the two small strengths. All require a gravitational
+calibration. None infers a pure absolute phase from a closed
+loop or supplies the microscopic subtraction for the full
+interacting system.
+
+\end{document}

@@ -1,0 +1,679 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Reading the Spin from Electric Forces},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{Reading the Spin from Electric Forces}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WC}[2]{\href{https://github.com/Jason1649/Math/blob/18f5b2a8a7d127ead772b85e4dfff3b171b67743/research/arithmetic-to-physics/de-sitter-witnesses/What-the-Compact-Experiments-Determine.tex\#L#1}{#2}}
+\newcommand{\TB}[2]{\href{https://github.com/Jason1649/Math/blob/72acba9c185cf9ef8fa7e3f5d1888bd10d84c28f/research/arithmetic-to-physics/de-sitter-witnesses/Two-Branches-with-the-Same-Static-Tests.tex\#L#1}{#2}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\eps}{\epsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\YM}{Y}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\boxx}{\square}
+\newcommand{\MP}[2]{\href{https://github.com/Jason1649/Math/blob/db55781ade8c1ec4d7fdb37debc529290d845630/research/arithmetic-to-physics/de-sitter-witnesses/One-Mixed-Metric-Pulse-for-the-Missing-Pressure.tex\#L#1}{#2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\TF}{\operatorname{TF}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\TC}[2]{\href{https://github.com/Jason1649/Math/blob/4579dac1290c1df46d1dceaef4deab8f13c4d911/research/arithmetic-to-physics/de-sitter-witnesses/Two-Curvatures-Behind-the-Same-Transverse-Response.tex\#L#1}{#2}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\VL}[2]{\href{https://github.com/Jason1649/Math/blob/7d78ec22e70f2e5026ce74a6398c3f6f1c557e30/research/arithmetic-to-physics/de-sitter-witnesses/The-Volume-Mode-and-the-Lapse-Constraint.tex\#L#1}{#2}}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ddt}{\partial_t}
+\newcommand{\OC}[2]{\href{https://github.com/Jason1649/Math/blob/0843351e6187ae0435a246fd9332b4e853e7cd48/research/arithmetic-to-physics/de-sitter-witnesses/An-Odd-Charge-on-the-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\NC}[2]{\href{https://github.com/Jason1649/Math/blob/41d3b435a8fddccc0edfd25cc661b2729e6528f4/research/arithmetic-to-physics/de-sitter-witnesses/Nested-Charges-at-a-Spatial-Cutoff.tex\#L#1}{#2}}
+\newcommand{\HG}[2]{\href{https://github.com/Jason1649/Math/blob/e94e21f754049b52fa2ded392d6e9a242d888674/research/arithmetic-to-physics/de-sitter-witnesses/A-Hidden-Ground-Pair-and-the-Returning-Modes.tex\#L#1}{#2}}
+\newcommand{\TD}[2]{\href{https://github.com/Jason1649/Math/blob/050c1a01c15d187ca50aabc66e6137d1d68a9144/research/arithmetic-to-physics/de-sitter-witnesses/Only-Transverse-Electric-Drives.tex\#L#1}{#2}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\sX}{\mathsf X}
+\newcommand{\sY}{\mathsf Y}
+\newcommand{\sP}{\mathsf P}
+\newcommand{\sB}{\mathsf B}
+\newcommand{\sD}{\mathsf D}
+\newcommand{\sU}{\mathsf U}
+\newcommand{\sF}{\mathsf F}
+\newcommand{\sA}{\mathsf A}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\GP}[2]{\href{https://github.com/Jason1649/Math/blob/ef616d7a8d364a9e850345aaaac44d7a1ccf4099/research/arithmetic-to-physics/de-sitter-witnesses/Two-Ground-Preparations-at-Every-Cutoff.tex\#L#1}{#2}}
+\newcommand{\sJ}{\mathsf J}
+\newcommand{\bs}{\boldsymbol}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\bF}{\mathfrak F}
+\newcommand{\bL}{\mathfrak L}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\Vten}{\mathcal V_{10}}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can one measure the two disputed entries in the nonlinear three-form
+experiment without inserting any odd charge? At a full Fourier cutoff
+from the second shell onward, a nonzero interaction makes the answer
+positive for a fixed masked charge on the active spin space.
+Ordered words of at most twenty-nine transverse electric letters suffice
+for the real mixed product and twenty-two for the signed scale insertion,
+with energy withheld. A letter can include one or two time derivatives.
+The lengths are independent of the size of the ball. The proof isolates
+a pair of spin directions by its extreme total momentum. We give a
+polynomial error bound and show that at least inverse-square amplification
+in the coupling is necessary at a fixed cutoff. The construction also
+identifies where an unused spin factor changes the answer.
+\end{abstract}
+
+\section{What the data contain}\label{sec:data}
+
+The \GP{149}{eight-letter comparison in \emph{Two Ground Preparations at
+Every Cutoff}} uses the total odd charge as a coherent operation. The
+\HG{197}{even-algebra theorem of \emph{A Hidden Ground Pair and the Returning
+Modes}} (HG) avoids that operation using arbitrarily long histories.
+Here we give a bounded length and a precision estimate using ordered
+electric products alone. We do not assume preparation tomography.
+
+On the ten-torus of volume $\Vten=(2\pi)^{10}$ retain the full Fourier
+ball $|m|\le N$, $N\ge\sqrt2$, in radius one units. Work on the
+\GP{99}{projected space} with zero periods, zero canonical harmonic
+momentum, trivial character and zero background. The configuration
+variable $X$ belongs to the transverse nonzero three-forms $T$. Write
+$S$ for the closed three-forms and $\HH$ for the harmonic triples.
+Use real orthonormal standing waves $e_a$, including the constants.
+The transverse frequencies are $\omega_i$ and
+$A=(\dd^*\dd)^{1/2}|_T$. With $g\ne0$,
+\begin{align}
+ B_X(l)&=\int X\wedge(Tl/3+Sl/2)\wedge\dd X,\qquad
+ P=(-i\nabla_X,0)-gB_X,\nonumber\\
+ f_{abi}&=\int e_a\wedge e_b\wedge\dd e_i,\qquad
+ \calF_{ab}=[P_a,P_b]/i=g\sum_{i\in T} f_{abi}X_i .           \label{eq:fields}
+\end{align}
+The active Clifford space is $T\oplus S\oplus\eta T$, with real
+generators $C_a$ for the three-forms and $\eta_i$ for the copy of $T$.
+Their anticommutator is twice the inner product. Use the
+\OC{807}{canonical Hamiltonian and energy origin}
+\begin{align}
+ H&=\tfrac12\big(\textstyle\sum_a P_a^2+|AX|^2\big)+V_0+V_1,\quad
+ V_0=-\tfrac i2\sum_i \omega_i C_i\eta_i,\nonumber\\
+ V_1&=\sum_i X_i S_i,\qquad
+       S_i=\tfrac{ig}2\sum_{a<b}f_{abi}C_aC_b .                \label{eq:H}
+\end{align}
+The relevant signed operator is
+$\Pi=-3(\sum_a P_a^2+2V_1+V_0)$, including every spin term of the
+\OC{863}{scale derivative minus twice the energy}. For a real mask $f$ set
+\[
+    q^0(f)=2^{-1/2}\int f(C\cdot P+Y_d\cdot\dd X)\,\dif x,\qquad
+             Y_d=\sum_i\eta_i\,\dd e_i/\omega_i .
+\]
+The first contraction uses the three-form field
+$C(x)=\sum_a C_a e_a(x)$. The mixed target is
+$\calM(a,b)=\tfrac12\{q^0(a),q^0(b)\}$.
+The masks can in particular be the two nested cutoffs.
+
+A letter is $P(v)$, $\dot P(v)$ or $\ddot P(v)$ for a real unit
+transverse mode, with dot equal to $i[H,\cdot]$. Linear combinations
+of polarizations at the same Fourier label are allowed. Read the
+complex expectation of each specified ordered word, with adjoints,
+on one preparation. No closed inputs, odd references or supplied energy
+are needed. The equal-time derivatives are part of the experiment.
+On finite spectral preparations they can also be taken as coincident
+limits of derivatives of ordered products using the
+\TD{298}{smooth domain}. No uniform differentiation error is presumed.
+
+\begin{theorem}\label{th:main}
+On the invariant Schwartz core the following operators are explicit
+linear combinations of words with at most the indicated lengths:
+\[
+\begin{array}{lr}
+\toprule
+ \text{spin rotations within the three-form list} &27\\
+ \text{spin rotations from a three-form to an exact four-form}&23\\
+ \text{spin rotations between exact four-forms}&30\\
+ H,\ \Pi&22\\
+ \calM(a,b)&29\\
+\bottomrule
+\end{array}
+\]
+Here exact four-forms refer to the $\eta$ list. Thus the same data
+determine the readings on arbitrary finite spectral preparations,
+including nonstationary ones. Each maximum length is independent of
+$N,g$ and of the preparation. For fixed length the error amplification
+is bounded by a polynomial in $N,|g|,|g|^{-1}$.
+\end{theorem}
+
+The same mixed length suffices for
+\NC{72}{the full NC charge with a known coefficient $\zeta$} when
+the unused four-form spin factor is independently tracial. The
+\GP{163}{indistinguishable ground pair} uses an enlarged density law,
+with products in the unused factor. We return to that distinction below.
+
+\section{From words to rotations}\label{sec:conversion}
+
+The cost of a linear combination is its greatest word length.
+The \OC{883}{two-probe calculation} gives every $X_i$ at cost two
+by \eqref{eq:fields}. Thus each closed $P_a$ costs four, each
+$\calF_{ab}$ two, and the exact Heisenberg equation gives cost six for
+\begin{equation}\label{eq:force}
+ S_i=-\dot P_i-(A^2X)_i+\tfrac12\sum_b\{\calF_{ib},P_b\}.
+\end{equation}
+The isolated $S_i$ is a constant spin matrix.
+In particular, for any constant spin matrix $R$ the much shorter rule
+\begin{equation}\label{eq:outer}
+                     [S_i,R]=-[\dot P_i,R]
+\end{equation}
+holds because the remaining terms are scalar in spin space.
+
+Use the convention $x\wedge y:z\mapsto x(y,z)-y(x,z)$ for skew
+matrices. Let $\sJ(x\wedge y)=\tfrac14[C(x),C(y)]$, using $\eta$
+in its slots as appropriate. Then $[\sJ(F),C(z)]=C(Fz)$ and
+$[\sJ(F),\sJ(G)]=\sJ([F,G])$ by Clifford multiplication.
+For $v$ transverse of single complex label $p\ne0$ take the skew matrix
+\[
+   \bF_v(a,b)=\frac{\sqrt{\Vten}}{i|p|}\int a\wedge b\wedge\dd v
+\]
+on the three-form slots, zero on the $\eta$ slots. Fourier vectors
+have normalized exponentials and the metric is extended bilinearly.
+With $h=|g|/\sqrt{\Vten}$, $\sJ(\bF_v)=-\sqrt{\Vten}S_v/(g|p|)$
+where $S_v$ is the linear combination of \eqref{eq:force} with
+profile $v$. In particular a slot of label $k$ is mapped to label
+$k+p$ if retained. The matrix on polarizations is a Hodge contraction
+with $\widehat p\wedge v$, up to the common orientation sign.
+
+Let $\bL_d$ be the linear span of Lie words in $\bF_v$ of degree at
+most $d$. Use real unit polarizations in complex frequency modes.
+\begin{lemma}\label{lem:price}
+Every $\sJ(F)$ with $F\in\bL_d$ costs at most $d+5$, using at most
+first derivatives in individual letters. For any measured constant
+spin matrix $R$ the commutator $[\sJ(F),R]$ costs at most $d$ more
+letters than $R$. If $R$ has cost $k$ with at most first derivatives,
+$i[V_0,R]$ has cost at most $k+3$ with at most second derivatives.
+\end{lemma}
+\begin{proof}
+Expand a Lie word into nested adjoints by
+$\ad_{[F,G]}=[\ad_F,\ad_G]$. In the first assertion only the innermost
+generator needs \eqref{eq:force}. In all outer brackets apply
+\eqref{eq:outer} to the whole inner expression, which is a constant
+spin matrix. In the second assertion no isolated generator is needed.
+For the last assertion use
+\[
+       i[V_0,R]=\dot R-i\sum_i X_i[S_i,R].
+\]
+Differentiate the measured expression for $R$ by the product rule
+and use \eqref{eq:outer} for the sum. This uses three extra letters
+at most. No differentiability of a reconstructed state is used.
+\end{proof}
+
+\section{Extreme total momentum}\label{sec:extreme}
+
+The following point removes the frequency interpolation in HG. Set
+$r=\sqrt{\lfloor N^2\rfloor}$. By the four-square theorem a label $m$
+of length $r$ can be placed inside any prescribed four coordinate axes.
+Write $T_m=\Lambda^3(m^\perp)_\C$ at that Fourier label and
+$\HH_m=\Lambda^3(m^\perp)_\C$ at label zero.
+
+\begin{lemma}\label{lem:edge}
+For every such $m$,
+\[
+        \Lambda^2 T_m\subset\bL_2,\qquad
+        \Lambda^2\HH\subset\bL_6 .
+\]
+The second assertion uses the freedom to choose $m$.
+\end{lemma}
+\begin{proof}
+Take $v,w$ both at $m$. The unfiltered commutator
+$[\bF_v,\bF_w]$ has total bivector label $2m$. Both surviving slots
+have length at most $r$. Equality in the triangle inequality forces
+both labels to be $m$. Each original bivector has total label $m$,
+so each contracted slot has label zero. In particular no sum of
+nearby frequencies has to be resolved.
+
+In an orthonormal frame of $m^\perp$ put $J_s v=*_{m^\perp}(s\wedge v)$
+for each coordinate triple $s$ there. The harmonic columns are precisely
+$J_s v$ up to the common sign. The contraction therefore gives, up to
+sign, $\sum_s J_s v\wedge J_s w$.
+The \HG{247}{Hodge contraction lemma of HG} states that
+$\sum_s J_s\otimes J_s$ is invertible on the tensor square of the
+eighty-four dimensional space. It commutes with interchange, so its
+restriction to the alternating square is invertible too. For use below
+its inverse has Euclidean norm at most one. Indeed, after orthogonal
+changes of signs and permutation of blocks, the proof in HG reduces
+each block to the symmetric disjointness matrix on $c$-sets of a
+$(3+2c)$-set, $0\le c\le3$. Its eigenvalues are among
+$(-1)^j\binom{3+c-j}{c-j}$ for $0\le j\le c$.
+Their absolute values are at least one.
+
+To join a harmonic coordinate triple $s$ in this frame to a coordinate
+$x\ne s$ at $-m$, choose a triple $v$ disjoint from $s$ and meeting
+$x$. Such a triple exists since $x\setminus s$ is nonempty.
+Let $y$ be the remaining triple complementary to $s,v$. The bracket
+\[
+              [\,x_{-m}\wedge y_{-m},\bF_{v_m}\,]
+\]
+is up to sign $x_{-m}\wedge s_0$. In fact $\bF_{v_m}$ sends $y_{-m}$
+to the selected harmonic and kills $x_{-m}$. This costs degree three.
+Use the opposite label for the other sign. For two distinct harmonics
+$s,t$ in the frame choose $x$ different from both. Bracket
+$x_{-m}\wedge s_0$ with $x_m\wedge t_0$ to obtain $s_0\wedge t_0$
+up to sign, at degree six.
+
+Finally take any two coordinate triples of the original ten-space.
+They leave at least four coordinate axes free between them. Choose $m$
+on those axes and include their occupied axes in the frame of $m^\perp$.
+This gives every coordinate rotation of $\HH$.
+\end{proof}
+
+\section{All remaining slots}\label{sec:rows}
+
+A harmonic $t$ will serve as a common slot of two rotations. We specify
+when the same $t$ can be used. Denote all three-form modes of label $l$
+by $C[l]$, allowing both transverse and closed ones.
+
+\begin{lemma}\label{lem:rows}
+Let $t$ be a real unit harmonic triple.
+\begin{enumerate}
+ \item If $t$ contains the covector $p\ne0$, then
+        $t\wedge T_p\subset\bL_7$.
+ \item For $l=p+q$ with both nonzero legs retained and $l$ retained,
+ if $t$ contains their span then
+ \[
+          t\wedge(\Lambda^3 q^\perp)_l\subset\bL_8 .
+ \]
+ \item Arbitrary rotations of the three-form space belong to $\bL_{22}$.
+\end{enumerate}
+In these statements containing a span means being divisible as an
+exterior form by its volume element.
+\end{lemma}
+\begin{proof}
+For the first part, $\bF_{v_p}$ kills $t$ for every $v_p$.
+Its values on the harmonic triples perpendicular to $p$ include
+each coordinate vector in $T_p$, by splitting the complementary six
+in $p^\perp$ into two triples. Bracketing the corresponding harmonic
+rotation with this generator proves the first part.
+
+For the second, bracket $t\wedge u_p$ from the first part with
+$\bF_{v_q}$. It kills $t$ and puts
+$*(u_p\wedge\widehat q\wedge v_q)$ at $l$ up to sign.
+The \GP{234}{complementary-three construction} gives every indicated
+direction. At each $l\ne0$ the sum of these subspaces spans $C[l]$,
+using the \GP{250}{signed list of $q$'s} with frame bound six.
+
+For clarity, in the following brackets a common unit real slot $t$
+orthogonal to $x,y$ gives $[t\wedge x,t\wedge y]=-x\wedge y$, also
+when $(x,y)\ne0$. If one target is harmonic and the other nonconstant,
+choose $t$ containing $p,q$ and perpendicular to the harmonic target.
+There is room, since even for a plane the harmonic triples containing
+it have dimension eight. The cost is at most $6+8$. Two harmonic
+directions were already treated. For two nonconstant targets decompose
+each by the frame, term by term. The resulting slots $x,y$ have
+rotations $t\wedge x$ and $t'\wedge y$ at degree eight each, possibly
+with different $t,t'$. Replace $t$ by $t'$ using
+\[
+       t'\wedge x=[t'\wedge t,t\wedge x]+(t,t')\,t\wedge x .
+\]
+The rotation between the two harmonic slots costs six. Thus degree
+$8+6+8$ suffices for the target. These arguments are in the
+complexification. Conjugate labels and linearity return real rotations.
+\end{proof}
+
+\begin{proof}[Proof of the length bounds in Theorem~\ref{th:main}]
+Lemma~\ref{lem:price} gives length $22+5=27$ for three-form rotations.
+For $v_p\in T_p$ and a harmonic $t$ containing $p$,
+$\sJ(t\wedge v_p)$ has length at most twelve using first derivatives.
+Since $V_0$ rotates $v_p$ into its $\eta$ copy at speed $|p|$ and
+fixes $t$, one more use of Lemma~\ref{lem:price} gives
+$\sJ(t\wedge\eta v_p)$ at length fifteen. Two such rotations with
+one common harmonic slot give all $\eta$ rotations at length thirty.
+Choose $t$ containing the two momenta.
+
+For a mixed rotation with nonzero three-form label $l$, decompose
+that slot by Lemma~\ref{lem:rows}. A single $t$ can contain $p,q$
+and the label of the $\eta$ slot, since there are at most three
+directions. Apply the degree-eight rotation as adjoint to the
+length-fifteen expression. The cost is $8+15=23$. A harmonic
+three-form target needs only $6+15$ in this step, by choosing
+$t$ perpendicular to it. For the particular pairs $C_i\eta_i$
+in $V_0$ the first slot is transverse and degree seven suffices,
+giving $7+15=22$. All other terms in $H$ and $\Pi$ cost at most eight
+by \eqref{eq:force}.
+
+Finally expand the half anticommutator as in
+\GP{279}{the short comparison}. The scalar part costs at most eight.
+The spin rotations between two three-form directions multiply
+$[P_a,P_b]$, costing at most $27+2=29$. The mixed rotations multiply
+$[P_a,X_i]$, a number, and the two $\eta$ terms multiply a vanishing
+commutator. For an independently tracial unused factor the additional
+term in the full charge is the known quadratic in $X$ in
+\GP{295}{the polarization formula}. This proves all length assertions.
+\end{proof}
+
+\section{Repeated cuts without a coherent total}\label{sec:masked}
+
+Suppose now each cut can be used in its own experiment, with repetitions
+and electric letters. No common odd reference is needed.
+Write $q_f$ for a measured cut of the form
+\begin{equation}\label{eq:q}
+  q_f=\frac1{\sqrt2}\left(\sum_a C^f_a P_a+
+                                 \sum_{i\in T} Z^f_i X_i\right),
+ \qquad C^f_a=C(M_f e_a),\quad M_f u=\operatorname{proj}(f u).
+\end{equation}
+The projection is to all retained three-forms. The $Z^f_i$ are constant
+spin matrices, possibly involving unused spins. This includes
+$q^\zeta(f)$ with
+$Z^f_i=\omega_i(Y_d+\zeta Y_\perp)(f\,\dd e_i/\omega_i)$
+and also the \GP{441}{improved law} in the ground-pair experiment.
+
+\begin{theorem}\label{th:repeat}
+For the known standard law $q^\zeta$ and real nonnegative nonzero
+smooth masks the mixed reading is determined by words of length at
+most eight. Each word uses transverse $P$ and at most two occurrences
+of a single cut. No time derivative is needed. If the first derivatives
+of the cut and momenta are available, the same length recovers $\Pi$.
+For the mixed reading there is a second construction of length at most
+thirty with polynomial error cost for fixed masks, using only $P,\dot P$
+and the two separately repeated cuts. It requires no derivative of
+either cut. No trace condition is imposed on unused spin directions.
+\end{theorem}
+\begin{proof}
+The identities
+\begin{align}
+ \sqrt2[P_j,[P_i,q_f]]&=g\sum_a C^f_a f_{iaj},\nonumber\\
+ \sqrt2[P_i,q_f]&=i\sum_a C^f_a\calF_{ia}-i Z^f_i                 \label{eq:masked}
+\end{align}
+give all $C^f_a$ at length three and all $Z^f_i$ at length five by
+the \GP{224}{frame of the ground-pair comparison}. Each expression
+uses only one occurrence of the indicated cut. The first formula
+works also for the improved law because its extra term is linear in
+$X$. On the finite list $M_f$ is strictly positive. Indeed
+$\int f|u|^2=0$ forces the trigonometric polynomial $u$ to vanish on
+an open set. Hence the $f$ experiment alone gives any $C(x)$ at
+length three.
+
+For the mixed product the scalar electric terms are known polynomials
+of length at most eight, and the $C^f,C^{f'}$ spin commutators
+multiply electric curvatures. Use just one of the two experiments
+to reconstruct both three-form directions. The $C^f,Z^{f'}$ terms
+multiply numerical field commutators and can be taken wholly from
+the $f'$ experiment. The $Z^f,Z^{f'}$ anticommutators are known
+scalars in the standard law. Thus only words of length at most eight
+occur. For the pressure use
+\[
+       \dot C_i=i[V_0,C_i]+i\sum_j X_j[S_j,C_i].
+\]
+The first term equals $-\omega_i\eta_i$ and each constant
+$[S_j,C_i]$ is a known linear combination of three-form generators.
+Differentiating the length-three expression therefore yields $\eta_i$
+at length at most five. This gives $V_0$ at length eight. Equation
+\eqref{eq:force} supplies $V_1$ at that length too.
+
+To avoid a poorly conditioned inverse, start from a unit harmonic
+$t$ and use $y=M_f t$, with $\|y\|\ge (t,y)=\widehat f(0)>0$.
+For any target $x$ use
+\begin{equation}\label{eq:replace}
+ C(x)=\frac{[\sJ(x\wedge y),C(y)]+(x,y)C(y)}{\|y\|^2}.
+\end{equation}
+The degree-twenty-two construction acts on $C(y)$ by
+\eqref{eq:outer}, giving total length twenty-five. The commutator
+rule applies to odd constant matrices too. For the three-form
+rotations in the mixed product use the direct electric construction
+of length twenty-seven plus two. The remaining $C^f,Z^{f'}$ terms
+cost at most twenty-five plus five in the $f'$ experiment.
+\end{proof}
+
+\paragraph{The actual lost entry.}
+For a more general law \eqref{eq:q} suppose each $Z^f_i$ anticommutes
+with the three-form generators. The same argument determines every
+term of the mixed product except
+\begin{equation}\label{eq:missing}
+            \frac14\sum_{i,j}\{Z^f_i,Z^{f'}_j\}X_i X_j .
+\end{equation}
+Separate readings reconstruct each magnetic operator in its own
+experiment, without identifying the comparison of the two sets of
+operators on the same state. This locates the obstruction in the
+\GP{364}{low-frequency addition} precisely. Recovery of all active
+spin generators is compatible with failure to determine \eqref{eq:missing}.
+
+\paragraph{Why the shorter inverse can be expensive.}
+Take a fixed line mask supported away from some point on that circle.
+A translate of $u_N(\theta)=((1+\cos\theta)/2)^{\lfloor N\rfloor}$
+times a constant triple has the required band. Center it at the omitted
+point. Its squared norm is at least a constant times $N^{-1/2}$
+by integration on $|\theta|\le N^{-1/2}$, while its squared norm on
+the mask is $O(\rho^{2\lfloor N\rfloor})$ for some $\rho<1$.
+The lowest eigenvalue of $M_f$ can thus be exponentially small.
+Equation \eqref{eq:replace} pays for the mean of the mask instead.
+
+
+\begin{corollary}\label{cor:time}
+If $q_f$ and its first derivative can be inserted at arbitrary times
+with $P,\dot P$, then one such nonnegative nonzero mask suffices for
+the mixed reading of any two standard active masks at different times,
+with at most fourteen letters, using any instrument of form \eqref{eq:q}.
+Eight suffice if one target is the available standard cut itself.
+An independent trace on the unused directions also allows the
+corresponding full NC targets at these lengths.
+\end{corollary}
+\begin{proof}
+At each time the reconstructed $C$ and $\eta$ have lengths three and
+five. Thus any active charge at that time has length seven with a
+single occurrence of the instrument or its derivative. Multiply the
+two identities at their respective times. If the instrument is a
+target in the active law, insert it directly on that side. For a
+standard full instrument the same shortcut works in expectation
+against an active charge under the stated trace. Each term containing
+one unused generator has zero expectation. Terms using two unused
+generators reduce in that trace to their known inner product times
+an ordered two-time $X$ product, at cost four. These identities
+integrate against the prescribed smooth time profiles whenever
+the indicated matrix elements are integrable, in particular on
+finite spectral preparations.
+\end{proof}
+
+Here the shorter assertion requires a standard instrument at the
+target mask, with the trace hypothesis for a full instrument. There
+is no claim that an arbitrary unknown improvement can be used
+directly in place of an active target.
+
+\section{A quantitative price}\label{sec:price}
+
+We give conservative absolute bounds to distinguish polynomial
+conditioning from the length assertion. An expression has weight $L$
+if the sum of the absolute values of its coefficients in measured
+words is at most $L$. The identity counts as one. Weights add and
+multiply under sums and products, with the triangle inequality.
+For actual nonuniform errors one should retain the coefficients
+$d_w$ and use $\sum_w |d_w|\sigma_w$.
+
+Write $d=\dim(T\oplus S)$ and take real standing waves on simple
+orthonormal polarization triples, allowing arbitrary unit transverse
+polarizations for individual probes. With $h=|g|/\sqrt{\Vten}$ put
+\begin{align}
+ X_* &=200/h,\qquad
+ P_*=1+2 h d^2 N X_*^2,\qquad F_*=2h d N X_*,\nonumber\\
+ S_*&=1+N^2 X_*+d F_* P_*,\qquad
+ Z_*=\max(1,4\sqrt2/h).                                    \label{eq:base}
+\end{align}
+These bound the weights of a real $X_i$, any $P_a$, any $\calF_{ab}$
+and a real $S_i$, respectively. To see the first, use the
+\OC{883}{two-probe split} in the plane of the two labels.
+The needed factors are at most $\sqrt{84}$ to expand the polarization
+in an adapted frame, $4$ for the bracket in complex modes, $\sqrt{10}$
+for the angle and $\sqrt2$ to return to a standing wave. Their product
+is below $200$. For the remaining bounds each wedge integral for real
+axes is at most $2N/\sqrt{\Vten}$ by the single standing-wave supremum
+and Cauchy--Schwarz. The polarizations here are simple unit blades.
+Substitute in \eqref{eq:fields} and \eqref{eq:force}.
+
+For a formal degree-$k$ Lie expression with coefficient one-norm $L$
+on normalized complex generators, Lemma~\ref{lem:price} gives weight
+at most $L S_* Z_*^k$ for its spin rotation, or multiplier $L Z_*^k$
+for its adjoint action on constant spin matrices. Indeed resolving a
+bracket tree uses at most $2^{k-1}$ strings of adjoints. Each such
+adjoint costs $2\sqrt2/h$ including the conversion to real inputs.
+The same bound covers the seed by \eqref{eq:base}.
+
+Here are explicit bounds on the formal coefficients used above:
+\[
+       R_0=120\cdot84^2,\qquad R_1=10R_0,\qquad R_2=300R_0,\qquad
+       R_3=R_2^2(1+R_0).
+\]
+The edge inverse on unit coordinate bivectors costs at most $84$ by
+its Euclidean bound and the dimension of the alternating square.
+Two such rows and expansion of two harmonic unit vectors cost at
+most $R_0$. The single transverse expansion in the first part of
+Lemma~\ref{lem:rows} costs at most $\sqrt{84}R_0\le R_1$.
+A general nonconstant unit polarization costs at most
+$19\cdot84 R_0/6\le R_2$ to join to its termwise harmonic slots.
+Here the frame has at most nineteen labels and inverse norm at most
+$1/6$, and there are two expansions in eighty-four dimensions.
+Changing one harmonic slot and using the two results together costs
+at most $R_3$.
+
+Set
+\begin{align}
+    U_*&=(12+2dX_*)R_1 S_* Z_*^7,\nonumber\\
+    B_*&=2\max\{R_3 S_* Z_*^{22},\
+                      R_2 Z_*^8 U_*,\ 2U_*^2\}.              \label{eq:spinprice}
+\end{align}
+The first line bounds the length-fifteen rotation, including twelve
+places for a derivative, the sum in Lemma~\ref{lem:price} and
+$1/|p|\le1$. The second line bounds the three types of rotations
+in real modes. Its outside factor two allows both slots to change
+from complex labels to real standing waves.
+
+For $|a|,|b|\le1$ valid weights on $\Pi$ and the active mixed product
+are respectively
+\begin{align}
+        3d(P_*^2+2 X_* S_*+N B_*),\qquad
+        4d^4\big(\max(P_*,N X_*)^2+
+                               B_*\max(F_*,N)\big).           \label{eq:prices}
+\end{align}
+Indeed in a charge there are at most $2d^2$ slot and field choices
+with mask entries of magnitude at most one. The paired formula has
+a scalar term and a rotation times a field commutator. For an
+independently tracial full spin factor the added quadratic has weight
+at most $2\zeta^2 d^3 (N X_*)^2$ by counting four-form directions.
+The full four-form dimension is less than $2d$.
+For \eqref{eq:replace} the same proof applies after expanding the two
+unit vectors into an orthonormal three-form basis at joint cost at
+most $d$ and including the displayed denominator. A forward mask
+matrix has norm at most $\|f\|_\infty$. The three- and five-letter
+formulas in \eqref{eq:masked} have polynomial weights by their frame
+bound and \eqref{eq:base}. This proves the remaining claims of
+Theorems~\ref{th:main} and \ref{th:repeat}. The estimates are sufficient
+precision tests, with no claim that the exponents are optimal.
+
+
+\section{An inverse-square loss is unavoidable}\label{sec:lower}
+
+The next pair is independent of the previous upper bounds. It uses
+the active system alone, with a fixed known current. Fix the cutoff.
+Let $a,b$ be nonnegative nonzero smooth nested masks of the first angle,
+with means $\bar a,\bar b$. We do not give the energy as data.
+
+\begin{theorem}\label{th:lower}
+For each finite $k$, there are two parity-preserving preparations such
+that all electric words of length at most $k$ in Section~\ref{sec:data}
+differ by at most $C_{N,k}g^2$ for $|g|\le1$. Yet their signed
+insertions differ by $3r$ and their real mixed readings differ in
+absolute value by $r\bar a\bar b$, where $r=\sqrt{\lfloor N^2\rfloor}$.
+They can be approximated on finite energy lists with arbitrarily small
+additional error at each $g$. They are not required to be ground states.
+\end{theorem}
+\begin{proof}
+Choose a maximal label $m$ perpendicular to $e^1$ by four squares.
+Take a real standing transverse axis $j$ there, with its paired
+$\eta_j$. Set $K=i C_j\eta_j$. Use the same Schwartz Gaussian for
+the coordinates in both states. Take normalized spin trace conditioned
+on $K=+1$ and $K=-1$, respectively. In differences of expectations
+only the $K$ coefficient of an even spin expansion contributes.
+
+Every electric letter has scalar zeroth order in $g$. The undifferentiated
+letter is entirely scalar. At first order in $\dot P_i$ the only spin
+matrix is $-S_i/g$ in the Taylor coefficient. In $\ddot P_i$ the only
+possible first-order spin matrix comes from
+$-i[V_0,S_i]/g$: the scalar zeroth order force $-(A^2X)_i$
+commutes with $V_1$, and $S_i$ commutes with the scalar Hamiltonian.
+The matrices $S_i$ use two distinct three-form indices. Commutation
+with $V_0$ changes one of those indices into its own $\eta$ copy,
+so no term has the same index on both sides. None has a $K$
+coefficient. Each word has the same property at first order.
+All letters are polynomials in $g$ with polynomial operator coefficients.
+Their moments are finite on the Gaussian and bounded uniformly over
+the compact unit lists at fixed $N,k$. This proves the $O(g^2)$ bound.
+
+The signed operator has $K$ coefficient $3r/2$ from $V_0$.
+For the charge, any nonzero shift of $m$ or $-m$ in direction $e^1$
+is outside the ball. Thus the $C_j$ and $\eta_j$ rows of either masked
+charge are exactly the mask mean times their total-charge rows.
+The only contribution to $K$ in the mixed product is the term using
+$[P_j,X_j]=-i$. It is $-r\bar a\bar b\,K/2$. Taking the two conditional
+traces proves the exact differences.
+
+For the final assertion expand the finitely many initial spin vectors
+times the Gaussian in the spectral basis of $H$. Partial sums converge
+in all powers of $H$, hence in the Schwartz topology by the
+\TD{298}{weighted oscillator domain argument}. The finite collection
+of basis words and targets converges in expectation. At fixed $k,N$
+multilinearity then gives uniform convergence on the unit inputs.
+One may choose the additional error below $|g|^3$ at each nonzero $g$.
+\end{proof}
+
+Consequently a linear reconstruction from these electric words requires
+coefficient one-norm at least a positive constant times $|g|^{-2}$
+at fixed $N,k$ near zero coupling. The same two-point argument applies
+to the Lipschitz constant of any estimator with the sup norm on the data.
+An instrument giving only noisy data to order $g^2$ with a sufficiently
+large constant can see identical midpoint reports for the two states.
+An exact algebra result alone does not certify the
+\Iref{13249}{physical tolerance of the collar test}. In the
+\NC{518}{flat normalization}, for instance, the error bound on the
+dimensionless mixed entry must be compared with a constant times $R^3$,
+while $g=\lambda_C R^{-9/2}$ varies and the cutoff may grow.
+The lower bound here takes $N$ fixed.
+
+The file \texttt{check\_spin\_from\_forces.py} checks the exposed-label
+construction, the harmonic row choices, the word accounting and
+the first-order blind spin direction. The
+\HG{247}{full Hodge calculation} and the
+\GP{250}{frame calculation} have their own finite checks.
+
+\end{document}

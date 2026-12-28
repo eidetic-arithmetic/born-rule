@@ -1,5 +1,7 @@
 # The Compact Charged State
 
+**28 December 2026 UTC (later continuation):** [Thermal wall reconstruction and compact probes](thermal-wall-and-compact-probes-2026-12-28/README.md). Six matching manuscript pairs, a separately marked source-only wall continuation through §17, and finite checkers. Exact classical symmetric wall evolution and stipulated finite-regulator/measurement results; the full quantum response and physical M-theory identification remain open.
+
 **28 December UTC (04:49 sync):** [Compact state response: electric, spin and metric tests](compact-state-response-2026-12-28/README.md), 14 exact manuscript pairs with accompanying checkers, including the two products at a single electric integer and the new finite-cutoff spin/pressure results. Enlarged actions and prescribed experiments, not ordinary M-theory realizations.
 
 

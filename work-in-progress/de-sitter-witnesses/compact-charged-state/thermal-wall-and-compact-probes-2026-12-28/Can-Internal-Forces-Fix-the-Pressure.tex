@@ -1,0 +1,1489 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Can Internal Forces Fix the Pressure?},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{Can Internal Forces Fix the Pressure?}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WC}[2]{\href{https://github.com/Jason1649/Math/blob/18f5b2a8a7d127ead772b85e4dfff3b171b67743/research/arithmetic-to-physics/de-sitter-witnesses/What-the-Compact-Experiments-Determine.tex\#L#1}{#2}}
+\newcommand{\TB}[2]{\href{https://github.com/Jason1649/Math/blob/72acba9c185cf9ef8fa7e3f5d1888bd10d84c28f/research/arithmetic-to-physics/de-sitter-witnesses/Two-Branches-with-the-Same-Static-Tests.tex\#L#1}{#2}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\eps}{\epsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\MP}[2]{\href{https://github.com/Jason1649/Math/blob/db55781ade8c1ec4d7fdb37debc529290d845630/research/arithmetic-to-physics/de-sitter-witnesses/One-Mixed-Metric-Pulse-for-the-Missing-Pressure.tex\#L#1}{#2}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\C}{\mathbb C}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\FG}[2]{\href{https://github.com/Jason1649/Math/blob/a73d6316bbb34be33f18309dfe67670046202c17/papers/13-Frege-Boolean-and-BSS-Complexity-Lower-Bounds/Frege-Boolean-and-BSS-Complexity-Lower-Bounds.tex\#L#1}{#2}}
+\newcommand{\BM}[2]{\href{https://arxiv.org/pdf/math/0108204\#page=#1}{#2}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\tN}{\mathsf N}
+\newcommand{\tE}{\mathsf E}
+\newcommand{\tL}{\mathsf L}
+\newcommand{\tJ}{\mathsf J}
+\newcommand{\Pp}{\mathsf P}
+\newcommand{\tF}{\mathsf F}
+\newcommand{\calU}{\mathcal U}
+\newcommand{\calX}{\mathcal X}
+\newcommand{\calZ}{\mathcal Z}
+\newcommand{\bb}{\mathfrak b}
+\newcommand{\fr}{\mathfrak f}
+\newcommand{\Jc}{\mathcal J}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\ddm}{\mathrm{d}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Nm}{\mathcal C_m}
+\newcommand{\cV}{\mathsf V}
+\newcommand{\tH}{\mathsf H}
+\newcommand{\im}{\mathrm{im}}
+\newcommand{\Rm}{\mathrm{Rm}}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Normalized histories at fixed metric miss a scalar term in the
+Hamiltonian. Can the internal equations alone calibrate its contribution
+to the external gravitational pressure? We consider local tensor terms
+made from the eleven-metric and one ordinary four-form. For every
+quasianalytic class specified below, one arbitrarily small deformation
+at fixed Page label suffices. A single scalar reading along a short
+curve in that geometry determines the pressure for all finite
+differential orders. For a compact family with $p$ parameters,
+$2p+1$ localized scalar tests suffice with a Lipschitz error bound,
+including at collisions of branches. The construction uses distinct
+prime square roots to separate products of derivatives. Resolution
+of singularities gives the uniform estimate. For polynomials we give
+a second calibration with explicit weights. Conversely a smooth
+metric-only action can defeat every nearby static test of this kind.
+Polynomial actions of differential order at most three approximate
+the failure exponentially well while preserving successively more
+flat-space data. A polynomial action can even match any fixed
+finite list of nearby retained tests exactly. With one fixed
+smooth rule at growing radius, a finite list for each requested
+accuracy recovers every inverse power, leaving a sharp ambiguity
+beyond all powers. These are results on local ambiguities. An unmeasured
+state-dependent stress need not belong to this class.
+\end{abstract}
+
+\section{Which part of the pressure is missing?}\label{sec:experiment}
+
+The \IIref{125859}{closed pressure equation of \emph{The Compact
+Charged State} (II)} needs an absolute gravitational insertion.
+A shift $H(G)\mapsto H(G)+c(G)\id$ leaves all Heisenberg experiments
+at prescribed metric unchanged and normalized equilibrium data
+unchanged. Its derivative need not vanish. The
+\MP{137}{mixed metric force} can measure the missing equation if
+its overlapping contact and detector frame are available.
+Here we withhold that force as well. We ask what can be deduced
+from the retained internal equations on a deliberately chosen
+geometry. We make a restriction on the possible difference between
+two descriptions and then try to break it.
+
+Take an oriented connected closed seven-manifold $Y$, a Lorentzian
+four-space form $\bar g$ of curvature $k\ge0$, and
+\begin{equation}\label{eq:product}
+   G=w(y)\bar g+h(y),\quad w=e^{2A}>0,\quad
+   F=m_e\,\vol_{\bar g}+B,\quad \dd_Y B=0.
+\end{equation}
+Here $h$ is Riemannian. The coordinate amplitude $m_e$ is fixed
+and the orthonormal electric strength is $m_e/w^2$. The metric and
+field configurations are externally prescribed probes. We need no
+family of solutions of the omitted equation.
+
+Use a symmetric local tensor $S[G,F]$ with one index raised, in
+geometric units. It may be the difference of two Hilbert sources
+after all independently known contributions have been removed.
+There are no other local arguments, preferred planes or nonlocal
+parameters. Coefficients of the rule are fixed across trials.
+External symmetry gives
+\begin{align}
+ S&=(-a\id_4)\oplus P,\qquad
+ D=P-\tfrac19(\tr P-4a)\id_7,\nonumber\\
+ N&=D+\tfrac12(\tr D)\id_7=P+2a\id_7,\qquad
+ q=a-\tfrac19\tr N .                                      \label{eq:blocks}
+\end{align}
+The measured block $D$ is the internal trace-reversed contribution.
+The external trace-reversed contribution is $q\id_4$. In the
+\MP{78}{normalization for the deficit} and with
+$U=\int_Y w\,\dif V_h$ the two targets are
+\begin{equation}\label{eq:targets}
+ \calB(S)=9\int_Y w^2 q\,\dif V_h,\qquad
+ \calP(S)=\int_Y w^2(a-\tr P)\,\dif V_h .
+\end{equation}
+The first includes the change of the demand as well as the change
+of pressure. A comparison holding $D=0$ at the original configuration
+and $\divg_G S=0$ gives $\calB=9Uc$ and $\calP=15Uc$ with
+$c=wa$ constant.
+
+\paragraph{What the apparatus measures.}
+An internal strain $H$ self-adjoint for $h$ with
+$\delta h=hH$ and
+$\delta G_{\mu\nu}=-(\tr H)G_{\mu\nu}/2$ pairs with $S$ as
+$N:H$ after removing the factor $1/2$ in the Hilbert variation.
+This is an absolute internal-force reading including its contact.
+The strain preserves $w\,\dif V_h$ to first order.
+It does not test the omitted scalar $c$ directly.
+At nonzero internal magnetic field we may also need the internal
+force covector
+\begin{align}
+ \fr_i&=(\nabla_G)_M S^M{}_i
+       =(\divg_h P)_i+4(P_i{}^j+a\delta_i{}^j)\partial_j A,\\
+ 2\,\dd(wa)&=w^{-1}\divg_h(w^2N)-w\fr .                  \label{eq:ward}
+\end{align}
+The second line follows by substitution. For a metric-only action
+$\fr=0$. For a gauge invariant action in the metric and three-form
+potential $C$, let $\calE$ be its Euler derivative in the convention
+$\delta I=\int(\frac12 S^{MN}\delta G_{MN}
++\langle\calE,\delta C\rangle)\dif V_G$.
+Then $\fr(X)=\langle\calE,\iota_X F\rangle$ for an internal vector
+$X$, by varying both fields by a compact diffeomorphism and discarding
+the exact gauge change in $\calL_X C$. This measures the required
+force by the form equation. It vanishes identically for purely
+external $F$. Alternatively impose conservation throughout the
+tested class and omit the $\fr$ measurement. On a single solution
+conservation alone does not justify dropping a force on other trials.
+
+\paragraph{Scope.}
+We keep the ordinary Page convention, including its fixed shift.
+In a comparison with a new constitutive law the Page displacement
+must be accounted for separately. The results apply when the
+prescribed fields and the Page chart are common, including for
+differences in the purely metric part of the action. They do not
+identify the full interacting stress from the pulse commutator in
+\IIref{126452}{II §650}. They isolate a part of the freedom in
+the absolute subtraction.
+
+\paragraph{A constraint on the detector itself.}
+The comparison assumes access to $D$ at the trial configurations,
+or its indicated contractions, as in the
+\WC{187}{static force experiment}. The strain above specifies
+the tensor component. If it is implemented by a derivative of
+an on-shell electric functional at fixed displacement, stationarity
+in the electric variable is needed for the partial metric derivative
+to give that component. For a purely metric ambiguity the change
+of the electric field in that derivative costs nothing. Requiring
+the \emph{infinitesimal detector strain} to preserve both $m_e$ and
+the displacement by itself would be a different menu. For example,
+with $B=0$ and $m_e\ne0$ it requires
+$\int w^{-2}\tr H\,\dif V_h=0$. The block $N=Cw^{-4}\id_7$
+is then invisible in every such integrated reading. A change of
+the ordinary form kinetic coefficient would have just this shape,
+and would also change the displacement law. We will also solve this
+more restricted problem for metric terms,
+and for the metric and form together when local magnetic variations
+and their force readings are available.
+
+
+\section{Main result and regularity threshold}\label{sec:main}
+
+A finite jet at a point is the list of values and partial derivatives
+through some finite order there. By a natural tensor we mean a single
+coordinate covariant rule on such lists, with no position dependence
+or background structure other than the metric, the four-form, and
+the specified orientations. It is defined on the full jet domain
+of nonsingular Lorentz metrics of this signature and closed four-forms,
+including zero field. We require the rule to be regular also in
+oriented normal coordinates near flat metric jets. The order is
+finite for each rule but need not be bounded across all rules.
+The jet domain must include the constant-curvature germs in the
+proof. A local action gives an example when its Euler tensor has
+these properties.
+
+Use the real-analytic class or, more generally, a Denjoy--Carleman
+class $\Nm$ in the \BM{4}{Bierstone--Milman convention}. The
+positive sequence $m_j$ is logarithmically convex, $m_0=1$,
+with $\sup_{j\ge1}(m_{j+1}/m_j)^{1/j}<\infty$.
+On compact subsets the derivatives of order $j$ are bounded
+by $C^{j+1}j!\,m_j$ for some $C$.
+These classes contain analytic functions and are closed under
+composition, differentiation and division by a coordinate when
+the function vanishes on the coordinate hyperplane. The criterion
+for quasianalyticity is
+\begin{equation}\label{eq:qa}
+              \sum_{j\ge0}\frac{m_j}{(j+1)m_{j+1}}=\infty .
+\end{equation}
+Thus a zero Taylor series forces vanishing locally and, on a
+connected domain, everywhere. We use
+\BM{8}{Bierstone and Milman, \emph{Resolution of singularities
+in Denjoy--Carleman classes}, §§2--5}, including their
+Theorem 5.9 below. Regularity here is in the arguments of the
+local rule. A physical trial itself can be globally smooth.
+
+\begin{theorem}[One trial]\label{th:one}
+Fix $k,m_e$, a configuration \eqref{eq:product}, its magnetic
+class and ordinary Page label. Assume \eqref{eq:qa}. There is
+a single smooth trial as close to that configuration as desired
+in any prescribed finite $C^r$ norm, on the same $Y$, preserving
+all these data, with the following property.
+\begin{enumerate}
+ \item A known scalar contraction of the internal block $N$ and
+ the form force $\fr$ along one short curve determines the whole
+ tensor on all products \eqref{eq:product} at these $k,m_e$.
+ Equality on any open subinterval suffices. There is no order
+ parameter in the design of the trial.
+ \item One can require the internal detector strains themselves to
+ preserve $m_e$ and the ordinary Page label to first order.
+ The scalar then uses also a reference reading in the same patch.
+ For metric-only terms no form force or magnetic variation is
+ needed. For form-dependent terms we use the freedom to change
+ $B$ locally within its class and read $\fr$. Alternatively if
+ $B=0$ is kept throughout, the unrestricted version in part 1
+ suffices on that purely electric class.
+\end{enumerate}
+Only the unknown local term is being determined. Independently
+known terms can be subtracted before the test and restored after it.
+\end{theorem}
+
+\begin{theorem}[Stable finite tests]\label{th:finite}
+Suppose the possible rules come in a finite union of compact
+families of at most $p$ real parameters each. On an open neighborhood
+of each parameter set use a common finite jet order and a jointly
+$\Nm$ natural tensor as above. For either menu of
+Theorem~\ref{th:one}, $2p+1$ scalar readings on the single trial
+suffice with a finite constant $K$ such that
+\begin{equation}\label{eq:finite}
+ |\calB(S_1-S_2)|+|\calP(S_1-S_2)|
+   \le K\left(\sum_{i=1}^{2p+1}
+                  |R_i(S_1)-R_i(S_2)|^2\right)^{1/2}.
+\end{equation}
+Here the targets are at the original configuration. Almost every
+tuple of positions on a fixed interior subinterval works. There are
+rational choices in the chosen chart. The readings can use sufficiently
+narrow smooth spatial averages, with their compensations in part 2.
+For a linear space of dimension $p$, $p$ readings suffice, and one
+fixed linear combination gives each target exactly.
+\end{theorem}
+
+
+\begin{theorem}[Failure for smooth actions]\label{th:fail}
+If \eqref{eq:qa} fails, there is a purely metric action in $\Nm$
+invisible to both menus on an entire neighborhood of a curved
+product, with a nonzero pressure contribution. The action can
+vanish near flat jets. Even among polynomial actions the constant
+in \eqref{eq:finite} cannot in general be uniform with unbounded
+polynomial degree. This holds at bounded differential order.
+\end{theorem}
+
+These statements distinguish two meanings of local. The rule may
+have high differential order at the measured point. It cannot
+depend on a state or on a plane selected at a remote point.
+The threshold concerns what one can learn in an arbitrarily small
+neighborhood. A separate finite test with explicit weights in
+Section~\ref{sec:anchors} uses larger excursions.
+
+\section{If every internal jet were known}\label{sec:wardall}
+
+First suppose $N$ and $\fr$ are zero for a difference tensor
+on \emph{all} warped product germs at the fixed external parameters.
+We prove a stronger assertion covering the restricted strain test.
+
+\begin{lemma}\label{lem:vanish}
+Suppose for a constant $b$ the identities
+\begin{equation}\label{eq:vanish}
+                 N=b w^{-4}\id_7,\qquad \fr=0
+\end{equation}
+hold on these germs. If $b=0$ it is enough to use purely electric
+germs for the conclusion on that subclass. If $b$ is unknown use
+all closed internal $B$, or assume the tensor is metric-only.
+Then $S=0$ on the tested product class. This lemma requires only
+smooth naturality through the indicated flat germs.
+\end{lemma}
+\begin{proof}
+Substitute \eqref{eq:vanish} in \eqref{eq:ward}.
+It gives $2\,\dd(wa)=-2b w^{-4}\dd w$, hence
+\begin{equation}\label{eq:two}
+         a=\frac{b}{3w^4}+\frac c w,\qquad
+         P=\left(\frac{b}{3w^4}-\frac{2c}w\right)\id_7 .
+\end{equation}
+Here $c$ is the same for every germ. Realize any two germs
+on disjoint small balls of a connected internal region.
+Interpolate the log warp, the metric in its positive cone and
+local three-form potentials by smooth cutoffs. The resulting
+path in space carries the same integration constant by
+\eqref{eq:ward}. This argument uses the identities on the full
+local jet domain. It puts no requirement of global quantization
+on the interpolation used in this lemma.
+
+Take a local eleven-dimensional space form of curvature $k$,
+written near $r=0$ as
+\begin{equation}\label{eq:isotropic}
+ G_*=\cos^2(\sqrt k\,r)\bar g+\dif r^2+
+                \frac{\sin^2(\sqrt k\,r)}{k}\,g_{S^6}.
+\end{equation}
+Use the continuous flat formula at zero curvature. Indeed the
+internal radial metric has curvature $k$, the Hessian of the warp
+square root is $-k$ times that function times the internal metric,
+and the external tangent sectional curvature is
+$(k-|\nabla\cos(\sqrt k r)|^2)/\cos^2(\sqrt k r)=k$.
+These are exactly the full warped curvature components. Use
+$G_\lambda=\lambda G_*$, $\lambda\to\infty$, at the center where
+$w=\lambda$. To make the parameters explicit, write
+\[
+         G_\lambda=(\lambda\cos^2(\sqrt k\,r))\,\bar g
+                      +\lambda h_* .
+\]
+The full sectional curvature changes to $k/\lambda$. The reference
+metric $\bar g$, its curvature $k$ and $F_e=m_e\vol_{\bar g}$
+are exactly fixed as required in \eqref{eq:product}. The warp
+absorbs the change in the physical scale of the external leaves.
+At zero field the tensor is scalar by Lorentz
+isotropy. At $F_e=m_e\vol_{\bar g}$ the change in orthonormal
+normal coordinates is $O(\lambda^{-2})$: the components of the
+$j$-th field derivative scale as $\lambda^{-2-j/2}$ and the metric
+jets stay in a compact neighborhood of the flat jet. Thus
+$a+\tr P/7=O(\lambda^{-2})$. By \eqref{eq:two} this expression is
+$2b/(3\lambda^4)-c/\lambda$. Hence $c=0$. This proves the result
+when $b=0$. In the metric-only case the expression is exactly zero
+and hence $b=0$ as well.
+
+
+It remains to rule out $b$ when a form is present. Let $Q_2$ be
+one half the second field derivative of the tensor at the flat
+zero-field jet, restricted to variations of the value of the
+four-form with all its positive derivatives zero. Evaluate at
+$G_\lambda$ the centered second difference
+\[
+       S(F_e+B_0)+S(F_e-B_0)-2S(F_e)
+\]
+for a fixed internal four-form constant in the center's original
+normal coordinates. It is closed. The difference is identically
+zero by \eqref{eq:two}. Multiply by $\lambda^4$ and let
+$\lambda\to\infty$. Ordinary second-order Taylor expansion gives
+$2Q_2(B_0,B_0)=0$. Every positive field derivative costs at least
+an extra $\lambda^{-1/2}$, and the quadratic coefficient tends to
+the flat one.
+
+By covariance the quadratic map vanishes on every simple spacelike
+four-blade. Indeed a spacelike four-plane can be sent into the
+internal seven-plane by a proper time-preserving Lorentz
+transformation. Evaluating on $v_1\wedge\cdots\wedge v_4$ is
+polynomial in the covectors. Vanishing on the open set with
+positive definite Gram matrix implies vanishing also on the
+electric blade. Finally the quantity $a+\tr P/7$ for the purely
+electric field at the center is even in $m_e$. Reflect a spacelike
+external axis and an internal axis simultaneously, preserving
+the overall orientation and time orientation of \eqref{eq:isotropic}.
+This takes $F_e$ to $-F_e$ without changing either block trace.
+The symmetric second difference about zero now gives
+$a+\tr P/7=o(\lambda^{-4})$, since the quadratic term just vanished
+and zero field is isotropic. Thus $b=0$.
+\end{proof}
+
+The electric-only qualification is necessary. A quadratic form
+kinetic term on purely electric products gives \eqref{eq:two}
+with $b\ne0$ and $c=0$. The extra internal field directions test
+the same quadratic coefficient from a different signature.
+There is no assumption of analyticity in a complexified metric.
+
+\section{Encoding all finite orders in one short curve}\label{sec:curve}
+
+We construct the trial of Theorem~\ref{th:one}. Use coordinates
+$(t,y')$ in a seven-ball, $y'\in\R^6$. The variable $t$ is spatial.
+Take as real input components the log of $w$, the entries of the
+symmetric matrix logarithm of $h$, and, when needed, the components
+of a local three-form potential for $B$. These coordinates range
+freely. Exponentiation of the matrix is analytic and gives a
+positive metric. Also include any desired finite list of auxiliary
+real components for the detector. We will use them only at order zero.
+
+\begin{lemma}[One curve of jets]\label{lem:curve}
+There are real analytic functions $u_a(t,y')$ for all these
+components on a coordinate box such that for each finite $r$ the
+curve
+\[
+                     t\longmapsto j^r u(t,0)
+\]
+is a uniqueness set for $\Nm$ functions on the whole real jet
+space. More precisely, if a function of the jet variables vanishes
+along a nonempty open subinterval, it vanishes identically.
+One can prescribe the jet of $u$ at the origin through any fixed
+finite order before choosing the functions.
+\end{lemma}
+
+
+\begin{proof}
+For each component $a$ and each $\beta\in\mathbb Z_{\ge0}^6$
+choose infinitely many distinct primes, using disjoint lists.
+Let $\nu$ enumerate all the slots, with
+$\lambda_\nu=\sqrt{p_\nu}$, $\beta_\nu=\beta$ and $a_\nu=a$.
+Put
+\begin{equation}\label{eq:master}
+ u(t,y')=P(e^t,y')+
+       \sum_\nu c_\nu\,e_{a_\nu}
+             \exp(\lambda_\nu t+\beta_\nu\cdot y'),\qquad
+ c_\nu=\exp(-\nu-\lambda_\nu^2-|\beta_\nu|^2).
+\end{equation}
+Here $e_a$ is a component vector, and $P$ is a vector polynomial.
+The sum is entire by absolute convergence on complex compact sets,
+also after all finite differentiations. Since $e^t-1$ is a local
+analytic coordinate at zero, $P$ can correct any prescribed finite
+Taylor jet there.
+
+Along $y'=0$ the jet has the form
+\begin{equation}\label{eq:series}
+ J(t)=J_*+\sum_{l=1}^{L} e^{lt}w_l+
+                         \sum_\nu e^{\lambda_\nu t}v_\nu .
+\end{equation}
+In coordinate $(a,i,\gamma)$ corresponding to
+$\partial_t^i\partial_{y'}^\gamma$, $i+|\gamma|\le r$, the entries
+of $v_\nu$ are
+\[
+         c_\nu\,\id_{\{a=a_\nu\}}\lambda_\nu^i\beta_\nu^\gamma.
+\]
+These vectors span. A linear functional killing them gives,
+at each $\beta$ and component, a polynomial vanishing at infinitely
+many distinct $\lambda_\nu$. Each coefficient then vanishes on the
+whole nonnegative integer grid in six variables and is zero.
+
+The numbers $1,\sqrt{p_\nu}$ are rationally independent on every
+finite list. The prime square classes are independent by valuations.
+For completeness adjoin the roots in order. In a field already
+having all independent sign changes, an element whose square is
+rational transforms by a sign character and is a rational multiple
+of a square-free product of the previous roots, by the basis of
+these products. Thus the next root is new and extending the sign
+changes and adjoining its own sign change proves the assertion
+inductively.
+
+Let $f$ be a function as in the lemma. Quasianalyticity on the
+line extends $f(J(t))=0$ to all negative $t$, using
+\eqref{eq:series}. This is an auxiliary continuation of a formula
+on jet space. No continuation of the physical metric outside the
+box is assumed. The exponents generated by nonnegative integer
+combinations of $1$ and the $\lambda_\nu$ are locally finite, and
+each combination is unique. For any bound $B_0$ expand $f$ at
+$J_*$ by a Taylor polynomial through an integer degree $d>B_0$.
+The remainder is $O(e^{(d+1)t})$ as $t\to-\infty$.
+In the polynomial substitute \eqref{eq:series}, discarding terms
+above $B_0$ at cost $o(e^{B_0t})$. This is valid by absolute
+summability at $t=0$ and local finiteness. Successively divide by
+the slowest remaining exponential and take the limit. Each
+coefficient through the bound is zero.
+
+For $\sum_\nu m_\nu\lambda_\nu$ with no integer term the coefficient
+is exactly
+\[
+      \frac{1}{\prod_\nu m_\nu!}\,
+       \dif^{\sum m_\nu} f(J_*)[
+           v_1^{[m_1]},v_2^{[m_2]},\ldots],
+\]
+where brackets denote repeated arguments. The powers of $e^t$ in
+$P$ cannot contribute. As the bound was arbitrary, spanning implies
+that every derivative vanishes, including order zero. Now use
+\eqref{eq:qa} on the connected jet space. No convergence of the
+Taylor series of $f$ was needed.
+\end{proof}
+
+
+\subsection{Installing the trial at the original Page label}\label{sec:page}
+
+Match the prescribed background Taylor jet at the center through
+order $r+3$ for a desired $C^r$ error. On a ball of radius $\eta$
+use \eqref{eq:master} in its middle and the original fields outside,
+interpolating by a cutoff in the input coordinates. The order-$j$
+jet difference costs $O(\eta^{r+4-j})$ for $j\le r+3$ by Taylor's
+theorem, absorbing cutoff derivatives by the same powers. The
+change in the potential gives an exact, globally supported change
+$\dd a$ of the internal field, so the magnetic periods are unchanged.
+The local log coordinates need no global frame.
+
+We keep two numbers separately. For the ordinary Page convention
+the electric integral is proportional to
+$m_e\int_Y w^{-2}\dif V_h$. A second disjoint ball with a small
+change of log warp and nonzero weighted mean restores $\int w^{-2}$
+by the implicit function theorem. For a potential change $a$, the
+\IIref{120536}{Chern--Simons part of the Page shift} is proportional
+to
+\begin{equation}\label{eq:CS}
+                    \int_Y 2a\wedge B+a\wedge\dd a .
+\end{equation}
+If $B\ne0$ choose a third disjoint ball where $B$ is nonzero
+and a supported three-form $v$ with $\int v\wedge B\ne0$.
+Then adding a small multiple of $v$ to $a$ makes \eqref{eq:CS}
+zero. The original ball can be taken small enough to leave such
+a third ball. If $B=0$, compactly supported three-forms of both
+signs of $\int v\wedge\dd v$ exist on any ball. Use
+\[
+       v=\chi(x)(\dif x^{123}\ \pm x^7\dif x^{456}),
+\]
+where $\dif x^{123}$ is the wedge of the first three coordinate
+differentials and $\chi$ is a nonzero smooth cutoff. The derivative
+of $\chi$ contributes zero and the two signs give opposite multiples
+of $\int\chi^2$. Disjoint support removes all cross terms, so a
+multiple of size $O(|\int a\wedge\dd a|^{1/2})$ suffices.
+All corrections tend to zero in the requested norm. In the
+purely electric version with no magnetic probes simply omit the
+potential from the design. These constructions work also for
+$m_e=0$.
+
+\subsection{One scalar detector}\label{sec:detector}
+
+Choose a known internal orthonormal frame in the analytic part of
+the ball by the positive square root of the metric. Include in
+\eqref{eq:master} independent auxiliary entries of a symmetric
+matrix $H$ in that frame and, when required, a vector $X$.
+The unrestricted scalar is
+\[
+       R(t)=w^2(t,0)\big(N:H+\fr(X)\big)(t,0).
+\]
+This is a function of a finite jet of the free input coordinates
+and the independent auxiliary values. The external metric and its
+derivatives can be evaluated at one fixed external point. There
+is no other dependence on $t$ in that function.
+
+For the restricted detector fix a small disjoint reference patch
+of the trial with a smooth scalar $j_*$ satisfying
+$\int_Y w^{-2} j_*\,\dif V_h=1$. Replace the scalar by
+\begin{equation}\label{eq:out}
+    R(t)-\ell_*\,w^{-2}(t,0)\tr H(t,0),\qquad
+    \ell_*=\int_Y w^2 j_*\,\tr N/7\,\dif V_h .
+\end{equation}
+We measure this combination as a single paired strain. For a
+smeared detector with normalized density $\psi\,\dif V_h$ on the
+curve neighborhood, its strain is
+\[
+       \psi H-\frac{j_*}7\id_7
+                       \int_Y \psi w^{-2}\tr H\,\dif V_h .
+\]
+Its $w^{-2}$ weighted trace integral is zero. Point readings have
+the corresponding delta convention. The force component pairs
+the form equation against $\iota_X B$ with the same detector
+weight. It too leaves the Page label unchanged at first order,
+since $(\iota_X B)\wedge B=\iota_X(B\wedge B)/2=0$ in seven
+dimensions. This last measurement is unnecessary for a separately
+conserved contribution.
+
+\begin{proof}[Proof of Theorem~\ref{th:one}]
+Take the difference of the two descriptions. Its reference number
+$\ell_*$ is one fixed scalar on this trial. Apply
+Lemma~\ref{lem:curve} to the difference of readings, considered as
+a function of the jet arguments. Quasianalyticity applies in
+particular after the analytic coordinate and frame changes. The
+function vanishes for all such jets. Varying the freely specified
+$H$ and $X$ separately gives $\fr=0$ and
+$N=bw^{-4}\id_7$, with $b=0$ in the unrestricted case and
+$b=\ell_*$ otherwise. All local closed magnetic forms have the
+potentials used in this test. Covariance carries the identities
+to every product germ at these $k,m_e$. Apply Lemma~\ref{lem:vanish}.
+\end{proof}
+
+
+\section{Sampling when branches collide}\label{sec:finite}
+
+The \FG{780}{Hitting-Set Sample Stability lemma of Jason Gray's
+Paper 13} chooses $2p+1$ rational evaluations by excluding the
+projective closure of polynomial difference directions of dimension
+at most $2p$. Our detector positions are on a fixed curve. The
+families need not be algebraic or contained in a finite dimensional
+linear space. A pair of distinct rules may have the same product
+restriction, and the derivative there can vanish to high order.
+We replace the projective closure by a resolution of the squared
+difference actually measured on the curve.
+
+Fix two parameter families. Write $z$ for a pair of parameters,
+of dimension $d\le2p$, ranging over a compact set in an open
+domain, and $f(z,t)$ for the difference of the scalar detectors.
+Use a closed nondegenerate subinterval $I$ inside the analytic
+part of the trial. Write $B(z)$ for either target difference in
+\eqref{eq:targets}. We use the following implication for every
+$\Nm$ parameter substitution $\pi$ and every coordinate derivative:
+\begin{equation}\label{eq:der}
+ \partial^\alpha(f\circ\pi)(s,\cdot)\equiv0\text{ on }I
+                    \quad\Longrightarrow\quad
+       \partial^\alpha(B\circ\pi)(s)=0 .
+\end{equation}
+Indeed the same derivative applied to the tensor difference
+is itself a natural tensor of the same class. All input fields,
+frames, reference weights and the trial are fixed independently
+of the parameters. The observations and targets are linear in
+the tensor, so Theorem~\ref{th:one} applies to this derivative.
+Joint regularity is needed on a neighborhood, including for
+parameter values just beyond the compact set.
+
+\begin{lemma}\label{lem:resolved}
+Let $f,B$ be $\Nm$ and satisfy \eqref{eq:der}. There are finitely
+many compact coordinate boxes in dimension $d$ mapping onto a
+cover of the parameter set such that on each, either both $f,B$
+vanish, or
+\[
+        f(\pi(s),t)=s^\gamma \widetilde f(s,t),\qquad
+        B(\pi(s))=s^\gamma \widetilde B(s),\qquad
+        \int_I |\widetilde f(s,t)|^2\,\dif t>0
+\]
+with $\Nm$ factors extending to an open neighborhood of the box.
+The monomial can depend on the box.
+\end{lemma}
+\begin{proof}
+The function $A(z)=\int_I f(z,t)^2\,\dif t$ belongs to $\Nm$ by
+the derivative bounds on compact sets. The same fact applies to
+the integral targets and reference weights even when the original
+metric outside the patch is only smooth. Only parameter derivatives
+are taken there, on a compact set of jet values. If $A$ vanishes
+identically on a connected component use \eqref{eq:der} at order
+zero. Otherwise apply
+\BM{20}{Bierstone--Milman, Theorem 5.9}, to the principal ideal
+of $A$ near the compact parameter set. The proper composition of
+blowings-up is surjective there and locally gives a monomial
+times a unit for $A\circ\pi$. Nonnegativity on open neighborhoods
+makes all exponents even at crossings and the unit positive. Use
+finitely many smaller compact boxes upstairs. Thus
+\[
+                  A(\pi(s))=s^{2\gamma}u(s),\quad u>0 .
+\]
+For each coordinate $s_i$ the derivatives of $f(\pi(s),\cdot)$
+of orders $j<\gamma_i$ in that variable vanish on $s_i=0$.
+For fixed other coordinates the squared norm is
+$O(|s_i|^{2\gamma_i})$. A first nonvanishing lower Taylor
+coefficient would give a nonzero continuous function on $I$
+and hence a strictly positive squared norm at lower order.
+The corresponding derivatives of $B\circ\pi$ vanish by
+\eqref{eq:der}. Divide out the powers of $s_i$ by coordinate
+division. Vanishing on the other hyperplanes persists away
+from the one just divided out and then by continuity on their
+intersections. After all divisions the remaining squared norm is
+$u(s)$, including on the divisor.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:finite}]
+On a nontrivial box consider $q_*=2p+1$ sample positions. The
+bad tuples have some $s$ with
+$\widetilde f(s,t_i)=0$ for all $i$. Every such zero has a finite
+positive order $h_i$ in $t$, by quasianalyticity and the positive
+remaining norm. For each tuple of multiplicities look at
+\[
+              \partial_t^{h_i-1}\widetilde f(s,t_i)=0
+                      \qquad (1\le i\le q_*) .
+\]
+The Jacobian in the $t_i$ is diagonal and invertible there.
+Thus the bad tuples for those multiplicities lie in a countable
+union of images of smooth maps from open subsets of $\R^d$.
+Here use the implicit function theorem locally and second
+countability for the cover. As $d<q_*$ their images have measure
+zero. There are just countably many multiplicities. The full bad
+set for each compact box is closed by compactness. Take the finite
+union over boxes and pairs of families. Its complement in the open
+sample cube has full measure and is open, giving rational positions.
+
+For a good tuple the minimum of
+$\big(\sum_i |\widetilde f(s,t_i)|^2\big)^{1/2}$ over the boxes is
+positive. Divide the maximum of the corresponding sum of absolute
+divided targets by that minimum to obtain $K$. Multiplying back by
+the monomial proves \eqref{eq:finite}, including on the divisor.
+If all differences vanish take $K=0$.
+
+For spatial averages note that every parameter derivative in the
+proof of Lemma~\ref{lem:resolved} that vanishes on the curve has
+zero \emph{full product tensor} by Theorem~\ref{th:one}. The same
+monomial therefore divides the readings at nearby spatial points
+with the fixed frame and detector functions there, including the
+reference subtraction. Their divided values depend continuously
+on the spatial variables and parameters. Use normalized bumps
+sufficiently narrow that the positive minimum decreases by at
+most a factor two. This proves stability with genuine smooth
+strains. In a linear family simply choose successive point readings
+that reduce the dimension of the observable span, stopping when
+its kernel on the family consists of zero product restrictions.
+The same nonzero minor persists under narrow averaging. Every
+linear target vanishing on the kernel lies in the row span.
+\end{proof}
+
+\paragraph{Error correction.}
+To allow $s$ arbitrary faulty scalar reports, choose
+$2p+1+2s$ positions such that every $2p+1$ subtuple is good.
+A finite union of the bad sets still has measure zero. Two
+descriptions each consistent within error $\eta$ on all but $s$
+entries share a good subtuple of $2p+1$ entries. Their combined
+pressure ambiguity is at most $2\eta\sqrt{2p+1}$ times the largest
+subtuple constant. This is the direct analog for these detectors
+of the \FG{802}{contaminated sample comparison of Paper 13}.
+No estimate independent of the family or its distance from a
+nonquasianalytic limit is implicit here.
+
+
+\section{An explicit calibration by round patches}\label{sec:anchors}
+
+There is a second way of spending the experimental resources. It
+gives explicit detector profiles without resolving a parameter
+space, at the cost of leaving the small neighborhood. The rule
+must be known to have bounded weight, but the number of coefficients
+does not matter.
+
+\begin{theorem}\label{th:anchors}
+Suppose $S$ is a sum with constant coefficients of contractions
+of curvature and $F$, their covariant derivatives, metrics and
+volume tensors. Count weight two per curvature, one per $F$ and
+one per derivative. Suppose the weight is at most $d\ge 2$.
+In addition to the original configuration use one prescribed
+trial at the same $k,m_e$, magnetic class and ordinary Page
+label. Put $L=4d-2$.
+\begin{enumerate}
+\item With unrestricted internal strains, $L+1$ round patches
+in the trial and linear combinations of smooth readings give
+both original targets exactly. If $S$ is purely metric, a single
+round patch suffices with no degree or regularity bound beyond
+smooth naturality.
+\item With constrained strains, $3(L+1)$ patches suffice, using
+also magnetic variations. For purely metric rules two patches
+suffice, again with no degree bound or magnetic change.
+\end{enumerate}
+Read the form force wherever needed as in Section~\ref{sec:experiment}.
+The strain profiles may extend between the patches. The theorem
+counts patches, not independent unknown couplings or point samples.
+\end{theorem}
+
+\subsection{Transporting a reading}
+
+Fix a small untouched patch of the original configuration and
+a smooth probability density $j_0\dif V_h$ supported there.
+On either configuration set $A_0=\int j_0 wa\,\dif V_h$, the same
+number by locality. For any other smooth probability density
+$j\dif V_h$ solve $\divg_h V=j-j_0$, for instance by a scalar
+Poisson equation. Then
+\begin{align}
+       \int_Y j wa\,\dif V_h &= A_0+T(V),\nonumber\\
+ T(V)&=\tfrac12\int_Y
+       \big[w^2 N:\nabla(V/w)+w\fr(V)\big]\dif V_h .
+                                                        \label{eq:transport}
+\end{align}
+Indeed integrate $-\dd(wa)(V)$ using \eqref{eq:ward}. Only the
+symmetric part of the strain in \eqref{eq:transport} contributes.
+The derivatives are on known profiles. On the original geometry
+take $j=w/U$, obtaining $\bar A=A_0+T(V)$. The answers are
+\begin{equation}\label{eq:twoanswer}
+  \calB=9U\bar A-\int w^2\tr N\,\dif V_h,\qquad
+  \calP=15U\bar A-\int w^2\tr N\,\dif V_h .
+\end{equation}
+It remains to determine $A_0$.
+
+Choose distinct $z_i\in(0,1]$ for $0\le i\le L$. In disjoint
+balls use $G_i=z_i^{-2}G_*$ from \eqref{eq:isotropic} and $B=0$.
+Use copies of the same smooth probability $j_\circ\dif V_{h_*}$
+on an interior ball, i.e.\ $j_i\dif V_{h_i}=j_\circ\dif V_{h_*}$
+under the coordinate identifications. For any fixed finite list
+the balls can be made small enough to keep the total change in
+$\int w^{-2}$ arbitrarily small. Interpolate on collars and make
+the correction of Section~\ref{sec:page} away from the original
+and round patches. To clear $B$ in each ball subtract the differential
+of a cutoff times a local primitive. A radial primitive is
+$O(\eta)$ on a ball of radius $\eta$, by integrating contraction
+with the radial vector along dilations. Its cutoff differential
+is $O(1)$, giving a vanishing change in \eqref{eq:CS}. The same
+argument installs a prescribed bounded closed field in the ball.
+If the rule is purely metric one may leave $B$ unchanged. No
+bound on derivatives on the collars is asserted.
+
+\subsection{The intercept}
+
+For $\divg V_i=j_i-j_0$ the numbers
+\begin{equation}\label{eq:anchor}
+ M_i=\int j_i w\,\tr N/7\,\dif V_h -T(V_i)
+     =A_0+\int j_i w(a+\tr P/7)\,\dif V_h
+\end{equation}
+are accessible. The pure metric part of the last integrand is
+zero at every point of each patch by full space-form isotropy.
+Every other summand is a fixed function on the reference patch
+times
+\[
+             z_i^{2u+4f+v-2}
+\]
+for $u$ curvature factors, $f\ge1$ form factors and $v$ covariant
+derivatives in all. This follows in the scaled orthonormal frame,
+including the factor $w=z_i^{-2}w_*$ and keeping $F_e$ fixed as
+a differential form. The exponent is between $2$ and $L$ by
+$2u+f+v\le d$. Consequently $M_i=M(z_i)$ for one polynomial
+of degree at most $L$ with constant $A_0$. Thus
+\begin{equation}\label{eq:lagrange}
+ A_0=\sum_i l_i(0)M_i,\qquad
+ l_i(z)=\prod_{j\ne i}\frac{z-z_j}{z_i-z_j}.
+\end{equation}
+In the purely metric case $M_i=A_0$ directly, even for a smooth
+nonpolynomial rule.
+
+\subsection{Recovering the missing trace of a constrained strain}
+
+Choose the reference $j_*$ of \eqref{eq:out} on the untouched
+patch. Pairing each strain with this reference gives precisely
+the unrestricted read of
+\[
+ N'=N-bw^{-4}\id_7,\qquad b=\ell_* .
+\]
+The scalar $b$ is the same on both trials. Put
+$a'=a-b/(3w^4)$, $P'=P-b\id_7/(3w^4)$. This subtraction preserves
+\eqref{eq:ward} with the same $\fr$ and gives $N'=P'+2a'\id_7$.
+The transport and intercept formulas with primes therefore apply.
+Write $C_\circ=\int j_\circ w_*^{-3}\dif V_{h_*}>0$. Then
+\begin{equation}\label{eq:prime}
+ M'(z)=M(z)+(A'_0-A_0)-\tfrac23 b C_\circ z^6 .
+\end{equation}
+In particular the purely metric case needs just two distinct
+scales to obtain both $b$ and $A'_0$. In general the sixth
+coefficient is also affected by the electric field. We now
+separate these two effects within the same trial.
+
+
+On a simple non-null four-blade $D_4$ the quadratic map of
+Lemma~\ref{lem:vanish} has the form
+\begin{equation}\label{eq:polar}
+ Q_2(D_4,D_4)=u_0|D_4|^2\id_{11}+v_0 J(D_4),\quad
+ J(D_4)^a{}_b=(D_4)^{acde}(D_4)_{bcde}/3! .
+\end{equation}
+For a unit spacelike blade its stabilizer contains the rotations
+of the blade and the connected Lorentz group on its complement.
+The invariant endomorphism is scalar on each summand with zero
+off-diagonal blocks. Here $J$ is the projector onto the blade.
+Scale the blade and use the polynomial continuation in its four
+covectors as in that lemma to get the same coefficients for an
+electric blade, where $J$ is minus the squared strength times the
+external projector. We use the signed norm with factor $1/4!$.
+
+On the purely electric round patches the block traces are even in
+$m_e$ also off center. Reflect an external spatial direction and
+an internal angular direction fixing the point. At the center
+use an internal axis. Thus the only contribution to $[z^6]M$
+has $f=2$, $u=v=0$ in the scaling count. By \eqref{eq:polar},
+\begin{equation}\label{eq:coeff}
+     [z^6]M'=C_\circ(m_e^2 v_0-2b/3) .
+\end{equation}
+For each $i$ make two additional copies of the round patch with
+$B=\pm D_4$ respectively, where now $D_4$ is a fixed internal
+simple closed form nonzero on the patch, for example
+$\dif y^1\wedge\cdots\wedge\dif y^4$. Use the Page compensation
+above. In the scaled internal metric let $\Pi$ project onto
+its four-plane and $H_0=\Pi-4\id_7/7$. The projection as a
+mixed tensor is independent of constant scale. Use corresponding
+points on the three copies to form the readings
+\[
+   J_i=\int j_i w
+    \left(\frac{N'_++N'_-}{2}-N'_0\right):H_0\,\dif V_{h_i}.
+\]
+They require only trace-free strains. At least two internal
+field factors survive, including any differentiated factors.
+Thus $J_i=J(z_i)$ for another polynomial of degree at most $L$,
+with
+\[
+ [z^6]J=\frac{12}7 v_0
+       \int j_\circ w_* |D_4|_{h_*}^2\,\dif V_{h_*}.
+\]
+Indeed $\Pi:H_0=4-16/7$. This determines $v_0$, then $b$ by
+\eqref{eq:coeff}, and finally $A_0$ by restoring the known
+subtraction to $M'(0)=A'_0$. Restore $N$ in \eqref{eq:transport}
+and \eqref{eq:twoanswer}. This proves Theorem~\ref{th:anchors}.
+With $m_e=0$ the additional magnetic copies are unnecessary.
+
+\subsection{What the weights cost}
+
+For example use the extrema of the degree-$L$ Chebyshev polynomial
+$T_L$ affinely placed on $[L^{-2},1]$. The signs of $l_i(0)$
+alternate in node order. Consequently
+\begin{equation}\label{eq:price}
+ \sum_i |l_i(0)|=
+ T_L\left(\frac{1+L^{-2}}{1-L^{-2}}\right)
+   =\cosh(2L\operatorname{artanh}(1/L))<5 .
+\end{equation}
+For $L\ge2$ the argument of the last cosh is at most $2\log3$,
+by the power series of $\operatorname{artanh}$. Each sixth
+coefficient is the sum of the readings times $[z^6]l_i$.
+For a direct bound expand $\prod_{j\ne i}(1-z/z_j)$, giving
+\[
+       \sum_i |[z^6]l_i|\le 5\binom L6 L^{12}.
+\]
+Thus with absolute errors $\delta_M,\delta_J$ on the individual
+primed combinations, the intercept error is at most $5\delta_M$.
+The $v_0$ error is at most $5\binom L6 L^{12}\delta_J$
+divided by the displayed positive multiplier of $v_0$ in $[z^6]J$.
+The $b$ error is at most $3/2$ times the sum of $m_e^2$ times
+that error and $5\binom L6 L^{12}\delta_M/C_\circ$.
+For the final propagation an error $\delta_b$ adds at most
+$\delta_b\int j_0 w^{-3}\dif V_h/3$ to the error on $A_0$.
+An error bound $\delta_A$ on $A_0$, $\delta_T$ on the original
+transport and $\delta_N$ on the integrated trace after restoration
+costs at most $9U(\delta_A+\delta_T)+\delta_N$ for $\calB$
+and $15U(\delta_A+\delta_T)+\delta_N$ for $\calP$.
+
+These costs refer to the indicated linear functionals. A noise
+bound per unit applied force must also include the profiles in
+\eqref{eq:transport}, the size of the compensations, and the
+original volume factors. In particular $z=L^{-2}$ uses metric
+scale $L^4$. The bound in \eqref{eq:price} is no small-excursion
+guarantee.
+
+
+\section{An action invisible throughout a neighborhood}\label{sec:smooth}
+
+\subsection{Finding four directions from the metric alone}
+
+Let $w=1$, $k>0$ and $\Ric_h=\mu h$ with $\lambda=3k\ne\mu$,
+both positive. Write $R=\Ric_G^\sharp$ for the mixed Ricci
+endomorphism. Its characteristic polynomial at the product is
+$(x-\lambda)^4(x-\mu)^7$. In a small open set of its real
+coefficient space choose disjoint complex discs centered at
+$\lambda,\mu$ containing respectively four and seven roots with
+multiplicity. With a positively oriented boundary around the
+first group set
+\begin{equation}\label{eq:project}
+     \Pp=\frac1{2\pi i}\oint_{\partial D_\lambda}
+                            (z\id-R)^{-1}\,\dif z .
+\end{equation}
+This is a real analytic real self-adjoint projector on the full
+preimage, including collisions and nontrivial Jordan blocks within
+a disc. This follows by integrating the resolvent of each Jordan
+block, conjugation symmetry and self-adjointness of the resolvent
+for the complex bilinear metric. Individual eigenvectors have
+no role in the rule.
+
+For a field of endomorphisms $E$ put
+\begin{align}
+ K_E(X,Y)&=(\id-E)(\nabla_{E X}E)E Y,\nonumber\\
+ \tL(E)&= E^{ac} E^{bd}\Rm_{abcd}
+          + G(\tr_G K_E,\tr_G K_E)-\langle K_E,K_E\rangle_G .
+                                                        \label{eq:gauss}
+\end{align}
+Raise with $G$, and contract all slots with the signed metric.
+Use $\Rm_{abcd}=k(G_{ac}G_{bd}-G_{ad}G_{bc})$ on a space form.
+No integrability of an eigenspace is required to define the
+expression. When $E$ projects orthogonally onto the tangent
+spaces of a foliation by nondegenerate leaves, $K_E$ restricts
+to the second fundamental form and vanishes on normal inputs.
+The contracted Gauss equation then identifies $\tL(E)$ with
+the scalar curvature intrinsic to the leaves.
+
+Assume that \eqref{eq:qa} fails. Choose a class-$\Nm$ cutoff
+$\chi$ of the coefficient vector supported strictly inside the
+open set above, equal to one near the product and zero near
+the flat characteristic polynomial $x^{11}$. To recall the
+construction, failure of the one-variable criterion gives a
+nonzero germ flat at zero. Reflect if necessary to have nonzero
+values arbitrarily near zero on the right. Extend the positive
+half by zero on the left. Multiplying it by its reflection
+about a nearby point of nonvanishing gives a compact bump
+nonzero at that point. Integrate the square and normalize to
+obtain a smooth step in the class, using the derivative bounds.
+Translate, dilate and multiply these steps in coefficient
+coordinates. The resulting rule
+\begin{equation}\label{eq:invisible}
+         I_\alpha=\alpha\int\chi\,\tL(\Pp)\,\dif V_G
+\end{equation}
+is set to zero outside the open set. Its Lagrangian is of
+order at most three and its Hilbert tensor of order at most
+six. The latter belongs to the same class by closure under
+differentiation. All flat-germ data of the action vanish.
+
+\subsection{Which force is lost?}
+
+On every sufficiently nearby warped product the Ricci tensor
+is block diagonal and the projector is exactly onto the
+external leaves. Thus $\chi=1$ and $\tL=12k/w$. Per unit
+reference external volume the action is $12\alpha k U$.
+It follows that its full Hilbert tensor has
+\begin{equation}\label{eq:smooth}
+      a=-6\alpha k/w,\quad P=(12\alpha k/w)\id_7,\quad
+      N=0,\quad \fr=0,\quad
+      \calB=-54\alpha k U,\quad \calP=-90\alpha k U .
+\end{equation}
+Indeed variation of $\log w$ gives $-2aw^2$ in the Hilbert
+pairing and $12\alpha kw$ in the reduced action. Variation by
+an arbitrary internal $H$ gives $w^2 P:H/2$ and
+$6\alpha kw\tr H$, respectively. These two calculations determine
+the full tensor by external symmetry. To justify using the reduced
+variation without a finite external spacetime volume, integrate by
+parts covariantly in the local first-variation formula. For these
+invariant variations the external component of the divergence
+current is zero by the isotropy group, since there is no invariant
+external vector. The internal divergence integrates to zero on $Y$.
+This proves the first assertion of Theorem~\ref{th:fail}.
+
+All derivatives of the retained internal block along the product
+family vanish. The form law is unchanged. A scalar addition to
+the prescribed-background action also cancels from normalized
+histories of the ordinary fields, even for time-dependent metrics
+common to both sides of a history. Disjointly supported mixed
+variations of the addition vanish by locality. In particular
+agreement of all these experiments does not fix \eqref{eq:targets}.
+
+There is a direct way to detect this example. For a general
+nearby external metric $g_4(x)$ independent of $y$, still with
+a warped product, the action reduces to
+$\alpha U\int \Scal(g_4)\,\dif V_{g_4}$. Thus it adds $\alpha U$
+to the coefficient of the four-dimensional Einstein action. A
+calibrated response in this channel, the absolute internal-volume
+variation at fixed $w$, or the \MP{137}{overlapping mixed force}
+distinguishes it. The example does not hide from every metric
+experiment.
+
+\subsection{Two branches and one ordinary integer}\label{sec:branches}
+
+As stated this ambiguity compares two local actions. A single
+enlarged action realizes both responses by adding a scalar
+$\sigma$, taking $\alpha$ in \eqref{eq:invisible} to be
+$\alpha(2+3\sigma-\sigma^3)/4$, and adding
+\[
+     -\tfrac12|\dif\sigma|^2-\kappa(\sigma^2-1)^2,\qquad\kappa>0,
+\]
+to the Lagrangian. The factor has values zero and one at $-1,1$
+respectively, with zero slopes. The two constant branches solve
+the scalar equation for every metric. Their first metric variations
+in the scalar equation vanish as well. The differences on these
+classical branches are precisely \eqref{eq:smooth}. The new scalar
+itself is outside the measured menu.
+
+For example, take the \WC{169}{Einstein and ordinary electric
+normalization}, an Einstein term $\Scal(G)/2$, a constant $-\Lambda$,
+ordinary form term $-|F|^2/4$ and the same ordinary Chern--Simons
+term. Take the \IIref{121237}{spin quotient} $S^7(r)/\Gamma$,
+$|\Gamma|=40$, with
+\[
+ f=\sqrt{10}/r,\quad F=f\vol_4,\quad
+ \Lambda r^2=39/2,\quad
+ N_{\rm el}+\vartheta=\frac{\sqrt{10}\,r^6}
+                           {192\pi^2|\Gamma|\ell^6}.
+\]
+Choose $r$ from a positive shifted integer as in
+\IIref{121568}{II}. With $w=1$ the ordinary source gives internal
+and external trace-reversed coefficients $6/r^2$ and $1/r^2$,
+by substitution of $x=5$ in the \WC{180}{two block equations}.
+Set $\lambda=1/r^2$ and $\mu=6/r^2$ in the cutoff. At the common
+trial $3kr^2=1$ both constant branches solve the form, scalar,
+mixed and internal trace-reversed equations. Only the negative
+branch solves the external equation there when $\alpha\ne0$.
+The refitted external equations for the two branches are
+\begin{equation}\label{eq:refit}
+        3k_- r^2=1,\qquad 3(1+2\alpha)k_+ r^2=1.
+\end{equation}
+Both solutions stay in the plateau for sufficiently small
+$|\alpha|$. They have the same internal metric and electric
+integer. Their physical external curvatures can of course be
+distinguished by measuring the solved geometries.
+
+This is a classical construction with added couplings. It asserts
+neither dynamical stability of the higher derivative theory nor
+indistinguishability after quantizing the added scalar. The action
+is tuned at one radius. The question of a fixed rule at large
+radii is different.
+
+
+\section{Polynomial actions can approach the failure}\label{sec:polynomial}
+
+The distinction between differential order and degree is essential.
+Keep the product of Section~\ref{sec:smooth}. Define polynomials
+\begin{align}
+ Z(x)&=\frac{x(\mu-x)}{\lambda(\mu-\lambda)},\nonumber\\
+ p_n(z)&=z^n\sum_{j=0}^{n-1}\binom{n+j-1}{j}(1-z)^j,\qquad
+ E_n=p_n(Z(R)) .                                      \label{eq:hermite}
+\end{align}
+Replace $\chi\tL(\Pp)$ by $\tL(E_n)$ everywhere in the action,
+with no cutoff. This gives globally defined metric contractions of
+differential order at most three. At $R=0$, $E_n$ vanishes to
+order at least $n$. The Taylor expansion of $z^{-n}$ at one
+shows $1-p_n(z)$ vanishes there to order $n$. Consequently
+$p_n(z)+p_n(1-z)=1$ by degree and multiplicities at zero and one.
+
+Choose $\rho>0$ with $\theta=4\rho(1+\rho)<1$. For
+$|z|\le\rho$ the sum of the binomial coefficients is
+$\binom{2n-1}{n-1}\le4^n$. Thus $|p_n|\le\theta^n$ there
+and $|1-p_n|\le\theta^n$ on $|z-1|\le\rho$. Shrink the two
+fixed contours around $\lambda,\mu$ so that $Z$ maps their
+discs into the respective discs around one and zero. On a
+smaller neighborhood of the initial product, still on the
+plateau, the spectra stay inside the contours. Then
+\begin{equation}\label{eq:conv}
+              E_n-\Pp=O_j(\theta^n)
+\end{equation}
+in every fixed jet-variable derivative norm $C^j$ on compact
+subsets. Indeed apply the resolvent integral to both functions,
+subtracting one on the first contour and zero on the second.
+The identity for polynomials follows by integrating over a large
+circle and expanding the resolvent there. Differentiating the
+inverse matrix gives finite products of bounded resolvents on
+the fixed contours, including for nonnormal matrices. Only
+compact sets of matrices are used.
+
+The Hilbert variation and each fixed number of variations thereof
+use finitely many products and derivatives, hence satisfy the same
+estimate on compact sets of the required jets. All retained
+readings on the product neighborhood tend to zero at this rate
+for detectors with uniformly bounded integrated weights, while
+\eqref{eq:smooth} gives a nonzero limit for the target. For
+derivative readings include the appropriate bounds on variation
+jets. This proves the remaining assertion of
+Theorem~\ref{th:fail}. A bound on the number of parameters of
+a family alone cannot control $K$.
+
+\begin{proposition}[Exact agreement to any prescribed order]
+At the initial product one polynomial action can match all the
+static retained variations through any specified finite order
+and have the nonzero target in \eqref{eq:smooth} exactly. It
+can simultaneously vanish to any specified finite order at
+flat jets.
+\end{proposition}
+\begin{proof}
+At the product $R$ is semisimple with eigenvalues $\lambda,\mu$.
+Near it use the \emph{moving} projector $\Pp=\Pp(R)$ of
+\eqref{eq:project}. It commutes with $Z(R)$ at each argument
+by the resolvent formula. Both $Z(R)\Pp-\Pp$ and
+$Z(R)(\id-\Pp)$ vanish at the base. On the first image $p_n-1$ is divisible
+by $(z-1)^n$ and on the second $p_n$ by $z^n$. Thus
+$E_n-\Pp$ vanishes to order $n$ in the matrix entries at the
+base, even under arbitrary mixed block variations. At flat jets
+use divisibility by $z^n$ directly. The Gauss expression takes
+at most one derivative of the projector and its Euler tensor takes
+at most four further jet-variable derivatives, one from variation
+and up to three from integration by parts. All derivatives through
+order $s$ of the Euler rule agree for $n>s+5$. This also gives
+agreement under nonconstant product perturbations through that
+order. The full Hilbert tensor at the initial product equals
+\eqref{eq:smooth} exactly.
+\end{proof}
+
+\paragraph{Trying finitely many other geometries.}
+The same argument covers any finite set of point probes in the
+plateau. Gather the finitely many external Ricci eigenvalues in
+one list, the internal in another, adding zero to the latter.
+These lists are disjoint and conjugation invariant. Choose a
+real polynomial congruent to one modulo every $(x-\xi)^{11n}$
+from the first list and to zero modulo the corresponding powers
+from the other. This is relatively prime interpolation, with
+coefficients real by conjugation or averaging. Apply it to
+$R$. On each cluster the product of the corresponding eleventh
+powers annihilates the restricted matrix at every chosen point,
+by the characteristic polynomial. Its $n$-th power vanishes to
+order $n$ there. This deals with possible Jordan blocks.
+
+
+\begin{theorem}[Defeating any finite list, including averages]\label{th:anyfinite}
+Fix any finite collection of real linear readings of the action
+or Hilbert tensor and their derivatives, continuous in some
+finite $C^j$ norm on compact jet sets in the smaller neighborhood.
+There are polynomial metric actions of order at most three
+which give \emph{exactly} the answers of \eqref{eq:invisible}
+on this collection, converge to it exponentially on those compact
+sets and vanish to any prescribed finite order at flat jets.
+In particular one may require zero answers for every retained
+reading in the list, the nonzero pressure at the base and the
+two exact branch equations \eqref{eq:refit} simultaneously.
+\end{theorem}
+\begin{proof}
+Include the pressure and any additional required components among
+the readings. Write $v$ for the resulting vector for the smooth
+action, $v_n$ for $\alpha\int\tL(E_n)\dif V_G$. Start at $n_0$
+large enough for the flat conditions. The span of the $v_n$,
+$n\ge n_0$, is closed in the finite dimensional output space.
+It contains $v$ by \eqref{eq:conv}. Fix a basis from this list.
+Express $v-v_n$ in that basis. The coefficients are
+$O(\theta^n)$ by a fixed linear inverse on its span. Add those
+multiples of the corresponding polynomial actions to the $n$-th
+action. This gives exact answers and keeps exponential convergence
+in every fixed derivative norm on the compact sets. For the
+two products include the finitely many block components at both
+curvatures and use the scalar factor of Section~\ref{sec:branches}.
+Local homogeneity gives the same components everywhere. Choose
+$|\alpha|$ small enough for both products to be in the smaller
+neighborhood.
+\end{proof}
+
+A deterministic finite adaptive experiment of this kind can first
+be run on the zero addition, and the polynomial chosen for the
+list on that transcript. Induction gives the same transcript.
+This statement concerns the retained readings on that neighborhood.
+It does not apply if the apparatus chooses the separated-curvature
+calibration of Section~\ref{sec:anchors} outside it, or selects a
+profile after seeing the polynomial degree. No bound is given on
+the coefficients of the interpolating action.
+
+\paragraph{A sharp distinction in the size of a probe.}
+For purely metric rules one can implement the one or two round
+patches of Section~\ref{sec:anchors} arbitrarily close in
+$C^{1,\beta}$ for every $\beta<1$ with $0<\beta$. Center the
+construction at a critical point of $w$, use normal coordinates
+for $h$ there, and put one or two disjoint balls of radius
+$\eta$ within distance $5\eta$. Use round models with central
+warp $w_0$ equal to the critical value and, for the second ball,
+$w_0+\eta^2$. Use internal normal coordinates of each scaled model
+so the central metric is the identity. The formulas for the purely
+metric reconstruction allow any distinct positive scales. On
+the balls the differences in values are $O(\eta^2)$, in first
+derivatives $O(\eta)$, and in second derivatives $O(1)$, also
+after cutoff. The first derivative H\"older cost is
+$O(\eta^{1-\beta})$ by taking the smaller of the Lipschitz
+and supremum bounds. The remote Page correction is smaller.
+Exact calibration still works although its cost can diverge.
+In contrast, on a sufficiently small $C^2$ neighborhood of
+the product in Section~\ref{sec:smooth}, the two Ricci clusters
+remain separated and the whole retained menu fails for the
+smooth action. The neighborhoods concern smooth metrics with the
+indicated norm bounded.
+
+
+\section{A fixed smooth rule at growing radius}\label{sec:scale}
+
+There is a different restriction on a local term that may look
+formally weaker than quasianalyticity. Use \emph{one} smooth rule
+in fixed microscopic units down to flat jets, on an unbounded
+family of dilations. This changes what a finite list can decide
+at inverse-power precision.
+
+Fix smooth normalized internal data $w,h,B$, and let $k,m_e$
+range over a compact set with $k\ge0$. Write
+\begin{equation}\label{eq:large}
+   G_r=r^2G,\qquad F_r=r^3 F,\qquad
+   S_r=S[G_r,F_r]\quad\text{as a mixed tensor},\qquad r\to\infty .
+\end{equation}
+Thus orthonormal electric and magnetic strengths scale as $1/r$.
+Here $k$ and $m_e$ refer to the normalized metric and form. One
+may use just the allowed radii and parameters. Each trial keeps
+its own Page label, which can vary between radii. The two integrals
+preserved in Section~\ref{sec:page} acquire a common $r^6$ in the
+Page formula, and exact changes preserve the scaled magnetic
+periods. For $B=0$ one can even keep the \emph{same} ordinary
+integer across all radii by taking $m_e(r)=m_0r^{-6}$ for
+the appropriate $m_0$. The physical orthonormal field then
+has strength $m_0 r^{-7} w^{-2}$. Magnetic trial changes, if
+used, have zero periods and zero net Chern--Simons change.
+This is a family of metric probes. No assertion of solutions
+at that integer for all radii is needed. Apply our definitions to $S_r$ in normalized coordinates.
+In particular $\fr$ is paired with a reference vector, equivalent
+to $r$ times its pairing against the corresponding physical unit
+vector. The normalized targets use $w^2\dif V_h$. In physical units
+with reference metric $r^2\bar g$ the integrated targets acquire
+$r^7$. The connection of a constant dilation is unchanged.
+
+\begin{theorem}[Finite determination to every power]\label{th:scale}
+Choose a finite accuracy order $D\ge2$. Use one normalized trial
+as close as desired to the normalized internal data in any fixed
+finite norm. There are finitely many fixed smooth scalar readings
+$R_i$ on it and a constant $C_D$ such that
+\begin{equation}\label{eq:power}
+ \sup_Y |S_r|_{\rm block}
+   \ \le\ C_D\max_i |R_i(S_r)| + C_{S,D}\,r^{-D-1}.
+\end{equation}
+The left side is on the original geometry and uses the maximum
+of $|a|$ and the internal orthonormal norm of $P$. Either menu
+of Theorem~\ref{th:one} is permitted, under the corresponding
+hypotheses about magnetic variations, force and strain.
+The trial, readings and $C_D$ are independent of the unknown
+smooth finite-order rule and of $r,k,m_e$ in the stated ranges.
+The remainder uses bounds on that rule near flat jets.
+\end{theorem}
+
+\begin{proof}
+Set $\tau=1/r$. In orthonormal geodesic coordinates at a point
+the normalized metric and form component functions $g(x),F(x)$
+become $g(\tau x),\tau F(\tau x)$. Hence a metric derivative of
+order $j\ge2$ has weight $j$ and a form derivative of order
+$j\ge0$ has weight $j+1$. The first metric derivatives are zero.
+Take the Taylor expansion through degree $D$ in $\tau$ of the
+smooth rule, denoting the sum by $Q$ at the given $\tau$.
+Uniformly on compact sets of normalized jets,
+\[
+                 S_r=Q+O_{S,D}(\tau^{D+1}).
+\]
+This estimate also holds after one normalized spatial derivative
+on compact sets of the higher jets. One can differentiate the
+Taylor formula in the jet arguments first. Each coefficient is
+itself a natural rule, by covariance for $\tau>0$ and uniqueness
+of the coefficients, and is a weighted homogeneous polynomial
+in the indicated normal jets. The identity \eqref{eq:ward}
+is linear and holds for $Q$ with its own divergence.
+
+We give the details that make the constant uniform, even if
+$k$ or $m_e$ tends to zero. In the free jet coordinates of
+Section~\ref{sec:curve}, consider all scalar functions
+\begin{equation}\label{eq:space}
+    w^2(N_Q:H+\fr_Q(X))-b w^{-2}\tr H
+\end{equation}
+with a free number $b$ in the constrained case, zero otherwise.
+They lie in one finite dimensional space of real analytic
+functions independent of $k,m_e$. Indeed take all monomials
+of the given weights in normal jets with arbitrary component
+coefficients. Conversion to a normal frame at the point requires
+an algebraic frame choice analytic in $h,w$, then only finitely
+many Taylor coefficients of the geodesic equation, obtained by
+addition and multiplication of connection jets. One may use
+external coordinates with
+$\bar g=\eta/(1+k\,\eta(x,x)/4)^2$ at the origin and $\eta$
+the Minkowski metric. Every required external jet is polynomial
+in $k,m_e$. The same holds after taking the internal divergence.
+Take coefficient functions in these two variables, forming the
+finite span. This uses no bound on the differential order of
+$S$ beyond finiteness, since higher jets have weight above $D$.
+
+Use the single curve of Section~\ref{sec:curve} for the normalized
+trial. Select finitely many positions giving an injective evaluation
+on this span by Lemma~\ref{lem:curve}. Use narrow smooth averages
+preserving injectivity. This is done on the entire span,
+\emph{before} specializing $k,m_e$. For the constrained menu take
+$b$ equal to the actual trial reference number for $S_r$. The
+sampled values in \eqref{eq:space} then differ from the readings
+only by the Taylor error. Equivalence of norms in the fixed span
+bounds \eqref{eq:space} and its first derivatives on any fixed
+compact jet set by a constant times
+\[
+                 e=\max_i|R_i(S_r)|+O_{S,D}(\tau^{D+1}).
+\]
+In particular on bounded families of germs with uniformly positive
+$w,h$ and bounded required derivatives, varying $H,X$ separately
+gives
+\begin{equation}\label{eq:jetbound}
+    |N'_Q|+|\nabla N'_Q|+|\fr_Q|=O(e),\qquad
+    N'_Q=N_Q-bw^{-4}\id_7 .
+\end{equation}
+Here and below we use the corresponding electric-only or metric-only
+restriction if those experiments are selected. The derivative bound
+uses the chain rule and a compact set one jet higher. All these
+bounds apply to synthetic jets. Only the single normalized trial
+has to be performed.
+
+For clarity we show how to go from \eqref{eq:jetbound} to the
+unseen block without an inverse matrix depending on $k,m_e$.
+Fix an original point and write $A'=wa'_Q$ there with the
+subtraction of Section~\ref{sec:anchors}. Join its germ inside
+one coordinate ball to the center germs of the round patches
+of Section~\ref{sec:anchors}, using $L=4D-2$ and fixed distinct
+nodes. The join uses only the auxiliary normalized jets. Interpolate
+log metrics, log warps and local potentials on balls of fixed
+size, joining centers by paths of bounded length. All resulting
+jets needed in \eqref{eq:jetbound} stay in a common compact set.
+Indeed use finitely many smaller charts of $Y$, the round formulas
+on a fixed ball below the first cosine zero for the largest $k$,
+and fixed cutoffs. The family of input germs here consists of
+the smooth normalized original and explicit round fields.
+No global form constraint is required for this local argument.
+The Ward identity and \eqref{eq:jetbound} give $wa'_Q=A'+O(e)$
+at each center.
+
+On the electric centers the values of
+$A'+w(a'_Q+\tr P'_Q/7)$ are therefore $O(e)$, since
+$w\tr N'_Q/7=O(e)$. They are values of a polynomial of degree
+$\le L$ with constant $A'$ and sixth coefficient
+$m_e^2v_0-2b/3$, as in \eqref{eq:coeff} with $w_*(0)=1$.
+The scaling calculation applies to normal jet monomials as well:
+a positive metric derivative has degree equal to its order in
+$z$, and a field derivative of order $j$ now has degree $j+4$
+since the coordinate field is held fixed in this second scaling.
+The form-free part is isotropic. The quadratic zero-derivative
+coefficient is a covariant quadratic map as in \eqref{eq:polar}.
+Thus $A'=O(e)$ and $m_e^2v_0-2b/3=O(e)$ by fixed interpolation.
+When needed the trace-free magnetic copies at the centers with
+unit reference blade give $12v_0/7=O(e)$ in the same way. Hence
+$b=O(e)$ without division by $m_e$. This also holds immediately
+for metric-only rules by the sixth coefficient. Now recover
+$a_Q$ and $P_Q$ at every original point by \eqref{eq:jetbound}
+and add the Taylor error.
+\end{proof}
+
+
+\paragraph{A precision budget.}
+Apply \eqref{eq:power} to a difference. For $e_r$ its right
+side, the normalized pressure ambiguity is at most
+$(1+\sqrt7)e_r\int w^2\dif V_h$ and the deficit ambiguity is
+at most $(5+\sqrt7)e_r\int w^2\dif V_h$, using the
+Hilbert--Schmidt norm of $P$. Indeed $9q=-5a-\tr P$.
+For example an error $o(r^{-6})$ in a normalized density is
+preserved at $D=6$ with a fixed rule. If the comparison is
+instead on the unnormalized physical integral and an error
+$o(r^{-6})$ is needed there, take $D=13$ and readings at
+$o(r^{-13})$. This is a propagation of required precisions,
+not the precision supplied by a gravity experiment. For a
+sequence of rules the constants multiplying the Taylor remainder
+must be bounded or charged explicitly. Without those bounds
+the interpolation of Section~\ref{sec:polynomial} can be repeated
+at each new scale.
+
+\begin{proposition}[The surviving ambiguity]\label{prop:flat}
+Take a fixed positive normalized curvature product as in
+Section~\ref{sec:smooth} and a sufficiently rapidly increasing
+sequence of radii $r_j$. For any real $d_j$ such that
+$r_j^m d_j\to0$ for every $m$, a single smooth metric action
+can agree with the zero addition on the entire retained menu
+in a common normalized neighborhood at every $r_j$, yet have
+$a=-6k d_j/(r_j^2 w)$ on those products. Every derivative of
+the action at flat jets can vanish.
+\end{proposition}
+\begin{proof}
+Use the cutoff and resolvent of Section~\ref{sec:smooth} on
+$r_j^2 R$ instead of $R$, with fixed normalized $\lambda,\mu$.
+Use the actual metric in \eqref{eq:gauss}. Multiply the $j$-th
+density by $d_j$ and sum. The cutoff restricts the physical
+scalar curvature to an interval $[c_1,c_2]/r_j^2$ with
+$0<c_1<c_2$, so the supports are disjoint when
+$r_{j+1}/r_j>\sqrt{c_2/c_1}$. One may choose the radii on the
+ordinary electric lattice.
+
+On a compact set of physical jets, every fixed derivative of
+the unweighted density is bounded by a fixed power of $r_j$
+times a constant. Indeed coefficient arguments are polynomials
+in the scaled matrix entries, and on the cutoff support the
+resolvent denominator is bounded away from zero on the fixed
+contour. Its adjugate and all differentiated numerators have
+polynomial bounds. This argument also covers Lorentz matrices
+with large entries at small eigenvalues. Each term is smooth
+by the cutoff construction, and the weighted series converges
+with every derivative by geometric growth of the radii. Each
+term vanishes near flat jets, hence all flat jets of the sum
+are zero. On the common normalized neighborhood only the
+$j$-th term is active and its coefficient is constant there.
+Apply \eqref{eq:smooth} with physical reference curvature
+$k/r_j^2$.
+\end{proof}
+
+Thus even agreement on a whole neighborhood at every chosen
+radius and agreement of every flat derivative can leave a
+nonzero ambiguity beyond all inverse powers. Conversely no
+fixed smooth local rule in Theorem~\ref{th:scale} can use
+this mechanism to change an inverse-power decision when the
+necessary readings for that precision agree.
+
+\section{What the calibration has assumed}\label{sec:limits}
+
+The surviving question in \IIref{126452}{II} concerns one
+absolute subtraction, the remaining sectors and a prepared
+state. A state-dependent change in a two-point function need
+not be a local rule on the metric and form. Neither a family of
+prescribed metrics with the ordinary Page charge fixed nor
+the ability to read the retained contact on it follows from
+a normalized pulse history. Testing locality of the difference
+and obtaining these particular forces are separate requirements.
+One cannot use a freely adjustable Einstein coefficient as
+evidence for an ordinary microscopic completion.
+
+There are two different costs already visible in the inverse
+problem. A fixed family can have a poorly conditioned inverse
+even when a small finite list suffices. A fixed smooth rule
+can be controlled at large radius only with estimates on its
+derivatives in fixed units. These distinctions matter when
+comparing a small table at one cutoff with the signed, absolute
+target on a growing family.
+
+\end{document}
