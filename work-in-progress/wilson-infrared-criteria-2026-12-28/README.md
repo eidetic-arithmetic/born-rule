@@ -19,3 +19,6 @@ The [source ledger](SOURCE-BLOBS.tsv) records the exact Math pin b673abfb6d. The
 ## Later checkpoint
 
 [Wilson area and finite information tests](AREA-AND-FINITE-TESTS.md) removes the logarithmic losses from the thermal entropy estimate and includes separately valid finite information/matching inequalities. The required physical gap estimate is still open; the stronger array and diffusion-space claims are not included.
+
+
+[Finite signed clearing and transfer-pressure tests](FINITE-CLEARING-AND-PRESSURE.md) gives a corrected exact signed-packet recursion and negative-sum count, cylinder–torus variational duality, conditional heat-trace contraction under a single hypercontractive estimate, and finite two/three-slice information bounds. It excludes the new spatial-twist and diffusion-spectrum claims; no continuum gap or uniform hypercontractivity is asserted. Source-pinned scoped derivative and fresh exact/numerical diagnostics.
