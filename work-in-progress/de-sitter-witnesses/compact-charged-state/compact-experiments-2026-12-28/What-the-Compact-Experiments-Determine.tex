@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={What the Compact Experiments Determine},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{What the Compact Experiments Determine}
+\author{Jason Gray \and Nick Etz}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+How far can two states of a fixed theory agree on the measurements of a compact laboratory and still disagree on the equations we want to test?
+A conserved local odd current gives identical separate histories of two nested charges at every length, with different mixed products. We give the full interval in a finite example and a version with bounded improvement coefficients. Four single-profile squares on the inner transition determine the missing product for a contact of order at most three. We give a resolution bound for pulses of positive duration.
+In a separate enlarged gravitational action, two scalar backgrounds agree on the internal equations and two metric tests but predict different external curvatures. Both have a linear bosonic mass gap above the unavoidable massless modes. The physical dressings and the vacuum question in ordinary M theory remain open.
+\end{abstract}
+
+\section{The experiment and its controls}\label{sec:menu}
+
+Use \Iref{13195}{I, the nested cutoffs} and \IIref{24}{II, the charge normalization}.
+Fix the geometry, Page data, subtraction, operator definitions and prescription for varying them. A world here includes a choice of state. If the preparation fixes a unique state of a completely specified theory, there is no second choice in that theory. A measured restriction of a preparation can have several extensions.
+
+Write $a$ for the inner cutoff and $b$ for the outer one. Both are one on the core. The function $b$ is one near the support of $a$. For a common real linear assignment of Hermitian odd operations $q(f)$ put
+\[
+ S(f)=\|q(f)\Omega\|^2,\qquad
+ B(f,g)=\operatorname{Re}\langle q(f)\Omega,q(g)\Omega\rangle,\qquad
+ M=B(a,b).
+\]
+Use a purification for a mixed state. The test \Iref{13249}{I.(126)} is $M=F_i+O(\epsilon^2)$ for an independently specified flux $F_i$. The difference square is $N=S(a)+S(b)-2M$. The mean square of the two vectors averaged together is $M+N/4$. An accurate negative $M$ alone cannot violate positivity.
+
+\paragraph{Which entries are measured?}
+Include the identity, corrected current $v$, $q(a),q(b)$, early and late electric operations $E_1,E_2$, a chosen metric control, products and adjoints in a common list. All Gram matrices are taken on that list. The first menu uses only the two fixed profiles $a,b$. It discloses every normalized history containing at most one \emph{kind} of charge, with arbitrary repetitions and all reference operations in either order. Thus even the charge against the corrected current is disclosed. A history containing both kinds without a reset is a new experiment. Disclosing the entire Gram matrix would disclose $M$ itself. The distinction between listing and measuring entries is essential.
+Use bounded pulses or products on a specified common domain. Electric pulses and a normalized change of metric do not include an absolute one-branch gravitational derivative.
+
+\paragraph{Two elementary controls.}
+Adding $c(g)I$ to $H(g)$ cancels in the normalized Gibbs operator and every Heisenberg evolution at fixed metric. It adds $c'(g)$ to the free energy derivative. This operation generally changes a gravitational theory. Also, reversing one of two perpendicular-to-reference residuals preserves its square. A simultaneous sign change on both residuals preserves their product as well. We keep a single operator assignment in the following construction.
+
+\section{Two states of one local current}\label{sec:charge}
+
+Use independent local fermion modes at a core point $0$ and at points $x_j$ of the inner transition. Write $\gamma_j$ for creation plus annihilation at a point, with
+$\{\gamma_i,\gamma_j\}=2\delta_{ij}I$. At the transition points put local even spins $Z_j$ with eigenvalues $\pm1$. Take distinct sites, with coordinate $x$ increasing outwards. A fixed operator-valued distribution is specified by
+\begin{equation}\label{eq:local}
+ q(f)=\sqrt{\epsilon}\left(f(0)\gamma_0+
+   \sum_j d_j\{f(x_j)+L_j(Z_j) f'(x_j)\}\gamma_j\right).
+\end{equation}
+It has a point mass and a derivative of a point mass at each site. The derivative is an improvement with zero integral. Take the hidden Hamiltonian $H_{\rm loc}=q(1)^2=\epsilon(1+\sum_jd_j^2) I$. Equivalently each site has the square of its total local generator as energy. Each component of the density is constant in time and the spatial current vanishes. This is exact distributional conservation. Disjoint spatial supports give graded commutation at all times. The model has no propagation in this sector. It is a finite collection of localized degrees of freedom, without Lorentz covariance or a relativistic spectrum claim.
+
+Use the fermion vacuum with spin eigenstates. In the local part of the reference menu take $v=\sqrt\epsilon\,\gamma_0$, local energy readings and no separate spin or site-resolved transition probes. Other measured dynamics can be included by graded tensor product with a fixed preparation and Hamiltonian. In particular a fixed Page sector, its nonlinear Gauss evolution, both electric pulses and a metric variation acting on that factor can be identical. Scalar changes of the site energies common to both states are harmless. This extension proves compatibility with a spectator experiment only. A strain that moves the cutoff relative to the sites, or a coupling that reads the spins, needs a new comparison.
+
+\begin{lemma}[All separate histories]\label{lem:hist}
+For the menu just specified, the two individual squares and the contacts with $v$ suffice to match every separate history of spin eigenstates. The total charge, its square and all local energy densities are the same operators in both worlds.
+\end{lemma}
+\begin{proof}
+In each spin block a chosen charge $q$ and $v$ satisfy scalar relations for $q^2,v^2,\{v,q\}$. Reorder every word into the span of $I,v,q,vq$. Odd expectations vanish and the vacuum expectation of $vq$ is the scalar half anticommutator, since the distinct real Majoranas occupy distinct modes. This also works with arbitrary interspersed reference words by graded commutation. Bounded functions of a pulse follow by finite-dimensional functional calculus. The common table, including undisclosed mixed words, is the Gram of actual vectors $W\Omega$. Its restrictions are consistent at every length. This avoids the \href{https://github.com/Jason1649/Math/blob/0b06fe4b9/research/arithmetic-to-physics/purity-and-confinement/Purity-and-Confinement.tex\#L11256}{simultaneous positivity obstruction}.
+\end{proof}
+
+\begin{theorem}[Sharp interval, including both signs]\label{thm:sign}
+At one transition site choose $a(x_1)=1/2$, $a'(x_1)=-1/r$, $d_1=2$, $L_1=r(1/2-Z_1)$. In units of $\epsilon$ the measured Gram on $(v,q(a),q(b))$ has the completions
+\begin{equation}\label{eq:gram}
+ G(m)=\begin{pmatrix}1&1&1\\1&5&m\\1&m&5\end{pmatrix},
+ \qquad -3\le m\le 5 .
+\end{equation}
+Both endpoints, and every point between, occur in one fixed model with the same separate histories. These endpoints also bound any positive completion of those measured entries.
+\end{theorem}
+\begin{proof}
+The two operations divided by $\sqrt\epsilon$ are $\gamma_0+2Z_1\gamma_1$ and $\gamma_0+2\gamma_1$. Thus $m=1+4\langle Z_1\rangle$. Mix the two eigenstates with arbitrary probabilities. As dual certificates use the two squares
+\[
+ \epsilon^{-1}\|(q(a)-q(b))\Omega\|^2=10-2m,\qquad
+ \epsilon^{-1}\|(q(a)+q(b)-2v)\Omega\|^2=6+2m .
+\]
+They use only the displayed entries. At $m=-3$ the difference square is $16\epsilon$ and the mean square is $\epsilon$.
+\end{proof}
+
+For an illustrative target $F_i=-3\epsilon$ one endpoint matches and the other misses by $8\epsilon$. There is no derivation here of that flux from the metric of a deficit link. In particular the example does not impose the identification of the positive current square with a negative flux. It fails the small upper bound of \IIref{103974}{II, Theorem 495.2}. It keeps the underlying distinction in \IIref{62374}{II, separate returns} even with one conserved current and fixed operators. A full Gibbs state on the local degeneracy would instead fix the weights. We use different ground preparations that are indistinguishable on the disclosed menu.
+
+\subsection{The improvement need not grow with the collar}
+
+Use two sites with $d_1=d_2=1$ and
+\[
+ (a(x_1),a(x_2))=(1/4,3/4),\qquad
+ a'(x_j)=-1/r,\qquad L_1=-3\ell Z_1,\quad L_2=\ell Z_2 .
+\]
+Here $x_2<x_1$. A smooth monotone rescaled cutoff can have slope $-1$ in rescaled units throughout the indicated middle interval. Fix $\ell>0$. Put $\eta=\ell/r$. In the states with $Z_1=Z_2=z=\pm1$ the two transition coefficients of $q(a)/\sqrt\epsilon$ are $1/4+3\eta z$ and $3/4-\eta z$. Consequently
+\begin{equation}\label{eq:bounded}
+ S(a)/\epsilon=1+5/8+10\eta^2,\quad S(b)/\epsilon=3,\quad
+ M/\epsilon=2+2\eta z .
+\end{equation}
+All contacts with $v$ equal $\epsilon$. The improvement coefficients are bounded, and for $\epsilon=r^{-3}$ the width $4\epsilon\ell/r$ exceeds the required $\epsilon^2$ scale by a factor $4\ell r^2$. This comparison is a family of regulators. The two states at each $r$ use identical couplings and locations. For arbitrary spin mixtures the measured value of $S(a)$ enforces $\langle Z_1\rangle=\langle Z_2\rangle$, so these endpoints are sharp within this model.
+
+\paragraph{How to break the example.}
+An uninterrupted mixed history already suffices. Even changing the single inner profile to one with value $1/4$ and derivative $-1/r$ at the site of Theorem~\ref{thm:sign} gives the coefficient $2(Z_1-1/4)$, with different squares. For a conserved causal current, \Iref{13262}{I, the time smearing argument} makes the mixed anticommutator independent of the outer time while the outer transition stays spacelike to the inner test. Varying the two times separately in that window therefore does not hide a different mixed product at coincidence. A measured single-cutoff alternative follows next.
+
+\section{Recovering the product on one transition}\label{sec:recover}
+
+Choose a smooth monotone cutoff $t$ on the inner transition with $0\le t\le1$. Put $a=t^n$ for an even $n\ge2$, with $b=1$ near $\operatorname{supp}t$. This is a choice of the original experiment. For preassigned $a$, its root needs the indicated regularity. Every power used below is an inner cutoff with the same transition. No superposition of the original inner and outer operations is needed.
+
+\begin{theorem}[Cancellation to a chosen order]\label{thm:cancel}
+Let $B$ have a symmetric distribution kernel $K$ on the two spatial slots. Set
+\[
+ R_n=\frac12\sum_{j=1}^{n-1}(-1)^{j+1}\binom nj B(t^j,t^{n-j}).
+\]
+Then
+\begin{equation}\label{eq:remainder}
+ M-R_n=\frac12\langle K,b(x)b(y)(t(x)-t(y))^n\rangle .
+\end{equation}
+For a kernel supported on the diagonal of distribution order less than $n$ on the tested compact set, the right side vanishes. In particular for order at most three,
+\begin{equation}\label{eq:four}
+ B(t^4,b)=8 S((t+t^3)/2)-2S(t)-2S(t^3)-3S(t^2).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Expand the difference power. Its endpoints pair to $2M$ and each other term has $b t^j=t^j$ for $j>0$. All derivatives of total order below $n$ of the test vanish along the diagonal. More explicitly, localize to a tube of radius $\delta$ by a smooth cutoff with derivatives of order $k$ bounded by $C_k\delta^{-k}$. The derivatives of the localized test through order $d<n$ are $O(\delta^{n-d})$. Apply the order bound and send $\delta$ to zero in finitely many charts. Finally use
+\[
+ B(f,g)=2S((f+g)/2)-(S(f)+S(g))/2 .
+\]
+For $n=4$ the resulting weights are as stated. For \eqref{eq:local} each slot uses only one derivative, so order two suffices.
+\end{proof}
+
+This uses linearity of the \emph{same} operation under changes of profile. An independently redefined gravitational dressing for each profile need not obey that law. Even with linearity, support alone gives no uniform order as the regulator moves. If each square has error at most $\delta_S$, the total cost in \eqref{eq:four} is at most $15\delta_S$. The mixed product $M$ and the difference square $N$ should both be compared with the physical targets.
+
+\subsection{Pulses of positive duration}
+
+Here is one bound that does not require an exact diagonal. Assume the kernel on the chosen time smearing represents a bounded operator $K$ on spatial $L^2$. Assume that its support satisfies $|t(x)-t(y)|\le d$. For example, causal propagation over distance at most $s$ gives $d\le s\,\mathrm{Lip}(t)$ in the corresponding spatial distance. Then
+\begin{equation}\label{eq:bern}
+ |M-R_n|\le\tfrac12 \|b\|_2^2\|K\|\,d^n .
+\end{equation}
+To see this, write $T$ for multiplication by $t$. The remainder is the pairing of $b$ with the $n$-fold commutator $\operatorname{ad}_T^n(K)$ applied to $b$, divided by two. Approximate $T$ uniformly by $T_m=\lfloor mt\rfloor/m$. The block of $K$ between bins $i,j$ vanishes if $|i-j|>md+2$, by the support hypothesis and approximation by functions localized in slightly enlarged open sets. The scalar matrix elements between unit vectors of
+$e^{izT_m}K e^{-izT_m}$ are trigonometric polynomials in $z/m$ of degree at most $\lfloor md+2\rfloor$ and bounded on the real line by $\|K\|$. Iterating Bernstein's inequality for trigonometric polynomials bounds the $n$th derivative at zero by $(d+2/m)^n\|K\|$. Take the norm limit for fixed $n$.
+
+In the general formula each off-diagonal polarization costs at most $3\delta_S$, each middle square $\delta_S$. A sufficient error budget is
+\begin{equation}\label{eq:err}
+ \left(\tfrac32(2^n-2)-\binom n{n/2}\right)\delta_S
+       +\tfrac12\|b\|_2^2\|K\|d^n .
+\end{equation}
+If an additional unrestricted bounded tail has norm $\tau$, add $\|b\|_2^2\tau/2$ for its remainder, using the same argument with $d=1$ on that part. This counts the tail in the measured squares as well. One must certify the norms at the actual resolution. A distributional point current does not have the bounded $L^2$ kernel required for this version.
+
+For example, if $\|b\|_2^2\|K\|=O(\epsilon)$ and $s=O(1)$ on transitions with Lipschitz constant $O(1/r)$, $n=4$ makes the propagation error $O(r^{-7})$ for $\epsilon=r^{-3}$. The four measurements still need $O(r^{-6})$ precision. Neither operator boundedness with this scaling nor access to these profiles on the actual charged link is assumed by I.(126).
+
+\paragraph{A direct exclusion rule.}
+With measured value $\widehat R_n$ and certified total error $e$, the interval $[\widehat R_n-e,\widehat R_n+e]$ must intersect the calibrated window for $F_i$. Disjoint intervals refute that comparison in the stated model. For a one-sided deficit test, use the same $M$ in $M+N/4=(S(a)+S(b)+2M)/4$. A lower bound on $M$ alone cannot supply the needed upper bound.
+
+\section{Two pressure readings in a fixed gravitational action}\label{sec:gravity}
+
+We next require the other Einstein equations. The charge model above supplies no gravitational source for this step. We use the enlarged classical matter class of \IIref{122228}{II, a scalar with a flux-dependent energy}, first with one real scalar, then with finitely many. The example tests exactly what the metric and specified ordinary field measurements can certify when some matter is unobserved.
+
+\subsection{One geometry and one choice of periods}
+
+Use the \IIref{121237}{smooth spin quotient} $Y_r=S^7(r)/\Gamma$ of order 40. Work in gravitational units with Einstein density $R/2$. Retain the ordinary four-form $\mathcal F=f\,\mathrm{vol}_4$ and its Chern--Simons term. Add canonically normalized real scalars $\phi$, a potential $V(\phi)$ and one closed seven-form $G=h_1\,\mathrm{vol}_7$ with density $-Z(\phi)|G|^2/2$, $Z>0$. Fix its nonzero quantized period. Fix the ordinary electric integer and offset in \IIref{121568}{the Page convention of II}. There is no internal ordinary magnetic component. Write
+\[
+ h_0=f/\sqrt2,\quad x_0=r^2h_0^2,\quad
+ y=r^2 Z h_1^2,\quad x=x_0+y .
+\]
+\[
+ d=y\,\nabla\log Z,\quad
+ D=r^2\nabla^2 V+\frac{y}{2Z}\nabla^2 Z,\quad K=D-dd^t/y .
+\]
+These are values at a constant scalar. All scalar derivatives are in canonical coordinates. We use $x_0=3$, choosing $r$ from
+$N+\vartheta=\sqrt{2x_0}\,r^6/(192\pi^2|\Gamma|\ell^6)$, with $N+\vartheta>0$. A large integer permits a large radius. Both branches use the same $r,N,\vartheta,h_0,h_1$. No sequence at changing radius is inferred by tuning this action at one radius.
+
+For a fixed trial external curvature $k$ impose the form equations, scalar equations, internal trace-reversed and mixed Einstein equations and conservation. The two nontrivial conditions and the \emph{withheld} external condition are
+\begin{equation}\label{eq:grav}
+ r^2 V=27-\tfrac32 x,\qquad r^2\nabla V=-d/2,
+ \qquad \boxed{3kr^2=6-x}\quad\text{(withheld)} .
+\end{equation}
+Indeed the total matter energy and internal pressure are
+$\rho=V+x/(2r^2)$ and $\Pi=-V+x/(2r^2)$ at the point. The internal trace-reversed coefficient is $(4\rho+2\Pi)/9=2V/9+x/(3r^2)$, equal to $6/r^2$. The external one is $2V/9-2x/(3r^2)$. The form equations hold by parallelism and the vanishing ordinary wedge square.
+
+Thus, writing $\Delta$ for the difference of two branches at the same geometry,
+\begin{equation}\label{eq:pressurechange}
+ r^2\Delta\rho=-\Delta x,\qquad
+ r^2\Delta\Pi=2\Delta x,\qquad
+ r^2\Delta B_\nu=-15\Delta x,\qquad B_\nu=\rho-7\Pi .
+\end{equation}
+The differences hold also for the extra sector alone because the ordinary background is identical. This is precisely the residual allowed by \IIref{8146}{II, transport of the external residual}. A bare change of cosmological density would have $\Delta\Pi=-\Delta\rho$ and fails this test. The change in $B_\nu$ enters the extra pressure of \IIref{125794}{II, the causal pressure comparison}. It need not change the ordinary centered electric square. The target on the right of that comparison also depends on the state.
+
+\subsection{A physical variation without using the omitted equation}\label{sec:probes}
+
+Measure the first variation of the internal trace-reversed matter coefficient $R_{\rm in}$ in mixed indices. Equivalently subtract the known geometric variation from the variation of the retained residual. Prescribe the metric, allow the matter to solve its static equations at the same two periods, and use the same local branch. This is an off-shell metric probe. It does not assume an on-shell family of metrics. It includes the local terms of the matter response. A normalized history of the ordinary form alone need not implement it.
+
+Take the metric $e^{2A}\bar g_4+g_7$ at $A=0$ and vary $A$ by a mean-zero harmonic $H$ of $-r^2\Delta_7$ with eigenvalue $\lambda$. Define $R(\lambda)$ by $r^2\delta R_{\rm in}=-(8/3) R(\lambda) H$. For a uniform infinitesimal logarithmic internal \emph{volume} change $l$ at fixed external metric define $C$ by $r^2\delta R_{\rm in}=-(2/3) C l$. The coefficient in $r^2$ units uses the original radius throughout.
+
+\begin{proposition}[What the probes see]\label{prop:response}
+For $D,K>0$ the readouts are
+\begin{equation}\label{eq:responses}
+ R(\lambda)=x+\tfrac23 d^t(\lambda I+K)^{-1}d,\qquad
+ C=x-\tfrac13 d^tD^{-1}d=x-\frac{y s}{3(y+s)},\qquad
+ s=d^t K^{-1}d .
+\end{equation}
+The value $R(0)=x+2s/3$ denotes extrapolation of the nonconstant response. A constant variation of $A$ itself gives zero.
+\end{proposition}
+\begin{proof}
+Write $\eta=\delta\phi$. At the prescribed warp the ordinary Bianchi identity fixes $e^{4A}h_0$ spatially constant and the other form equation fixes $e^{4A}Zh_1$ constant. Their constants are set by the integrals of $h_i\,\mathrm{vol}_7$. For a mean-zero variation the linearized mean scalar equation is $D\bar\eta=0$ with the bar denoting spatial average. Consequently
+\[
+ \delta h_0/h_0=-4H,\quad
+ \delta h_1/h_1=-4H-d^t\eta/y,\quad
+ \delta x=-8xH-d^t\eta,\qquad
+ (-r^2\Delta_7+K)\eta=4d H .
+\]
+The last identity follows by varying $\nabla V+\frac12 h_1^2\nabla Z$ in the scalar equation. The variation of the scalar gradient stress vanishes at a constant background. The derivative of $2r^2V/9+x/3$ is $-8xH/3-4d^t\eta/9$. This proves the first formula. For a constant volume change $\delta h_i/h_i=-l$, $D\eta=d l$ and $\delta x=-2x l+d^t\eta$, giving the second one. Use $D=K+dd^t/y$ to evaluate the inverse on $d$.
+
+More generally, nonconstant internal volume changes of mean zero are absorbed in the local coordinate representatives of the fixed-period forms, leaving their scalar coefficients unchanged. Internal trace-free strains give zero matter response in these mixed indices at first order. The form constants depend smoothly on $A,g_7,\phi$ through the two nonzero period denominators. After their elimination the scalar derivative is $D$ on constants and $-r^2\Delta_7+K$ on the orthogonal complement. These are invertible from $C^{2,\alpha}$ to $C^{0,\alpha}$ on the respective summands by elliptic theory on the closed quotient. The implicit function theorem gives the local branch for smooth coefficients. Thus these readouts are derivatives of actual static matter solutions.
+\end{proof}
+
+\paragraph{Ordinary measurements.}
+On a prescribed metric the two matter actions separate. Classical ordinary four-form experiments with the same ordinary initial data and prescribed metric history agree, including the nonlinear Chern--Simons term. In a rigid-metric factorized quantization the same holds for normalized ordinary histories on identical ordinary preparations. No equality of graviton-mediated responses is asserted. Measuring $\phi$, the seven-form kinetic coefficient, or the whole mass spectrum would give further data.
+
+\subsection{Building the two branches and testing every bosonic harmonic}\label{sec:mass}
+
+The following details keep the fixed action and stability requirements explicit. Let $x_0=3$, $4\le x\le 6$ and prescribe at each of two different scalar points any $K,d$ with
+\begin{equation}\label{eq:safe}
+ K>2I,\qquad (1+1/y)d^tK^{-1}d<1 .
+\end{equation}
+Use $D=K+dd^t/y$. Set $Z=y/(r^2h_1^2)$, $\nabla Z=Zd/y$, $\nabla^2 Z=0$ at each point. Use \eqref{eq:grav} for the value and gradient of $V$ and take $\nabla^2 V=D/r^2$. These are jets of two single positive polynomials $V,Z$. For each function subtract a positive constant smaller than its two prescribed values and take the two square-root jets. Interpolate those jets by a real polynomial, square it and add back the constant. The ideals of order-three vanishing at two distinct points are comaximal, so the interpolation is simultaneous in any finite dimension. A positive multiple of the product of fourth powers of the distances to both points can be added to $V$ to make it confining. This construction fixes all couplings before comparing the two preparations.
+
+\begin{lemma}[Mass control at the predicted curvatures]\label{lem:mass}
+For $x_0=3$, $4\le x\le6$ at the respective values $3kr^2=6-x$, each branch satisfying \eqref{eq:safe} has all propagating bosonic squared masses at least $2/r^2$ except for the massless graviton and three gauge vectors, with the strict massive spin-two Higuchi inequality.
+\end{lemma}
+\begin{proof}
+For one scalar apply \IIref{122387}{II, uniform mass test}. Here is the extension to several scalars. Write $c=(r h_0,r\sqrt Z h_1)^t$ and take the two-row matrix $W$ with rows $0,d^t/c_1$. Then $W^tc=d$, $W^t W=dd^t/y$. In the \IIref{122278}{scalar harmonic equations of II}, the blocks of the last column, from top to bottom, are $-W$, $-2d^t/9$ and $\lambda I+D$. The bottom off-diagonal blocks are $-\lambda W^t,-7d$. Indeed each scalar variation contributes its own column to the form and Einstein equations and the only scalar mixing at fixed flux densities is the Hessian $D$. The constant scalar kinetic block is $I$ and its potential cross term with the radius is $-7d$.
+
+Put $B_x=7x/3-6$. For the homogeneous modes the Schur complement above mass two requires $D-2I-14dd^t/[9(2B_x-2)]>0$. This follows from $K>2I$ and $1/y\ge 1/3\ge14/[9(2B_x-2)]$ in this interval. For the surviving nonconstant harmonics $\lambda\ge40$, extend the \IIref{122408}{symmetrizer of II} by $I$ on the scalars. Its product with the new column has upper blocks $-\lambda W,-7d^t$. Taking the Schur complement of the old metric and flux block at mass two gives
+\[
+ (\lambda-2)I+D-\frac{\lambda}{\lambda-2}W^tW
+ -\frac{2(5\lambda+14)(2\lambda+2)}
+ {9(\lambda-2)((\lambda-2)(\lambda-2+2B_x)-8x\lambda)}dd^t .
+\]
+This is the scalar calculation of \IIref{122436}{II} applied to every scalar direction. The two subtracted coefficients are less than two and one respectively. The matrix $D-2W^tW-dd^t=K-(1+1/y)dd^t$ is positive by \eqref{eq:safe}. The other sectors are unchanged from \IIref{122467}{the form and metric decomposition in II}. In particular the ordinary Chern--Simons shift obeys $|f|r=\sqrt{2x_0}\le\sqrt{2x}$ and the massive spin-two tower begins at $\lambda=40$. At $x=6$ the external metric is flat. Use the same product equations with $k=0$ directly. The bounds in \IIref{121518}{the harmonic proof} include this endpoint algebraically. The scalar lower-branch test has margin $\lambda^2-36\lambda-28>0$, the vector test for $\kappa\ge21$ has margin $\kappa^2-16\kappa+4>0$ and the three-form lower bound is $4(4-\sqrt{12})>2$. No division by $k$ is required. This proves the claim about linear masses. It gives no lifetime or quantum stability assertion.
+\end{proof}
+
+\subsection{An exact pair that fools the first two metric tests}\label{sec:example}
+
+Use one scalar and the following rational data. Take $d=\sqrt{sK}$ at each point.
+\begin{center}
+\begin{tabular}{c c c c c c c}
+\toprule
+Branch & $x$ & $K$ & $s$ & $C$ & $R(40)$ & required $kr^2$\\
+\midrule
+A & $129/32$ & $4$ & $825/2368$ & $71/18$ & $2399/592$ & $21/32$\\
+B & $4$ & $18600/719$ & $1/5$ & $71/18$ & $2399/592$ & $2/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution in \eqref{eq:responses} gives the two common readings and \eqref{eq:safe} holds strictly. All polarizations on the first nonconstant shell give the same response. The prescribed metric, the periods, every retained background equation and these variations agree. Yet $r^2(B_{\nu,A}-B_{\nu,B})=-15/32$. At $kr^2=2/3$ only B passes the withheld equation. If the curvature is instead allowed to adjust, both are solutions of this one enlarged action with the mass bound of Lemma~\ref{lem:mass}. They now have different observable external metrics. Two on-shell solutions on one identical metric cannot have different total Einstein sources.
+
+\section{How many internal metric readings can be fooled?}\label{sec:finite}
+
+Allow any prescribed finite list of nonconstant warp probes against test functions. In radius units write $\Lambda$ for the distinct positive function eigenvalues of the quotient. Each scalar reading is a functional
+\[
+ L_i R=\sum_{\lambda\in\Lambda} l_{i\lambda} R(\lambda),\qquad
+ \sum_\lambda |l_{i\lambda}|<\infty .
+\]
+This includes the full response on each of finitely many eigenspaces. For a fixed input and output in $L^2$ take the inner products of their spectral projections, which are summable in absolute value by Cauchy--Schwarz. A finite list of smooth profiles may therefore involve infinitely many harmonics. Include the homogeneous volume response $C$. These observations concern the retained internal equation. They do not include derivatives of individual scalar fields.
+
+\begin{theorem}[A flat branch and a positive branch]\label{thm:finite}
+For every such finite list there is a single polynomial action of Section~\ref{sec:gravity} with two branches agreeing on the list, $C$, the retained equations, the fixed background periods and the ordinary fields at the same trial metric. One requires $k=0$, the other $k>0$. Both pass Lemma~\ref{lem:mass} at their respective curvatures. With $m$ independent linear readings, at most $m+1$ real scalars suffice. The action can depend on the list.
+\end{theorem}
+\begin{proof}
+Let $f_p(\lambda)=p/(\lambda+p)$ and $L=(L_i)$. The real span of the vectors $(L f_p,1)$ for $p>2$ contains $(L\id,1)$ by the limit at infinity and finite dimensionality. It also contains $(0,1)$. Indeed any linear functional annihilating that span gives a real analytic identity for $p>0$, by locally uniform summability in the complex right half-plane. Continue it from $p>2$ and let $p$ decrease to zero, using $\lambda>0$. The last coefficient must vanish. This continuation is used only to prove a span statement. All physical poles have $p>2$.
+
+Choose a basis from these vectors. For $2\le t\le4$ solve in that fixed basis with affine coefficients $b_i(t)$ for
+\begin{equation}\label{eq:span}
+ G_t=\id+\sum_i b_i(t) f_{p_i},\qquad L G_t=0,\qquad G_t(0)=t .
+\end{equation}
+Indeed the required vector is $(-L\id,t-1)$. Put $x_A=6$, $x_B=6-\delta$ for small $\delta>0$. Use the same diagonal $K=\operatorname{diag}(p_i)$ at both scalar points. Set
+\[
+ d_{Ai}^2=\tfrac32\delta p_i(b_i)_+,\qquad
+ d_{Bi}^2=\tfrac32\delta p_i(-b_i)_+ .
+\]
+Then $R_A-R_B=\delta G_t$ and $s_A-s_B=\frac32\delta(t-1)$. The two $s$ are uniformly $O(\delta)$ on the compact $t$ interval. Condition \eqref{eq:safe} holds for all sufficiently small $\delta$. With $y_A=3$ and $y_B=3-\delta$,
+\[
+ \frac{C_A-C_B}{\delta}
+   =1-\frac{s_A-s_B}{3\delta}+O(\delta)
+   =\frac{3-t}{2}+O(\delta).
+\]
+The exact left side is continuous and has opposite signs at the endpoints. Choose its zero. Prescribe the two sets of jets in the one action as in Section~\ref{sec:mass}. The withheld equation gives $kr^2=0$ and $kr^2=\delta/3$ respectively. At a common positive trial curvature $\delta/(3r^2)$, the former fails the equation and the latter passes.
+\end{proof}
+
+The theorem concerns a choice of branch at the measured radius. It does not exclude another de Sitter solution elsewhere in the action. It gives no list-independent lower bound on $\delta$. Returning the whole output function for one broadband input can supply infinitely many readings.
+
+\subsection{A sharp count for individual harmonics}\label{sec:count}
+
+\begin{theorem}[The worst case for a known number of scalars]\label{thm:count}
+With at most $m\ge1$ scalars, $2m+1$ distinct positive harmonic values determine $x$. Any prescribed $2m$ can fail even with the volume reading and the mass bound.
+\end{theorem}
+\begin{proof}
+Each $R$ is a constant plus at most $m$ simple fractions. Multiplying a difference by a common denominator gives a polynomial of degree at most $2m$. If it vanishes at $2m+1$ points it vanishes identically. Take the limit at infinity.
+
+For sharpness, order the $2m$ positive eigenvalues $\lambda_i$. Use the preceding construction with
+\[
+ p_i=\lambda_i t^{-1/(2m)},\qquad
+ G_t(z)=\prod_{i=1}^{2m}\frac{z-\lambda_i}{z+p_i},
+ \qquad 2\le t\le4 .
+\]
+Then $G_t(0)=t$, all $p_i\ge20$, and $G_t$ vanishes on the chosen list. In its partial fractions the residues have signs $(-1)^{i-1}$ since there are an even number of negative numerator factors at $-p_i$. There are exactly $m$ terms of each sign. The coefficients $b_i$ are those residues divided by $p_i$, continuous and bounded on the indicated interval. Assign positive and negative terms to different branches, using only their respective $m$ poles for the eigenvalues of $K$ at the two points. The proof matching $C$ is unchanged. The two different Hessians are allowed at different points of a single potential.
+\end{proof}
+
+For noisy data, an upper bound $p_i\le P$ on both spectra gives an immediate conditioning test. Pad the denominator to degree $2m$ with factors $z$ if necessary. Lagrange interpolation of its product with the difference, taking the leading coefficient, gives
+\[
+ |\Delta x|\le\sum_{i=1}^{2m+1}
+ \frac{(\lambda_i+P)^{2m}}{\prod_{j\ne i}|\lambda_i-\lambda_j|}
+ |\Delta R(\lambda_i)|.
+\]
+Large coefficients can spoil the test. An alternative estimate below uses a lower bound on the pole positions and the volume measurement.
+
+\subsection{A two-shell counterexample in exact numbers}\label{sec:flat}
+
+The quotient has both $\lambda=40$ and $\lambda=112$. In fact every degree $4j$ occurs. Take the $j$th power of the invariant harmonic quartic of \IIref{121278}{II}. Its top harmonic projection cannot vanish, since otherwise $|z|^2$ would divide the power as a real polynomial in eight variables. The quadratic is irreducible and the nonzero harmonic quartic is not divisible by it, by harmonic decomposition. Projection preserves invariance.
+
+Take one scalar and
+\[
+ \delta=\frac{\sqrt{2506}-47}{99},\qquad
+ (x_A,K_A,s_A)=(6,20,27\delta/2),\qquad
+ (x_B,K_B,s_B)=(6-\delta,64,39\delta/4).
+\]
+The response difference is exactly
+\[
+ \delta\left(1+9\frac{20}{z+20}-\frac{13}{2}\frac{64}{z+64}\right)
+ =\delta\,\frac{(z-40)(z-112)}{(z+20)(z+64)} .
+\]
+The volume difference divided by $\delta$ is
+\[
+ \frac{2(99\delta^2+94\delta-3)}{(9\delta+2)(35\delta+12)}=0 .
+\]
+Since $1/40<\delta<1/32$, both branches satisfy \eqref{eq:safe}. The second requires $kr^2=\delta/3$ and the first requires zero. A third surviving shell, for example degree twelve with $\lambda=216$, distinguishes them with a difference of $\delta(176)(104)/(236\cdot280)$. This last value specifies an accuracy requirement for the added experiment.
+
+\section{Precision when the scalar count is unknown}\label{sec:precision}
+
+A high shell can miss a still heavier field. We give a uniform estimate with no upper bound on the masses. We also construct gravitational actions showing that the dependence on the chosen shells is sharp up to absolute factors. This use of positive simple fractions concerns the \emph{retained response itself}. The \IIref{16573}{soft tensor argument of II} uses a spectral hypothesis on an inverse Hessian with subtractions. It does not imply positivity for this experiment.
+
+\subsection{An upper bound including noisy data}
+
+Assume \eqref{eq:responses}, $K\ge p_*I$ with $p_*>0$, $x_0$ common, $0<y=x-x_0$, $0<x_{\min}\le x$ and $R(0)\le M_0$. For \eqref{eq:safe} we can use $x_{\min}=4$, $M_0=7$. For distinct positive samples write
+\[
+ z_0=\sqrt{p_*},\quad z_i=\sqrt{\lambda_i+p_*},\quad
+ q_i=\frac{z_i-z_0}{z_i+z_0},\quad P=\prod_i q_i,\quad
+ L_i=\prod_{j\ne i}\left|\frac{z_i-z_j}{z_i+z_j}\right|.
+\]
+In this section $L_i$ is a number. Define the error allowance between two compatible curves by $|\Delta R(\lambda_i)|\le e_i$ and $|\Delta C|\le e_C$. For measurements in a common error interval use its full width.
+
+\begin{theorem}[Uniform resolution]\label{thm:resolution}
+Under these assumptions
+\begin{align}
+ |\Delta x|&\le \tfrac32 e_C+\tfrac43 M_0
+ \min\left\{1,\ P+\sum_i\frac{e_i}{4x_{\min} L_i}
+                      (P+P/q_i)\right\}.                 \label{eq:resolution}
+\end{align}
+The same conclusion holds for a positive spectral measure in the resolvent formula with finite $s$, support in $[p_*,\infty)$ and the same volume law.
+\end{theorem}
+\begin{proof}
+First $v=R(0)-x_0=y+2s/3$ and $c=C-x_0=y-ys/[3(y+s)]$ obey
+\begin{equation}\label{eq:recoverx}
+ c=\frac{2yv}{3v-y},\qquad y=\frac{3vc}{2v+c},\qquad 0<c\le v .
+\end{equation}
+The partial derivatives of the latter formula with respect to $c,v$ are bounded by $3/2,1/3$ on that convex cone.
+
+On $\operatorname{Re}z>0$ the function $F(z)=zR(z^2-p_*)$ has positive real part. Each spectral factor $z/(z^2+p-p_*)$ is the half sum of $1/(z\pm i\sqrt{p-p_*})$. The integral converges locally uniformly by the bound on $s$. Use principal square roots. The function
+\[
+ g(z)=\frac{\sqrt{F_A(z)}-\sqrt{F_B(z)}}
+           {\sqrt{F_A(z)}+\sqrt{F_B(z)}}
+\]
+is analytic with modulus at most one since the two arguments of the roots differ by less than $\pi/2$. At positive real nodes $|g(z_i)|\le e_i/(4x_{\min})$ and $|\Delta R(0)|\le4M_0|g(z_0)|$. This step allows a boundary pole of $F$ at zero.
+
+Take $b_i(z)=(z_i-z)/(z_i+z)$ and $B_i=\prod_{j\ne i} b_j$. Subtract $\sum_i g(z_i)B_i(z)/B_i(z_i)$ from $g$. The remainder vanishes at every node and has supremum at most $1+\sum_i |g(z_i)|/L_i$. By the disk Schwarz lemma in half-plane coordinates, division by each $b_i$ in turn preserves that bound. Evaluate at $z_0$ and add back the subtracted values. This gives the expression in braces in \eqref{eq:resolution} as a bound on $|g(z_0)|$. Apply \eqref{eq:recoverx}.
+\end{proof}
+
+The error terms expose a tradeoff. Additional nodes decrease $P$ and can make some $L_i$ very small. The theorem applies to any subset, so one can discard a poorly resolved sample. An unbounded sequence with $\sum_i 1/z_i=\infty$ and exact data gives $P\to0$. In a single fixed finite model even $R(\lambda)\to x$ suffices for exact infinite data. The point of \eqref{eq:resolution} is uniformity before reaching that limit.
+
+\subsection{A matching pair in one action at each resolution}\label{sec:sharp}
+
+\begin{theorem}[Sharp scale of the ambiguity]\label{thm:sharp}
+Fix $p_*>2$ and any nonempty finite list of distinct positive shells with $P\le1/2$. There are two branches of one action as in Theorem~\ref{thm:finite} with $K\ge p_*I$, identical samples and identical $C$, and
+\[
+                    x_A=6,\qquad x_A-x_B\ge P/2500 .
+\]
+The scalar count is unrestricted. In particular, for $p_*=9$ and the first $n$ shells of degrees $4j$, $1\le j\le n$, the worst-case ambiguity in $x$ is of order $n^{-3/2}$.
+\end{theorem}
+\begin{proof}
+We build two different ways to match the samples. One changes the extrapolation to zero. The other changes the constant at infinity almost independently.
+
+\paragraph{Moving the value at zero.}
+Adjoin one artificial real node $u$ so large that its factor $(u-z_0)/(u+z_0)$ is at least $19/20$ and $z_0/u\le P/10$. Form
+\[
+ B(z)=\frac{u-z}{u+z}\prod_i\frac{z_i-z}{z_i+z},\qquad
+ U_\pm(\lambda)=\frac{z_0}{z}\frac{1\pm B(z)}{1\mp B(z)},
+ \qquad z^2=\lambda+p_* .
+\]
+These are real rational functions of $\lambda$ with nonnegative constant and positive simple fractions at poles $-p$, $p\ge p_*$. Here is a verification. The identity $B(-z)=1/B(z)$ makes each expression even. The only roots of $B=\pm1$ are imaginary since each factor contracts on the right and expands on the left. At $z=it$,
+\[
+ B'(it)/B(it)=-\sum_{v\in\{u,z_1,\ldots,z_n\}}
+                 \frac{2v}{v^2+t^2}=:-J(t)<0 .
+\]
+The corresponding pole of $(1\pm B)/(1\mp B)$ has residue $2/J(t)$. Thus a nonzero imaginary pair gives residue $4z_0/J(t)$ in $\lambda$, and the pole at $z=0$ gives $2z_0/J(0)$ for $U_+$. The apparent singularities at poles of $B$ are removable. At infinity one constant is zero and the other is $z_0/(u+\sum_i z_i)$ by expansion. Denote their signed difference by $\chi$, so $|\chi|\le P/10$.
+
+At the sample points the two readings coincide. At zero write $P'=B(z_0)\in[19P/20,P]$. Both values are at most three and
+\[
+ D_0=U_+(0)-U_-(0)=\frac{4P'}{1-(P')^2},\qquad
+                 19/5\le D_0/P\le16/3 .
+\]
+
+\paragraph{Moving the constant at infinity.}
+Let $a_i=L\,16^{i-1}$ where $L>16(p_*+\sum_i\lambda_i)$. Split
+\[
+ H(\lambda)=\prod_i\frac{\lambda-\lambda_i}{\lambda+a_i}
+       =1+\sum_i b_i\frac{a_i}{\lambda+a_i}=V_+-V_- .
+\]
+Assign the constant and positive terms to $V_+$ and the absolute values of negative terms to $V_-$. Then $|H(0)|\le1/4$ and $\sum_i|b_i|<2$. Indeed, evaluating the residue and dividing by $a_i$ bounds $|b_i|$ by
+\[
+ e^{1/16}(15/14)^2\,16^{-(n-i)} .
+\]
+The numerator gives $\prod_j(1+\lambda_j/a_i)\le e^{1/16}$. In each direction the product of factors $1-16^{-j}$ is at least $1-\sum_{j\ge1}16^{-j}=14/15$. For each larger pole one additionally gains $a_i/a_j\le1/16$. Summing proves the bound.
+
+\paragraph{Keeping the volume reading fixed.}
+Let $\alpha=10^{-3}$ and $1/2\le t\le4$. Use
+\[
+ R_A=b+\alpha U_++t\alpha P V_+,\qquad
+ R_B=b+\alpha U_-+t\alpha P V_- ,
+\]
+where the common $b$ sets the first constant at infinity to six. These match at every original node. Their constants and extrapolated values have differences
+\[
+ \Delta x=\alpha P(t+\chi/P),\qquad
+ \Delta R(0)=\alpha P(D_0/P+tH(0)).
+\]
+Realize each positive residue $a$ at $-p$ by a diagonal entry $p$ of $K$ and $d_i^2=3a/2$, padding with uncoupled modes as necessary. Then $s\le(3/2)\alpha(3+2tP)\le0.0105$, $y\ge2.9$ and \eqref{eq:safe} holds. The derivative averages $h_y,h_s$ of $h=ys/(y+s)$ along the segment between the two data satisfy $0\le h_y\le0.001$ and $0.99\le h_s\le1$. Hence
+\[
+ \Delta C=(1-h_y/3+h_s/2)\Delta x-(h_s/2)\Delta R(0).
+\]
+This is negative at $t=1/2$ and positive at $t=4$ by the displayed bounds. At a zero, $\Delta x\ge0.4\alpha P$. Use the polynomial realization of Section~\ref{sec:mass} at that choice. Finally $z_i=4i+3$ for the stated shells and $p_*=9$, so $P=\prod_{i=1}^n 2i/(2i+3)\asymp n^{-3/2}$ by summing logarithms. Apply Theorem~\ref{thm:resolution} for the upper bound.
+\end{proof}
+
+\section{One experiment separates all the gravity pairs}\label{sec:separator}
+
+Change the external warp in one region. Read the internal pressure \emph{before trace reversal} in another. This uses the full matter source and differs from varying the retained Einstein equation.
+
+\begin{theorem}[A separated strain in the flux model]\label{thm:oneprobe}
+Use smooth $h,j$ with disjoint supports and nonzero spatial means, denoted by bars. Vary $A$ by $h$ and relax matter at fixed periods as in Section~\ref{sec:probes}. With $\Pi$ one seventh of the internal trace of the matter stress,
+\[
+ \boxed{\quad x=\frac{r^2}{4\bar h\,\bar j}
+                     \overline{j\,\delta_h\Pi}\quad}.
+\]
+This holds for any scalar count and masses satisfying the response hypotheses.
+\end{theorem}
+\begin{proof}
+The constant part of the warp does not change the scalar densities at fixed periods. For the mean-zero part, Proposition~\ref{prop:response} gives $r^2\delta_h V=-d^t\eta/2$ and $\delta_h x=-8x(h-\bar h)-d^t\eta$. In $\Pi=-V+x/(2r^2)$ the scalar terms cancel. Thus $r^2\delta_h\Pi=-4x(h-\bar h)$. Pair with $j$.
+\end{proof}
+
+An error $e$ on the averaged reading costs $r^2 e/(4|\bar h\bar j|)$ in $x$. A local metric-only term at fixed fields has zero mixed derivative between these patches. Enforcing a common period mediates a response between them. Normalized ordinary four-form histories at prescribed metric do not include this pressure reading.
+
+\subsection{What survives without the flux model}\label{sec:ward}
+
+On a connected compact internal manifold set $u=e^{4A}$, $w=e^{2A}$, $U=\int w$, $U_h=\int wh$ in proper internal volume. Suppose the difference of two externally invariant conserved sources is $-\rho I_4\oplus\Pi$ with $\Pi$ now a mixed tensor. In this subsection all stresses and their derivatives are differences. Put
+\[
+ D=\Pi-\tfrac19(\tr\Pi-4\rho)I_7,\qquad
+ T=D+\tfrac12(\tr D)I_7=\Pi+2\rho I_7 .
+\]
+Assume the internal trace-reversed sources agree at the base point, so $D=0$ there. Conservation $\operatorname{div}_7\Pi+4(\Pi+\rho I_7)\dif A=0$ gives
+\begin{equation}\label{eq:ward}
+ 2\,\dif(w\rho)=w^{-1}\operatorname{div}_7(uT).
+\end{equation}
+Thus $w\rho=c$ is constant at the base and $\rho-\tr\Pi=15c/w$, as in \IIref{8146}{II, the missing mode}.
+
+\begin{proposition}[A differentiated Ward test]\label{prop:ward}
+Assume conservation along a differentiable warp experiment $A\mapsto A+t h$ at fixed $g_7$. Take disjoint $h,j$ with $U_h U_j\ne0$ and a boundary-tangent $X$ with $\operatorname{div}_7 X=w(j/U_j-1/U)$. Then
+\begin{align}
+ \frac{2cU_h}{U}
+ &=\frac{\int ju\,\delta_h\rho}{U_j}
+     -\frac{\int u\,\delta_h\rho}{U}
+     -\frac12\int u\,\delta_h T:\nabla(X/w)
+     +\frac12\int_{\partial Y} w\,\delta_h T(\nu,X).
+                                                       \label{eq:wardanswer}
+\end{align}
+If a $C^2$ reduced functional has derivative $-4\int hu\rho$ in the warp direction, then $\int u\,\delta_h\rho=\int hu\,\delta_1\rho$. This term vanishes if $\rho$ is invariant under constant warp shifts.
+\end{proposition}
+\begin{proof}
+A Neumann Poisson solution supplies $X$ since the divergence target has mean zero. Differentiate \eqref{eq:ward}. All terms on the right differentiating weights vanish since $T=0$ at the base. Thus
+\[
+ 2\,\dif\big(w(\delta_h\rho+2h\rho)\big)
+           =w^{-1}\operatorname{div}_7(u\,\delta_h T).
+\]
+Pair with $X$ and integrate by parts on both sides as in \IIref{8266}{the dual identity of II}. Use $jh=0$ and $\int uh\rho=cU_h$ to obtain \eqref{eq:wardanswer}. Symmetry of warp derivatives with tests $h,1$ cancels the common volume derivative.
+\end{proof}
+
+Under the scale and functional hypotheses, matching the separated energy response, the indicated retained response and any boundary work forces $c=0$. With errors, sum the absolute bounds on the right of \eqref{eq:wardanswer} and multiply by $U/(2|U_h|)$. The $T$ test can overlap the applied strain. Its contact and junction terms matter.
+
+\paragraph{An invisible direction.}
+Constant warp invariance holds for the static matter experiment of Section~\ref{sec:probes}. It does not follow from general covariance at fixed external curvature. The reduced functional $-2c U$ has the warp derivative $-4\int hu\, c/w$ and internal pressure $-2c I_7/w$. It obeys \eqref{eq:ward}, has vanishing $D$ and gives zero response between disjoint patches, yet $\delta_1\rho=-2\rho$. This is a functional on the product ansatz. A term proportional to $kU$ can arise there from external curvature. Whether the full action and counterterm rules permit a separate term of this kind is an additional question.
+
+\section{What the ordinary Page equation rules out}\label{sec:page}
+
+Here the ordinary four-form itself may change. Use the \IIref{120536}{Page chart of II} on a smooth closed oriented seven-space, with the same origin, sign, warp, metric and electric normalization for both states. Write $b=\mathcal U_B\ge0$, $e=z^2=\mathcal U_E$ for the integrated ordinary magnetic and electric energies. In this section $b$ is an energy. Let $J$ be $3/2$ times the integral with weight $u=e^{4A}$ of the internal trace of the trace-reversed \emph{ordinary form} source. By \IIref{118973}{the two ordinary stress traces},
+\begin{equation}\label{eq:ordinary}
+ X=b+e,\qquad P=b+7e,\qquad J=(14X+P)/3=5b+7e .
+\end{equation}
+Thus $J$ is given by the retained internal equation if all other contributions to this combination are known. Neither the external equation nor a choice between electric branches has been used.
+
+\begin{theorem}[An energy inverse at fixed Page label]\label{thm:page}
+With exact internal magnetic curvature $B=\dif P_3$, assume the ordinary form variations at fixed Page label $Q$, including variation of the primitive amplitude. With no additional form response, $J,Q$ determine $b,e$ and
+\[
+                  |\Delta X|\le|\Delta J|/5 .
+\]
+If the magnetic class is nonzero and the flat variations of \IIref{120638}{II} are allowed with no other flat dependence, then $z=0$ and $X=J/5$. In either fixed class the integrated ordinary energy cannot be the source of two different missing external equations at identical $J$.
+\end{theorem}
+\begin{proof}
+With the secondary integral $\Theta$ of II, stationarity of the primitive amplitude and electric displacement gives $b=-z\Theta$, $Q+\Theta=2z$. Hence $b=Qz-2z^2$. If $Q=0$ this forces $b=e=0$. Otherwise $t=z/Q\in[0,1/2]$ and
+\[
+ J=Q^2(5t-3t^2),\qquad X=Q^2(t-t^2).
+\]
+The first is strictly increasing and $0\le \dif X/\dif J=(1-2t)/(5-6t)\le1/5$. This includes $B=0$ with the fixed origin. For nonzero class use a closed three-form pairing nontrivially with $B$. Its flat variation preserves the curvature and differentiates the Page shift by a nonzero number. Stationarity forces $z=0$.
+\end{proof}
+
+\paragraph{A uniform allowance for a new response.}
+If the extra action gives the \IIref{120849}{primitive derivative} $\alpha$ and electric derivative $\beta$ of II, then $b=-z\Theta-\alpha/2$ and $2z=Q+\Theta+\beta$. Set $\eta=z\beta-\alpha/2$, so $b=Qz-2z^2+\eta$. For two candidates at one $Q$,
+\begin{equation}\label{eq:robustpage}
+ |\Delta X|\le|\Delta J|/5+|\eta_A|+|\eta_B|.
+\end{equation}
+Indeed put $q=|Q|$, $v_i=|z_i|$ and $a_i=b_i+2v_i^2-qv_i$. By the reverse triangle inequality $|a_i|\le|\eta_i|$. Then $J_i=5qv_i-3v_i^2+5a_i$, $X_i=qv_i-v_i^2+a_i$. Let $S=v_A+v_B$ with $v_A\ge v_B$. If $0<S\le q$, subtraction gives
+\[
+ \Delta X=\frac{q-S}{5q-3S}\Delta J+
+              \frac{2S}{5q-3S}\Delta a .
+\]
+The coefficients are at most $1/5$ and one. The case $S=0$ is immediate. If $S>q$ then
+$(v_A-v_B)S\le2v_A(2v_A-q)\le2a_A$ by $b_A\ge0$. Use $5X=J-2v^2$ to obtain \eqref{eq:robustpage}. No division by the Page charge or a small electric field is needed for the error bound.
+
+If $J_{\rm tot}$ is fixed but the extra sector has unknown $(X_*,J_*)$, the right side for $|\Delta X_{\rm tot}|$ becomes $|\Delta J_*|/5+|\Delta X_*|+|\eta_A|+|\eta_B|$. This locates the ambiguity left to quantum stress and source response. Holding the integer alone does not identify them. In particular a branch change in Sections~\ref{sec:gravity}--\ref{sec:sharp} changes the extra energy at fixed extra internal trace-reversed source. The closed calculation does not discard a Page boundary term at a charged cut.
+
+\section{A covariant test of the missing scale assumption}\label{sec:foliation}
+
+Here we deliberately enlarge the theory in a different direction. Can the last term of Section~\ref{sec:ward} be hidden from \emph{every} static internal test and every disjoint strain in that ansatz? We give a local generally covariant realization and identify the measurement it changes. We make no stability assumption about this new sector.
+
+Let $Y$ be the compact internal manifold. Add a rank-seven submersion $p$ from spacetime to a copy of $Y$, with Lorentzian four-dimensional leaves, and a real scalar $\phi$ with canonical kinetic energy. Use the local density
+\[
+              \sqrt{|G|}\,\big(\alpha(\phi)\,\mathrm{Scal}_{\rm leaf}
+                                             -V(\phi)\big).
+\]
+Here $\mathrm{Scal}_{\rm leaf}$ is the scalar curvature of the induced metric on each level set of $p$. This is a local scalar on the open set of nondegenerate submersions, for example by the Gauss equation using the orthogonal projection onto $\ker\dif p$. Choose two constant values of $\phi$ at which $V,\alpha$ are stationary, $V=\Lambda$ is the same and $\alpha$ takes different nonnegative values. These conditions are compatible by polynomial interpolation. Fix $p(x,y)=y$, and $G=e^{2A(y)}\bar g_4(x)+g_7(y)$ with external sectional curvature $k$.
+
+\begin{proposition}[Static ambiguity to every order]\label{prop:foliation}
+On these two branches the additional curvature term gives
+\[
+     \rho_\alpha=-6\alpha k/w,\qquad
+     \Pi_\alpha=12\alpha k I_7/w,\qquad D_\alpha=0 .
+\]
+Both new field equations hold throughout this metric family. All derivatives of the retained internal trace-reversed source along the family agree. All mixed metric derivatives of the additional action between disjoint internal regions vanish. The coefficient of the external Einstein term differs.
+\end{proposition}
+\begin{proof}
+In product coordinates adapted to $p$, the leaf metric is the external block. The volume factor is its volume times the square root of the determinant of the internal Schur complement. Its mixed-block derivative vanishes at a block diagonal metric. In an external variation the internal volume is constant along each leaf. Varying the leaf action therefore gives $-2\alpha$ times its Einstein tensor in the stress convention of II, or $6\alpha k/w$ in external mixed components. Varying the internal volume gives $\alpha\,\mathrm{Scal}_{\rm leaf}=12\alpha k/w$. This calculation permits general compactly supported variations before evaluation. The scalar equation holds by stationarity of both coefficients. The stress is conserved by \eqref{eq:ward} and external symmetry. Diffeomorphism invariance now forces the submersion equation. Indeed the remaining Euler covector contracted with $\dif p$ vanishes against every vector field, and $\dif p$ is onto.
+
+The reduced curvature action per unwarped external volume is $12\alpha k U$. Its variations in disjoint patches have zero cross term. More generally the coefficient of $\mathrm{Scal}_{\bar g_4}$ in the dimensionally reduced action changes from $U/2$ to $(1/2+\alpha)U$.
+\end{proof}
+
+For example on the round quotient with only the ordinary electric background and $\Lambda r^2=27-3x_0/2$, the external equation becomes
+\[
+                      3(1+2\alpha)kr^2=6-x_0 .
+\]
+This follows either from the full stress or by moving the external Einstein term to the left. At $0<x_0<6$ both branches predict positive but different curvatures. A calibrated external gravitational kinetic measurement separates them. In particular, a fixed coefficient multiplying leaf curvature in the same action is not freely adjustable by normalizing a partition function. Here it changes through the branch value of a new field. The submersion, the scalar and their curvature coupling are extra structure. This construction does not establish the spectrum, the absence of strongly coupled modes, or the availability of such a term in the ordinary theory.
+
+\end{document}

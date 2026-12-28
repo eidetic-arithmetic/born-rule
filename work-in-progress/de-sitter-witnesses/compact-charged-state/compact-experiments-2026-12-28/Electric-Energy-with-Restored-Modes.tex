@@ -1,0 +1,500 @@
+% latexmk -pdf -halt-on-error -outdir=.build Electric-Energy-with-Restored-Modes.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Electric Energy with Restored Modes},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\II}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{II, #2}}
+\title{Electric Energy with Restored Modes}
+\author{Jason Gray \and Nick Etz}
+\date{Research draft, 28 December 2026\\[4pt]\small With OpenAI Codex assistance in derivation and verification\\
+\small and GPT-6 Luna assistance in locating hypotheses}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite oscillator regulator with a real linear plus
+quadratic magnetic connection, we give an explicit condition
+under which the centered electric square exceeds its free
+zero-point value. The constant is independent of dimension.
+The condition uses the total Gaussian size after removing
+a phase gradient, so it need not be uniform in volume or
+cutoff. We keep the full projected three-form Gauss connection,
+including exact and harmonic electric components. On a flat
+ten-torus we exhibit the first circle modes which break a
+conditioning argument, retain all of them, and compare to a
+flat-space subtraction with a specified free ultraviolet tail.
+\end{abstract}
+
+\section{The comparison}
+
+Take the setting of \II{13827}{the projected Gauss Hamiltonian}.
+Let $T,S$ be finite real Euclidean spaces, $A=A^*>0$ on $T$,
+$a=\min\operatorname{spec}A$, $p=-i\nabla_X$ on $L^2(T)$.
+For real homogeneous linear and quadratic maps $L^o,Q^o$
+from $T$ to $T\oplus S$ use
+\begin{equation}\label{eq:H}
+  P=(p,0)-L^o(X)-Q^o(X),\qquad
+  H=\tfrac12\big(P^*P+|AX|^2\big).
+\end{equation}
+Use the Friedrichs extension. The closed part $S$ has
+zero canonical momentum. Its electric energy is retained.
+The oscillator confines, and on each compact set the form
+controls one ordinary derivative after an $L^2$ term. Thus
+the resolvent is compact. We use no cutoff on occupation
+numbers. The alternative
+\href{https://github.com/Jason1649/Math/blob/9b9cfe9fb00c6586060b31d8bb38f179d0d59fca/research/arithmetic-to-physics/de-sitter-witnesses/working-notes-2026-12-28/circle-electric.tex.in}{circle calculation}
+uses a structural split to compare different strengths.
+Here we dispense with the split and give a check on the size
+of the interaction instead.
+
+Let $\mu$ be the centered Gaussian of covariance $(2A)^{-1}$.
+Subtract separately from $L^o,Q^o$ the $L^2(\mu)$ projections
+onto $(\nabla\phi,0)$ for real polynomials $\phi$ of degree
+at most three. Call the results $L,Q$ and put
+\[
+      B=L+Q,\qquad u^2=\E_\mu |B|^2
+             =\E_\mu |L|^2+\E_\mu |Q|^2 .
+\]
+The last equality is parity. The changed $Q$ can have a
+constant part. These are gauge changes by phases, with
+no change at all on $S$. For $D=L,Q$ one has
+$\operatorname{div}D_T-2AX\cdot D_T=0$ since this polynomial
+has degree at most three and is orthogonal to all polynomials
+of that degree. In particular $u$ is computable by a finite
+least squares problem. The unprojected norm is a sufficient
+upper bound for checking smallness.
+
+\begin{theorem}[Centered electric sign]\label{th:sign}
+If $u/\sqrt a\le1/32$, the ground state is simple and
+\begin{equation}\label{eq:sign}
+ e_{\rm cen}=\langle |P|^2\rangle-|\langle P\rangle|^2
+                  -\tfrac12\Tr A\ \ge\ \tfrac14 u^2 .
+\end{equation}
+If $u=0$ the result is the free equality. There are no
+requirements on the rank of the spatial momenta, on the
+existence of a spectator coordinate or on the sign of
+the magnetic curvature.
+\end{theorem}
+
+\subsection{Gaussian estimates with the phase removed}
+
+Write the state in the new gauge as the free positive
+ground function times $f$, with $\|f\|_2=1$ in $\mu$.
+Set $D=(-i\nabla,0)-B$, now on the weighted space.
+After the ground transformation
+\[
+ H-\tfrac12\Tr A=K=\tfrac12 D^*D,\qquad
+ K1=\tfrac12 |B|^2,\qquad
+ 0\le E=\inf\operatorname{spec}K\le u^2/2 .
+\]
+The first identity follows by completing the oscillator
+square, the second by the weighted divergence identity
+and the last by the constant trial function. The first
+identity is a unitary equivalence. The constant is in the
+operator domain by Gaussian cutoff.
+
+Here are details of the dimension-free estimates we use.
+The absolute value of $e^{-tK}v$ is bounded by $e^{-tK_0}|v|$,
+where $K_0$ is the free transformed operator. This follows
+by removing the unit-modulus magnetic phase and the nonpositive
+closed-field exponent in the heat kernel, then applying the
+positive ground transformation. See
+\href{https://arxiv.org/pdf/math-ph/9808004}{Broderix, Hundertmark
+and Leschke, Theorem 6.1}. The potentials are locally smooth
+and the scalar potential nonnegative. One may add an independent
+free coordinate for a one-dimensional kernel. In standard
+Gaussian coordinates the free semigroup is the product of
+Ornstein--Uhlenbeck semigroups with rates the eigenvalues of
+$A$. Hence for $q\ge2$
+\begin{equation}\label{eq:hc}
+ \|e^{-tK}\|_{2\to q}\le1\quad
+    (t\ge\log(q-1)/(2a)),\qquad \|e^{-tK}\|_{q\to q}\le1 .
+\end{equation}
+For a vector polynomial $B'$ of degree at most two,
+$\|\,|B'|\,\|_q\le(q-1)\|\,|B'|\,\|_2$.
+
+For completeness, for rate one the Gaussian entropy of
+a positive function $g$ is the integral from zero to infinity
+of $\E(|\nabla P_tg|^2/P_tg)$, by differentiating
+$\E(P_tg\log P_tg)$ along the Gaussian averaging semigroup
+$P_t$. Since $\nabla P_t=e^{-t}P_t\nabla$, Cauchy--Schwarz
+bounds this entropy by $\E(|\nabla g|^2/g)/2$.
+Apply it to $g=v^q$ with $v=P_t v_0$ positive.
+The derivative of $\log\|v\|_{q(t)}$ is at most zero for
+$q'=2(q-1)$ by integration by parts. Bounded smooth
+positive data bounded away from zero suffice by approximation.
+Additional coordinate averaging is contractive. This proves
+the free estimate. Invert the rate-one semigroup on degrees
+zero through two at time $\log(q-1)/2$. Orthogonality of
+the Hermite degrees bounds the $L^2$ cost by $q-1$.
+Sum component squares by the triangle inequality in $L^{q/2}$
+to obtain the vector estimate.
+
+Let $f=c+\varphi$, $c=\E_\mu f\ge0$ after a phase,
+$b=\|\varphi\|_2$, $\alpha=u/\sqrt a$. For $u>0$ define
+$d=\|D\varphi\|_2/u$, $z=\|\nabla\varphi\|_2/u$.
+With $\ell=\tfrac12\log3$ one has
+\begin{align}
+ \|\varphi\|_4&\le e^{\ell\alpha^2/2}
+                         (b+25\ell\alpha^2),                 \label{eq:b4}\\
+ d^2&\le b^2+9b,\qquad z\le d+3\|\varphi\|_4,\qquad
+ b\le\alpha z/\sqrt 2 .                                      \label{eq:b2}
+\end{align}
+Indeed $(K-E)\varphi=c(E-|B|^2/2)$. Its right side has
+$L^4$ norm at most $25u^2$ by the degree-two bound at
+$q=8$. Write $\varphi$ as $e^{-t(K-E)}\varphi$ plus the
+integral of the evolved right side up to $t=\ell/a$.
+Equation \eqref{eq:hc} proves \eqref{eq:b4}. Testing the
+same equation against $\varphi$ gives the first inequality
+of \eqref{eq:b2}, since $\||B|^2\|_2\le9u^2$. The others
+are the triangle inequality with H\"older, and Gaussian
+Poincar\'e with covariance bounded by $(2a)^{-1}$.
+
+For $\alpha\le1/32$ these inequalities imply
+\begin{equation}\label{eq:numbers}
+ b<0.008,\qquad \|\varphi\|_4<0.022,\qquad z<0.34 .
+\end{equation}
+Indeed if $b\ge0.008$, divide the last bound in
+\eqref{eq:b2} by $b$ and use the previous estimates. The
+upper bound for the ratio is largest at $b=0.008$ and
+$\alpha=1/32$, where it is below $0.94$. Substitution gives
+the other two bounds. Every ground vector therefore has
+nonzero projection onto the free ground line, proving
+simplicity. Testing the eigenvalue equation against $1$
+also gives
+\begin{equation}\label{eq:E}
+        2E\ge (1-9b/c)u^2>0.92u^2 .
+\end{equation}
+
+\subsection{The virial and the first moment}
+
+\begin{proof}[Proof of Theorem \ref{th:sign}]
+Put $T_e=\langle |P|^2\rangle/2$ and
+$V=\langle |AX|^2\rangle/2$. For any real vector
+polynomial $Y$ write $J_Y=\operatorname{Re}\langle
+P\psi,Y\psi\rangle$ in the physical state $\psi$,
+transforming the state and $P$ together under changes
+of gauge. An infinitesimal phase change of the state gives
+$J_{(\nabla\phi,0)}=0$, in particular $\langle P_T\rangle=0$.
+Apply $X\mapsto e^t X$, $p\mapsto e^{-t}p$ to the
+\emph{original} polynomial Hamiltonian in its ground state.
+The derivative vanishes, giving
+\[
+       0=-2T_e+2V-2J_{L^o}-3J_{Q^o}.
+\]
+The operations are allowed in the form domain. Indeed
+\eqref{eq:hc} applied to the eigenvector gives all finite
+$L^q(\mu)$ norms, so every polynomial times the physical
+state is in $L^2$ and the ordinary gradient is square
+integrable. The transformed trial energy is then a finite
+sum of differentiable terms. By phase stationarity we may
+now replace $L^o,Q^o$ by $L,Q$ in the last formula.
+
+Put $W=L+3Q/2$. In the Gaussian representation the real
+part discards the extra $iAX$ in the transformed momentum.
+The weighted divergence of $W_T$ is zero. Consequently
+\[
+ T_e-V=-J_W
+    =\operatorname{Re}\langle B f,Wf\rangle
+       -\operatorname{Re}\langle(-i\nabla\varphi,0),W\varphi\rangle .
+\]
+The constant in the last slot dropped out by integration
+by parts. The closed first moment satisfies
+$|\langle P_S\rangle|^2\le\|B_S f\|_2^2$. Thus
+\begin{align*}
+ e_{\rm cen}
+   &=E+T_e-V-|\langle P_S\rangle|^2\\
+   &\ge E+\tfrac12\big(\|Q f\|_2^2+
+          \operatorname{Re}\langle Lf,Q f\rangle\big)
+            -zu\,\|W\varphi\|_2\\
+   &\ge E-\tfrac18\|Lf\|_2^2-zu\,\|W\varphi\|_2 .
+\end{align*}
+By parity $\|W\|_2\le1.5u$, so
+$\|W\varphi\|_2\le4.5u\|\varphi\|_4$ and
+$\|Lf\|_2\le u(1+3\|\varphi\|_4)$. Inserting
+\eqref{eq:numbers} and \eqref{eq:E} gives a coefficient
+at least $0.46-1.066^2/8-0.34(4.5)(0.022)>1/4$.
+For $u=0$ the gauge change removes the entire connection.
+\end{proof}
+
+In fact the same estimates as $\alpha\downarrow0$ give
+$b,\|\varphi\|_4=O(\alpha^2)$ and $z=O(\alpha)$,
+by absorbing the linear term in the inequality for $b$
+and solving the quadratic inequality in $\sqrt b$.
+Using the exact first moment instead of bounding it gives
+\begin{equation}\label{eq:asymptotic}
+ e_{\rm cen}=\tfrac32\|L\|_2^2+2\|Q\|_2^2
+                  -|\E_\mu Q_S|^2+O(\alpha^2u^2).
+\end{equation}
+Indeed $2E=u^2+O(bu^2)$ by the test against $1$,
+the change of the pairing of $B,W$ is $O(u^2\|\varphi\|_4)$
+and $\langle P_S\rangle=-\E_\mu Q_S+O(u\|\varphi\|_4)$.
+No convergent expansion of the interacting ground energy
+in the coupling was assumed.
+
+\section{Restoring the first circle momentum}
+
+Take the flat spatial torus of dimension ten, all coordinate
+periods $2\pi R$, volume $V_{10}=(2\pi R)^{10}$. Take
+$G_*=0$, trivial harmonic character and zero canonical
+harmonic momentum. Use every real three-form mode with
+integer wave label $|k|\le N$, $N\ge\sqrt2$. Keep the
+harmonics and the exact modes as $S$. For $k\ne0$ the
+transverse subspace is the kernel of contraction by $k$,
+of dimension $\binom93=84$. The frequency is $|k|/R$.
+For any retained test $h$ the connection is
+\begin{equation}\label{eq:gauss}
+ Q^o_X(h)=\lambda_C\int X\wedge
+       \left(\tfrac13 Th+\tfrac12 Sh\right)\wedge \dd X .
+\end{equation}
+This is the zero-background specialization of
+\II{13830}{the nonlinear projected constraint}. In particular
+the two fractions must not be replaced by the same number.
+
+\paragraph{Which vertices survive?}
+In complex Fourier coordinates a triple of polarization
+forms $u,v,w$ with respective labels $k,l,m$ in the
+slots $X,h,X$ contributes only for $k+l+m=0$, and then
+its coefficient is given by the top component of
+\[
+   u\wedge(\tfrac13 T_l v+\tfrac12 S_l v)
+                             \wedge (i m^\flat/R)\wedge w
+\]
+times the common integration and coupling factors.
+Here $m^\flat=\sum m_j\dd x^j$ in the orthonormal frame.
+Use both orders of the $X$ slots. At circle levels $0,\pm1$
+only $000$ and permutations of $0,+1,-1$ occur. With a
+horizontal derivative there must be exactly one circle
+leg on the three polarization forms. With a circle derivative
+all three must be horizontal. These rules apply to the
+projected forms, since the projections can mix the two types
+at nonzero circle momentum. They include all exact and
+harmonic entries. Cancellation between permutations must
+still be checked.
+
+For example let $\theta=x^{10}/R$, $z=x^9/R$ and write
+$e^{ijk}$ for increasing orthonormal covectors wedged
+together. Take
+\[
+ u=\sin\theta\, e^{789},\qquad
+ v=\cos z\, e^{123},\qquad
+ w=\cos(\theta+z)\, e^{456}.
+\]
+All three are transverse. The configuration curvature
+on $v,w$ at $X=u$ has magnitude
+$|\lambda_C\int v\wedge w\wedge\dd u|
+ =|\lambda_C|V_{10}/(4R)$. This cannot be gauged away.
+In particular a conditioning which requires the transverse
+phase to contain a circle leg fails already at the first
+restored momentum. With $u=\sin\theta\, e^{345}$,
+$v=\cos z\, e^{129}$ and $w=\cos(\theta+z)e^{678}$
+the same magnitude occurs with an exact $v$.
+With $u=\sin\theta\,e^{456}$, $v=e^{123}$ and
+$w=\cos\theta\, e^{789}$ it is $|\lambda_C|V_{10}/(2R)$
+with a harmonic $v$. For the last two tests differentiate
+$Q_X^o(v)$ along $w$ at $u$ and use closedness of $v$.
+Thus the three tests involve the same cutoff and the
+same kinetic operator.
+
+\begin{corollary}[A computable simultaneous range]\label{th:range}
+Put $S_\pm(N)=\sum_{0<|k|\le N}|k|^{\pm1}$ over integer
+labels including both signs. The conclusion of
+Theorem \ref{th:sign} holds when
+\begin{equation}\label{eq:criterion}
+ \frac{35\cdot84^2}{16(2\pi)^{10}}
+        S_-(N) S_+(N)\frac{\lambda_C^2}{R^9}
+                      \le \frac1{1024}.
+\end{equation}
+At $N=\sqrt2$ it suffices that
+$|\lambda_C|/R^{9/2}\le 1/83$. More generally the range
+includes sequences with $N\to\infty$ and
+$N^{20}\lambda_C^2/R^9\to0$.
+\end{corollary}
+\begin{proof}
+The free point variances summed over components are
+$84 R S_-/(2V_{10})$ for $X$ and
+$84 S_+/(2RV_{10})$ for $\dd X$ by Fourier orthogonality.
+The two Gaussian vectors at a point are independent since
+the mixed covariance is odd under $k\mapsto-k$.
+The squared norm of the wedge of a three-form and a
+four-form is bounded by $35$ times the product of the
+squared norms by counting the three slots among seven.
+Bessel's inequality applied to \eqref{eq:gauss} bounds
+$u^2$ by $\lambda_C^2/4$ times the integrated free mean
+square of $X\wedge\dd X$. Multiply the point variances,
+use $a=1/R$ and obtain \eqref{eq:criterion}.
+For the first two shells use $20$ and $180$ labels,
+giving coefficient less than $6.51$. The shell sums
+are $O(N^9)$ and $O(N^{11})$ by comparison with unit
+cubes.
+\end{proof}
+
+At this cutoff the position average also equals the local
+expectation of the summed electric square by translation
+invariance and simplicity. Signed coordinate reflections
+flipping any two coordinates preserve the orientation,
+the regulator and the Hamiltonian. There is no invariant
+constant three-form under these reflections, so here the
+electric first moment vanishes also by symmetry.
+
+\subsection{The exact cost from curvature}
+
+There is a much smaller test than the wedge bound. Choose
+real frequency axes of $T$ with frequencies $\omega_i$.
+Let the curvature on two transverse axes be
+$F_{ij}(X)=f_{ij}+\sum_k f_{ijk}X_k$ in those coordinates,
+so $F_{ij}=\partial_i B_j-\partial_j B_i$.
+Then
+\begin{equation}\label{eq:curv}
+ u^2=\E_\mu |B_S|^2+\sum_{i<j}\frac{|f_{ij}|^2}
+                                 {2(\omega_i+\omega_j)}
+ +\sum_{i<j,k}\frac{|f_{ijk}|^2}
+                    {4\omega_k(\omega_i+\omega_j+\omega_k)} .
+\end{equation}
+To see this take the Gaussian adjoint $\dd^*$ of exterior
+differentiation in configuration space. On the component
+of a differential form with index set $I$, the operator
+$\Delta=\dd\dd^*+\dd^*\dd$ is
+$2K_0+2\sum_{i\in I}\omega_i$. This follows from
+$\partial_i^*=-\partial_i+2\omega_i X_i$ and the exterior
+anticommutators. It commutes with $\dd$. On positive form
+degrees it is invertible on polynomials. Since
+$\dd^*B_T=0$, one has $B_T=\dd^*\Delta^{-1}F$, whence
+$\|B_T\|_2^2=\langle F,\Delta^{-1}F\rangle$.
+The constant and linear Gaussian modes give \eqref{eq:curv}.
+In particular no choice of a transverse phase can hide
+a nonzero restored curvature.
+
+\begin{theorem}[All polarizations on the torus]\label{th:exact}
+For \eqref{eq:gauss}, sum over ordered integer triples
+$p+q+m=0$ with $0<|p|,|m|\le N$, $|q|\le N$.
+Write $c_{pm}$ for the cosine between the labels and
+likewise for $c_{qm}$ when $q\ne0$. Then
+\begin{align}
+ \frac{8V_{10} u^2}{\lambda_C^2}
+ &=\sum_{q\ne0}\frac{560 |m|(1+c_{pm}^2+c_{qm}^2)}
+                              {|p|+|q|+|m|}
+   +\sum_{q\ne0}\frac{560 |m|}{|p|}(1-c_{qm}^2)
+   +\sum_{q=0}1680 .                                      \label{eq:torus}
+\end{align}
+Here $\lambda_C\ne0$. The three sums measure the transverse,
+relative exact (here simply exact), and harmonic contributions.
+For $N=\sqrt2$ the right hand side is
+$4670400+302400\sqrt2$. Thus $|\lambda_C|/R^{9/2}\le1/3$
+already suffices. For large $N$ the right side has order
+$N^{20}$ with two positive constant bounds.
+\end{theorem}
+\begin{proof}
+Use real orthonormal modes $e_i$ and put
+$C_{ijk}=\int e_i\wedge e_j\wedge\dd e_k$.
+The transverse curvature coefficient is
+$\lambda_C C_{ijk}$. For a closed middle index $j$,
+$C_{ijk}=C_{kji}$ by Stokes and \eqref{eq:gauss}
+gives $B_j=\lambda_C\sum_{i,k} C_{ijk}X_iX_k/2$.
+Its Gaussian mean vanishes by translation and the pair
+reflections. Wick's two remaining contractions therefore
+give $\lambda_C^2\sum_{i,k}|C_{ijk}|^2/(8\omega_i\omega_k)$
+for its mean square. In the transverse sum replace $i<j$
+by half the ordered sum.
+
+All these squared norms are unchanged in orthonormal
+complex Fourier bases within each frequency. Each triple
+has the momentum condition displayed above. The derivative
+costs $|m|/R$, and normalization of the three modes and
+integration give the further factor $V_{10}^{-1/2}$.
+It remains to sum squared wedges with the unit $m$ leg.
+Take a plane containing all three labels, extending a
+line when necessary. Exactly one further plane leg is
+needed. If it comes from the $p$ transverse form, the
+squared area factor is $c_{pm}^2$, since the available
+plane vector is perpendicular to $p$. The other two
+choices give $c_{qm}^2$ and one. In each case the eight
+remaining directions partition in $8!/(2!3!3!)=560$
+ways. A nonzero exact middle label requires the $q$
+leg and gives $1-c_{qm}^2$ instead, with no other
+choice. At zero middle label all three-forms are
+available. The other labels are opposite, giving
+$9!/(3!)^3=1680$ choices in the nine-plane perpendicular
+to $m$. This proves \eqref{eq:torus}.
+
+For the first two shells the triples of squared lengths
+$(1,1,2)$ and their two other permutations occur 360
+times each. The triple $(2,2,2)$ occurs 5760 times.
+Indeed the first count uses two perpendicular unit labels.
+For the latter choose one of 180 first labels, one of
+its two entries to reverse, and one of eight fresh entries
+with either sign. There are 200 zero-middle contributions.
+All other nonzero triples are excluded by parity or size.
+Substitution gives the displayed value. For the growth
+bound use \eqref{eq:criterion} for the upper estimate.
+For the lower one take both $p,m$ of length between
+$N/4$ and $N/3$ and exclude $p=-m$. The first sum pays
+a fixed positive amount on each of order $N^{20}$ pairs.
+\end{proof}
+
+\section{Which subtraction is controlled?}
+
+Specify a comparison at this regulator. Tensor the retained
+ground state with the independent free vacuum on all higher
+transverse modes. Interactions and the nonlinear Gauss
+projection are only on the retained space. Subtract the
+full infinite flat-space free electric square in the same
+canonical units, using $e^{-\delta |p|}$ on the spectral
+sum and integral, and let $\delta\downarrow0$. Denote the
+resulting centered electric density by $e_{\rm flat}$.
+Thus the only infinite sum is the free tail, and the
+change on the finite modes has an ordinary coincident
+limit. With \eqref{eq:criterion} one obtains
+\begin{align}
+ e_{\rm flat}&=e_{\rm cen}/V_{10}-C_{10}R^{-11}
+            \ \ge\ \frac{u^2}{4V_{10}}-C_{10}R^{-11},\label{eq:cover}\\
+ C_{10}&=\frac{42\,\Gamma(11/2)}{\pi^{11/2}(2\pi)^{11}}
+             \sum_{j\in\mathbb Z^{10}\setminus0}|j|^{-11} .
+                                                             \notag
+\end{align}
+Indeed the free electric square per transverse component is
+$|p|/2$. The Fourier transform with measure
+$\dd^{10}p/(2\pi)^{10}$ of $e^{-\delta|p|}$ at $x$ is
+$\Gamma(11/2)\pi^{-11/2}\delta(\delta^2+|x|^2)^{-11/2}$,
+by Gaussian subordination. Apply $-\partial_\delta$ and
+Poisson summation. The zero image is the subtracted integral.
+For the other images $x=2\pi Rj$ use domination by a constant
+times $|x|^{-11}$. The zero wave label costs no electric
+energy. This proves \eqref{eq:cover}.
+
+This comparison includes the finite winding term, which
+can have the opposite sign to the interaction excess.
+At a fixed $R$ the smallness test deteriorates as the
+cutoff is removed. At fixed nonzero $\lambda_C$ the growing
+cutoffs just exhibited resolve more wavelengths across the
+torus while $N/R$ need not grow. There is no assertion of
+a continuum interacting limit.
+
+For comparison to \II{125859}{the pressure equation}, if
+an electric density on a measurement region is bounded
+below by the right side of \eqref{eq:cover} minus a
+nonnegative calibration or transfer error $D(y)$, that
+equation requires
+\[
+ \mathcal P-\mathcal P_*
+ \le 3\kappa_{11}^2\int_Y W
+       \left(C_{10}R^{-11}-u^2/(4V_{10})+D(y)\right)\dd V_g
+\]
+when the bound applies throughout the average, with
+the same proper-time normalization. Any difference booked
+in $D$ must not be charged again in $\mathcal P_*$. The
+flat torus is a regulated laboratory. It does not supply
+the transfer to a curved warped compactification, to the
+fitted walls or to the interacting gravity subtraction.
+In particular the theorem gives neither an ordinary
+de Sitter vacuum nor a general exclusion of one.
+
+\end{document}
