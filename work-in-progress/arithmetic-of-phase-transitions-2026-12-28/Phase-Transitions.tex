@@ -1,0 +1,103 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor,enumitem}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{173553}
+\definecolor{accent}{HTML}{006762}
+\usepackage{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={The Arithmetic of Phase Transitions},
+ pdfauthor={Jason Gray and Nick Etz (assisted by OpenAI Astra)},colorlinks=true,
+ linkcolor=accent,citecolor=accent,urlcolor=accent,bookmarksnumbered=true}
+\usepackage{bookmark}
+\setlength{\emergencystretch}{2em}
+\setlist{itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\argmax}{\operatorname*{arg\,max}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}The Arithmetic of Phase Transitions}
+\fancyhead[R]{\small\color{ink}Gray and Etz}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setcounter{tocdepth}{1}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\small\color{accent}\sffamily\bfseries PRIVATE RESEARCH COMPANION \quad / \quad DECEMBER 2026}\\[1.05em]
+{\LARGE\bfseries\color{ink}The Arithmetic of Phase Transitions}\\[.6em]
+{\large Jason Gray and Nick Etz}\\[.15em]
+{\small Assisted by OpenAI Astra}
+\end{center}
+\begin{abstract}
+What can one prescribe about an infinite lattice using a finite list of
+rational numbers? We give inverse theorems for specified response experiments.
+One construction on the square lattice holds the entire ground pressure on
+a parameter box equal to a quadratic polynomial while prescribing the full
+set of equilibrium averages in transverse fields. Exactly the nonempty compact
+convex fibers with effectively closed graph occur. In particular the
+transverse first-order locus can be any effective $F_\sigma$ set.
+The ingredient that allows finite penalties is a bound on the cost of defects
+in a pair of perpendicular families of binary sequences.
+At any fixed computable positive temperature we characterize the
+equilibrium mean bodies of signs with rational affine hull. A model on
+$\mathbb Z^9$ with finite integer energies realizes each effectively closed
+body in the open cube. Maximizing on equilibrium faces gives arbitrary
+effectively closed convex profiles over a quadratic directional response. Across a compact
+inverse-temperature interval one fixed selector has maximal mean
+$\beta^2$ and picks exactly the prescribed fibers. Without selection we
+classify the diagrams of a class of readouts using independent
+thermal bits and prove an obstruction to arbitrary ordering loci
+for this construction. For a different eight-dimensional reader we
+reduce universality to a fixed-accuracy test on finite binary arrays.
+Its validity for arbitrary stationary forcing remains open.
+Finally, using periodic markers and the independent-copy hierarchy
+of Douglas and Mghirbi, we prove that the unselected ordering loci
+of a single odd sign are exactly the effective $F_\sigma$ sets
+on the interval. The interaction has finite integer energies and
+analytic zero-field pressure. An overlapping digit expansion and a calibration by finite path
+tests give the exact scalar theorem. A nonnegative half-width
+occurs precisely when its hypograph is effectively closed and
+its maximum is strictly below one. On the square lattice the same
+class occurs as decreasing limits of half-widths. Finite Boolean
+combinations of polynomial tests in a thermal bit probability
+already occur as ordering loci of individual planar models.
+\end{abstract}
+\tableofcontents
+\input{framework}
+\input{quadratic}
+\input{thermal}
+\input{scan}
+\input{ordinary}
+\input{comparison}
+\input{gate}
+\input{periods}
+\input{zoom}
+\input{exact}
+\input{strips}
+\input{planar}
+\input{bibliography}
+\end{document}

@@ -1,0 +1,392 @@
+\section{Exact unselected scalar diagrams}\label{sec:exact}
+
+\begin{theorem}\label{exact:main}
+On the interval $I$ of Section~\ref{sec:scan}, let $f:I\to[0,1]$.
+The following conditions are equivalent.
+\begin{enumerate}[nosep]
+\item The hypograph of $f$ in $I\times[0,1]$ is effectively closed
+and $\max_I f<1$.
+\item The means of an odd one-site sign in all invariant Gibbs
+measures of a finite-range computable interaction on a finite
+alphabet form exactly $[-f(\beta),f(\beta)]$ at each $\beta\in I$.
+\item The same holds with nonnegative integer energies in dimension
+$27+6\cdot10^{14}$ and analytic zero-field pressure near $I$.
+\end{enumerate}
+\end{theorem}
+
+The hypograph condition follows from Theorem~\ref{pm:profile}.
+The one-site conditional probabilities are bounded below uniformly
+on $I$ for the given interaction, so a sign reversed by a symmetry
+has maximal mean bounded strictly below one. We prove sufficiency.
+The two difficulties in passing from relative to exact accuracy are
+that the control history might itself be chosen by a boundary, and
+that a computation deciding which digits to admit affects the very
+quantity it has to compute. We treat these separately.
+
+\subsection{A test with a finite stopping rank on each row}\label{exact:cap}
+
+Use the model of Section~\ref{sec:period} with the tile system
+of Lemma~\ref{lem:zoom} on $(j,y)$, copied across $Q$. Store the
+ordinary tile bits by fixed encodings with one phase sign per bit.
+Check a separate ordinary bit for its projection $X$, and use this
+bit's noisy reading in panels 6 and 7. The report pair encodes $R$
+by phase disagreement. Require the $R$ projection as part of the
+spatial check. This pair enters the tables only through its
+disagreement. A valid assignment thus determines the tiling $w$
+and a digit sequence $b$. For its canonical representative use
+the phase pair $(+,-)$ at a one of $R$ and $(+,+)$ otherwise.
+
+Let a program enumerate forbidden products of a digit cylinder
+and an open dyadic interval in $p$. Call the complement $A$.
+We will choose the program later. At each rank use the same entry
+schedule, size checks on endpoints and fallback interval as in
+Section~\ref{pm:program}. Write $N_0$ for the fixed zoom of
+Lemma~\ref{lem:zoom}, reserving $N=n^{12}$ for the trial count.
+Use $L=N_0^s$ the largest such power at most $\log_2 n$, with
+$n_0$ large enough that $s\ge1$. If the selected entry needs
+more than $s$ digits, use the fallback with empty prefix. Probe
+$L$ consecutive child positions in direction 15 with $N$ trials
+each. The stride for decoding is $L_i$ of the preceding program,
+a power of two. It can be reduced modulo $L$ by multiplying the
+$i$ pitches modulo $L$ in polynomial time.
+
+For an observed binary word of length $L$ use the following
+predicates. Compute the decoder on the word, assigning default
+values on decoding failure. The actual word of phase bits always
+decodes. Write $P$ for matching the entry prefix, and $C_*$ for
+having at most one sampled cap bit equal to one.
+\begin{itemize}[nosep]
+\item Report requires evidence for $P$ and both temperature
+comparisons for report.
+\item Continuation requires evidence for $C_*$ and, in addition,
+either evidence for failure of $P$ or one of the two continuation
+temperature comparisons.
+\end{itemize}
+Evidence for a word predicate means that some word satisfying it
+has correct-direction affirmative evidence at \emph{every} position.
+All lists are required as before. Enumeration of $2^L\le n$ words
+and decoding cost polynomial work. All score and wiring bounds of
+Sections~\ref{pm:program}--\ref{pm:errors} apply with $L$ in place
+of $3q$. An erroneous assertion on the true word requires at least
+one wrong-direction bit pass. A favorable assertion follows from
+all true bits passing. Thus even the union of alarm costs need
+only count positions.
+
+For invariant valid labels almost surely every row has
+$v_{N_0}(y-v)<\infty$, by uniform grid origins and countability.
+On such a row the cap has one occurrence per
+$N_0^{1+v_{N_0}(y-v)}$ consecutive sites, also along the sampling
+stride. All sufficiently large ranks therefore have adverse
+continuation on that entire row regardless of the temperature
+comparisons. As a result the computational source on each plane
+in every invariant Gibbs law agrees with the blank-start reference
+on common sheets and seeds, by the stopped expansion and path
+comparison of Section~\ref{pm:end}. The stopping rank may depend
+on the row. This assertion is made simultaneously on countably
+many planes, with no uniformity requirement in the stopping rank.
+
+If $(p,b)\notin A$, choose the first favorable report rank as in
+Section~\ref{pm:program}, now among matching prefixes. The actual
+digits decoded are the same on all rows and at all shifts.
+There are rows of arbitrarily high finite cap period, so choose
+one with period at least the largest sample length up to this
+rank. All earlier continuations are favorable there. On that
+row the planting and independent $Q$ blocking proof of
+Section~\ref{pm:end} applies at every fixed $j$. Unmarked ones
+anywhere could reach that row by prescribed moves. Thus both
+order copies have the same conditional mean, and the sign mean
+vanishes on this event. Invalid assignments are excluded as before.
+
+If $(p,b)\in A$, all reports are adverse. The extra condition on
+continuations only restricts their success. The blank-start
+activity cover and adverse veto cover still apply on every plane.
+Use the canonical orientation and the upper and lower order
+histories, denoted $O^+,O^-$. We may use independent order seeds
+for their two limits. For a fixed tiling write
+\[
+ G(\beta,w)=\E_w\left[
+       R_0\,\frac{\sigma_0-\sigma'_0}{2}(O^+_0-O^-_0)\right].
+\]
+This expectation is over sheets and seeds with the given labels.
+It is between zero and $R_0$. Indeed by Lemma~\ref{zoom:orientation}
+its integral on invariant labels uses the nonnegative multiplier
+$B$ and the conditional difference of extremal order probabilities.
+The same exchange for the canonical reference at fixed labels
+follows directly because its downstream variables use only the
+disagreements of these pairs and independent seeds.
+
+More explicitly, in an arbitrary invariant extension apply the bond
+exchange before taking the conditional order comparison. Given the
+sheets, computational source and the extra bonds, the absolute
+difference of order means is bounded by the difference of extremal
+probabilities given that base. The bonds are added independently
+given spins. On the authorized event the joint distribution of
+the base variables used by this bound and $B$, given labels,
+is precisely the reference distribution, independent of pair
+orientations. Indeed the computation is forced by the row cutoffs,
+and simultaneous reversal of both sheet signs preserves the
+disagreements and bonds. Also $B=0$ on equal phases. The canonical
+orientation and opposite starts attain the bound. Since conditional
+on a digit sequence the invariant label law is the unique law
+$\nu_b$ from Lemma~\ref{lem:zoom}, the contribution per unit
+probability of this sequence is bounded in absolute value by
+\[
+                    \int G(\beta,w)\,d\nu_b(w).
+\]
+These statements can equivalently be integrated against any
+invariant set of digit sequences before disintegration. Each
+authorized sequence admits the attaining invariant lift.
+
+\subsection{A total calibration before the test is chosen}\label{exact:graph}
+
+Choose a small rational $\delta>0$. All estimates below can be
+required with this same $\delta$, independently of the content of
+the enumerated products. We give the details of the effective
+construction since an upper approximation to the maximum over
+Gibbs measures would be insufficient here.
+
+\begin{lemma}\label{exact:loss}
+Given the finite program and tables of the construction, one can
+compute a continuous function $d(\beta,b)$ on the entire product
+of $I$ and binary sequence space with
+\[
+ \begin{split}
+ 0\le d(\beta,b)&\le\delta,\\
+ |d(\beta,b)-d(\beta,b')|&\le\delta\lambda^s
+       \quad\text{if the first $s$ digits agree},\\
+ \int G(\beta,w)\,d\nu_b(w)&=t(b)-d(\beta,b)
+                      \quad\text{when }(p,b)\in A .
+ \end{split}
+\]
+Here the last assertion uses sufficiently large parameters of the
+construction. The algorithm for the function uses only the finite
+tables, not an oracle for $A$.
+\end{lemma}
+
+\begin{proof}
+We describe a partial graph on $(\beta,w)$ first. A small rational
+$\gamma$ will be fixed below in terms of $\delta$ and fixed spatial
+constants. Use canonical pure sheet signs, fresh maps for the
+computational registers and two families of order maps. Include
+the output histories as variables. In the space of joint probability
+laws impose the following constraints.
+\begin{enumerate}
+\item Use the product law of the pure sheets and the independent
+randomizers. Require the pointwise local map equations. For the
+two order histories take the copies labeled upper and lower, with
+errors measured from one and zero respectively.
+\item For each tip and each length $l\ge1$, the probability that
+some backward computational dependency path of $l$ vertices from
+that tip has at least $l/4$ vertices with active public control is
+at most $\gamma l^{-100}$. Count a private vertex by its own
+public control. Stop at emitters. For each order copy the analogous
+bound for visits to errors on a backward path of required order
+parents is $\gamma l^{-B_0}$, where
+$B_0=100(27+k)$.
+\item Require the expected loss
+\[
+        R_0\left(1-\frac{\sigma_0-\sigma'_0}{2}
+                           (O^+_0-O^-_0)\right)
+\]
+to lie in $[0,\gamma]$.
+\end{enumerate}
+There is no stipulation that the input is authorized. Maps can be
+stored as finite letters, including their values for all possible
+inputs. Use the actual common replacement representation so that
+two idle private resets with the same seed agree. The graph is
+effectively closed in a computably compact space. To spell out the
+sheet condition, require independence of the sheets and on each
+one invariant Ising DLR and the prescribed wrong-spin bounds of
+Lemma~\ref{pm:peierls} with rational $\xi<1/16$. These characterize
+the indicated phase. In the opposite phase the fraction of wrong
+spins on a long line in the slice exceeds $1/2$ with probability
+tending to one by the same estimate on correct spins there.
+In the desired law this probability tends to zero by a union bound
+over subsets. Thus the mixture from \cite{Bod} has no opposite
+part. All these constraints and the path tests are countable
+closed cylinder conditions. The input tilings satisfy the finite
+rules, and no invariance of the whole joint law at fixed $w$ is
+assumed.
+
+For authorized digits the canonical reference laws belong to the
+graph. Here is the quantitative justification of the path budgets.
+In the power cover of \cite[Sections B.1--B.2 and C.7.2]{DMtemp}
+for source activity, use the original 25-dimensional plane and
+the exponent $10^4$ in the bound by powers of the class radius.
+For the order error covers in the enlarged slice, use the
+superpolynomial version with exponent constant greater than
+$2(27+k)+2B_0+10$. For either cover discard classes of radius
+$r_i\ge\sqrt l$ meeting the path ball, including the fixed
+enlargements. The union cost is at most
+\[
+ \sum_{r_i\ge\sqrt l} C(l+r_i)^{d'}r_i^{-a}
+\]
+where $d'$ is the appropriate dimension and $a$ the stated exponent.
+As $l\le r_i^2$, this is below the required bound by taking the
+initial radius large. For the remaining classes (S2) bounds
+visits by $l/8+C'\sqrt l<l/4$ once a remaining class exists,
+since then $\sqrt l>r_0$. Bounded register phases are allowed by
+that estimate. The spatial steps, the number of register stages
+and an integer height strictly ordering every edge can all be
+bounded independently of the rank shift. The one-site loss
+condition follows by making the sheet error and both order error
+probabilities sufficiently small. This verifies the budgets without
+any assumption about convergence at unauthorized parameters.
+
+At a fixed input in the graph, two candidate laws can be coupled
+on the same sheets and maps. A source discrepancy requires a
+backward path of discrepancies, with activity in one history or
+the other at each vertex. Indeed a public difference needs a
+nonblank letter and an idle private gate resets. Equal emitters
+cannot differ. Thus one of the two path tests fails at arbitrarily
+large lengths on any disagreement, which has probability zero by
+the bounds. Once sources agree, an order discrepancy in two
+upper histories needs a path with an error in at least one
+history at every vertex. The same holds for two lower histories.
+Consequently the loss is single valued wherever the graph has
+a point. This argument requires no independence of outputs from
+future seeds in the graph test.
+
+We record a spatial modulus, also for inputs that are not known
+to be authorized. At equal $\beta$ suppose two tilings in the graph
+agree in the square of radius $R$ in $(j,y)$ at zero. Couple the
+identical sheets in the common region and all maps identically.
+There is a fixed $C_1$ independent of the program text and rank
+shift such that the two losses differ by at most
+\begin{equation}\label{exact:spatial}
+                    C_1\gamma(1+R)^{-10}.
+\end{equation}
+For detail put $D=27+k$, choose a fixed integer $c$ exceeding ten
+times the largest coordinate step and local check radius, and
+take $R\ge 2c$. Compare orders to depth
+$l=\lfloor(R/c)^{1/D}\rfloor$. The order cones use at most
+$C(l+1)^D$ source tests. Compare each source by following its
+dependencies for $\lfloor R/c\rfloor$ vertices. All relevant
+sheet indices remain in the common region, as $Q$ copies agree.
+A union bound on the two source path events at each of these
+sites and the four order path events at the tip costs at most
+\[
+ C\gamma\left((l+1)^D\lfloor R/c\rfloor^{-100}
+                                     +l^{-B_0}\right).
+\]
+On the complement the local loss variables agree. Their range is
+$[0,2]$. This gives \eqref{exact:spatial}, using the one-site
+expectation bound for small $R$. The counting constants here
+are effective, for instance by using the full step-radius box
+around a tip for the cone. Only the fixed geometric stencil and
+the spatial check enter them.
+
+For each $h\ge0$ retain the square of radius $2^h$ in $w$.
+Project the graph to this finite word, $\beta$ and the loss.
+It is effectively compact with vertical diameters at most
+$C_1\gamma 2^{-10h}$. Search for a rational piecewise linear
+function $a_h$ of $\beta$ for each word with values in $[0,\gamma]$
+and error strictly below $2C_1\gamma 2^{-10h}$ everywhere on
+this compact graph. The strict test is semidecidable by finite
+covers. To see existence, near each parameter on the projection
+a single constant fits with slack by compactness and the diameter
+bound. Use also open intervals missing the projection, combine
+by a partition of unity, approximate and clip. The search works
+for empty projections too.
+
+Set $u_0=a_0$. At each next step add to $u_h$ the difference
+$a_{h+1}-u_h$ clipped to
+$[-4C_1\gamma 2^{-10h},4C_1\gamma 2^{-10h}]$.
+The new value lies between $u_h$ and $a_{h+1}$. On the graph
+it equals $a_{h+1}$ by induction. The limit $u$ is total,
+computable by this geometric tail, and agrees with the loss on
+the graph. Now take
+\[
+                         d(\beta,b)=\int u(\beta,w)\,d\nu_b(w).
+\]
+Lemma~\ref{lem:zoom} gives effective integration. Couple two
+tilings whose digits agree for $s$ places using that lemma.
+The chance of any difference in the square of radius $2^{h+1}$
+is at most $2(2^{h+2}+1)^2\lambda^s$. Apply this to each clipped
+increment and the analogous radius-one estimate to $u_0$.
+The difference of the integrals is at most $C_2\gamma\lambda^s$
+for an effective constant since $\sum_h 2^{2h-10h}<\infty$.
+Choose $\gamma$ so that $\max(1,C_2)\gamma\le\delta$.
+This proves the lemma.
+\end{proof}
+
+\subsection{Closing the calibration}\label{exact:close}
+
+We finish the proof of Theorem~\ref{exact:main}. Take
+$0<\delta<\min(1-\max_I f,2\lambda-1)$ rational, possible by
+compactness. An upper bound strictly below one can also be found
+by a finite-cover search on the hypograph. Write
+\[
+                         g(\beta,b)=t(b)-d(\beta,b).
+\]
+The prescription for the program is to enumerate exactly the open
+set $g(\beta,b)>f(\beta)$ on the given window, converted to
+cylinders times open dyadic intervals in $p$. This is effective:
+use a rational intermediary strictly between $f$ and $g$, the
+effective hypograph and the computable total extension. Work
+relative to the closed window, using intervals extending past
+its endpoints when necessary.
+
+Here is a precise way to arrange the self-reference. Use a fixed
+universal interpreter in the rank test, with a finite program
+index $e$ and the rank shift $n_0$ as initial data. Run it for
+$n$ steps, retaining only completed entries. Given $(e,n_0)$ the
+finite table with this interpreter and these data is computable
+by compilation and finite evaluation. Evaluation of the rank
+test in the table always has a step limit. Let $e$ be the index
+of the routine which, on input $(i,m)$, builds that table for
+$(i,m)$, does the compact searches of Lemma~\ref{exact:loss}
+and enumerates the above open set for that table. Initialize the
+interpreter with $(e,n_0)$ and run routine $e$ on that input.
+Building the table does not require completing the enumerator,
+and the searches concern finite local equations and path
+inequalities, with no membership test in $A$.
+
+In this description the fixed parameters are set before the
+rank shift. The growing numerical choices can be made by fixed
+formulas from the shift. In particular the primary budgets in
+Appendix C.7 of \cite{DMtemp} use fixed powers of $T_1$ and the
+order and sheet errors need only meet further fixed inverse powers
+of the initial radius and fixed small constants. Use a sufficiently
+large fixed exponent in the order replacement floor and a
+sufficiently large multiple of $1+\lceil\log_2 T_1\rceil$ for
+the sheet coupling and for the replacement exponents in the
+polynomial tables, increasing the multiples for the compact
+temperature window. Thus the choice of the program text needs
+no knowledge of a final large enough $n_0$. Its additional initial
+data have $O(1+\log n_0)$ bits. The bounded simulation can equivalently
+start with this prefix on the input tape, using the same polynomial
+step and bit estimates as for the enumerator in
+Section~\ref{pm:program}. The full thermal alphabet, though very
+large, is finite. No assumption on the time until any particular
+entry appears is needed.
+
+We have now fixed one interaction. For fixed $\beta$ the continuous
+function $g(\beta,\cdot)$ attains every value between its values
+on the all-zero and all-one sequences. To see this, enclose the
+image of each prefix cylinder by its smallest interval. For a
+prefix of length $s$, compare its left child followed by all ones
+with its right child followed by all zeros. In $t$ the first exceeds
+the second by $(2\lambda-1)\lambda^s$. The change of $d$ is at most
+$\delta\lambda^s$. Conversely the all-zero tail beginning in the
+left child is strictly below the all-one tail beginning in the
+right child. Hence the two child intervals overlap. Their union is
+the parent interval. Descend through children containing the desired
+value. Diameters tend to zero by the modulus in the lemma.
+The endpoint values bracket $f(\beta)$, since they are at most
+zero and at least $1-\delta$, respectively.
+
+Choose digits with $g(\beta,b)=f(\beta)$. Equality is authorized,
+so the graph really does contain the reference with these digits.
+Its attaining lift has mean $g(\beta,b)$. Every other authorized
+digit sequence contributes at most its own $g(\beta,b)\le f(\beta)$
+in absolute value, while all other cases give zero, by
+Section~\ref{exact:cap}. Convexity and reversal give exactly the
+desired interval. This proves the theorem.
+
+There is a corresponding stability estimate. Assign value zero
+to invalid and unauthorized data and $g(\beta,b)$ to the rest.
+Any invariant Gibbs law within $e$ of the maximum gives probability
+at most $e/a$ to assigned values at most $f(\beta)-a$ for $a>0$,
+by integrating the conditional upper bound. No isolation of the
+maximizing digits is asserted.

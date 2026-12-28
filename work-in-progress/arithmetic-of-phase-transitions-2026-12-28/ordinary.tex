@@ -1,0 +1,232 @@
+\section{Unselected equilibrium scans}\label{sec:ordinary}
+
+Here we measure every invariant Gibbs mean of the reported signs, with
+no optimizing field. We give an exact classification for one class of
+finite interactions. The restriction on the class matters even for
+the topology of the transition set.
+
+Take the symmetric models of Lemma~\ref{scan:uniform}, and make the
+following finite addition. At each site take $n$ uncoupled energy bits
+as in Theorem~\ref{scan:main}. Arrange the signs of the model in $n+1$
+blocks of length $m$, indexed from zero. Report the block indexed by
+the number of ones. Thus each report is itself a one-site sign. Allow
+any $n\ge0$ and rational subspace in the lemma. For block means $w_j$
+before multiplication by $c(t)$ put
+\[
+ P_w(t)=\sum_{j=0}^n \binom nj t^j(1-t)^{n-j}w_j.
+\]
+The full report body is
+\begin{equation}\label{ord:body}
+ K_t=\{c(t)P_w(t):w\in B\},
+\end{equation}
+by the conditional product law of the added bits. We call this the
+Bernstein readout. Its pressure is analytic near $I$ at zero field.
+
+\begin{theorem}[Which bodies admit a Bernstein readout?]\label{ord:vector}
+Let $K_t$ be nonempty symmetric compact convex subsets of $(-1,1)^m$
+for $t\in J_I$, with effectively closed graph in the ambient closed box.
+They occur exactly when there are a rational polynomial matrix $W(t)$
+of size $m\times d$ and symmetric compact convex sets $C_t\subset\R^d$
+such that
+\begin{enumerate}
+\item $K_t=W(t)C_t$, and for fixed $0<r<R$,
+$[-r,r]^d\subset C_t\subset[-R,R]^d$.
+\item Through each $v\in C_x$ there passes a $C^2$ function $u$ on
+$J_I$ with $u(x)=v$, $u(t)\in C_t$ everywhere and a common bound on
+all such chosen $C^2$ norms.
+\end{enumerate}
+No effective choice of these sections is assumed. In particular, for
+bodies containing a common neighborhood of zero the criterion reduces
+to the bounded section condition on $K_t$ itself.
+\end{theorem}
+
+\begin{proof}
+For necessity choose rational coordinates on the span of $B$ in
+\eqref{ord:body}. The evaluation map becomes $W(t)$ and the body in
+these coordinates times $c(t)$ gives $C_t$. Fixed points of the
+unscaled body give the sections. For the identically zero body one
+can use $W=0$ with $d=1$. Projection by $W$ preserves uniform bounds
+on the sections, proving the last assertion in the necessary direction.
+The converse there uses $W$ equal to the identity.
+
+For sufficiency allow provisionally any calibration $c$ sufficiently
+close to one in $C^2$, $c\le1$. The rescaled bodies $C_t/c(t)$ still
+contain the same cube and have uniformly bounded sections $u/c$.
+Choose a rational $\delta>0$ so that $K_t/c(t)$ lies in the cube of
+radius $1-4\delta$ by compactness, reducing the tolerance if necessary.
+For a rescaled section $v$ through a required point at $x$, use
+\[
+ T(t)=v(x)+(t-x)v'(x),\qquad
+ P(t)=W(t)(1-(t-x)^2)^L T(t).
+\]
+One integer $L$ suffices for every $x,v,c$. Indeed let
+$\|T(t)-v(t)\|_\infty\le M(t-x)^2$ on $J_I$. With
+$\lambda=(1-(t-x)^2)^L$ we have
+$\lambda M(t-x)^2\le (1-\lambda)r$ for $L\ge M/r$,
+by Bernoulli's inequality applied to the reciprocal. Thus $\lambda T$
+is a convex combination of $v(t)$ and a point of the inner cube.
+This gives $P(t)\in K_t/c(t)$, with the required value at $x$.
+On all of $[0,1]$ the polynomials $W(t)T(t)$ and their derivatives
+are uniformly bounded. Hence near $x$ their norm is at most $1-3\delta$
+and away from $x$ increasing $L$ gives the same bound for $P$.
+
+Choose a common Bernstein degree $n\ge\deg W+2L+1$ large enough that
+all these $P$ have block coefficients of norm at most $1-2\delta$.
+Indeed the degree-$n$ coefficients of $t^i$ are
+$\binom ji/\binom ni=(j/n)^i+O_i(1/n)$ uniformly in $j$ for fixed $i$.
+The power coefficients of the displayed family are uniformly bounded.
+Let $V$ be the rational subspace of coefficient lists representing
+$W(t)Q(t)$ for vector polynomials $Q$ of degree at most $2L+1$.
+A fixed linear right inverse on the image bounds the sup norm of a lift $Q$ by a constant times the
+coefficient norm. Thus for $\rho$ sufficiently small, chosen before
+the calibrations, all $w\in V$ of norm at most $8\rho$ have a lift
+in the inner cube at every $t$. Take $8\rho<\delta$.
+
+Use Lemma~\ref{scan:uniform} with these data and
+\[
+ B_k=\{w\in V:\|w\|_\infty\le1-2\delta,\quad
+                  c_k(t)P_w(t)\in K_t\text{ for every }t\in J_I\}.
+\]
+These are symmetric compact convex sets containing the required
+relative cube. The graph test is uniformly effective since a failure
+persists on a relatively open interval and can be detected at a rational
+point. The construction of $P$ proves surjectivity at every $x$,
+with the same degree and subspace for all $k$. Thus \eqref{ord:body}
+gives the exact prescribed bodies. For $W=0$ use a fair sign vector.
+\end{proof}
+
+\begin{corollary}[A scalar criterion with zeros]\label{ord:scalar}
+A nonzero half-width $f:J_I\to[0,1)$ (meaning not identically zero)
+occurs in this class exactly when
+\[
+ f(t)=|q(t)|g(t)
+\]
+for a nonzero polynomial $q\in\Q[t]$ and a strictly positive Lipschitz
+function $g$ with effectively closed hypograph in $J_I\times[0,R]$ for rational $R\ge\sup g$, such that $g(t)+Mt^2$ is convex for some $M\ge0$.
+In particular the zero set is finite and consists of algebraic bit
+probabilities, with the multiplicities of the zeros determining the
+orders of vanishing. The identically zero case also occurs.
+\end{corollary}
+\begin{proof}
+Take the gcd $q$ of the scalar polynomials from a rational basis of
+the span in \eqref{ord:body}. After division the polynomials have no
+common root. Maximizing the absolute value of the divided polynomials
+times $c(t)$ over $B$ gives a strictly positive function since $B$
+contains a relative neighborhood of zero. Compact projection gives
+its effective hypograph. It is a supremum of functions with uniformly
+bounded first and second derivatives, taking both signs, hence is
+Lipschitz and becomes convex upon adding a common quadratic.
+
+Conversely $K_t=[-f(t),f(t)]$ has effectively closed graph by projecting
+the hypograph of $g$. Take $W=q$ and $C_t=[-g(t),g(t)]$.
+At every $x$ a supporting line for $g+Mt^2$ gives
+$T_x(t)=g(x)+a_x(t-x)-M(t-x)^2\le g(t)$ with uniformly bounded $a_x$,
+including one-sided choices at endpoints. Since $\min g>0$, these
+quadratics are positive in a uniform neighborhood of $x$. Multiplying
+by $(1-(t-x)^2)^L$ with common large $L$ reduces absolute values
+elsewhere below $\min g$. This gives bounded smooth sections through
+the upper endpoints. Scalar multiples in $[-1,1]$ supply the rest.
+Apply Theorem~\ref{ord:vector}.
+\end{proof}
+
+For example $f(t)=|t-1/4|\max(r,\,t)$ with any right-c.e.\
+$r\in(0,1)$ occurs without selection. In general this class allows
+noncomputable amplitudes but cannot give a sign ordered only on a
+Cantor set. This obstruction to simply deleting the selector is
+independent of the number of tiles, bits and report blocks.
+
+\subsection{What a positive table cannot enforce}\label{ord:obstruction}
+
+Even before the body encoding, there is a simple obstruction for the
+report rule \eqref{th:kernel}. Consider a single report coordinate,
+allowing any legal certificate list, and a compact ordered interval
+where $0<s<1$ and the corrected channel works. If every nonvoid
+certificate has zero label in this coordinate, the report mean is
+always $a_i$. Otherwise a certificate with label $f_i\ne0$ gives
+unselected width at least
+\[
+ s\,|f_i|\,((1-s)/2)^{52}
+\]
+at every temperature of the interval. Indeed an all-void phase assignment
+gives $a_i$. Assign the other certificate constantly in all sheets,
+whether or not its requests are mutually consistent. A Gibbs lift exists
+by the same forward construction and time averaging as in
+Lemma~\ref{th:history}, without using the attainment formula.
+The first four groups pass whenever all their uniforms are at most
+$\gamma$. This has probability $\gamma^{52}$. The report formula gives
+the bound. With a multiplying spectator one can use its plus phase
+and multiply the bound by $m'$. Thus the blank alternative in the
+frozen tiling lemma cannot by itself imply exact cancellation of
+erroneous reports. Compactness gives a positive floor for this rule.
+
+The restriction is genuine. Douglas and Mghirbi \cite[Theorem B]{DMon}
+realize arbitrary relatively effectively closed ordering sets bounded
+away from $\beta=0$, with a uniform gap and an odd sign. Off the set
+their sign is fair in \emph{every} Gibbs state. In particular for a
+closed set $E\subset I$ of this kind and any nonzero rational polynomial
+$q$, the unselected ordering locus
+\[
+ E\setminus\{\beta:q(t(\beta))=0\}
+\]
+is realizable as well. Multiply their sign by an independent one-site
+sign of mean $\lambda q(t)$ for small rational $\lambda>0$.
+Use a Bernstein expansion of $q$, scale its finitely many coefficients
+into $[-1,1]$, and use an independent uniform finite letter to produce
+the corresponding rational conditional bias given the bit count.
+These extra variables are independent of the magnet by their product
+DLR law. Hence the half-width is multiplied exactly by $|\lambda q(t)|$.
+This includes genuine loss of a common gap at accumulation points
+deleted by $q$. It gives no countable superposition principle.
+
+\subsection{Pressure, coexistence and dynamics}
+
+There are two further obstructions to a literal transfer from the
+ground experiment. First, at any differentiability point of
+$p(\beta)=P(-\beta E)$,
+\[
+ p(\beta)-\beta p'(\beta)=h(\mu)\ge0
+ \qquad(\mu\in M_\beta).
+\]
+Thus the raw logarithmic pressure of a single interaction cannot equal
+$\beta^2$ on any open interval. The same obstruction holds after
+adding a linear term to that target. It does not address a free
+additive constant or a scan of other couplings.
+
+Second, consider a fixed positive temperature and a scalar score
+$F+tW$. Unless changing one letter can change the sum of all translates
+of $W$ meeting it, the pressure is affine in $t$. Indeed on large
+periodic tori the total is then constant by single-site changes.
+Otherwise the pressure is strongly convex on each compact interval.
+To see this, let $W_\Lambda$ be the total on a large torus. Fix a
+neighbor pattern on a finite set $D$ witnessing a change $\Delta\ne0$
+between two letters at its center, with $D$ including every other
+site needed to compute that change. All one-site conditional probabilities
+are at least some explicit $p_*>0$ uniformly on the interval. For
+example take $p_*=\exp(-\Omega)/|A|$, with $\Omega$ the maximal oscillation
+of the total score affected by changing one site. Choose centers of
+density at least $\theta>0$ so separated that no score term meets two
+centers and their neighborhoods are disjoint. Given the complement,
+center letters are independent and $W_\Lambda$ is a sum of their
+separate contributions and a constant. Each witness pattern has
+probability at least $p_*^{|D|}$ by successive conditioning. Thus
+\[
+ \frac{d^2}{dt^2}P_\Lambda(F+tW)
+ =\frac{\operatorname{Var}(W_\Lambda)}{|\Lambda|}
+ \ \ge\ \theta p_*^{|D|+2}\Delta^2 .
+\]
+Subtract half this constant times $t^2$ and pass convexity to the limit.
+This excludes a proper interval of affine saturation for a nontrivial
+field, including the plateau mechanism of the separate ground draft.
+
+Positive unselected width implies distinct invariant Gibbs measures.
+The converse for a specified sign fails even with analytic zero-field
+pressure, as seen by taking an ordered sheet and a free sign.
+In the selected construction the spectator already supplies coexistence
+throughout the interval. Douglas and Mghirbi \cite[Theorems A--C]{DMtemp} also prove warm uniqueness, a prescribed onset in dimension three with
+analytic pressure, and a different higher-dimensional realization
+with nowhere analytic cold pressure. These tests also differ from
+cooling accumulation \cite[Theorem 61]{GST}. None determines a lifetime.
+For a continuous-time reversible dynamics with generator $L$, replacing
+$L$ by $aL$, $a>0$, preserves the equilibrium law and divides every
+mean hitting time by $a$. The update order used in our proof is a
+lattice coordinate. It specifies no laboratory dynamics.

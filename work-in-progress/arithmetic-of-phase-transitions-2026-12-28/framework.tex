@@ -1,0 +1,145 @@
+\section{Which boundary is being measured?}\label{sec:framework}
+
+Consider classical spins in a finite set $A$ at the sites
+of $\Z^d$. A local function reads finitely many coordinates of
+$A^{\Z^d}$. Its translates contribute once per site. Finitely many tables,
+each counted with one anchor per translate, are equivalent to one such
+function. All microscopic tables specifying a model and its field directions
+are rational unless otherwise stated. Energy costs are finite.
+An external parameter is a real number multiplying a specified table.
+In particular an affine family with rational coefficients gives rational
+energies at every rational parameter.
+
+Let $\cM$ denote all translation-invariant probability measures, and
+$h(\mu)$ their entropy per site, in nats. We use scores, so the internal
+energy table $E$ contributes $-\beta E$ at inverse temperature $\beta>0$.
+For local scores $F$ and a tuple of local observables $W$ write
+\begin{equation}\label{eq:var}
+ P(F)=\max_{\mu\in\cM}\{h(\mu)+\mu F\},\qquad
+ G(F)=\max_{\mu\in\cM}\mu F,\qquad
+ \cR_L(F,W)=\{\mu W:\mu\text{ maximizes }L(F)\},
+\end{equation}
+with $L=P$ or $G$ and $\mu F=\int F\,d\mu$.
+The variational principle and Gibbs characterization for finite-range
+interactions on the full shift identify $P$ with the limiting normalized
+log partition function and its maximizers with the invariant DLR measures
+\cite[Theorem 15.39]{Georgii}. DLR means that the conditional law in every
+finite box, given the exterior, has the specified Boltzmann weights
+including all terms across the boundary. The physical free energy per site
+at zero field is $-P(-\beta E)/\beta$.
+
+We call $G$ the ground pressure. It is the negative of the minimum
+energy density for $E=-F$. It is the uniform limit of $P(bF)/b$ as
+$b\to\infty$, with error at most $(\log|A|)/b$. The set of all invariant
+maximizers of $G$ can be larger than the set of limits of maximizers of
+$P(bF)$. In the latter problem entropy selects among ties. For instance
+at $F=0$ all measures in $\cM$ maximize $G$, whereas the product of
+uniform letters is the unique invariant maximizer for every $b$ at
+positive temperature. The cooling-limit problem studied in \cite{GST} uses
+a different quantifier from the one in $\cR_G$.
+
+\subsection{Taking the infinite-volume limit first}
+
+A phase diagram requires a choice of fields and of measurements.
+For dimensionless fields $s$ let $p(s)=L(F+s\cdot W)$. For $L=P$
+these are physical energy fields divided by temperature.
+A transverse first-order transition in direction $q$ means that the
+one-sided derivatives of $p(tq)$ at $t=0$ differ. We also study failure of
+real analyticity of a scalar pressure and the boundary of a region where
+a specified state remains optimal. These are three distinct tests.
+Gibbs nonuniqueness can also refer to noninvariant states.
+It is a fourth test. A metastable lifetime requires a dynamics,
+an initial condition and an exit event.
+
+\begin{proposition}[Response and effective bounds]\label{prop:basic}
+For $L=P,G$ the following hold.
+\begin{enumerate}
+\item $L(F)$ is uniformly computable from the finite data and names of the
+parameters. The error of a free cube of side $n$ is at most $C/n$ with an
+effective $C$ on compact rational parameter boxes.
+\item The subdifferential $\partial p(0)$ equals $\cR_L(F,W)$. In particular
+\[
+ \lim_{t\downarrow0}\frac{p(tq)-p(0)}t
+      =\max_{z\in\cR_L(F,W)}q\cdot z.
+\]
+The graph of the response sets over a compact rational parameter box is
+effectively closed, with nonempty compact convex fibers.
+\item For a computable parameter and a computable direction the right
+derivative is right-c.e., the left derivative left-c.e., and their difference
+right-c.e. If they agree the common value is computable under that promise.
+In a computable continuous family, the locus of strictly positive width is
+effective $F_\sigma$. With a common positive gap it is effectively closed.
+\end{enumerate}
+\end{proposition}
+
+Here an effectively closed set has computably enumerable (c.e.) open
+complement, given by a list of rational boxes. An effective $F_\sigma$
+is a union of a uniformly effectively closed sequence. Right-c.e.\ means a
+limit of computable decreasing rational upper bounds. Left-c.e.\ reverses
+the inequalities. Computability of a real requires both bounds.
+
+\begin{proof}
+Take a common support in $[-R,R]^d$ containing its anchor and a bound $B$
+on the absolute local score. In a large box tiled by $n$-cubes, deleting
+terms crossing the small cube boundaries changes the score by at most
+$B(n^d-(n-2R)_+^d)$ per cube. The normalized log sum and the normalized
+maximum respond by at most the same amount per site. Discarding a
+remainder of vanishing volume costs $o(1)$ for each fixed $n$. This
+proves existence by comparing limsup and liminf with the same finite
+answer and gives $C=2dRB$. For the maximum, periodic repetition of a
+maximizing block followed by averaging translations gives an invariant
+law with only the boundary loss, and restricting any invariant law proves
+the converse. Exterior or periodic boundary terms incur only another
+surface error. Finite sums, maxima and logarithms here are computable.
+
+Compactness of $\cM$ and upper semicontinuity and affinity of entropy
+give nonempty compact convex maximizing sets. Each maximizer gives a
+supporting slope. Conversely take maximizers at $tq$ as $t\downarrow0$.
+Every limit point maximizes at zero and the difference quotient is bounded
+above by the corresponding $q$-mean at $tq$. This proves the support
+formula and hence equality of the two convex sets. The graph in question
+is given by the inequalities
+\[
+ L(F+w\cdot W)-L(F)\ \ge\ w\cdot z \qquad(w\in\Q^m).
+\]
+A strict failure is effectively open. All $z$ lie in an explicit bounded
+box. Projection of an effectively closed subset of a computably compact box
+is effectively closed, by enumerating finite covers of each candidate
+excluded closed box times the forgotten coordinates.
+
+Right secants decrease to the right derivative as the increment shrinks.
+Left secants increase to the left derivative. Directed rational rounding
+and running extrema give the required names. Alternatively, width at least
+$1/n$ is the projection of the closed condition on two responses with
+$q$-means differing by at least $1/n$. Take the union over $n$, or one
+sufficiently large $n$ in the gap case.
+\end{proof}
+
+\begin{remark}[Which limits recover the experiment?]\label{rem:order}
+One may compute a ground support value in a direction by a joint limit.
+For $t\downarrow0$ take $b\to\infty$ and $n\to\infty$ with $bt,nt\to\infty$.
+Form the forward difference quotient using normalized finite-volume
+pressures $P_n(b(F+tq\cdot W))/b$ and $P_n(bF)/b$. The error relative
+to the ground secant is $O(1/(bt)+1/(nt))$. This prescription uses ordinary
+finite positive temperatures. It gives no effective rate at which the
+ground secants converge to the derivative.
+\end{remark}
+
+The computability statements concern values and promised common limits.
+Even the decision whether a family has width zero can have a different
+logical complexity. A pointwise limitation is useful throughout.
+
+\begin{lemma}[No noncomputable scalar corner]\label{lem:kink}
+Every interior corner of a computable convex function of one real variable
+is a computable real, individually. In particular a noncomputable location
+of a phase change along a computable affine scan cannot carry a jump of
+the derivative in the direction of that scan.
+\end{lemma}
+\begin{proof}
+On a compact rational subinterval containing the corner in its interior,
+subtract an affine function of rational slope strictly between the two
+derivatives. The corner is the unique minimizer. A singleton effectively
+closed in a computably compact interval is computable by finite-cover search.
+This uses a rational slope chosen for the point. It does not decide which
+slopes work, nor does it give a decision procedure for the corner set.
+\end{proof}

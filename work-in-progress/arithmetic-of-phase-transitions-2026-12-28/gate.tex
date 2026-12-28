@@ -1,0 +1,777 @@
+\section{Testing a countable union without selecting a face}
+\label{sec:gate}
+
+We now give a different unselected construction. Its exact maximum is
+a stationary optimization over prescribed arrays of numbers driving
+a planar Ising update. This isolates a dynamical question even when
+the prescribed sets have no common gap. Throughout this section use
+a rational compact fugacity window $J\subset(0,1)$ containing
+$\exp(-I)$. Write $z=e^{-\beta}$. Given a uniformly effectively closed
+sequence $E_n\subset J$, $n\ge0$, put $E=\bigcup_n E_n$. For a
+sequence on $I$ take the compact images under the exponential map.
+
+\subsection{A score with a second output}
+
+\begin{lemma}\label{gate:score}
+There is a finite integer system on $\Z^5$ with signs $U,A$ and a
+compact space of sheet phase assignments $p$ as in
+\cite[Proposition 4.1]{DMon}. Conditional on $p$ the lifted source law
+is unique. At the origin put $g(p)=\E_p U$, $a(p)=\E_p A$. These
+functions are continuous in $(z,p)$, with values in $[0,1]$.
+There are continuous positive functions $c,\rho$ on $J$ with
+$\rho<1/2$ such that
+\[
+ g(p)=0\quad\Longrightarrow\quad
+ a(p)\in\{0\}\cup\{c(z)\rho(z)^n:z\in E_n\}.
+\]
+For each of the listed values an invariant assignment law realizes
+that value and zero score simultaneously at every site. There is also
+a constant assignment with $g>0$ and $a>0$ throughout $J$.
+\end{lemma}
+
+\begin{proof}
+Use the arrow paths and offsets of \cite[Lemmas 3.1--3.2]{DMon}.
+We specify the change to the digit constraint and to the registers.
+Write $\Sigma_q(z)=\sum_{j\ge0}\rho(z)^j q_j$ with the digit mesh
+and the positive decreasing-in-residual calibration of that paper,
+so $\Sigma_q-\tau$ is strictly decreasing and every $\tau(z)$ can
+be expanded at its own $z$. Adjoin a bit $d$ to each digit. Require
+each path, after its initial offset, to read a pair of strings with
+\[
+ \exists z'\in J:\quad \Sigma_q(z')=\tau(z'),\qquad
+ d=0^\infty\quad\text{or}\quad
+ d=e_n\text{ for some }n\text{ with }z'\in E_n,
+\]
+where the digit equation is required in both cases and $e_n$ has its
+only one in position $n$. The extra closed relation excludes two ones,
+and a one at $n$ together with $z'\notin E_n$. It is effectively
+closed before and after compact projection. Every finite prefix is read
+in a bounded window. Apply the same vertically constant simulation of
+this effective planar shift as in \cite[Lemma 3.2]{DMon}. The common
+path construction there works for paired digits. The zero string is
+essential for closedness when active indices escape to infinity.
+
+Use \cite[Section 4, equations (4.1)--(4.6)]{DMon}, including $d$ in
+the simulator agreement and vertical copy tests. Reserve an invalid
+simulator code. In their notation adjoin a separate binary register
+$Y$ of conditional mean
+\[
+ [\alpha d]+\sum_b[\rho\,{\bf1}_{\{\text{arrow}=b\}}]Y'_{b}.
+\]
+Here primes read the previous layer at the indicated displacement
+and brackets are their multilinear correction for the Ising readings.
+Give $A$ conditional mean
+$\gamma\sum_o[{\bf1}_{\{\text{offset}=o\}}]Y'_o$.
+Use fresh draws for the added registers. These are the first digit
+recursion and its linear terminal read. To recall the parameter order,
+the two arrow bits alone determine the power needed to clear the
+inverse magnetization factor in $\rho$. Choose $\rho$ small first,
+then the mesh and simulation. The coefficient $\alpha$ clears the
+digit factors and $\gamma$ the offset factors. The defect coefficient
+can be shrunk after counting every bit in its finite window.
+The new alphabet adds no register parents depending on the simulator
+size. The same small rational prefactors give probabilities arbitrarily
+close to uniform, positive coefficients after clearing powers of
+$1+z$, and uniform rows at one, exactly as in the cited construction.
+Thus the integer realization and the uniform conditional contraction
+of \cite[Sections 4.2--4.3]{DMon} apply. Equivalently for invariant
+laws, use the directed entropy identity and the subcritical backward
+dependence bound there to obtain the unique register lift over the
+bare sheets. Disjoint source copies have independent lifts given their
+phases, by independent pure sheets and independent backward seeds.
+
+The current digit and arrow readings use different sheets from all
+earlier inputs of $Y$. Conditional on phases the affine recurrence
+therefore gives $a=\gamma\alpha\sum_{j\ge0}\rho^j d_j$ along the
+actual backward path, with $c=\gamma\alpha$. The original score
+remains a positive multiple of the sum of a squared digit residual
+and a positively weighted sum of defects over a backward cone.
+If it vanishes, the entire cone is clean. The copy checks make the
+projected letters at each planar position constant sufficiently far
+back. Translating back and taking a limit gives an admissible
+simulator configuration with these projected letters. The offset
+and path stay in the cone, so their two strings are the ones tested
+by the simulator. Uniqueness of the residual root gives $z'=z$.
+Common paths and averaging translates of a lift give simultaneous
+attainment. A constant invalid simulator code with $d=1$ everywhere
+gives the last assertion.
+\end{proof}
+
+\subsection{The exact unselected maximum}
+
+A reader vertex $v=(x,t)$ is in $\Z^2\times\Z$ with four parents
+$(x\pm e_i,t-1)$, $i=1,2$. Use the probability of a plus output
+\[
+ C(\eta)+b_v,\qquad C(\eta)=
+ \big(1+\exp(-2\kappa\textstyle\sum_i\eta_i)\big)^{-1},
+ \qquad \kappa=\beta J_r .
+\]
+Here $J_r$ is an integer large enough for
+\cite[Lemma 6.2]{DMon} on the entire window. Take $0\le b_v\le\delta(z)$,
+where $\delta$ is the strictly positive perturbation on $J$ in
+\cite[Section 7.1]{DMon}, reduced if necessary to leave strict positivity
+for both signs of the perturbation. For deterministic $b$ let
+$D_v(b)$ be the probability of disagreement at $v$ in the monotone
+coupling from all plus and all minus in the remote past. Equivalently
+it is the difference of the limiting plus probabilities. With common
+uniforms the upper spins decrease and lower spins increase as the
+starting date recedes. In particular $D_v$ is upper semicontinuous,
+as a decreasing limit of continuous functions of finite windows.
+
+\begin{theorem}[Stationary formula]\label{gate:formula}
+One finite-range integer model on $\Z^8$ with analytic zero-field
+pressure near $I$ and an odd one-site sign $S$ has unselected maximum
+\begin{equation}\label{gate:max}
+ M(z)=\max_{\nu}\int a(p_0)\,D_0\big((\delta(z)g(p_v))_v\big)\,d\nu(p),
+\end{equation}
+where $\nu$ runs over all translation-invariant laws of arrays of phase
+assignments, invariant under both reader translations and simultaneous
+internal translations. In particular $M(z)\ge c(z)\rho(z)^n m(\kappa)$
+on $E_n$, with $m$ the planar spontaneous magnetization. The value on
+the right is attained by an invariant Gibbs law, possibly below the
+maximum.
+\end{theorem}
+\begin{proof}
+At each reader vertex put a copy of Lemma~\ref{gate:score} with
+internal coordinates $h\in\Z^5$. In each fixed $h$ update two readers
+$X^1,X^2$ independently given their own parents and the same input
+$U$, with probabilities $C(\eta^i)+\delta U$. This is precisely the
+integer table of \cite[Section 7.1]{DMon}, with separate private
+letters. A free fair selector chooses $W=X^1$ or $-X^2$. Put $S=AW$.
+Swapping readers including private letters and toggling the selector
+preserves the summed tables and reverses $S$. By the directed entropy
+identity \cite[Proposition 5.1]{DMon} the source marginal is Gibbs,
+and the updates have their forward kernels given the whole source
+and strict past. Conversely these two properties suffice in an
+invariant law. The pressure adds logarithms of positive scalar row
+sums and a free bit to the ordered sheet pressures, hence is analytic.
+
+Fix the slice $h=0$. Given the phases, the pairs $(U_v,A_v)$ are
+independent between vertices. The slice entropy argument of
+Lemma~\ref{th:history} with the entire pair as reading shows that its
+law at $v$ is unchanged on conditioning also on the strictly earlier
+slice pairs and reader outputs, including lexicographic predecessors
+in its row. Indeed revealing all pairs first gives the sum of the
+one-pair conditional entropy and the two-reader kernel entropy as a
+lower bound per vertex. Revealing the pair and readers together in
+order gives the same kernel entropy and at most that pair entropy.
+Equality forces freshness. There is no assumption of independence
+within a pair. The marginal reader kernels after averaging are
+$C(\eta^i)+\delta g(p_v)$. Moreover
+\[
+ \E[S_v\mid p,\text{strict slice past}]
+ =a(p_v)\big(C(\eta^1)-C(\eta^2)\big).
+\]
+The common perturbation cancels before integration, even when $A$ and
+$U$ are correlated. Conditional on phases the expected difference on
+the right after removing $a$ is the difference of the two marginal
+plus probabilities at $v$. Bounding each by the extremal starts at
+every finite depth proves the upper bound.
+
+Conversely draw the phase array under any such $\nu$, lift the
+sources, and use independent innovations given the sources for the
+two readers in every slice. Start the first from plus and the second
+from minus in the remote past. Monotonicity gives simultaneous limits,
+equivariant under translations, with the required forward kernels.
+In each slice each reader separately integrates to the corresponding
+extremal start for the deterministic averaged schedule, by independence
+between source copies. Thus equality holds. The phase-law space is
+compact and the integrand nonnegative bounded and upper semicontinuous,
+so the maximum exists. For $z\in E_n$ use the simultaneous assignment
+of the lemma at all vertices. At zero bias $D_0=m(\kappa)$ by
+\cite[Lemma 2.3]{DMon}.
+\end{proof}
+
+\subsection{Spreading a sparse bias}\label{gate:spread}
+
+A parity class consists of the vertices with $x_1+x_2+t$ of a given
+parity. Reader dependence stays in one class. Say that a site is
+forced at level $h>0$ if $b_v\ge h$.
+
+\begin{proposition}[Bounded gaps in backward cones]\label{gate:bounded}
+Fix a parity class. Suppose every vertex in it has a forced ancestor
+at distance less than $L$ in the directed graph, allowing the vertex
+itself. Then $D_v(b)=0$ throughout that class, even for a deterministic
+nonperiodic schedule. The conclusion also holds if the hypothesis is
+imposed only on a sequence of complete terminal rows with bounded gaps
+extending indefinitely into the past.
+\end{proposition}
+\begin{proof}
+We first compare a block of $N\ge L$ updates ending at a row with
+the stated property, starting at any fixed entrance. Let $F$ be an
+increasing event on finitely many sites of its terminal row in this
+class. Write $P$ for its probability, and $q_i$ for the probability
+that terminal site $i$ is pivotal, meaning that changing it alone
+changes membership. Interpolate the biases in the block between the
+constant $s>0$ and $b$. All relevant uniforms are independent. There
+is a uniform $\epsilon>0$ below both output probabilities and below
+every increase in $C$ when a single parent changes from minus to plus.
+Use $s\le\delta$. Write $\partial_w P$ for the derivative in the
+additive bias at $w$.
+
+For each terminal $i$ choose a path from a forced ancestor $w(i)$.
+There are constants $c_N>0$, $B_N<\infty$, independent of the event,
+entrance and interpolation parameter, such that
+\[
+ \partial_{w(i)}P\ge c_N q_i,\qquad
+ \sum_w\partial_wP\le B_N\sum_i q_i .
+\]
+Indeed the derivative is the probability that pinning the output of
+$w$ first to minus and then to plus changes the event with the same
+remaining uniforms. This follows by integrating its threshold
+uniform first. Only a finite forward cone is affected. For the lower
+bound condition on all uniforms outside that cone. If pivotality of
+$i$ is possible, fix a witnessing pattern on the other terminal sites
+in the cone. Relay the pinned bit down the chosen path by taking each
+threshold in the interval between its two probabilities, fixing all
+off-path vertices in the cone identically in the two runs, with the
+prescribed terminal pattern. Each step has probability at least
+$\epsilon$, including after the earlier steps. For the upper bound
+a change of event implies that some $i$ in the terminal cone can be
+pivotal, by changing the differing terminal bits successively. Its
+witnessing terminal pattern can be produced under the unpinned law
+with probability at least $\epsilon^{V_N}$ given the outside uniforms,
+where $V_N$ bounds the number of vertices of any such forward or
+backward cone. Thus one can use $c_N=\epsilon^{V_N}$ and
+$B_N=V_N\epsilon^{-V_N}$ by counting ancestors. No conditioning on
+descendants outside the cone is needed since no edge leaves it before
+the terminal row.
+
+Each $w(i)$ is used at most $V_N$ times. The interpolation derivative
+is therefore at least
+\[
+ \big(hc_N/V_N-s B_N\big)\sum_i q_i .
+\]
+Choose $s$ small enough to make this nonnegative for every block
+length used. The terminal law dominates the law from the same
+entrance with constant additive bias $s$. Take successive terminal
+rows with separations in $[L,L+K]$, where $K$ bounds the gaps of
+eligible rows. Monotonicity composes these comparisons. From a minus
+entrance receding along those rows, the constant-bias process dominates
+a heat bath with a small constant positive magnetic field. Its lower
+limit dominates the zero-field upper trajectory at a single row by
+\cite[Lemma 2.3]{DMon}, using monotonicity from plus and uniqueness
+at positive magnetic field. More explicitly the two extremal limits
+at positive field agree on every finite set by the ordered coupling
+and equality of their one-site means.
+
+Thus the lower trajectory at each chosen row dominates the zero-field
+upper law. Coupling forward from such a row gives the same domination
+on every later finite space-time window. A disagreement at the tip
+requires an arbitrarily long backward path of minus spins in the lower
+trajectory. Its probability is bounded by the corresponding zero-field
+upper path probability, tending to zero by \cite[Lemma 6.2]{DMon}.
+\end{proof}
+
+\begin{corollary}[A binary test]\label{gate:binary}
+Fix $z$ outside $E$ and let $b_{\rm bad}=\delta g(p_{\rm bad})>0$
+for the constant invalid assignment in Lemma~\ref{gate:score}.
+If $M(z)>0$, there exists a stationary binary field $B_v\in\{0,1\}$
+and a rational $s>0$ such that
+\[
+ \E[B_0D_0(sB)]>0 .
+\]
+One can take $s$ arbitrarily small. Conversely if such a field exists
+at strength $b_{\rm bad}$ then $M(z)>0$. In particular no failure
+can be witnessed by a periodic phase array.
+\end{corollary}
+\begin{proof}
+For a deterministic schedule, $D_v\ge\epsilon D_w$ along each
+parent edge from $w$ to $v$, by the coupled update with a strict
+increase in its threshold. In a stationary law, the events $D_v>0$
+and $D_w>0$ consequently agree almost surely, by equal probabilities.
+Thus positivity is constant on each parity class almost surely.
+If a smaller stationary schedule has $D=0$ on a class, its lower
+law there agrees with its upper law and dominates the zero-field
+upper law by monotonicity. The larger schedule then also has $D=0$
+there by the minus-path argument of Proposition~\ref{gate:bounded}.
+All comparisons here are conditional on the deterministic schedules.
+
+In \eqref{gate:max} positive contribution off $E$ requires $g>0$
+and $D_0>0$. Take $B_v={\bf1}_{\{\delta g(p_v)\ge s\}}$ for any
+sufficiently small positive rational $s$. The event $B_0=1,D_0>0$
+has positive probability and the smaller schedule $sB$ must retain
+disagreement there. Conversely use the bad assignment at ones and
+a common zero-score assignment at zeros, independently of the binary
+field, using the invariant internal law in the lemma. Formula
+\eqref{gate:max} gives the claim. For periodic arrays any occupied
+parity class has bounded gaps in backward cones by periodicity and
+nearest-neighbor reachability, and contributions on all-zero classes
+vanish.
+\end{proof}
+
+\subsection{Spatially sparse persistent forcing}\label{gate:persistent}
+
+The comparison can use a positive field on a random spatial set.
+For a fixed parity class let $R$ be the set of spatial sites $x$
+such that every occurrence $(x,t)$ in the class has a forced ancestor
+at distance less than $L$. There is no bound on spatial holes in $R$.
+
+\begin{theorem}\label{gate:static}
+Under a stationary schedule, almost surely on $R\ne\varnothing$
+the entire class has zero disagreement. This holds simultaneously
+for all integer $L\ge1$ and positive rational forcing levels.
+\end{theorem}
+\begin{proof}
+Write $h$ for the forcing level. In a finite horizon compare $b$
+with a schedule of constant additive bias $s$ on $R$ after the first
+$L$ steps and zero elsewhere. At every comparator vertex $v$ with
+positive bias there is a forced ancestor $w$ in the horizon with
+\[
+ \partial_w P\ \ge\ c_L\,\partial_v P .
+\]
+Indeed fix the uniforms strictly after the row of $v$. An increasing
+terminal cylinder event becomes an increasing event on that row.
+There $\partial_vP$ is the pivotal probability. Apply the relay
+argument of Proposition~\ref{gate:bounded} over just the last
+$L$ rows up to $v$, conditioning on the entrance to those rows.
+Integrate the fixed uniforms and entrance. This comparison holds
+along the entire interpolation, and each $w$ is used at most $V_L$
+times. Thus $0<s<\min(\delta,hc_L/V_L)$ gives domination of the
+comparator on the terminal row, independently of the horizon.
+The comparator in turn dominates the alternating heat bath with
+small static magnetic field $H{\bf1}_R(x)$, $0<H<2s$, started from
+minus after the initial buffer, since the derivative of a heat-bath
+plus probability in the magnetic field is at most $1/2$.
+
+We justify selection by this static field even when it has no uniform
+positive lower bound on the whole plane. The law of $R$ is stationary
+under the even spatial sublattice, so average it with its translate
+by a single unit vector to obtain full spatial stationarity. A null
+event under the average is null under the original law. Take the
+expected square-box logarithmic partition functions per site for
+the planar Ising model at coupling $\kappa$ and field $H{\bf1}_R$,
+with plus and minus boundary conditions. The limits exist and agree:
+tile by smaller squares as in Proposition~\ref{prop:basic}, use
+stationarity for the expected free terms and the uniform surface bound
+for the removed edges. At a differentiability point of this common
+convex limit in $(0,2s)$, the finite-volume derivatives converge to
+the same value by bounding them between secants. Their difference
+dominates
+\[
+ \E\left[{\bf1}_{\{0\in R\}}
+   \left(\mu^+_{R,H}(\sigma_0)-\mu^-_{R,H}(\sigma_0)\right)\right],
+\]
+by monotonicity of the extremal boundary limits and stationarity.
+Hence the extremal means agree almost surely at every occupied site.
+For an ordered coupling of the two infinite-volume limits, the
+conditional heat-bath mean formula at an occupied site bounds its
+mean difference below by a strictly positive constant times the
+mean difference at each neighbor, by strict influence on the finite
+list of patterns. Iteration gives equality everywhere when $R$ is
+nonempty. The ordered coupling then gives equality of the laws.
+
+In the infinite alternating heat bath from minus, the law on an
+updated parity dominates the corresponding law in any finite square
+with fixed minus exterior, on tests supported in the square.
+The latter converges to the appropriate Gibbs marginal by positivity
+of the finite two-sweep transition matrix. Send time and then the
+square size to infinity. The unique static law dominates the zero-field
+plus law by boundary comparison from plus. This proves the requisite
+lower domination at each row. The same minus-path bound as before
+finishes the proof.
+\end{proof}
+
+In particular a stationary schedule periodic in time with arbitrary
+spatial disorder cannot contribute a false positive. For the binary
+test one can also exclude a different class with long temporal holes.
+If the binary field dominates an independent Bernoulli field of
+positive density in stochastic order, couple them in that order and
+use independent reader uniforms. The smaller schedule from minus
+averages at each step to the constant additive bias given by the
+density times the strength, by freshness of the Bernoulli variables.
+Its lower trajectory thus dominates the zero-field upper trajectory
+in the remote limit by constant positive field comparison. This time
+the domination is annealed, which suffices for the minus-path estimate
+on the joint space. It gives zero expected disagreement and hence
+almost sure coalescence for the larger field. Neither hypothesis covers
+all stationary schedules. A field constant in space with an independent
+fair bit on each date has arbitrarily long temporal gaps and cannot
+dominate a positive-density product field on space-time.
+
+\subsection{A finite pulse selects the whole plus phase}\label{gate:pulse}
+
+The time below is independent of the number of spins tested. We use
+the full alternating chain, retaining the previously updated parity
+at each half-sweep.
+
+\begin{lemma}[Uniform comparison under pins]\label{gate:pins}
+Fix $\kappa,H>0$. In $B_R=[-R,R]^2\cap\Z^2$ pin an arbitrary subset
+away from the origin to arbitrary common signs. Compare Ising laws at
+coupling $\kappa$ with field $H$ and minus exterior in the first law,
+zero field and plus exterior in the second.
+For all sufficiently large $R$, uniformly in the pins, the first
+plus probability at zero exceeds the second by at least
+$\tanh(H)/(2(1+e^{8\kappa}))$.
+\end{lemma}
+\begin{proof}
+Sample independently. Condition on the set where the two spins
+disagree and on the spins elsewhere. On that set the first spins have
+coupling $2\kappa$, field $H$ and minus exterior at the outer boundary.
+Edges to interior agreement sites cancel. Thus it suffices to show
+that on any induced subgraph containing zero the center mean in
+this last system is at least $\tanh(H)/2$. Indeed disagreement at
+zero has probability at least $1/(1+e^{8\kappa})$ by finite energy in
+the second sample, and on disagreement the difference of the plus
+indicators is the first spin.
+
+Expand each edge weight up to a constant as
+$1+w{\bf1}_{\{\sigma_i=\sigma_j\}}$, $w=e^{4\kappa}-1$.
+Wire exterior endpoints together. Open edges contribute $w$ each,
+a free component of $n$ interior vertices contributes $2\cosh(Hn)$
+and the wired component contributes $e^{-Hn}$. In a free component
+the mean is at least $\tanh H$. We show that connection from zero
+to the wire has probability tending uniformly to zero.
+
+On connection let $V_r$ count the wired vertices in $B_r$.
+For some integer $\lceil R/2\rceil\le r<R$ the number $k$ of open
+wired edges across that shell satisfies
+\[
+ 1\le k\le 4(V_{r+1}-V_r)\le C V_r(\log R)/R .
+\]
+Indeed $V_{\lceil R/2\rceil}\ge R/2$ by the path to the boundary,
+and telescoping log ratios uses $V_R\le(2R+1)^2$.
+Close these $k$ edges, choosing the first suitable shell.
+All $V_r$ interior wired vertices there become free, even if they
+split into several components. The ratio of old to new weight is at
+most $w^k\exp(-2HV_r)$. The image and the list of closed edges
+recover the input. Summing over lists bounds the connection probability
+by
+\[
+ e^{-HR/2}\sum_{k\ge1}
+ \big(C'R^2w\exp(-HR/(C\log R))\big)^k=o(1).
+\]
+This proves the asserted mean bound.
+\end{proof}
+
+\begin{theorem}[Finite pulse]\label{gate:finite}
+For every $\kappa,H>0$ there is a finite $T(\kappa,H)$ such that
+the alternating heat bath with field $H$ started from all minus
+after $T$ half-sweeps dominates the entire infinite-volume zero-field
+plus law in stochastic order. Either starting parity works.
+\end{theorem}
+\begin{proof}
+First recall censoring from minus in a finite volume with minus
+boundary. Relative to the field-$H$ Gibbs law the initial density is
+decreasing. Each single-site update sends a density to its conditional
+expectation given the other spins, preserving this property by
+attractiveness. Such an update raises the law in stochastic order,
+by nonpositive conditional covariance of the density with any
+increasing test. All subsequent kernels preserve order. Thus deleting
+any updates can only lower the final law. A half-sweep is a product
+of commuting single-site updates.
+
+Fix $R$ from Lemma~\ref{gate:pins} and color sites by the two residues
+modulo $2R+3$. Take one stage per color. During that stage evolve
+only in the radius-$R$ boxes about its centers, leaving frozen every
+center from an earlier stage. The boxes are nonadjacent. Run enough
+complete sweeps that in each box the central plus probability is within
+half the gap of the lemma of its equilibrium value, for any entrance,
+frozen exterior and earlier pins. There are finitely many cases, each
+with strictly positive full-sweep matrix on the unfrozen sites. Freeze
+the new centers for all subsequent stages.
+
+To compare on a finite test set, use a finite volume containing the
+boxes about all its sites. Process only centers belonging to the test
+set. Couple their values successively to a sample on this set from
+the zero-field plus law. Given the whole stage entrance the new draws
+at the centers are independent between boxes. Each plus probability
+is bounded below using minus exterior and the earlier pins.
+For the target law, reveal the centers of this color one at a time.
+Other centers of this color lie outside the box. Conditional on all
+previous revelations its plus probability is bounded above by using
+plus exterior and the revealed pins inside, by the Gibbs property.
+The earlier coupled pins in the first chain are at least those in
+the target. Monotonicity and the strict gap thus permit an ordered
+coupling at each reveal, preserving the conditional draws of the
+first chain. This proves domination for the censored evolution.
+Restore the deleted updates and then remove the minus exterior by
+monotonicity. The total stage length is independent of the test set.
+\end{proof}
+
+\begin{corollary}\label{gate:slabs}
+For any $L,h$ there is a finite length $N$ such that a slab of $N$
+complete rows in one class, every vertex having a forced ancestor
+within $L$ steps at level $h$, gives lower domination of the
+zero-field upper row at the end of the slab. Arbitrarily far past
+occurrences suffice for zero disagreement on the class.
+\end{corollary}
+\begin{proof}
+Discard the first $L$ rows for the comparator. The derivative
+comparison in Theorem~\ref{gate:static} applies to all the remaining
+rows with the same fixed $s>0$, independent of slab length.
+Use $N=L+T(\kappa,s)$ and the finite pulse theorem, then propagate
+domination by monotonicity. Slabs arbitrarily far back give domination
+on every finite space-time window, so the minus-path estimate applies.
+\end{proof}
+
+In particular a spatially constant sequence of independent fair
+temporal bits suffices. More generally an ergodic temporal process
+whose support contains a nonzero periodic sequence has the required
+slabs, since every needed finite word has positive probability and
+recurs arbitrarily far back.
+
+\subsection{A single exceptional set and a finite test}\label{gate:obstruction}
+
+Fix the reader coupling $J_r$ on the whole window independently of
+the sets $E_n$. Fix rational $s_*>0$ small enough to keep both
+probabilities strictly positive on the window for additive biases
+in $[0,s_*]$. We can shrink $\delta$ to be below $s_*$. Define
+\[
+ \Phi(z,s)=\max_{B\ {\rm stationary}}\E[B_0D_0(sB)],
+ \qquad
+ W=\bigcup_{j\ge1}\{z\in J:\Phi(z,2^{-j}s_*)>0\}.
+\]
+Here $B$ is binary. This set depends only on the reader. In particular
+it does not depend on the digit simulation. Maxima exist by compactness.
+
+\begin{lemma}[Quantitative comparison]\label{gate:quant}
+Write $\pi_l$ for the zero-field upper minus-path probability of
+length $l$ and $V_l$ for the number of vertices in a backward cone
+through depth $l$. For arbitrary deterministic $0\le b\le b'\le s_*$
+and any $l\ge1$,
+\[
+ D_v(b)\ \ge\ \epsilon^l V_l^{-1}\big(D_v(b')-\pi_l\big),
+\]
+where $0<\epsilon<1$ bounds single-parent increases from below.
+In particular the existence of a positive test at any strength
+persists at all smaller positive strengths.
+\end{lemma}
+\begin{proof}
+Disagreement for $b'$ requires a lower minus path of length $l$.
+The lower trajectory for $b$ has at least this path probability,
+whereas its upper trajectory has path probability at most $\pi_l$.
+Thus the sum of $D_w(b)$ over the cone is at least
+$D_v(b')-\pi_l$. Propagate each marginal discrepancy to the tip by
+strict influence. For the last assertion multiply by $B_v$ and
+integrate, taking $l$ large by \cite[Lemma 6.2]{DMon}.
+\end{proof}
+
+\begin{theorem}[Obstruction and exact heights]\label{gate:exception}
+Let $O$ be the positive locus of \eqref{gate:max}. Then
+\[
+ E\cup(W\cap\overline E)\ \subseteq\ O\ \subseteq\ E\cup W .
+\]
+At every $z\notin W$ the maximum is exactly
+\[
+ M(z)=m(\kappa)c(z)\max\big(\{0\}\cup\{\rho(z)^n:z\in E_n\}\big).
+\]
+If $n$ is the first active index and an invariant Gibbs law has mean
+at least $M(z)-e$, then except on phase probability at most
+$e/((1-\rho(z))M(z))$, its origin class has identically zero bias
+and its origin height is $c(z)\rho(z)^n$.
+\end{theorem}
+\begin{proof}
+Outside $W$, on each class with any positive bias there is almost
+surely no disagreement. Indeed threshold at each dyadic strength and
+use Lemma~\ref{gate:quant} at the occupied sites, then use the
+stationary propagation of Corollary~\ref{gate:binary}. On a zero class
+the discrepancy is $m(\kappa)$ and Lemma~\ref{gate:score} applies.
+This proves the upper bound with equality by simultaneous attainment.
+On the exceptional phase event in the stability statement the
+integrand is at most $\rho(z)M(z)$. The upper bound argument of
+Theorem~\ref{gate:formula} applies to each Gibbs law separately,
+giving the claimed probability estimate.
+
+Now take $z\in W\cap\overline E$ and $s$ with $\Phi(z,s)>0$.
+By uniform continuity in Lemma~\ref{gate:score}, choose $z'\in E_n$
+for some $n$ so close to $z$ that every assignment with zero score at
+$z'$ has $\delta(z)g(z,p)\le s$. Use the simultaneous assignment law
+at $z'$ with marker $n$. At $z$ its marker still gives
+$a=c(z)\rho(z)^n$ since the path digits are unchanged. Put this same
+assignment at the ones of a maximizing $B$ independently of $B$,
+using an invariant simultaneous zero-score assignment at $z$ at
+the zeros. The actual bias is bounded by $sB$. Hence for every $l$
+\[
+ M(z)\ge c(z)\rho(z)^n\,\epsilon^l V_l^{-1}
+                    \big(\Phi(z,s)-\pi_l\big).
+\]
+This is positive for sufficiently large $l$.
+\end{proof}
+
+In particular, for the fixed reader on $\exp(-I)$, the construction
+works for all effective $F_\sigma$ requests if and only if it works
+for both of two specific dense requests. Take fugacities in $\Q$ and
+in $\sqrt{2}+\Q$, respectively, restricted to the window. Both
+are uniformly enumerable unions of effectively closed singletons
+intersected with the window. At any point of $W$ in the window at
+least one of the two requests would fail. This is a restriction on
+the construction in Theorem~\ref{gate:formula}.
+
+There is also an exact union formula after a small change of model.
+Take an independent second copy of the score source with every
+$E_n=J$, using the same internal axes, and denote its marker sign
+by $A'$. Replace $(U,A)$ by $(UA',AA')$. Conditional on both
+assignments the means become $(ga',aa')$, where $a'=\E A'$ in the
+second source at those phases. The entropy proof works unchanged.
+Positive height at zero bias still requires $z\in E$, and each
+requested index is attained with the second marker at zero index.
+At any $z\in W$, use the invalid constant assignment at the ones of
+$B$ and the second marker at a fixed index so large that the resulting
+bias is at most $s$ there. Use zero score at the zeros. The same
+quantitative comparison gives positive mean. Thus the modified model
+has ordering locus \emph{exactly} $E\cup W$, with analytic zero-field
+pressure and the same dimension.
+
+\begin{proposition}[Finite criterion]\label{gate:boxes}
+For $N\ge1$ let $Q_N=[-N,N]^3\cap\Z^3$. For a binary word on this
+box use constant opposite entrances on the bottom row and let
+$D^N_v$ denote the resulting disagreement with strength $s$.
+At every missing spatial parent supply plus to the upper run and
+minus to the lower. Put
+\[
+ F_N(z,s)=\max_{B\in\{0,1\}^{Q_N}}
+             |Q_N|^{-1}\sum_{v\in Q_N} B_v D^N_v .
+\]
+Then $\Phi(z,s)=\inf_N F_N(z,s)=\lim_N F_N(z,s)$.
+In particular $W$ is effective $F_\sigma$. It is empty on a compact
+computable subinterval $K$ if and only if for every $j,k\ge1$
+there is a single finite box with free opposite inputs such that
+\[
+ \max_{z\in K} F_N(z,2^{-j}s_*)<2^{-k}.
+\]
+\end{proposition}
+\begin{proof}
+For free opposite inputs, restriction of a stationary schedule gives
+the upper bound $\Phi\le F_N$ by monotonicity at the boundary.
+Extend a maximizing word periodically in all
+coordinates and take the uniform translate law $\nu_N$. For each
+fixed depth $r$,
+\[
+ F_N\le\int B_0D^{[r]}_0(sB)\,d\nu_N+O(r/N)
+\]
+where the bracket denotes opposite starts $r$ steps back in infinite
+space. This follows by discarding a boundary collar and shortening
+the history. Along a subsequence realizing the upper limit take a
+weak limit of $\nu_N$, invariant under every translation. The integral
+passes to the limit for fixed $r$, even if $z$ varies along the
+subsequence and converges. Then send $r$ to infinity by bounded
+convergence.
+
+The finite maxima are computable continuous functions by finite
+sums. Thus $\{\Phi\ge2^{-k}\}$ is effectively closed for each fixed
+dyadic test strength by the free boundary formula. The same
+subsequence argument with maximizing $z_N\in K$ gives the uniform
+criterion, since every limit point belongs to $K$.
+\end{proof}
+
+\subsection{A dichotomy at vanishing strength}\label{gate:dichotomy}
+
+A failure of the comparison would have to persist at almost full
+forcing density with almost maximal disagreement. More precisely,
+\begin{theorem}\label{gate:jump}
+For the stationary binary test one has
+\[
+ \lim_{s\downarrow0}\Phi(z,s)=m(\kappa){\bf1}_W(z).
+\]
+When $z\in W$, for each $\eta>0$ a single stationary schedule of
+density at least $1-\eta$ gives lower limit at least
+$(1-\eta)m(\kappa)$ as $s\downarrow0$.
+\end{theorem}
+
+\begin{proof}
+Work on the class of the origin with its parity-preserving translation
+group $G$. First consider an ergodic schedule on this class. With
+common independent uniforms, the remote lower histories at strength
+$s$ decrease as $s\downarrow0$. Their limit is a zero-field forward
+history. Indeed each spin in a countable decreasing sequence stabilizes,
+and the current uniform is independent of earlier spins and has no
+atom at a zero-field threshold. The limit is $G$-ergodic as a factor
+of the ergodic schedule times an independent Bernoulli shift.
+Here one can use the mixing of the Bernoulli shift, first on cylinder
+functions, to get ergodicity of the product.
+
+We recall why any such ergodic zero-field forward history is one
+of the two pure alternating histories. Keep the most recently updated
+spin on each spatial site, making a full plane at each date. Its law
+is stationary under even spatial translations and recurs after two
+half-sweeps. In either update the entropy per site plus $\kappa$
+times the expected edge-product sum per site cannot decrease.
+Indeed the retained parity has unchanged entropy rate. Per updated
+site the remaining entropy term, in units of one parity cell, is
+the conditional entropy of its spin given all retained spins and
+lexicographically earlier updated-parity spins. This formula follows
+by the chain rule in boxes, bounding from below by conditioning on
+the entire indicated past and from above by any fixed past window
+away from the boundary, then increasing the window. Each edge touches
+one updated site. Thus the gain per cell is the expected relative
+entropy of the old conditional spin distribution with respect to its
+heat-bath law, since after refresh the conditional distribution equals
+that law. Two steps return to the same value. Equality forces the
+product conditional on each updated parity already before its refresh,
+by successive conditioning on finite lists. Both steps therefore
+preserve the full-plane law, and it has the two Gibbs conditionals.
+These imply the finite-volume Ising specification by successive
+single-site odds and positivity.
+
+By the planar classification \cite[Section 2.4, (I1)]{DMon} this
+law is a mixture of the plus and minus states. The forward kernels
+then give the corresponding mixture of the two entire histories by
+starting at the beginning of any finite window. Both history laws
+are $G$-invariant, so ergodicity leaves just one.
+
+Now take $z\in W$. Restrict a witness at strength $s_0$ to the
+origin class and choose a $G$-ergodic component with
+$\E[B_0D_0(s_0B)]>0$. Thicken the occupied set forward by $L$ steps,
+writing $B^{(L)}_v=1$ if there is an occupied ancestor within $L$
+steps, including $v$. Its density tends to one. Indeed the event
+of having any occupied ancestor propagates along each edge, so by
+stationarity it agrees almost surely across every edge. It has
+positive probability and is invariant modulo null sets on the
+connected class. Apply ergodicity.
+
+For each fixed $L$ the lower history at $s_0B$ dominates on each
+single row the lower history at $sB^{(L)}$ for sufficiently small
+$s$. This follows from
+the derivative comparison of Theorem~\ref{gate:static}, with a buffer
+of $L+1$ initial updates for the smaller schedule. We only need
+single rows. If the vanishing-strength limit for the thickening
+were the plus history, the lower row at $s_0B$ would dominate the
+zero-field plus row after averaging. From that row one may discard
+all future biases for a lower bound, using fresh uniforms. This gives
+domination on every finite space-time window and contradicts the
+witness by the minus-path estimate. Thus the limit is the minus
+history.
+
+Under the common uniforms this limit dominates the zero-field remote
+minus start and has the same one-site means. It therefore equals that
+start almost surely, independently of the schedule. Likewise the
+upper start tends to the zero-field plus start, uniformly in one-site
+probability over schedules, by sandwiching between zero field and
+a finite plus start with constant bias $s$, then sending $s$ to zero
+before increasing the horizon. Consequently
+\[
+ \lim_{s\downarrow0}\E[B^{(L)}_0D_0(sB^{(L)})]
+     =\Pr(B^{(L)}_0=1)m(\kappa).
+\]
+Use an independent translated copy on the other class to obtain full
+stationarity, and send $L$ to infinity. The uniform upper-start
+bound and the zero-field minus lower bound give the matching upper
+limit for $\Phi$. Outside $W$ the test is identically zero by
+Lemma~\ref{gate:quant}.
+\end{proof}
+
+\begin{corollary}[One fixed accuracy]\label{gate:fixed}
+On the compact window $K=\exp(-I)$ put
+$m_*=\min_{z\in K}m(-J_r\log z)>0$.
+The fixed reader realizes all requests by Theorem~\ref{gate:formula}
+if and only if for arbitrarily large $j$ there is a finite $N$ with
+\[
+ \max_{z\in K}F_N(z,2^{-j}s_*)<m_*/2.
+\]
+One may even restrict the box maximum to words having at least
+$99\%$ ones.
+\end{corollary}
+\begin{proof}
+If $W$ misses $K$, Proposition~\ref{gate:boxes} gives the unrestricted
+bound at every $j$. Otherwise at a fixed point of $W\cap K$ choose
+the schedule of Theorem~\ref{gate:jump} with
+$\eta=m_*/1000$. For all sufficiently large $j$ the expected forced
+disagreement exceeds $3m_*/4$. In every box the expected fraction of
+zeros is at most $\eta$. Discarding words with more than $1\%$ zeros
+costs at most $100\eta$ in the expectation of the box score, by
+Markov's inequality and the unit bound. The opposite boundary box
+score dominates the restricted infinite-history average, so a retained
+word beats $m_*/2$ in every box. Apply Theorem~\ref{gate:exception}
+with the two dense requests.
+\end{proof}

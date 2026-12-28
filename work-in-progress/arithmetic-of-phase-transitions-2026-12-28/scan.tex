@@ -1,0 +1,225 @@
+\section{One interaction scanned in temperature}\label{sec:scan}
+
+Fix a rational interval $I=[b_0,b_1]$, $0<b_0<b_1$, and write
+\[
+ t=t(\beta)=\frac{1}{1+e^\beta},\quad
+ J_I=t(I),\quad b(t)=\log((1-t)/t).
+\]
+A bit with energy equal to its value has mean $t$. All observables
+are fixed as $\beta$ varies. For the invariant zero-field Gibbs measures
+$M_\beta$, an integer one-site observable $G$ and a vector of one-site
+signs $S$ set
+\[
+ H(\beta)=\max_{\mu\in M_\beta}\mu G,\qquad
+ R^G_\beta=\{\mu S:\mu\in M_\beta,\ \mu G=H(\beta)\}.
+\]
+This two-stage experiment selects a face. The unselected experiment
+uses all of $M_\beta$.
+
+\begin{theorem}[A temperature scan with a fixed selector]\label{scan:main}
+Let $F\subset I\times(-1,1)^m$ have nonempty compact convex fibers.
+The following are equivalent.
+\begin{enumerate}
+\item $F$ is effectively closed in the ambient closed box.
+\item $F_\beta=R^G_\beta$ for a finite computable interaction with
+computable $H$ on $I$.
+\item $F_\beta=R^G_\beta$ for one finite nonnegative integer interaction
+on $\Z^9$ of the range in Theorem~\ref{th:bodies}, with
+$H(\beta)=\beta^2$ and zero-field pressure analytic near $I$.
+\end{enumerate}
+In (3) the signs can be reversed simultaneously by a symmetry of the
+interaction. The selector, up to a constant, reverses with them.
+The quadratic is the right field derivative. In fact the left derivative
+for the selector below is $-2C-\beta^2$. We do not prescribe
+the log partition function along the temperature axis.
+\end{theorem}
+
+For necessity use the effectively closed graph of joint $(G,S)$
+means from Proposition~\ref{prop:basic}, intersect with the equality
+to $H$ and project. Computability of $H$ means a uniform procedure
+on inputs given by names. Without this condition equality to a maximum
+need not be an effective closed test, as Theorem~\ref{th:lex} illustrates.
+
+\subsection{A uniform calibration}\label{scan:calibration}
+
+\begin{lemma}\label{scan:uniform}
+Fix a rational subspace $V\subset\R^l$, rational $0<\rho<1/100$
+and rational $\epsilon>0$. Before receiving any bodies one can compute
+functions $c_k$ on $J_I$, $k\ge1$, with
+\[
+ 0<c_k\le1,\qquad \|c_k-1\|_{C^2}<\epsilon
+\]
+uniformly computable with their first two derivatives in $t$. Given
+any uniformly effectively closed sequence of symmetric compact convex
+bodies $B_k$ satisfying
+\[
+ V\cap[-8\rho,8\rho]^l\subset B_k\subset
+ V\cap[-1+8\rho,1-8\rho]^l,
+\]
+one finite integer model and one index $k$ give the entire unselected
+sign body $c_k(t)B_k$ at every $\beta\in I$. The model has the symmetry,
+range and analyticity stated in Theorem~\ref{scan:main}.
+\end{lemma}
+\begin{proof}
+For the upper binary recursion let $U_n(s)$ be its success probability
+from ones $n$ steps back. This is a polynomial of degree at most
+$D_n=65n(22n+1)^6$. Exposing the cone in time order uses at most
+this many binary tests of affine probabilities. On
+$[1-\sigma_0,1]$, $\sigma_0=1/(260C_0)$, the marked path estimate gives
+\[
+ \|U_{n+1}-U_n\|_\infty\le (4/3)4^{-\lceil n/50\rceil}\quad(n\ge1).
+\]
+At one the recursion is exact. By Markov's polynomial inequality on this
+interval a derivative of order $j\le2$ costs at most
+$(2D_{n+1}^2/\sigma_0)^j$ times this bound. The tails are effectively
+summable. Thus $u$ is computably $C^2$ up to one, with $u(1)=1$.
+
+In Lemma~\ref{th:normal} use a rational compact interval inside
+$(0,1/2)$ enclosing $J_I$. In the $t$ variable $T=1-[4t(1-t)]^N$
+tends to one in $C^2$ there. For fixed $k,\delta$ the function $X_J$
+tends in $C^2$ to $1/(1+\delta)$ there, since $z=t/(1-t)$ is bounded
+away from one and derivatives of $z^{4J}$ of order at most two tend
+uniformly to zero. Choose $\delta$ sufficiently small, then $N$ large,
+then $J$ large for each $k$. This gives $s_k$ as close to one in
+$C^2$ as required, in $[1-\sigma_0,1]$ and above
+$1-\rho/(260C_0)$. The global positivity proof still works with these
+fixed $\delta,N$ as $J$ increases. Include the uniform derivative tests
+in the finite search, using rational functions on the enclosing interval.
+The spectator magnetization $m'$ also tends to one in $C^2$ as its
+integer coupling grows, by its eighth-power formula. Consequently
+\[
+ c_k(t)=m'(\beta)s_k(z)u(s_k(z))
+\]
+has the required accuracy by the chain rule and the preceding effective
+bounds.
+
+Use $a=0$ and the same finite grid in $V$ for every $k$. In
+\eqref{th:discrepancy} use $B_k$ as the target and replace the factor
+$s u_*$ by one. The floor construction now needs no preliminary
+expansion. Use the single marker cover and select $k$ exactly as before.
+For each temperature separately divide the nonspectator means by
+$s u_*$. The upper bound on the normalized conditional vote is one
+and on incorrect proposals it is $p/u_*\le\rho$, since $p\le\rho/2$.
+The reverse-inclusion argument gives precisely $B_k$ after division.
+Multiplication by the spectator spin gives the stated body by symmetry.
+All sheets are ordered on an open interval containing $I$, and the same
+positive polynomial normalizes all rows there. The case $V=0$ uses
+fair signs.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{scan:main}]
+Write $h(t)=C+b(t)^2$. On $J_I$, $b>0$, $b'<0$, $b''>0$.
+Choose an integer $C$ large enough that all tangent lines to $h$ are
+above two throughout $J_I$. Fix a sufficiently small $C^2$ tolerance
+so for every calibration in Lemma~\ref{scan:uniform} the functions
+$h_k=h/c_k$ have
+\[
+ h_k''\ge 2a>0,\qquad
+ L_{k,x}(t)=h_k(x)+h_k'(x)(t-x)>1\qquad(x,t\in J_I)
+\]
+with common rational $a$. This is possible by compactness. Require also
+$c_k\ge1/2$ and a tolerance small enough that $y/c_k(x)$ stays uniformly
+in the open sign cube for every $(b(x),y)\in F$. Compactness supplies
+a positive margin. Take an integer $N$ large enough that the two
+coefficients of $L_{k,x}/N$ lie in $[-1/2,1/2]$, using the same
+uniform bounds. Now choose a sufficiently small $\rho$ and apply
+Lemma~\ref{scan:uniform} in the full space of dimension $m+2$.
+Take $B_k$ to be the convex hull of
+\[
+ \left\{\left(\frac{h_k(x)-xh_k'(x)}N,\frac{h_k'(x)}N,
+                        \frac{y}{c_k(x)}\right):(b(x),y)\in F,\ x\in J_I\right\},
+\]
+its negative and a centered cube of radius $8\rho$. Require
+$16N\rho<1/2$. The bodies meet the bounds in the lemma and are uniformly
+effectively closed by compact projection of finite convex combinations.
+All tolerances and coefficient bounds were chosen before the grid and
+the cover.
+
+Denote the first two signs by $A,B$. Add one independent bit $D$ of
+energy $D\in\{0,1\}$ and use
+\[
+ G=N(A+DB)-C .
+\]
+Given all other variables the bits have their product Gibbs law, so the
+expectation uses exactly the multiplier $t$. The unshifted value on a
+positive generator is $c_k(t)L_{k,x}(t)$, with deficit at least
+$c_k(t)a(t-x)^2$ from $h(t)$. The negative generators and cube have a
+uniform strictly positive deficit. Thus only $x=t$ contributes on the
+maximizing face, where the final coordinates are exactly $y$.
+Convexification preserves each fiber. The independent bit adds the
+analytic pressure $\log(1+e^{-\beta})$ and the symmetry leaves it fixed.
+\end{proof}
+
+\begin{corollary}[No width gap required]\label{scan:gap}
+For this selected scan with computable $H$ the half-widths of a sign
+are precisely the functions $f:I\to[0,1)$ with effectively closed
+hypograph in $I\times[0,1]$. The positive loci are exactly the effective
+$F_\sigma$ sets, and with a common positive gap exactly the effectively
+closed sets.
+\end{corollary}
+\begin{proof}
+Project pairs as in Corollary~\ref{cor:fsigma}. For sufficiency take
+$F_\beta=[-f(\beta),f(\beta)]$ and use the same dyadic heights as there,
+using height $1/2$ for a single closed set. Compactness and finite
+energy give strict separation from one.
+\end{proof}
+
+\subsection{Stability and actual small fields}\label{scan:stability}
+
+Write $c=c_k$ for the chosen calibration. For $r>0$ let $F[t,r]$
+be the convex hull of all $F_{b(x)}$ with $x\in J_I$, $|x-t|\le r$.
+This compact enlargement accounts for the possible discontinuity of
+the diagram. Let $L$ bound $|c'|/\min c$ on the interval.
+If $\mu\in M_\beta$ loses at most $\eta$ in $G$, then
+\begin{equation}\label{scan:mod}
+ \dist_\infty(\mu S,F[t,r])
+ \le L\sqrt{2\eta/a}+
+       2\eta\left(\frac{2}{ar^2}+\frac1{d_0}\right),
+\end{equation}
+where $d_0>0$ is a common lower bound on the deficit of negative
+generators and the cube. Indeed decompose into the scaled generators
+of the proof. The positive part has integral of $(x-t)^2$ at most
+$2\eta/a$, and the other part has mass at most $\eta/d_0$. On the
+near positive part replace $c(t)y/c(x)$ by $y$, using Cauchy--Schwarz.
+Replace every remaining point by any member of $F_\beta$ at cost at
+most two per unit mass. This gives \eqref{scan:mod}. Uniform errors
+$\delta$ in the objective on the same set add at most $2\delta$ to the
+loss of an approximate maximizer. For Hausdorff Lipschitz fibers with
+constant $K$ in $t$, direct comparison to $F_\beta$ gives the stronger
+bound $(L+K)\sqrt{2\eta/a}+2\eta/d_0$.
+The exponent cannot generally improve. Near a rational interior $t_0$
+take singleton reports $y=x-t_0$. At $t_0$ the nearby positive generators
+lose $O((x-t_0)^2)$ by Taylor's theorem while their report error is
+of order $|x-t_0|$. With an extra interval of reports available only at
+$t_0$, approaching $t_0$ from outside shows why a uniform vanishing error
+relative to the exact fiber is impossible in general.
+
+There is an operational limit using genuine fields. At fixed $\beta$
+write $P_\beta(W)=P(-\beta E+W)$ and
+\[
+ D_r(v)=\frac{P_\beta(r(G+v\cdot S))-P_\beta(0)}r,\qquad
+ D_0(v)=\max_{\mu\in M_\beta}\mu(G+v\cdot S).
+\]
+As $r\downarrow0$ convergence is locally uniform by common Lipschitz
+bounds and Proposition~\ref{prop:basic}. Every limiting report of
+equilibria for $r(G+v_r\cdot S)$ with $v_r\to0$ belongs to $R^G_\beta$,
+by upper semicontinuity of entropy and the maximizing inequality against
+each member of $M_\beta$. Conversely for $y\in R^G_\beta$ minimize
+$D_r(v)-y\cdot v+\|v\|_2^2/2$. The minimizers $v_r$ stay bounded by
+the Lipschitz estimate. The limiting objective has unique minimizer
+zero since $y\in\partial D_0(0)$. Hence $v_r\to0$ and
+$y-v_r\in\partial D_r(v_r)$, which is the actual report set there.
+In fact $\|v_r\|_2^2/2\le D_r(0)-D_0(0)$ since $D_r\ge D_0$.
+This uses adjustable $o(r)$ transverse fields. We make no assertion
+that a fixed ray recovers the whole face.
+
+If each pressure value has error at most $e$, the secant error is at
+most $2e/r$, sharp for opposite errors. Include the surface estimate of
+Proposition~\ref{prop:basic} in $e$. A forward difference of $D_0$ at
+zero with increment $s$ in a unit direction has error at most
+$(2\omega(r)+4e/r)/s$ when computed using noisy $D_r$, where
+$\omega(r)=\sup_{\|v\|_2\le1}(D_r-D_0)(v)$ and $0<s\le1$. This
+compares secants. There is no general effective convergence rate for
+the resulting support estimates as the increments go to zero in order.
+A constant fiber with noncomputable right-c.e.\ upper endpoint would
+then have a computable endpoint.

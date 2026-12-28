@@ -1,0 +1,69 @@
+\section{A planar obstruction for separate phase registers}\label{sec:strips}
+
+Can the independent sheet registers be placed in disjoint strips
+of the plane? The following obstruction also applies to wandering
+supports and interacting registers. Its hypothesis concerns a symmetry
+of each register separately.
+
+\begin{theorem}[Cuts and independent reversals]\label{strip:cuts}
+Consider a bounded finite-range finite-alphabet interaction. Let $g$
+act by sitewise involutions, supported on $D$, preserving each
+energy term. Suppose finite sets $A_i$ increase to $D$ and each
+interaction meets sites of $D$ in at most two consecutive shells,
+where the shells are $A_1,A_2\setminus A_1,\ldots$. Write $c_i$ for
+the sum of the oscillations of terms meeting both $A_i$ and
+$D\setminus A_i$. For any Gibbs law at inverse temperature $\beta$
+and any local function $F$ meeting $D$ only inside $A_1$,
+\[
+ |\mu F-\mu(F\circ g)|\le
+       2\|F\|_\infty\prod_{i=1}^n\tanh(\beta c_i/2)
+       \qquad(n\ge1).
+\]
+In particular every Gibbs law preserves $g$ if
+$\sum_i\exp(-\beta c_i)=\infty$.
+\end{theorem}
+\begin{proof}
+Condition on the exterior of $A_n$ and partition its fillings into
+orbits under independent reversals on the first $n$ shells.
+Given the orbit use uniform orientation bits reweighted by their
+Boltzmann weights. Stabilizers cause no problem since each filling
+has the same number of preimages. Fix exterior orientation zero.
+A term contained in one shell on its active coordinates is unchanged.
+A term crossing cut $i$ depends only on the XOR of the two adjacent
+orientations, since flipping both leaves it fixed. These $n$
+relative bits are bijective coordinates and hence conditionally
+independent. The absolute bias of the $i$th sign is at most
+$\tanh(\beta c_i/2)$ by its two energies. Their product is the
+first orientation sign, which determines the sign of $F-F\circ g$
+relative to the orbit representative. Integrate the resulting bound.
+The series condition kills the product, also after discarding any
+finite initial set of cuts to accommodate a larger test.
+\end{proof}
+
+For a strip in $\Z^2$ take $A_i$ between rows $-Li$ and $Li$,
+with $L$ greater than the range. Bounded width gives bounded $c_i$.
+Even width $o(\log(2+|t|))$ on row $t$ suffices, since only a
+bounded collar of each cut enters $c_i$. The same argument applies
+if a register uses one component of a site alphabet.
+
+Here is a version allowing stationary routing. Suppose supports
+$D_j$, $j\in\Z$, have a stationary law with horizontal shifts
+relabelling $j$ by that shift and vertical shifts preserving the
+index. If each site belongs to at most $K$ supports, then
+\[
+ \E |D_0\cap(\Z\times\{t\})|
+       =\sum_j\Pr((0,t)\in D_j)\le K.
+\]
+Each row section is almost surely finite. By Fatou's lemma the
+liminf of the sum of the sizes of the two cut collars is finite
+almost surely. Thus infinitely many cuts have bounded cost, and
+the theorem applies simultaneously to every channel for almost
+every routing. For a routing in the spin system itself this use
+requires the conditional law at fixed routing to have the stated
+Gibbs and symmetry properties.
+
+In particular separate bare sign phases cannot be supplied by such
+channels. The argument also applies to a bare base recovered by
+the directed entropy identity. It places no restriction on an
+architecture without individual reversals or with unbounded overlap.
+A general planar realization of the ordering theorem remains open.

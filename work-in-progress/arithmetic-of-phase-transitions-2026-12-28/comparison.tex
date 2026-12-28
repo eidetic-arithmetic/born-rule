@@ -1,0 +1,91 @@
+
+\section{Quantitative comparisons between experiments}\label{sec:comparison}
+
+\subsection{Uniform approximation without selection}
+
+The exact zero-set obstruction does not prevent uniform approximation.
+Let $K_t$ be any Hausdorff-continuous family of nonempty symmetric
+compact convex subsets of the closed sign cube on $J_I$. Extend it
+constantly past the endpoints to $[0,1]$. Use maximum norm for points
+and its induced Hausdorff metric for bodies. Choose symmetric rational
+polytopes $B_j$ in the open cube, with nonempty interior, approximating
+$K_{j/n}$ within $\delta$ for $0\le j\le n$. This is possible by shrinking,
+taking rational approximations of finite nets together with their
+negatives and adding a small cube to the convex hull. In
+Lemma~\ref{scan:uniform} use the constant sequence of products
+$\prod_{j=0}^n B_j$, taking $\rho$ sufficiently small and
+$1-c(t)\le\delta$. If $\widetilde K_t$ is the Bernstein readout and
+$X\sim\operatorname{Bin}(n,t)$, then
+\[
+ d_H(\widetilde K_t,K_t)
+ \le 2\delta+\E\,d_H(K_{X/n},K_t).
+\]
+Indeed the product permits independent choices of all the mean blocks,
+so the result before scaling is a weighted Minkowski sum. Compare
+each summand with the corresponding copy of $K_t$ and use convexity.
+The last expectation tends uniformly to zero by uniform continuity
+and $\E(X/n-t)^2\le1/(4n)$. For Lipschitz constant $L$ it is at most
+$L/(2\sqrt n)$. This is an existence result even for noncomputable
+continuous profiles. The finite approximations need not form a
+computable sequence. Conversely uniform Hausdorff limits of these
+readouts are continuous, symmetric and convex by \eqref{ord:body}.
+
+For fixed $n$ the map $B\mapsto\{c(t)P_w(t):w\in B\}$ is nonexpanding
+in Hausdorff distance, since the evaluation weights are probabilities
+and $0<c\le1$. An additional calibration error bounded by $\delta$
+costs at most $\delta$. This controls perturbations of the encoded
+body and calibration. Arbitrary perturbations of the energy table
+admit no corresponding continuity statement. For example, at one
+ordered temperature perturb a planar Ising magnet by a small uniform
+field. At zero field the sign width is twice the spontaneous
+magnetization. At arbitrarily small nonzero fields it vanishes, already
+because a convex pressure on a line has at most countably many corners.
+The pressure changes by at most the dimensionless field magnitude.
+Thus small pressure errors cannot in general certify exact width.
+
+\subsection{What two temperatures identify}\label{sec:odds}
+
+The independent-site calibration in the repository's
+\emph{Dynamical Adelic Renormalization}, \S6.2, motivates a different
+inverse experiment. Allow positive one-site prior weights $w(a)$
+independent of $\beta$. Fix the alphabet and a known finite neighborhood
+$D$ containing every other site sharing an energy term with the origin.
+At each of two temperatures observe the joint law on $\{0\}\cup D$
+of any Gibbs state. The states need not be related. For a pattern $\eta$
+on $D$ and letters $a,b$, let $\Delta_\eta E(a,b)$ be the change in
+the sum of all affected terms when $b$ is replaced by $a$.
+
+\begin{proposition}\label{prop:odds}
+Two distinct inverse temperatures recover all single-site energy
+differences and prior ratios. The remaining energy ambiguity consists
+exactly of tables whose sum changes by zero under every finite
+modification. At one temperature an arbitrary change of on-site
+energy compensated by the prior is also invisible.
+\end{proposition}
+\begin{proof}
+Every local pattern has positive probability. By the DLR equations
+the measured log ratio for the two patterns differing at the origin is
+\[
+ \ell_i=\log\frac{\mu_i(a,\eta)}{\mu_i(b,\eta)}
+ =\log\frac{w(a)}{w(b)}-\beta_i\Delta_\eta E(a,b).
+\]
+Solving the two equations gives the claim, since a finite change
+telescopes over single-site changes. Conversely zero finite differences
+give identical conditional specifications, hence the same sets of Gibbs
+laws. At one $\beta$, adding $d(a)$ to the energy and multiplying
+$w(a)$ by $e^{\beta d(a)}$ preserves the law. Subtracting this freedom
+from any pair with equal odds leaves zero energy differences.
+\end{proof}
+
+If each log ratio has error at most $\epsilon$, the energy error is
+at most $2\epsilon/|\beta_2-\beta_1|$, sharp for opposite errors.
+The log prior ratio error is at most
+$(\beta_1+\beta_2)\epsilon/|\beta_2-\beta_1|$. If the observed pattern
+probabilities have absolute errors at most $e<p$, where $p$ is a
+common positive lower bound on the true probabilities, take
+$\epsilon=\log((p+e)/(p-e))$. A one-site lower bound gives such a $p$
+by successive conditioning. The exponential dependence on neighborhood
+size in this bound is absent from the algebraic two-equation inversion.
+These estimates require labelled local data. Equality of the integrated
+energy on tori alone cannot distinguish a translated difference of
+local terms at any temperature.

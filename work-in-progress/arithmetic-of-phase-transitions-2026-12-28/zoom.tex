@@ -1,0 +1,212 @@
+\section{Overlapping expansions for the report}\label{sec:zoom}
+
+To control the loss in a thermal report we will need two expansions
+of the same amplitude, with space to vary both tails. We use a
+square array indexed by $(j,y)$. A third output limits the depth
+of computation on any one row while making arbitrarily large
+depths available elsewhere.
+
+\begin{lemma}[A spatial code with two digits]\label{lem:zoom}
+For sufficiently large fixed $N=3^a$, put $K=2N/3$ and
+$\lambda=K/N$. There is an effective square-lattice shift of finite
+type with an invariant digit sequence $b=(b_1,b_2,\ldots)$,
+$b_i\in\{0,1\}$, and local binary outputs $R,C,X$.
+Every sequence occurs. Write $u,v$ for the horizontal and vertical
+origins of its nested grids, regarded as compatible residues modulo
+$N^s$ for all $s$. With $v_N$ denoting the number of initial zero
+digits in base $N$, the cap is
+\[
+ C(j,y)=\ind\{v_N(j-u)>v_N(y-v)\}
+\]
+except possibly where both valuations are infinite.
+On any row, for $s\ge1$, $N^s$ consecutive samples of $X$ along any known
+step prime to $3$ determine $b_1,\ldots,b_s$ and the positions
+congruent to $u$ modulo $N^s$ in the sample, without knowing the
+initial point. They also give the cap bits at all sampled sites.
+
+For each $b$ there is a unique invariant law on the entire tile
+alphabet over $b$, computable uniformly from $b$. Its report density is
+\[
+ t(b)=\E_b R=(1-\lambda)b_1+\lambda t(\mathrm{shift}\,b)
+      =(1-\lambda)\sum_{i\ge1}\lambda^{i-1}b_i.
+\]
+Two such laws with $s$ common initial digits admit an invariant
+coupling with probability of a tile discrepancy at the origin at
+most $2\lambda^s$, and of an $R$ discrepancy at most $\lambda^s$.
+\end{lemma}
+
+\begin{proof}
+Use the fixed zoom construction of
+\cite[Sections 2.2--2.3]{DRS}. We detail the extra fields and
+the dependence of the fillings on their inputs. At each scale
+use addresses $(x,z)$ in $\{0,\ldots,N-1\}^2$ inside a block
+representing one parent tile. Fix interior addresses $h,k$ near
+the middle. Use one bit constant across the entire plane at this
+scale, propagated on all four edges. This is the current digit.
+Use two bits $R,D$ constant along vertical lines, propagated
+on both vertical bonds. In a block with digit $b_1$ write
+$R',D',C'$ for the parent values. In $K$ fixed columns,
+say $0\le x<K$, put $R=R'$ and in the other columns put $R=b_1$.
+Set $C=0$ for $x\ne h$, $C=1$ for $x=h,z\ne k$ and $C=C'$
+at $(h,k)$. Encode $C$ on the north edge, with the corresponding
+south input taken from the tile below. This input on the bottom
+boundary is determined by $x$ alone since $k$ is interior.
+
+Put $D=D'$ at $x=h$. At offsets $x-h$ modulo $N$ equal to
+$6,9,12,15$ put $D=1$, at offset $21$ put $D=b_1$, and elsewhere
+off $h$ put $D=0$. The horizontal and vertical exceptional
+addresses $h,k$ at all scales define $u,v$ respectively.
+Iteration gives the stated valuation formula and shows that
+$D$ vanishes off $j\equiv u\pmod3$. Define the local output
+\[
+ X(j,y)=
+ \begin{cases}
+ C(j,y)& j\equiv u\pmod3,\\
+ D(j-1,y)&j\equiv u+1\pmod3,\\
+ 0&j\equiv u+2\pmod3 .
+ \end{cases}
+\]
+These classes are visible from the current address.
+A separate projected bit for $X$ may be checked locally.
+
+Here are implementation details ensuring that the only free
+choices relevant to the invariant law are the digits.
+The edge colors contain addresses and a bounded number of
+additional bits, so their canonical binary encodings have length
+$O(\log N)$. As in the cited construction, matching boundary
+strings carry the four parent colors. Route copies of the
+north string bits for $R',D',C'$ to a horizontal row through the
+interior, broadcasting $R'$ over the designated columns and taking
+$D',C'$ to $(h,k)$. There compare the prescribed values, using
+vertical propagation for $R,D$. These extra wires may cross
+the original ones on separate tracks. All unused channels are
+fixed blank. For the original computation take a square of side
+$\lfloor\sqrt N\rfloor$, deterministic transitions, prescribed
+initial tape and blank padding, with a stationary accepting
+configuration after acceptance. The predicate on four encoded
+colors checks the address rules, bit propagations, wire layout,
+local computation rules and the extra comparisons just specified.
+As in Section 2.3 of the cited paper it checks program bits
+against its own read-only text. All changes use address
+comparisons and arithmetic polynomial in $\log N$, so this
+computation fits for sufficiently large $N$. The ordinary
+wire layout may use parallel lanes with a bounded number of
+straight segments of length $O(N)$ per bit, using separate
+horizontal and vertical channels at crossings.
+
+Thus each legal parent tile and either choice of the common
+child digit give a deterministic filling. Matching parents give
+matching blocks for the same child digit, since the boundary
+data besides the parent strings are fixed by addresses, the
+common digit and vertical propagation of $R,D$ from matching
+vertical parent colors. Conversely the addresses uniquely
+partition every tiling into blocks, and the simulated colors
+form a legal tiling at the next scale. This version allows two
+fillings per parent before fixing the common digit. A legal
+individual tile exists, for example at an ordinary interior
+address outside all wires and the computation, with the
+prescribed local fields. Unfolding a tile through arbitrarily
+many levels with the specified digits in reverse order and
+taking limits about the centers gives whole tilings for each
+sequence. Every finite initial digit string is locally
+recoverable, so these fibers are closed and invariant.
+
+To decode, reorder the samples by multiplying their indices by
+the step modulo $N^s$. In this cyclic order their horizontal
+addresses run consecutively modulo $N^s$, including when the
+original step is negative. On the three classes modulo $3$,
+only the $D$ lane has a run of four consecutive ones in its
+own cyclic order. Indeed the cap can be nonzero only at the
+single residue $u$ modulo $N$, and the four successive
+multiples of $3$ forming each delimiter are separated
+from the data and the hole by zeros on both sides of the run.
+Thus the lane identifies the residue of $u$ modulo $3$ and
+recovers $C$ and the $D$ values modulo the last hole by undoing
+the one-site shift and filling the known zeros. Here the physical
+sites after undoing the shift need only agree in address modulo
+$N^s$, since only the value at the last hole can then differ. In that array
+the delimiter identifies $u$ modulo $N$ and offset $21$ gives
+the digit. Retain just the hole class, in cyclic order, and
+repeat on the parent array. At the possible wrap the parent
+addresses are still consecutive modulo $N^{s-1}$. The hole
+value at the last step is immaterial. This takes polynomial
+work in the sample length and the bit length of the reduced
+step.
+
+Under any invariant law on a fixed fiber the origins are
+uniform modulo $N^s$ for every $s$, by translations. Thus the
+successive address pairs of a site are independent uniform
+pairs. In particular the report recursion holds, since $R$
+is determined by the first address outside the $K$ copying
+columns, almost surely. For the full tile, outside a fixed
+exceptional set of addresses of fraction
+$\delta=O(\log N/N)$ the only possible dependence on the
+parent is through $R'$ in a copying column. Indeed we can
+exclude the boundary, all wires, the computation square, the
+exceptional column and their immediate neighbors. Choose
+$N$ so that $\delta\le\lambda/2$.
+
+Couple equal origins. With $s$ prescribed digits, bound the
+probabilities that changing arbitrary higher data could
+change the report or the tile at a given site by $p_s,q_s$.
+These bounds can be taken to depend only on the random
+addresses through the following recursion. Start with
+$p_0=q_0=1$. The copying event requires the parent report to
+be undetermined, and exceptional addresses can require the
+entire parent tile. Independence of the next address from the
+higher ones therefore permits
+\[
+ p_s=\lambda p_{s-1},\qquad
+ q_s=\lambda p_{s-1}+\delta q_{s-1}\le 2\lambda^s.
+\]
+This argument bounds ambiguity even for choices of higher
+data depending on the addresses. For fixed infinite digits
+the tiling is consequently determined almost surely by the
+origins, simultaneously at all sites. Invariant laws exist
+by averaging translates, so this proves uniqueness and gives
+the claimed invariant coupling by common origins. For a
+finite cylinder on $m$ sites average over residues modulo
+$N^s$ and unfold with arbitrary top tiles at each ancestor.
+The error is at most $2m\lambda^s$ by the same ambiguity
+bound. This proves uniform computability.
+\end{proof}
+
+\subsection{Recovering the score in an arbitrary history}\label{zoom:fk}
+
+Use as in Section~\ref{sec:period} a pair of sheet spins
+$\sigma,\sigma'$ to carry the report bit, with all other terms
+using only spin disagreement. We will need exact control even when
+the direction of order in the final registers depends on the sheets.
+Here is a refinement of the finite exchange. Write $T$ for the
+report before multiplying by the order selector.
+
+\begin{lemma}\label{zoom:orientation}
+On the disagreement sites open each nearest-neighbor bond between
+equal first spins independently with probability
+$1-\exp(-4\beta J)$ and leave all other bonds closed.
+Let $B$ be the indicator that zero is in an infinite open component
+in the sheet pair there, and $a$ the first phase sign.
+In any Gibbs extension as in Lemma~\ref{pm:swap}, for any test $F$
+allowed there,
+\[
+                         \E[TF]=\E[aBF].
+\]
+The joint law of the disagreement bits and these bonds in the base
+given the phases does not depend on which representative of each
+phase pair of the prescribed parity is used.
+\end{lemma}
+\begin{proof}
+On a finite open component of zero exchange the two spins at all
+its sites. Internal terms are unchanged. Against an agreement site
+the two edge energies sum to a constant. Across a closed edge
+between disagreement sites, the extra closed-edge factor exactly
+equalizes the two weights, since a change from agreement of first
+spins to opposition costs $4J$ in energy. This is the finite exchange
+argument applied with the auxiliary bond draws, summing over finite
+components. On an infinite open component the first spins are
+constant. There is almost surely no infinite connected set of spins
+opposite to the first phase, by the one-sheet version of the
+contour estimate of Lemma~\ref{pm:peierls}. Thus only the value
+$a$ contributes there. Finally simultaneous spin reversal on a
+pair changes neither disagreements nor the conditional bond law.
+\end{proof}

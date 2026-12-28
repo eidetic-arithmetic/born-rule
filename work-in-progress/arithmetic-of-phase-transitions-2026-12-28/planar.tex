@@ -1,0 +1,176 @@
+\section{Planar realizations and decreasing limits}\label{sec:planar}
+
+Write $p=(1+e^\beta)^{-1}$ and $J=p(I)$ as in
+Section~\ref{sec:scan}. All models below are on the square lattice
+with finite alphabets, nearest-neighbour and site terms, nonnegative
+integer energies and a fixed odd one-site sign. Write $M$ for its
+maximum mean over invariant Gibbs laws. No selector is used.
+
+\begin{theorem}[Finite planar tests]\label{plan:finite}
+Every Boolean combination on $J$ of rational polynomial inequalities
+in $p$ occurs exactly as $\{M>0\}$. For a relatively closed such
+set $E$ and $0<\epsilon<1$ we can arrange
+\[
+             (1-\epsilon)\ind_E\le M\le\ind_E .
+\]
+For a finite union of closed intervals with rational endpoints
+intersected with $J$, allowing singletons, we can in addition make
+the set of nonuniqueness of Gibbs laws exactly $E$.
+\end{theorem}
+
+\begin{proof}
+First implement $Q(p)\ge0$ for $Q\in\Q[p]$. Replace an identically
+zero $Q$ by one and divide out all factors $1/2-p$, positive on
+$J$. We construct a rational polynomial edge ratio $r$ satisfying
+\[
+ r>0\text{ on }[0,1],\quad r(1/2)=1,\quad
+ r>1\text{ on }J,\qquad
+ \{r\ge5\}\cap J=\{Q\ge0\}\cap J .
+\]
+Choose rational $a>0$ with $a\|Q\|_{[0,1]}<1$ and put
+\[
+ u=[4p(1-p)]^b,\qquad
+ r=(1-u)(5+aQ)+u(5-4Q/Q(1/2)).
+\]
+The second summand's parenthesis is positive near $1/2$.
+Outside that neighborhood $u$ tends uniformly to zero. On $J$
+the coefficient of $Q$ in $r-5$ tends uniformly to $a$. Thus a
+large integer $b$ works, obtainable by strict tests on compact
+sets, using a rational enclosure of $J$ inside $(0,1/2)$.
+
+Write $z=e^{-\beta}$. For large $m$, $(1+z)^m r(z/(1+z))$
+has strictly positive rational coefficients. Indeed the degree-$m$
+Bernstein coefficients of $p^j$ are the falling factorial ratios
+$(k)_j/(m)_j$, uniformly within $O_j(1/m)$ of $(k/m)^j$.
+Clear denominators in this polynomial and $(1+z)^m$ by the
+same integer. Both resulting coefficient sums are equal by
+$r(1/2)=1$. Use this common sum as the size of a private edge
+alphabet. For equal endpoint colors assign exactly the first
+polynomial's coefficient of $z^k$ labels energy $k$, and for
+unequal colors use the second polynomial's coefficients.
+Store labels for the two outgoing edges at each site.
+
+Summing over labels leaves the 16-color Potts specification with
+equal-color weight $r$ against unit unequal weight. This is a
+bijection on Gibbs laws. In the enlarged law, given the colors,
+labels are independent with their local Boltzmann probabilities.
+For the color conditional distribution in a finite box, resample
+also all touching labels, including incoming ones. The joint
+conditional law follows from DLR on the box and its collar by
+conditioning the other coordinates there. Summing gives exactly
+the asserted edge weights. Conversely the independent decoration
+of a color Gibbs law gives these joint conditionals and hence DLR.
+
+Use the sign of the first eight colors against the other eight.
+The critical weight is $1+\sqrt{16}=5$. At and above it the
+monochromatic color-one state has sign mean at least a fixed
+$m_*>0$ by \cite[Theorems 1.1--1.2 and the threshold statements
+preceding them]{PottsJump}. Indeed the mean is the wired connection
+probability to infinity at bond parameter $1-1/r$, increasing by
+random-cluster comparison. Below it every Gibbs law is the same.
+For clarity, in the bond expansion with fixed boundary colors,
+clusters missing the boundary are colored independently uniformly.
+The bond law is dominated by the wired law, since a join of distinct
+boundary colors is forbidden and other joins have at most the wired
+conditional probability. The probability of touching the boundary
+from a fixed finite test vanishes below threshold by wired comparison
+first to a fixed surrounding box and then to the infinite limit.
+More directly, explore the wired boundary cluster, coupling the
+colored-boundary bonds below it as edges are revealed. On the
+unexplored complement both laws then have free boundary since all
+cut edges are closed in both. Couple them identically there,
+including the uniform colors. This gives uniqueness and zero mean.
+
+To implement a strict inequality $Q>0$, multiply the weak test's
+sign by an independent sign of expectation $cQ(p)^2$ with small
+rational $c>0$. In a fixed Bernstein degree take $c$ small enough
+that all coefficients lie in $[-1,1]$. Use one independent
+thermal bit per degree unit and a uniform finite label to give
+the indicated rational conditional mean at each count of ones.
+This deletes the zeros exactly.
+
+Use disjoint layers throughout. Intersection takes the product of
+two signs and reverses just the first. Union chooses one sign by
+a fair independent site bit and reverses both. Negations can be
+pushed to the input inequalities. If an intersection has an
+inactive factor, condition on all other layers. The factor still
+satisfies DLR and has zero mean even without invariance, by the
+preceding argument and induction. Union has the same property
+when both are inactive. Product laws witness positivity, using
+symmetrization to give zero in an unused layer if needed.
+
+A relatively closed semialgebraic subset of $J$ is a finite union
+of closed intervals relative to $J$ with algebraic interior
+endpoints, including possible points. Only weak tests are needed.
+For example isolate an endpoint $\alpha$ in $(l,h)$ by rationals
+and choose its signed minimal polynomial positive just to its
+right. Use $p\ge h$ or the conjunction of $l\le p\le h$ with the
+weak polynomial test. The left ray is analogous. Endpoints of $J$
+are transcendental by the Hermite--Lindemann theorem, so no
+semialgebraic test singles one out in isolation. The empty set
+uses a free sign. Each nonempty weak formula gives a uniform
+positive lower bound $v$ on its active set by multiplying bounds
+at intersections and halving the smaller bound at unions.
+Take the majority of $n$ independent copies for odd $n$.
+In the witnessing product state the mean is at least
+$1-2\exp(-nv^2/2)$ by Hoeffding's inequality. Off the set the
+one-site signs are independent fair signs in every Gibbs law,
+by conditioning each copy on the others.
+
+For rational closed intervals $[l,h]$ use one weak test
+$(p-l)(h-p)\ge0$ per interval and only unions. Outside the union
+each layer is unique, so conditioning on the others forces the
+unique product. Inside, opposite sign means witness nonuniqueness.
+\end{proof}
+
+\begin{theorem}[Decreasing planar limits]\label{plan:limit}
+For $f:I\to[0,1]$ the following are equivalent.
+\begin{enumerate}[nosep]
+\item Its hypograph is effectively closed and $\max f<1$.
+\item $f$ is the pointwise limit of a strictly decreasing, uniformly
+computable sequence of planar models' half-widths $M_n$, where
+computability refers to the finite tables and signs.
+\end{enumerate}
+The convergence is uniform for continuous $f$. For general $f$ the
+hypographs converge in Hausdorff distance.
+\end{theorem}
+
+\begin{proof}
+The intersection of the uniformly effectively closed hypographs
+is effectively closed, and the first model gives the strict ceiling
+by finite energy. Conversely, in the $(p,y)$ square enumerate
+rational open rectangles covering exactly the complement of the
+compact transformed hypograph, relative to the square. After $n$
+deletions take the greatest remaining height over each $p$, adjoining
+height zero everywhere. The resulting $H_n$ decrease to $f$ on
+$J$ by compactness. They have finite rational ranges and each
+positive superlevel is a finite union of closed rational intervals
+restricted to $J$, by subdividing at the rectangle edges and retaining
+closed faces. Discard an initial segment so that $H_n+2s\le1$ on $J$
+for some rational $s>0$. Such a pair can be found by compactness
+and strict upper-bound search. Reindex from one and put $s_n=s2^{-n}$.
+
+Write $H_n+s_n$ as a sum of successive rational height differences
+times its nested superlevel indicators. Choose a layer with those
+probabilities by a uniform site label, filling any remaining mass
+with a free sign. Use Theorem~\ref{plan:finite} with error $s_n/4$
+for each indicator. Simultaneous product witnesses and the upper
+bounds for arbitrary laws give
+\[
+ H_n+3s_n/4\le M_n\le H_n+s_n.
+\]
+Thus $M_n>M_{n+1}$ everywhere and the limit is $f$. For the
+computability assertion one rational lower bound in $(0,m_*)$ for
+the single fixed critical model can be hardwired throughout. This
+is an existence statement and supplies no numerical value for it.
+Nested compact hypographs converge in Hausdorff distance. For
+continuous $f$ the closed sets $\{M_n-f\ge a\}$ decrease to the
+empty set for each $a>0$, proving uniformity.
+\end{proof}
+
+Thus even an isolated peak at a computable temperature can be
+approached from above in the stated sense. The alphabets may grow
+with $n$. The proof supplies neither a single planar interaction
+for the limit nor an analyticity assertion for the decorated Potts
+pressure. An intersection implemented by sign multiplication can
+hide nonuniqueness of an individual layer.

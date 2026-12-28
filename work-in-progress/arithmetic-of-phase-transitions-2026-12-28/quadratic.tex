@@ -1,0 +1,349 @@
+\section{A prescribed response over a quadratic ground pressure}
+\label{sec:quadratic}
+
+Let $D=[0,1]^k$ and let $B=[0,1]^m$. A graph
+$K\subset D\times B$ has fibers $K_t=\{y:(t,y)\in K\}$.
+The coordinate $t$ labels physical couplings in this section.
+The experiment varies a second field $s$ at $s=0$.
+
+\begin{theorem}[Inverse theorem on the square lattice]\label{thm:quad}
+The following are equivalent for a family of nonempty compact convex
+sets $K_t\subset B$.
+\begin{enumerate}
+\item The graph $K$ is effectively closed.
+\item There are finite local integer tables $F_0,V,W$ on a finite alphabet
+on $\Z^2$ such that for $F_t=F_0+t\cdot V$ and every $t\in D$,
+\begin{equation}\label{eq:mainquad}
+ G(F_t)=\|t\|_2^2,\qquad \cR_G(F_t,W)=K_t .
+\end{equation}
+One may use only on-site and coordinate nearest-neighbour pair terms,
+with $V$ and $W$ on-site and $W$ binary in each coordinate.
+\end{enumerate}
+More generally, for an effectively closed graph with arbitrary nonempty
+compact fibers, the ergodic maximizing means are exactly $K_t$, and all
+maximizing means form $\co K_t$.
+\end{theorem}
+
+For interior $t$ the full subdifferential in $(t,s)$ at $(t,0)$ is thus
+$\{2t\}\times K_t$ in the convex case. The construction makes this true
+even at endpoints, using the pressure on the ambient field space.
+The entire longitudinal pressure, including all of its interior derivatives,
+is the same for every prescribed graph. Only transverse measurements
+distinguish the diagrams.
+
+A constraint with infinite penalty could impose the desired set of
+densities directly. The issue is to enforce a strictly convex calibration
+of those densities using one finite penalty, uniform over the continuum
+of directions $t$. We first prove an estimate for three bits per site.
+
+\subsection{A quadratic inequality with defects}\label{sec:rings}
+
+At site $(i,j)$ put $X,Y,H\in\{0,1\}$. Call the site bad if one or more of
+the equations
+\begin{equation}\label{eq:carry}
+ X_{i,j+1}=X_{i,j},\qquad Y_{i+1,j}=Y_{i,j},\qquad
+ H_{i+1,j+1}-H_{i,j}=X_{i,j}-Y_{i,j}
+\end{equation}
+fails. Let $D_0$ be the indicator of a bad site at the origin. A test
+is charged at its starting point, including a test that leaves a box.
+
+\begin{lemma}[Cost of defects]\label{lem:rings}
+For every invariant law and every $t\in[0,1]$,
+\begin{equation}\label{eq:ineq}
+ \E[(X-t)(Y-t)]\ \ge\ -10^6\,\E D_0 .
+\end{equation}
+The same bound holds for $10^6$ times the density of any larger set
+of bad sites.
+\end{lemma}
+
+\begin{proof}
+We give the finite estimate on the whole lattice, without prescribing
+an exterior. On a rectangle free of bad sites the $X$'s form a word
+indexed by its columns and the $Y$'s a word indexed by its rows.
+For any interval of columns and any interval of rows of the same length,
+the sums of these words differ by at most one. Indeed use the rising
+diagonal of their product square and telescope the last equation of
+\eqref{eq:carry}. This includes the final step of that diagonal.
+
+We need only two shapes of clean sets. The first is a dyadic square $Q$
+of side $N$. The second is $Q$ with one proper dyadic descendant $q$
+of side $r$ deleted. A descendant comes from repeated bisection in both
+coordinates. In the latter case $r\le N/2$, and the widths of all nonempty
+gaps between parallel sides of $q$ and $Q$ are at least $r$.
+The hole can touch the boundary.
+
+There is a clean horizontal strip $U$ of full width and height $a\ge N/4$
+above or below the hole, and a clean vertical strip $V$ of full height
+and width $b\ge N/4$ to its left or right. Take the larger gap in each
+case. With no hole use the whole square for both.
+Let $\rho$ be the mean of the row word $Y$ on $U$. For every column
+interval $I$ in $U$,
+\begin{equation}\label{eq:hor}
+ \left|\sum_{i\in I}X_i-|I|\rho\right|\le8.
+\end{equation}
+For $|I|\le a$ compare with each cyclic interval of the $Y$ word of
+length $|I|$. Splitting at a possible wrap costs at most two. Average
+over the cyclic starting position. For longer $I$ concatenate at most
+four such comparisons. On $V$ the dual estimate holds for $Y$ with
+the mean $\sigma$ of its column word $X$. The overlap gives
+$|\sigma-\rho|\le8/b\le32/N$ by \eqref{eq:hor}. Consequently every row
+interval on $V$ has discrepancy at most $40$ from density $\rho$.
+
+Extend the sides of $q$ across $Q$, giving at most eight nonempty clean
+rectangles after deleting $q$. For each such rectangle of width $w$ and
+height $h$, the \emph{whole} column and row sums satisfy
+\begin{equation}\label{eq:rect}
+ \left|\sum X_i-w\rho\right|\le41,\qquad
+ \left|\sum Y_j-h\rho\right|\le41 .
+\end{equation}
+Indeed, outside the hole's columns $X$ agrees vertically with $U$.
+In those columns on the far side of the hole, the rectangle has width $r$
+and height at least $r$. Compare its $X$ sum on a diagonal of length $r$
+with $r$ rows of $Y$ which extend horizontally to $V$. This costs
+$1+40$. Exchanging the axes, the only missing row estimate costs $1+8$.
+In the no-hole case the two initial strip estimates suffice.
+
+In each rectangle the sum of $(X-t)(Y-t)$ is the product of the two
+centered sums. With $d=|\rho-t|$, \eqref{eq:rect} gives over the clean
+shape a lower bound
+\[
+ \tfrac34 N^2 d^2-16\cdot41\,Nd-8\cdot41^2 > -160000 .
+\]
+Here the area is at least $3N^2/4$ and each of the at most eight rectangles
+contributes at worst $41(w+h)d+41^2$ below its quadratic term.
+In particular this cost is independent of the ratio $N/r$.
+
+Now take a square of side a power of two containing $k$ bad sites.
+With $k=0$ we are done. Otherwise follow its dyadic subdivisions
+which contain bad sites, stopping at individual bad cells.
+Compress every successive descent with only one occupied child into
+one step. The discarded clean portion of such a descent is exactly
+one of the shapes just treated, even for an arbitrarily long descent.
+More explicitly, starting at the root or at a nonempty child of a branch,
+delete the first descendant that branches or is a leaf, charging the
+difference once if nonempty. At a branch also charge each empty child
+as a clean square. The resulting tree has $k$ leaves, at most $k-1$
+branch vertices and at most $2k-1$ starts of descents, counting the
+root. At most two empty children occur per branch. There are thus at
+most $4k+1$ clean pieces. Each bad cell costs at most one. This proves
+\[
+ \sum_Q (X-t)(Y-t)\ \ge\ -10^6 k-160000 .
+\]
+Take expectations, divide by $|Q|$ and let the side tend to infinity.
+\end{proof}
+
+The compression is essential for this estimate. Charging every clean
+sibling separately along a long descent would introduce a logarithm of
+the separation between defects.
+
+\subsection{Writing the allowed densities into the lattice}\label{sec:drs}
+
+A subshift is a closed shift-invariant set of configurations. A shift
+of finite type (SFT) excludes the translates of finitely many patterns.
+An effective subshift can instead use a computably enumerated list.
+We use the following precise form of the simulation theorem
+of Durand, Romashchenko and Shen \cite[Theorem 10]{DRS}, also due to
+Aubrun and Sablik \cite{AS}. For every effective one-dimensional
+subshift there is a two-dimensional SFT and a letter map whose images
+are exactly its words repeated vertically. In particular the same
+word is present on every row and every allowed word has a lift.
+The simulation supplies a constraint. We implement that constraint by
+a finite table below.
+
+For $u\in[0,1]^l$, put
+\[
+ d_i(u)=\lfloor(i+1)u\rfloor-\lfloor iu\rfloor,\qquad i\in\Z,
+\]
+coordinatewise. All interval sums of this binary vector word differ from
+length times $u$ by at most one in each coordinate. For a nonempty
+effectively closed $K\subset[0,1]^l$ take the subshift of words for which
+\emph{some common} $u\in K$ has this discrepancy property for every
+finite interval. This subshift is effective. For a finite word intersect
+$K$ with all the closed rational inequalities from its subintervals.
+Emptiness is semidecidable by compactness. Exclude that word if the
+test succeeds. Conversely if no word is excluded, nested compactness
+gives the common parameter. It is unique by taking long intervals,
+and is a continuous shift-invariant function of the word, since length
+$n$ averages approximate it within $1/n$. Every $u\in K$ occurs via $d(u)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:quad}]
+Necessity for convex fibers is Proposition~\ref{prop:basic}. For sufficiency
+use the preceding simulation for $l=k+m$, with projected binary letters
+$(X,W)$. Include $k$ additional bits $Y$ and $k$ bits $H$, impose
+\eqref{eq:carry} coordinatewise, and let $D_j$ indicate a failure in
+coordinate $j$. Write $D_*$ for the indicator that some anchored
+simulator rule fails. On the full shift use
+\begin{equation}\label{eq:quadscore}
+ F_t=\sum_{j=1}^k
+ \big[t_j(X_j+Y_j)-X_jY_j-(10^6+1)D_j\big]-D_* .
+\end{equation}
+The subscripts here refer to bit coordinates at one site.
+By Lemma~\ref{lem:rings},
+\[
+ \mu F_t\le \|t\|_2^2-\mu D_*-\sum_j\mu D_j .
+\]
+Thus equality forces every rule at every site almost surely.
+
+Given $(x,y)\in K$, lift $d(x,y)$ and, in coordinate $j$, put
+$\alpha=x_j$. Take $Y$ equal to $d_b(\alpha)$ in row $b$ and at column
+$a$, row $b$ take
+\[
+ H_{a,b}=\lfloor a\alpha\rfloor-\lfloor b\alpha\rfloor
+                   -\lfloor(a-b)\alpha\rfloor .
+\]
+This is a bit and its diagonal increment is $X_{a,b}-Y_{a,b}$.
+Take an invariant law on the orbit closure, by averaging translates
+over growing squares. Its ergodic components have the same label $(x,y)$.
+
+In any clean configuration the $X$ and $W$ means on every long horizontal
+interval converge to $(x,y)\in K$ with the stated error. The diagonal
+comparison forces the $Y$ means on vertical intervals to converge to $x$.
+On a square the average of $X_jY_j$ factors exactly into the two word
+averages. Its limit is $x_j^2$. By bounded convergence and invariance,
+on clean laws the score is therefore
+\[
+ \mu F_t=\|t\|_2^2-\int\|x-t\|_2^2\,d\mu.
+\]
+Nonempty fibers give equality at every $t$, and equality is equivalent
+to cleanliness and $x=t$ almost surely. The parameter is shift-invariant,
+so an ergodic law gives just one $y$ and every eligible $y$ was realized
+above. Taking mixtures gives exactly the convex hull.
+
+Finally turn the scores into nearest-neighbour tables. Let a letter
+declare a whole square patch containing the origin and the finite
+support of every local quantity used. Read its center as the actual spin.
+Charge $F_t$ on the declared patch, read $V=X+Y$ and $W$ at the center,
+and penalize every mismatch of two declarations on their overlap across
+a positive coordinate edge. A declaration disagreeing anywhere with
+the actual patch forces a mismatch along a coordinate path inside that
+patch to the erroneous site. Each edge is in at most a fixed finite
+number $L$ of translated patches. The total error per site in the
+declared score is bounded in expectation by $2L\sup_{t\in D}\|F_t\|_\infty$
+times the expected number of outgoing mismatches. An integer penalty
+strictly larger forces consistency at equality. Consistent lifts exist
+and are unique, and hence preserve ergodicity and the designated means.
+\end{proof}
+
+\begin{corollary}[Widths and sets of transitions]\label{cor:fsigma}
+In the square-lattice ground experiment, the widths in one fixed
+transverse direction, normalized to $[0,1]$, are exactly the functions
+$f:D\to[0,1]$ with effectively closed hypograph in $D\times[0,1]$.
+The possible loci of positive width are precisely the effective
+$F_\sigma$ sets. With a common gap they are precisely the effectively
+closed sets.
+\end{corollary}
+\begin{proof}
+For necessity project the inequality $0\le r\le q\cdot(z-z')$ on a pair
+of responses onto $(t,r)$. For sufficiency prescribe $K_t=[0,f(t)]$.
+Given $S=\bigcup_{n\ge1} C_n$ with uniformly effectively closed $C_n$,
+take $f(t)=\sup(\{0\}\cup\{2^{-n}:t\in C_n\})$. Above any fixed positive
+rational height only finitely many closed conditions matter, so its
+hypograph is effectively closed. With one closed set use its indicator.
+The remaining implications are in Proposition~\ref{prop:basic}.
+\end{proof}
+
+\begin{example}[A transition invisible along the scan]\label{ex:cut}
+For a c.e.\ set $A\subset\N$ starting at index $0$, use
+$\alpha=1/4+\sum_{e\in A}4^{-e-2}$. The interval $[\alpha,1]$ is
+effectively closed. A single model has transverse width exactly its
+indicator and ground pressure $t^2$ throughout. The endpoint has Turing
+degree $\deg A$. The tail after position $e$ is at most one third of its
+weight, so rational approximations to $\alpha$ recover each digit with
+a strict margin. Conversely the bits give the real by geometric summation.
+For the halting set there is no algorithm for locating the boundary
+with certified error. The longitudinal derivative is $2t$ on both sides.
+\end{example}
+
+
+\subsection{One address and the minimum dimension}\label{sec:address}
+There is a single interaction for all the graphs in
+Theorem~\ref{thm:quad} at fixed $k,m$, if we add one rational field and
+allow an extra response coordinate. Enumerate programs listing open boxes
+in $D\times B$, ignoring malformed outputs. Let $K^e$ be the relative
+complement of the union for program $e\ge0$. Give it address
+$a_e=2^{-e-1}$. Use the graph on $[0,1]\times D$ with fiber in
+$B\times[0,1]$ equal to
+\[
+ \{(0,0)\}\ \cup\ (K^e_t\times\{1\})\qquad\text{at }(a_e,t).
+\]
+At address zero use $\{(0,0)\}\cup(B\times\{1\})$ and elsewhere just
+$\{(0,0)\}$. This graph is effectively closed. Away from zero only finitely
+many addresses meet a given closed interval, with a computable bound.
+At zero the entire upper slice is included, and off the two levels the
+complement is open independently of the address. Use the nonconvex
+version of the theorem. On the face with last mean one we recover
+$\co K^e_t$ exactly, since mixtures attaining one must be supported
+on that level. In particular for widths use graphs $[0,f(t)]$ and put
+the last coordinate aside. The extra zero never changes these widths.
+The same finite list of integer pair and one-site tables therefore
+contains every c.e.\ degree in Example~\ref{ex:cut} at rational addresses.
+This is an existence statement about a finite alphabet, with no claim
+that its cardinality is small.
+
+Dimension two is sharp. On the line, present length-$r$ words as
+edges from their length-$(r-1)$ prefix to their suffix, taking $r\ge2$
+large enough for all tables. Invariant word frequencies are normalized
+nonnegative circulations. Following positive edges until a cycle closes,
+then subtracting the minimum edge mass on that cycle, decomposes the flow
+into a convex combination of normalized simple cycles. Each cycle is a
+periodic law. Thus $G$ is a finite rational maximum of affine functions
+and its active means are the hull of the active cycle means. In a scalar
+rational scan the endpoints are rational. At positive temperature the
+same graph with exponential weights is primitive, since words can be
+joined at every sufficiently large distance. Perron--Frobenius gives
+a simple positive leading eigenvalue and convergence of normalized
+matrix powers to a positive rank-one matrix. In finite intervals the
+boundary vectors therefore cancel in every fixed central marginal in
+the limit. This proves DLR uniqueness, and the logarithm of the leading
+eigenvalue is real analytic by simple-root perturbation.
+
+\subsection{Three transfers and their scope}\label{sec:transfer}
+In the following references paths are relative to the repository's
+research directory. The logical inputs and the physical measurements
+are kept separate.
+
+\paragraph{Arithmetic.}
+Take any uniformly c.e.\ truth predicate $T(e)$. For example use the
+bounded-challenge fragments of \emph{obstructions-and-realization},
+\nolinkurl{arithmetic/budgets.tex}, Theorem 1.1. Use one graph with width
+$\ind_{\neg T(e)}$ at address $a_e$, width one at zero and zero elsewhere.
+Its positive set is effectively closed, since halting enumerates the
+deleted isolated addresses and all gaps can be enumerated. Hence testing
+absence of a transverse corner at the specified rational addresses has
+exactly the complexity of $T$. With one power witness, one ordinary
+witness or two prescribed witnesses, respectively, the cited theorem
+gives c.e.\ completeness from seven, six or five universal variables,
+and decision below those bounds. These counts describe the input syntax.
+They do not count spin states or neighbours.
+
+\paragraph{One game's two values.}
+For a rational game, finite-dimensional optimization gives increasing
+lower bounds on the tensor value $u$, and the commuting moment hierarchy
+gives decreasing upper bounds on the commuting value $v$.
+See \nolinkurl{separable/prescription/games.tex}, Section 1, in the same
+program. Thus $[u,v]$ is effectively closed. Set $K_t=[u,v]$ identically.
+The left and right transverse slopes are exactly the two values, with no
+normalizing constant. Conversely every positive pair $0<u\le v\le1$
+with these one-sided names is the pair of a single game by
+\nolinkurl{separable/all-values.tex}, Theorem 1.1. This transfer uses the
+two approximations, with no claimed identification of strategies with
+spin configurations.
+
+\paragraph{An inverse measurement after coarse graining.}
+The run experiment in \nolinkurl{tensor-galois/inverse-renormalization},
+Theorem 9.2, fixes rational contrasts $0<a<b<1$ and an odd prime $p$
+for which $a,b,a-b$ are units. On binary words of fixed length $L$ with
+$j$ high letters the archive $a^{L-j}b^j$ is constant. The additional
+oriented broadcast gives
+$B(w)=\sum_{i=1}^L p^{i-1}\prod_{k\le i}w_k$.
+Assign one rational address to each word and prescribe its two response
+means to be the archived product and $B(w)/p^L$ respectively. Both lie
+in the unit interval. For instance interpolate linearly between adjacent
+addresses, giving a computable singleton graph. Exact transverse slopes
+recover both numbers. After undoing the rational scale, words first
+differing at $i$ have broadcast difference of valuation $i-1$, by factoring
+the first unequal prefix. Thus the same truncated valuation query on this
+output inherits the cited sharp depth $L-1$ and worst-case
+$\min(j,L-j)$ calls for $0<j<L$. This is a realization of the experiment's
+response table. Neither an arithmetic valuation oracle nor a spontaneous
+broadcast is supplied by passive sampling of the original ring.
