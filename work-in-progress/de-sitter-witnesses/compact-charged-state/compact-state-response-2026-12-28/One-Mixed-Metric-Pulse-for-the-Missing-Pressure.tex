@@ -1,0 +1,312 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={One Mixed Metric Pulse for the Missing Pressure},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{One Mixed Metric Pulse for the Missing Pressure}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WC}[2]{\href{https://github.com/Jason1649/Math/blob/18f5b2a8a7d127ead772b85e4dfff3b171b67743/research/arithmetic-to-physics/de-sitter-witnesses/What-the-Compact-Experiments-Determine.tex\#L#1}{#2}}
+\newcommand{\TB}[2]{\href{https://github.com/Jason1649/Math/blob/72acba9c185cf9ef8fa7e3f5d1888bd10d84c28f/research/arithmetic-to-physics/de-sitter-witnesses/Two-Branches-with-the-Same-Static-Tests.tex\#L#1}{#2}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\eps}{\epsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\YM}{Y}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\boxx}{\square}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a shear determine the missing external Einstein equation on a closed warped compactification? Use a mixed metric source which is locally a coordinate change around a small circle, with nonzero circulation. The linear response of a mixed force, with its contact included, gives the absolute signed deficit in the pressure equation. This works on any connected internal space in the stated class, without an internal isometry or a bound on metric derivative order. For classical electric flux and a family of magnetic forms we construct a compact pulse that returns every form strength to its initial value. For a general covariant response we give a finite correction using separately measured responses with disjoint supports. We specify what can be mistaken for this experiment, how to price errors and how the experiment splits a pair that agrees on all the previous static tests.
+\end{abstract}
+
+\section{The number we wish to measure}\label{sec:target}
+
+Let the eleven-metric be
+\[
+     g=w(y)\bar g(x)+g_Y(y),\qquad w=e^{2A},\quad
+     W=w^2,\quad U=\int_Y w\,\dd V_Y ,
+\]
+with an oriented connected closed seven-manifold $Y$ and an external Lorentzian four-space form of sectional curvature $k\ge0$. Work locally in a globally hyperbolic external region. Everywhere below, the perturbation is a prescribed change of metric. We do not impose the linearized Einstein equations on the apparatus.
+
+Use the complete conserved Hilbert source $T$ in geometric units, with all subtractions and local terms fixed. Use mixed indices and write
+\begin{align}
+ S&=T-\Ein(g)=(-a I_4)\oplus P,\nonumber\\
+ D&=P-\tfrac19(\tr P-4a) I_7,\qquad
+ N=D+\tfrac12(\tr D)I_7=P+2a I_7.                 \label{eq:DN}
+\end{align}
+Here $\Ein$ is the Einstein tensor. External symmetry of the background source is assumed. The retained internal trace-reversed equation is $D=0$. We will allow errors in it. The external trace-reversed residual, in the order source minus geometry, is
+\[
+                q=a-\tfrac19\tr N .
+\]
+A single real number will decide the missing equation if the retained equation is exact.
+
+\begin{lemma}\label{lem:ward}
+Conservation implies
+\begin{equation}\label{eq:conservation}
+     2\,\dd(wa)=w^{-1}\divg_Y(WN).
+\end{equation}
+If $D=0$, then $wa=c$ is constant and $q=c/w$. Thus the full background Einstein equation holds exactly when $c=0$.
+\end{lemma}
+\begin{proof}
+The internal divergence equation is $\divg_Y P+4(P+aI_7)\dd A=0$. Insert \eqref{eq:DN} and use $\dd w=2w\dd A$. This is the \WC{462}{warped Ward identity} applied to the full residual. Connectedness fixes the number of free constants.
+\end{proof}
+
+\paragraph{The actual pressure comparison.}
+Use the convention of \IIref{125781}{The Compact Charged State, abbreviated II}. Denote by $X,P_X$ the integrated energy and internal pressure trace of the extra source after subtracting the ordinary mean four-form, with weight $W$. Let $\UU_B,\UU_E$ be the corresponding ordinary magnetic and electric energies, and \IIref{114455}{$J=3kU$}. Put
+\begin{equation}\label{eq:deficit}
+ \calB=(X-P_X)-(6X+9J+6\UU_B+12\UU_E).
+\end{equation}
+A negative sign is a shortfall. On a trial background, including one that fails the external equation,
+\begin{equation}\label{eq:bridge}
+             \boxed{\qquad \calB=9\int_Y W q\,\dd V_Y .\qquad}
+\end{equation}
+In fact the external trace-reversed source of a stress $(-\rho I_4)\oplus\Pi$ is $(-5\rho-\tr\Pi)/9$. The ordinary internal pressure integrates to $\UU_B+7\UU_E$ by the four-form contraction. The external Ricci coefficient is $3k/w-W^{-1}\Delta_Y^{\rm geom} W/4$, with $\Delta_Y^{\rm geom}=\nabla^i\nabla_i$. Its weighted integral is $J$. Combining the three expressions proves \eqref{eq:bridge} without substituting the \IIref{119403}{equation being tested}. Thus for $D=0$ we have $\calB=9Uc$. A difference $15Uc$ in the pressure itself includes the change $6Uc$ in the demand when the ordinary fields and metric agree.
+
+\section{A force with a fixed contact convention}\label{sec:force}
+
+Use a pure mixed source $h_{\mu i}=w H_{\mu i}$ and $h_{i\mu}=h_{\mu i}$. Write $R[h]^\mu{}_i$ for the linear response of $S^\mu{}_i$, with the index raised in the actual perturbed metric. This includes the algebraic metric contact. The initial state, periods, boundary convention and all rules for evolving or relaxing the fields must be specified. We need one pairing of this force with an overlapping test. An estimator based only on separated commutators has not measured this force.
+
+Here is an operational way to fix the index convention without supplying either diagonal stress. Use the metric family
+\begin{equation}\label{eq:path}
+ w\bar g_{\mu\nu}\dd x^\mu\dd x^\nu+
+ g_{ij}\big(\dd y^i+B^i_\mu\dd x^\mu\big)
+       \big(\dd y^j+B^j_\nu\dd x^\nu\big).
+\end{equation}
+The first variation of the action in $B^i_\mu$ is the pairing of $T^\mu{}_i$ with $\delta B^i_\mu$ in proper volume. Indeed $g_{ij}(T^{\mu j}+T^{\mu\nu}B^j_\nu)=T^\mu{}_i$, and the determinant is independent of $B$. The pure gravitational force for the Einstein density is $-\Ein^\mu{}_i$. In a causal experiment read the derivative of the generalized force in this family, allowing for the retarded matter response. A Euclidean action Hessian is unnecessary. The geometric part can be calculated separately. At the origin $\delta B^i_\mu=w g^{ij} H_{\mu j}$. An affine variation of just the displayed cross components with both diagonal blocks frozen has a different second derivative. Converting such data to this prescription would require extra information.
+
+\begin{lemma}[Local coordinate change]\label{lem:lie}
+Let $K$ be an external Killing field, and $u$ a one-form on $Y$. Suppose in the observation region the response is that of a coordinate change with generator $f(y)K$, where $\dd f=u$ locally. Its metric variation has only the entries $h_{\mu i}=w\bar K_\mu u_i$, where $\bar K_\mu=\bar g_{\mu\nu}K^\nu$. Then
+\begin{equation}\label{eq:Lie}
+      R[h]^\mu{}_i=K^\mu(a u_i-N^j{}_i u_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the endomorphism $S$, the mixed entry of $\calL_{fK}S$ is
+$-P^j{}_i K^\mu\partial_j f-a K^\mu\partial_i f$. Use \eqref{eq:DN}. A constant change of primitive has no effect. This step concerns the response of all the fields as well as the metric.
+\end{proof}
+
+
+\section{A transverse test around a circle}\label{sec:circle}
+
+For a fixed positive function $\sigma$ on $Y$ call a one-form $u$ transverse with this weight if $\delta_Y(\sigma^{-1}u)=0$. Here $\delta$ is the metric codifferential. We choose the form so that $\sigma^{-1}u$ is even coexact. The detector will be a compactly supported divergence-free vector $j$.
+
+\begin{lemma}\label{lem:tube}
+In an arbitrarily small coordinate ball there are a solid tube about a circle, a smooth transverse $u$ supported in the ball and a smooth $j$ supported in the tube, such that $\dd u=0$ on an open neighborhood of $\supp j$ and
+\[
+              \divg_Y j=0,\qquad \int_Y u(j)\,\dd V_Y=1 .
+\]
+One can arrange that $j^\flat$ is coexact on $Y$.
+\end{lemma}
+\begin{proof}
+Embed $S^1\times B^6$ with compact closure in the coordinate ball, and use $\theta\in\R/\mathbb Z$. On a closed subtube add $\dd p$ to $\dd\theta$ to minimize the squared norm with weight $\sigma^{-1}$. Coercivity modulo constants and the scalar Neumann equation give a smooth solution in the interior with $\delta_Y(\sigma^{-1}u)=0$ and period one. The closed six-form $*_Y(\sigma^{-1}u)$ is exact on the open tube by retraction onto $S^1$. Cut off a primitive to equal itself on a smaller closed tube. Its exterior derivative, followed by star and multiplication by $\sigma$, gives the global $u$. The factors of star square to one in these degrees.
+
+On a still smaller tube specify $\iota_j\vol_Y$ to be a smooth compactly supported six-form in the transverse coordinates alone, of integral one over the disk. Orient the disk compatibly with $\theta$. This form is closed, and integration of $u$ along each circle gives the asserted pairing. Being a compactly supported closed six-form in a seven-ball, it also has a compactly supported primitive there. A globally exact $u$ could never have this pairing with $j$. The construction works even if $H^1(Y;\R)=0$.
+\end{proof}
+
+Fix a compact external observation window with Killing field $K$ nonzero there. Let $\ell$ be a compactly supported external covector in its interior normalized by $\int\ell_\mu K^\mu\dd V_{\bar g}=1$. One may use a coexact $\ell$ if $\dd\bar K$ is nonzero somewhere in the window, by pairing it with a compact two-form and integrating by parts. Use the force test
+\begin{equation}\label{eq:read}
+ \calR[h]=\int w\,\ell_\mu j^i R[h]^\mu{}_i\,
+                             \dd V_{\bar g}\dd V_Y .
+\end{equation}
+The factor $w$ here, rather than $W$, is obtained by choosing the detector in \eqref{eq:path} to have profile $w^{-1}\ell_\mu j^i$.
+
+\begin{theorem}[Pressure from the mixed force]\label{th:main}
+Suppose the response on the detector has the value in Lemma~\ref{lem:lie}, either directly or after the disjoint controls below. Write $\calR$ for this reading. With the retained equation exact,
+\[
+                    \boxed{\quad c=\calR,\qquad
+                            \calB=9U\calR .\quad}
+\]
+In general put $F=u(j)$ and solve $\divg_Y L=F-w/U$. Then
+\begin{align}
+ \frac{\calB}{9U}
+  =\calR&+\int_Y w\,u(Nj)\,\dd V_Y
+        -\frac12\int_Y W N:\nabla(L/w)\,\dd V_Y
+        -\frac1{9U}\int_Y W\tr N\,\dd V_Y .             \label{eq:noise}
+\end{align}
+Only $N$ is measured from the retained equation. No derivative of that measurement occurs.
+\end{theorem}
+\begin{proof}
+The force is $\int Fwa-\int w\,u(Nj)$. The right side of the divergence equation has integral zero, so a gradient suffices for $L$. By \eqref{eq:conservation} and two integrations by parts,
+\[
+ \int_Y(F-w/U)wa
+   =-\tfrac12\int_Y (L/w)\cdot\divg_Y(WN)
+   =\tfrac12\int_Y W N:\nabla(L/w).
+\]
+Substitute in \eqref{eq:bridge}. Here and below unmarked internal integrals use $\dd V_Y$.
+\end{proof}
+
+For exact geometry, an absolute error $e$ in the corrected force and an error $\eta$ in the pointwise Hilbert--Schmidt norm of $N$ cost at most
+\begin{equation}\label{eq:error}
+ e+\eta\left(\int_Y w |u||j|+
+        \tfrac12\int_Y W|\nabla(L/w)|+
+        \frac{\sqrt7}{9U}\int_Y W\right)
+\end{equation}
+in $\calB/(9U)$. An error in $D$ costs at most $9/2$ times as much in $N$. The same estimate applies to residual constraints used as bounds in place of readings. For a connected space with boundary the two integrations by parts require the normal fluxes. In particular there is no automatic transfer of the closed test to the \IIref{95403}{wall and cut functional in II}.
+
+\paragraph{Why use a circle?}
+On a contractible detector patch a compactly supported divergence-free test integrates every gradient to zero. The tube permits a nonzero period and keeps both transverse conditions. No nontrivial topology of the ambient compactification is being assumed. At first order a source that pairs this way need not be a coordinate change on the whole experiment. To see this directly when $w=1$, pair a mixed Lie derivative with a compact doubly divergence-free mixed test. Both derivatives integrate to zero, whereas the displayed pairing on the tube is nonzero. For variable $w$ the mixed Lie derivative divided by $w$ has terms $\partial_i \xi^\nu \bar g_{\mu\nu}+w^{-1}g_{ij}\partial_\mu\xi^j$. Pairing this with $\ell^\mu j^i$ in the product volume gives the same conclusion when $\ell$ is co-closed.
+
+
+\section{A compact pulse with the forms moving}\label{sec:pulse}
+
+We now obtain Lemma~\ref{lem:lie} in a class with propagating matter using just the one pulse. All variations in this section are classical and linear. Use $D_4=\dd_4\delta_4+\delta_4\dd_4$ on external forms with the Lorentz metric $\bar g$, so its principal part is $-\bar\nabla^2$. Keep the ordinary electric four-form of II, with no internal ordinary magnetic component, or any finite number of seven-forms with magnetic background
+\begin{equation}\label{eq:flux}
+     G=b(y)\vol_Y,\qquad \dd G=0,\qquad \dd(Z *_g G)=0,
+       \qquad B=Zw^2 b=\text{constant}.
+\end{equation}
+Here $Z>0$ is a scalar kinetic function evaluated on the background. Several forms may have different $B$ and constant multiples of the same function $Z$. For the ordinary electric form use its magnetic dual with $Z=1$. Thus when that field is included we take constant background kinetic coefficients for the other forms in this one-pulse statement.
+
+Allow arbitrary additional local covariant metric and scalar terms of any finite differential order, with scalars depending only on $y$ in the background. The only scalar couplings to these forms are the kinetic functions. Assume the linearized matter equations with zero past perturbation select a unique retarded response in the field strengths and scalars. The gravitational dynamics need not have any such high derivative evolution, since the metric is externally prescribed.
+
+\begin{theorem}[One pulse]\label{th:one}
+In this class choose $\sigma=Zw$ and $u,j$ from Lemma~\ref{lem:tube}. Define the internal one-form operator $L_Z$ by
+\[
+       *_Y L_Zu=Zw\,\dd_Y(Z^{-1}\delta_Y *_Y u).
+\]
+Choose a compact coexact external one-form $v$ with $D_4v=\bar K$ in the observation window. Then set
+\begin{equation}\label{eq:drive}
+     H=(D_4v)\otimes u+v\otimes L_Zu,\qquad h_{\mu i}=w H_{\mu i}.
+\end{equation}
+This is transverse in the external variable and transverse with weight $\sigma$ in the internal variable. Its single measured force \eqref{eq:read} gives Theorem~\ref{th:main}. At first order all form strengths return to the unperturbed values outside the time support of the pulse. Neither the flux amplitudes nor the coefficients or order of the local metric terms enter the source profile.
+\end{theorem}
+\begin{proof}
+On a space form $D_4\bar K=2\Ric_{\bar g}(\bar K)=6k\bar K$ by the Killing equation. For $k>0$ take $\bar K/(6k)$ locally. For $k=0$ take a spatial rotation about the origin in a flat chart and use $v=-\bar g(x,x)\bar K/12$ locally. This has zero divergence since $x\cdot K=0$ and $-\bar\nabla^2(\bar g(x,x)\bar K)=-12\bar K$ in four dimensions. In either case take a primitive of the dual closed three-form on a contractible chart and cut it off outside the observation window. Taking the dual of its derivative with the appropriate sign gives the compact coexact extension. Both $D_4v$ and $v$ are co-closed. The formula for $L_Z$ makes $\sigma^{-1}L_Zu$ coexact. The source can be supported in a product of coordinate patches.
+
+First vary a seven-form. Put $\alpha=Z^{-1}\delta_Y *_Y u$ of degree five and take
+\begin{equation}\label{eq:form}
+          \dot G=-B\,\dd(v\wedge\alpha)
+             =-B\,\dd_4 v\wedge\alpha+B\,v\wedge\dd_Y\alpha .
+\end{equation}
+It is exact with compact support, so every period is fixed. To check the other Maxwell equation, order exterior products with external slots first. The variation of the Hodge operator on $G$ is the star of $(\tr_g h)G/2-h^\sharp\cdot G$, with $h^\sharp$ acting once in each slot. The trace vanishes. An elementary mixed component $H=\xi\otimes t$ contributes
+\[
+                h^\sharp\cdot G=bw\,\xi\wedge *_Y t .
+\]
+This sign also follows by replacing one internal covector in $\vol_Y$ by $w\xi$ times its contraction with $t^\sharp$.
+
+Use product volume and the unwarped product inner product on forms. For the differentiated equation take the product codifferential of the components of $\dot G-h^\sharp\cdot G$ multiplied at external degree $p$ by $Zw^{2-p}$. These factors follow from the volume $w^2$ and $p$ inverse metrics. With scalar change zero the only components after multiplication are
+\begin{align}
+    (2,5)&:\quad -B\,\dd_4 v\wedge\delta_Y *_Y u,\nonumber\\
+    (1,6)&:\quad -B\,D_4 v\wedge *_Y u.                       \label{eq:cancellation}
+\end{align}
+In the second line the two terms containing $\dd_Y\alpha$ cancel. On external degree $p$ the product codifferential acts by $\delta_4+(-1)^p\delta_Y$ on the respective factors. The $(2,4)$ and $(0,6)$ terms vanish by $\delta_Y^2=0$ and $\delta_4D_4v=0$. The $(1,5)$ terms cancel since $\delta_4\dd_4v=D_4v$. This verifies the weighted equation including its sign.
+
+For the ordinary four-form use the inverse Hodge relation including its metric derivative. The varying four-form has only degrees $(2,2)$ and $(3,1)$. Its exterior derivative vanishes by the preceding equation. Its wedge with the background electric four-form vanishes, so the \IIref{121384}{linearized Chern--Simons term} is zero. The dual closure follows from \eqref{eq:form}. The ordinary Page integral is unchanged. The pullback of the four-form and of its variation to $Y$ is zero, and the dual variation is exact. The vanishing wedge need not persist to quadratic order.
+
+It remains to verify that the scalar variation can indeed be zero. The form norm has zero first variation because the new degrees are orthogonal to the background and the metric variation is mixed. For the other terms a local scalar equation linearized on $h$ is an external isometry-invariant differential operator from a one-form to a scalar, with internal indices and internal derivatives as parameters. Every such operator kills co-closed one-forms. To see this, freeze the internal derivatives and consider the highest external symbol at a point. Rotations fixing a timelike covector force its contracted vector to be parallel to that covector. Homogeneity and Lorentz invariance give a constant times divergence times a power of the quadratic form, or zero. Polynomial equality on timelike covectors suffices everywhere. Subtract the corresponding power of the scalar wave operator composed with divergence and descend in order. There is no invariant zeroth order vector. The argument also applies with a chosen orientation. Consequently the stated perturbations solve all the matter equations with zero past data.
+
+On the tube $\dd_Yu=0$, so $\alpha=L_Zu=0$ there. Thus $\dot G=0$, just as for the Lie derivative along $fK$ of a purely internal top form. The scalars are also unchanged. The ordinary electric variation on this region is the corresponding Lie derivative by naturality of the duality relation. Finally \eqref{eq:drive} gives $H=\bar K\otimes u$ in the observation region. Locality now gives the hypotheses of Lemma~\ref{lem:lie} for the full stress and Einstein tensor. The explicit zero past solution and uniqueness give the desired causal response.
+\end{proof}
+
+\paragraph{What is filtered out.}
+On a product with $Z$ constant and $w=1$, $L_Z=\delta_Y\dd_Y$ on one-forms. The pulse uses the sum of the two Hodge operators. It cancels the propagator of the varying form by multiplication on the \emph{source}. Omitting the term with $L_Z$ generally leaves a wave from the annulus in the detector. There is no lower bound on pulse bandwidth in this argument. It uses arbitrary smooth compact profiles and the contact part of the force.
+
+
+\section{Nonlocal matter and the control measurements}\label{sec:controls}
+
+There is another route if the one-pulse matter calculation is unavailable. It uses more force measurements. In particular the apparatus must read a local mixed force on subregions of the detector, without projecting every subreading onto divergence-free tests. Use an arbitrary compact smooth $h$ agreeing with $w\bar K_\mu u_i$ on the observation region. It can be \eqref{eq:drive} with any constant $Z$. Only the following global covariance is needed for the response on the chosen preparation:
+\begin{equation}\label{eq:global}
+          R[\calL_\xi g]=\calL_\xi S
+     \quad\text{for compact generators zero in the past.}
+\end{equation}
+We assume no anomaly or boundary source in this identity. In particular the state transport must respect these coordinate changes. Normalized electric histories alone do not imply it.
+
+\begin{theorem}[Disjoint controls]\label{th:control}
+Suppose the linear force response satisfies \eqref{eq:global}. In addition to \eqref{eq:read}, two readings with source and detector at disjoint spacetime supports suffice to recover the answer of Theorem~\ref{th:main}. No smallness or decay of a nonlocal kernel is needed.
+\end{theorem}
+\begin{proof}
+Cover the circle by two proper open arcs, each with a single-valued coordinate. Split $j=j_1+j_2$ by a subordinate partition with supports strictly inside the arcs. On each corresponding tube take $\dd f_i=u$, and extend the vector field $f_i K$ with compact cutoffs to $\xi_i$ equal to this field on a neighborhood of the support of $\ell\otimes j_i$. Its metric Lie derivative equals the source there. Form
+\[
+       h_i=h-\calL_{\xi_i}g.
+\]
+These two controls have disjoint support from their respective force detectors. They may include other blocks of the metric. Let $\calR_i$ use $j_i$ in \eqref{eq:read}. By linearity and \eqref{eq:global},
+\begin{equation}\label{eq:control}
+  \calR[h]-\calR_1[h_1]-\calR_2[h_2]
+    =\sum_{i=1}^2\calR_i[\calL_{\xi_i}g]
+    =\int_Y w\big(Fa-u(Nj)\big).
+\end{equation}
+Only the last equality applies Lemma~\ref{lem:lie}, now to global coordinate changes. Insert the left side as the corrected force in Theorem~\ref{th:main}. For absolute errors take the sum of the three error bounds in \eqref{eq:error}.
+\end{proof}
+
+\paragraph{An objection about gauge.}
+The controls are related to the original drive by compact coordinate changes. If the detector is transported with the coordinates, all three drives describe the same geometric history. Subtracting their readings on that moving frame would return zero. Equation~\eqref{eq:control} uses components at the same fixed background labels and the same prescribed direction in \eqref{eq:path}. It measures how the force in this direction changes, including the change in the index frame. One can regard this as a measurement of a diagonal stress by reference to a shear. Access to this calibration is a real extra assumption. A theory supplying only diffeomorphism classes of histories and no common detector frame has not supplied this experiment. Conversely the two disjoint responses are independent inputs to the subtraction in the sense that they can be read without a coincidence prescription. Their magnitudes need not be small. In a causal theory their retarded parts can include excursions far outside the tube.
+
+For a response with a known defect in \eqref{eq:global}, add the sum of the two absolute paired defects to the error bound. When $D=0$, the absolute sum of the control readings bounds the error of using the uncorrected pulse, even for strongly interacting matter. Unless those controls or their bounds are available, the local shape of the metric perturbation alone does not justify the one-pulse conclusion.
+
+\section{Tests against the constructed pairs}\label{sec:examples}
+
+At the \TB{172}{two branches with matching static derivatives}, $w=1$, $k=1/3$ in radius units and the ordinary electric strength parameter is $5$. The scalar interactions with the Lovelock polynomials obey the hypotheses of Theorem~\ref{th:one}. On the common trial product the full force readings are exactly
+\[
+\begin{array}{c|ccc}
+  &\calR&\calB/U&\text{extra pressure relative to A per volume}\\
+  \hline
+  A&0&0&0\\
+  B&c&9c&15c .
+\end{array}
+\]
+The measured responses of the separate charge cuts and the ordinary field histories can agree all the while. In the \TB{339}{explicit joint example} at $c=1/100$ the new normalized force separates the two branches at error strictly below $1/200$. For a mixture with weight $t$ of B the reading gives $t=\calR/c$, hence the missing charge contact in that two-point class is $M_A+\epsilon\calR/c$. Its force error costs $\epsilon e/c$. To test a tolerance of $C\epsilon^2$ by this route one needs $e\le C c\epsilon$ after all other errors have been budgeted. A calibration of the target itself remains necessary.
+
+For the \TB{263}{flat and positive pair} at the positive trial point $k=\delta/3$, the form coefficients are constant on each background. Multiplication of $Z$ by a constant does not change $L_Z$. The same source gives $-\delta$ on the flat branch evaluated at the positive trial metric and zero on the positive branch. In the limit $k\downarrow0$ the local choice $\bar K/(6k)$ can become expensive. It is the profile of the actual experiment that determines errors. The exact normalization does not provide a uniform control cost.
+
+\subsection{Profiles and a cost bound on the spin quotient}\label{sec:explicit}
+
+Here are fully specified shapes for the first example. Work in radius units and write $z_i=\sqrt{s_i}e^{i\theta_i}$ on the cover $S^7\subset\mathbb C^4$. The \IIref{121225}{two generators of the quotient} rotate the phases by constants and permute the pairs. The regions $s_i>1/2$ are disjoint. Their union descends to a tube. The stabilizer of a coordinate axis is generated by the diagonal group of order five and the fourth power $-I$ of the signed cycle. It acts on the core by all rotations of order dividing ten. On the core the form $(10/(2\pi))\dd\theta_i$ has period one with the positive orientation. Use the smooth step
+\[
+  p(t)=\Pr\left\{\sum_{n\ge1}2^{-n}U_n<t\right\},
+  \qquad U_n\text{ independent uniform on }[-1,1].
+\]
+Smoothness follows from the \TB{346}{rapid decay of the characteristic function}. The first uniform density has supremum one and its distributional derivative has total variation two. The second density has supremum two. Convolution gives $\|p'\|_\infty\le1$, $\|p''\|_\infty\le4$.
+
+Use $m(s)=p(8s-5)$ and $n(s)=p(16s-14)$. Set
+\[
+ u=\frac{10}{2\pi}\sum_i m(s_i)\dd\theta_i,\qquad
+ j=\frac{2\pi}{10C}\sum_i n(s_i)\partial_{\theta_i},
+ \qquad C=\int_Y\sum_i n(s_i)\,\dd V_Y .
+\]
+Both fields are smooth and divergence-free after identifying forms and vectors. They descend, and $u$ is closed on a neighborhood of the support of $j$. Indeed $m=1$ at $s\ge3/4$, whereas $n=0$ at $s\le13/16$. On the quotient $H^1(Y;\R)=0$, so the two co-closed forms are coexact. We have $F=u(j)\ge0$, $\int F=1$ and $\int|u||j|=1$. On the sphere $s_i$ has density $3(1-s)^2$ on $[0,1]$, so
+\[
+             \frac1{1024}\le\frac C{\vol(Y)}\le\frac{27}{1024}.
+\]
+These bounds use the regions $s_i\ge15/16$ and $s_i>13/16$, respectively. In fact $C/\vol(Y)=4\,\mathbb E(2-Y_0)^3/16^3=13/1536$, where $Y_0$ is the random variable in the definition of $p$. Its odd moments vanish and its variance is $1/9$. The internal pulse term is explicit. On each summand of $u$ replace $m$ by
+\[
+                  12s\,m'(s)-4s(1-s)m''(s).
+\]
+Indeed the coefficient follows by integrating $\langle\dd(m\dd\theta),\dd(t\dd\theta)\rangle$ with the density above, using $|\dd s|^2=4s(1-s)$ and $|\dd\theta|^2=1/s$. Rotational symmetry and reversal of this phase restrict the output to the same angular direction. Thus $\|u\|_\infty\le b_0=10\sqrt{2}/(2\pi)$ and $\|L_Zu\|_\infty\le352 b_0$ for constant $Z$.
+
+Take global de Sitter coordinates with scale factor $a_4(t)=\cosh(\sqrt{k}t)/\sqrt{k}$ on the unit three-sphere. Use for $K$ the simultaneous unit angular rotation in the two complex coordinates of this three-sphere. It has norm $a_4(t)$. Take $\chi(t)=p(3-2|t|)$ and $v=\chi\bar K/(6k)$. Both $v$ and $D_4v$ are co-closed. They are compactly coexact since compactly supported third cohomology of $\mathbb R\times S^3$ vanishes. With $\mathcal H_4=a'_4/a_4$ one has
+\[
+   D_4v=\frac{\chi''+5\mathcal H_4\chi'+6k\chi}{6k}\bar K .
+\]
+This follows by the product rule and $\bar\nabla_t\bar K=\mathcal H_4\bar K$. For the detector take $\ell$ proportional to $p(3-4|t|)\bar K$ with the normalization of \eqref{eq:read}. The pulse vanishes beyond $|t|=2$ and the detector lies within $|t|\le1$. The mixed block has spatial norm bounded by
+\[
+  \sup |H|\le a_4(2)b_0\,\frac{16+10\sqrt{k}+6k+352}{6k}.
+\]
+At $k=1/3$ this is below $1300$ in the chosen units. The bound applies to the direction to differentiate, which can be multiplied by a small amplitude. It does not control a finite difference remainder. On the detector the profiles have one sign after contraction. In particular a pointwise error in the spatial block of $R[h]$ at most $\eta |K||u|$ there costs at most $\eta$ in the force integral. No factor proportional to the inverse tube volume is needed for this particular error model.
+
+\paragraph{What the experiment decides.}
+For the stated class it decides the absolute pressure shortfall on a common geometry without assuming that either candidate passes. It does not construct the metric apparatus from ordinary electric probes, find the physical charge density, or establish a microscopic stress prescription. The companion \texttt{check\_mixed\_metric\_pulse.py} checks the weighted flux cancellation directly by differentiating the raised coordinate density in a warped example. It also checks the sign, detector mass and profile bounds. The gravitational path and its contact have been specified. The need for them is particularly acute when a geometry-dependent scalar shift is invisible in every fixed-metric quantum experiment.
+
+\end{document}

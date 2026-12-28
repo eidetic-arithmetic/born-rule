@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={What Nonlinear Electric Response Determines},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{What Nonlinear Electric Response Determines}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EL}[2]{\href{https://github.com/Jason1649/Math/blob/0ed404fda5c058abbd26985cd7e2e51fb2f887a0/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Measurements-on-the-Projected-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\ST}[2]{\href{https://github.com/Jason1649/Math/blob/81e0fe0087aaa7271147882fcdc3ae7dd309a653/research/arithmetic-to-physics/de-sitter-witnesses/Two-States-of-the-Four-Cut-Regulator.tex\#L#1}{#2}}
+\newcommand{\REs}[2]{\href{https://github.com/Jason1649/Math/blob/aa0dc6a30aea5b4ee5f9edb697b83e22b8155dc7/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Energy-with-Restored-Modes.tex\#L#1}{#2}}
+\newcommand{\CO}[2]{\href{https://github.com/Jason1649/Math/blob/55f83b3cf17b0119ee64cedc46f685c5228d59c6/research/arithmetic-to-physics/de-sitter-witnesses/Coexact-Probes-at-One-Spatial-Cutoff.tex\#L#1}{#2}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sp}{\mathfrak S}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\jb}[2]{\{#1,#2\}}
+\newcommand{\lc}{\lambda_C}
+\newcommand{\C}{\mathbb C}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can two preparations of one nonlinear projected Gauss Hamiltonian have the same causal electric experiments and different pressure? On a fixed connected smooth compact ten-manifold with the full relative Hodge list at sufficiently high frequency, all orders of retarded response determine the expectation of every polynomial in the canonical fields. This separates states supported on finitely many energy levels using arbitrarily short windows. With unrestricted waiting times, the distribution of just one electric component after classical drives separates all normal states. Neither test compares the complex amplitudes of two histories. On the ten-torus the conclusions hold from the first shell, using the constant electric fields and one transverse pattern. There a sum of linear response slopes already determines the integrated magnetic square. The results require access to the closed electric rows of the Gauss constraint and a fixed regulator, dynamics and observable map.
+\end{abstract}
+
+\section{Two ways to challenge the pair}\label{sec:tests}
+
+The \ST{200}{four-cut pair} in \emph{Two States of the Four-Cut Regulator} agrees on the energy, the causal electric two-point response and every completed history of one smooth pulse. The two populations have different signed pressures. On those four modes, an electric drive is just a linear displacement. Even higher nested commutators carry no population information. We change the mode list to the full relative complex and keep the nonlinear Gauss connection. We ask first what can be inferred from \emph{retarded} data. Taking a symmetric product of two measured operators would be an additional assumption.
+
+\subsection{The common theory}
+
+Use \IIref{13790}{the finite model of The Compact Charged State}, denoted by II. On a smooth compact connected Riemannian ten-manifold, possibly with smooth boundary, use the orientation twist and the relative differential $\dif$. Use one smooth positive density factor on all degrees. As in \CO{44}{Coexact Probes at One Spatial Cutoff}, denoted by CP, this includes the static lapse weights by taking optical metric $n^{-2}g$ and factor $n^3$. Fix the geometry throughout. Let $S$ be the closed and $T$ the coexact three-forms in the full relative Hodge band of frequencies at most $\Lambda$. This includes the harmonics in $S$. Regard $T,S$ also as projections. The same notation will be used for finite subcomplexes where specified.
+
+On $L^2(T)$ use coordinate $X$, canonical $p=-i\nabla$ and $A^2=\dif^*\dif$ on $T$. Fix the sector and background $G_*$ under the \IIref{13803}{closed-pairing and period hypotheses of II}. Let $\lc\ne0$. The measured electric fields and Hamiltonian are
+\begin{align}
+ P_T&=p-L_T X-Q_T(X),\qquad P_S=q-L_S X-Q_S(X), \label{eq:P}\\
+ (LX+Q(X))_a
+   &=\int X\wedge Ta\wedge(G_*/2+\lc\dif X/3)
+       +\int X\wedge Sa\wedge(G_*+\lc\dif X/2), \label{eq:conn}\\
+ H&=\tfrac12\big(P_T^2+P_S^2+|AX|^2\big)+\ell(X)+c.  \label{eq:H}
+\end{align}
+Here $L$ is linear, $Q$ homogeneous quadratic, $q$ a fixed allowed closed momentum, $\ell$ any fixed linear term and $c$ a fixed scalar. One may set all three of $q,\ell,c$ to zero. Keep the background fixed and smooth when varying $\Lambda$. The potential confines and the Friedrichs realization has compact resolvent. Write $P(a)=a\cdot P$ and use the real bracket $\{B,C\}=[B,C]/i$, so $\dot B=\{B,H\}$. The curvature and radial identities are
+\begin{equation}\label{eq:F}
+ \{P(a),P(b)\}=\int a\wedge b\wedge(G_*+\lc\dif X),
+ \qquad X\cdot(L_T X+Q_T(X))=0 .
+\end{equation}
+In particular the closed rows are real multiplication operators, in general nonconstant after imposing Gauss. Their electric fields are different from the generators of gauge redundancies before the quotient.
+
+\subsection{What is measured}
+
+In both tests allow classical electric kicks $\exp(iu P(a))$ with arbitrary direction $a\in T\oplus S$ and real strength $u$, alternating with free forward evolution. Within one run use one drive history on one preparation. The two tests have different requirements.
+\begin{enumerate}
+ \item For the \emph{response test}, vary the kicks independently and measure the mean of a final electric field. Retain every mixed derivative at zero strengths, including order zero, for strictly ordered times in an arbitrarily short open window. With $B_j=\alpha_{t_j}(P(a_j))$, $\alpha_t(B)=e^{itH}Be^{-itH}$, these are, up to known signs,
+ \begin{equation}\label{eq:kubo}
+       \big\langle \{B_1,\{B_2,\ldots,\{B_{k-1},B_k\}\ldots\}\}\big\rangle,
+                         \qquad t_1<\cdots<t_k .
+ \end{equation}
+ These formulas follow by differentiating the conjugations in the driven mean. The earliest intervention is outermost. Take states supported on a finite sum of energy eigenspaces, allowing degeneracies and coherences.
+ \item For the \emph{distribution test}, retain the probability law of just one fixed $P(v_0)$, $v_0\in T$ a nonzero unit vector, after every finite drive history. Allow arbitrary nonnegative waiting times. No derivative or moment assumption is imposed. Use any normal state, that is, a density operator of trace one.
+\end{enumerate}
+
+\begin{theorem}\label{thm:main}
+At every sufficiently large $\Lambda$, two preparations passing the same response test have identical expectations of all polynomials in $X,p$ at the same time and are the same state. Two preparations passing the same distribution test are the same state. For the flat ten-torus of radius $R$, standard volume and all polarizations at $|m|\le N$ in integer units, both conclusions hold already for every $N\ge1$. On that torus it suffices to use the harmonic rows and one transverse pattern with a nonzero component at each retained pair of opposite labels.
+\end{theorem}
+
+We show how to obtain the polynomials using only a real Lie algebra and the time derivative. The key geometric question is whether the data can decompose into two systems with independent responses. A finite band could in principle have a component that disappears as the band increases. We exclude that possibility before using connectedness. Section~\ref{sec:harmonic} gives a smaller linear test for just one stress combination. In all results the fixed operator assignment is essential. One cannot infer a previously unspecified metric derivative of $c$ from the experiments.
+
+\section{The algebra forced by the measured derivatives}\label{sec:lie}
+
+Let $\LL$ be the smallest real vector space of formally self-adjoint polynomials containing $I$ and the $P(a)$, closed under brackets and $B\mapsto\{B,H\}$. Use the common Schwartz domain. We include $I$ because normalization is known. We do \emph{not} include $H$ as a measured field.
+
+\begin{lemma}\label{lem:access}
+The response test gives the expectation of every member of $\LL$.
+\end{lemma}
+\begin{proof}
+The common smooth domain $\bigcap_j\operatorname{Dom} H^j$ is the Schwartz space by the \EL{165}{weighted oscillator argument}. A fixed linear potential is absorbed by a constant and half the confining potential in that argument. Evolution is smooth there, as are the magnetic translations and the closed phases. Differentiating \eqref{eq:kubo} independently in each time and taking all times to one interior point gives right-nested brackets with independent time derivatives on each entry. Every permutation can be taken by assigning directions and derivative orders to the ordered times. By Jacobi, any bracketing is a linear combination of these. The time derivative acts by derivation. This gives precisely the required Lie operations at the chosen point. We may shift the time origin by the same free evolution on the two states. No product of two scalar expectations is used.
+\end{proof}
+
+For $a\in T\oplus S$ write $Q_a(X)=\tfrac12\langle X,C_a X\rangle$ with $C_a$ real symmetric on $T$. For $s\in S$ the formula, by relative Stokes, is
+\begin{equation}\label{eq:closed}
+            \langle u,C_s v\rangle=\lc\int u\wedge s\wedge\dif v .
+\end{equation}
+The first hypothesis we will need on a finite complex is
+\begin{equation}\label{eq:ker}
+                       \bigcap_{s\in S}\ker C_s=0 .
+\end{equation}
+
+\begin{lemma}[Quadratic information from brackets]\label{lem:dil}
+Under \eqref{eq:ker}, all linear coordinates, all canonical momenta, every $Q_a$, the operator $p^2$ and the quartic multiplication
+\[
+                             W_4(X)=\tfrac12|Q(X)|^2
+\]
+belong to $\LL$. The real symmetric matrices $B$ with $\frac12 X^t B X\in\LL$ form a unital Jordan algebra $\JJ$ under $B\circ C=(BC+CB)/2$. It contains all $C_a$ and all matrices $\nabla^2 W_4(x)$.
+\end{lemma}
+
+\begin{proof}
+The closed-transverse brackets \eqref{eq:F} give every linear coordinate by \eqref{eq:ker}. Thus $Q_s=q_s-(L_S X)_s-P(s)$ is available. For multiplication operators $f,g$ in $\LL$, the identity
+\begin{equation}\label{eq:jordan}
+                     \{f,\{g,H\}\}=\nabla f\cdot\nabla g
+\end{equation}
+proves Jordan closure. For an orthonormal basis of $S$ the sum $\sum_s C_s^2$ is positive definite. A real polynomial with zero constant term taking value one on its spectrum gives the identity matrix by Jordan powers.
+
+Consequently the dilation
+\begin{equation}\label{eq:D}
+ D=\{|X|^2/2,H\}=\tfrac12(X\cdot p+p\cdot X)
+\end{equation}
+is a measured Lie polynomial. The equality uses radial gauge in \eqref{eq:F}. We do not apply a dilation to the preparation in this argument. The linear operation $B\mapsto\{B,D\}$ has weights $1,-1$ on $X,p$ and adds weights on products. Interpolation on the three distinct weights $-1,1,2$ in $P_T$ isolates $p$ and $Q_T$. On $\{H,D\}$, which is available even though $H$ was withheld, the only possible nonzero weights come from
+\[
+  -2,\quad 1,\quad 2,\quad 3,\quad 4 .
+\]
+The angular term involving $p$ and $L_T X$ has weight zero and drops out. Interpolation now isolates $\tfrac12 p^2$ and $W_4$. Both transverse and closed squares contribute to $W_4$. Commuting twice with canonical momenta gives all second directional derivatives of $W_4$, themselves quadratics. By symmetry of the fourth derivative tensor their matrices span the Hessians at all points.
+\end{proof}
+
+
+\subsection{Why only independent blocks could obstruct the experiment}\label{sec:block}
+
+\begin{proposition}\label{prop:block}
+If \eqref{eq:ker} holds then $T$ has an orthogonal decomposition into spaces $T_\alpha$ such that
+\[
+              \JJ=\bigoplus_\alpha\Sym(T_\alpha).
+\]
+All these blocks reduce $A^2+L_S^*L_S$. For $u,v$ in distinct blocks,
+\begin{equation}\label{eq:cross}
+                 \int u\wedge a\wedge\dif v=0\qquad(a\in T\oplus S).
+\end{equation}
+The same vanishing holds for any two complementary sums of the blocks.
+\end{proposition}
+
+\begin{proof}
+Split the identity into orthogonal projections of $\JJ$ which cannot be further split there. For such a projection $E$, the compression $EBE$ belongs to $\JJ$ since it equals $2E\circ(E\circ B)-E\circ B$. It is scalar on $U=\operatorname{ran} E$, by taking spectral projections within $U$ if necessary. In particular each $Q_a|_U$ is a scalar multiple of $|X|^2$. We only need the following implication for such projections.
+
+For any primitive $E$ with at least one nonzero compression $E C_a E$, the restriction of $W_4$ is $c_E |X|^4$ with $c_E>0$. Its Hessian on $U$ at a nonzero $x\in U$ has a rank-one term $8c_E xx^t$ in addition to $4c_E |x|^2 I$. Since all Hessians belong to $\JJ$, the compression is scalar. Therefore $\dim U=1$.
+
+For each $s\in S$ take a spectral decomposition of $C_s$ inside $\JJ$, and refine its nonzero eigenspaces into primitive projections there. Every such projection has a nonzero compression of $C_s$ and hence rank one. The ranges of these rank-one projections together span $T$ by \eqref{eq:ker}. They need not have come from the same decomposition. To make them orthogonal successively, if $F$ is the sum of the projections already selected, take a spanning vector $v$ outside its range. The compression $(I-F)vv^t(I-F)$ belongs to $\JJ$ and normalizes to a rank-one projection orthogonal to $F$. This gives a full coordinate basis with each coordinate projection in $\JJ$.
+
+In that basis two different coordinates are joined if any member of $\JJ$ has a nonzero entry between them. Jordan multiplication by both coordinate projections isolates the symmetric matrix unit on that edge. Multiplication along paths gives every symmetric unit within a connected component. This proves the block description.
+
+The map $L_T$ preserves each block. Indeed take the weight two part of $\{X_i^2/2,H\}$, which is $-X_i (L_T X)_i$. Its matrix belongs to $\JJ$. The weight two part of $H$, also obtained from $\{H,D\}$, has matrix
+\[
+                 A^2+L_T^*L_T+L_S^*L_S-C_q .
+\]
+Here $C_q$ is the matrix of $q\cdot Q_S$ in the half-quadratic convention. Subtract the other block matrices to obtain the claimed reduction.
+
+For \eqref{eq:cross} the case $a\in S$ is \eqref{eq:closed}. For a transverse output $i$, $Q_i$ is a sum of quadratics within individual blocks. In $\sum_i X_i Q_i=0$, terms with one coordinate in a block and two in a different block must vanish separately. Thus $Q_i$ uses only its own block. The linear-in-$X$ part of $\{P(u),P(a)\}$ for transverse $a$ is obtained by antisymmetrically differentiating $Q_T$. Its directional derivative along $v$ vanishes, proving \eqref{eq:cross} by \eqref{eq:F}.
+\end{proof}
+
+
+\section{A component cannot escape to high frequency}\label{sec:geometry}
+
+In this section the geometry is fixed and the whole relative Hodge list is used. All constants are allowed to depend on this geometry. We need a variant of the spatial recovery estimate with one \emph{exact} input. Here exact means the differential of a relative two-form. It is enough to use the estimate for $p=2$.
+
+\begin{lemma}[Mixed spatial tests]\label{lem:mixed}
+Fix $1/2<\sigma<1$. For all sufficiently large $m$ and every four-form $G$ in the relative band through $m$,
+\begin{equation}\label{eq:mixed}
+      c m^{10}\|G\|_2^2
+           \le \sum_{s,b}\left|\int b\wedge s\wedge G\right|^2
+           \le C m^{10}\|G\|_2^2 ,
+\end{equation}
+where $s,b$ run through orthonormal bases of the exact and coexact three-forms, respectively, through $\sigma m$. The upper bound holds for arbitrary $G\in L^2$ and even if the $b$ list is any orthonormal family in $L^2$.
+\end{lemma}
+
+\begin{proof}
+For the upper bound apply Bessel in $b$ and the \CO{192}{scaled point evaluation bound} in $s$. We explain the changes to the proof of the \CO{61}{relative spectral estimate of CP} for the reverse bound. On the first input replace $\delta\dif\,\psi(\DD)$ in scaled coordinates by $\dif\delta\,\psi(\DD)$, where $\DD=\dif+\delta$. It has the same kernel estimates and convergence by \CO{192}{CP, Lemma on scaled kernels}. Its flat symbol is $\psi(|k|)E_1(k)$ with $E_1(k)=k\wedge\iota_k$. The second symbol still uses $E_2(l)=|l|^2 I-l\wedge\iota_l$. The filtered pairing is now between different spaces. Local compression, pinching on disjoint balls and the Hilbert--Schmidt estimate in \CO{233}{CP, Sections 4.2--4.3} use only the two uniform bounds and local nonvanishing.
+
+Here are details of the changed nonvanishing step. In the \CO{131}{flat distribution argument} use $E_1(k)$ and $E_2(l)$ in the two slots. Scalar division on frequency support away from zero is exactly as before for the respective ranges. In the leading coefficient as $k$ varies along a coordinate vector $e$ with $k+l$ fixed, the first triple can be any one containing $e$, the second any one avoiding it. To detect a four-index coefficient choose $e$ \emph{outside} it and divide the six complementary legs accordingly. At a relative wall vary just the tangential part of $k$. Choose a tangential $e$ among the six legs, put it in the first triple and take the second triple entirely tangential. This is always possible. Reflection then gives the same equality of the two Fourier distributions at normal frequencies $p$ and $q$ as in CP. The support argument there uses $2\sigma>1$ and a smooth filter with a smaller positive interval still wider than half the band. This proves the required nonvanishing also at the wall. Thus the local lower bound and \eqref{eq:mixed} follow.
+\end{proof}
+
+In particular \eqref{eq:ker} holds by taking $G=\dif v$ and $m=\Lambda$, since $\dif$ carries the coexact band into the corresponding exact band and is injective there. The estimate also applies at intermediate frequencies. This second use is essential.
+
+\begin{lemma}[A low mode in each block]\label{lem:low}
+There is an $M_0$ independent of $\Lambda$ such that every nonzero block from Proposition~\ref{prop:block} contains a unit vector $v$ with $\|A^2 v\|\le M_0$.
+\end{lemma}
+\begin{proof}
+Write $K=A^2+B$, $B=L_S^*L_S$. Its perturbation satisfies $0\le B\le C I$ uniformly, by the pointwise bound on wedging with the fixed background and orthogonal projection. In any block choose a unit eigenvector $v$ for the smallest eigenvalue $r^2$ of $K$ there. Then
+\[
+ \|(A^2-r^2)v\|\le C,\qquad r^2-C\le\|\dif v\|^2\le r^2,
+ \qquad r^2\le\Lambda^2+C .
+\]
+Suppose $r$ tends to infinity. Choose $\eta>1$ with $\theta=\sigma\eta<1$. Put $v_0=\id_{A\le\eta r}v$. On the discarded spectrum the ratio $a/(a^2-r^2)$ is at most $C_\eta/r$, so
+\[
+          \|\dif(v-v_0)\|\le C'/r,\qquad \|\dif v_0\|\ge r-O(1/r).
+\]
+Both lists at $\theta r$ lie in the original cutoff for large $r$. Apply \eqref{eq:mixed} at $m=\eta r$ to $\dif v_0$ and its upper estimate to the tail. As a result
+\begin{equation}\label{eq:many}
+                \sum_{s\ \mathrm{exact},\,\le\theta r}
+                      \|\id_{A\le\theta r} C_s v\|^2\ge c' r^{12}.
+\end{equation}
+The constant includes $\lc^2$. This estimate does not require $\eta r\le\Lambda$.
+
+On the other hand $C_s v$ is in the same block, hence in the $K$ subspace $K\ge r^2$. With $P=\id_{A\le\theta r}$, $E=\id_{K\ge r^2}$, one has
+\[
+        PE=\int_0^\infty P e^{tA^2} B e^{-tK} E\,dt,\qquad
+        \|PE\|\le C/((1-\theta^2)r^2).
+\]
+Differentiate $P e^{tA^2}e^{-tK}E$ for the identity. The unrestricted $b$ upper estimate in Lemma~\ref{lem:mixed} gives $\sum_s\|C_s v\|^2\le C' r^{12}$ for the same $s$ list. Thus the left side of \eqref{eq:many} is $O(r^8)$, a contradiction. Bounded $r$ gives the assertion.
+\end{proof}
+
+
+\subsection{The only limiting decomposition on a connected space}\label{sec:connected}
+
+\begin{theorem}\label{thm:connected}
+For all sufficiently large $\Lambda$ on the fixed connected geometry,
+\[
+                           \JJ=\Sym(T).
+\]
+\end{theorem}
+\begin{proof}
+Suppose instead that there is a sequence of cutoffs tending to infinity with two nonzero complementary sums of blocks. Let $P_j$ be projection onto one sum, extended by zero to the full coexact Hilbert space $\TT$. Let $E_j$ be the full coexact cutoff, so the other projection is $E_j-P_j$. Write $A$ also for the positive square root of the full coexact Laplacian. Since $P_j$ reduces the finite $A^2+B_j$ with $\|B_j\|\le C$,
+\[
+                \|[A^2,P_j]\|_{\op}\le 2C
+\]
+on the full domain, extending $B_j$ by zero. In particular $P_j u$ stays in a bounded $A^2$ graph ball for each fixed $u$ there. Compact resolvent and a diagonal argument on a countable eigenbasis give strong convergence on $\TT$ along a subsequence, to an orthogonal projection $P$. On the $A^2$ domain we also have $\dif P_j u\to\dif P u$ in $L^2$ by graph interpolation. The same statements hold for $E_j-P_j$ with limit $I-P$. By Lemma~\ref{lem:low} we can take unit vectors from each sum with bounded $A^2$ norm. Subsequential limits have norm one and lie in the two respective limiting spaces by strong convergence. Thus $P$ is neither zero nor identity.
+
+Take smooth coexact test forms $u,v$ of compact interior support obtained by applying $\delta$ to smooth compactly supported four-forms. They belong to the $A^2$ domain. By \eqref{eq:cross} and the two convergences, for each fixed finite spectral three-form $a$ we have
+\[
+                    \int P u\wedge a\wedge\dif(I-P)v=0,
+      \qquad       \int (I-P)u\wedge a\wedge\dif P v=0 .
+\]
+The finite list here eventually includes every fixed eigenform of all three-form types. Smooth compact interior $a$ can be approximated uniformly by spectral sums, by graph convergence and the \CO{192}{local Sobolev estimate}. Since the other two factors are in $L^2$, this proves
+\begin{equation}\label{eq:point}
+                 (P u)\wedge\dif v = u\wedge \dif(Pv)
+                         \qquad\text{almost everywhere}.
+\end{equation}
+
+We detail the pointwise inference. Choose a countable list of the indicated tests dense in $\TT$, augmented by local finite lists with values spanning all three-forms and differentials spanning all four-forms at every interior point. Such lists exist. In normal coordinates at a point take a four-form equal near that point to $x_j\,\dif x_j\wedge \omega$ for a coordinate triple $\omega$ avoiding $j$. Applying $\delta$ gives $-\omega$ at the point. With $x_j^2/2$ in place of $x_j$, the differential of the result is $-\dif x_j\wedge\omega$. Lower-order metric and weight terms vanish in the respective jets. Use continuity and a countable subcover. Work on the common full-measure set for all pairs in the list and use linearity on their finite spans.
+
+If $u(x)=0$, then $(P u)(x)$ wedges to zero with every four-form, so is zero by exterior nondegeneracy. Likewise $\dif v(x)=0$ implies $\dif(P v)(x)=0$. Thus \eqref{eq:point} defines linear maps $p_x,r_x$ on the fibres of degrees three and four with
+\begin{equation}\label{eq:centroid}
+                  (p_x a)\wedge b=a\wedge(r_x b)
+                          \quad\text{for all }a,b .
+\end{equation}
+Both maps must be the same scalar. For distinct triples $I,K$ choose $i\in I\setminus K$. There are six coordinates outside $K\cup\{i\}$, so take a four-index set $J$ there. Test \eqref{eq:centroid} with $a=e^I,b=e^J$ and read the coefficient on $K\cup J$. On the left only $(p_x)_{K,I}$ contributes, up to sign. On the right every nonzero term contains $i$. Thus the off-diagonal entry is zero, regardless of how many indices $I,K$ have in common. Interchanging the degrees leaves five available coordinates for the complementary triple and proves the same for $r_x$. For disjoint $I,J$ the two diagonal entries are equal. Any two triples have at least four coordinates outside their union, so both meet a common four-index partner. Every four-index set has a disjoint triple. This connects all diagonal entries.
+
+The scalar $t(x)$ is measurable and locally $L^2$ by the smooth spanning lists. Thus $Pu=t u$ and $\dif(Pu)=t\dif u$ on each listed test. Taking distributional derivatives gives $\dif t\wedge u=0$. A local smooth frame chosen from the list implies $\dif t=0$ in the interior. A connected smooth manifold with boundary has connected interior, so $t$ is constant. Density gives $P=t I$ on all of $\TT$, contradicting the two unit vectors. This proves the theorem.
+\end{proof}
+
+
+\section{A finite threshold on the flat torus}\label{sec:finite}
+
+Take all lattice labels of length at most $N$ on the ten-torus of common radius $R$, including all closed modes. In fact take any nonempty finite list of pairs of opposite nonzero labels, all polarizations there and all harmonic rows. We first show how a small set of inputs generates the required Lie algebra.
+
+\begin{proposition}\label{prop:flat}
+With just the harmonic rows and one transverse pattern $v$ nonzero in every label pair as electric inputs, the Lie algebra contains $X,p,p^2,W_4$ and $\JJ=\Sym(T)$. For $N\ge\sqrt2$ on the full ball, the harmonic and exact matrices $C_s$ alone already act irreducibly.
+\end{proposition}
+\begin{proof}
+The real block for the pair of labels $\pm m$, $m\ne0$, is the realification of $\bigwedge^3(m^\perp)_\C$ of complex dimension $84$. For a real constant triple $s$, \eqref{eq:closed} acts there, up to a common nonzero real factor and sign, by
+\[
+           i |m|\, *_{m^\perp}\big(s_\perp\wedge\,\cdot\,\big).
+\]
+Indeed the derivative contributes the factor $i m/R$ and integration selects the opposite label. Choose any orthonormal basis of $m^\perp$. A coordinate triple $s$ in this nine-space kills triples intersecting it and sends each remaining triple to $i$ times its signed complement among the other six coordinates. The square, after a scalar normalization, projects onto the triples avoiding $s$. These diagonal projections distinguish every two coordinate triples. Products of them and their complements isolate the individual complex coordinate lines. The common kernel is zero.
+
+We check real irreducibility. A real invariant subspace decomposes under these line projections. Two disjoint triples are joined by the generator whose triple is the remaining three coordinates. The graph is connected since any two triples have at least three coordinates outside their union. Every vertex lies on a triangle given by a partition into three triples. Following its three edges sends a vector on the starting line to a nonzero real multiple of $i$ times that vector. Thus a nonzero real invariant subspace contains an entire complex line and then all lines.
+
+No two distinct label pairs can be intertwined by a nonzero real map for all harmonic $s$. If $m,n$ are nonparallel choose a triple containing $m$ whose projection to $n^\perp$ is nonzero. Its action vanishes on the $m$ block alone of the two. If they are parallel with different lengths, the nonzero eigenvalues in the square of a unit complementary triple scale by the different squared lengths. In either case irreducibility would make a nonzero intertwiner an isomorphism, which is impossible. Hence a projection commuting with the harmonic matrices is a sum of whole label pairs.
+
+Here is how to use only the indicated inputs. Starting from $P(v)$, bracket with any harmonic row to obtain the coordinate along $C_s v$ up to a known constant and sign. Time differentiation gives the electric field in that new direction. Thus all vectors obtained by successive applications of the harmonic matrices to $v$ are available. The span of positive-length products applied to $v$ is invariant under each harmonic matrix. It contains $v$ since it contains all positive powers of the sum of harmonic squares applied to $v$, and that sum is invertible. Orthogonal projection onto this span commutes with each symmetric generator, so it is a sum of whole label pairs by the preceding argument. Omitting any one pair would exclude $v$ itself. Thus we have all $X,P_T$. In Lemma~\ref{lem:dil} use just the harmonic $C_s$ in forming the identity matrix. The dilation and $p^2,W_4$ are recovered unchanged. The primitive projection argument of Proposition~\ref{prop:block} likewise needs only this subfamily to give the decomposition of $\JJ$ into full real symmetric blocks. We have made no use of the unmeasured exact $P_S$ as inputs. They remain in $H$.
+
+Each block must be a sum of whole label pairs by harmonic invariance. To rule out two such sums take a pair $m$ from one and $n$ from the other. Choose a unit simple triple $s$ orthogonal to both wave vectors. We can find real modes $u$ at $\pm m$ and $v'$ at $\pm n$ such that $Q(u)$ and $Q(v')$ are positive multiples of the very same harmonic direction $s$. Indeed put
+\[
+           u=\cos(m\cdot x/R)\alpha+\sin(m\cdot x/R)\beta
+\]
+in physical coordinates, using the two constant triples which partition the six directions complementary to $m$ and $s$. Then $u\wedge\dif u$ is a nonzero constant seven-form, since the two contributions have factors $\cos^2$ and $\sin^2$ with the same sign. Its Hodge dual points along $s$, and changing the sign of $\beta$ reverses the result. The nonconstant tests have zero integral against this form. Repeat for $n$. If $B=Q(u+v')-Q(u)-Q(v')$, the coefficient of $t^2 z^2$ in $W_4(tu+zv')$ equals
+\[
+                 \langle Q(u),Q(v')\rangle+\tfrac12 |B|^2>0 .
+\]
+But the Hessian of $W_4$ has no cross entries between blocks. This contradiction proves the assertion even for the first shell. In particular the quartic contribution of the closed rows must be retained.
+
+For the additional assertion about the matrices alone, for nonparallel $m,n$ with $0<|m-n|\le N$ an exact three-form at label $n-m$ couples the two pairs. In \eqref{eq:closed} take the other labels $m,-n$, use $(n-m)\wedge\beta$ at the exact input and use six distinct legs orthogonal to $m,n$ for the other two triples. Let $\beta$ use the remaining two orthogonal legs. The two in-plane factors $n-m,-n$ are independent, so this entry is nonzero. The calculation is in the complexification of real data, hence some real input has nonzero cross block. The same argument works with $n$ replaced by $-n$.
+
+All unit axes are connected at $N=\sqrt2$. Each label with at least two nonzero components connects to a signed unit axis by subtracting one unit in a nonzero component, which reduces squared length. A multiple $k e_i$, $k\ge2$, connects to $e_i+e_j$ since $(k-1)^2+1<k^2$. The graph of pairs is therefore connected. Only the zero and identity projections remain. Proposition~\ref{prop:block} finishes the proof.
+\end{proof}
+
+One can choose the transverse pattern by restricting a single smooth coexact field to each cutoff. For example select one real unit cosine polarization at every pair, with a nonzero coefficient exponentially decreasing in its length. This reduces the number of independently controlled directions to $120+1$. It supplies no uniform lower bound on the signal from the high labels.
+
+
+\section{From brackets to state identification}\label{sec:complete}
+
+\begin{lemma}\label{lem:weyl}
+If $\LL$ contains $X,p,p^2,W_4$, with $W_4\ne0$, and $\JJ=\Sym(T)$, then every real Weyl-ordered polynomial belongs to $\LL$.
+\end{lemma}
+\begin{proof}
+Bracketing $p^2/2$ with $X^t B X/2$ gives the symmetrized $X^t Bp$ up to sign, for any symmetric $B$. Bracket again with $p^2/2$ to get $p^t Bp$. In particular every individual dilation belongs to $\LL$. The nonzero quartic $W_4$ has a nonzero cubic directional derivative. In a suitably rotated coordinate system that cubic has a nonzero $X_1^3$ term. Project onto weight three under dilation of just that first coordinate to obtain $X_1^3$. This projection uses interpolation of a linear operation on a finite-dimensional polynomial space.
+
+Equation~\eqref{eq:jordan} on $X_1^k,X_1^3$ gives $3k X_1^{k+1}$, proving all positive powers by induction. With $f(X)$ a multiplication polynomial, bracketing with the symmetrized $X^t Bp$ acts by $(BX)\cdot\nabla f$. Symmetric $B$ couples the first coordinate to each other coordinate. Alternatively, brackets of these symmetric linear vector fields give all skew linear vector fields, using diagonal and off-diagonal symmetric units. Exponentiation on a fixed finite-dimensional polynomial space is a linear combination of powers of the corresponding bracket map. Rotations therefore give $(u\cdot X)^k$ for every $u$, including by scalar rescaling. In dimension one no rotation is required.
+
+Finally the bracket action of $p^t Bp/2$ on $X$ sends it to $Bp$ and kills $p$. Its exponential on the same finite-degree space gives $(u\cdot X+(Bu)\cdot p)^k$. For nonzero $u$ a real symmetric $B$ can send $u$ to any prescribed vector. Continuity in this finite-dimensional space gives pure momentum powers as well. Polarizing these powers yields exactly the fully symmetrized monomials, whose complex span gives all ordered polynomials by the canonical commutators. Every multiplication invoked here has been obtained by an explicit bracket operation on the observable space.
+\end{proof}
+
+This proves recovery of polynomial expectations in Theorem~\ref{thm:main}. In both geometries the positive square condition ensuring $W_4\ne0$ follows from the common-kernel argument. All weights in the specified bare form stress, including the compression of a normal trace, are then accessible at the fixed cutoff.
+
+\subsection{Why polynomial expectations suffice for the response test}\label{sec:analytic}
+
+For clarity we give the determinacy argument. It uses the spectral restriction on the preparation. An eigenvector $\psi$ of \eqref{eq:H} has $e^{a|X|^2}\psi\in L^2$ for some $a>0$. Indeed take smooth bounded increasing truncations $w_R$ of $a|X|^2$ with $|\nabla w_R|\le2a|X|$. Testing the magnetic eigenvalue equation with $e^{2w_R}\psi$ gives
+\[
+  \tfrac12\|P_T e^{w_R}\psi\|^2+
+  \int\big(V-E-\tfrac12|\nabla w_R|^2\big)e^{2w_R}|\psi|^2=0 ,
+ \quad V=|P_S|^2/2+|AX|^2/2+\ell+c .
+\]
+Cutoffs justify this form identity. For small $a$ the coefficient is at least one outside a fixed ball, with negative part uniformly integrable inside. Let $R$ tend to infinity. Also $\psi$ is real analytic in the real variables by interior analytic elliptic regularity for a scalar elliptic equation with polynomial coefficients. This statement allows complex-valued solutions.
+
+The difference of two finite spectral density operators has kernel
+\[
+                        K(x,y)=\sum_{j=1}^m f_j(x)\overline{g_j(y)}
+\]
+for finite linear combinations of such eigenvectors. If the polynomial expectations agree, the integrals of every monomial in $x$ against $(\partial_x^\alpha K)(x,x)$ vanish, by taking $X^\beta p^\alpha$ in the trace. Each such diagonal derivative has an exponential moment in $|x|$ by Cauchy--Schwarz, using the Gaussian bound on $g_j$ and the Schwartz derivatives of $f_j$. Its Fourier transform is analytic near the real space, with all derivatives zero at the origin. Hence the function vanishes everywhere. For every fixed $y$, all Taylor coefficients of $K(\,\cdot\,,y)$ at $y$ vanish. Analyticity on the connected configuration space gives $K=0$. This completes the response test. Mere finiteness of all moments for arbitrary states would not justify this step.
+
+\subsection{Arbitrary normal states from one final distribution}\label{sec:dist}
+
+We now use the actual unitaries of the distribution test. We justify the passage from the Lie calculation to controls since formal brackets of unbounded operators alone would not do so.
+
+\begin{lemma}[Implementing a polynomial flow]\label{lem:control}
+Let $B\in\LL$ have a self-adjoint realization whose unitary group acts smoothly on Schwartz space. Then $e^{itB}$ can be approximated strongly, up to scalar phase, by forward drive histories for each real $t$.
+\end{lemma}
+\begin{proof}
+First allow both signs of the waiting time. For each $B\in\LL$ one can form a finite word $U(s)$ of the elementary flows with
+\[
+                U(s)=I+i s^j B+O(s^{j+1})
+\]
+on Schwartz vectors for some positive integer $j$. Allow irrelevant scalar phases. Indeed each generator has such a word, including $H$ for this construction. Invert for a minus sign and rescale for a positive constant. To add two words match their orders by positive integer powers of the parameter and multiply. A group commutator has leading order the sum of the two orders, with coefficient the bracket up to sign and $i$. This follows by subtracting the two products in opposite orders before multiplying by the inverses. These are Taylor expansions of smooth maps on Schwartz space. For fixed words the remainders are uniform on compact sets of Schwartz inputs, by differentiating the products of the elementary flows.
+
+For $t>0$ put $s=(t/m)^{1/j}$. Telescope $U(s)^m$ against $e^{itB}$. The one-step remainder is $O(s^{j+1})$ in $L^2$ uniformly along the compact Schwartz orbit $\{e^{irB}f:0\le r\le t\}$. Unitarity bounds the error by $O(m s^{j+1})$, tending to zero. Invert the word for the other sign. Extend by density. We have required a flow for the final generator only, with no self-adjointness assumption on intermediate formal brackets.
+
+Finally $H$ has a complete eigenbasis. On any finite set of eigenvalues simultaneous recurrence of their phases gives arbitrarily large positive times approaching the identity there. For example, take two powers of the same diagonal unitary far apart in a small box in the compact phase torus. Increasing the finite set gives strong recurrence on $L^2$. Replace any negative waiting time by a forward wait using such a return. For each finite word the replacement converges strongly by unitarity. Taking the limits successively proves the claim. There is no bound here on the total elapsed time.
+\end{proof}
+
+Rotate coordinates so $v_0$ is the first direction. The measured observable $P(v_0)$ equals $e^{if(X)}p_1e^{-if(X)}$ for a real polynomial $f$ obtained by integrating the first transverse connection component in $X_1$. The phase has degree at most three. It is available by Lemmas~\ref{lem:weyl} and \ref{lem:control}, so the distribution of $p_1$ can be tested after any available preprocessing. Real quadratic generators implement linear canonical transformations. For an explicit list use symmetrized coordinate rotations, one-coordinate dilations and the two shears generated by $X^t B X/2$ and $p^t Bp/2$. These flows are rotations, changes of scale and multiplication by quadratic phases in coordinate or Fourier space. They all preserve Schwartz space smoothly. They take $p_1$ to any nonzero $u\cdot X+v\cdot p$ up to a real rescaling. Indeed first rotate and rescale to the desired momentum part, then add an arbitrary coordinate part by a symmetric shear. A quarter rotation interchanges a momentum with a coordinate, for instance by three such shears.
+
+The measured characteristic functions thus give all canonical Weyl expectations. Strong unitary convergence to a unitary implies strong convergence of the adjoints. Expectations of the bounded conjugated characteristic functions pass to the limit for every normal state. The Weyl operators have scalar commutant and their linear span is an algebra closed under adjoints. Ultraweak density gives equality of states, finishing Theorem~\ref{thm:main}. The complex characteristic function used here is the Fourier transform of one ordinary probability distribution. No controlled coherent superposition of histories was assumed.
+
+
+\clearpage
+\section{What a linear response can already decide}\label{sec:harmonic}
+
+\subsection{An exact sum on the torus}
+
+A simpler test suffices for the integrated square on the flat torus. Take $G_*=0$, $\ell=0$ and set $V=(2\pi R)^{10}$. Keep the actual harmonic rows and all transverse polarizations at the chosen labels. Let $s_I=V^{-1/2}e^I$ be the $120$ orthonormal constant triples. Put $G=\dif X$ and use the \IIref{125903}{causal convention of II}
+\[
+            r_I(t)=\tfrac i2\langle[P(s_I,t),P(s_I,0)]\rangle .
+\]
+Here take a finite spectral preparation. The algebraic identities also hold as forms on Schwartz vectors.
+
+\begin{proposition}\label{prop:price}
+At any such cutoff, for every nonzero $\lc$,
+\begin{align}
+ \langle\|G\|^2\rangle&=\frac{V}{10\lc^2}\sum_I r_I'(0), \label{eq:G}\\
+ \langle |P|^2\rangle-|\langle P\rangle|^2
+    &=2(\langle H\rangle-c)-|\langle P\rangle|^2
+                       -\frac{V}{10\lc^2}\sum_I r_I'(0). \label{eq:Psq}
+\end{align}
+In particular two states with equal energy, equal means of all electric components and the same harmonic linear responses have the same total centered electric square. Equal ground energy suffices even when the ground space is degenerate. The equality of energies suffices for comparison. Using the right side as an absolute measurement needs the energy with the displayed calibration.
+\end{proposition}
+
+\begin{proof}
+For $s\in S$ the double bracket is multiplication by $|\nabla P(s)|^2$ by \eqref{eq:jordan}. Thus $2r_I'(0)=\langle|\nabla P(s_I)|^2\rangle$. The gradient, up to sign, is the orthogonal projection of $\lc\,*(s_I\wedge G)$ onto $T$. This form already lies in $T$. Multiplication by a constant preserves labels, the original $G$ has zero constant mode, and closedness of $s_I\wedge G$ gives transversality of its dual. Therefore
+\begin{equation}\label{eq:proj}
+       2 r_I'(0)=\frac{\lc^2}{V}
+                       \left\langle\int |e^I\wedge G|^2\right\rangle .
+\end{equation}
+Each four-index coefficient is counted on $\binom63=20$ complementary triples. Summing \eqref{eq:proj} proves \eqref{eq:G}. Subtract it from twice the Hamiltonian identity to obtain \eqref{eq:Psq}. No assumption on energy signs in a transition spectrum has entered the sum.
+\end{proof}
+
+In fact these slopes also recover the integrated one-index contractions of the magnetic square. For $d$ fixed orthonormal directions let $V_j$ count how many of them occur among $j$ legs and let $v_I$ be its eigenvalue on a coordinate triple. Use a frame containing these directions. The sum of $v_I$ over triples complementary to four legs with count $v$ is $10(d-v)$, since each available leg occurs in $\binom52$ triples. Hence
+\[
+     \left\langle(G,V_4 G)\right\rangle =
+          d\langle\|G\|^2\rangle-
+          \frac{V}{5\lc^2}\sum_I v_I r_I'(0).
+\]
+Rotating the frame and polarizing reads off the symmetric one-index tensor. For centered magnetic quantities one must also subtract the measured magnetic mean, which the closed-transverse brackets give. The use of a constant frame here is independent of whether it is aligned with the momentum lattice. It does not rotate the lattice.
+
+\subsection{Separated observations and precision}\label{sec:precision}
+
+For stationary states let $\mu_I$ be the positive finite spectral measure of the centered $P(s_I)$, with $r_I(t)=\int\sin(\omega t)\,d\mu_I$. This includes excited states with negative transition frequencies. Suppose $D_3$ bounds $\sum_I\int|\omega|^3d\mu_I$. This costs higher dynamical information. For finite spectral states the domain argument gives finiteness. For a measured lag $\tau>0$ with summed absolute error $\delta$ over the $120$ responses,
+\begin{equation}\label{eq:prec}
+ \left|\frac{V}{10\lc^2\tau}\sum_I r_I^{\rm obs}(\tau)
+                   -\langle\|G\|^2\rangle\right|
+       \le \frac{V}{10\lc^2}
+                  \left(\frac{\delta}{\tau}+\frac{\tau^2 D_3}{6}\right).
+\end{equation}
+Use $|\sin x-x|\le |x|^3/6$. For two nonnegative smooth unit pulses with difference of means $\tau$ and all lags in $[\tau-h,\tau+h]$, $0<h<\tau$, use $(\tau+h)^3D_3/(6\tau)$ in place of the last term. This is the same proof averaged over the lag distribution. An error in twice the calibrated energy and an error in the mean square enter \eqref{eq:Psq} additively. For a prescribed finite subtraction the same errors propagate to the subtracted answer. Even exact slopes leave the choice of that subtraction open.
+
+On the curved relative geometry, vanishing background and arbitrary exact probes $s$, summing the double brackets and using Lemma~\ref{lem:mixed} instead gives
+\[
+  c\,\lc^2\Lambda^{10}\langle\|G\|^2\rangle
+    \ \le\ 2\sum_{s\ {\rm exact},\,\le\sigma\Lambda} r_s'(0)
+    \ \le\ C\,\lc^2\Lambda^{10}\langle\|G\|^2\rangle .
+\]
+The omitted coexact tests in the lower estimate give further positive squares. The upper bound uses the unrestricted second slot. With a fixed nonzero background, the gradients have known affine offsets. Subtract the constant and the cross term using the mean from \eqref{eq:F}. The constants are qualitative. The equalities for constant harmonic probes on the torus do not follow from these inequalities.
+
+\paragraph{Which physical question remains?}
+In the \IIref{125845}{closed stress convention of II} it is the centered, subtracted electric square which enters with coefficient $-3\kappa_{11}^2$. Equation~\eqref{eq:Psq} handles the bare integrated square in the flat regulator. The response theorem recovers every specified finite bare insertion under its stronger data. In the fitted exterior the \IIref{95403}{wall and normal terms} and the choice of the state must be matched separately. A restriction to transverse drives, a fixed gap between all pulses, a bound on order or strength, or a prohibition on manipulating the closed rows changes the problem. No uniform control of the required number of derivatives, waiting time or conditioning as the cutoff grows follows from state separation. None of the arguments grants access to a physical charge dressing or fixes a metric-dependent scalar in the gravitational action.
+
+\end{document}

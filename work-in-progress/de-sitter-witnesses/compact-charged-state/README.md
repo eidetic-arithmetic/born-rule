@@ -1,5 +1,8 @@
 # The Compact Charged State
 
+**28 December UTC (04:49 sync):** [Compact state response: electric, spin and metric tests](compact-state-response-2026-12-28/README.md), 14 exact manuscript pairs with accompanying checkers, including the two products at a single electric integer and the new finite-cutoff spin/pressure results. Enlarged actions and prescribed experiments, not ordinary M-theory realizations.
+
+
 **28 December 2026 UTC — [two new standalone compact-experiment drafts](compact-experiments-2026-12-28/README.md)**, by Jason Gray and Nick Etz. Exact source/PDF pairs for hidden mixed-charge and external-curvature ambiguities and for the centered electric bound with restored modes; model hypotheses and limitations are explicit. Not a physical M-theory vacuum or no-go. Prior editions preserved.
 
 **27 December 2026 UTC — public research-draft continuation. Jason Gray and Nick Etz • Eidetic Arithmetic.** Source pin `52a29c14fca93c0aeaef5ff135ef8358aecc6e00` (13:26:54 UTC), exact original blobs and public bytes tracked in the [14:42 sync ledger](../../SOURCE-BLOBS-2026-12-27-1442.tsv). Prior editions retained. No new compilation, specialist proof audit or Lean replay is asserted.

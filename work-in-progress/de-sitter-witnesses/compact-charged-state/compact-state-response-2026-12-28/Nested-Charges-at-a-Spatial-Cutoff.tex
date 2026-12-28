@@ -1,0 +1,983 @@
+% latexmk -pdf -halt-on-error -outdir=.build Nested-Charges-at-a-Spatial-Cutoff.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Nested Charges at a Spatial Cutoff},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\E}{\mathbb E}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{I, #2}}
+\newcommand{\odd}[2]{\href{https://github.com/Jason1649/Math/blob/e2d4abdc8/research/arithmetic-to-physics/de-sitter-witnesses/An-Odd-Charge-on-the-Gauss-Space.tex\#L#1}{#2}}
+\title{Nested Charges at a Spatial Cutoff}
+\author{Jason Gray \and Nick Etz}
+\date{Research draft, 28 December 2026\\[4pt]\small With OpenAI Codex assistance in derivation and verification\\
+\small and GPT-6 Luna assistance in tracing the experimental hypotheses}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two nested charge masks have disjoint transitions. A sharp
+Fourier cutoff nevertheless introduces a positive mixed
+term of order eight in its radius. We calculate the
+coefficient for the free three-form spin extension on a
+ten-torus. With a fixed time pulse the continuum reading
+is instead zero for the local current and strictly negative
+on small collars for its projected version. The two
+currents have the same total charge, Hamiltonian, Page
+sector, electric measurements and total strain. We
+also prove a simultaneous bound on the two charge readings
+and the positive signed strain for the nonlinear regulator at
+fixed nonzero coupling on growing long wavelength lists.
+\end{abstract}
+
+\section{What is held fixed}
+
+Use the free member of the \odd{174}{Clifford extension}
+on $(\R/2\pi\mathbb Z)^{10}$ with spatial volume $V$.
+Keep all three-forms in the sharp band $|p|\le N$, zero
+background, zero canonical harmonic momentum and trivial
+character. Write $T$ for transverse nonzero modes and
+$S$ for the closed modes, exact and harmonic. Use real
+orthonormal modes $e_i$ with $A e_i=\omega_i e_i$ in $T$
+and let $u_i=\dd e_i/\omega_i$. These $u_i$ span the
+exact four-forms in the band. We use $P=p_T$ with
+zero closed components, and $F=\dd X$. Thus
+$P(x)=\sum_{i\in T} p_i e_i(x)$ and
+$F(x)=\sum_{i\in T}\omega_i X_i u_i(x)$.
+
+Take Hermitian Clifford generators on all three- and
+four-form modes in the same band, with
+$\{c(v),c(w)\}=2(v,w)$. Write $C(x)$ for the three-form
+Clifford field, and $Y(x)$ for the four-form one.
+For example $C(x)=\sum_{i\in T\oplus S} C_i e_i(x)$.
+Split $Y=Y_d+Y_\perp$ into exact and orthogonal parts,
+including the harmonic directions in the latter.
+Use one Hamiltonian with one energy origin,
+\begin{align}
+       Q&=2^{-1/2}\int (C\cdot P+Y_d\cdot F)\,\dd x,
+                     & H&=Q^2 .                          \label{eq:total}
+\end{align}
+Take the product ground state of the paired bosonic
+and exterior oscillators and normalized trace on the
+remaining spin multiplicity. Its energy is zero. Every
+ground vector gives zero \odd{307}{signed total pressure}
+by the differentiated square. Use the same metric
+prescription on all the operations below.
+
+For a real scalar spatial mask $f$ and a real number
+$\zeta$ define
+\begin{equation}\label{eq:charge}
+ q^\zeta(f)=2^{-1/2}\int f(x)\big(C\cdot P+
+                (Y_d+\zeta Y_\perp)\cdot F\big)(x)\,\dd x .
+\end{equation}
+For every $\zeta$, $q^\zeta(1)=Q$ by orthogonality,
+so the added term has zero integral. The choices
+$\zeta=0,1$ use the exact projection and the full
+four-form spin field respectively. The latter includes
+the components needed for a local Clifford bracket
+in the continuum. All comparisons take place on one
+space, also when a direction is unused. The two charge
+assignments are possible definitions to compare, not
+two different preparations of the same charge. We do
+not identify either assignment with the gravitationally
+dressed charges of \Iref{13188}{the collar experiment}.
+
+Let $u$ be a real smooth time pulse supported in $[-1,1]$
+of integral one. Smear the Heisenberg operator
+\eqref{eq:charge} with $\delta^{-1}u(t/\delta)$, using
+the sharp-time value for $\delta=0$. Denote by
+$C^\zeta_{N,\delta}(a,b)$ the real Gram product of the
+two resulting operations in the ground state, including
+the factor $1/2$ of the anticommutator. In the nested
+test take smooth real $0\le a,b\le1$ with $a\ne0$,
+$b\ne1$ and $b=1$ on a neighborhood of
+$\operatorname{supp} a$. All finite spatial tests use
+the full oscillator space with its invariant Schwartz
+core. The extra spin generators commute with the Hamiltonian
+when unpaired. Changing $\zeta$ leaves every electric
+pulse, all strain readings, and their products with
+the total charge unchanged. The separate \emph{masked}
+charge squares need not agree.
+
+\section{Which frequencies are measured?}
+
+For spatial Fourier coefficients use normalized Haar
+measure. Write $w(t)=|\int u(s)e^{its}\,\dd s|^2$.
+In particular $w$ is even with $w(0)=1$ and rapidly
+decreasing derivatives.
+
+\begin{lemma}[Finite reading]\label{le:finite}
+The real Gram product equals
+\begin{equation}\label{eq:fourier}
+ C^\zeta_{N,\delta}(a,b)=
+ \sum_{\ell\in\mathbb Z^{10}}\overline{\widehat a(\ell)}
+                   \widehat b(\ell)\,\Theta_{N,\delta}^\zeta(\ell).
+\end{equation}
+For each $0<|p|\le N$ with $k=p+\ell$, $|k|\le N$, put
+$c=p\cdot k/(|p|\,|k|)$ when $k\ne0$. Sum the following
+contributions to obtain $\Theta$,
+\begin{align}
+ &\frac{|p|}{4}\Big(84(1-c)^2 w(\delta(|p|+|k|))
+     +(28+56\zeta^2)(1-c^2) w(\delta |p|)\Big)
+                                                &&(k\ne0),\label{eq:one}\\
+ &\frac{|p|}{4}\,84(1+\zeta^2) w(\delta |p|)
+                                                &&(k=0).\nonumber
+\end{align}
+\end{lemma}
+\begin{proof}
+For a real transverse axis $j$, $p_j$ and $\omega_j X_j$
+on the Gaussian give the same first excitation with
+coefficients $i\sqrt{\omega_j/2}$ and
+$\sqrt{\omega_j/2}$ respectively. On the paired exterior
+vacuum $Y_{d,i}$ gives $-i$ times $C_i$. Thus the
+paired amplitude, apart from the common scalar, is
+\[
+             (e_i,f e_j)-(u_i,f u_j).
+\]
+Its energy is $\omega_i+\omega_j$. The closed three-form
+and orthogonal four-form terms instead have excitation
+energy $\omega_j$. They are orthogonal in the trace
+state. This also proves orthogonality to the paired
+terms. The time integration gives $w$ at the respective
+energies.
+
+Compute the resulting sums of matrix entries in Fourier
+bases within frequency spaces. At $p$ the isometry to
+four-forms is $L_p=i\widehat p\wedge$, where
+$\widehat p=p/|p|$. At $k\ne0$ compare projection of the
+input three-form onto $k^\perp$ with $L_k^*L_p$.
+Take a plane containing the two labels. Of the 84
+polarizations, 56 use just the eight orthogonal directions.
+Their paired coefficients are $1-c$, with squared
+loss $1-c^2$ into the unpaired four-forms. The remaining
+28 have a plane leg perpendicular to $p$. The paired
+coefficients are $c-1$ and the loss $1-c^2$ goes to
+the closed three-forms. A common line can be extended
+to any plane. At $k=0$ both target spaces are unpaired.
+These are precisely \eqref{eq:one}. The sum is real
+by reflection of both labels.
+\end{proof}
+
+\section{A false contact from the edge of a ball}
+
+Write $|S^8|$ for the surface area of the Euclidean
+unit eight-sphere. Define
+\[
+   B_N(\delta)=\frac{63}{10}\sum_{0<|p|\le N}
+                            \frac{w(\delta |p|)}{|p|},\qquad
+   J(a,b)=-\sum_\ell|\ell|^3\overline{\widehat a(\ell)}
+                              \widehat b(\ell).
+\]
+\begin{theorem}[The boundary term]\label{th:edge}
+Uniformly for $N\ge1$, $\delta\ge0$ and every integer
+$\ell$,
+\begin{align}
+ \Theta_{N,\delta}^\zeta(\ell)
+ &=(1+2\zeta^2)\left\{B_N(\delta)|\ell|^2
+    -\frac{7|S^8|}{11}\,N^8 w(\delta N)|\ell|^3\right\}
+          +O_{u,\zeta}(N^7|\ell|^4).                    \label{eq:edge}
+\end{align}
+For the nested masks $J(a,b)>0$ and
+\begin{equation}\label{eq:sharp}
+ C^\zeta_{N,\delta}(a,b)
+  =(1+2\zeta^2)\frac{7|S^8|}{11} N^8 w(\delta N)J(a,b)
+        +O_{u,\zeta,a,b}(N^7).
+\end{equation}
+In particular the sharp-time reading diverges to positive
+infinity. The same holds when $\delta N$ tends to any
+finite value where the pulse transform is nonzero.
+\end{theorem}
+\begin{proof}
+Put $l=|\ell|$. The case $l=0$ is exact. If $l>N/2$,
+the absolute bound $O(N^{11})$ on the sum and the bounds
+on the two displayed terms suffice. Take $1\le l\le N/2$.
+First ignore the restriction $|p+\ell|\le N$, using
+\eqref{eq:one} also for the added pairs. For $|p|\le2l$
+the total cost and that of the leading summand below are
+$O(l^{11})$. For $|p|>2l$, $1-c=O(l^2/|p|^2)$, so the
+paired part sums to $O(N^7 l^4)$. Write $e=\ell/l$.
+For the other part use
+\[
+   1-c^2=\frac{l^2(1-(e\cdot\widehat p)^2)}{|p+\ell|^2}.
+\]
+Expand the denominator. The first-order relative correction
+is odd in $p$ and sums to zero. The terms after it cost
+$O(l^4/|p|^3)$ including the prefactor in \eqref{eq:one}.
+Thus, after factoring out $1+2\zeta^2$, the sum to this
+accuracy is that of
+\[
+          7 l^2\,\frac{1-(e\cdot\widehat p)^2}{|p|}\,w(\delta |p|).
+\]
+Signed permutations give the angular factor $9/10$ exactly.
+
+Remove the outgoing pairs $|p|\le N<|p+\ell|$. There
+are $O(l N^9)$ of them by the unit cube bound on an
+annulus of thickness $l$. On this set the summand after
+the same factor is
+\[
+           7 l^2\,\frac{|p_\perp|^2}{N^3}\,w(\delta N)
+                      + O(l^3/N^2)
+\]
+with $p_\perp$ the projection to $e^\perp$. This estimate
+uses $|p|\ge N/2$, $|p+\ell|>N$, and bounded $x w'(x)$,
+so no derivative loss grows with the time scale.
+
+To count even a single lattice step, write $\ell=d v$
+with $v$ primitive. The projected lattice in $e^\perp$
+has covolume $1/|v|$, by extending $v$ to an integral
+basis and taking the volume. Its covering radius is at
+most $\sqrt{10}/2$ by rounding before projection.
+Each projected point of norm at most $N-l$ has at
+least $d$ original points on its chord and contributes
+exactly the last $d$ points. In the remaining annulus each
+chord contributes at most $d$. Integrating on projected
+Voronoi cells, whose radii are uniformly bounded, now gives
+\[
+   \sum_{\rm outgoing}|p_\perp|^2
+         =l\int_{|y|\le N,\ y\in\R^9}|y|^2\,\dd y
+                            +O(l^2 N^{10})
+         =l\,\frac{|S^8|}{11}N^{11}+O(l^2 N^{10}).
+\]
+Indeed the annulus enlarged by a constant has volume
+$O(l N^8)$ and the weight changes by $O(N)$ across
+each remaining cell. This proves \eqref{eq:edge}.
+
+In the nested test the $|\ell|^2$ term integrates to zero
+by the disjoint gradients. Put $h=1-b$. Then
+$J(a,b)=\langle a,(-\Delta)^{3/2}h\rangle$ in normalized
+volume. Use the multiplier representation
+\[
+ x^{3/2}=\frac{1}{\Gamma(-3/2)}
+             \int_0^\infty(e^{-t x}-1+t x)t^{-5/2}\,\dd t
+                    \qquad(x\ge0).
+\]
+It follows by two integrations by parts. Only the strictly
+positive heat term survives on the disjoint masks $a,h$,
+and $\Gamma(-3/2)>0$. Summing the remainder against the
+smooth Fourier coefficients proves \eqref{eq:sharp}.
+\end{proof}
+
+In particular the divergent part depends on the outer
+mask away from the inner one. Any local bilinear contact
+supported on the diagonal gives exactly the same reading
+on $(a,b)$ and $(a,1)$. The latter Gram product already
+vanishes since $Q$ annihilates the ground state. Such a
+contact cannot cancel the discrepancy.
+
+
+\section{What survives a physical time pulse?}
+
+\begin{theorem}[Separated test after resolution]\label{th:pulse}
+Let $h=1-b$ and $d_0=\operatorname{dist}(\operatorname{supp}a,
+\operatorname{supp}h)>0$. For $0<2\delta<d_0$ there is an
+absolutely convergent reading at $N=\infty$ and
+\begin{align}
+ C^1_{\infty,\delta}(a,b)&=0,                             \label{eq:local}\\
+ C^\zeta_{\infty,\delta}(a,b)
+    &=(1-\zeta^2) C^\perp_{\infty,\delta}(a,h).           \label{eq:remainder}
+\end{align}
+Here $C^\perp$ uses just the $Y_\perp\cdot F$ term of
+\eqref{eq:charge}. With fixed smooth masks, for every $L>0$
+and $\delta N\ge1$ the error of replacing the infinite
+reading by the finite one is at most
+\begin{equation}\label{eq:timeerror}
+       C_L\{N^{11}(1+\delta N)^{-L}+N^{-L}\}.
+\end{equation}
+This suffices also when the pulse shrinks with
+$\delta N\ge N^\alpha$ for any fixed $\alpha>0$.
+\end{theorem}
+\begin{proof}
+For fixed $p$, the sum of the absolute spatial weights over
+all $k$ is bounded by the product of the two $L^2$ norms
+in normalized volume. The time weights are bounded by
+$C_j(1+\delta |p|)^{-j}$ for any $j$. This proves absolute
+convergence and bounds the tail $|p|>N/2$ by the first
+term of \eqref{eq:timeerror} by summing dyadic shells with
+$j>L+11$. For $|p|\le N/2$ and $|k|>N$ the difference
+label exceeds $N/2$ and the rapid spatial decay gives
+the second term with any power.
+
+For the locality assertion, the free equations for both
+columns $(P,F)$ and $(C,Y)$ have generator
+\[
+                \mathcal K=\begin{pmatrix}
+                  0&-\dd^*\\ \dd&0
+                 \end{pmatrix}.
+\]
+Indeed the spin part of $H$ is
+$-\tfrac i2\sum_{i\in T}\omega_i C_i Y_{d,i}$ in the
+paired generators. The unused generators are constant
+in time. The full column includes them. At equal times
+the Clifford bracket of this column is twice the identity
+kernel. The bosonic commutators vanish within each row
+and the crossed commutator is a multiple of a first
+derivative of the delta function, since $\dd T=\dd$.
+The system has speed at most one. In the local energy
+identity for $\|v\|^2$ on moving domains the outward flux
+is bounded by $\|v\|^2$ since wedge by a unit conormal
+has norm one with adjoint contraction. Integration on
+a shrinking ball proves the assertion for smooth data,
+then by duality for distributional data. Thus at spacelike
+separation the full fermions anticommute and the bosons
+commute.
+
+Here is a way to apply these equalities before multiplying
+distributions. Smooth each of the four spatial fields by
+convolution with the same even unit-mass smooth nonnegative
+kernel of radius $\eta$. Take $2\delta+2\eta<d_0$.
+Then every pair of constituent insertions from the $a,h$
+windows is spacelike separated. Their bilinear charges
+therefore have zero anticommutator since spin and bosonic
+variables act on independent factors. The statement can
+be evaluated in expectations by absolutely convergent
+Fourier series after spatial smoothing. On taking
+$\eta\downarrow0$, the matrix elements of the smoothed
+charges have the Fourier products of Lemma~\ref{le:finite}
+with additional bounded smoothing factors tending to one.
+The absolute convergence proved above passes the zero
+to the limit. Also $C^\zeta_{N,\delta}(a,1)=0$ at every
+finite cutoff, hence at infinity. This proves
+\eqref{eq:local}. The orthogonality in the trace state
+and $q^\perp(1)=0$ give \eqref{eq:remainder}.
+\end{proof}
+
+\subsection{The sign of the omitted field}
+
+Write $\mathcal L=-\Delta$ and $\mathcal D$ for the
+projection onto exact four-forms on the ten-torus.
+Use kernels with respect to ordinary volume. By the
+equal-time Clifford trace and the bosonic ground
+covariance,
+\begin{align}
+ C^\perp_{\infty,\delta}(a,h)
+   &=\frac14\int a(x)h(y)
+       \Tr\!\left[(I-\mathcal D)(x,y)
+       \{\mathcal L^{1/2}\mathcal D\,w(\delta\mathcal L^{1/2})\}(y,x)
+             \right]\dd x\,\dd y .                       \label{eq:lost}
+\end{align}
+Indeed the unpaired spin generators are time independent.
+Only the two magnetic fields supply time frequencies.
+For positive $\delta$ their smeared covariance is smooth.
+As $\delta\downarrow0$, one can drop $w$ in \eqref{eq:lost}
+by distributional convergence against the smooth test
+$a(x)h(y)(I-\mathcal D)(x,y)$ supported off the diagonal.
+Write $C_{\infty,0+}$ for this iterated limit.
+
+\begin{theorem}[A negative mixed product]\label{th:collar}
+In five normal coordinates $x'$ take smooth profiles
+$a(x)=a_0(x'/s)$, $b(x)=b_0(x'/s)$ supported in a
+coordinate ball, independent of the remaining five
+coordinates. Here $a_0,b_0$ are fixed compact nested masks
+in $\R^5$ as before, and $s>0$ is small. With
+$V_5=(2\pi)^5$,
+\begin{align}
+ \frac{C^\zeta_{\infty,0+}(a,b)}{V_5}
+    &= -(1-\zeta^2)s^{-6}\left(\mathcal I+o(1)\right),
+                                                       \label{eq:neg}\\
+ \mathcal I&=1386 c_1 c_2
+  \int_{\R^5\times\R^5\times\R^5}
+   \frac{a_0(x)(1-b_0(x+y))}
+        {(|y|^2+|z|^2)^{21/2}}\,\dd x\,\dd y\,\dd z >0,
+                                                       \nonumber\\
+ c_\alpha&=\frac{(10-\alpha)\Gamma((10-\alpha)/2)}
+           {2^\alpha\pi^5\Gamma(\alpha/2)} .           \nonumber
+\end{align}
+Thus for the same sufficiently small collar and then
+sufficiently short positive pulse the projected current
+has a strictly negative continuum reading. At $\zeta=1$
+the reading is exactly zero throughout the separated
+range. The sharp-spatial-cutoff equal-time divergence
+is positive for both.
+\end{theorem}
+\begin{proof}
+For a matrix $L$ set
+$\rho(L)=\sum L_{ij}\,\dd x^i\wedge\iota_j$ on four-forms.
+The exact projection is $\dd\dd^*\mathcal L^{-1}$
+with zero harmonic action. The two kernels
+$\mathcal D,\mathcal L^{1/2}\mathcal D$ off the diagonal
+are $\rho$ applied to the negative Hessians of the
+kernels of $\mathcal L^{-\alpha/2}$ for $\alpha=2,1$
+respectively, omitting the constant. At displacement
+$r n$, $|n|=1$, each has leading term
+\[
+       c_\alpha r^{\alpha-12}\,
+        \rho\big(I-(12-\alpha)nn^t\big)
+\]
+with a smooth remainder. Indeed integrate the heat
+kernel minus its constant mode against
+$t^{\alpha/2-1}/\Gamma(\alpha/2)$. For small time only
+the Euclidean zero image is singular locally, and the
+large-time remainder is smooth. Integrating the Euclidean
+term gives $c_\alpha r^{\alpha-10}/(10-\alpha)$.
+The matrices inside the two representations act after
+$\rho$ with eigenvalues $-6,-7$ on the 84 polarizations
+containing $n$, and $4,4$ on the other 126. Their product
+trace is $5544$. Off the diagonal $I-\mathcal D$ supplies
+the minus sign. Thus the scalar kernel, including $1/4$,
+in \eqref{eq:lost} at zero duration is
+$-1386 c_1c_2 r^{-21}+O(r^{-11})$.
+
+Integrate first over the common parallel translation,
+then scale the inner normal coordinate and the ten
+difference coordinates by $s$. The power is $15-21=-6$.
+For domination choose differences in a centered
+fundamental box. In scaled coordinates the distance
+to the origin on the support is bounded below, and the
+kernel after rescaling is bounded by a constant times
+$(|y|^2+|z|^2)^{-21/2}$, integrable away from zero.
+The first coordinate stays in a fixed compact set.
+The periodic images of the outer mask converge pointwise
+to the indicated Euclidean expression. Dominated convergence
+and \eqref{eq:remainder} prove \eqref{eq:neg}.
+\end{proof}
+
+
+\section{One finite table and the physical normalization}
+
+For a reproducible example take profiles of one coordinate.
+Convolve the indicators of the centered intervals of radii
+$0.65$ and $2.6$ with six copies of the unit-mass box of
+radius $0.4/6$. Take a time pulse of eighteen unit-mass
+boxes of radius $1/18$ convolved together. These splines
+have finite smoothness. Their Fourier decay suffices for
+the finite sums, the fourth spatial moment and absolute
+convergence at fixed positive duration. For the latter,
+$w(t)=\operatorname{sinc}(t/18)^{36}$ where
+$\operatorname{sinc}(x)=\sin(x)/x$. Use $\delta=0.55$,
+so $2\delta<2.2-1.05$, or read both charges at time zero.
+
+The following are numerical evaluations of the exact finite
+sum, with no time sampling or oscillator truncation. They
+illustrate cancellation, and play no role in the estimates.
+\[
+\begin{array}{r|rrr}
+ N&C^0_{N,0}(a,b)&C^0_{N,0.55}(a,b)&C^1_{N,0.55}(a,b)\\\hline
+ 48&5.8790\cdot10^{12}&4.8462\cdot10^6&1.4539\cdot10^7\\
+ 64&6.0601\cdot10^{13}&76.35&360.91\\
+ 80&3.6642\cdot10^{14}&-43.95&0.015\\
+ 96&1.5878\cdot10^{15}&-43.95&0.017
+\end{array}
+\]
+The positive sharp reading with either choice of current
+can be much larger than the finite-duration reading. There
+is no monotone approach to zero asserted in the last column.
+
+\paragraph{What is in the common table?}
+The file \texttt{nested-charge-gram.csv} records two
+complex Gram matrices for $N=96$, $\zeta=1$, one at each
+charge duration. Use the identity, both masked charges,
+the paired part of the current at $(a+b)/2$ as a reference
+$v$, two electric pulses and $\partial_t H_t|_0$ for the
+\odd{292}{uniform strain}. The reference uses only
+$C_T,Y_d$ and is a control within the regulator.
+It supplies no spinor calibration for an independent
+dressing. All entries are fixed by the following rules.
+\begin{itemize}
+ \item Use \eqref{eq:fourier} on the charge block and keep
+ only its paired term whenever $v$ is an argument.
+ Here the masks are even and all three use the same time
+ weight, so this block is real.
+ \item Use one transverse unit-frequency electric direction,
+ time half-width $0.55$ and separation $\pi/2$, with the
+ same pulse shape. The electric block is
+ $\frac12 w(0.55)\left(\begin{smallmatrix}1&i\\-i&1\end{smallmatrix}\right)$
+ with the earlier vector first, by its one excitation.
+ \item The strain creates two quanta on each transverse
+ axis with amplitude $3\omega_i/\sqrt2$. Indeed differentiating
+ at zero gives $-2|p_T|^2+|AX|^2$ minus the free spin
+ term. Its vacuum coefficient cancels. The square is
+ $9\Tr A^2/2$. The identity has square one. All remaining
+ cross blocks vanish by parity or occupation.
+\end{itemize}
+Thus if the mixed entry and signed pressure are withheld,
+the specified theory and preparation predict both. Every
+word and adjoint extends on the oscillator and spin space
+of \eqref{eq:total}. The table entries are rounded floating
+values. The formulas give the positive extension.
+\texttt{check\_nested\_charges.py} independently contracts
+the exterior projectors, counts transverse squared lengths
+by nine successive one-dimensional sums, checks positivity
+after diagonal normalization, and tests the boundary
+coefficient from shifts one and two. For example
+$(4\Theta^0_{N,0}(1)-\Theta^0_{N,0}(2))/
+(4 N^8\cdot7|S^8|/11)$ along a coordinate is
+$0.99518$ at $N=128$.
+
+\paragraph{At the tolerance of the collar experiment.}
+Restore spatial radius $R$, take the normal scale
+$r=sR$ at fixed small $s$, the physical parallel volume
+$(2\pi R)^5$, and $\epsilon=r^{-3}$ as in
+\Iref{13188}{the charge units}. The physical charge
+product is $C/R$ because the total charge squares
+to energy, and all masks are fixed in angle.
+In the normalization $c_i\epsilon/(2\pi R)^5$, with
+$c_i$ fixed positive, the compared entry is therefore
+\begin{equation}\label{eq:units}
+       \frac{c_i}{(2\pi)^5 s^3}\,R^{-9}
+                             C^\zeta_{N,\delta}(a,b).
+\end{equation}
+For $N\to\infty$ the sharp-time contribution has order
+$R^{-9}N^8$. It exceeds the allowed $O(\epsilon^2)$
+error by a diverging factor when $N/R^{3/8}\to\infty$.
+Taking the physical pulse half-width to be a fixed
+positive fraction of $r$ small enough for separation
+instead gives $O(R^{-9})$, within that tolerance of
+zero. This is a comparison with a zero target in the
+flat control. The flux of a nontrivial link is a
+separate datum.
+
+
+\section{A nonzero interaction on growing lists}
+
+The previous experiment can be run with the entire
+nonlinear Gauss connection at fixed nonzero physical
+coupling. We work on collars growing in physical units,
+resolving their shape with an increasing number of modes.
+The physical frequencies retained in the estimate tend
+to zero. This is a limit of long wavelength experiments,
+with no ultraviolet completion assumed.
+
+Keep the list of \eqref{eq:total}, including all exact and
+harmonic components and both spin fields. In dimensionless
+units take $B$ determined by
+\[
+ B_X(l)=\int X\wedge\left(\tfrac13 T l+\tfrac12 S l\right)
+                    \wedge\dd X .
+\]
+Use the connection $gB$, $g=\lambda_C R^{-9/2}$, and
+write
+\begin{align}
+ D_g&=D_0+g\mathcal V,\quad D_0=C_T\cdot p+Y_d\cdot AX,
+               \quad\mathcal V=-C\cdot B,\quad H_g=D_g^2/2 ,
+                                                        \label{eq:dg}
+\end{align}
+identifying the exact four-form frame by the $u_i$.
+The dots in \eqref{eq:dg} denote mode contractions.
+Thus $P$ in \eqref{eq:charge} is now $(p,0)-gB$ and the
+spin term in $H_g$ contains all the curvature, including
+the closed rows. This is precisely the
+\odd{184}{extension with the closed-source test}. The
+orthogonal four-form spin generators remain unused in
+$H_g$. Take any ground preparation, with normalized trace
+on that unused spin multiplicity when $\zeta\ne0$.
+The trace can be taken by an extra graded tensor factor.
+At $\zeta=0$ no restriction on that multiplicity is needed.
+Use the scale derivative of the full Hamiltonian and the
+same absolute energy origin. Denote the ground energy by
+$e_g$, the dimensionless \odd{307}{signed insertion}
+by $\Pi_g$ and the measured real product by
+$C^\zeta_{N,\delta,g}$.
+
+\begin{theorem}[Two resolutions on the same interacting state]\label{th:growing}
+Put $\alpha=|g|N^{10}$. For $\sqrt N\alpha$ sufficiently
+small the following bounds hold with constants independent
+of $N$, $g$ and the ground preparation,
+\begin{align}
+ 0\le e_g&\le C\alpha^{10},&
+ |\Pi_g+48e_g|&\le C(\alpha^2 e_g+\alpha^7\sqrt{e_g}),
+       &(\Pi_g)_+&\le C\alpha^{14},                     \label{eq:gprice}\\
+ C^\zeta_{N,0,g}(a,b)&=C^\zeta_{N,0}(a,b)
+        +O(N^9\alpha^2+N^5\alpha),                     \label{eq:gsharp}\\
+ |C^\zeta_{N,\delta,g}(a,b)|
+       &\le C_\delta (1+N^9\alpha^2)\qquad(\delta>0).
+                                                        \label{eq:gtime}
+\end{align}
+Charge constants can depend on the fixed smooth profiles
+and $\zeta$. In particular take fixed $\lambda_C\ne0$ and
+\begin{equation}\label{eq:window}
+      N=\lfloor R^\nu\rfloor,\qquad
+                  \frac38<\nu<\frac{12}{29}.
+\end{equation}
+On the same ground preparation, in \eqref{eq:units}
+the sharp product is positive and much larger than
+$\epsilon^2$, while the pulse product at fixed positive
+angular duration is $o(\epsilon^2)$. The total positive
+signed insertion in energy units is at most
+$C R^{-1}\alpha^{14}$. These are simultaneous bounds
+before applying any additional gravitational subtraction.
+\end{theorem}
+
+\subsection{A uniform bound on the interaction in the ground sector}
+
+All constants below can depend on dimension ten. Let
+$\mu$ be the free oscillator Gaussian of covariance
+$(2A)^{-1}$, $K$ the free ground space, $J$ its isometric
+inclusion and $P_0=JJ^*$. Total occupation counts bosonic
+quanta and the paired exterior spin occupations. In
+particular $D_0$ preserves total occupation and
+$D_0^2$ dominates twice that number. The free ground
+space includes the unpaired spin degeneracy.
+
+We will use three elementary estimates,
+\begin{align}
+ \E_\mu |B|^2&\le C N^{20},&
+ \|\mathcal V|_{\mathrm{occupation}\le j}\|
+                      &\le C_j N^{10},                  \label{eq:gauss}\\
+ \|R_1(X)\|&\le C N^{10}|AX| .                         \label{eq:r1}
+\end{align}
+Here $\E_\mu$ denotes Gaussian expectation and $R_1$
+is the spin term multiplying $g$ in $H_g$. For the first
+estimate the point variances of $X,\dd X$ are bounded by
+$C N^9,C N^{11}$ by Fourier summation. Apply Gaussian
+fourth moments, the bounded wedge product and orthogonal
+projection. The Clifford multiplier has pointwise norm
+$|B|$. Gaussian polynomial norms at exponent four cost at
+most $3^{j/2}$ times the norm at two for degrees at most
+$j$, including vector-valued polynomials by summing
+component squares. This follows by inversion of the
+Gaussian averaging semigroup on those degrees, as in
+\href{https://github.com/Jason1649/Math/blob/aa0dc6a30/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Energy-with-Restored-Modes.tex\#L124}
+{the Gaussian entropy calculation}. Apply the bound to
+the vector polynomial after dividing out the Gaussian
+ground function, and to $B$, proving the second estimate.
+Finally the squared Hilbert--Schmidt norm of the curvature
+matrix $(\int e_i\wedge e_j\wedge\dd X)_{ij}$ is bounded by
+$C N^{10}|AX|^2$, by Bessel's inequality in $j$ and the
+pointwise bound on $\sum_i|e_i(x)|^2$. Orthogonally reducing
+a real skew matrix to two-dimensional blocks bounds the
+norm of its spin term by a constant times its trace norm.
+Its dimension is $O(N^{10})$, giving \eqref{eq:r1}.
+
+\begin{lemma}[Low states and a gap]\label{le:gspace}
+Every ground vector of norm one satisfies
+\begin{equation}\label{eq:gbound}
+             \|B\psi\|\le C N^{10},\qquad
+             \|D_0\psi\|\le C\alpha .
+\end{equation}
+Also $\|D_g \xi\|\ge\|\xi\|/2$ on the form domain of
+$H_g$ orthogonal to $K$.
+\end{lemma}
+\begin{proof}
+The free ground trial gives $e_g\le C\alpha^2$.
+We first prove the multiplication estimate also for
+a constrained minimizer on $K^\perp$ if its energy
+is at most $1/4$. Such a minimizer exists by compactness
+of the form embedding at each fixed list. In either
+case the weak eigenvalue equation reads
+\[
+             H_g\psi=e\psi+J v,\qquad e\le1/4,\quad
+             \|v\|\le C .
+\]
+For the ground state $v=0$. For the constrained state
+$\|v\|\le\|H_g J\|\le C(\sqrt N\alpha+\alpha^2)$ by
+\eqref{eq:gauss}, since on bounded total occupation
+$\|D_0\|\le C_j\sqrt N$ and $\mathcal V$ raises
+occupation by at most three. The constraint is on
+the full free kernel, irrespective of its dimension.
+
+Write $\psi$ as the Gaussian ground function times
+$f$ in $L^2(\mu,W)$, where $W$ denotes the spin space.
+In these coordinates the quadratic form is the sum
+of half the squared covariant gradient
+$(-i\nabla-g B_T)f$, the nonnegative closed term
+$g^2|B_S|^2/2$, the nonnegative paired spin number
+weighted by frequency, and $g R_1$. This is the
+oscillator ground transformation with its zero point
+cancelled by the free spin constant.
+
+Set $\phi=|f|$, $m=\min(\phi,L)$ and $y=\phi m$.
+Test against $m^2 f$ and take real parts. The gradient
+term dominates $3\|\nabla y\|_2^2/8$ by
+$|\nabla\phi|\le|(-i\nabla-g B_T)f|$ and the differentiated
+multiplier. Indeed on $\phi<L$ the numerator before
+division by two contains at least $3\phi^2|\nabla\phi|^2$.
+These tests follow by bounded Lipschitz truncation and
+spatial cutoff, since $m^2 f$ has covariant gradient
+bounded by $3L^2$ times that of $f$. The source costs
+at most $C\int y m\,\dd\mu\le C\|y\|_2$.
+For the spin term use \eqref{eq:r1} and Gaussian
+integration by parts,
+\[
+ \||AX|y\|_2^2\le \tfrac12\Tr A\,\|y\|_2^2+
+                    \||AX|y\|_2\|\nabla y\|_2 .
+\]
+Since $\Tr A\le C N^{11}$, absorption gives
+\[
+ \|\nabla y\|_2^2\le C(1+\alpha N^{11/2}+\alpha^2)
+                          \|y\|_2^2+C\|y\|_2 .
+\]
+The Gaussian log Sobolev inequality with $\min A=1$
+bounds $\operatorname{Ent}_\mu(y^2)$ by the left side.
+Jensen under the probability density $y^2/\|y\|_2^2$
+bounds this entropy below by
+$\|y\|_2^2\log(\|y\|_2^2/\|y\|_1^2)$, with
+$\|y\|_1\le1$. For $\|y\|_2\ge1$ divide by its square.
+Passing to $L\to\infty$ now gives
+\begin{equation}\label{eq:roughfour}
+                      \|f\|_4^4\le \exp(C N^5).
+\end{equation}
+
+The exponential bound alone would be much too costly
+if used directly on the fourth moment. Instead take a
+Gaussian set of measure at least $1/2$ on which
+\[
+       |B(X)|\le C N^{10},\qquad
+       \|X\|_\infty\le C N^5,\qquad
+       \|\dd X\|_\infty\le C N^6 .
+\]
+For the first inequality use \eqref{eq:gauss}. For the
+other two use the point variance bounds and Gaussian
+tails on a grid of spacing $c/N$, then the
+one-dimensional trigonometric Bernstein inequality
+in each axis to absorb the supremum error. The grid
+has only polynomial size, and constants can be increased
+at the first few radii.
+
+Let $d$ be the distance to this set in the norm
+$|A^{1/2}X|$. Its Gaussian tail at $r\ge C$ is bounded
+by $C e^{-c r^2}$. Indeed in these coordinates the
+Gaussian is isotropic of variance $1/2$. Applying the
+entropy inequality to $\exp(t d/2)$ gives
+$\log\E\exp(t(d-\E d))\le t^2/4$ by integration in
+$t$, also for negative $t$, first with truncated distance.
+The mass at zero bounds the mean by a constant.
+By \eqref{eq:roughfour} and Cauchy--Schwarz the tail in
+the state is bounded by $\min(1,C\exp(CN^5-c r^2))$.
+Thus its fourth moment is $O(N^{10})$.
+
+A displacement $l$ with $|A^{1/2}l|=d$ satisfies
+$\|l\|_\infty\le C N^{9/2}d$ by Fourier Cauchy--Schwarz,
+$\|l\|_2\le d$ and $\|\dd l\|_2\le\sqrt N d$ in spatial
+volume. Expand the wedge at a nearest point of the
+closed good set. The two cross terms and the quadratic
+term give
+\[
+              |B(X)|\le C(N^{10}+N^6 d+N^5 d^2).
+\]
+The state moment bounds prove $\|B\psi\|\le C N^{10}$.
+Consequently $\|D_0\psi\|\le\sqrt{2e}+C\alpha$, also
+justifying membership in the free domain by the maximal
+domain criterion. In the constrained case this contradicts
+$\|D_0\psi\|\ge\sqrt2$ for sufficiently small $\alpha$.
+This proves the gap claimed on $K^\perp$. The ground
+trial bound proves the other part of \eqref{eq:gbound}.
+\end{proof}
+
+
+\subsection{The insertion with the same state}
+
+\begin{proof}[Proof of \eqref{eq:gprice}]
+Let $Z$ be the inverse of $D_0$ off its kernel, extended
+by zero on $K$. Write
+\[
+        S_j=\sum_{l=0}^j(-g Z\mathcal V)^l J .
+\]
+The $l$th term has norm at most $C_l\alpha^l$ by
+\eqref{eq:gauss} and the free gap. The projected
+coefficients $J^*\mathcal V(-Z\mathcal V)^{l-1}J$
+are zero for $1\le l\le4$ by configuration parity and
+the \odd{626}{two torus cancellations}. These identities
+use only the full list, translation symmetry and pair
+reflections, and hold at each $N$. In particular
+\[
+  \|D_g S_4\|\le C\alpha^5,\qquad
+  D_g S_5=g^5 J K_5+g^6 W_6,\qquad
+  \|g^5 K_5\|\le C\alpha^5,\quad
+  \|g^6 W_6\|\le C\alpha^6 ,
+\]
+where $K_5,W_6$ are independent of $g$. This follows
+by multiplying out the polynomials and using
+$D_0 Z=I-P_0$. The trial $S_4$ has lower norm bound one
+since $J^* S_4=I$, giving $e_g\le C\alpha^{10}$.
+
+Take a ground vector with $D_g\psi=d\psi$,
+$d^2=2e_g$, and set $\kappa=J^*\psi$. For
+$\xi=\psi-S_5\kappa$, one has $P_0\xi=0$. The projection
+of $D_g\xi$ onto $K^\perp$ has norm at most
+$|d|\|(I-P_0)\psi\|+C\alpha^6=O(\alpha^6)$ by
+\eqref{eq:gbound}. Its projection onto $K$ has norm
+at most $\|g\mathcal V J\|\|\xi\|\le C\alpha\|\xi\|$.
+The gap of Lemma~\ref{le:gspace} absorbs this term, so
+\begin{equation}\label{eq:gx}
+                   \|\psi-S_5\kappa\|\le C\alpha^6 .
+\end{equation}
+Differentiate the polynomial identity for $D_g S_5$,
+keeping the vector $\kappa$ fixed,
+\[
+       g\mathcal V S_5+D_g\,g S_5'=5D_g S_5+g^6 W_6 .
+\]
+Pair against $\psi$. The derivative $g S_5'$ is orthogonal
+to $K$ and has norm $O(\alpha)$. Replacing $S_5\kappa$
+by $\psi$ in the first pairing costs at most
+$\|g\mathcal V\psi\|\|\xi\|=O(\alpha^7)$. We obtain
+\begin{equation}\label{eq:gd}
+   \langle\psi,g\mathcal V\psi\rangle
+                   =5d+O(\alpha^2 |d|+\alpha^7).
+\end{equation}
+
+To take the actual metric derivative, abbreviate
+$E=C_T\cdot p+g\mathcal V$, $M=Y_d\cdot AX$.
+Stationarity under the unitary dilation sending $X$
+to $e^t X$ and $p$ to $e^{-t}p$ gives
+\[
+      \operatorname{Re}\langle D_g\psi,
+                        (-E+M+3g\mathcal V)\psi\rangle=0 .
+\]
+Indeed all three terms are square integrable by
+\eqref{eq:gbound} and the oscillator bound. The
+dilated trial energy is therefore a differentiable
+finite expression, minimal at zero. The physical scale
+strain instead sends $D_g$ to $e^{-2t} E+e^t M$.
+Subtract twice the energy to get
+\begin{align}
+  \Pi_g&=-3\operatorname{Re}\langle D_g\psi,E\psi\rangle
+       =-3e_g-\tfrac92\operatorname{Re}
+                 \langle D_g\psi,g\mathcal V\psi\rangle .   \label{eq:gpi}
+\end{align}
+Substitution of \eqref{eq:gd} proves the middle estimate
+of \eqref{eq:gprice}. Between opposite eigenvalues the
+real crossed terms in \eqref{eq:gpi} cancel by symmetry
+of $\mathcal V$. Within a single eigenspace the proof
+applies to any vector. Thus the result holds on the
+entire ground space and for mixed ground preparations.
+Maximizing $-c e_g+C\alpha^7\sqrt{e_g}$ over nonnegative
+$e_g$ proves the last estimate.
+\end{proof}
+
+\subsection{The masked charge and the actual evolution}
+
+We give a bound on $q^\zeta_0(f)$, the free expression
+\eqref{eq:charge} before time smearing. The subscript
+here denotes zero coupling. For fixed smooth $f$ one has
+\begin{equation}\label{eq:letter}
+ \|q^\zeta_0(f)\varphi\|
+          \le C_f\left(N^{9/2}\|\varphi\|+
+                              \sqrt N\|D_0\varphi\|\right).
+\end{equation}
+To verify the power it matters that the paired creation
+amplitudes are differences of two matrix entries.
+Expand the operator and its adjoint in the following types,
+with $a_j$ the bosonic annihilators, $c_i$ the paired
+fermionic annihilators and $\beta_s$ the unused Hermitian
+Clifford generators anticommuting with them,
+\[
+     \sum A_{ij}a_j^*c_i,\qquad
+     \sum B_{ij}a_j^*c_i^*,\qquad
+     \sum L_{sj}a_j^*\beta_s .
+\]
+The letters $A,B,L$ here are just coefficient matrices.
+Their operator norms are $O_f(\sqrt N)$ by compression
+of multiplication by $f$, the isometries to the
+four-form frames and the factor $\sqrt{\omega_j}$.
+The sum of the Hilbert--Schmidt squares of $B,L$ is
+$O_f(N^9)$ by Lemma~\ref{le:finite} and
+\eqref{eq:edge}, or directly by comparing frequencies
+separated by $\ell$ at squared cost
+$O(|\ell|^2/|p|)$ for $|p|\ge2|\ell|$.
+Indeed the two creation types on the paired vacuum
+are orthogonal in the unused trace state.
+
+For the first two types the sum of the squares of the
+operator and its adjoint on a vector is the form of their
+anticommutator. The terms with two creation and two
+annihilation operators cancel. The first type is bounded
+in this form by $\|A\|^2$ times total occupation. The
+second is bounded by $\|B\|^2$ times bosonic occupation
+plus $\|B\|_{\rm HS}^2$. Equivalently diagonalize each
+coefficient matrix separately by singular value
+decomposition and apply the one-mode formulas.
+For the last type the bosonic occupation term costs
+$2\|L\|^2$ times that occupation. Its remaining term is
+a sum over columns of squared Clifford multipliers,
+at most $2\|L\|_{\rm HS}^2$ also for complex coefficients
+by splitting into real and imaginary parts. This proves
+\eqref{eq:letter} first on finite occupations, then by
+the free graph norm. It is a bound on vectors, so it
+requires no factorization of an interacting state.
+
+\begin{proof}[Proof of the charge bounds and Theorem~\ref{th:growing}]
+Write $q_g^\zeta(f)$ for the interacting operator at
+time zero. Its difference from $q_0^\zeta(f)$ is a
+Clifford multiplier bounded pointwise by
+$C_f |g|\,|B|$. In the ground state its norm costs
+$O_f(\alpha)$. By \eqref{eq:gx} one can write any unit
+ground vector as
+\[
+         \psi=J\kappa-g Z\mathcal V J\kappa+\chi,\qquad
+     \|\chi\|\le C\alpha^2,\qquad \|D_0\chi\|\le C\alpha .
+\]
+Indeed the estimates for $\psi$ itself extend by
+orthogonal splitting into at most two $D_g$ eigenvalues.
+The last inequality uses \eqref{eq:gbound} and
+$D_0 Z=I-P_0$. The two displayed leading terms have
+opposite configuration parity, and the free masked
+operator reverses it. Thus there is no first-order cross
+product between their free readings. The first term
+has reading norm $O_f(N^{9/2})$, the second
+$O_f(\alpha N^{9/2})$, while the remainder and
+the change of operator together cost
+$O_f(N^{9/2}\alpha^2+\sqrt N\alpha)$ by
+\eqref{eq:letter}. The free term is the stated free
+Gram times $\|\kappa\|^2=1+O(\alpha^2)$ after the
+prescribed averaging. At $\zeta=0$ this uses only the
+real Clifford anticommutator on unused modes, since
+all amplitudes into a given bosonic excitation and
+unpaired three-form spin have a common phase in real
+coordinates. At other $\zeta$ the unused four-form
+trace also kills crossed three- and four-form terms.
+This proves \eqref{eq:gsharp}.
+
+For fixed positive duration the Heisenberg reading on
+a ground vector is
+\[
+       f_{\delta,e_g}(D_g)\, q_g^\zeta(f)\psi,\qquad
+       f_{\delta,e}(v)=\int u(s)
+                    \exp\!\big(i\delta s(v^2/2-e)\big)\,\dd s .
+\]
+These functions form a bounded Schwartz family for
+$0\le e\le1$ at fixed $\delta$. On any space of
+bounded total occupation $j$,
+\[
+ \|(f_{\delta,e_g}(D_g)-f_{\delta,0}(D_0))\varphi\|
+                 \le C_{\delta,j}(\alpha+e_g)\|\varphi\|.
+\]
+In fact Duhamel's identity for the two first-order
+groups on such a vector costs at most
+$C_j |t|\alpha\|\varphi\|$ at parameter $t$ by
+\eqref{eq:gauss}, since the free group preserves that
+occupation space. Integrate against the Fourier
+transform of $f_{\delta,e_g}$ and use its first
+absolute moment. The change of $e$ costs $O_\delta(e_g)$
+in supremum norm. This avoids a loss of frequency from
+differentiating the squared generator.
+
+Replace the input by $q_0^\zeta(f)J\kappa$ at cost
+$O_f(\alpha N^{9/2})$ by \eqref{eq:letter}. The latter
+vector has occupation at most two and its free smeared
+norm is bounded independently of $N$ by the absolute
+summation in Theorem~\ref{th:pulse}. The same bound
+holds for every unused spin vector by treating the
+two types of unused generators separately. The smeared
+norm is consequently $O_{\delta,f}(1+\alpha N^{9/2})$.
+This proves \eqref{eq:gtime} by Cauchy--Schwarz.
+
+Finally $\sqrt N\alpha\to0$ in \eqref{eq:window}, so
+the sharp error divided by $N^8$ tends to zero. In
+\eqref{eq:units} the pulse bound is
+$O(R^{-9}+R^{-18}N^{29})=o(R^{-6})$, whereas
+$R^{-9}N^8/R^{-6}\to\infty$ for the sharp reading.
+This proves the simultaneous assertion.
+\end{proof}
+
+\paragraph{What the electric experiment can decide.}
+In the interacting case at each full cutoff, the
+\href{https://github.com/Jason1649/Math/blob/050c1a01c/research/arithmetic-to-physics/de-sitter-witnesses/Only-Transverse-Electric-Drives.tex\#L84}
+{transverse drive theorem} identifies the state on the
+field algebra together with the matrix algebra generated
+by the spin slopes under constant spin evolution, given
+all ordered response derivatives in its spectral class.
+Our ground comparisons vary the measured operation while
+keeping that state fixed. Even exact determination of the
+state does not choose the assigned mask or the order of
+resolution. The formulas above require neither the
+identification of the physical dressing with
+\eqref{eq:charge} nor the reconstruction of the ground
+state from a short list of pulses. No physical dressing
+has been deduced from them.
+
+\end{document}

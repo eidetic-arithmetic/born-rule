@@ -1,0 +1,276 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Two States of the Four-Cut Regulator},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{Two States of the Four-Cut Regulator}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\elref}[2]{\href{https://github.com/Jason1649/Math/blob/0ed404fda5c058abbd26985cd7e2e51fb2f887a0/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Measurements-on-the-Projected-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\kk}{\kappa_{11}}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\diag}{\operatorname{diag}}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The central strips in the fitted exterior of \IIref{13980}{The Compact Charged State} form an exact free factor of its nonlinear projected Gauss Hamiltonian. This permits two stationary excitations in the same energy eigenspace, with the same periods, total momentum of the excitations, and electric commutator at every time. Even the complex pulse amplitudes agree at every word length for a specified smooth profile. The signed form pressures differ by more than $0.065$ times the excitation energy, with all four cuts included. We exhibit a two-time measurement that rules out such ambiguity on the whole factor. The example uses the fixed spatial regulator and excited states. It does not solve the retained gravitational equations.
+\end{abstract}
+
+\section{A comparison on the fitted geometry}\label{sec:menu}
+
+Use \IIref{8310}{the fitted period and link sector of II}, its \IIref{13990}{static trial metric and lapse}, the external periodic cube of side $D$, and the \IIref{14027}{specified relative strip complex}, including the true harmonic row, pullback at the four cuts, glides, half translation and reflection twist. Keep the background $G_*$, zero canonical harmonic momentum and trivial flat character of the \IIref{13830}{projected Gauss construction}. The state and the pressure are not used to select the modes. We use the same prescribed subtraction on both preparations.
+
+Write $S$ for the closed electric subspace, $T=S^\perp$ in the electric metric, $A=(\dif^*\dif)^{1/2}$ on $T$, and $\dif=UA$ there. The electric and magnetic variables in these norms are $P=n\mathcal E$ and $Q=\dif X$ with lapse $n$. Suppress the common magnetic constant in
+\begin{equation}\label{eq:HI}
+ \HH=\tfrac12(P^2+|AX|^2),\qquad
+ I=\tfrac12(P,MP)+\tfrac12(Q,NQ),\qquad c=\kk^2/D^3 .
+\end{equation}
+Here $I$ is the \IIref{12846}{signed form insertion} at \IIref{14008}{$a_0=0.296$}, including the four quadratic cut forms. In the bulk, with $V_j$ counting the two vertical legs and $a=0.296/K$,
+\[
+                M=1+4a+2aV_3,\qquad N=1+4a-2aV_4 .
+\]
+Use either the centered variables or the uncentered ones consistently. Our difference is the same. All pressures are before multiplication by $c$ unless stated otherwise.
+
+\paragraph{Measured and withheld data.}
+We compare stationary states of this Hamiltonian. We match the entire energy distribution, the periods and first moments, all electric commutators as functions of time, and the state on the complementary factor identified below. This includes the local form stress and its products in ordinary strips away from the central ones, for the fixed projection. In addition we choose one smooth unit-integral temporal profile, test every retained electric component with it and allow every time translate of a completed pulse. We compare complex expectations of arbitrary products of these operations, including adjoints, with arbitrary intervening complementary operations and functions of the total energy. In a time-ordered pulse the source is completed before another operation is inserted. The profile is specified from two frequencies of the regulator, independently of which state is used. Unrestricted temporal profiles, the individual parts of a pulse, the coincident quadratic readings in the central strips and the target $I$ are withheld.
+
+\section{Why the interacting term vanishes there}\label{sec:free}
+
+Use $T_c$ for the transverse modes on the two central strips together, $T_o$ for the remaining transverse modes. Represent strip modes before radial pullback with the frozen coframe, and then apply the same pullback in every degree. In the following argument the Fourier labels refer to the uncut lists.
+
+\begin{lemma}[An exact factor]\label{lem:factor}
+There is an orthogonal splitting $T=T_c\oplus T_o$ and
+\begin{equation}\label{eq:split}
+ \HH=\tfrac12(p_c^2+|A_c X_c|^2)\otimes 1+1\otimes\HH_o,\qquad
+ P(b)=p_c(T_c b)\otimes1+1\otimes P_o(b).
+\end{equation}
+Here $p_c=-i\nabla_{X_c}$, $T_c b$ denotes orthogonal projection, and $P_o$ includes the harmonic row. The first summand of $P(b)$ vanishes on closed tests. Neither an expansion in the interaction nor a boundary approximation is used.
+\end{lemma}
+\begin{proof}
+The central radius is $0.02$, whereas $2\pi/Z>0.031$ in the \IIref{13048}{short momentum list}. Thus $n_z=0$. Reflection at $z=0$ with the orientation twist requires a $\dif z$ leg in every such three-form. Its derivative has the same leg. All wedge products of two central forms from these spaces vanish. This remains exact under the common radial pullback even though the pulled-back $\dif z$ need no longer be the coordinate differential. Forms from different strips have disjoint interiors. The tangential traces at strip faces agree, so there are no face currents from the differential.
+
+All strip modes have nonzero external momentum. The actual electric and magnetic inner products are translation invariant in the external directions, and the harmonic row has zero external momentum. Thus orthogonal removal of the closed directions does not mix the central strips with the harmonic row or other strips. The same support decomposition applies to $\dif^*\dif$. In the gauge of II the connection tested on $b$ is
+\[
+ \int X\wedge Tb\wedge(G_*/2+\lambda_C\dif X/3)
+ +\int X\wedge Sb\wedge(G_*+\lambda_C\dif X/2).
+\]
+Every term containing a central factor vanishes. For the cubic terms there are two strip factors $X,\dif X$. For the background terms with a harmonic test, external integration against the single strip factor gives zero. Other background terms vanish by the common leg or disjoint support. The projected Gauss law still holds on the exact tests. This proves the splitting, first on a product core and then for the Friedrichs operators.
+\end{proof}
+
+The cut normal components need not vanish. The pressure is a separate quadratic form and will be estimated with the cut matrices retained. In particular, decoupling from the magnetic connection does not remove the central contribution to $I$.
+
+\section{Two sets of modes with different pressure per unit energy}\label{sec:two}
+
+Fix a spatial direction in the external cube and a real $k$ in the open interval
+\[
+                  0.0139<k<0.0141 .
+\]
+Use two groups of modes on the central strips, each with its glide images and complex conjugates. The horizontal group has external momentum length $4k/3$ and zero vertical Fourier label. The vertical group has external momentum length $k$ and $(n_t,n_s)=(1,-1)$ up to sign. Take both momenta parallel to a cube axis. They fit simultaneously for $D=6\pi l/k$, $l$ any positive integer, at indices $4l$ and $3l$. Call the two groups $H,V$ respectively. The letters refer to the vertical momentum, irrespective of polarization.
+
+\paragraph{Labels and symmetries.}
+Write $F_0,W$ for the fitted vertical lengths, $L_0$ for the strip width, $d_w$ for the fitted shear and
+\[
+ \theta=-5/6+d_w W/F_0,\qquad
+ v=2\pi\sqrt{F_0^{-2}+((-1-\theta)/W)^2},\quad
+ x_0=\pi/L_0,\quad y_0=2\pi/Y .
+\]
+The \IIref{14038}{label rules} give
+\begin{equation}\label{eq:numbers}
+ .01231<v<.01232,\qquad .00613<x_0<.00614,\qquad
+                   .000759<y_0<.000760 .
+\end{equation}
+The frozen fibre covector includes $4x_{\rm mid}\dif y$ with $4x_{\rm mid}=1$ or $3$. Thus the shifted $y$ labels still form the integer mesh $y_0\mathbb Z$. There is only $j=1$ in $x$ in both groups. There are at most twelve $y$ labels, including both first nonzero ones. This follows by squaring the two radii against $0.02^2$ using \eqref{eq:numbers}. The $u,v,z$ coordinate labels vanish. Here the letter $v$ in \eqref{eq:numbers} denotes a frequency.
+
+Both groups contain transverse modes after projection. The half translation has even label sum. Reflection requires $\dif z$. Take the first nonzero shifted $y$ label. The remaining \IIref{14049}{central stabilizer} inverts the five base directions about the center and fixes the frozen torus coordinates. It exchanges the two opposite $y$ labels. Thus symmetrization with the prescribed signs cannot annihilate a mode at just one of them. The other glide copy is on the disjoint strip. For example take the $\dif z$ leg and the two external covectors perpendicular to the external momentum, with the tangential sine in $x$. Its differential is nonzero before and after projection by the same orbit argument and injective pullback. This avoids any assumed multiplicity at the fixed $y$ label.
+
+These groups reduce the quadratic Hamiltonian. The two \IIref{9101}{adjusted circle forms}, the base warp and the radial map have coefficients independent of the two fibre coordinates in the frozen charts. Integration over those coordinates preserves the vertical frequency up to the sign change under the glides, since \Iref{1190}{both glides in I} act by $(-,-)$ on the two vertical directions. The external momentum is also preserved. We include all allowed $y$ labels since base weights can mix them.
+\subsection{A uniform separation, including the normal pressure}\label{sec:price}
+
+For an electric eigenvector $e$ of $A_c$ of actual unit norm with frequency $\omega$, put $f=\dif e/\omega$. Write
+\begin{equation}\label{eq:h}
+              h(e)=\tfrac12\big(\langle e,M e\rangle+\langle f,N f\rangle\big).
+\end{equation}
+Hermitian inner products on complex modes use their real part for nonsymmetric expressions.
+
+\begin{proposition}\label{prop:gap}
+For every such eigenvector in the indicated groups,
+\[
+               h(e_H)>2.176,\qquad h(e_V)<2.111 .
+\]
+\end{proposition}
+\begin{proof}
+We keep the norm changes in this calculation. On the uncut frozen electric and magnetic mode spaces use inner product zero subscripts. Write $G_3,G_4$ for the two actual Gram matrices relative to these products, after pullback. In each of the two groups
+\begin{equation}\label{eq:gram}
+ \|G_i-I\|_0<.04,\qquad
+        \|M_{\rm cut}\|,\ \|N_{\rm cut}\|<.00452 .
+\end{equation}
+Indeed the \IIref{14097}{tube estimate in II} counts $3\cdot54$ possible $x,y$ modes at fixed vertical and external label. We have at most $1\cdot12$. The same point evaluation proof therefore gives a fraction $p<.012\cdot12/162$ in the lifted tubes, and at the images in the pullback estimate. Integrate over the fibre and external point first. Elsewhere use the squared norm comparison $[.97,1.03]$. The squared pullback norm is at most nine on each exterior power, giving the interval
+$[.97(1-p),1.03(1+9p)]$. The \IIref{14122}{cut bound} scales by the same counting ratio, giving $.061\cdot12/162<.00452$. These estimates are for the indicated compressions. They do not bound the action of an uncompressed cut distribution.
+
+Let $V_j^0$ count frozen vertical legs. The radial map changes base coordinates at fixed frozen torus coordinates, so the count on frozen forms commutes with pullback. The physical count differs from this one on pulled-back forms by less than $.002$ in actual norm. Indeed the \IIref{14090}{coframe shear bound} is below $10^{-4}$, and in the \IIref{14401}{wedge and contraction expression of II} the common vertical warp cancels and the dual vertical vectors are unchanged. This is a pointwise comparison in the exterior, also on the annulus.
+
+Split the frozen differential into $d_H+d_V$ according to the added covector, so
+\[
+               V_4^0\dif-\dif V_3^0=d_V.
+\]
+The frozen count preserves the retained spaces including their symmetry. Test the eigenvalue equation on $V_3^0 e$ in the full electric space. This is valid even when that test is not transverse, since $\dif^*\dif e=\omega^2e$ and both sides pair to zero with the closed space. It gives
+\begin{equation}\label{eq:rho}
+ \operatorname{Re}\big(\langle e,V_3^0 e\rangle-\langle f,V_4^0 f\rangle\big)
+     =-\rho,\qquad
+ \rho=\frac{\operatorname{Re}\langle \dif e,d_V e\rangle}{\|\dif e\|^2}.
+\end{equation}
+In $H$ the numerator is zero. In $V$ use the adjoint $d_V^{*0}$ for the frozen products. On each label $d_V$ is exterior multiplication by $i$ times the vertical momentum covector of length $v$. Thus
+\[
+ d_V^{*0}\dif+\dif d_V^{*0}=v^2 I,\qquad
+        \|d_V\|_0,\|d_V^{*0}\|_0\le v,\qquad \|\dif\|_0\le.02 .
+\]
+This uses the full frozen complex. Vertical contraction preserves the relative standing waves and commutes with the imposed symmetries when the momentum transforms with the form. In particular $\dif d_V^{*0} e$ belongs to the retained closed subspace. Its \emph{actual} pairing with $e$ vanishes.
+
+Pass the numerator in \eqref{eq:rho} to the frozen product, use the anticommutator, and pass the closed pairing back to the actual product. Each passage costs at most $.04\cdot.02 v\|e\|_0^2$. The denominator is at most $1.04\cdot.02^2\|e\|_0^2$. Consequently
+\begin{equation}\label{eq:vertical}
+                 \rho\ge\frac{v^2-.08\cdot.02v}{1.04\cdot.02^2}>.316 .
+\end{equation}
+No commutation of $A$ with the physical leg count is assumed.
+
+Finally $4+2V_3$ and $4-2V_4$ are positive semidefinite pointwise. We may replace $a$ by its minimum for a lower bound or maximum for an upper bound, before using \eqref{eq:rho}. With the \IIref{9350}{fitted warp bounds} $.987<K<1.005$, the respective bounds are
+\[
+ 1+\frac{.296}{1.005}(4-.004)>2.176,\qquad
+ 1+\frac{.296}{.987}(4-.316+.004)+.00452<2.111 .
+\]
+We used positivity of both cut additions in the lower estimate and their norm in the upper one.
+\end{proof}
+
+\subsection{Finding an exact common energy}\label{sec:resonance}
+
+\begin{lemma}\label{lem:rational}
+One can fix a single $k$ strictly between label changes, frequencies $\omega_H,\omega_V$ in the two groups and positive integers $r_H,r_V$ with
+\begin{equation}\label{eq:energy}
+                  r_H\omega_H=r_V\omega_V .
+\end{equation}
+The same choice works for every cube $D=6\pi l/k$.
+\end{lemma}
+\begin{proof}
+In fact take the lowest positive frequency in each group. Set $l_0=.01391$, $l_1=.01397$. On this closed interval the lists are constant. The shifted $y$ indices are exactly $-5,\ldots,5$ before the symmetry projections, by \eqref{eq:numbers}. As in the \IIref{14494}{packet calculation of II}, after external volume normalization the inner products are fixed and the differential is affine in $ik$. This also defines the matrices at intermediate real $k$ before choosing a box. The rank stays constant. Indeed in the frozen complex, equivalently the symmetry subspace on the doubled strip, positive squared singular values at each standing wave are its squared full momentum length. The complex is contracted by the external momentum and its rank does not jump.
+
+Here is a direct speed estimate for the frequencies. Write $p$ for the external momentum length, $4k/3$ or $k$. Let $d_E$ be the part of the differential wedging with the external momentum times $i$, so that $k\partial_k\dif=d_E$. At differentiability points of an ordered positive singular value,
+\begin{equation}\label{eq:speed}
+    \frac{k\omega'}{\omega}
+     =\frac{\operatorname{Re}\langle\dif e,d_E e\rangle}{\|\dif e\|^2}
+\end{equation}
+for some unit eigenvector $e$ at this value. The ordered singular values are Lipschitz by the variational principle. To see the derivative formula also at a multiple value, write $B(k)=\dif(k)^*\dif(k)$ and take $h\to0$ along a subsequence with unit eigenvectors $e_h\to e$. Then $B(k)e=\omega(k)^2 e$ and
+\[
+ \frac{\omega(k+h)^2-\omega(k)^2}{h}\langle e,e_h\rangle
+     =\left\langle e,\frac{B(k+h)-B(k)}h e_h\right\rangle .
+\]
+Pass to the limit and use $k\partial_k\dif=d_E$. This needs no differentiable choice of eigenvectors. The resulting bounds hold almost everywhere and integrate by absolute continuity.
+
+Repeat the anticommutator argument of \eqref{eq:vertical} with $d_E$ and $p$ in place of $d_V$ and $v$. The numerator differs from $p^2\|e\|_0^2$ by at most $.08\cdot.02p\|e\|_0^2$. For the lower speed bound in $H$ use $\|\dif e\|^2\le1.04\cdot.02^2\|e\|_0^2$. For the upper speed bound in $V$ one must account for a possible frozen closed component of $e$. Orthogonality in the actual metric gives
+$\|\proj_S^0 e\|_0\le.04\|e\|_0$, where the superscript means frozen projection. Hence
+\[
+ \|\dif e\|^2\ge .96(1-.04^2)(l_0^2+.01231^2+.00613^2)\|e\|_0^2
+                  \qquad(e\text{ in }V).
+\]
+Substitution gives $k\omega_H'/\omega_H>.75$ and $k\omega_V'/\omega_V<.60$.
+
+The nonzero singular values in the actual norms are between $\sqrt{.96/1.04}$ and $\sqrt{1.04/.96}$ times their corresponding frozen values, by the min--max principle. Thus $R(k)=\omega_H/\omega_V$ lies between $.90$ and $1.11$. Its increase is at least $.90\cdot.15(l_1-l_0)/l_1>1/2000$. Set
+\[
+            r_H=2000,\qquad r_V=\lfloor2000R(l_0)\rfloor+1.
+\]
+Then $R(k)=r_V/r_H$ has a unique solution in the open interval and $r_V\le2220$. This specifies the box by a monotone scalar equation in two finite matrices. We do not give a decimal approximation to its root. The cube indices $4l,3l$ leave the normalized internal matrices identical for every $l$.
+\end{proof}
+
+\section{Two stationary states of the same regulator}\label{sec:states}
+
+\begin{theorem}\label{thm:pair}
+For arbitrarily large cubes there are two stationary normal preparations in one energy eigenspace of \eqref{eq:HI}, with the same measured data of Section~\ref{sec:menu} for a common nonnegative smooth profile of duration less than $350$. With $\mathcal E$ their common excitation energy above the same ground state,
+\begin{equation}\label{eq:gap}
+          \langle I\rangle_H-\langle I\rangle_V>.065\,\mathcal E .
+\end{equation}
+At fixed periods the same statement holds after any common additive subtraction. The measured commutators agree for arbitrary times and temporal profiles, including profiles that distinguish the two preparations by their symmetric noise.
+\end{theorem}
+
+\begin{proof}
+Use the two modes of Lemma~\ref{lem:rational}. For each include its conjugate at the opposite external momentum. In the complexified one-particle space they are orthogonal because the external momenta are nonzero and opposite. They give two traveling-wave annihilators, or equivalently a unitary change of basis from two real standing oscillators. Let the other central oscillators be in their vacuum. Take one common ground preparation of $\HH_o$, which exists by confinement in \IIref{13875}{II}. It may be averaged over external translations.
+
+In preparation $H$ put $m r_H$ quanta in \emph{each} of the two $H$ traveling modes and none in the two $V$ modes. For preparation $V$ exchange the roles using $m r_V$, with any positive integer $m$. These are exact eigenstates on the central factor with zero net external momentum. The two excitation energies are
+\[
+          \mathcal E=2m r_H\omega_H=2m r_V\omega_V .
+\]
+They have zero central first moments and the same state off the four modes. For one extra quantum in a normalized complex mode $e$, the increases of the two terms of $I$ are $\omega\langle e,M e\rangle/2$ and $\omega\langle Ue,N Ue\rangle/2$. This follows by writing the real fields in creation and annihilation operators, with coefficients of size $\sqrt{\omega/2}$ on the electric and magnetic sides. The anomalous expectations vanish in the number state. The cut weights are included in these matrix elements. Cross terms with the common remainder do not change. Apply Proposition~\ref{prop:gap}.
+
+The electric fields in the four modes have scalar commutators at all times, and commute with the remaining factor. Hence every electric two-time commutator has the same expectation in the two states. Indeed the difference of all responses to classical linear drives measured just by commutators is zero. The remainder includes the same nonlinear dynamics in both states.
+
+For the stronger pulse comparison choose a nonnegative smooth bump $b_0$ of integral one and support length less than one. Let $\delta_x$ denote a unit point mass and set
+\begin{equation}\label{eq:pulse}
+ u=b_0*\frac{\delta_0+\delta_{\pi/\omega_H}}{2}
+      *\frac{\delta_0+\delta_{\pi/\omega_V}}{2}.
+\end{equation}
+Both frequencies exceed $.0185$ by \eqref{eq:numbers}, \eqref{eq:gram} and the chosen interval for $k$, so the stated duration suffices. At each frequency the Fourier transform of $u$ vanishes. For every electric direction and every translate of $u$, the completed linear smear has zero part on the four modes. A time-ordered unitary source with this profile acts there by a scalar phase. Indeed the commutator is scalar and the net displacement vanishes. This phase is identical on the two states since the oscillators, operator and source are the same. This observation also applies to the adjoints. All other dynamics can be left inside the common factor, without evaluating a nonlinear source exponential. For clarity, in the Schr\"odinger picture approximate the smooth source by step functions in $\HH+w(t)P(b)$. Each generator is self-adjoint on the common Hamiltonian domain since $\|P(b)\psi\|\le\sqrt2|b|\|\HH^{1/2}\psi\|$. The step propagators preserve the graph norm of their own generator. At a step change the norm $\|\psi\|+\|(\HH+wP(b))\psi\|$ grows by at most a factor $1+C|\Delta w|$, by uniform equivalence on bounded $w$ intervals. Bounded total variation therefore gives a uniform graph bound. Duhamel's formula between step approximations on this domain gives strong convergence by the uniform convergence of the sources. The reverse propagators converge too. Returning to the interaction picture proves the assertion for the smooth source.
+
+On the selected subspace the four-mode Hamiltonian is one scalar. Thus even interleaving completed pulses, complementary operations and functions of $\HH$ cannot distinguish the states. This proves equality of the indicated histories of arbitrary length. In particular both positive moment tables extend consistently. Changing the strength of a complete pulse or observing its phase does not expose the population.
+\end{proof}
+
+\paragraph{Scope of the equal-energy statement.}
+The resonance concerns the external box size, not the fitted internal lengths. Without tuning a resonance, for any sufficiently large $D$ take indices $3l,4l$ giving $k$ in the indicated interval. Occupy opposite momenta with equal random numbers of quanta, mixing adjacent integers so that the two \emph{mean} excitation energies match. The pressure separation, causal equality and completed-pulse comparison remain true, except that general functions of $\HH$ must now be withheld. This gives an untuned comparison even at a prescribed common mean energy. The two states are excited in either construction. At the ground energy the central oscillator vacuum is forced.
+
+\subsection{Persistence at nonzero energy density}\label{sec:limit}
+
+Keep the resonant pair fixed and let $D=6\pi l/k$ grow. For any $\mathcal E_*>0$ choose integers $m$ with $c\mathcal E\to\mathcal E_*$. The pressure difference after multiplication by $c$ tends to
+\[
+                        \mathcal E_*(h(e_H)-h(e_V)) .
+\]
+There is no increase in the number of exceptional momenta. The growing occupation is necessary for a fixed density with this construction.
+
+The difference is also present in regular equal-time states of the \IIref{14489}{limiting packet algebra of II}. Take a common subsequence for the translation-averaged finite-volume ground states as in \IIref{14550}{II}. For any fixed linear packet, its four-mode Weyl factor is a product of ordinary oscillator displacements with parameters of the form $\alpha_D=D^{-3/2}b$, where $b$ is fixed by the packet values at the selected momenta. In a number state of occupation $N$ the expectation of such a displacement is
+\[
+ e^{-|\alpha_D|^2/2}
+ \sum_{j=0}^{N}\frac{(-1)^j}{(j!)^2}
+     N(N-1)\cdots(N-j+1)\,|\alpha_D|^{2j}.
+\]
+This follows by normal ordering the exponential. For $N/D^3\to d$ this converges to
+\[
+              \frac1{2\pi}\int_0^{2\pi}
+                       e^{2i\sqrt d\,\operatorname{Re}(b e^{it})}\,dt ,
+\]
+by the power series and domination by $\sum (C|b|^2)^j/(j!)^2$. Its first two derivatives in a real packet amplitude converge as well. The vacuum factor from these finitely many modes tends to one. Thus the two limits multiply the common ground characteristic function by independent classical phase averages. The added linear functionals annihilate the electric bracket slopes by Lemma~\ref{lem:factor}, so they also respect the nonlinear Weyl product. Equivalently use convergence on finite words and positivity of every finite Gram matrix. The resulting state is regular and translation invariant. The added plane waves have finite second moments and carry exactly the density increments above, including in the finite internal cut traces. Any loss of the common second moments in the ground subsequence cancels in the difference. No infinite-volume time evolution of the nonlinear remainder has been used.
+
+\section{Two measurements that break the pair}\label{sec:break}
+
+\paragraph{A different profile.}
+A unit electric probe resolving one of the excited real oscillators has a change of variance $m r_b\omega_b|\widehat w(\omega_b)|^2$ between the occupied and vacuum preparations, for a real pulse $w$ in group $b$. In the standing basis obtained from opposite equally occupied traveling modes the one-body occupation matrix is still $m r_b I$ and the anomalous matrix vanishes. A short positive unit pulse with no spectral zero therefore distinguishes the states. The cancellation in \eqref{eq:pulse} does not claim equality on every smooth electric record.
+
+\paragraph{Reconstructing the whole central pressure.}
+In fact two times suffice with arbitrary central preparations of finite second moments. On $T_c$ the exact oscillator solution gives
+\begin{equation}\label{eq:twotime}
+ Q_c(0)=U_c\,\sin(\tau A_c)^{-1}
+               \big(\cos(\tau A_c) P_c(0)-P_c(\tau)\big).
+\end{equation}
+Use the \IIref{14116}{frequency enclosure of II}, $s=.0055\le A_c\le b=.052$. At $\tau=\pi/(s+b)$ the inverse sine norm is at most $1/\sin(11\pi/115)<3.39$. A common even nonnegative unit profile supported in $[-h,h]$, $bh<\pi/2$, multiplies each of the two readings by $\widehat w(A_c)\ge\cos(bh)$. Divide by this common multiplier. The windows can be disjoint. The mixed two-time covariance is part of the measurement.
+
+More precisely let the trace norm error in the symmetrized centered block covariance of the two smeared electric vectors be $\xi$. Put $s_*=\sin(11\pi/115)$. The error in $I$ restricted to the central modes is at most
+\[
+     \frac{\xi}{2\cos^2(bh)}
+           \big(\|M_c\|+\|N_c\|(2-s_*^2)/s_*^2\big).
+\]
+This follows by taking the row operator norm in \eqref{eq:twotime} and dualizing against the quadratic weights. In externally translation-invariant states the central modes have zero cross terms with harmonics by external momentum, and the ordinary strips are disjoint in the pressure form. More generally any cross terms with other electric variables require the corresponding joint readings. This estimate has no deconvolution of an unknown high-frequency tail. It uses the stated band.
+
+\paragraph{What has been decided?}
+At this regulator the causal response alone does not determine the signed insertion, even at fixed total energy. The two ordered \emph{complex kernels} for unrestricted profiles contain more data than the commutator. The explicit two-time test identifies a missing symmetric measurement. Both excitations raise $I$ above its value in their common ground preparation. They do not supply the negative work in the \IIref{11827}{required exterior inequality}, and a difference in this form insertion alone is not a difference between two solutions of the retained field equations. We have neither specified the gravitational preparation and absolute subtraction nor derived any equality of the physically dressed supercharges. The auxiliary strips, omitted modes and nondynamical wall and core are essential limitations.
+
+\end{document}

@@ -1,0 +1,419 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Electric Fluctuations at Every Coupling},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{Electric Fluctuations at Every Coupling}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EL}[2]{\href{https://github.com/Jason1649/Math/blob/0ed404fda5c058abbd26985cd7e2e51fb2f887a0/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Measurements-on-the-Projected-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\ST}[2]{\href{https://github.com/Jason1649/Math/blob/81e0fe0087aaa7271147882fcdc3ae7dd309a653/research/arithmetic-to-physics/de-sitter-witnesses/Two-States-of-the-Four-Cut-Regulator.tex\#L#1}{#2}}
+\newcommand{\REs}[2]{\href{https://github.com/Jason1649/Math/blob/aa0dc6a30aea5b4ee5f9edb697b83e22b8155dc7/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Energy-with-Restored-Modes.tex\#L#1}{#2}}
+\newcommand{\CO}[2]{\href{https://github.com/Jason1649/Math/blob/55f83b3cf17b0119ee64cedc46f685c5228d59c6/research/arithmetic-to-physics/de-sitter-witnesses/Coexact-Probes-at-One-Spatial-Cutoff.tex\#L#1}{#2}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sp}{\mathfrak S}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\jb}[2]{\{#1,#2\}}
+\newcommand{\lc}{\lambda_C}
+\newcommand{\C}{\mathbb C}
+\newcommand{\NR}[2]{\href{https://github.com/Jason1649/Math/blob/c049af05ea192f75a3c17bafd5b7961a488835cc/research/arithmetic-to-physics/de-sitter-witnesses/What-Nonlinear-Electric-Response-Determines.tex\#L#1}{#2}}
+\newcommand{\OD}[2]{\href{https://github.com/Jason1649/Math/blob/17e52a393ce2bff48caced655c5f4d0986f3d08f/research/arithmetic-to-physics/de-sitter-witnesses/An-Odd-Charge-on-the-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\oplusdot}{\mathbin{\dot+}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\epsilon}
+\newcommand{\LLam}{\Lambda}
+\newcommand{\cv}{\mathrm{cen}}
+\newcommand{\ex}{\mathrm{ex}}
+\newcommand{\Zz}{\mathcal Z}
+\newcommand{\En}{\mathcal E}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cB}{\mathcal B}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a lower bound on the electric variance of every state of the projected three-form regulator, allowing all spatial momenta through the spectral cutoff $\Lambda$. Curvature varies in a configuration direction. Concentrating at its zero costs electric variance in that direction. We use this fact at a positive density of wavelengths, even on a smooth manifold with boundary. At zero background the least possible centered electric square per volume is comparable to $|\lambda_C|^{2/3}\Lambda^{14}$. The excess of the full bosonic ground energy over the free value per volume is comparable to $\Lambda^{11}\min(t,t^{1/3})$ for $t=\lambda_C^2\Lambda^9$. Both estimates hold uniformly in the coupling and include the restored circle modes. The first excludes an electric deficit at strong coupling. At intermediate coupling we isolate a possible obstruction to the sign in circulation of the wave function on the space of configurations.
+\end{abstract}
+
+\section{Which pressure can change sign?}\label{sec:question}
+
+In the \IIref{125859}{closed pressure comparison in The Compact Charged State}, abbreviated II, it is a sufficiently \emph{negative} subtracted electric square that could pay for a positive pressure. The \REs{75}{small interaction test of Electric Energy with Restored Modes}, abbreviated ER, controls the centered square for the ground state if a \emph{total} Gaussian size is small compared with the first gap. That condition can fail by taking many identical volumes. We keep the volume in the estimates below.
+
+Use \IIref{13830}{the bosonic projected Gauss space} with the \CO{44}{full relative spectral list of Coexact Probes at One Spatial Cutoff}, abbreviated CP. Thus $M$ is a fixed smooth compact Riemannian ten-manifold, possibly with smooth boundary, with its smooth positive density $w\,\dif V$ of total volume $V$. One may use the optical metric and weights of CP. Use twisted forms for the orientation if needed. Let $T$ be the transverse (coexact) three-forms through frequency $\Lambda$ and $S$ the remaining closed ones including the harmonics. Use the relative differential $\dif$ and $A=\sqrt{\dif^*\dif}|_T$. In real orthonormal coordinates on $T$ put
+\begin{equation}\label{eq:model}
+ \begin{split}
+ P_T&=p-B_T(X),\qquad p=-i\nabla_X,\qquad P_S=q-B_S(X),\\
+ B_h(X)&=L_h(X)+\lc\int_M X\wedge(Th/3+Sh/2)\wedge\dif X,\\
+ [P(a),P(b)]/i&=\int_M a\wedge b\wedge(G_*+\lc\,\dif X).
+ \end{split}
+\end{equation}
+Here $T,S$ also denote the projections, $q$ is an allowed constant momentum, $L$ comes from the fixed background $G_*$ and $\lc$ is real. All products use ordinary forms before projection. Take the usual Hilbert space $L^2(T)$ on the Gauss quotient. Write $\Var Y=\langle |Y-\langle Y\rangle|^2\rangle$ for the sum of variances of a list, and put
+\[
+          t=\lc^2\Lambda^9,\qquad W=V\Lambda^{11},\qquad
+          m(t)=\min(t,t^{1/3}).
+\]
+The notation $u\asymp v$ means bounds $c v\le u\le C v$ with both constants strictly positive. In the estimates the constants are independent of the coupling, cutoff and state at sufficiently high cutoff on the fixed geometry. They can also be chosen uniformly for products with large flat three-tori as specified below.
+
+\begin{theorem}\label{th:main}
+For arbitrary background and sector as in \eqref{eq:model}, every state of finite energy satisfies
+\begin{align}
+ \Var P_T&\ \ge c W t^{1/3},                                      \label{eq:only}\\
+ \Var P_T+\alpha^2\Var(AX)-\alpha\Tr A
+           &\ \ge c W\alpha\, m(t/\alpha^3)\qquad (\alpha>0).       \label{eq:both}
+\end{align}
+These two bounds still hold with a finite spin multiplicity and a completely arbitrary preparation on the combined space, as long as the electric operators act as in \eqref{eq:model}.
+
+For the upper comparisons take zero background, $q=0$, and the scalar Hamiltonian
+\[
+       H=\tfrac12(|P|^2+|AX|^2),\qquad
+       E=\inf\operatorname{spec} H-\tfrac12\Tr A .
+\]
+Then, with infima over all finite-energy states,
+\begin{align}
+                 \inf\Var P&\asymp Wt^{1/3},                    \label{eq:inf}\\
+       E\ \asymp\ \inf\big(\Var P+\Var(AX)-\Tr A\big)
+                              &\asymp W m(t).                 \label{eq:shift}
+\end{align}
+All conclusions hold on the cubical ten-torus of radius $R$ with $\Lambda=N/R$, uniformly in $R>0$ and $N\ge\sqrt2$.
+\end{theorem}
+
+In \eqref{eq:only} the right side is $cV|\lc|^{2/3}\Lambda^{14}$. A large value of $t$ forces $\Var P$ above the free electric value $\Tr A/2\asymp W$ for \emph{every} state. The powers in this conclusion cannot be improved even if only ground states matter. Indeed $\Var P\le 2E+\Tr A$ on a ground state of the scalar model. At small $t$ the energy excess bound alone does not determine which of the two squares has increased. We treat that issue separately. No sign of a spin contribution to a stress follows from the scalar energy bound.
+
+\section{A single reading of curvature}\label{sec:local}
+
+Let $D=P_T-c-iK(X-x)$ for any constant real $c,x\in T$ and any symmetric $0\le K\le kI$. For a real direction $a$ write $D_a=a\cdot D$. By symmetry of $K$ we have $[D_a,D_b]=[P(a),P(b)]$ on $T$. Two useful identities, valid for a complex wave function $u$ and $\|a\|\le1$, are
+\begin{align}
+ \|(P(a)-a\cdot c)u\|^2+\|a\cdot K(X-x)u\|^2
+              &=\|D_a u\|^2+(a,Ka)\|u\|^2,\nonumber\\
+ \|D_a^*u\|^2 &=\|D_a u\|^2+2(a,Ka)\|u\|^2 .                 \label{eq:Z}
+\end{align}
+They follow from the scalar canonical commutator. We use the same notation for a list of wave functions, with norms summed in squares.
+
+\begin{lemma}\label{lem:one}
+Suppose $\|a\|,\|b\|\le1$ and $[D_a,D_b]/i=s\,y$ with $y=(l,X)-r$, $\|l\|=1$, $s>0$. For a normalized preparation write
+\[
+       d=\langle D_a^*D_a+D_b^*D_b+D_l^*D_l\rangle.
+\]
+Then
+\begin{equation}\label{eq:key}
+                    s\le 96 (d+k)\sqrt d .
+\end{equation}
+In particular $d\ge(s/96)^{2/3}$ at $k=0$. At $k>0$ one has
+\[
+             d\ \ge\ \min\big\{(s/(192 k))^2,(s/192)^{2/3}\big\}.
+\]
+No condition on the constant offset $r$ is needed.
+\end{lemma}
+\begin{proof}
+First use a finite list $\Psi$ of compact smooth wave functions of total squared norm one. Write $L=(d+k)^{1/2}$. The marginal probability density of $y$ is bounded above by $L$. Indeed take the $L^2$ norm of $\Psi$ over all other coordinates and the list at fixed $y$. The derivative of this real norm function $f$ is bounded in $L^2$ by $\|(P(l)-l\cdot c)\Psi\|$ since the additional phase term has zero real pairing. Use \eqref{eq:Z} and the one-dimensional inequality $\|f\|_\infty^2\le\|f\|_2\|f'\|_2$, obtained by integrating $(f^2)'$ from both ends and averaging. In particular $L>0$.
+
+Let $h(y)$ be $4Ly$ clipped to $[-1,1]$. At least half the mass lies outside $|y|<1/(4L)$, hence
+\[
+        s/(8L)\ \le\ s\langle h(y)y\rangle
+                      =|\langle h\Psi,[D_a,D_b]\Psi\rangle| .
+\]
+On moving the first factor in each term of the commutator onto $h\Psi$ its norm is at most $\sqrt{d+2k}+4L\le6L$ by \eqref{eq:Z} and the weak product rule. The other factor has norm at most $\sqrt d$. Thus $s/(8L)\le12 L\sqrt d$. The final minimum follows by considering $d\le k$ and $d\ge k$.
+
+The last inequality \eqref{eq:key} uses only norms of first-order expressions. For a general density matrix use wave functions multiplied by the square roots of the probabilities. Truncate the list, then take spatial cutoffs in configuration space and smooth locally, normalizing on each approximation. The cutoff derivatives tend to zero and the magnetic coefficients are smooth on compact sets. This gives convergence in all the required graph norms for a finite-energy state. The same proof works with only finite transverse electric norms if $K=0$.
+\end{proof}
+
+\paragraph{A directly computable finite version.}
+Choose any finite list of transverse pairs $(a_i,b_i)$ of norm at most one, with nonzero slopes
+\[
+  s_i l_i=\lc\,\left[v\mapsto\int_M a_i\wedge b_i\wedge\dif v\right]^\sharp,\qquad
+  s_i>0,\quad \|l_i\|=1.
+\]
+The sharp denotes the Riesz vector on the retained space. Compute
+\begin{equation}\label{eq:frame}
+   B=\left\|\sum_i(a_i a_i^*+b_i b_i^*+l_i l_i^*)\right\|_{\op}.
+\end{equation}
+Sum the positive roots $d_i$ of $96(d_i+k)\sqrt{d_i}=s_i$ and divide by $B$. The result is a lower bound on $\sum_j\langle D_j^*D_j\rangle$ by positivity. For $K=0$ take $c=\langle P_T\rangle$. For $K=\alpha A$ take also $x=\langle X\rangle$ and use \eqref{eq:Z}. This already supplies finite tests of \eqref{eq:only} and \eqref{eq:both}. No reconstruction of a many-body state is needed.
+
+\section{How many readings can be used at once?}\label{sec:packets}
+
+The key is to obtain large slopes and bounded $B$ simultaneously. Testing individual normalized plane waves would lose powers of the volume and cutoff.
+
+\begin{lemma}\label{lem:packing}
+For the high full spectral lists of Theorem~\ref{th:main}, there are at least $c V\Lambda^{10}$ pairs with
+\begin{equation}\label{eq:scales}
+           s_i\ge c|\lc|\Lambda^6,\qquad B\le C.
+\end{equation}
+Here and in the construction of $l_i$ suppose $\lc\ne0$. Also
+$\Tr A\asymp V\Lambda^{11}$ and $\Tr A^{-1}\le C V\Lambda^9$.
+\end{lemma}
+\begin{proof}
+Use three transverse Schwartz packets $a,b,v$ in flat ten-space, with smooth Fourier supports strictly inside a punctured unit ball, such that
+\[
+                         \int a\wedge b\wedge\dif v\ne0 .
+\]
+For existence choose nonzero $v$ in a smaller punctured ball. Then $\dif v\ne0$ and \CO{131}{the flat testing lemma of CP} gives $a,b$, taking real or imaginary parts as needed. Equivalently use three small frequency balls about the scaled labels $(e_9,-e_9-e_{10},e_{10})$ and complementary transverse triples as in \REs{262}{ER}. Choose $v$ in a fixed positive annulus. All three packets can be taken as outputs of smooth coexact filters
+\[
+       Q=\Lambda^{-2}\dif^*\dif\,\psi((\dif+\dif^*)/\Lambda)
+\]
+at unit scale on smooth compactly supported input forms, with $\psi$ even and supported away from zero and below the cutoff in absolute value. Indeed divide on the given supports by $|\xi|^2\psi(|\xi|)$ and approximate the resulting Schwartz inputs by compactly supported ones. Convergence in Schwartz norms preserves a nonzero integral. Choose supports of the filters in a common positive frequency annulus.
+
+On $M$ use a maximal separated set in one fixed interior region of volume at least a fixed fraction of $V$, with separation $L/\Lambda$. Take $L$ large enough that the scaled compact input supports are disjoint within each of the three families. Packing gives upper and lower constant multiples of $V\Lambda^{10}$ centers. Put the compact inputs in normal charts about them at scale $1/\Lambda$, normalized with bounded $L^2$ norms. Apply the indicated filters to get $a_i,b_i,v_i$. Rescale by fixed constants so these all have norms at most one. We have
+\begin{align}
+     \left|\int_M a_i\wedge b_i\wedge \dif v_i\right|
+        &\ge c\Lambda^6,\nonumber\\
+     |a_i(y)|+|b_i(y)|+|v_i(y)|
+        &\le C_m\Lambda^5(1+\Lambda\operatorname{dist}(y,x_i))^{-m}
+                                      \quad(m>0).             \label{eq:tails}
+\end{align}
+To detail the scaling, in an orthonormal frame each $L^2$ packet gains $\Lambda^5$ from unit scale, the differential gains another $\Lambda$ and the volume costs $\Lambda^{-10}$. The smooth filter kernel bounds and local convergence are \CO{192}{CP, Lemma on scaled kernels}. Local convergence holds also for one derivative by the uniform bounds on higher derivatives and compactness. The product tails are uniformly integrable by the same kernel bounds. Every sequence of centers has a subsequence with flat limit and positive constant weight. The normalized flat pairing is the chosen one times a nonzero factor bounded away from zero. This proves \eqref{eq:tails} by contradiction. Wall charts are unnecessary since the input centers can stay a fixed distance from the wall.
+
+The $a_i$ and $b_i$ have bounded sums of rank-one operators by disjoint input supports and boundedness of the filters. For the $l_i$, write
+\[
+       (\zeta_i,U)_{L^2}=\int a_i\wedge b_i\wedge U,\qquad
+                     U\in L^2(M;\text{four-forms}).
+\]
+The four-forms $\Lambda^{-5}\zeta_i$ have the same bounds as the packets in \eqref{eq:tails}. Their Gram entries are bounded by $C_m(1+\Lambda\operatorname{dist}(x_i,x_j))^{-m}$ for any $m$, using the triangle inequality and integration of either tail. Both row and column sums are bounded by packing. Thus they too have a bounded sum of rank-one operators. Apply the adjoint of the contraction $\dif/\Lambda:T\to L^2$ to this family. The resulting vectors have norms bounded below by \eqref{eq:tails} tested on $v_i$. After normalization and a possible sign they are the $l_i$. This proves \eqref{eq:scales}, including the possibly nonlocal projection onto the sharp list.
+
+For the trace estimates the upper band dimension bound follows by integrating the \CO{192}{point evaluation bound of CP}. The packet family lies in a fixed fractional annulus, has bounded sum of rank-one operators and norms bounded below by the first inequality of \eqref{eq:tails} and its upper bounds on the other factors. Thus the annulus has dimension at least $cV\Lambda^{10}$. This proves the two bounds for $\Tr A$. For the inverse trace, sum the band dimension estimates dyadically down to fixed frequency and use the first positive gap below it on the fixed geometry.
+
+The same arguments hold uniformly on products of a fixed smooth compact seven-manifold with flat three-tori of side $D\ge1$ with metric and density lifted independently of the external coordinates as in CP. Only the inverse trace at low frequency needs explanation. By uniform norm equivalence with a product metric the singular values of $\dif$ on the quotient by its closed kernel compare with those in the product, by the min--max principle. The quotient norm is the infimum over the same closed space in both metrics. On the product the squared frequencies are sums of internal squared frequencies and $(2\pi|j|/D)^2$ for $j\in\mathbb Z^3$, by the product formula for the relative form Laplacian. The positive internal list below a fixed constant is finite with a fixed gap. From the internal harmonics the low positive inverse sum is at most a constant times $\sum_{0<|j|\le C D}D/|j|=O(D^3)$. Thus the same estimate holds uniformly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Apply Lemma~\ref{lem:one} to the family in Lemma~\ref{lem:packing}. At $k=0$ the contribution of each triple of directions is at least $c|\lc|^{2/3}\Lambda^4$. At $k=\alpha\Lambda$ it is at least
+\[
+ c\min\left(\lc^2\Lambda^{10}/\alpha^2,\ |\lc|^{2/3}\Lambda^4\right)
+            =c\alpha\Lambda\,m(t/\alpha^3).
+\]
+Sum and use \eqref{eq:frame}. This proves the lower estimates, and at $\alpha=1$ also both lower bounds in \eqref{eq:shift} since removing means only lowers squares.
+
+For the upper estimates use the normalized real Gaussian wave function proportional to $\exp(-u(X,AX)/2)$, $u>0$. Its configuration covariance is $(2uA)^{-1}$. With zero background and zero $q$ the real part of the cross term in the electric square vanishes. We have
+\begin{align}
+   \langle |P|^2\rangle &\le \tfrac u2\Tr A+C Wt/u^2,\qquad
+   \langle |AX|^2\rangle=\tfrac1{2u}\Tr A .           \label{eq:trial}
+\end{align}
+Indeed Bessel's inequality, the wedge bound in a fixed dimension and Gaussian fourth moments give
+\[
+ \E|B|^2\le C\lc^2\int_M \E|X(y)|^2\,\E|\dif X(y)|^2 w\,\dif V.
+\]
+The integrated first factor is $\Tr A^{-1}/(2u)$. The second factor is bounded pointwise by $C\Lambda^{11}/u$, since $\dif e_i/\omega_i$ for a frequency basis $e_i$ of $T$ is orthonormal in the four-form band and $\omega_i\le\Lambda$. This proves \eqref{eq:trial}. Use $u=t^{1/3}$ for \eqref{eq:inf}, with the limit $u\downarrow0$ at zero coupling. Use $u=\max(1,t^{1/3})$ for \eqref{eq:shift}, remembering to subtract the free energy before bounding the result.
+
+On the radius-$R$ cubical torus the packets scale from the unit torus. A normalized triple with one differential scales by $R^{-6}$ and frequencies by $R^{-1}$. Fill the bounded range of remaining $N\ge\sqrt2$ by the \REs{281}{explicit nonzero transverse triple of ER} at the second shell. Its slope norm cannot decrease upon adding modes. A single pair suffices on this bounded range since $V\Lambda^{10}=(2\pi N)^{10}$ is bounded there. The trace and point evaluation estimates also follow immediately from the Fourier sums. At the first shell below $\sqrt2$ the transverse slopes vanish identically. The lower bound for $\Var P_T$ is then false, as can be seen with arbitrarily wide Gaussian states.
+\end{proof}
+
+
+\section{A numerical exclusion on the first two shells}\label{sec:numerical}
+
+There is an improvement when the curvature direction $l$ of Lemma~\ref{lem:one} is orthogonal to both $a,b$. Let $U_a,U_b,U_l$ be their electric variances. At $K=0$ take $h=\operatorname{sign} y$ in its proof by bounded approximation. The directional derivatives of $h$ along $a,b$ vanish. Therefore
+\begin{equation}\label{eq:triple}
+     U_a+U_b\ge 2\sqrt{U_a U_b}\ge s\,\E|y|
+                                       \ge s/(4\sqrt{U_l}) .
+\end{equation}
+Indeed the density bound gives $\Pr(|y|\le r)\le2r\sqrt{U_l}$, and integration of the complementary inequality up to $1/(2\sqrt{U_l})$ gives the last step. Additive constants in any electric component or in the curvature do not change this estimate.
+
+On the cubical ten-torus take $\sqrt2\le N<\sqrt3$. Write $g=|\lc|/R^{9/2}$, $V=(2\pi R)^{10}$ and $s_0=|\lc|/(R\sqrt V)$. Denote by $E_1$ the sum of electric variances along the $1680$ first-shell directions. At a second-shell label $m=\pm e_i\pm e_j$, distinguish the $56$ triples on the other eight coordinate axes from the $28$ triples using the direction perpendicular to $m$ in the $ij$-plane. Write $E_3,E_2$ for the sums in the respective second-shell lists of dimensions $10080,5040$. All counts include both real phases.
+
+\begin{proposition}\label{prop:numerical}
+For every state as in Theorem~\ref{th:main},
+\begin{equation}\label{eq:number}
+  R\Var P_T\ \ge\ C_2 g^{2/3},\qquad
+  C_2=\frac34\left(\frac{\sqrt{5040}\,(5040+840\sqrt2)}
+                                  {(2\pi)^5}\right)^{2/3}.
+\end{equation}
+Thus $\Var P>\Tr A/2$ whenever
+$g>((840+7560\sqrt2)/C_2)^{3/2}$ on these two shells.
+\end{proposition}
+\begin{proof}
+In both families use all ordered choices below, taking the four combinations of cosine and sine in the inputs. Waves are normalized with factor $\sqrt{2/V}$. In the first family use distinct axes $i,j$ with labels $e_i,e_j$. Choose two disjoint triples on the remaining eight axes. The slope has norm $\sqrt2 s_0$ since both combinations $e_i\pm e_j$ survive, the squared $L^2$ norm of the scalar product of the normalized waves is $1/V$, and the missing legs include $i,j$. Explicitly the slope is, up to sign and coupling, $\dif^*(*(a\wedge b))$ projected to the band. It has the in-plane perpendicular leg and the two unused legs outside the plane. It is orthogonal to both inputs.
+
+The average of $U_a+U_b$ is $E_1/840$. The average of $U_l$ is $E_2/5040$. To see the second identity, pairing cosine--cosine with sine--sine cancels the cross entries between sum and difference, as does pairing the other two choices. All labels, phases and unused leg pairs have the same multiplicities. Thus even off-diagonal covariances cause no loss. Average \eqref{eq:triple} and use convexity of $u^{-1/2}$ to get
+\[
+                E_1\sqrt{E_2}\ge840\sqrt{5040}\,\sqrt2 s_0/4 .
+\]
+
+For the second family choose distinct $i,j,k$ and labels
+$p=\epsilon e_i+\tau e_k$, $q=\epsilon' e_j-\tau e_k$ for all signs. Choose disjoint triples on the seven other axes. Only $p+q$ survives since $|p-q|=\sqrt6$. This leaves half the squared norm of the product, so $s=s_0$. The two non-plane legs in $l$ are $k$ and the single unused axis. Both inputs are in the list of $E_3$ and the slope lies in the orthogonal list of $E_2$. Uniform counting of labels, phases and triples gives
+\[
+                E_3\sqrt{E_2}\ge5040\sqrt{5040}\,s_0/4 .
+\]
+Add and minimize $E_2+(E_1+E_3)$ over $E_2>0$. The result is \eqref{eq:number}. The free value times $R$ is half the frequency sum $1680+15120\sqrt2$.
+\end{proof}
+
+\paragraph{Which subtraction does this decide?}
+For the flat-space prescription of \REs{443}{ER}, append the free ultraviolet tail and subtract the infinite free integral in the same exponential regularization. In that prescription the last result gives
+\begin{equation}\label{eq:sub}
+   e_{\rm flat}\ge
+        \frac{C_2 g^{2/3}-840-7560\sqrt2}{RV}
+                         - C_{10}R^{-11},
+\quad
+ C_{10}=\frac{42\,\Gamma(11/2)}{\pi^{11/2}(2\pi)^{11}}
+                       \sum_{0\ne j\in\mathbb Z^{10}}|j|^{-11}.
+\end{equation}
+This is a volume average. The winding term cannot be dropped. For arbitrary large full cutoffs the corresponding lower bound is $c|\lc|^{2/3}\Lambda^{14}-C\Lambda^{11}-C_{10}R^{-11}$. Hence at fixed nonzero coupling, fixed $R$ and increasing cutoff the free subtraction alone leaves a divergence of positive sign. This is a statement about the stated family of regularizations. Higher interactions or a different stress prescription can change the conclusion. In particular the large $t$ regime need not lie in the validity range of a low-energy expansion. The physical metric variation and allowed finite gravitational counterterms have to be supplied to make an absolute comparison in II.
+
+
+\section{What a counterexample in the remaining range would need}\label{sec:vortices}
+
+There is another test that uses no high-frequency or small-coupling assumption. Take the zero-background, zero-$q$ scalar Hamiltonian with a homogeneous quadratic $B$ on an arbitrary finite list. For a normalized eigenvector $\psi$ set
+\[
+     \rho=|\psi|^2,\qquad
+     u=\operatorname{Im}(\bar\psi\nabla\psi)/\rho,\qquad v=u-B_T .
+\]
+Define $u$ arbitrarily on $\rho=0$ and use the real inner product of $L^2(\rho\,\dif X;T)$. Let $\mathcal G$ be the closed span in that space of gradients of smooth real compactly supported functions, and put
+\[
+ w_\psi=\operatorname{dist}(u,\mathcal G),\quad
+ b_\rho=\operatorname{dist}(B_T,\mathcal G),\quad
+ S_2=\E_\rho|B_S|^2,\quad \mu=\E_\rho B_S .
+\]
+Denote the energy above the free ground value by $E_\psi$, and write
+\[
+ e_\psi=\Var P-\Tr A/2,\qquad
+ I_\rho=\tfrac12\int|\nabla\sqrt\rho+AX\sqrt\rho|^2\,\dif X .
+\]
+The two distances do not change on adding a smooth polynomial phase and transforming the connection with it. Polynomial gradients are in $\mathcal G$ by cutoff.
+
+\begin{theorem}\label{th:circulation}
+For every such eigenvector,
+\begin{align}
+ E_\psi&=I_\rho+\tfrac12(\|v\|_\rho^2+S_2),\nonumber\\
+ e_\psi&= E_\psi+\tfrac32\big(\|v\|_\rho^2+S_2-(u,v)_\rho\big)-|\mu|^2
+                                                              \label{eq:identity}\\
+       &\ge E_\psi+\tfrac12 S_2-\tfrac38 w_\psi^2 .             \label{eq:w}
+\end{align}
+In particular a negative centered excess requires a closed curve in $\{\psi\ne0\}$ with nonzero phase winding. If $\psi$ is a ground vector, there is also the bound
+\begin{equation}\label{eq:b}
+                        e_\psi\ge I_\rho+S_2-b_\rho^2 .
+\end{equation}
+Thus a counterexample at a full high cutoff must have $w_\psi^2$ at least a positive constant times $Wm(t)$ and must defeat a separate test using only the configuration probability law.
+\end{theorem}
+\begin{proof}
+The polynomially weighted graph bounds in \IIref{13906}{II} or \EL{165}{the finite spectral domain argument} give all needed moments, the ordinary gradient and the stationary virial identity. In the modulus and phase decomposition
+\[
+    \langle |P_T|^2\rangle=\|\nabla\sqrt\rho\|_2^2+\|v\|_\rho^2 .
+\]
+This holds across zeros by the Sobolev chain rule, since the weak derivatives of the real and imaginary parts vanish almost everywhere on their respective zero sets. Complete the real oscillator square to obtain the first equality. Stationarity under multiplication by $e^{ith(X)}$ gives $v\perp\mathcal G$ and in particular $\langle P_T\rangle=0$ by linear tests with cutoffs.
+
+Under $X\mapsto e^s X$, $p\mapsto e^{-s}p$, the derivative of the energy is zero. As in \REs{180}{ER}, homogeneity gives
+\[
+  \tfrac12\langle |P|^2-|AX|^2\rangle
+                         =\tfrac32\big(S_2-(B_T,v)_\rho\big).
+\]
+Here the closed part has zero canonical momentum. Adding this to $E_\psi$ and subtracting $|\mu|^2$ gives \eqref{eq:identity}. By orthogonality $(u,v)_\rho\le w_\psi\|v\|_\rho$. Complete the square and use $|\mu|^2\le S_2$ for \eqref{eq:w}.
+
+Suppose all phase periods vanish on the open nonzero set. On each component choose a smooth real argument $\theta$ by integrating $u$ from a base point. These choices give a function with gradient $u$ on the open set. To justify $u\in\mathcal G$, first truncate $\theta$ smoothly at a large fixed height $M$, with bounded derivative. Multiply the result by a smooth cutoff in $|\psi|/\delta$, zero through one and one from two on. The squared weighted norm of the error from differentiating this cutoff is bounded by
+\[
+            C M^2\int_{0<|\psi|<2\delta}|\nabla|\psi||^2\,\dif X
+                              \longrightarrow 0 .
+\]
+Use a further cutoff at large $|X|$, whose derivative costs at most $C M$ divided by its radius in weighted norm. The resulting functions extend smoothly by zero using local smoothness of the eigenvector. Remove the spatial cutoff, then take $\delta\downarrow0$ and finally $M\to\infty$ by dominated convergence. This proves the winding assertion. A zero of $\psi$ alone would not suffice.
+
+For a ground vector compare at fixed modulus with $\sqrt\rho\, e^{ih(X)}$. The comparison is in the form domain. Only $\|v\|_\rho^2$ changes, giving $\|v\|_\rho\le b_\rho$ on taking the infimum. By \eqref{eq:identity} and orthogonality,
+\[
+   e_\psi\ge I_\rho+S_2+\tfrac12\|v\|_\rho^2
+                                      -\tfrac32 b_\rho\|v\|_\rho .
+\]
+The quadratic on $[0,b_\rho]$ is smallest at the right endpoint. This proves \eqref{eq:b}.
+\end{proof}
+
+\paragraph{A finite test using only magnetic observations.}
+For smooth real $h$ and a real vector field $Y$ on configuration space, both compactly supported or polynomial, \eqref{eq:b} gives the ground bound
+\begin{equation}\label{eq:density}
+ e_\psi\ge
+  \E_\rho\left[\tfrac12\big(\operatorname{div}Y-|Y|^2+|AX|^2-\Tr A\big)
+                        +|B_S|^2-|B_T-\nabla h|^2\right] .
+\end{equation}
+Indeed use nonnegativity of $\int|\nabla\sqrt\rho+Y\sqrt\rho|^2$ and integrate the cross term by parts. Each chosen pair gives a certificate. With $Y=AX$ and cubic $h$ the right side needs at most fourth configuration moments. In the full regimes of \CO{372}{CP} they are linear combinations of electric words of length at most eight, since every $X_i$ is a linear combination of scalar constants and transverse commutators. Each word error costs its absolute multiplier. No energy or electric variance is supplied as an input. This inequality also holds on a mixed ground state for the expectation of the displayed fixed test. Apply it in a spectral decomposition and use concavity of variance. A negative certificate alone is inconclusive.
+
+\paragraph{The unresolved range.}
+On the first two shells $C_2>9.509$ and the threshold of Proposition~\ref{prop:numerical} lies between $42225$ and $42226$. The \REs{376}{Gaussian estimate of ER} suffices for $g\le1/3$. These two sufficient conditions leave a wide interval. A violation there would require both configuration-space circulation and failure of \eqref{eq:density} to certify the sign. Neither has been demonstrated in a ground vector of the full torus list. The proof does not assume that the Gaussian conditioning for a circle-independent list survives restoration. Nor does the scalar Hamiltonian here implement the \OD{184}{extra spin insertions of a first-order total charge}.
+
+
+\section{How precise must the magnetic test be?}\label{sec:precision}
+
+The two numbers in \eqref{eq:density} with $Y=AX$ are useful on the full torus. Choose the fixed cubic $h$ by projection of $B_T$ onto polynomial gradients in the free configuration Gaussian $\rho_0$ of covariance $(2A)^{-1}$. Write
+\[
+    S(\rho)=\E_\rho|B_S|^2,\quad T(\rho)=\E_\rho|B_T-\nabla h|^2,\qquad
+    S_0=S(\rho_0),\quad T_0=T(\rho_0).
+\]
+This choice prescribes an observable. It does not constrain the physical state to be Gaussian. For every ground preparation, and more generally on every stationary finite spectral preparation respectively,
+\begin{align}
+         e_\psi&\ge S(\rho)-T(\rho)                 &&\text{(ground)},\nonumber\\
+         e_\psi&\ge S(\rho)-\tfrac98 T(\rho)        &&\text{(stationary)} .\label{eq:stat}
+\end{align}
+Indeed the second claim drops the comparison with a trial phase in the last proof. Minimize $\|v\|_\rho^2/2-3\sqrt{T(\rho)}\|v\|_\rho/2$ freely. A stationary finite spectral mixture can be decomposed into eigenvectors, and variance is concave. We use $e_\psi$ also for the centered excess of a mixed preparation.
+
+\begin{proposition}\label{prop:precision}
+Let $\lc\ne0$. On the first two shells $S_0/T_0>8/5$. As $N\to\infty$ the ratio has a limit strictly greater than $4/3$. Hence the following one-sided data, inclusive of experimental errors, certify a strictly positive excess whenever $\delta$ is below the indicated entry:
+\[
+ S(\rho)\ge(1-\delta)S_0,\qquad T(\rho)\le(1+\delta)T_0,\qquad
+ \begin{array}{c|cc}
+       &\text{ground}&\text{stationary}\\ \hline
+   \sqrt2\le N<\sqrt3& 3/13&19/109\\
+   N\text{ sufficiently large}&1/7&5/59
+ \end{array}
+\]
+The precision is on the two aggregate readings. The cost of extracting them from individual pulse errors is a separate matter.
+\end{proposition}
+\begin{proof}
+Use the three sums of \REs{376}{ER}. On the two shells, after multiplication by $8V/\lc^2$ the transverse sum is $1814400+100800\sqrt2$. The exact plus harmonic sum is $2856000+201600\sqrt2$. This gives the first ratio.
+
+For the limit, scale the two independent labels by $1/N$. The zero-middle-label term is $O(N^{10})$ before division by $N^{20}$. The other normalized sums converge to integrals over $|p|,|q|,|p+q|\le1$. Indeed the transverse integrand is bounded, and the closed integrand in the notation of ER is bounded by $|p+q|/|p|$. The lattice sum lost on $0<|p|<\eta$ in scaled units is $O(\eta^9)$ by shell counting, uniformly in $N$. Elsewhere the discontinuity sets have measure zero.
+
+Write $a,b,c$ for the three side lengths and $K$ for the parallelogram area. The radial measure, up to a positive constant, is $abc K^7\,\dif a\,\dif b\,\dif c$, by angular integration in ten dimensions and change from the angle cosine to $c$. The domain and this measure are permutation invariant. After averaging over all side permutations the closed and transverse integrands, with the common factor $560$ omitted, become
+\begin{align}
+ S&=\frac{K^2(ab+bc+ca)}{3a^2 b^2 c^2},\qquad
+ T=1-\frac{K^2\big(a^2(b+c)+b^2(a+c)+c^2(a+b)\big)}
+                         {3a^2b^2 c^2(a+b+c)}.                \label{eq:radial}
+\end{align}
+For example the unsymmetrized closed summand is $K^2/(a b^2 c)$. These are scale invariant. Take $a$ largest and scale it to one, integrating out the common radius. Thus it suffices to prove
+\[
+ \int_{[0,1]^2}bc K^7(S-\tfrac43 T)\,\dif b\,\dif c>0,
+ \qquad K^2=\tfrac14((b+c)^2-1)_+(1-(b-c)^2),
+\]
+with zero integrand outside the triangle region. The denominator integral for $T$ is strictly positive.
+
+The script \texttt{check\_electric\_fluctuations.py} bounds this integral by integer arithmetic. Use $n=768$, $p=4$, $q=3$ for the ratio $p/q$. Divide both axes into $n$ equal parts. On cell $(i,j)$ put
+\[
+ \begin{gathered}
+ H(i,j)=((i+j)^2-n^2)_+(n^2-(i-j)^2),\quad
+ L=H(i,j),\quad U=H(i+1,j+1),\\
+ J=(i+1)(j+1),\quad d=n+i+j+2,\quad
+ \sigma=n(i+j)+ij,\\ \tau=n^2(i+j)+i^2(n+j)+j^2(n+i).
+ \end{gathered}
+\]
+The square of the area increases in each coordinate on this square, by differentiating its polynomial on the positive region. Thus $4n^4 K^2$ lies in $[L,U]$. In the positive term of \eqref{eq:radial} for $S-(p/q)T$ use lower endpoints for each numerator factor and upper endpoints for each denominator. In the negative term use the upper endpoints throughout. A lower bound on the integral is the sum over $0\le i,j<n$ of
+\[
+  \left\lfloor\frac{L^4\lfloor\sqrt L\rfloor(q\sigma d+p\tau)}
+                                          {Jd}\right\rfloor
+            -12p n^2 J U^3(\lfloor\sqrt U\rfloor+1)
+\]
+divided by $12q n^6(2 n^2)^7$, including the cell areas. The integer check gives a lower bound greater than $1/14000$. This proves the strict ratio. Finally for a ratio lower bound $r$ and coefficient $\gamma=1$ or $9/8$ in \eqref{eq:stat}, take $\delta<(r-\gamma)/(r+\gamma)$.
+\end{proof}
+
+The same checker counts the two standing-wave families, verifies the off-diagonal phase cancellation and encloses the two-shell threshold. The criteria concern the centered bare square at a fixed regulator. To compare to gravity one needs the additional terms in \eqref{eq:sub} or their physical replacements. Neither the magnetic certificate nor the circulation condition supplies that calibration.
+
+\end{document}

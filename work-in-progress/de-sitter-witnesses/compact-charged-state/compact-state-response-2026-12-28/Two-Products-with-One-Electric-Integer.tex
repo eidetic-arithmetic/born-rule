@@ -1,0 +1,544 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Two Products with One Electric Integer},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{Two Products with One Electric Integer}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WC}[2]{\href{https://github.com/Jason1649/Math/blob/18f5b2a8a7d127ead772b85e4dfff3b171b67743/research/arithmetic-to-physics/de-sitter-witnesses/What-the-Compact-Experiments-Determine.tex\#L#1}{#2}}
+\newcommand{\TB}[2]{\href{https://github.com/Jason1649/Math/blob/72acba9c185cf9ef8fa7e3f5d1888bd10d84c28f/research/arithmetic-to-physics/de-sitter-witnesses/Two-Branches-with-the-Same-Static-Tests.tex\#L#1}{#2}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\eps}{\epsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\YM}{Y}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\boxx}{\square}
+\newcommand{\MP}[2]{\href{https://github.com/Jason1649/Math/blob/db55781ade8c1ec4d7fdb37debc529290d845630/research/arithmetic-to-physics/de-sitter-witnesses/One-Mixed-Metric-Pulse-for-the-Missing-Pressure.tex\#L#1}{#2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\TF}{\operatorname{TF}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\TC}[2]{\href{https://github.com/Jason1649/Math/blob/4579dac1290c1df46d1dceaef4deab8f13c4d911/research/arithmetic-to-physics/de-sitter-witnesses/Two-Curvatures-Behind-the-Same-Transverse-Response.tex\#L#1}{#2}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\VL}[2]{\href{https://github.com/Jason1649/Math/blob/7d78ec22e70f2e5026ce74a6398c3f6f1c557e30/research/arithmetic-to-physics/de-sitter-witnesses/The-Volume-Mode-and-the-Lapse-Constraint.tex\#L#1}{#2}}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calT}{\mathcal T}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ddt}{\partial_t}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+One classical eleven-dimensional action has two smooth compact products with the same ordinary electric integer, internal metric and four-form strength. The external sectional curvature differs by a factor of four. On one common trial geometry the two branches agree on all the static retained equations, disjoint static stress responses, and all transverse mixed force responses of the experiment studied here. Only one meets the pressure equation there. The only propagating form is the ordinary three-form. A common Lovelock polynomial changes the kinetic cost of internal volume and allows a map to a reference space without a fast linear tower. We reduce the full bosonic quadratic action and compute the lapse self-bracket on general nearby data. At the central slice of each solution the two lapse constraints have an invertible bracket. The model has a massive four-dimensional graviton, new fields and high curvature couplings. Neither an ordinary M theory vacuum nor a nonlinear causal completion is inferred.
+\end{abstract}
+
+\section{The experiment and the result}\label{sec:experiment}
+
+Which extra fields can support two different predictions for the same compact experiment? An \TC{89}{external map} can make a transverse metric test insensitive to the pressure. In \VL{75}{\emph{The Volume Mode and the Lapse Constraint}} a positive uniform volume kinetic term in the Einstein theory forced that map to have a physical vector faster than the metric. Coupling the map to a magnetic field cured the speed but \VL{147}{failed a lapse bracket test}. We change the metric action instead. The same coefficients are used in the two branches.
+
+Use radius units on the smooth round spin quotient $Y=S^7/\Gamma$ of order forty in \IIref{121237}{\emph{The Compact Charged State}}, abbreviated II. Take the ordinary four-form $\calF$ of II with density $-|\calF|^2/4$ and its Chern--Simons term. Fix $\calF=\sqrt{10}\,\vol_4$ at the products, with no ordinary magnetic component. In particular $x=|\sqrt{10}|^2/2=5$. At physical radius $R$ the \IIref{121568}{Page integer and offset} obey
+\[
+       N_{\rm Page}+\vartheta=
+       \frac{\sqrt{10}\, R^6}{192\pi^2|\Gamma|\ell^6}.
+\]
+Choose the radius once for a positive shifted integer. Curvatures and squared masses below carry the factor $R^{-2}$ in physical units. Use the common action at this radius throughout. We make no assertion of cutoff control on changing $R$.
+
+Let $(X,g_0)$ be four-dimensional de Sitter space of curvature $1/100$. There is a map $p$ to $X$, and one canonical scalar $\phi$. At the products $p(x,y)=x$, and $g_4=g_0/r^2$ on $X$. Here $r$ denotes the relative scale, with $z=r^2/100$ the actual curvature. Branch $\mathrm H$ has $\phi=0$ and branch $\mathrm L$ has $\phi=1$.
+
+\begin{theorem}\label{th:main}
+For the action in Section~\ref{sec:action} there are two solutions
+\[
+\begin{array}{c|cc}
+ &r&z\\ \hline
+ \mathrm H&1&1/100\\
+ \mathrm L&1/2&1/400 .
+\end{array}
+\]
+Use the $\mathrm L$ metric as a common trial. There the branches agree on the following data.
+\begin{enumerate}
+ \item All prescribed static internal metrics and external warp factors near the trial give the same internal trace-reversed residual. All static stress responses with the source away from the detector agree.
+ \item The linear mixed force for every internally divergence-free mixed metric drive agrees, including its metric contact in the \MP{89}{horizontal convention}. Ordinary field histories on prescribed metrics and the external Einstein kinetic coefficient agree.
+ \item In a common boundary convention the negative matter density after the ordinary fixed-Page transform, with all curvature terms beyond Einstein assigned to matter, is $7559893/350000$ at the trial.
+\end{enumerate}
+Both solve the retained equations there. In the \MP{78}{closed pressure comparison} the signed excess per internal volume is zero on $\mathrm L$ and $-9\Delta$ on $\mathrm H$, where
+\begin{equation}\label{eq:gap}
+          \Delta=\frac{38026914218}{160648007625},
+                      \qquad .236<\Delta<.237 .
+\end{equation}
+At their own solutions both have positive physical kinetic signs at quadratic order, three massless gauge vectors and all massive squared masses above $1/10$. Each spin two is above its Higuchi value by more than $9/100$. The internal squared speeds of the reduced high-frequency modes lie in $(1/8,1]$.
+
+In map coordinates the lapse constraint has weakly vanishing self-bracket on a regular neighborhood. It gives a secondary constraint. The bracket of this pair at each product on the time-symmetric slice has no kernel, including in the internally constant sector.
+\end{theorem}
+
+The theorem concerns an inverse problem at a common trial. Either physical curvature reading on the actual solutions or a measurement of the scalar distinguishes the two. Even on the trial the \MP{237}{two disjoint controls} with a fixed detector frame give $-\Delta,0$. The external graviton is massive. Measuring a massless tensor pole would rule out this whole pair.
+
+
+\section{Fixing a single local action}\label{sec:action}
+
+Use the \TB{104}{Lovelock convention} of \emph{Two Branches with the Same Static Tests}. For curvature sign $R^{ab}{}_{cd}=z\delta^{ab}_{cd}$ on the external space form, set
+\begin{align}
+ L_m&=2^{-m}\delta^{a_1 b_1\ldots a_m b_m}_{c_1 d_1\ldots c_m d_m}
+                  \prod_{i=1}^m R^{c_i d_i}{}_{a_i b_i},\nonumber\\
+ P&=\tfrac12 L_1-\tfrac1{40}L_2+\tfrac1{420}L_3
+                         +\tfrac1{10080}L_4-\tfrac1{960}L_5 . \label{eq:P}
+\end{align}
+The delta is the determinant of ordinary deltas. In physical units the coefficients of $L_m$ include $R^{2m-2}$. The higher curvatures are part of the exact classical model. Their effects here are large.
+
+\paragraph{Four coefficients of the linearized metric operator.}
+Write $p_m$ for the five coefficients in \eqref{eq:P}. For internal sectional curvature $s$ put
+\begin{align}
+ [d]_j &=d!/(d-2j)!\quad (2j\le d),\qquad [d]_j=0\quad(2j>d),\nonumber\\
+ F_m(e,h)&=\sum_{j=0}^m\binom mj [e]_j[h]_{m-j} z^j s^{m-j},
+     \qquad F(e,h)=\sum_m p_m F_m(e,h),\nonumber\\
+ P_E&=F(3,7),\qquad P_I=F(4,6),\qquad
+ J_j=2\sum_m m p_m F_{m-1}(4-j,4+j),\nonumber\\
+ (A,B,C,D)&=(J_3,J_2,J_1,J_0).                           \label{eq:abcd}
+\end{align}
+Use $s=1$ after taking any indicated curvature derivatives. The two contributions of $P$ to the mixed stress equations are $P_E,P_I$. In the first variation of those equations each Einstein term with an excluded triple of indices gets multiplier $J_j$ if the triple contains $j$ external indices. This follows by varying one curvature in the antisymmetric delta and filling the unoccupied slots with the two constant curvatures, as in the \TB{125}{variation lemma}. The factor two makes all four multipliers one for $L_1/2$. In particular
+\begin{align}
+ P_E-P_I &=6Cs-3Bz,\nonumber\\
+ (\partial_z P_E,\partial_s P_E,\partial_z P_I,\partial_s P_I)
+             &=(3A,21C,6B,15D).                           \label{eq:derivatives}
+\end{align}
+On our line of relative scales one finds
+\[
+ P_E=12+\tfrac{48}{125}r^2,\qquad
+ P_I=\tfrac{54}{7}+\tfrac{39}{175}r^2-\tfrac{5961}{350000}r^4.
+\]
+
+\paragraph{Map and scalar potentials.}
+Use the four by four matrix $M^A{}_B=g^{-1}(\dd p^A,\dd p^D)(g_0)_{DB}(p)$ and take its real analytic square root near $r^2 I$. Denote by $e_j$ the elementary symmetric functions, so $e_j(rI)=\binom4j r^j$. Add the scalar kinetic term and the density
+\begin{equation}\label{eq:map}
+   -\phi^2(1-\phi)^2-V
+     -\sum_{j=1}^4 h_j(\phi)\frac{e_j(\sqrt M)}{\binom4j}.
+\end{equation}
+Only $h_2=2c(\phi)$ varies, with
+\[
+  c(\phi)=c_{\rm H}+(c_{\rm L}-c_{\rm H})(10\phi^3-15\phi^4+6\phi^5).
+\]
+Write $U=V+h_1 r+2c r^2+h_3 r^3+h_4 r^4$ at a branch value. With $D_r=r\partial_r$, define
+\[
+       a=D_r U/4,\qquad \rho=U-a,\qquad \mu=(4a-D_r a)/3 .
+\]
+The stress of \eqref{eq:map} on the branch is $(-\rho I_4)\oplus(-U I_7)$. Fix the six rational constants $V,h_1,h_3,h_4,c_{\rm H},c_{\rm L}$ by the following six linear equations, three at each row of Theorem~\ref{th:main}.
+\begin{equation}\label{eq:six}
+        P_E-U+a-x/2=0,\qquad P_I-U+x/2=0,\qquad 3B\mu=2Aa .
+\end{equation}
+The first two are the metric equations. The last is a design choice canceling a volume and tensor mixing below. For reproducibility the unique solution is
+\begin{align*}
+ V&=-3140538297893/321296015250,& h_1&=2411201708608/22949715375,\\
+ h_3&=28173127703296/160648007625,& h_4&=-3487738677986803/64259203050000,\\
+ c_{\rm H}&=-1838219648856/17849778625,&
+ c_{\rm L}&=-16391869182832/160648007625 .
+\end{align*}
+Uniqueness can be checked by eliminating $c$ from the first equation at each endpoint. The difference of the second equation and twice the first then fixes the values of $V+h_1 r/2-h_3 r^3/2-h_4 r^4$ at both endpoints. Its logarithmic derivatives are also fixed there since $D_r(U-2a)=2(3\mu-2a)$, and $a=x-P_E+P_I$ is known. A homogeneous difference would have double roots at $1,1/2$ and zero quadratic coefficient. It vanishes identically. The complete rational computation is in the companion file \texttt{check\_one\_integer.py}.
+
+The map solves its equation by stress conservation and surjectivity of $\dd p$. The four-form is parallel and its wedge square vanishes. The scalar derivatives of all the couplings vanish through second order, and the double well contributes squared mass two. Thus both are solutions. Since the difference of their map densities is a multiple of $e_2$, its stress has zero internal trace reversal on the full static family with $p=x$. There $M$ is a multiple of the identity and both map stresses are conserved. The ordinary form relaxes in exactly the same way on the two branches. The stress difference depends only on the local metric and every response to disjoint static changes agrees.
+
+\paragraph{A boundary convention for the absolute value.}
+Choose a smooth three-form $\omega$ on $X$ with $\dd\omega=\vol_{g_0}$, possible since $X\simeq\R\times S^3$. Let $\nu$ be the unit seven-form on the fibers of $p$ extended to annihilate their metric orthogonal complement, oriented to be $\vol_Y$ at the product. For this experiment include the total differential
+\begin{equation}\label{eq:boundary}
+           \dd\left[8(c(\phi)-c_{\rm L})\,p^*\omega\wedge\nu\right] .
+\end{equation}
+On the trial its density is $8(c-c_{\rm L})r^4$ with $r=1/2$. It cancels the dependence of the action value on $2c r^2$ there. Thus the specified measured density is
+\[
+     U+x/2-\big(F(4,7)-L_1/2\big)-8(c-c_{\rm L})r^4
+                         =7559893/350000.
+\]
+This is one declared boundary convention. Deleting the differential separates the action values. It affects no compactly supported variation. In particular no absolute Hilbert energy equality is asserted. The sign of the residual is obtained directly since $\Delta=(c_{\rm L}-c_{\rm H})/4$. From $\mathrm L$ to $\mathrm H$ on the trial, $\delta\rho=-\Delta$ and $\delta\Pi=2\Delta I_7$, with $\Pi$ the internal mixed stress. The change of payment is $-15\Delta$ and of demand $-6\Delta$, as in the \MP{78}{closed comparison}.
+
+\paragraph{Mixed force.}
+In $g_4+g_{Y,ij}(\dd y^i+B^i_\mu\dd x^\mu)(\dd y^j+B^j_\nu\dd x^\nu)$ with the trial external block, the map action at $p=x$ is independent of the shifts. If $\divg_Y B_\mu=0$, integrating by parts kills their only contribution to the map variation, as in \TC{134}{the transverse test of TC}. This holds term by term in \eqref{eq:map}. For zero past data the fixed-metric map fluctuations at harmonic $\lambda$ satisfy a homogeneous Proca equation with squared mass $(2a/\mu)\lambda-6z$. Here evaluate $a,\mu$ on the trial separately on each branch. Both $\mu$ are positive and the ratios $2a/\mu$ lie between $.60$ and $.84$. Hence no coefficient vanishes at $\lambda=0$ or $\lambda\ge40$, and divergence followed by the wave equation gives uniqueness. All remaining responses, including those of $P$, are common. This proves the experiment assertions.
+
+
+\section{The kinetic calculation}\label{sec:quadratic}
+
+We work on either actual solution. Use the Einstein space and harmonic conventions of \TC{149}{TC, Sections 3--5}. In particular $-\Delta_Y Y_\lambda=\lambda Y_\lambda$, with $\lambda\ge40$ for a nonconstant function harmonic, normalized in internal volume. Put
+\[
+  b=7B/A,\quad q=3Bb-12C,\quad K_0=7q/2,
+\]
+\[
+  W_0=7(30D+7x-6Bbz+2ba),\quad W_1=-3Bb^2+24bC-30D.
+\]
+The key relation is
+\begin{equation}\label{eq:mixing}
+          f=3b\mu-14a=0 .
+\end{equation}
+It makes $2a/\mu=3B/A$ instead of the value three in the original example.
+
+\paragraph{Scalar-harmonic gauge and normalizations.}
+For a nonconstant function use a vertical gradient diffeomorphism to remove the traceless Hessian part of the internal metric and four external diffeomorphisms to remove the gradient mixed metric. This is the \TC{167}{algebraic gauge of TC}. The squared norm of the traceless Hessian is $6\lambda(\lambda-7)/7>0$. No wave operator has been inverted. A discarded variation is a sum of a gauge variation and a retained one. The Hessian of the action at a solution annihilates the gauge part. Use
+\[
+  g'_4=e^{-b u}(g_4+L Y_\lambda),\quad g'_Y=e^{2u}g_Y,\quad
+   u=\Phi Y_\lambda,\qquad \delta p=\pi Y_\lambda .
+\]
+Here $L$ is a symmetric four-tensor, $l=\tr L$, and $\pi$ an external vector. The coefficient $b$ diagonalizes the two-derivative metric terms in the external directions. In this sector dualize the ordinary form to $*_g\calF/\sqrt 2$ with background $\sqrt x\,\vol_Y$. Its six-form potential perturbation is $\sqrt x\,\beta *_Y\dd_Y Y_\lambda$. As in \TC{153}{TC} the fixed-period duality gives density minus one half the squared norm of this magnetic form. The four-form in the mixing sectors has at least one external leg, so its wedge with the background vanishes. No Chern--Simons contribution is discarded by this step.
+
+Write $\calE$ for the quadratic density of $\Scal_4/2-3z$ about $g_4$, omitting background volume. Set $[L]^2=L_{\mu\nu}L^{\mu\nu}-l^2$, $\mathsf S\pi=2\nabla_{(\mu}\pi_{\nu)}$, $Q=q\Phi-2x\beta$. In the following expressions contractions of external derivatives use $g_4$.
+
+\begin{lemma}\label{lem:raw}
+After integration in $Y$, apart from $\delta\phi$, the quadratic density is
+\begin{align}
+ &A\calE(L)-\frac{B\lambda}{8}[L]^2-\frac{\lambda}{4}Ql
+       -\frac{\mu}{8}[L-\mathsf S\pi]^2-\frac{a\lambda}2\pi^2
+                                                           \nonumber\\
+ &\quad-\frac{x\lambda}{2}|\nabla\beta|^2
+       -\frac{K_0}{2}|\nabla\Phi|^2-\frac{x\lambda^2}{2}\beta^2
+       -(2b+7)x\lambda\beta\Phi-\frac{W_0+\lambda W_1}{2}\Phi^2 .
+                                                       \label{eq:raw}
+\end{align}
+\end{lemma}
+\begin{proof}
+We detail the gravity terms because the sign of $K_0$ alone does not guarantee a healthy reduced action. Call the perturbation of the unrescaled four-block $H=L-b\Phi g_4$, with trace $h$. In the principal part of the gravity Hessian the multipliers \eqref{eq:abcd} apply also after one integration by parts. Each term has three distinct antisymmetrized indices, one from each of two varying metric blocks and one from the derivative direction. For two external derivatives the coefficients for $HH,H\Phi,\Phi\Phi$ are respectively $A,B,C$. For two internal derivatives they are $B,C,D$. There are no contractions of an odd number of indices in either block. All coefficients are parallel at the product. Thus copying just the derivative terms of the \TC{197}{Einstein block formula} and inserting the relevant multipliers is exact. Possible algebraic curvature terms can be determined separately from constant changes of scale and the external tensor variation.
+
+Explicitly the external derivative terms, in addition to the tensor part of $A\calE(H)$, are
+\[
+    \frac{7B}{2}\Phi(\nabla_\mu\nabla_\nu H^{\mu\nu}-\Box h)
+                                      +21C|\nabla\Phi|^2 .
+\]
+For example the first comes from the variation of the internal volume in the external scalar curvature of Einstein gravity and the second from the squared internal block derivative. Substituting $H=L-b\Phi g_4$ cancels the trace and Hessian mixing and gives $-K_0|\nabla\Phi|^2/2$. For two internal derivatives the terms before this substitution are
+\[
+     \lambda\left(-\tfrac B8[H]^2+3C h\Phi+15D\Phi^2\right).
+\]
+Indeed the trace of the four-block determinant pairs with the internal conformal Laplacian term $-6\Delta_Y u$, and the internal conformal scalar curvature yields $15|\dd_Yu|^2$ after integration by parts in Einstein gravity. This gives the displayed $q$ and $W_1$ after substitution. The one-external-leg and top-form terms follow by replacing $\sqrt x$ by $\sqrt x(1-\lambda\beta Y_\lambda)$ in the internal strength at background volume and including the coefficient $\sqrt x\,\dd_4\beta$ of the one-leg variation. The top-form cross term is $x\lambda\beta(h/2-7\Phi)$, supplying the remaining part of $Q$ and the off-diagonal stiffness.
+
+For the algebraic terms take constant $\Phi$ and a constant external scale $v$, with external metric $e^{-b\Phi}v g_4$. The full density divided by background volume at fixed period is
+\begin{equation}\label{eq:homogeneous}
+ v^2 e^{(7-2b)\Phi}
+ \left[F(4,7)\big|_{z\mapsto ze^{b\Phi}/v,\ s\mapsto e^{-2\Phi}}
+       -U\big(r e^{b\Phi/2}/\sqrt v\big)-\frac{x}{2} e^{-14\Phi}\right].
+\end{equation}
+The first derivatives at $(1,0)$ vanish. By \eqref{eq:derivatives} and \eqref{eq:six} the second derivatives in the order $vv,v\Phi,\Phi\Phi$ are $3\mu-6Az,-f,-W_0$. For instance the derivative of the external residual in $\Phi$ is
+\[
+        3Abz-42C+7x-3b\mu/2=7a-3b\mu/2.
+\]
+The derivative of the internal residual is $6Bbz-30D-2ba-7x$. These give the two derivatives involving $\Phi$ since $f=0$. This also checks the volume contribution of the curvature terms invisible to the external Einstein coefficient.
+
+For an arbitrary external metric at fixed internal scale, the curvature polynomial reduces to a constant, $A\Scal_4/2$ and a four-dimensional Euler density. The last term has zero local variation. With the external cosmological part included in $A\calE$, the stationary map combination of densities at $\pi=0$ is
+\[
+   \sqrt{|\det\gamma|}\left(\rho-V-\sum_j h_j
+        \frac{e_j(\sqrt{\gamma^{-1}g_0})}{\binom4j}\right),
+          \qquad \gamma=g_4+H.
+\]
+For a single eigendirection change of the metric this expression is affine in its square root, and its first derivative is zero. Thus its quadratic term vanishes on a rank-one change. The two invariant quadratic traces must occur in the Fierz--Pauli ratio. Its coefficient is fixed by the pure trace test above, giving $-\mu[L]^2/8$ for $\Phi=0$. Lorentz signature poses no extra polynomial identity here, since diagonal test tensors already determine both traces.
+
+Restore $p$ in the part with no internal derivative of the map by an external coordinate change at each internal point. Its metric variation is $L-\mathsf S\pi$, and the potential mixing of $\Phi$ with its trace vanishes by \eqref{eq:mixing}. Internal gradients of the map enter through the first derivative $-aI/2$ in $M/r^2$. This gives the last map term. The purely algebraic calculation applies pointwise after the derivative terms have been separated. These steps yield \eqref{eq:raw}.
+\end{proof}
+
+
+\begin{proposition}\label{prop:completion}
+Let $\lambda>0$, and put
+\[
+ M_\lambda=B\lambda+\mu,\quad T=3M_\lambda-6Az,\quad
+ Z=\frac BA T=\frac{3B^2}{A}\lambda+2x-12C,\quad
+ w=(-2x,q)^t .
+\]
+The physical tensor has squared mass $M_\lambda/A$ and the vector has squared mass $T/A$. The kinetic and stiffness matrices of $(\beta,\Phi)$ are
+\begin{align}
+ K&=\diag(x\lambda,K_0)-\frac{\lambda}{2Z}w w^t,\nonumber\\
+ S&=\begin{pmatrix}
+          x\lambda^2&(2b+7)x\lambda\\
+          (2b+7)x\lambda&W_0+\lambda W_1
+        \end{pmatrix}+\frac{\lambda^2}{T}w w^t .            \label{eq:KS}
+\end{align}
+At zero harmonic the vector and fixed-period form amplitude are absent. One has the massive tensor with squared mass $\mu/A$ and the volume scalar with kinetic coefficient $K_0$ and stiffness $W_0$.
+\end{proposition}
+\begin{proof}
+In \eqref{eq:raw} put $L=H+(\mu/M_\lambda)\mathsf S\pi$. The tensor has density $A\calE(H)-M_\lambda[H]^2/8-\lambda Q\tr H/4$. The remaining vector density, up to integration by parts, is
+\[
+ -\frac{B\lambda\mu}{4M_\lambda}
+ \left(\tfrac12(\dd\pi)_{\mu\nu}(\dd\pi)^{\mu\nu}
+       +\frac{T}{A}\pi^2-\frac2B\pi\cdot\nabla Q\right).
+\]
+Indeed the squared mass before using \eqref{eq:mixing} is $2aM_\lambda/(B\mu)-6z$. Use the shifts
+\[
+  H=H_0+\frac{\lambda}{T}
+             \left(g_4 Q+\frac{2A}{M_\lambda}\nabla^2 Q\right),
+       \qquad \pi=\pi_0+\frac{\dd Q}{Z}.
+\]
+The tensor identity is the \TC{271}{Einstein trace completion} with kinetic factor $A$. The total correction to the scalar gradient term is
+\[
+ \left(\frac{A\lambda^2}{4 M_\lambda T}+
+       \frac{\lambda\mu A}{4 B M_\lambda T}\right)|\nabla Q|^2
+                   =\frac{\lambda}{4Z}|\nabla Q|^2 .
+\]
+The tensor shift also adds $-\lambda^2 Q^2/(2T)$. All changes are triangular and have differential inverses, giving \eqref{eq:KS} on the physical solution space with the induced symplectic form. The zero-harmonic assertion follows directly from \eqref{eq:mixing}, fixing the external map coordinates by diffeomorphism.
+\end{proof}
+
+\paragraph{Exact checks at all harmonics.}
+In the order of the two branches the coefficients are
+\[
+\begin{array}{c|rrrr}
+    &A&B&C&D\\ \hline
+ \mathrm H&64/5&11013/3500&2659/3500&548/3125\\
+ \mathrm L&64/5&50013/14000&10159/14000&106147/700000 .
+\end{array}
+\]
+In both rows $\mu/A>1/10$, $\mu/A-2z>9/100$, $W_0>K_0>0$, and $T/A>1$ at $\lambda\ge40$. Use the \href{https://arxiv.org/abs/hep-th/0103255}{de Sitter Fierz--Pauli kinetic criterion} and the positive Maxwell coefficient of the vector. For the scalars,
+\[
+      K_{11}=\frac{x\lambda}{Z}
+                   \left(\frac{3B^2}{A}\lambda-12C\right),
+       \qquad \det K=\frac{6x Cq\lambda(\lambda-7)}{Z}.
+\]
+Here is a short rational certificate also covering the stiffness comparison. Set $\lambda=40+t$ and clear the positive factor $Z$. For each row all coefficients in the following polynomials are strictly positive.
+\[
+\begin{array}{c|cccc}
+   &Z K_{11}& Z\det K & Z(S-K)_{11} & Z\det(S-K)\\ \hline
+   \text{degree in }t&2&2&3&4
+\end{array}
+\]
+For direct replication write $G=S-\lambda^2 w w^t/T-\diag(x\lambda,K_0)$.
+The last polynomial is
+\[
+          Z\det G+\big(B\lambda^2/A+\lambda/2\big)w^t\operatorname{adj}(G)w .
+\]
+These checks use \eqref{eq:six} and the table alone. The companion script carries them out by exact integer arithmetic after clearing the rational denominators. Thus $S>K>0$ throughout the positive spectrum.
+
+\section{Remaining polarizations and speeds}\label{sec:other}
+
+For a coexact internal one-form of unit norm and Hodge eigenvalue $\kappa$ let $v$ be the associated metric shift and $u$ the ordinary dual form amplitude, both external one-forms. The density is
+\begin{equation}\label{eq:vectors}
+  -\tfrac B8(\dd v)^2-\tfrac C4(\kappa-12)v^2
+                  -\tfrac1{4\kappa}(\dd u)^2-\tfrac12(u+\sqrt x\,v)^2 .
+\end{equation}
+Here two-form squares sum both ordered slots. The last two terms are exactly the \TC{328}{magnetic expansion of TC}. The external derivatives of the shift in the metric equation use a triple with two external indices. The internal derivatives use one. This gives $B,C$ respectively. Algebraic terms in the metric shift can be checked without a choice of gauge for a non-Killing internal mode. Take a locally exact external shift profile and remove it by a flow along the internal field $w_Y$. Its induced internal metric derivative is proportional to $\calL_{w_Y}g_Y$, with zero trace. Its kinetic term has multiplier $C$. The identity $\|\calL_{w_Y}g_Y\|^2=2(\kappa-12)$ gives the coefficient in \eqref{eq:vectors}. The map is independent of the horizontal shift. For $\kappa=12$ there are exactly the \IIref{121237}{three internal Killing directions}, giving three Maxwell zeros. The orthogonal squared mass there is $12+2x/B$. For $\kappa\ge21$ the canonical squared-mass matrix
+\[
+        \begin{pmatrix}
+           (C(\kappa-12)+2x)/B&\sqrt{2\kappa x/B}\\
+           \sqrt{2\kappa x/B}&\kappa
+        \end{pmatrix}
+\]
+exceeds the identity. The determinant after subtracting the identity and multiplying by $B$ is $(C(\kappa-12)-B)(\kappa-1)-2x$, positive and increasing from $21$.
+
+For a transverse trace-free internal tensor the external kinetic term has multiplier $C$ and its internal curvature variation has multiplier $D$. The mixed-index internal stress of the matter has zero trace-free variation in this direction. The ordinary Einstein internal operator is $-\nabla_Y^2+2$ on this unit space form. The squared mass is therefore given by $(D/C)(-\nabla_Y^2+2)$, above $1/10$. The remaining ordinary form polarizations are the \IIref{121353}{coexact two- and three-form towers of II}. No intermediate harmonic forms occur. Their metric coupling at first order about the electric background is zero. Their kinetic terms have the usual positive signs, with squared masses bounded below by $15$ and $4(4-\sqrt{10})$, respectively, using the \IIref{121540}{ordinary curl shift}. The scalar $\delta\phi$ has squared mass $\lambda+2$. This exhausts the harmonics, including the fixed-period condition.
+
+For high local frequencies in product orthonormal frames write the principal dispersion relation of each reduced wave equation as $\omega^2=|\xi_{\rm ext}|^2+c^2|\xi_Y|^2$. The squared speeds differing from one are
+\[
+\begin{array}{l|c|cc}
+     & c^2&\mathrm H&\mathrm L\\ \hline
+ \text{external spin two} & B/A &.24583&.27909\\
+ \text{metric vector in \eqref{eq:vectors}} & C/B &.24144&.20313\\
+ \text{internal trace-free tensor} & D/C &.23082&.20897\\
+ \text{volume polarization} &(24BC-15 B^2D/C)/(Aq)&.25312&.14189\\
+ \text{map vector} &3B/A&.73748&.83727
+\end{array}
+\]
+The numerical entries are rounded. For the fourth row, rescale $\beta$ by $\sqrt{x\lambda}$. The limiting kinetic and stiffness-divided-by-$\lambda$ forms of \eqref{eq:KS} become diagonal with first entry one. Their last entries are $2A Cq/B^2$ and $48C^2/B-30D$, respectively. The other rows follow directly from the tensor, vector and internal tensor operators. The off-diagonal vector mass after canonical normalization is order $\sqrt\kappa$. The three-form curl shift is also of lower order. These are principal speeds of the physical linear modes. They give no bound for solutions on arbitrary nonproduct metrics.
+
+
+\section{The lapse constraint off the product}\label{sec:lapse}
+
+The \VL{235}{failed flux interaction} had a nonzero lapse self-bracket even on smooth data satisfying its primary constraints. We check the bracket with general spatial dependence here. For the boost mechanism compare \href{https://arxiv.org/pdf/1203.5783\#page=27}{Hinterbichler and Rosen, (4.19)--(4.23)}, and for the self-bracket compare \href{https://arxiv.org/pdf/1111.2070\#page=8}{Hassan and Rosen, Section 3}. We use a four by four matrix in eleven dimensions, with time in the image. We will never invert a ten-dimensional reference spatial metric.
+
+\paragraph{Canonical conventions.}
+Choose local map coordinates $p=(t,x^i)$ with $i=1,2,3$, and fiber coordinates $y^\alpha$, $\alpha=1,\dots,7$. The time slices are spacelike. Write $I,J$ for all ten spatial indices, $\gamma$ for the spatial metric, $\gamma_d=\sqrt{\det\gamma}$ for its density, $N$ for the lapse and $N^I$ for the shifts. Take zero shift in the target metric, with lapse $\ell_0$. Work on closed slices or with compactly supported smearings. All brackets are modulo the ordinary form gauge constraint. We drop \eqref{eq:boundary} in the canonical calculation. It is an endpoint choice.
+
+Let $\calR,\calR_I$ be the usual lapse and shift densities for the covariant action before adding the map potential, including the scalar and ordinary form. The constant $V$ can be assigned to either part. The spatial diffeomorphism generator acts by Lie derivatives, up to form gauge. The normal variation of the spatial metric contains no derivative of the lapse. On a regular local branch of the Legendre transform,
+\begin{equation}\label{eq:HDA}
+   \{\calR[M],\calR[N]\}
+          =\int \calR_I\gamma^{IJ}(M\partial_J N-N\partial_J M).
+\end{equation}
+Here and below square brackets on a density indicate smearing when the argument is a scalar. We recall why these canonical facts apply.
+
+For Lovelock gravity the ADM momentum is a polynomial in the extrinsic curvature with intrinsic curvature coefficients. The lapse and shift enter the Hamiltonian as multipliers. See \href{https://arxiv.org/pdf/gr-qc/0612072\#page=8}{Dias, Gao and Lemos, (13)--(18)}. In particular one can choose the time boundary term so that there is no spatial derivative of the extrinsic curvature in the momentum. The antisymmetric delta permits the time normal only once in each index list of the lapse equation, leaving the intrinsic curvature plus the Gauss quadratic in extrinsic curvature. The Legendre inversion is pointwise and only local. At the central slice, the kinetic Hessian of the two logarithmic spatial scales, for the three- and seven-blocks respectively, per proper volume, is
+\begin{equation}\label{eq:gkin}
+       G=\begin{pmatrix}-6A&-21B\\-21B&-42C\end{pmatrix},
+             \qquad \det G=-21Aq .
+\end{equation}
+Indeed the time derivative carries one external index in the excluded triple. The trace-free external, mixed and trace-free internal velocities have the Einstein multipliers $A,B,C$ respectively. This gives \eqref{eq:gkin} from the Einstein expression $\tfrac12(K_{IJ}K^{IJ}-(\tr K)^2)$ in the spatial second fundamental form. The blocks are nonsingular by the table above. The ordinary form and scalar Legendre transforms on the spatial variables are regular. This supplies the required neighborhood.
+
+For clarity, \eqref{eq:HDA} follows directly by a compact normal coordinate change of descriptor $M$ at zero shift. Its spatial configuration variation is generated by $\calR[M]$ on the Legendre graph since the normal velocities are the momentum derivatives of $\calR$. For the potential of a form take the Lie derivative modulo its exact part, using contraction of its field strength with the normal. The multiplier variations are $\delta N=\partial_t M$ and $\delta N^I=\gamma^{IJ}(M\partial_JN-N\partial_J M)$ by the spacetime Lie derivative. Vary the canonical action using the canonical momentum variation generated by $\calR[M]$. Its value on the Legendre graph is independent of this choice of momentum variation because the coefficient of that variation vanishes there. After an integration by parts the fixed-multiplier variation is $\calR[\partial_t M]+\{\calR[M],\calR[N]\}$. Subtracting the multiplier variations and using covariance gives \eqref{eq:HDA} modulo form gauge. Arbitrary instantaneous spatial fields and momenta in the regular patch lie on such velocity graphs. This uses no equations for their time evolution. The other two brackets used below follow by Lie differentiation of the scalar density $\calR$ and by commutation of spatial diffeomorphisms.
+
+\begin{lemma}\label{lem:boost}
+One can solve the three external shifts locally. Put $Y^{ij}=\gamma^{ij}$ and $P_i=\calR_i/\gamma_d$ here, with $i,j$ external spatial indices. The resulting Hamiltonian density is
+\begin{equation}\label{eq:affine}
+     N\calC+\calH_0+N^\alpha\calR_\alpha,\qquad
+   \calC=\calR+\gamma_d W(Y,P_i),\quad
+   \calH_0=\gamma_d W_0^*(Y,P_i).
+\end{equation}
+The potentials may also depend on $\phi$ and the prescribed target coefficients. At fixed values of those parameters one has
+\begin{equation}\label{eq:identity}
+        b^i=W_{P_i},\qquad 2W_{Y^{ij}}b^j=P_i .
+\end{equation}
+Here $b^i$ is a shift derivative unrelated to the scalar coefficient $b$ of Section~\ref{sec:quadratic}.
+\end{lemma}
+\begin{proof}
+Use target orthonormal spatial coordinates at the point. Write $v^i=N^i$ for the external shifts and take $D_sD_s^t=Y$ with $D_s$ invertible. With $\eta=\diag(-1,1,1,1)$ and $K^\sharp=\eta K^t\eta$ the map matrix has the representation
+\[
+       M=K K^\sharp,\qquad
+       K=\begin{pmatrix}
+          \ell_0/N&0\\ -v/N&D_s
+        \end{pmatrix}.
+\]
+In particular the internal shifts never enter. Near the product choose the right Lorentz factor $\Lambda$ such that $K\Lambda=\sqrt{K K^\sharp}$. It is Lorentz since $\Lambda\Lambda^\sharp=I$, and both $K\Lambda$ and $\Lambda K$ are $\eta$-self-adjoint. Write $\mathcal U(S)=V+\sum h_j e_j(S)/\binom4j$. The function
+\[
+             N\mathcal U(\Lambda K)
+\]
+is stationary with respect to Lorentz changes of $\Lambda$ at this factor. Each differential pairs an $\eta$-antisymmetric matrix against a polynomial in the $\eta$-self-adjoint $\Lambda K$. For fixed $\Lambda$ the expression is affine in $N,v$: only the first column of $\Lambda K$ has a denominator and the elementary minors are multilinear.
+
+Keeping this same $\Lambda$, the spatial symmetry of $\Lambda K$ persists. The time-space symmetry is three linear equations
+\[
+       \ell_0\Lambda_{s0}-\Lambda_{ss}v
+                           =-N(\Lambda_{0s}D_s)^t .
+\]
+Since $\Lambda_{ss}$ is invertible, these describe a line $v=N b+d$. Along it the Lorentz factor is still stationary and gives the analytic square root locally. The derivative in $v$ of the stationary potential is constant along the line, by the affine formula with $\Lambda$ fixed. Consequently the solutions to the shift equations for $N\mathcal U+v^i P_i$ have this form. The shift Hessian is nonsingular near either product. At a product in orthonormal background coordinates and unit lapse the contribution to the Hamiltonian per spatial volume is $-\mu |v|^2/4$ at second order, by the Fierz--Pauli term. This proves local solvability. The stationary value is $NW+W_0^*$ and the envelope derivative in $P_i$ gives $v^i$, proving the first identity in \eqref{eq:identity}.
+
+
+For the remaining identity take the large $N$ limit on this algebraic line. This is just a way to extract its leading coefficient. At zero boost the eigenvalues of $\Lambda K$ on the line are positive for finite $N$ and the limiting zero is simple. At small boost and for nearby spatial data this remains on the principal branch for all $N$ from the base point to infinity. Indeed use the compact parameter $1/N$ and the positive spectral separation of the other three eigenvalues. Near zero the small eigenvalue is real and positive for $1/N>0$ by $\det(\Lambda K)=\ell_0\det D_s/N$, choosing $\det D_s>0$. The affine stationary formula therefore gives
+\[
+    W=\mathcal U\left(\diag(0,\sqrt{Y-bb^t})\right)+b^iP_i .
+\]
+At the limit $b$ is stationary on the right. To check differentiation of the limit, put $v=N w$ before taking it. Then $K K^\sharp$ has spatial block $Y-ww^t$ with a uniformly positive spectrum near the limiting $w=b$. Its simple small eigenvalue is $N^{-2}$ times a smooth positive factor by the determinant. The square root on that subspace and its first derivatives in $w,Y$ extend from $1/N>0$. The stationary equation passes to the limit. Differentiating in $b$ and then using the envelope derivative in $Y$ gives $P_i=2W_{Y^{ij}} b^j$.
+\end{proof}
+
+\begin{proposition}\label{prop:closure}
+On this patch, with $b^\alpha=0$ and $X_J=M\partial_J N-N\partial_J M$,
+\begin{equation}\label{eq:closure}
+       \{\calC[M],\calC[N]\}
+        =\int X_J\big(\calC b^J+\gamma^{\alpha J}\calR_\alpha\big)
+\end{equation}
+modulo form gauge. In particular the self-bracket vanishes on the primary surface with the vertical momentum constraints.
+\end{proposition}
+\begin{proof}
+Use the first differential
+\[
+ \delta\calC=\delta\calR+b^i\delta\calR_i+
+ \gamma_d\left[\tfrac12(W-b^iP_i)\gamma^{IJ}
+      -W_{Y^{ij}}\gamma^{Ii}\gamma^{Jj}\right]\delta\gamma_{IJ}
+         +\gamma_d W_\phi\delta\phi .
+\]
+The coefficients in this differential are fixed when pairing the two differentials. Terms without derivatives of the smearings cancel. From \eqref{eq:HDA} and spatial diffeomorphisms the first two terms give the coefficient
+$\gamma^{IJ}\calR_I+b^J(\calR+b^i\calR_i)$ of $X_J$. The momentum generator acts on the spatial metric by Lie derivative, giving the additional coefficient
+\[
+      \gamma_d\big((W-b^iP_i)b^J
+                       -2\gamma^{Ji} W_{Y^{ij}} b^j\big).
+\]
+There is no derivative of a smearing in the transformation of $\phi$ or in the normal metric velocity. Adding and using \eqref{eq:identity} gives \eqref{eq:closure}. The vertical diffeomorphisms themselves preserve $\calC=0$ since the reference data have no vertical dependence and the map coordinates are fixed by them.
+\end{proof}
+
+\section{The second constraint at the two solutions}\label{sec:second}
+
+Define $H_0=\int\calH_0$. By Proposition~\ref{prop:closure}, preservation of $\calC=0$ imposes the lapse-independent equation
+\begin{equation}\label{eq:second}
+        \calS[M]=\partial_t^{\rm explicit}\calC[M]
+                          +\{\calC[M],H_0\}=0
+\end{equation}
+for time-independent smearings. The explicit derivative acts only on prescribed data. The time-symmetric slice of each product has round external spatial curvature $z$. Take external time to be its proper time at the product and put $s_0=\sqrt{\det\gamma}$ there. Use $\Delta_3,\Delta_Y$ with nonpositive spectra.
+
+\begin{theorem}\label{th:bracket}
+At this slice of either exact product, for arbitrary spatial smearings,
+\begin{equation}\label{eq:bracket}
+ \{\calC[M],\calS[N]\}
+   =-\frac{\mu}{2A}\int s_0 M\left(3B(-\Delta_Y)+3\mu-6Az\right)N .
+\end{equation}
+Thus \eqref{eq:second} is independent and the normalized bracket is invertible on all spatial harmonics. Its inverse in proper-volume $L^2$ has norm at most $2A/(\mu(3\mu-6Az))$.
+\end{theorem}
+\begin{proof}
+At the central slice the target spatial scale is even in time with zero first derivative and the target lapse is constant. The explicit derivative term in \eqref{eq:second} and its canonical differential vanish. Use the ordinary form variables of \eqref{eq:HDA}. No dualization of the nonlinear bracket is required. Write $X_F$ for the Hamiltonian vector field with $X_F G=\{G,F\}$. The needed identity is
+\begin{equation}\label{eq:hessian}
+ \{\calC[M],\{\calC[N],H_0\}\}
+  =- \dif^2\calC[N](X_{\calC[M]},X_{H_0})
+          +\dif^2 H_0(X_{\calC[M]},X_{\calC[N]})
+\end{equation}
+in canonical coordinates. It follows by differentiating the inner bracket.
+
+At zero spatial momenta of the metric, with $\calR_i=0$, both potentials in \eqref{eq:affine} are even in $P_i$ and their first shift slopes vanish. At $P_i=0$, the map roots consist of the temporal root $\ell_0/N$ and the three spatial roots. The lapse-independent density per volume at the product is $a$, since the fraction of the $j$th elementary symmetric term containing the temporal root is $j/4$. With spatial logarithmic scale changes $u_3,u_7$ its first derivatives, including volume, per background volume are $(3\mu,7a)$. Indeed each such $j$th contribution scales by $e^{(4-j)u_3+7u_7}$. All other first derivatives vanish, including that in $\phi$. Thus $X_{H_0}$ has only a gravitational momentum component, the negative of this covector. In particular $\dif\calR_i(X_{H_0})=0$ by spatial parallelism.
+
+The first term of \eqref{eq:hessian} consequently uses only the ordinary gravitational inverse kinetic Hessian. The shift-squared term in $\calC$ drops out by the last identity. At the neck the normal metric velocity vanishes, and the momentum derivative of the covariant gravitational Hamiltonian vanishes identically at zero metric momentum even for nearby spatial configurations. By \eqref{eq:gkin} and \eqref{eq:mixing},
+\[
+           G^{-1}\binom{3\mu}{7a}=\binom{-\mu/(2A)}{0}.
+\]
+Define $F_3[M]$ by varying $\calC[M]$ in $u_3$ alone, per background volume. At the product,
+\begin{equation}\label{eq:scale}
+    F_3[M]=
+       \left(2A\Delta_3+3B\Delta_Y+6Az-3\mu\right)M .
+\end{equation}
+To see this, the lapse density at zero gravitational momentum contains minus the intrinsic Lovelock polynomial in ten dimensions. A spatial three-block conformal change in its curvature has multiplier $A$, giving $2A\Delta_3+6Az$. The mixed spatial sectional variation is minus the internal Hessian of the logarithmic scale in each of three external directions, giving $3B\Delta_Y$. The map part of $W$ varies by $-3\mu$ and the background electric energy per volume at fixed canonical momentum is independent of the external spatial scale. For the latter statement the electric momentum has all three spatial sphere indices, whose metric factors cancel the inverse spatial determinant. The common measure variation multiplies the zero constraint. This proves \eqref{eq:scale}. The first term of \eqref{eq:hessian} is therefore $\mu/(2A)\int s_0 N F_3[M]$.
+
+For the second term $X_{\calC[M]}$ has zero spatial metric and scalar velocity at the product. Only the $P_i$ Hessian of $W_0^*$ is needed. In orthonormal spatial coordinates, the part of the map Hamiltonian quadratic in the external shift before its elimination is
+\[
+                    -\frac{\mu}{2(1+N)}|v|^2
+\]
+per volume. Indeed two unaffected roots are $r$ and the two remaining roots have product $r^2/N$ and sum $r\sqrt{(1+1/N)^2-|v|^2/N^2}$. Substitute in \eqref{eq:map} and use the definition of $\mu$. Thus elimination of $v$ adds $(1+N)|P|^2/(2\mu)$, and the required lapse-independent Hessian is $I/\mu$.
+
+Finally the bracket with the external spatial diffeomorphism generator is
+\[
+            \{\calC[M],\calR_i[v^i]\}
+                         =\int s_0 \mu\,v^i\partial_i M
+\]
+at the product, with summation over the three directions. The scalar-density Lie derivative terms vanish since $\calC=0$. The fixed reference leaves the variation $-\mu\nabla_i v^i$ of $W$ from the three inverse spatial directions, also seen by the map term in \eqref{eq:scale}. Integrating by parts gives the identity. Thus the second term of \eqref{eq:hessian} is $\mu\int s_0 \nabla_3 M\cdot\nabla_3 N$. It cancels the external Laplacian in the first term. Equation \eqref{eq:bracket} follows. Its constant eigenvalue in absolute value is strictly positive since $\mu/A>2z$.
+\end{proof}
+
+This proves the remaining assertions of Theorem~\ref{th:main}. The cancellation of the external derivatives is important for interpreting the result. The inverse controls two internal derivatives, with no gain of external spatial derivatives. A perturbation bringing back external derivatives in the bracket would require its own estimates. Pointwise regularity of the Legendre map and the exact identity \eqref{eq:closure} do not on their own give a nonlinear well-posedness theorem.
+
+
+\section{One label for the two decisions}\label{sec:register}
+
+A precise optional extension of this experiment uses the
+\TB{305}{projected Clifford register of \emph{Two Branches with the Same Static Tests}}.
+Freeze the metric at the trial, take the two constant scalar sectors, and use the
+\TB{338}{same smooth nested masks and weights} at unit internal radius.
+Use $h=7559893/350000$ for the common calibration of the reference
+$v(f)=\sqrt{\epsilon h}\,\gamma_0(P_*f)$, where $P_*$ projects through eigenvalue $216$.
+Assign the old polynomial $p_A$ to $\mathrm L$ and $p_B$ to $\mathrm H$ by taking
+\[
+ p_\phi=p_A+\frac{c(\phi)-c_{\rm L}}{c_{\rm H}-c_{\rm L}}(p_B-p_A),
+ \qquad q(f)=v(f)+\sqrt\epsilon\,\gamma_1\big(p_\phi(-\Delta_Y)P_*f\big).
+\]
+Here the two Clifford fields are orthogonal, with squares equal to the squared norms
+in normalized volume. The state on the register is the normalized trace. In particular
+$q(1)^2=\epsilon hI$. Changing $h$ leaves all differences of Gram matrices
+unchanged. Thus any words involving references, the total and either one cut,
+together with the disclosed readings of Section~\ref{sec:experiment}, still agree.
+
+Let $F_*=\epsilon h(P_* f_-,P_* f_+)$. In a classical mixture with weight $t$
+on $\mathrm H$, the half anticommutator in expectation, the pressure excess per
+volume and the corrected two-control force are respectively
+\[
+                F_*+\epsilon t,\qquad -9\Delta t,\qquad -\Delta t.
+\]
+Indeed the extra mixed Gram entry is zero on $A$ and one in units of $\epsilon$
+on $B$. A force error below $\Delta/2$ separates the pure alternatives.
+For the linear inference of the mixed value with worst-case error at most
+$C_*\epsilon^2$, the corresponding force tolerance is $C_*\Delta\epsilon$,
+assuming the reference and the conversion are calibrated exactly.
+The only branch choice is the scalar sector. This is an auxiliary readout on
+a fixed sector. The projection loses exact graded locality and the normalization
+does not derive the \Iref{13249}{geometric flux of I.(126)}.
+
+\end{document}

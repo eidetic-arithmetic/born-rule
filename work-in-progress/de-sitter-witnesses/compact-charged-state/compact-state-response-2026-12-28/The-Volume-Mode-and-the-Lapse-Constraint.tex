@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={The Volume Mode and the Lapse Constraint},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{The Volume Mode and the Lapse Constraint}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\WC}[2]{\href{https://github.com/Jason1649/Math/blob/18f5b2a8a7d127ead772b85e4dfff3b171b67743/research/arithmetic-to-physics/de-sitter-witnesses/What-the-Compact-Experiments-Determine.tex\#L#1}{#2}}
+\newcommand{\TB}[2]{\href{https://github.com/Jason1649/Math/blob/72acba9c185cf9ef8fa7e3f5d1888bd10d84c28f/research/arithmetic-to-physics/de-sitter-witnesses/Two-Branches-with-the-Same-Static-Tests.tex\#L#1}{#2}}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\divg}{\operatorname{div}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\eps}{\epsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\YM}{Y}
+\newcommand{\Ein}{\operatorname{Ein}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\boxx}{\square}
+\newcommand{\MP}[2]{\href{https://github.com/Jason1649/Math/blob/db55781ade8c1ec4d7fdb37debc529290d845630/research/arithmetic-to-physics/de-sitter-witnesses/One-Mixed-Metric-Pulse-for-the-Missing-Pressure.tex\#L#1}{#2}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\TF}{\operatorname{TF}}
+\newcommand{\calE}{\mathcal E}
+\newcommand{\calF}{\mathcal F}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\FP}{\operatorname{FP}}
+\newcommand{\TC}[2]{\href{https://github.com/Jason1649/Math/blob/4579dac1290c1df46d1dceaef4deab8f13c4d911/research/arithmetic-to-physics/de-sitter-witnesses/Two-Curvatures-Behind-the-Same-Transverse-Response.tex\#L#1}{#2}}
+\newcommand{\grad}{\operatorname{grad}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calG}{\mathcal G}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider an external four-coordinate map as a way to change the pressure on a compact space while evading a transverse metric probe. For an arbitrary invariant map potential with a healthy Fierz--Pauli tensor, positivity of the uniform internal volume mode in seven internal dimensions forces an internal squared speed greater than $3-\sqrt{27/7}>1$. This uses only the quadratic action at a single product. Coupling the map plane to the magnetic form evades the bound. We construct smooth arbitrarily small tilts satisfying the lapse, shift and form constraints of that modified theory for which no positive lapse preserves the lapse constraint. The self-bracket is nonzero even after imposing the other constraints. We identify exactly which derivative of the constitutive law causes the problem.
+\end{abstract}
+
+\section{Why seven internal dimensions matter}\label{sec:bound}
+
+In \TC{89}{\emph{Two Curvatures Behind the Same Transverse Response}}, abbreviated TC, two products solve a single enlarged classical action. At a common trial product the same transverse mixed metric tests miss a pressure difference. Its \TC{351}{first example} has a vector of squared speed three in the internal directions. There is a simple reason to expect a loophole in that calculation. To match the static tests, only the \emph{difference} between map densities needs the special scaling used there. Add the same map potential on both branches. Can it slow the vector without losing kinetic positivity?
+
+Work at one unwarped product of de Sitter four-space of curvature $z>0$ and a closed Riemannian $d$-manifold. Take Einstein density $\Scal/2$, and a map $p$ to the external space with reference metric $g_0$ as in \TC{70}{TC}. At the solution $p=x$ and $g_0=r^2g_4$ for a constant $r>0$. In this paper $r$ is a relative scale. Put
+\[
+        M^A{}_B=g^{ab}\partial_a p^A\partial_b p^D(g_0)_{DB}.
+\]
+The map density is a smooth invariant function of $M$ near $r^2 I$, with value $-U(r)$ on this isotropic ray. Let
+\[
+ D=r\partial_r,\qquad a=DU/4,\qquad \rho=U-a,\qquad F=U-2a .
+\]
+There is no coupling of the map to the other fields at the order in question. In particular a metric-independent boundary term is harmless. The other sectors give a four-dimensional volume potential in the uniform reduction at fixed periods and no extra kinetic term for that volume. Use the Einstein frame $g'_{4}=e^{-du}(g_4+L)$, $g'_Y=e^{2u}g_Y$. Assume the uniform reduction is consistent to linear order, with the trace of $L$ and $u$ the only variables coupled to the constant massive graviton in this sector. These hypotheses hold for the electric and internal top forms, constant scalars with stationary couplings, and Einstein internal metric used in TC. For the high harmonics we use the Einstein kinetic term and the transverse external vector part of the scalar-harmonic gauge in \TC{167}{TC}. Other fields have no transverse vector source in that sector.
+
+\begin{theorem}\label{th:dim}
+Suppose the external tensor mass term at the solution has the Fierz--Pauli ratio with squared mass $\mu>2z$. Let $\alpha$ be the limiting internal squared speed of the physical map vector at large positive function eigenvalue. The kinetic coefficient of the physical uniform volume mode per unit internal volume is
+\begin{equation}\label{eq:uniformK}
+   K_u=\frac{d(d+2)}2-
+        \frac{d^2\mu^2(3-\alpha)^2}{2\mu(3\mu-6z)},\qquad
+   \alpha=\frac{2a}{\mu}.
+\end{equation}
+In particular $K_u>0$ implies
+\[
+       |3-\alpha|
+       < \sqrt{\,3(1+2/d)(1-2z/\mu)\,}.
+\]
+For $d=7$ one has $\alpha>3-\sqrt{27/7}>1$. In fact $d=6$ already forces $\alpha>1$ at positive curvature. Neither the global scaling law of TC nor a polynomial form of the map potential is assumed.
+\end{theorem}
+\begin{proof}
+Separate the four-dimensional Einstein action with density $\Scal_4/2-3z$. The map contributes external stress $-\rho I$. With $u=0$ and $\pi=\delta p=0$, the stationary remainder from the map, evaluated at $L=s g_4$, is
+\[
+       (1+s)^2\left(\rho-U\big(r/\sqrt{1+s}\big)\right).
+\]
+The coefficient of $s^2$ is $(4a-Da)/2$. On the same perturbation the tensor term $-\mu[L]^2/8$ has coefficient $3\mu/2$, where $[L]^2=L_{\mu\nu}L^{\mu\nu}-(\tr L)^2$. Thus
+\begin{equation}\label{eq:DF}
+      3\mu=4a-Da,\qquad DF=2(3\mu-2a).
+\end{equation}
+
+At a positive function eigenvalue $\lambda$ the internal derivative of the map enters only through the first derivative of the density. Isotropy fixes it to $-aI/2$ with respect to $M/r^2$. As in \TC{211}{TC} the vector-dependent part together with the two tensor mass terms is
+\[
+   -\frac{\lambda}{8}[L]^2-\frac{\mu}{8}[L-\mathsf S\pi]^2
+                                  -\frac{a\lambda}{2}\pi^2,
+       \qquad \mathsf S\pi=2\nabla_{(\mu}\pi_{\nu)} .
+\]
+The omitted linear sources of $\tr L$ and $\divg\pi$ only couple to gradients. On the transverse vector use $L=H+\mu\mathsf S\pi/(\lambda+\mu)$. Integration of $[\mathsf S\pi]^2$ gives $(\dd\pi)_{\mu\nu}(\dd\pi)^{\mu\nu}-12z\pi^2$. The Proca field has Maxwell coefficient $\lambda\mu/(2(\lambda+\mu))$ and squared mass $(2a/\mu)(\lambda+\mu)-6z$. This gives $\alpha$ in \eqref{eq:uniformK}.
+
+At zero harmonic put $\pi=0$ by an external diffeomorphism. The Einstein kinetic coefficient of $u$ in the convention $-K(\nabla u)^2/2$ is $d(d+2)/2$. Indeed the external conformal factor contributes $-3d^2/4$ to the coefficient in the Lagrangian and the internal block derivative contributes $d(d-1)/2$. In Einstein frame let $W(u)$ be the potential from the other sectors and the internal curvature. At $L=s g_4$ the full nonderivative potential density is
+\[
+       (1+s)^2\left(W(u)+e^{-du}U\big(r e^{du/2}/\sqrt{1+s}\big)\right).
+\]
+Its derivative in $u$ at zero is $(1+s)^2(W'(0)-d F(r/\sqrt{1+s}))$. Stationarity sets $W'(0)=d F(r)$. Differentiating in $s$ now gives $d DF/2$. Since $\tr L=4s$, the cross term in the Lagrangian is
+\[
+               -\tfrac14 f u \tr L,\qquad f=d(3\mu-2a).
+\]
+The \TC{271}{tensor completion of TC} at $m=\mu$ translates the tensor by
+\[
+       \frac{f}{3\mu-6z}\left(g_4 u+\frac2\mu\nabla^2u\right).
+\]
+The correction to the scalar kinetic term in the Lagrangian is $+f^2|\nabla u|^2/(4\mu(3\mu-6z))$. This proves \eqref{eq:uniformK}. Positivity gives the displayed inequality. For $d=7$, already $\alpha=1$ would give $K_u<63/2-98/3=-7/6$.
+
+\end{proof}
+
+The dimension threshold concerns the kinetic sign. Adjusting the stiffness of the volume potential alone cannot move it. For $U=2Cr^2$, $DF=0$ and one recovers $\alpha=3$ and $K_u=63/2$ at $d=7$. An interaction with the flux can change the vector cost without changing $DF$. The \TC{391}{second example of TC} does this with all physical quadratic speeds within the metric cone.
+
+\section{A test beyond the two product spectra}\label{sec:setup}
+
+We now test the flux interaction in that second example. A lapse multiplying a constraint in a Hamiltonian does not by itself guarantee a second constraint on the other canonical data. One needs to preserve the first one in time. In particular a derivative of a delta function in its self-bracket matters if its coefficient survives on the constraint surface. See \href{https://arxiv.org/pdf/1111.2070\#page=8}{Hassan and Rosen, Section 3.1, (3.4)--(3.6)} for this distinction. We calculate the bracket here because the reference has a seven-dimensional spacelike kernel, and the magnetic interaction itself uses the map. A proof for an uncoupled massive potential would leave the matter bracket to check.
+
+Use either product of \TC{391}{TC, Theorem 7.1} with $d=7$. In particular
+\begin{equation}\label{eq:parameters}
+ x_0=5,\quad y=11/10,\quad x=x_0+y,\quad
+ a=Cr^2,\quad 3z=6-x+a,\quad V_*=27-3x/2 .
+\end{equation}
+The map density is $-C e_2(\sqrt M)/3$. The normalized magnetic seven-form $\calG$ has local density
+\begin{equation}\label{eq:law}
+ \ell(I,J)=-\tfrac12 I+\frac{\sigma}{2y}J+\frac{\eta}{8y}(I-y)^2,\qquad
+ I=|\calG|^2,\quad J=|\calG_{1,6}|^2,\quad
+ \sigma=\tfrac{21}{200},\quad\eta=\tfrac12 .
+\end{equation}
+Here the orthogonal splitting has vertical space $\ker\dd p$. We will also allow any smooth law with
+\begin{equation}\label{eq:general}
+  \ell(y,0)=-y/2,\qquad \ell_I(y,0)=-1/2,\qquad
+     0<2\ell_J(y,0)<1.
+\end{equation}
+The first two conditions keep the product stress. The last one lowers the cost of a relative tilt but leaves positive electric kinetic energy in this sector.
+
+\begin{theorem}\label{th:lapse}
+For either product and any law \eqref{eq:general}, there are smooth, arbitrarily small perturbations of the canonical data on the time-symmetric spatial section $S^3\times Y$, at both original periods, with the following properties.
+\begin{enumerate}
+\item In map coordinates the lapse equation, all shift equations and the form constraints hold. The self-bracket of the lapse constraint is nonzero on these data.
+\item No smooth strictly positive lapse preserves the lapse constraint even instantaneously. In particular the data have no regular development near the product with these slices of the map.
+\end{enumerate}
+The data are allowed to have nonzero form momenta. The metric momentum is zero. These are initial constraints before the time-preservation test. This theorem does not assert that the tilted data satisfy every consistency condition of the theory.
+\end{theorem}
+
+\paragraph{Spatial reduction.}
+Take the unitary coordinate choice $p=(t,\Omega)$ on the external factor. This uses the four nondegenerate map gradients. The remaining coordinate transformations are along $Y$. Take $t$ to be proper time of the unperturbed solution and $g_3$ the round spatial metric of curvature $z$ at its neck. Thus $g_0=r^2(-\dd t^2+b(t)^2 g_3)$, with $b(t)=\cosh(\sqrt z\,t)$. In the sector invariant under rotations of $S^3$ write
+\[
+ g=-N^2\dd t^2+q_{ij}(\dd y^i+B^i\dd t)(\dd y^j+B^j\dd t)
+                         +e^{2u}g_3 .
+\]
+The lapse $N>0$, shift $B$, metric $q$ and $u$ can depend on $t,y$. Use densities per unit volume of $g_3$, put $s=\sqrt{\det q}\,e^{3u}$, and write $n=(\partial_t-B)/N$. The map roots are $r/N$ and three copies of $rb e^{-u}$. Thus the map contribution to the Hamiltonian density is
+\begin{equation}\label{eq:mapH}
+      N s\, a b^2 e^{-2u}+ s\, a b e^{-u}.
+\end{equation}
+The shift along $Y$ drops out. At the neck the explicit time derivatives of both coefficients vanish.
+
+
+The ordinary four-form is $\sqrt2\,\dd\chi\wedge\vol_3$, with the orientation of $\chi$ chosen to give positive background momentum. Its Chern--Simons term and wedge square vanish on this sector. This parametrization uses the unwarped $\vol_3$. From the ordinary sign and normalization $-|\calF|^2/4$ its lapse Hamiltonian density and momentum density are
+\begin{equation}\label{eq:chi}
+   \calC_\chi=\frac{e^{6u}}{2s}p_\chi^2+
+                     \frac{s}{2}e^{-6u}|\dd_Y\chi|_q^2,\qquad
+   \calP_\chi=p_\chi\dd_Y\chi .
+\end{equation}
+In particular the electric Page integral is proportional to $\int_Y p_\chi$. The magnetic part of this four-form is exact. The pullback volume term of \TC{85}{TC} at a stationary scalar is a boundary term locally at fixed periods, and a specified function of time times a fixed period on this ansatz. We drop it in the canonical equations. The scalar is constant at its branch value with zero momentum.
+
+For the second form use a spatial six-form potential variation $A$, allowing the fixed nonzero period in the spatial strength. Write
+\[
+    \calG|_{t}=D_m\,\vol_q,\qquad E=\iota_n\calG,\qquad
+    I=D_m^2-|E|^2,\qquad J=-|E|^2 .
+\]
+Here $\calG$ has no three-sphere legs, and $E$ is restricted to $Y$. Define
+\[
+   L=-2\ell_I,\qquad \delta=2\ell_J,\qquad
+   P=\partial_E\ell=(L-\delta)E,\qquad
+   \mathcal H(D_m,P)=\langle P,E\rangle-\ell.
+\]
+The letters $L,\delta$ in this section denote constitutive coefficients evaluated at the actual fields. The electric Legendre map is invertible near the product by \eqref{eq:general}. Its derivative at $E=0,D_m=\sqrt y$ is $(1-\delta)I_{\rm op}$. The derivatives of $\calH$ in $P,D_m$ are $E,L D_m$ respectively. In the symplectic pairing use $s\langle P,\dot A\rangle_q$, so the canonical momentum is the contravariant density corresponding to $sP$, with the six-form factorial in the pairing. The Gauss constraint and the lapse and shift densities are
+\begin{equation}\label{eq:seven}
+ \dd_Y(e^{3u} *_q P)=0,\qquad
+ \calC_G=s\calH,\qquad
+ \calP_G(X)=sD_m\langle P,\iota_X\vol_q\rangle_q .
+\end{equation}
+Indeed the time component of the strength is $N E+\iota_B(D_m\vol_q)$. Variation of the temporal potential gives the Gauss constraint, and the displayed Legendre transform gives both metric multipliers.
+
+No external spatial shift is invariant under all the rotations. For these data its unsmeared equation holds at zero external shift by isotropy, and locally the shift is uniquely zero for invariant data. To see the algebraic nondegeneracy, freeze the spatial blocks in an orthonormal frame and write $\gamma=r b e^{-u}$ and $\beta=r/N$. For an external shift of spatial norm $v$, the two affected roots have product $\beta\gamma$ and sum $\sqrt{(\beta+\gamma)^2-\gamma^2 v^2/N^2}$. The other two roots are $\gamma$. Thus $e_2$ has a strictly negative $v^2$ coefficient. The matter Hamiltonians in map coordinates have the ordinary linear shift term. The normal $n$ and the spatial orthogonal complement of $TY$ in the slice split the horizontal space, so the electric Legendre transform absorbs the shift also in $J$. At zero shift the first variation of the solved Hamiltonian is the one with the shift fixed there, by stationarity.
+
+These computations suffice as necessary conditions on the full system. The first variations of invariant smeared constraints at invariant data are invariant, so their canonical pairings use only invariant variations. Equivalently average a variation over the compact rotation group. Invariant additional form components omitted here have zero first variation of the equal-time Hamiltonian at these data. In the ordinary sector the possible internal three-form potential has zero source since $\calF\wedge\calF=0$ and the Hodge-dual equation stays in the $\chi$ sector. In the magnetic sector the components with three-sphere legs are orthogonal in both invariants. The scalar has zero first derivative of its couplings. In particular a noninvariant lapse cannot avoid a necessary preservation condition tested against invariant functions. At these data the condition is linear in the lapse after the zero external shift is selected. Its average must hold with the positive averaged lapse. An arbitrary internal shift acts by a Lie derivative of the zero constraint, modulo Gauss.
+
+\section{Tilted data and the bracket}\label{sec:tilt}
+
+\begin{proof}[Proof of Theorem~\ref{th:lapse}]
+Take $q=g_Y$ at the neck. Set all spatial metric momenta to zero and choose any smooth real nonconstant $f$ on $Y$. Fix a small positive number $\epsilon$. Specify
+\begin{equation}\label{eq:tilt}
+ D_m=\sqrt y,\quad
+ P=e^{-3u}\epsilon *_q\dd f,\quad
+ p_\chi=\sqrt{\det q}\sqrt{x_0},\quad
+ \chi=\chi_*-\epsilon\sqrt{y/x_0}\,f ,
+\end{equation}
+where $\chi_*$ is the unperturbed spatial constant. The form constraints and both periods hold. The ordinary electric momentum is constant in the internal background volume. The dual of the magnetic momentum with the factor $e^{3u}$ is exact. Moreover
+\[
+       \calP_G=\sqrt{\det q}\sqrt y\,\epsilon\,\dd f=-\calP_\chi .
+\]
+Thus the shift constraints hold for every $u$.
+
+
+\paragraph{Solving the lapse equation.}
+The spatial scalar curvature at the neck is
+\[
+       42+6z e^{-2u}-6\Delta_q u-12|\dd u|_q^2 .
+\]
+This follows from the three-dimensional warped factor with logarithmic scale $u$, with $\Delta_q=\divg_q\grad_q$ nonpositive. The lapse equation $\calC=0$ divided by $s$ at zero metric momentum becomes
+\begin{align}
+ 0={}&-21+(a-3z)e^{-2u}+3\Delta_q u+6|\dd u|_q^2+V_*+x_0/2
+                                                        \nonumber\\
+ &\quad +\frac{y}{2x_0}e^{-6u}\epsilon^2|\dd f|_q^2+
+            \calH(\sqrt y,e^{-3u}\epsilon *_q\dd f).       \label{eq:elliptic}
+\end{align}
+It vanishes at $u=\epsilon=0$ by \eqref{eq:parameters}. The derivative in $u$ there is
+\[
+          3\Delta_q-2(x-6)=3\Delta_q-1/5.
+\]
+It is an isomorphism from $C^{k+2,\beta}(Y)$ to $C^{k,\beta}(Y)$ for integer $k\ge0$, $0<\beta<1$, by ellipticity, self-adjointness and strict negativity. The implicit function theorem gives a unique small solution $u=O(\epsilon^2)$, smooth by elliptic regularity. For each fixed differentiability order the solutions converge to the unperturbed data as $\epsilon\to0$. This solves the constraint exactly, including the nonconstant magnetic energy.
+
+\paragraph{The term left in the bracket.}
+Use $\calC[M]=\int_Y M\calC$ for a smearing by a smooth function $M$. At zero metric momenta the gravitational kinetic term has zero differential. The other terms have no metric momenta. Thus only the two form brackets contribute to $\{\calC[M],\calC[N]\}$ on \eqref{eq:tilt}. The ordinary scalar \eqref{eq:chi} gives $\int_Y\calP_\chi(X)$, where $X=M\grad_q N-N\grad_q M$. Indeed the canonical variations pair $N e^{6u}p_\chi/s$ with $-\partial_i(Ms e^{-6u}\nabla^i\chi)$ and antisymmetrize.
+
+For the magnetic form the variation of $D_m$ at fixed metric is defined by $\dot D_m\vol_q=\dd_Y\dot A$. Integrate the term with $M s L D_m\dot D_m$ by parts and pair against $N E$. The terms with no derivative on a smearing cancel on antisymmetrizing. The result is
+\[
+   \{\calC_G[M],\calC_G[N]\}
+       =\int_Y s L D_m\langle E,\iota_X\vol_q\rangle_q .
+\]
+Here the bracket uses the form variables. One can also obtain this formula by writing $(\dd M)\wedge E=\langle E,\iota_{\grad_q M}\vol_q\rangle_q\,\vol_q$. The difference from $\int_Y\calP_G(X)$ is controlled by $L E-P=\delta E$. Consequently after the momentum cancellation the full bracket is
+\begin{equation}\label{eq:residual}
+ \{\calC[M],\calC[N]\}
+    =\int_Y \epsilon\sqrt y\,
+          \frac{\delta}{L-\delta}
+                \langle\dd f,M\dd N-N\dd M\rangle_q\,\vol_q .
+\end{equation}
+The ratio is strictly positive everywhere for sufficiently small tilt. Taking $M=1,N=f$ proves nonvanishing on the constraint surface. In particular this is a derivative term whose coefficient is not a combination of the already imposed constraints.
+
+\paragraph{Time preservation.}
+At this instant the explicit time derivative of $\calC$ vanishes because $b'(0)=0$. The lapse-independent term of \eqref{eq:mapH} has zero bracket with $\calC[M]$ because it depends only on the metric at the branch value, and the metric momenta vanish. The internal shift and form gauges contribute zero on the constraints. Preservation would therefore require the right hand side of \eqref{eq:residual} to vanish for every $M$. For any candidate positive lapse $N$, choose the test function whose value on this slice is $M=N f$. The bracket is
+\[
+        -\epsilon\sqrt y\int_Y
+              N^2\frac{\delta}{L-\delta}|\dd f|_q^2\,\vol_q<0.
+\]
+This contradiction proves the theorem.
+\end{proof}
+
+For example if $N\ge n_*>0$, the magnitude in the last test is at least
+$\epsilon\sqrt y\, n_*^2(\inf_Y\delta/(L-\delta))\int_Y|\dd f|^2\vol_q$.
+In \eqref{eq:law} the limiting ratio is $21/199$. The constraint fails at order $\epsilon$ although the metric correction solving \eqref{eq:elliptic} costs only order $\epsilon^2$.
+
+
+\paragraph{A test on the first available harmonic.}
+On the \IIref{121275}{spin quotient of II} use $f=\sum_{j=1}^4|z_j|^4-2/5$ on the unit sphere in $\mathbb C^4$. It descends and $-\Delta f=40f$. Its volume mean square is $2/175$. Indeed $(|z_j|^2)$ has the uniform simplex distribution by radial normalization of four independent complex Gaussians. The second moment of $\sum |z_j|^4$ is $(4\cdot24+12\cdot4)/(4\cdot5\cdot6\cdot7)=6/35$, with mean $2/5$. Thus the volume mean of $|\dd f|^2$ is $16/35$. In the numerical law \eqref{eq:law} the bracket at $M=1,N=f$ per volume is
+\[
+      \frac{48\sqrt{11/10}}{995}\epsilon+O(\epsilon^3).
+\]
+The corresponding mean of the metric correction is
+\[
+     \overline u=\frac52\left(\frac{11}{50}+\frac{220}{199}\right)
+                           \frac{16}{35}\epsilon^2+O(\epsilon^4).
+\]
+For the second formula integrate \eqref{eq:elliptic}, using the inverse Legendre derivative $220/199$ at zero and evenness in $\epsilon$. The test needs no high harmonic limit.
+
+\section{What the test excludes}\label{sec:scope}
+
+For \eqref{eq:general}, the quadratic tilt term at a product is exactly the first term of \TC{443}{TC, (16)} with $\sigma=2y\ell_J(y,0)$. Derivatives of $\ell_J$ first enter at cubic order, since $J$ starts at second order. Thus in the model with $U=2Cr^2$ a squared speed at most one for the map vector requires
+\[
+      3(1-\sigma/a)\le1,\qquad
+      2\ell_J(y,0)\ge\frac{2a}{3y}>0 .
+\]
+Positive electric kinetic energy requires $2\ell_J(y,0)<1$. Therefore every such slowing by a smooth $\ell(I,J)$ with the same product normalization fails weak self-commutation of the lapse constraint. No choice of the compression coefficient or higher derivatives of this law can restore it. Conversely, setting $\ell_J=0$ makes $L E=P$ and removes precisely the residual \eqref{eq:residual} in this test. That condition alone would not prove the full set of constraints.
+
+There is no contradiction with the positive quadratic Hamiltonian on the physical modes in TC. Even at first order one must restrict the initial data. For instance linearizing the preservation equation with lapse near one at zero metric momentum would already demand $\Delta f=0$ in \eqref{eq:tilt}. The nonzero bracket on the nearby primary surface is additional information. In general the preservation equation now contains derivatives of the unknown lapse. Its solvability on the full admissible data, the resulting mode count and nonlinear causal propagation are separate questions. We have neither inferred a propagating ghost by counting this derivative nor invalidated either exact product.
+
+A possible way to change the outcome is to let the interaction depend on the size of the map gradient as well as its plane. In the spherical sector a term in the lapse-independent Hamiltonian could change the cost of tilt without altering the lapse self-bracket. Such a mechanism must survive the other form components and the external shift equations. A further independent test is whether the charge and curvature comparison can be realized with a massless gravitational sector. Neither condition follows from the transverse measurements.
+
+\end{document}

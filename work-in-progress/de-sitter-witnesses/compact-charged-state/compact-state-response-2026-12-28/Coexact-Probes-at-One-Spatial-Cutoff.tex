@@ -1,0 +1,385 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Coexact Probes at One Spatial Cutoff},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{Coexact Probes at One Spatial Cutoff}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EL}[2]{\href{https://github.com/Jason1649/Math/blob/0ed404fda5c058abbd26985cd7e2e51fb2f887a0/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Measurements-on-the-Projected-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\ST}[2]{\href{https://github.com/Jason1649/Math/blob/81e0fe0087aaa7271147882fcdc3ae7dd309a653/research/arithmetic-to-physics/de-sitter-witnesses/Two-States-of-the-Four-Cut-Regulator.tex\#L#1}{#2}}
+\newcommand{\REs}[2]{\href{https://github.com/Jason1649/Math/blob/aa0dc6a30aea5b4ee5f9edb697b83e22b8155dc7/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Energy-with-Restored-Modes.tex\#L#1}{#2}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\WW}{\mathcal W}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Sp}{\mathfrak S}
+\newcommand{\vv}{\operatorname{vol}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\cstar}{\mathbin{\lrcorner}}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The electric commutator of the projected Gauss theory measures a four-form against products of two transverse three-forms. Can an entire magnetic direction be missing at the same spatial resolution? For the full relative Hodge complex on a smooth compact ten-manifold every direction is visible at sufficiently high resolution. Both probes can be restricted to the same fraction of the frequency band, provided that fraction exceeds one half. This threshold is sharp. We construct a bounded number of first probes, independent of the cutoff, with a spatially localized left inverse when the second probe varies. We give exact constants for the first two momentum shells on a flat torus and derive a bound independent of dimension on the length of complex electric histories that distinguish normal states. The commutator \emph{as an operator} contains information missing from its expectation.
+\end{abstract}
+
+\section{The measurement and the cutoff}\label{sec:setup}
+
+In the \IIref{13830}{finite projected Gauss model} of \emph{The Compact Charged State}, denoted by II, let $X$ be the transverse three-form coordinate and $P(a)$ the electric field tested on $a$. The model gives
+\begin{equation}\label{eq:F}
+ [P(a),P(b)]/i=\int_M a\wedge b\wedge (G_*+\lambda_C\dif X).
+\end{equation}
+The fixed part $G_*$ is known. Write $G=\dif X$ for the unknown part before the factor $\lambda_C\ne0$. The \ST{57}{central strips of the fitted regulator} supply a nonzero kernel of this experiment. All retained three-forms there share a reflection leg, and the other strips have disjoint interiors. We ask what happens when one takes the whole spectral complex.
+
+Let $M$ be a compact smooth ten-dimensional Riemannian manifold, possibly with smooth boundary. We use real forms with values in the orientation line, so the top wedge in \eqref{eq:F} can be integrated. All degrees have the same smooth positive density factor $w$ relative to Riemannian volume. Put $d\mu=w\,dV$. Use the relative differential $\dif$ (minimal extension), its Hilbert adjoint $\delta$ and the self-adjoint Hodge operator $\DD=\dif+\delta$. Its square is the relative Laplacian. Frequency means $\sqrt{\DD^2}$. Let $\GG_\Lambda$ be \emph{all} four-forms of frequencies at most $\Lambda$. Write $\TT_\nu$ for the orthogonal complement of the closed forms in the three-form band through $\nu$. Equivalently take the positive coexact modes there. With $\sigma\in(1/2,1]$, define
+\begin{equation}\label{eq:W}
+ (b,\WW_\Lambda(G)a)_{L^2(\mu)}
+       =\int_M a\wedge b\wedge G,\qquad a,b\in\TT_{\sigma\Lambda}.
+\end{equation}
+Complexification uses the bilinear extension in formulas for wedges. Norms use the Hermitian metric. Write $B(G)$ for the pointwise map before compression, including the factor $w^{-1}$ from the measure.
+
+This convention covers the \IIref{14004}{static weights in II}. For spatial metric $g$ and lapse $n>0$ use optical metric $n^{-2}g$ and $w=n^3$. The degree $j$ integral then has factor $n^{2j-7}$ in the original metric, giving $n^{-1}$ and $n$ in degrees three and four. This changes the spectral list from the auxiliary strips. It keeps the pairings and the local boundary condition.
+
+\begin{theorem}[Relative spectral recovery]\label{thm:main}
+For the above fixed geometry and $\sigma$, there are $c,C>0$ and $\Lambda_0$ such that for $\Lambda\ge\Lambda_0$, $G\in\GG_\Lambda$ and $1\le p\le\infty$,
+\begin{equation}\label{eq:sch}
+ c\,\Lambda^{10/p}\|G\|_{L^p(\mu)}
+ \le \|\WW_\Lambda(G)\|_{\Sp_p}
+ \le C\,\Lambda^{10/p}\|G\|_{L^p(\mu)} .
+\end{equation}
+Here $\Sp_p$ is the Schatten norm, including operator norm for $p=\infty$.
+
+There is also an integer $J$ independent of $\Lambda$ and there are real $a_1,\ldots,a_J\in\TT_{\sigma\Lambda}$ of pointwise norm at most $C$, chosen without knowing $G$. With an even smooth filter as in \eqref{eq:filter} below, let
+\begin{equation}\label{eq:bank}
+       Y_j=Q_\Lambda B(G)a_j=Q_\Lambda\WW_\Lambda(G)a_j .
+\end{equation}
+There is a linear left inverse $G=\sum_j L_{j,\Lambda}Y_j$ whose kernels satisfy, for every $N$,
+\begin{equation}\label{eq:kernel}
+ |L_{j,\Lambda}(x,y)|\le C_N\Lambda^{10}
+                       (1+\Lambda\dist(x,y))^{-N}.
+\end{equation}
+Consequently $\|G\|_p\asymp(\sum_j\|Y_j\|_p^p)^{1/p}$ with the maximum for $p=\infty$. These conclusions hold uniformly also on products of a fixed compact seven-manifold with flat three-tori of side $D\ge1$, with fixed smooth metric and weight lifted from the periodic geometry independent of the external coordinates.
+\end{theorem}
+
+The number of first probes stays bounded. Reading $Y_j$ still requires the second probe to range over a space of growing dimension. The constants in this result are qualitative. In particular it gives no numerical cutoff for the fitted geometry. The proof first treats a wavelength-sized region, including regions that meet the wall. It then combines distant tests in the same first probe. The sharp projection never needs an off-diagonal kernel estimate.
+
+\paragraph{Failure at half bandwidth.}
+On the flat torus take the real part of a Fourier four-form of wave vector $(2l+1)e_1$, with coefficient $e^1\wedge e^2\wedge e^3\wedge e^4$. It is exact. In integer frequency units $\Lambda=2l+1$, a contributing pair needs two lattice vectors of length at most $\sigma\Lambda$ summing to the opposite wave vector. At $\sigma=1/2$, equality in the triangle inequality would require the same half-integral vector twice. For smaller $\sigma$ the triangle inequality already rules it out.
+
+
+\section{Exact constants when the first circle momentum returns}\label{sec:flat}
+
+Use the \REs{251}{ten-torus regulator} of \emph{Electric Energy with Restored Modes}, volume $V=(2\pi R)^{10}$, and all transverse polarizations at lattice labels $0<|p|\le N$. Use waves normalized in $L^2$. Here $\sigma=1$. A real exact $G$ at label $m$ has complex coefficient $\widehat m\wedge B_m$, where $\widehat m=m/|m|$ and $\iota_{\widehat m}B_m=0$. Thus $\|G\|_2^2=\sum_m|B_m|^2$. Identify vectors and covectors with the metric.
+
+\begin{proposition}\label{prop:flat}
+For $1\le N<\sqrt2$ the map vanishes on every exact $G$ in the band. At $N=\sqrt2$ the sharp bounds are
+\begin{equation}\label{eq:flat}
+     300\|G\|_2^2\le V\|\WW_\Lambda(G)\|_{\Sp_2}^2
+                   \le 440\|G\|_2^2,\qquad \Lambda=N/R .
+\end{equation}
+For every $N\ge\sqrt2$ the single list of first-shell probes, with second probe allowed through $N$, already determines every such $G$.
+\end{proposition}
+
+\begin{proof}
+The squared norm splits by $m$ because an ordered pair $p,q$ selects just $m=-p-q$. For a contributing pair choose its plane with $m$, using any containing plane for collinear vectors. Let $u$ be a unit vector perpendicular to $m$ in that plane and write $B_m=u\wedge B_2+B_3$ on the orthogonal eight-space. Put $c_p=\widehat p\cdot\widehat m$, $c_q=\widehat q\cdot\widehat m$. Summing squared coefficients over both transverse polarization bases gives, after multiplication by $V$,
+\begin{equation}\label{eq:pair}
+            20|B_2|^2+10(c_p^2+c_q^2)|B_3|^2 .
+\end{equation}
+For $B_2$ both triples must be in the eight-space, with $\binom63$ decompositions of the complementary legs. For $B_3$ precisely one triple must use its available in-plane covector, whose component along $u$ has magnitude $|c_p|$ or $|c_q|$. There are $\binom52$ choices each. In these bases every matrix entry uses at most one coefficient. This proves the formula also for complex polarizations and both signs of the momenta.
+
+No three first-shell labels add to zero. At the second shell change the signs of $p,q$ so that $m=p+q$. For $m=e_i$ there are $36$ ordered splits into $e_i\pm e_j,\mp e_j$. Each contributes $5|B_m|^2+15|\iota_{e_j}B_m|^2$. Since $\sum_{j\ne i}|\iota_{e_j}B_m|^2=3|B_m|^2$, the sum is $360|B_m|^2$.
+
+For $m=e_i+e_j$ let $u_0=(e_i-e_j)/\sqrt2$. There are two direct splits with $c_p^2+c_q^2=1$, plus $32$ with $p=e_i\pm e_k$, $q=e_j\mp e_k$ or the reverse. For these $c_p^2+c_q^2=1/2$ and $u$ can be taken to be $(u_0\pm\sqrt2 e_k)/\sqrt3$. The mixed terms cancel between signs. The sum of \eqref{eq:pair} over all splits is
+\[
+                 300|B_m|^2+140|\iota_{u_0} B_m|^2.
+\]
+Signed permutations give every case. A triple avoiding or containing $u_0$ and its conjugate partner at $-m$ attain the endpoints.
+
+Finally, if $|m|^2\ge2$, take $p$ a signed unit coordinate in a maximal component of $m$. Then $0<|m-p|<|m|$ and $c_p^2\ge1/10$. If $|m|=1$, take a perpendicular coordinate unit $p$, so $|m-p|=\sqrt2$ and $c_q^2=1/2$. This proves the first-shell assertion with a lower bound $1$ in \eqref{eq:pair}. In an orthonormal real first-shell basis $\{a_j\}$ it gives
+\[
+       \|G\|_2^2\le V\sum_j\|\WW_\Lambda(G)a_j\|_2^2
+                       \le 400\|G\|_2^2 .
+\]
+There are at most twenty signed choices of $p$ per output label. Passing between complex exponentials and real sine and cosine waves preserves the sum of squares.
+\end{proof}
+
+The first two shells thus give a finite transition from complete blindness on exact forms to a lower bound on all of them. The restored \REs{282}{single nonzero vertex} by itself would only decide one entry of this matrix.
+
+
+\section{What localized transverse products can miss}\label{sec:local}
+
+We give the local uniqueness argument first. The limiting field need only have polynomial growth. This allows a sequence to concentrate in a small part of a large volume.
+
+\begin{lemma}[Euclidean space and a relative wall]\label{lem:flat}
+Let $G$ be a tempered four-form in $\R^{10}$ with Fourier support in the ball of radius $b$. Let $a,b'$ range over transverse Schwartz three-forms with smooth compact Fourier support in $0<|k|<s$, where $2s>b$. If
+\[
+                         \int a\wedge b'\wedge G=0
+\]
+for every such pair, then $G=0$. The same conclusion holds if $G$ has the relative symmetry $R^*G=-G$ for reflection $R$ of one coordinate and we test only $R^*a=-a$, $R^*b'=-b'$. The symmetry here is in a fixed oriented trivialization, with ordinary pullback on components.
+\end{lemma}
+
+\begin{proof}
+In frequency variables put
+\[
+ E(k)=|k|^2 I-k\wedge\iota_k .
+\]
+This polynomial is $|k|^2$ times transverse projection away from the origin. Use arbitrary scalar tests times $E(k)A$ and $E(l)B$ with constant triples $A,B$. Finite sums of tensor tests are dense in the test space on the product of the two punctured balls. In the whole-space problem we get the distribution identity
+\begin{equation}\label{eq:flatdist}
+       \widehat G(-\xi)\wedge E(k)A\wedge E(\xi-k)B=0,
+       \qquad \xi=k+l .
+\end{equation}
+The pullback of a distribution by the indicated full-rank linear map is well defined. About every $|\xi|<2s$ one can use a product neighborhood of $\xi$ and a nonempty open ball of $k$ in the allowed region. All coefficients of this polynomial in $k$ vanish as distributions in $\xi$, by pairing first with tests in $\xi$.
+
+Set $k=t e$ and take the term of degree four in $t$ for each coordinate unit vector $e$. We can wedge $\widehat G(-\xi)$ with any two triples avoiding $e$. In particular, any four-index coefficient containing $e$ is detected by dividing its six complementary legs into two triples. Varying $e$ proves the first assertion. The leading coefficient is extracted from an identity on an open set. It does not require actual probes at large $t$.
+
+For the wall write $R(x',x_{10})=(x',-x_{10})$ and $r$ for its matrix on covectors and exterior powers. Project arbitrary probes by $(I-R^*)/2$. The top form changes sign under oriented reflection and $R^*G=-G$. Expansion therefore says
+\[
+                \int G\wedge a\wedge b'=\int G\wedge a\wedge R^*b' .
+\]
+Use $k=(z,u)$, $l=(\xi-z,v)$ with $z,\xi$ tangential, $p=u+v$, $q=u-v$. Before projecting the tests, the resulting distribution identity is
+\begin{equation}\label{eq:reflection}
+ \widehat G(-\xi,-p)\wedge E(k)A\wedge E(l)B
+ =
+ \widehat G(-\xi,-q)\wedge E(k)A\wedge r E(l)B .
+\end{equation}
+Again it holds wherever $0<|k|,|l|<s$. On each product neighborhood extract the top coefficient in $z=t e$ with $e$ tangential. In reading a component containing $e$ take $B$ entirely tangential. This is possible since at least five of the six complementary legs are tangential. Thus $rB=B$. Every four-index component contains some tangential index. We have obtained
+\begin{equation}\label{eq:equal}
+                     \widehat G(-\xi,-p)=\widehat G(-\xi,-q)
+\end{equation}
+locally in $(\xi,p,q)$ wherever there is a nonempty open set of allowed $z$.
+
+For any $|(\xi_0,p_0)|\le b$ this holds near $(\xi_0,p_0,0)$, by taking $z$ near $\xi_0/2$ and avoiding the two zero modes. At the same $\xi_0$ choose $p_1$ with $b<|(\xi_0,p_1)|<2s$. There is another such neighborhood about $(\xi_0,p_1,0)$. The left side there vanishes by support. Integrating against a unit-mass bump in $p$ shows that the right side vanishes near $(\xi_0,0)$. Return to the first neighborhood and integrate in $q$ to obtain vanishing near $(\xi_0,p_0)$. This includes the origin and the edge of the band, without restricting a singular distribution to a fixed frequency.
+\end{proof}
+
+\clearpage
+\section{Localization at the wavelength}\label{sec:scaling}
+
+Choose constants
+\[
+                1<b<2s<2\sigma .
+\]
+Take even real smooth $\psi$ supported strictly inside $(-\sigma,\sigma)$, positive on $[-s,s]$, and set
+\begin{equation}\label{eq:filter}
+ Q_\Lambda=\Lambda^{-2}\delta\dif\,\psi(\DD/\Lambda)
+                          \quad\text{on degree three}.
+\end{equation}
+The even functional calculus is degree preserving. The singular pairs of the relative differential show that $Q_\Lambda$ is self-adjoint, uniformly bounded and has range in $\TT_{\sigma\Lambda}$. On the full graded space $\delta\dif$ on degree three is $\Pi_3\DD\Pi_4\DD\Pi_3$ with $\Pi_j$ degree projection. Throughout the proof we use smooth filters inside the allowed band even though the unknown can touch its sharp edge.
+
+\subsection{Rescaling and kernels}\label{sec:kernels}
+
+Write $h=\Lambda^{-1}$. Work on the same manifold with metric $h^{-2}g_{\rm opt}$, where $g_{\rm opt}$ now denotes the chosen Riemannian metric, and density factor $w$ unchanged. Identify degree $j$ by $u\mapsto h^{-j}u$. Pointwise sizes are preserved and the $L^p$ norms gain $h^{-10/p}$. In this identification the new Hodge operator is $h\DD$ and the map $B(G)$ is unchanged when $G$ is identified by $h^{-4}G$. Indeed a top-degree wedge scales by $h^{-10}$, exactly like volume. In particular operator singular values in \eqref{eq:W} are unchanged. In scaled variables omit the subscript and write $\DD,Q$ for the scaled Hodge operator and the filter at frequency one.
+
+We give details of the uniform local facts used below. Scaled balls of radius $r\ge1$ have measure at most $C(1+r)^{10}$ and balls of radius $1/2$ have measure at least $c$. This follows from smooth coordinate charts for small original radii, compactness for large radii and the same volume bound for cubes with periodic sides. In the product family bound the seven-dimensional and three-dimensional volumes separately, using uniform metric comparison. Boundary balls are taken inside the space. One can assume connectedness component by component.
+
+\begin{lemma}\label{lem:kernel}
+A fixed even smooth compactly supported function of the scaled $\DD$, and also $Q$, have smooth kernels up to the wall, with every fixed number of derivatives bounded by $C_N(1+\dist(x,y))^{-N}$ for every $N$. Uniform $L^2$ to point evaluation holds on any fixed scaled band. In charts about a moving center with $h\to0$, a subsequence converges on bounded sets to Euclidean space or a flat half-space with constant density. The smooth filters and $Q$ applied to smooth compact interior data converge there locally in $L^2$, with arbitrarily rapid $L^2$ tails for fixed data.
+\end{lemma}
+\begin{proof}
+Use normal charts or boundary normal charts, trivializing the orientation line locally. On any fixed radius the rescaled coefficients converge smoothly along a subsequence to constant ones. If the scaled distance to the boundary is bounded, center the chart at a nearest boundary point. Otherwise the boundary leaves every fixed ball. A constant linear normalization gives the standard metric with the boundary plane horizontal.
+
+Here $\DD$ has the relative first-order condition of zero tangential trace. Indeed the relative complex has $\dif$ minimal and $\delta$ maximal. The orthogonal closed, coexact and exact decompositions, pairing the positive singular spaces of $\dif$, give the self-adjoint realization on the intersection of these domains. We spell out the local graph estimates used for its smooth spectral vectors. In the flat half-space extend by \emph{negative} reflected pullback, odd on tangential coefficients and even on normal coefficients. For $H^1$ fields with zero tangential trace this is an $H^1$ extension and the full-space identity $\|\nabla f\|_2=\|\DD f\|_2$ applies to it. Thus for a field supported in a fixed chart the first-order estimate persists by absorption for the converging metrics, with a lower-order $L^2$ term. Here is the higher-order induction. In the coordinate coframe the tangential trace is deletion of the components with a normal differential, independent of the varying metric. Write $\DD=A_\perp\partial_\perp+\sum_{i<10}A_i\partial_i+A_0$ with uniformly smooth coefficients and uniformly invertible $A_\perp$. Apply the first-order estimate to a cutoff times $\partial_{x'}^\alpha f$ with $|\alpha|=m-1$. The trace is still zero. All commutators cost at most $C_m\|f\|_{H^{m-1}}$ on a slightly larger ball. This bounds the order $m$ derivatives with at most one normal factor by $C_m(\|\DD f\|_{H^{m-1}}+\|f\|_{H^{m-1}})$. To increase the number of normal factors, differentiate
+\[
+ \partial_\perp f=A_\perp^{-1}
+       \big(\DD f-\sum_{i<10}A_i\partial_i f-A_0 f\big).
+\]
+Every order $m$ derivative of $f$ on the right has fewer normal factors, while derivatives falling on coefficients give lower orders. Now apply the previous graph estimates to $f$ and $\DD f$ on nested balls. Each has the required tangential condition on all powers used. This yields
+\begin{equation}\label{eq:sob}
+ \|f\|_{H^m(B_1)}\le C_m\sum_{j=0}^m\|\DD^j f\|_{L^2(B_2)}
+\end{equation}
+for smooth vectors satisfying the conditions on successive powers. The interior argument uses all coordinate derivatives. The estimate applies first to finite sums of smooth relative eigenforms (the second-order relative condition is zero tangential trace of $f$ and $\delta f$). Passage in graph norm gives it on the power domains. Sobolev embedding proves the asserted evaluation bound.
+
+The commutator with a smooth scalar is Clifford multiplication by its differential and scalar multiplication preserves the first-order domain. Thus $e^{it\DD}$ has speed at most one by the \IIref{80330}{exponential weight argument of II}, also with a wall. Equivalently, conjugating by $e^{Af}$ for a Lipschitz scalar $f$ adds a bounded term of norm at most $A\|\dif f\|_\infty$. Apply the bound between separated supports and let $A$ tend to infinity.
+
+For a smooth filter partition its Fourier transform smoothly and evenly into pieces supported where $||t|-j|\le2$, $j=0,1,\ldots$. The inverse transforms $f_j$ satisfy
+\[
+                \sup_\tau (1+\tau^2)^m |f_j(\tau)|
+                              \le C_{m,N}(1+j)^{-N}
+\]
+by integration by parts. The corresponding operators have propagation at most $j+2$. The same is true after $\delta\dif$ on the output, a local differential operation. This extra factor commutes with $\DD^2$ and costs at most $\tau^2$ in spectral norm. Place $(1+\DD^2)^{-l}$ on both outsides of each operator, absorbing the positive powers in the middle. With $l$ large, \eqref{eq:sob} gives bounded differentiated evaluation on both sides. Hence the kernel of each piece and its indicated derivatives have the same rapid $j$ bound. Sum only $j\ge\dist(x,y)-2$.
+
+For convergence, on bounded wave times transport the flat solution from compact interior data to the varying chart, using a cutoff outside its propagation region. It is smooth by the reflection formula and has vanishing tangential trace, hence lies in the varying first-order domain as well. Its equation has $o(1)$ residual in $L^2$ uniformly on these times by coefficient convergence. Unitarity and time integration give local convergence of the waves. The large-time tails in the smooth Fourier formula are uniform. For $Q$ commute $\delta\dif$ to the compact interior test first. The kernel bounds and volume growth give the stated spatial tails.
+\end{proof}
+
+\subsection{One region with a signal}\label{sec:good}
+
+Take a maximal one-separated net of centers $x_i$, write $B_i(r)$ for the corresponding balls and set
+\[
+ z_i=\sup_{B_i(1)}|G|,\qquad m_i=\sup_j z_j(1+\dist(x_i,x_j))^{-13}.
+\]
+Use closed balls for these suprema. The matrix of weights has bounded row and column sums by packing and volume growth. Thus $\|m\|_{\ell^p}\le C_0\|z\|_{\ell^p}$ for all $p$. Call $i$ good if $m_i\le 2C_0 z_i$. Then good centers carry at least half of $\sum_i z_i^p$ for every $1\le p<\infty$, and include a point of maximum $z_i$. At such a center
+\begin{equation}\label{eq:growth}
+                  |G(x)|\le C z_i(1+\dist(x,x_i))^{13}.
+\end{equation}
+These statements apply with the same constants if the band of $G$ is enlarged to $b$ in the scaled metric.
+
+\begin{lemma}\label{lem:local}
+There are constants $L,c_0>0$ such that for all sufficiently small $h$, for every $G$ of scaled band at most $b$ and each good $i$,
+\begin{equation}\label{eq:loc}
+ \|\id_{B_i(L)}\,\RR(G)\,\id_{B_i(L)}\|_{\op}\ge c_0 z_i,
+ \qquad \RR(G)=Q B(G) Q .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If this fails, take a sequence $h\to0$ with $z_i=1$ by normalization and local norms tending to zero on balls of radii tending to infinity. Use the pointed charts of Lemma~\ref{lem:kernel}. For any even smooth compact filter $\chi$ equal to one on $[-b,b]$, $G=\chi(\DD)G$. By \eqref{eq:growth} and the differentiated kernel bounds, every derivative stays bounded on bounded sets. A subsequence converges smoothly there to a nonzero $G_\infty$ of polynomial growth. A maximum point in the closed unit ball remains within bounded distance.
+
+Pair the filter identity against compact interior tests and pass to the limit by Lemma~\ref{lem:kernel} and the polynomial bound. The result is $G_\infty=\chi(\DD_{\rm flat})G_\infty$ in the interior, for every such $\chi$. On a half-space the even flat filter is convolution on the negative reflected extension, followed by restriction. Indeed negative reflected pullback commutes with the flat Hodge operator and gives precisely the relative square. The identity extends across the wall as an equality of locally integrable functions by that symmetry. Both sides are locally integrable on the double and agree off a measure-zero set. No derivative of a discontinuous extension has been taken here. Taking $\chi$ with successively smaller support gives Fourier support in $|\xi|\le b$, including after reflection.
+
+The same limit in \eqref{eq:loc} shows that $G_\infty$ annihilates all products of two flat $Q$ outputs from compact interior tests. For half-space probes, extend all three factors by negative reflected pullback. Their wedge has even scalar coefficient in the oriented volume, so the whole-space integral is twice the half-space integral. These tests suffice for Lemma~\ref{lem:flat}. In fact on the full space the flat filter has symbol $\psi(|k|)E(k)$. For transverse Schwartz probes with frequencies compactly inside the punctured ball of radius $s$, divide by $|k|^2\psi(|k|)$ on the support. The resulting input has the required symmetry in the wall case. Approximate its restriction by compact interior data in $L^2$ with weight $(1+|x|)^{26}$. The flat filter is bounded there by rapid kernel decay. Products pass to the limit against $G_\infty$ by Cauchy--Schwarz. The nonzero limit contradicts Lemma~\ref{lem:flat}.
+\end{proof}
+
+\subsection{Schatten norms}\label{sec:sch}
+
+The upper bound of \eqref{eq:sch} at scaled frequency one holds for any input. At $p=\infty$ it follows from the pointwise wedge bound. At $p=1$ express the matrix as the integral of point evaluation, the pointwise map and the adjoint evaluation. The rank of each integrand is bounded by the fixed fibre dimension and the evaluation norms by Lemma~\ref{lem:kernel}. This gives the trace norm estimate. Complex interpolation of the linear map from $L^p$ to $\Sp_p$ gives every intervening bound.
+
+For the lower bound color the net in a bounded number of colors so that the $L$-balls of a color are disjoint, using packing. Within a color, compression to their union and then deletion of all off-diagonal blocks are contractions in every Schatten norm. The latter operation is averaging over independent signs on the blocks. The resulting diagonal blocks have operator norm at least $c_0 z_i$ at good centers. Since $\RR(G)=Q\WW_\Lambda(G)Q$ in scaled notation, we get
+\[
+  \|G\|_p\le C\|z\|_{\ell^p}
+     \le C'\|(z_i)_{\rm good}\|_{\ell^p}
+     \le C''\|\WW_\Lambda(G)\|_{\Sp_p}.
+\]
+The first estimate uses the covering by unit balls. Scaling back proves \eqref{eq:sch}.
+
+
+\section{A bounded number of first probes}\label{sec:bank}
+
+\subsection{Combining distant probes}
+
+Continue in the scaled metric. We will obtain, on the whole enlarged band through $b$,
+\begin{equation}\label{eq:frame}
+      c\|G\|_2^2\le\sum_{j=1}^J\|Q B(G) a_j\|_2^2\le C\|G\|_2^2 ,
+\end{equation}
+with $\|a_j\|_\infty\le C$ and $J$ independent of $h$. Start from the local norm estimate \eqref{eq:loc}. The kernel $K_G$ of $\RR(G)$, and its first derivatives in fixed charts, satisfy for good $i$, $x\in B_i(L)$ and arbitrary $y$,
+\begin{equation}\label{eq:localtail}
+      |K_G(x,y)|+|\nabla_y K_G(x,y)|
+             \le C_{N,L} z_i(1+\dist(y,x_i))^{-N}.
+\end{equation}
+Indeed convolve the two rapidly decreasing kernels of $Q$ with the polynomial bound \eqref{eq:growth} in between. The same estimate on enlarged fixed $x,y$ balls follows with changed constants.
+
+For each $i$ partition $B_i(L)$ into at most $m$ measurable cells of diameter at most $\epsilon$ in a local chart. Use a smooth pointwise orthonormal frame and the unit $L^2$-normalized constant frame elements on each positive-measure cell, extended by zero. Call the resulting list of inputs $f_{i,\nu}$, padding it by zeros to a common length $m'$ independent of $i,h$. Both the chart sizes in scaled units and the frame derivative bounds can be uniform for fixed $L$. Approximating the input variable of the kernel on $B_i(L)^2$ by cell averages in that frame costs at most $C_L\epsilon z_i$ in Hilbert--Schmidt norm, by \eqref{eq:localtail}. This is precisely right composition of the local operator with projection onto the listed inputs. Choose $\epsilon$ once so this error is at most $c_0 z_i/2$. For each good $i$ some $\nu$ therefore satisfies
+\[
+             \|\id_{B_i(L)}\RR(G) f_{i,\nu}\|_2
+                    \ge c_0 z_i/(2\sqrt{m'}).
+\]
+The list was chosen before $G$. No lower cell volume is needed, since the inputs have unit second norm and bounded first norm.
+
+Color the centers again, this time requiring separation $A>4L$ within a color. For every color $\gamma$ and slot $\nu$ use the \emph{one} probe
+\[
+                    a_{\gamma,\nu}=\sum_{i\in\gamma} Q f_{i,\nu}.
+\]
+Rapid kernel decay, bounded first norms and packing give uniform pointwise and derivative bounds. On $B_i(L)$ the total second norm of the contributions to $Q B(G)a_{\gamma,\nu}$ from other centers of that color is at most
+\[
+ C_{N,L}z_i\sum_{\dist(x_j,x_i)\ge A}(1+\dist(x_j,x_i))^{-N}.
+\]
+Choose $N>11$ and then $A$ so this is at most $c_0 z_i/(4\sqrt{m'})$. Sum over the good balls within each color, which are disjoint. The preceding lower estimate proves the lower half of \eqref{eq:frame}. The upper half follows from the uniform bounds on $Q$ and $a_j$. In fact the upper half holds on the entire $L^2$ space. The number of colors is bounded by a constant depending on $A$ and local volume bounds. This is why the loss in the number of first probes is independent of the total number of modes.
+
+\subsection{A single linear inverse for all norms}\label{sec:inverse}
+
+Write $\BB G=(Q B(G)a_j)_j$ for this map, defined also off the band. Take a smooth even $\chi$ with $0\le\chi\le1$, equal to one on $[-1,1]$ and supported in $(-b,b)$. On four-forms put $C_1=\chi(\DD)$ and
+\begin{equation}\label{eq:inverse}
+        Z=C_1\BB^*\BB C_1+(I-C_1)^2,\qquad L=Z^{-1}C_1\BB^* .
+\end{equation}
+Indeed $Z$ is bounded below uniformly by \eqref{eq:frame} on $C_1 G$ together with $\|(I-C_1)G\|_2^2$. If $C_1G=G$ then $Z G=C_1\BB^*\BB G$, so $L\BB G=G$.
+
+We check localization since an $L^2$ estimate alone could miss a large error on a wall. The operators $K=Z-I$ and $D_0=C_1\BB^*$ have rapidly decreasing kernels by repeated convolution and boundedness of the pointwise factors. For a real one-Lipschitz scalar $f$ let $\operatorname{ad}_f$ be its multiplication commutator. Every fixed iterate $\operatorname{ad}_f^j K$ has kernel $(f(x)-f(y))^j K(x,y)$, uniformly bounded as an $L^2$ operator by the integral estimate on the kernel. The identity
+\[
+     \operatorname{ad}_f Z^{-1}=-Z^{-1}(\operatorname{ad}_f Z) Z^{-1}
+\]
+and induction give uniform operator bounds for all iterates on $Z^{-1}$. Use $L=D_0-K Z^{-1}D_0$. Each iterated commutator of the product has an outer row and column with bounded $L^2$ norms, and a bounded middle operator. Its kernel is bounded pointwise with constants independent of $f$. Taking $f(z)=\dist(z,y)$ gives the rapid bound for the kernel of $L$. All kernels used for point evaluation in this product are continuous, so the argument also applies at the boundary.
+
+Rescale using degree three on $a_j,Y_j$ and degree four on $G$. This gives \eqref{eq:kernel}. Integrating the kernel in either variable proves the asserted bounds at all $p$. The direct map has the same upper bounds from $Q$ and the bounded probes. This finishes Theorem~\ref{thm:main}.
+
+\begin{corollary}[Normal traces]\label{cor:wall}
+For $1\le p\le\infty$,
+\[
+ \|(L Y)|_{\partial M}\|_{L^p(\partial M)}
+       \le C\Lambda^{1/p}\|Y\|_{L^p(M;\ell^p)} .
+\]
+Here the trace includes normal components before any contraction, and the boundary uses the induced measure with any fixed smooth positive weight.
+\end{corollary}
+\begin{proof}
+The row integral of the kernel is bounded. Its column integral on the boundary is at most $C\Lambda$ since the boundary has dimension nine. Use the two endpoint estimates and interpolate.
+\end{proof}
+
+
+\section{Consequences for the Gauss experiment}\label{sec:gauss}
+
+Use the \EL{33}{fixed sector and gauge of II} with the full relative Hodge list. Include closed rows $S$ through $\Lambda$, including harmonics. The physical Hilbert space is $L^2(T)$, $T=\TT_\Lambda$, with
+\begin{align*}
+ P(a)&=-i\partial_{Ta}+\langle q,Sa\rangle-\mathcal A_X(a),\\
+ \mathcal A_X(a)&=\int X\wedge Ta\wedge(G_*/2+\lambda_C\dif X/3)
+                  +\int X\wedge Sa\wedge(G_*+\lambda_C\dif X/2),\\
+ H&=\tfrac12\big(P^2+|A X|^2\big),\qquad A=(\dif^*\dif)^{1/2}|_T>0 .
+\end{align*}
+Here $T,S$ also denote projections. Assume the background, period and closed-pairing conditions of \IIref{13803}{II} that give \eqref{eq:F}. In a changed regulator the condition $(G_*,\dif X)=0$ must be checked again if a linear magnetic potential is to be omitted. The argument below also allows a fixed linear potential. It keeps the kinetic operator and connection. It does not choose the physical representative of a period class.
+
+\subsection{A bounded length for separating states}\label{sec:word}
+
+One reading is a complex expectation of a chronological product of kicks $K_a=\exp(iP(a))$, with $a\in\TT_{\sigma\Lambda}$ arbitrary including strength. Time evolution is $\alpha_t(C)=e^{itH}Ce^{-itH}$. Later kicks multiply on the left. Strict time ordering in any nonempty open window suffices by continuity. Use the same time reference for the preparations.
+
+\begin{theorem}\label{thm:kick}
+In Theorem~\ref{thm:main}, when $\sigma=1$, at most $3J+1$ kicks at one time distinguish any two different normal states. For any $1/2<\sigma\le1$, at most $6J$ kicks at two times in an arbitrarily short window suffice. The two times and strengths may depend on the states. On the flat torus with $\sigma=1$ one may take $J=20\cdot84$ for every $N\ge\sqrt2$ without an asymptotic cutoff.
+\end{theorem}
+
+\begin{proof}
+At a single time a triangle of translations gives
+\begin{equation}\label{eq:triangle}
+ K_a K_b K_{-a-b}=\exp\big(-i F_{ab}(X+(2a+b)/3)/2\big),
+ \qquad F_{ab}(X)=[P(a),P(b)]/i .
+\end{equation}
+Indeed the \EL{84}{magnetic translation formula} integrates the connection along the edges with vertices $X,X+a,X+a+b$. Its curvature is affine, so the area factor is $1/2$ and evaluation is at the centroid. The phase from the shift and background is known.
+
+Let $M_\xi=\exp(i\langle \xi,X\rangle)$ for arbitrary $\xi\in T$, and put $\varphi=\dif A^{-2}\xi$. Then $\langle\xi,X\rangle=\langle\varphi,\dif X\rangle$. Apply the left inverse of \eqref{eq:bank}. Up to a known phase the product of the $J$ triangles with first sides $a_j$ and second sides
+\[
+                 b_j=-2Q_\Lambda L_{j,\Lambda}^*\varphi/\lambda_C
+\]
+equals $M_\xi$. Both sides belong to the probe subband, as does the closing side. The second sides obey
+\begin{equation}\label{eq:cost}
+       \Big(\sum_j\|b_j\|_2^2\Big)^{1/2}
+           \le C|\lambda_C|^{-1}\|A^{-1}\xi\|_2 .
+\end{equation}
+For the explicit flat list use $\sqrt V$ times the real first-shell basis, $Q_\Lambda$ identity on the probe band and the Hilbert left inverse in Proposition~\ref{prop:flat} on exact forms.
+
+With the full band use one more kick to make $K_v M_\xi$ for every $v\in T$. With restricted kicks we can still obtain its expectation from two blocks of triangles. For $t>0$ use
+\begin{equation}\label{eq:boost}
+ e^{i|v|^2/(2t)}\alpha_t(M_{v/t}) M_{\xi-v/t}
+     =e^{itH}\exp\big(iP(v)-itH\big) M_\xi
+          \ \longrightarrow\ K_v M_\xi
+\end{equation}
+strongly. Conjugation by $M_{v/t}$ subtracts $v/t$ from the transverse kinetic momentum and fixes all multiplication terms. This proves the identity, also giving a self-adjoint generator for the middle exponential. For a compactly supported smooth vector $f$, comparison along $K_{sv}f$, $0\le s\le1$, bounds the difference of this exponential from $K_v$ on $f$ by $t\int_0^1\|H K_{sv}f\|\,ds$. These translates are smooth with support in a common compact set. Density and unitarity prove the limit. The bound \eqref{eq:cost} now involves an argument of order $t^{-1}$.
+
+The ultraweakly closed linear span of the $K_v M_\xi$ contains every translate times a bounded multiplier by Fourier uniqueness. These latter operators span an algebra closed under adjoint. Its commutant consists of multipliers invariant under every translation, hence scalars. The bicommutant theorem gives all bounded operators. Normal states agreeing on the experiments therefore coincide. Coincident times within each block may be reached by a limit at fixed strengths before $t$ decreases. Moving the time origin within a window conjugates the whole test family by a single unitary.
+\end{proof}
+
+
+\subsection{Pressure and the cost of errors}\label{sec:pressure}
+
+For the polynomial model, on finite spectral preparations the magnetic quadratic needs only four subband electric insertions at equal time. Indeed \eqref{eq:F}, after subtracting the known background, gives $\lambda_C Y_j$ using two insertions with second input $Q_\Lambda b$. Multiply two such commutators on the same preparation and apply the known left inverse to both indices. Taking expectation before multiplication would only recover the mean field. At $\sigma=1$ the transverse $P$ is already among the probes. If $\sigma<1$, recover $X=A^{-2}\dif^*G$ and then use $i[H,X]=P_T$ by time differentiation of the recovered linear field. Every closed $P_S$ is a known polynomial of degree at most two in $X$. Thus every prescribed bare quadratic in $P,G$ needs at most eight subband insertions, with time derivatives at coincidence allowed for the smaller band. This includes means required for centering. The \EL{165}{common Schwartz domain argument} justifies the products and differentiations for finite spectral preparations. For the bounded products in Theorem~\ref{thm:kick} no moment assumption is needed.
+
+Suppose the measured joint covariance matrix of $\lambda_C(Y_j)_j$ has trace norm error at most $\epsilon$, in orthonormal second-probe coordinates. For a magnetic quadratic with bounded bulk weight $D$ and boundary weight $D_\partial$, including normal traces, the induced covariance error in its expectation is at most
+\begin{equation}\label{eq:err}
+ C|\lambda_C|^{-2} \big(\|D\|+\Lambda\|D_\partial\|\big)\epsilon .
+\end{equation}
+Indeed the two reconstruction operators have norms at most $C$ and $C\sqrt\Lambda$ by Theorem~\ref{thm:main} and Corollary~\ref{cor:wall}. Apply them on both sides of the matrix error and use trace duality. Alternatively for the covariance of the entire raw bracket matrix in Hilbert--Schmidt coordinates, \eqref{eq:sch} at $p=2$ gives an additional factor $\Lambda^{-10}$ with its \emph{own} trace norm error, using the least-squares inverse into the sharp band. The trace bound on that band follows from the same corollary and \eqref{eq:frame}. The two experiments have different numbers of entries. Neither error bound starts from per-entry precision of pulse amplitudes or pays for numerical differentiation.
+
+\paragraph{Distinguishing the conclusions.}
+The \ST{200}{two equal-energy states} keep all expectations of the causal electric commutators and even some complete complex pulse histories. Their spatial list has a common leg on the central strips, so magnetic triangles there are blind. The theorem here uses a different, full spectral list and coherent products, including the joint noise of commutators for magnetic stress. It does not assert that restoring modes preserves either state, or that causal two-point data become complete. The \EL{70}{general chronological reconstruction} needs no spatial spanning assumption and uses excursions in time when the equal-time map fails. Neither result specifies the gravitationally dressed observables, absolute subtraction, state selection or the limiting dynamics of an unregulated preparation.
+
+\end{document}

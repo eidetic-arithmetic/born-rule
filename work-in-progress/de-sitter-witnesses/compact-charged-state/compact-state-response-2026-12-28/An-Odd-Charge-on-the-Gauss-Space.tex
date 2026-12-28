@@ -1,0 +1,1141 @@
+% latexmk -pdf -halt-on-error -outdir=.build An-Odd-Charge-on-the-Gauss-Space.tex
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={An Odd Charge on the Gauss Space},pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\operatorname{op}}
+\newcommand{\II}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{II, #2}}
+\newcommand{\restored}[2]{\href{https://github.com/Jason1649/Math/blob/aa0dc6a30/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Energy-with-Restored-Modes.tex\#L#1}{#2}}
+\title{An Odd Charge on the Gauss Space}
+\author{Jason Gray \and Nick Etz}
+\date{Research draft, 28 December 2026\\[4pt]\small With OpenAI Codex assistance in derivation and verification\\
+\small and GPT-6 Luna assistance in tracing the experimental hypotheses}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a current be added to the finite three-form experiment
+while keeping its Hamiltonian on every spin state?
+We test a total Hermitian charge squaring to the Hamiltonian
+and having zero second commutator with the configuration.
+It forces a spin interaction even on the free regulator.
+We bound its normalized square, determine the least cost
+for a polynomial charge responding linearly to closed electric
+sources, and count it over two full momentum shells.
+For the extension of least cost the total signed pressure is
+nonpositive in every ground preparation at sufficiently weak
+coupling and fixed spatial cutoff. We rule out a ground
+energy positive but smaller than every power. On the full torus we also recover the
+pressure from words of at most 36 transverse electric insertions at every nonzero coupling.
+The square law and the source tests are additional hypotheses.
+The bare Gauss constraint specifies no such current.
+\end{abstract}
+
+\section{Which experiment is being added?}
+
+Take the \II{13830}{projected constraint} in one sector.
+The space $T$ of transverse real modes has dimension $n>0$,
+$S$ is the closed space including the relative exact and
+harmonic modes, and $A=(\dd^*\dd)^{1/2}>0$ on $T$.
+Use the trivial character and zero canonical harmonic momentum.
+For the first tests it suffices that the real connection
+$B=(B_T,B_S)$ on $T$ be smooth and polynomial of degree at most two.
+Write
+\begin{equation}\label{eq:bo}
+ P_T=-i\nabla-B_T(X),\quad P_S=-B_S(X),\quad
+ 2H_B=|P_T|^2+U,\qquad U=|AX|^2+|B_S|^2 .
+\end{equation}
+The constant classical background energy has been removed.
+We keep this normalization throughout. For $i,j$ in an
+orthonormal basis of $T\oplus S$ put $F_{ij}=[P_i,P_j]/i$,
+so $F_{is}=\partial_i B_s$ for $i\in T$, $s\in S$.
+All basis directions in $T$ precede those in $S$.
+
+Use a finite graded spin space $W$ with normalized trace
+$\tau$, and a Hermitian odd charge $Q=D/\sqrt2$ on
+$L^2(T,W)$. The operator test is
+\begin{align}
+ Q^2&=H_B I+R(X),\qquad R^*=R,\qquad \tau R=0,
+                                                     \label{eq:operator}\\
+ [[D,X_i],X_j]&=0\qquad(i,j\in T).                    \label{eq:second}
+\end{align}
+Take a self-adjoint realization, with smooth compactly
+supported vectors in the domain of its square and smooth
+$R$. The second equality can be tested in forms by putting
+the multipliers on the test vectors. Equivalently the
+response of $D$ under conjugation by $\exp(i k\cdot X)$ is
+affine in $k$ on this core. Such a phase is a canonical
+momentum kick. This is locality in configuration coordinates.
+Spatial locality of a field on the ten-manifold is a different test.
+
+Here \eqref{eq:operator} holds on every spin state and contains
+no first-order spin coupling. Taking $R=0$ would implement
+the charge on a finite multiplicity of the same bare dynamics.
+An unconstrained spectral square root tensor a fixed odd
+involution always gives the square on a doubled space.
+Its behavior under kicks is essential. Also, a relation on
+just one spin sector, for example a rectangular factorization
+$L^*L=H_B$ ignoring $LL^*$, does not give \eqref{eq:operator}
+on the whole space. The \II{103974}{independent two-charge
+comparison} by itself assumes neither of these operator tests.
+
+\section{A lower bound before choosing the spin system}
+
+\begin{theorem}[Cost of a square root]\label{th:cost}
+Under \eqref{eq:operator}--\eqref{eq:second} one has, wherever $U>0$,
+\begin{equation}\label{eq:price}
+  4\tau R(X)^2\ \ge\
+         \sum_{i<j\in T} F_{ij}(X)^2+|\nabla\sqrt U(X)|^2 .
+\end{equation}
+In particular $R$ cannot vanish identically. If $B_S$ is
+homogeneous quadratic, the last term is at least
+$\lambda_{\min}(A)^2$ away from zero, and at zero
+$4\tau R(0)^2\ge\Tr A^2$.
+\end{theorem}
+
+\begin{proof}
+First the test forces a constant Clifford symbol. In fact
+$D$ is continuous on compact tests into $L^2$ by its squared
+norm. In its distribution kernel every product
+$(X_i-Y_i)(X_j-Y_j)$ kills the kernel. It is supported
+on the diagonal, and Taylor expansion in $Y-X$ with
+remainder of degree two shows that only the value and first
+normal derivatives of a test enter. Thus
+\[
+      D=\sum_{i\in T} C_i(X)P_i+\Phi(X)
+\]
+with distribution coefficients, locally $L^2$ by applying
+$D$ to a cutoff constant and cutoff coordinate functions.
+Formal symmetry makes $C_i$ Hermitian. Test the squared
+norm on $e^{it k\cdot X}v(X)$ and compare coefficients
+of $t^2$ to get $(k\cdot C)^2=|k|^2 I$ almost everywhere
+for all real $k$, using a countable dense set first.
+In particular the coefficients are bounded.
+
+On compact tests $[D,D^2]=0$ holds distributionally since
+$D^2$ maps these tests into themselves. Its second-order
+coefficients give $\partial_i C_j+\partial_j C_i=0$.
+Indeed magnetic first-order terms are scalar and the
+matrix interaction has order zero. Taking another derivative
+and using the three permutations gives
+$\partial_i\partial_j C_k=0$. Bounded affine coefficients
+are constant. The remaining first-order coefficients of
+the commutator now give smooth derivatives of $\Phi$,
+since the only term involving a derivative of $\Phi$ at
+first order comes from the scalar Laplacian.
+Hence $\Phi$ is smooth and Hermitian. The first-order
+terms of $D^2$ require $\{C_i,\Phi\}=0$.
+
+Expansion yields
+\begin{equation}\label{eq:spin}
+ 2R=(\Phi^2-U I)
+       +i\sum_{i<j\in T} C_i C_j F_{ij}
+       -i\sum_{i\in T} C_i\partial_i\Phi .
+\end{equation}
+For normalized Hilbert--Schmidt inner products, conjugations
+by $C_i$ are commuting self-adjoint involutions. Each displayed
+summand has its own set of negative eigenvalues under these
+conjugations, respectively $\varnothing$, $\{i,j\}$ and
+$\{i\}$. The nonempty sets have zero trace. In particular
+$\tau\Phi^2=U$ and
+\[
+ 4\tau R^2=\tau(\Phi^2-U I)^2+
+      \sum_{i<j\in T} F_{ij}^2 +\sum_{i\in T}\tau(\partial_i\Phi)^2.
+\]
+Differentiate the norm $\sqrt{\tau\Phi^2}$ for
+\eqref{eq:price}. The function $U$ grows to infinity.
+For homogeneous quadratic $B_S$, the radial derivative of
+$\sqrt U$ is $(|AX|^2+2|B_S|^2)/(|X|\sqrt U)$.
+At zero, $\Phi(0)=0$ and
+$\tau(\partial_i\Phi(0))^2=|A e_i|^2$ by Taylor expansion.
+\end{proof}
+
+\section{Testing the closed electric components}
+
+Include constant source offsets $z\in S$ in the electric
+square, $P_S\mapsto P_S+z$. These are probes of coefficients
+in the fixed-sector Hamiltonian. A smooth external source
+coupled to $P_S$ can define this test including the known
+$|z|^2/2$ term. No spectral flow of the quantized canonical
+harmonic momentum is allowed. The charge is assumed affine
+in this source by addition of a multiplication matrix and
+$R$ is held fixed. The affine response can be tested along
+the basis axes and their sums.
+
+\begin{theorem}[Sharp price with the source test]\label{th:source}
+Suppose in addition that $D$ has polynomial coefficients in
+the displayed gauge. Then
+\begin{equation}\label{eq:sharp}
+ 4\tau R^2\ \ge\
+          \Tr A^2+\sum_{i<j\in T\oplus S} F_{ij}^2 .
+\end{equation}
+Equality at every point is possible. All cases of such
+equality have, up to Clifford representation, the form
+\begin{equation}\label{eq:canonical}
+       D_z=C_T\cdot P_T+C_S\cdot(P_S+z)+\eta\cdot AX
+\end{equation}
+where the $C$ and $\eta$ together are constant Hermitian
+odd Clifford generators. In particular the spin term is
+\begin{equation}\label{eq:pauli}
+ 2R=i\sum_{i<j\in T\oplus S} C_i C_j F_{ij}
+                      -i\sum_{i,j\in T} C_i\eta_j A_{ji}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $D_z=D+\sum z_s C_s(X)$. The quadratic terms in $z$
+give Clifford relations on $S$ and the linear terms
+$\{D,C_s\}=2P_s I$. The first-order coefficients show
+$\{C_i,C_s\}=0$ for $i\in T$. These comparisons hold on
+tests, and the coefficients are smooth by the commutator
+argument of Theorem~\ref{th:cost} for $D_z$. The identity
+$[D^2,C_s]=2[D,P_s]$ makes every $C_s$ constant by comparing
+first-order terms. It follows that $\Phi=C_S\cdot P_S+Y$
+with $Y$ anticommuting with every $C_i$. Taking the trace
+in the new expansion gives $\tau Y^2=|AX|^2$.
+Every entry of the polynomial $Y$ has at most linear
+growth and vanishes at zero, so $Y=\sum Y_i X_i$.
+The same involutions for the full $C$ list give exactly
+\[
+   4\tau R^2=\tau(Y^2-|AX|^2 I)^2+
+      \sum_{i<j\in T\oplus S}F_{ij}^2+\sum_{i\in T}\tau Y_i^2 .
+\]
+The last sum is $\Tr A^2$. Equality everywhere says
+$Y^2=|AX|^2 I$, so the coefficients in the $AX$ coordinates
+are the missing Clifford generators. The formula conversely
+satisfies every test. A finite graded representation exists
+by exterior creation and annihilation, doubling if necessary.
+
+For clarity, the canonical expression is essentially
+self-adjoint on compact tests. A vector in a deficiency space
+is locally $H^1$ by the constant elliptic symbol, or by
+localizing and using the Fourier transform. Test its equation
+against the square of a smooth cutoff at radius $r$ times
+itself. Taking the imaginary part bounds the squared norm
+inside radius $r$ by $O(1/r)$ times the full squared norm,
+since the commutator differentiates only the cutoff.
+Both deficiency spaces are zero. In the square,
+$\|R(X)\|_{\op}\le C(1+|X|)$, so the form controls the
+quadratic confining potential up to a constant and one
+ordinary derivative locally. This gives compact resolvent.
+\end{proof}
+
+\paragraph{Complete two-shell count.}
+Use the \restored{249}{ten-torus regulator} of periods
+$2\pi R_0$, volume $V_{10}$, zero background, retaining
+every three-form through integer radius $N$. In this paragraph
+$R_0$ is a length and $R$ remains the spin term.
+Here $F_{ij}=\lambda_C\int e_i\wedge e_j\wedge\dd X$
+on all directions. Use the free Gaussian of covariance
+$(2A)^{-1}$ as a common price convention. For \eqref{eq:canonical},
+\begin{align}
+ 4\E\tau R^2
+  &=\Tr A^2+\frac{420\lambda_C^2}{R_0 V_{10}}
+       \sum_{0<|m|\le N}|m|
+           \#\{p:\ |p|,|p+m|\le N\}.                    \label{eq:allmodes}
+\end{align}
+Indeed sum the squared curvature in complex orthonormal
+Fourier bases. For each ordered triple $p+q+m=0$, the
+first two legs now have all three-forms, including at
+zero. The derivative contributes the unit $m$ direction
+times $|m|/R_0$. The other nine directions can be partitioned
+in $9!/(3!)^3=1680$ ways. The Gaussian contraction divides
+by $2|m|/R_0$, normalization by $V_{10}$, and unordered
+pairs give the other factor $1/2$. Two closed legs give
+zero by Stokes, already included in this count.
+For $N=\sqrt2$ there are $20$ unit labels and $180$
+of length $\sqrt2$, each with 84 transverse directions.
+The triple counts including either zero first or zero
+second leg are 760 and 6480 by the length of $m$. Thus
+\begin{equation}\label{eq:twoshell}
+ 4\E\tau R^2=\frac{31920}{R_0^2}
+       +\frac{420\lambda_C^2}{R_0 V_{10}}(760+6480\sqrt2).
+\end{equation}
+This is a spin trace at a reference Gaussian. A ground
+state can have a quite different spin polarization.
+A stress or a mixed charge measured in a state requires
+a further calculation.
+
+
+\section{The sign after including the spin interaction}
+
+We now vary the metric of the \emph{whole} system
+\eqref{eq:canonical} with $z=0$ and zero background.
+Use a fixed spatial list, homogeneous quadratic $B$ and
+$A>0$. Absorb length units in $X$, measuring energies in
+inverse reference radii, and let $g>0$ multiply the
+connection. For the cubical torus $g=\lambda_C/R_0^{9/2}$.
+With $\Gamma=(-1)^{\rm spin}$ the grading, write
+\begin{align}
+ E(g)&=C_T\cdot p-g C\cdot B(X),&
+ M&=\eta\cdot AX,& D(g)&=E(g)+M,& H(g)&=D(g)^2/2 .
+                                                        \label{eq:em}
+\end{align}
+Both $E$ and $M$ anticommute with $\Gamma$. Hold the
+coordinate three-forms and their conjugate momenta fixed
+as spatial lengths are multiplied by $e^t$. The inner
+product of three-forms scales by $e^{4t}$, that of
+four-forms by $e^{2t}$, and the integrated top form in
+the connection does not change. The projections onto the
+closed and transverse spaces are fixed. Identify the
+spin generators in orthonormal frames. Thus the actual
+scale family, including its spin variation, is
+\[
+        D_t=e^{-2t}E(g)+e^t M,\qquad H_t=D_t^2/2 .
+\]
+Equivalently, the orthonormal three-form coordinate scales
+by $e^{2t}$, the orthonormal momentum by $e^{-2t}$, the
+frequency by $e^{-t}$ and the quadratic connection
+coefficient by $e^{-6t}$. This also explains the power
+$9/2$ after passing to dimensionless oscillator coordinates.
+
+Take the energy origin fixed by the square throughout.
+For a unit ground vector $\psi$ with energy $e(g)$ the
+signed insertion is
+\begin{align}
+ \Pi(\psi)&=\left.\partial_t\langle\psi,H_t\psi\rangle
+                   \right|_{t=0}-2e(g)
+              =-3\operatorname{Re}\langle D(g)\psi,E(g)\psi\rangle .
+                                                        \label{eq:signed}
+\end{align}
+The derivative holds the vector fixed. For unit lapse,
+the spatial scale derivative gives the negative integrated
+spatial pressure trace. Subtracting twice the energy gives
+the integrated $-3T_{00}-\operatorname{tr}_{11} T$ of
+\II{125776}{the closed test}. In particular the bare
+part of \eqref{eq:signed} is $-3\langle |P|^2\rangle$.
+There are also the terms from \eqref{eq:pauli}. No change
+of subtraction or adjustable vacuum term is being made.
+
+\begin{theorem}[Ground pressure at weak coupling]\label{th:pressure}
+For any fixed finite list as in \eqref{eq:em} exactly
+one of the following occurs.
+\begin{enumerate}
+ \item There is a zero mode for every $g>0$. Then
+ $e(g)=\Pi(\psi)=0$ for every ground state at every strength.
+ \item There are an odd positive integer $m$ and $c>0$
+ such that, as $g\downarrow0$,
+ \begin{align}
+ e(g)&=c g^{2m}(1+O(g^2)),&
+ \Pi(\psi)&=-(3+9m+O(g^2))e(g).                       \label{eq:pressure}
+ \end{align}
+ The errors are uniform on the whole ground space.
+\end{enumerate}
+On the full cubical torus at any fixed Fourier cutoff
+with nonzero modes, the second case requires $m\ge5$.
+In particular the signed insertion is nonpositive at
+all sufficiently weak couplings, including for the first
+two complete shells with restored circle momentum.
+\end{theorem}
+
+The key issue is the possibility of a positive energy
+smaller than every power. A finite Taylor calculation
+would leave its scale derivative uncontrolled. We exclude
+that possibility below without assuming a convergent
+perturbation series. The argument also applies to finite
+multiplicities of a Clifford representation.
+
+\subsection{A complex change of scale}
+
+Let $a=\min\operatorname{spec}A$. The free operator
+$D_0=C_T\cdot p+M$ has an isolated kernel $K$ of finite
+dimension. In frequency axes represent
+$C_i=c_i+c_i^*$ and $\eta_i=i(c_i-c_i^*)$ by the real
+exterior annihilation and creation matrices on the
+transverse spin factor. The remaining generators take
+the form $C_s=(-1)^{N_c}\otimes\beta_s$, with $N_c$ the
+exterior degree. This decomposition follows by taking
+the common kernel of the $c_i$ and applying the distinct
+ordered products of the $c_i^*$, which give mutually
+orthogonal copies spanning the representation. Squaring
+gives
+\[
+ D_0^2=2\sum_i\omega_i(a_i^*a_i+c_i^*c_i),\qquad
+ a_i=(\omega_i X_i+\partial_i)/\sqrt{2\omega_i}.
+\]
+Use the isometric inclusion $J:K\to L^2(T,W)$ of the
+bosonic Gaussian times the transverse exterior vacuum,
+with its full remaining spin multiplicity. We use a
+circle $\mathcal C$ about zero of radius $\sqrt{2a}/2$.
+
+For $z=r e^{i\theta}$, $r>0$, $|\theta|<3\pi/4$,
+introduce
+\begin{align}
+ D_\theta(r)&=e^{i\theta/3}E(r)+e^{-i\theta/3}M,&
+ \widetilde D(z)&=z^{1/3}E(1)+z^{-1/3}M.              \label{eq:complex}
+\end{align}
+For $S_b f(X)=b^{n/2} f(bX)$, $b>0$, they are
+unitarily equivalent by
+$S_{r^{1/3}}^{-1}D_\theta(r) S_{r^{1/3}}=\widetilde D(z)$.
+Here homogeneity of the entire connection, including
+$B_S$, is needed. In particular the second expression
+is holomorphic on a fixed domain, as we next verify.
+
+\begin{lemma}[Uniform spectral circle]\label{le:circle}
+On any closed angular subsector $|\theta|\le\theta_0<3\pi/4$
+the resolvent of $D_\theta(r)$ on $\mathcal C$ exists
+and is uniformly bounded for all sufficiently small $r$
+including zero. The corresponding spectral projection
+has rank $\dim K$.
+\end{lemma}
+\begin{proof}
+For a compact smooth vector $f$, put
+$N^2=\|E(r)f\|^2+\|M f\|^2$. Because
+$\{E(r),M\}=-i\sum C_i\eta_j A_{ji}$ is a constant
+matrix, the real part of
+$\langle D_{-\theta}(r)f,D_\theta(r)f\rangle$ gives
+\[
+ \cos(2\theta/3) N^2
+       \le \sqrt2 N\,\|D_\theta(r) f\|+C\|f\|^2 .
+\]
+Thus the graph norm is equivalent to $\|f\|+N$.
+The square of $E(r)$ is the full electric square plus
+a matrix bounded by $C r |X|$. In particular a graph
+bound for bounded $r$ controls $|X|f$ and the ordinary
+gradient on every compact set, uniformly in these
+parameters. The maximal domain is the closure of the
+compact tests. Indeed a vector in the maximal domain
+is locally $H^1$ by ellipticity, its cutoffs converge
+in graph norm by the differentiated cutoff bound, and
+each cutoff can be smoothed locally. The adjoint is
+$D_{-\theta}(r)$ with this same domain. These statements
+prove the claimed fixed domain at $r=1$, also for
+$\widetilde D(z)$ after multiplication by the indicated
+positive coefficients. The domain is compactly embedded
+by the tail and local bounds.
+
+At $r=0$ write $J_\theta=S_{\exp(-i\theta/3)}$ on
+Gaussian polynomials, using complex substitution.
+Then $D_\theta(0)J_\theta=J_\theta D_0$. The transformed
+free eigenvectors span a dense space since their common
+Gaussian has strictly positive real decay rate and
+polynomials are dense for its absolute square. The adjoint
+has the dual list, since
+$\langle J_{-\theta} f,J_\theta h\rangle=\langle f,h\rangle$
+on Gaussian polynomials by Gaussian integration.
+Testing against this dual list rules out additional
+eigenvalues and Jordan vectors. The compact graph
+embedding gives closed range off these eigenvalues
+by a normalized sequence argument. The adjoint test
+then gives surjectivity. Hence the projection at zero
+has rank $\dim K$.
+
+If the uniform bound on the circle failed, there would
+be unit approximate null vectors at points on the circle
+for $w-D_\theta(r)$ or its adjoint, with $r\to0$.
+The graph bounds give a strongly convergent subsequence
+and testing on compact functions gives the forbidden
+null vector at the limiting angle and point. In fact
+the resolvents converge in norm along such parameter
+sequences to the limiting resolvent. For any sequence
+of unit right sides pass to a weak limit. Both solutions,
+for the varying and the limiting operators, have strongly
+convergent subsequences with that same limiting solution.
+This proves norm convergence and hence the rank assertion
+by the contour integral.
+\end{proof}
+
+
+\subsection{Ruling out a hidden small splitting}
+
+Let $\mathcal P(z)$ be the circle projection of
+$\widetilde D(z)$ and $L(z)=S_{z^{-1/3}}J$, defined
+by the same Gaussian substitution. Introduce finite matrices
+\begin{equation}\label{eq:small}
+  G(z)=L(\bar z)^*\mathcal P(z)L(z),\qquad
+  K_1(z)=L(\bar z)^*\widetilde D(z)\mathcal P(z)L(z).
+\end{equation}
+Both are holomorphic near the punctured tip inside any
+slightly smaller sector. Indeed the resolvent is locally
+holomorphic there by the fixed graph domain and a Neumann
+series. The two outside vectors are holomorphic in the
+ket and antiholomorphic in the bra before taking its
+adjoint. After real unitary dilation the two kets
+are $J_\theta J$ and $J_{-\theta}J$.
+
+\begin{lemma}[Determinacy at the tip]\label{le:tip}
+The matrices \eqref{eq:small} have power asymptotic
+expansions with constant terms $I,0$ respectively.
+After terms of degree $<k$ their remainders are bounded by
+$C^{k+1} k! |z|^k$ for all $k\ge1$ on any fixed closed
+subsector at sufficiently small radius. If the expansion
+of $\det K_1(z)$ vanishes to all orders, then $D(g)$
+has a kernel at every $g>0$.
+\end{lemma}
+\begin{proof}
+Write $V=-C\cdot B$, $R_w=(w-D_0)^{-1}$. For $w\in\mathcal C$
+expand $(w-D_\theta(r))^{-1} J_\theta J$ through degree
+$k-1$ as
+\[
+    \sum_{j<k} z^j J_\theta R_w(V R_w)^j J .
+\]
+The exact remainder is
+\[
+    z^k(w-D_\theta(r))^{-1}J_\theta(V R_w)^k J ,
+\]
+by applying $w-D_\theta(r)$ and using
+$D_\theta(r)J_\theta=J_\theta(D_0+z V)$ on Gaussian
+polynomials. No bounded perturbation of the free
+operator by $V$ is asserted. The free resolvent preserves
+the spaces of total occupation at most $l$ (bosonic
+plus transverse exterior). Multiplication by $V$ increases
+that number by at most three with norm at most $C(l+1)$
+by the creation and annihilation formulas. Thus
+$\|(V R_w)^k J\|\le C^{k+1} k!$.
+
+On the space of occupation at most $l$, $J_\theta$ has
+norm at most $C^{l+1}$. One way to see this is to scale
+the frequency axes to unit frequency. For a single axis
+use the normalized Hermite generating vector
+\[
+ \pi^{-1/4}\exp(-x^2/2+\sqrt2 u x-u^2/2)
+             =\sum_{j\ge0} h_j(x)u^j/\sqrt{j!}.
+\]
+After the complex substitution its norm is at most
+$C\exp(C|u|^2)$ by positive real Gaussian decay.
+Cauchy's coefficient bound at radius $\sqrt{j+1}$
+gives the claimed exponential estimate on each $h_j$.
+Use tensor products and absorb the polynomial count of
+indices at fixed dimension into the exponential.
+The circle bound of Lemma~\ref{le:circle} now gives
+the stated remainders by pairing with $J_{-\theta}J$
+and integrating with weights $1,w$ respectively.
+The paired coefficients are exactly the free contour
+coefficients by the duality of the Gaussian polynomials.
+
+The factorial bounds persist under fixed finite products.
+Indeed expand the first factor to order $k-1$, multiply
+its remainder by the bounded second factor and expand
+the latter at each term of degree $j$ only through
+degree $k-1-j$. Use $j!(k-j)!\le k!$, absorbing the
+number of terms in the exponential constant. The
+coefficient bounds follow from successive remainder
+bounds. This applies to the determinant.
+
+If every determinant coefficient is zero, taking $k$
+of order $1/(2C|z|)$ gives
+$|\det K_1(z)|\le C' \exp(-c'/|z|)$ on $|\arg z|\le\pi/2$.
+To see why this forces vanishing, set
+$f(u)=\det K_1(1/u)$. For a large fixed $b>0$ integrate
+$f(u)e^{tu}$ on the vertical line $\operatorname{Re} u=b$.
+The integral is analytic for $|\operatorname{Im}t|<c'/2$.
+For real $t$ near zero the line can be moved arbitrarily
+far to the right, where the integral tends to zero by
+the exponential estimate. Analytic continuation in $t$
+and Fourier uniqueness on the first vertical line give
+$f=0$ there and then throughout the connected domain.
+This is why control beyond the physical ray matters.
+
+Since $G(z)$ is invertible near zero, the range of
+$\mathcal P(z)L(z)$ is the entire small subspace and
+$G^{-1} K_1$ represents the restriction of
+$\widetilde D(z)$ in this basis. Thus there is a zero
+mode for every small positive coupling. The statement
+propagates along the positive axis. Near any point take
+a small circle separating zero from the rest of the
+spectrum, continued locally by the resolvent. The
+finite determinant on its range is analytic, using
+projected bases and duals. At an accumulation of zero
+modes this determinant must vanish identically there.
+Invertible points are open. This proves the assertion
+on the whole positive axis.
+\end{proof}
+
+\subsection{Taking the derivative on the entire ground space}
+
+\begin{proof}[Proof of the pressure alternative]
+For real $g>0$ small use the isometry
+$\mathcal P(g)L(g)G(g)^{-1/2}$ to represent the restriction
+of $\widetilde D(g)$ by the Hermitian matrix
+\[
+     A_*(g)=G(g)^{-1/2} K_1(g) G(g)^{-1/2}.
+\]
+Its asymptotic expansion can be differentiated to any
+fixed order on the positive ray by Cauchy estimates on
+circles of radius proportional to $g$. The series of
+$G$ is even and that of $K_1$ odd. Indeed configuration
+reflection $X\mapsto-X$ fixes the free ground vectors
+and carries $D_0+gV$ to $-(D_0-gV)$, so the contour
+coefficients transform as stated. In particular $A_*$
+has only odd powers.
+
+If Lemma~\ref{le:tip} gives a kernel, \eqref{eq:signed}
+gives the first case. Otherwise $\det A_*$ has a nonzero
+coefficient at finite order. We give details of reducing
+the possibly degenerate cluster. Factor out the first
+nonzero power $g^l$ of $A_*$. Split the resulting matrix
+by small circles about the distinct eigenvalues of its
+constant term. Each projection has an expansion in even
+powers, with differentiated estimates, by the finite
+resolvent identity. Project the corresponding constant
+orthonormal bases and normalize by their inverse square
+root Gram matrices. This is a unitary change on the real
+ray. In each nonzero block we now have
+\[
+        g^l(\alpha I+O(g^2)),\qquad
+        g\partial_g\{g^l(\alpha I+O(g^2))\}
+                 =g^l(l\alpha I+O(g^2)),\qquad \alpha\ne0 .
+\]
+Repeat inside a remaining zero block. Its series cannot
+be zero to all orders by the determinant condition and
+the dimension strictly decreases. Thus the powers are
+finite and odd. The eigenvalues of smallest absolute
+value come from blocks with largest power $m$, then
+smallest $|\alpha|$. This gives the formula for $e(g)$
+with $c=\alpha^2/2$.
+
+Differentiating a moving isometry introduces a commutator
+with the restricted operator. Its compression to a single
+eigenvalue vanishes. This applies to the initial isometry
+as well, which is differentiable in the graph domain by
+the contour formula. Consequently for every unit vector
+in a smallest-absolute-value eigenspace of $\widetilde D$
+with eigenvalue $d$,
+\[
+       g\langle \widetilde D'(g)\rangle
+                        =d(m+O(g^2)).
+\]
+For the squared operator the cross term between eigenvalues
+$d$ and $-d$ cancels in the differentiated quadratic form.
+Hence $g\langle(\widetilde D^2/2)'\rangle=(2m+O(g^2))e(g)$
+on the entire ground space, without selecting an energy
+branch.
+
+Finally in the single frame $S_{g^{1/3}}$ fixed at the
+comparison point the metric family is exactly
+\[
+        S_{g^{1/3}}^{-1}D_t S_{g^{1/3}}
+                 = e^{-t/2}\widetilde D(g e^{-9t/2}).
+\]
+Insert the derivative in \eqref{eq:signed} to obtain
+\eqref{eq:pressure}. Convexity gives the same conclusion
+for mixed ground preparations.
+\end{proof}
+
+
+\subsection{Why the torus misses the first two odd powers}
+
+\begin{proof}[Torus order in Theorem~\ref{th:pressure}]
+The linear coefficient of $K_1$ is $J^*VJ$.
+On the transverse exterior vacuum only the closed
+generators can contribute. Their coefficients are the
+components of the Gaussian mean of $-B_S$. Translation
+invariance forces this three-form to be constant, and
+the rotations reversing any two coordinate axes admit
+no invariant constant three-form. Thus $J^*VJ=0$.
+
+Set $Z=D_0^{-1}$ on the orthogonal complement of the
+free kernel and zero on the kernel. The cubic coefficient
+from the contour is
+\begin{equation}\label{eq:cubic}
+                  J^* V Z V Z V J .
+\end{equation}
+Indeed the outside resolvents give $w^{-2}$, the contour
+weight is $w$, and the free kernel pole of either inner
+resolvent gives a factor $J^*VJ$. In a real oscillator
+basis $D_0$ is purely imaginary on the transverse factor.
+So is $Z$. Every transverse matrix in $V$ is real,
+including the parity matrix accompanying each $\beta_s$.
+The two factors of $Z$ therefore give real coefficients
+on the remaining products of $\beta_s$. The expression
+is odd on the remaining spin factor and Hermitian.
+Reducing Clifford products leaves just a real vector.
+Indeed the degree-three terms with distinct indices are
+skew-Hermitian.
+
+This vector is invariant under the same translations
+and rotations. To see this without choosing lifts of
+the rotations, extract its components by normalized spin
+trace against $\beta_s$. The traces of two or four
+generators are respectively $\delta_{ij}$ and
+$\delta_{ij}\delta_{kl}-\delta_{ik}\delta_{jl}+
+ \delta_{il}\delta_{jk}$ by the Clifford relations and
+cyclicity. All other factors transform by the orthogonal
+action on $T$, its exterior action fixing the vacuum,
+and its natural action on scalar oscillator functions.
+The Hamiltonian coefficients, $J$, $Z$ and the projected
+wedge formula are equivariant in these contractions.
+Hence the extracted vector is invariant and zero.
+This eliminates order three as well. Normalizing the
+Gram by $G^{-1/2}$ cannot restore either coefficient.
+\end{proof}
+
+This argument uses full mode spaces invariant under the
+indicated group. It makes no smallness assumption on the
+number of closed modes. Products of five distinct
+generators are Hermitian and the reality argument at
+order three no longer removes them.
+
+
+\section{Regulators that distinguish the orders}\label{sec:orders}
+
+We give nonzero examples in the actual projected connection.
+These use a smaller translation-invariant list of transverse
+modes. Keep all harmonics and any finite relative exact
+list on the same flat torus, again with zero periods and
+zero canonical harmonic momentum. Put $R_0=1$, $s=x^{10}$
+and take the unit coordinate polarizations
+$\alpha_j,\delta_j$ associated with distinct complementary
+pairs of triples of axes among $1,\ldots,6$. For example use
+$123,456$ then $124,356$ then $125,346$. Orient each pair
+so the coefficient along $h=\dd x^{789}/\sqrt{V_{10}}$ below
+has the indicated sign. For frequency $\omega_j$ retain
+both the mode
+\[
+    \sqrt{2/V_{10}}\,
+        (u_j\alpha_j\cos(\omega_j s)+v_j\delta_j\sin(\omega_j s))
+\]
+and its quarter-period translate, with real $u_j^2+v_j^2=1$.
+This is an orthonormal transverse pair. All cross wedges
+between different pairs vanish because noncomplementary
+triples share a leg. Within one pair, $X\wedge\dd X$ is
+constant and proportional to the sum of the two squared
+amplitudes. Thus $B_T=0$ and the only closed coupling is
+the one along $h$. In particular no exact component has
+been discarded from a nonzero source.
+
+In this section absorb $1/(4\sqrt{V_{10}})$ into $g$.
+The connection in the $h$ direction is $g q(X)$ with
+\[
+            q(X)=\sum_i b_i X_i^2,\qquad
+            b_i=4\omega_j u_j v_j
+\]
+on each of the two axes of pair $j$. Indeed the two
+cross terms of $X\wedge h\wedge\dd X$ give
+$2\omega_j u_jv_j/\sqrt{V_{10}}$ times the squared
+amplitudes, and the closed coefficient is $1/2$.
+Hence any $|b_i|\le2\omega_j$ is accessible, repeated
+on both axes. In the following table each entry of the
+first two columns stands for a pair.
+\begin{equation}\label{eq:orders}
+\begin{array}{c|c|r|r|r}
+ (\omega_j)&(b_j)&m&d_m&\lim_{g\to0^+}\Pi/e\\ \hline
+ (1)&(1)&1&-1&-12\\
+ (1,2)&(1,-2)&3&1/8&-30\\
+ (1,1,4)&(1,1,-8)&5&-99/200&-48
+\end{array}
+\end{equation}
+Here $e(g)\sim d_m^2 g^{2m}/2$. The signs of $d_m$ are
+for the $\beta_h=1$ block. The grading exchanges it with
+the opposite block. None of these lists has the full
+two-axis-reflection symmetry used to prove the torus order.
+
+\paragraph{Verification of the coefficients.}
+Within the indicated block $V=-(-1)^{N_c}q$ and the
+remaining free ground multiplicity is a spectator.
+Let $\Omega$ denote the normalized free ground vector
+on the paired oscillators and spin, and $J$ its inclusion.
+Through the first nonzero order $l$, the required matrix
+coefficients are
+\[
+           J^* V(-Z V)^{k-1}J,\qquad 1\le k\le l.
+\]
+Indeed apply $D_0+gV$ to
+$\sum_{j=0}^{l}g^j(-Z V)^jJ$. All terms through
+degree $l$ outside the kernel cancel. If the first nonzero
+coefficient is $d_l$ this gives an approximate eigenvector
+of value $g^l d_l$ with error $O(g^{l+1})$. The small
+subspace has exactly the free dimension by
+Lemma~\ref{le:circle}, including separately in each block.
+All statements therefore hold on that entire cluster.
+
+For details, write $\sigma_i^2=1/(2\omega_i)$ and
+use the independent Gaussian expectation $\E$ of these
+variances. The first coefficient is $-\sum b_i\sigma_i^2$.
+If it is zero,
+\[
+   Z V\Omega=i\sum_i t_i X_i c_i^*\Omega,\qquad
+   t_i=b_i/(2\omega_i),\qquad
+   d_3=\sum_i b_i^3/(8\omega_i^4).
+\]
+Here the sums run over individual axes, and even
+coefficients vanish by configuration parity. To check
+the fifth coefficient when $d_3=0$, let $H_k$ be the
+product of monic Gaussian Hermite polynomials of multi-degree
+$k$, and $e_i$ a coordinate index. Write $(ZV)^2\Omega$
+in degrees zero and two of the exterior algebra. Its
+components, up to orientation in degree two, are
+\begin{align*}
+ w_0&=-\sum_{i,j}\frac{b_i b_j H_{2e_i+2e_j}}{4(\omega_i+\omega_j)}
+                      -\sum_i\frac{b_i^2 H_{2e_i}}{4\omega_i^2},\\
+ w_{ij}&=\frac{(t_i b_j-t_j b_i)H_{e_i+e_j}}
+                         {2(\omega_i+\omega_j)}\qquad (i<j).
+\end{align*}
+Indeed $Z=D_0(D_0^2)^{-1}$ on positive occupations.
+On Gaussian polynomials $D_0/i$ acts as
+$\sum_i ((2\omega_i X_i-\partial_i)c_i-\partial_i c_i^*)$.
+Use $X_i H_k=H_{k+e_i}+k_i\sigma_i^2 H_{k-e_i}$
+and $\partial_i H_k=k_i H_{k-e_i}$. These formulas give
+the displayed components and
+\[
+       d_5=-\E\,q\Big(w_0^2+\sum_{i<j}w_{ij}^2\Big).
+\]
+Substitution gives \eqref{eq:orders}. The companion
+\texttt{check\_odd\_charge.py} uses the successive inverse
+operators on a finite polynomial basis, with exact rational
+arithmetic. As an independent numerical check on the first
+line, compressing the \emph{square} at total occupation ten
+gives $\Pi/e=-11.99461$ at $g=0.02$, in agreement with
+the direct strain derivative. The proof of the sign uses
+no occupation cutoff.
+
+
+\section{Measuring the total strain without an odd probe}
+
+We give an independent measurement of \eqref{eq:signed}
+in the canonical extension. It uses neither a proposed
+spatial charge density nor the smallness of the coupling.
+It includes the constant spin term even if the total
+energy is withheld. The price is a larger menu of
+ordered electric measurements.
+
+Use the same full cubical torus, $N\ge1$, with radius
+one in angular variables and $g\ne0$. Write
+$\mathcal V_{10}=(2\pi)^{10}$. Let $a,b$ index all
+three-form axes and $i,j$ transverse axes, in orthonormal
+real frequency bases. Use the Hamiltonian with its
+specified origin,
+\begin{align}
+ H&=H_B+V_0+V_1,\quad
+ H_B=\tfrac12\left(\sum_a P_a^2+|AX|^2\right),\nonumber\\
+ V_0&=-\tfrac i2\sum_j\omega_j C_j\eta_j,\qquad
+ V_1=\sum_i X_i S_i,\qquad
+ S_i=\tfrac {ig}2\sum_{a<b} f_{abi} C_a C_b,\nonumber\\
+ f_{abi}&=\int e_a\wedge e_b\wedge\dd e_i,\qquad
+ F_{ab}=[P_a,P_b]/i=g\sum_i f_{abi}X_i.               \label{eq:force}
+\end{align}
+Here and below $i$ in an imaginary scalar denotes
+$\sqrt{-1}$. A dot denotes the Heisenberg derivative
+$i[H,\cdot]$. A letter is a transverse $P_i$ or one of
+its first two time derivatives. The experiment reads
+the complex expectations of the indicated ordered words,
+including their real linear combinations and adjoints.
+Use a preparation on a finite set of energy levels, or
+one on which the indicated polynomial and differentiated
+forms are defined. All identities first hold on Schwartz
+vectors. For finite spectral preparations the
+\href{https://github.com/Jason1649/Math/blob/050c1a01c/research/arithmetic-to-physics/de-sitter-witnesses/Only-Transverse-Electric-Drives.tex\#L298}
+{finite-spin regularity argument} applies.
+
+\begin{theorem}[Uniform word length]\label{th:spinword}
+The total scale insertion
+$\langle H'_0-2H\rangle$ is determined by the following
+upper bounds on the number of letters in any one word.
+The same experiment in the column with energy withheld
+also determines $\langle H\rangle$ in this normalization.
+\[
+\begin{array}{l|rr}
+ &\text{energy withheld}&\text{energy supplied}\\\hline
+ \text{transverse only},\ 1\le N<\sqrt2&14&12\\
+ \text{transverse only},\ N\ge\sqrt2&36&8\\
+ \text{including closed electric inputs},\ N\ge1&33&5
+\end{array}
+\]
+There is no stationarity or ground assumption in this
+assertion. At the first shell the ground pressure is
+already zero at every coupling by the
+\href{https://github.com/Jason1649/Math/blob/e94e21f75/research/arithmetic-to-physics/de-sitter-witnesses/A-Hidden-Ground-Pair-and-the-Returning-Modes.tex\#L100}
+{first-shell index theorem}.
+\end{theorem}
+
+The
+\href{https://github.com/Jason1649/Math/blob/050c1a01c/research/arithmetic-to-physics/de-sitter-witnesses/Only-Transverse-Electric-Drives.tex\#L84}
+{transverse drive comparison} uses either response to all
+orders or a final distribution under unrestricted drives.
+The
+\href{https://github.com/Jason1649/Math/blob/e94e21f75/research/arithmetic-to-physics/de-sitter-witnesses/A-Hidden-Ground-Pair-and-the-Returning-Modes.tex\#L197}
+{even Clifford algebra theorem} identifies the visible
+spin algebra from the second shell on. Here the measurement
+is ordered products. We use a polynomial of fixed degree
+in double commutators for just the term that contributes
+to the missing pressure.
+
+\subsection{Recovering the electric force}
+
+Differentiating the true scale family gives the operator
+\begin{align}
+        H'_0-2H&=-3\left(\sum_a P_a^2+2V_1+V_0\right)
+          \nonumber\\
+  &=-3\left(H+\tfrac12\left(\sum_a P_a^2-|AX|^2\right)+V_1\right).
+                                                        \label{eq:ins}
+\end{align}
+Indeed in the square the pure electric, pure spatial and
+cross terms scale by $e^{-4t},e^{2t},e^{-t}$. The first
+includes $V_1$, the last is $V_0$. The transverse force
+separates the constant matrices $S_i$,
+\begin{equation}\label{eq:si}
+        S_i=-\dot P_i-(A^2X)_i+
+                  \tfrac12\sum_b\{F_{ib},P_b\}.
+\end{equation}
+The sign follows from $[P_i,X_j]=-i\delta_{ij}$.
+We record how to implement all the field terms.
+
+\paragraph{From the second shell on.}
+Each component of $X$ is a linear combination of
+transverse brackets, hence costs two letters. We give
+a short construction to track the coefficient. For a
+nonzero label $m$, write $p+q=-m$ with nonzero
+$p,q$ in the band and $|\widehat p\cdot\widehat m|
+\ge 1/\sqrt{10}$, where hats denote unit vectors. If
+$|m|>1$, choose $p$ a signed unit step opposed to a
+largest coordinate. Then $|m+p|\le |m|$ and $m+p\ne0$.
+For a unit $m$ use $p=-m+e$, $q=-e$ for a perpendicular
+unit coordinate $e$. This is where the second shell
+is used.
+
+Work in complex Fourier bases by linear combination of
+real probes. Take a plane containing the labels. In
+the eight perpendicular directions use an orthonormal
+coordinate frame. A transverse three-form at $m$
+contains either the other plane leg or none. In the
+first case take the two complementary triples in the
+eight directions as probes at $p,q$. This isolates
+the coefficient of $\dd X$ by \eqref{eq:force}.
+In the second case use the plane leg perpendicular
+to $p$ and two unused directions at $p$, and the
+remaining three directions at $q$. Only the desired
+coefficient enters with the extra factor
+$\widehat p\cdot\widehat m$ up to sign. Fourier
+normalization costs $\sqrt{\mathcal V_{10}}$ in
+the inverse, and passing from $\dd X$ to $X$ divides
+by $|m|$. This is a single-pair version of the
+\href{https://github.com/Jason1649/Math/blob/55f83b3cf/research/arithmetic-to-physics/de-sitter-witnesses/Coexact-Probes-at-One-Spatial-Cutoff.tex\#L92}
+{two-probe calculation}. With the closed probes
+available, one can instead use a harmonic triple
+and the nonzero complementary transverse triple,
+including at the first shell.
+
+Thus with transverse inputs alone for $N\ge\sqrt2$ the
+closed $P_b$ cost four letters by their known quadratic
+formula. All $F_{ib}$ cost at most two by linearity
+in $X$. Formula \eqref{eq:si} costs six and $V_1$
+costs eight. With all electric inputs available the
+corresponding costs are three and five.
+
+\paragraph{First shell with transverse inputs only.}
+No three nonzero retained labels add to zero. Thus
+$P_i=p_i$ and the only nonzero closed rows are harmonic,
+with $P_s=-g B_s$. The ordinary configuration Laplacian
+satisfies
+\begin{equation}\label{eq:firstlap}
+   \sum_i\partial_i^2 H=n I+
+                   (20g^2/\mathcal V_{10})|X|^2 I.
+\end{equation}
+Indeed $A=I$, the spin term is affine, and each $B_s$
+has zero Laplacian since a simple standing polarization
+wedged with its derivative gives zero. To sum the
+squared gradients note that
+$\partial_i B_s=\int e_i\wedge e_s\wedge\dd X$.
+For harmonic $e_s$ the dual of $e_s\wedge\dd X$ already
+lies in $T$. Each four-form coefficient has
+$\binom63=20$ complementary triples. This is the
+\href{https://github.com/Jason1649/Math/blob/c049af05e/research/arithmetic-to-physics/de-sitter-witnesses/What-Nonlinear-Electric-Response-Determines.tex\#L376}
+{harmonic sum rule} inside the configuration derivative.
+Take one further derivative of \eqref{eq:firstlap}.
+On the right it gives $40g^2 X_j/\mathcal V_{10}$,
+and on the left each differentiation is $i[p_i,\cdot]$
+with the innermost derivative of $H$ equal to $-\dot p_i$.
+The total cost of $X$ is three letters. Now closed
+components cost six, $F$ costs three, $S_i$ costs
+nine and $V_1$ costs twelve. This proves every bound
+in the energy-supplied column of Theorem~\ref{th:spinword}.
+
+\subsection{Fourteen possible nonzero coefficients}
+
+It remains to recover $V_0$, which is independent of
+configuration. Sum over just the $20\cdot84$ transverse
+real axes of frequency one and put
+\begin{equation}\label{eq:firstmap}
+  \mathcal A(L)=\frac{\mathcal V_{10}}{20g^2}
+              \sum_{\omega_i=1}[S_i,[S_i,L]] .
+\end{equation}
+
+\begin{lemma}[A finite polynomial for the spin constant]\label{le:fourteen}
+On the required term the following identity holds
+at every full cutoff,
+\begin{align}
+ V_0&=\left(I-\prod_{j=1}^{14}(I-\mathcal A/j)\right)(V_0).
+                                                         \label{eq:poly}
+\end{align}
+At the first shell $\mathcal A(V_0)=V_0$.
+\end{lemma}
+\begin{proof}
+For an electric mode $u$ write $C(u)$ for its generator.
+Every $S_i$ commutes with all $\eta_j$. By the Clifford
+relations its commutator acts on $C(u)$ by $i g$
+times the skew matrix $(f_{abi})_{ab}$ on $u$.
+Consequently the sum of the double commutators acts on
+the electric slot by a positive real matrix. Its
+quadratic form before the normalization in
+\eqref{eq:firstmap} is
+\[
+             g^2\sum_{\omega_i=1,b}
+                   \left|\int u\wedge e_b\wedge\dd e_i\right|^2 .
+\]
+Use complex Fourier vectors to compute the squared norm.
+For input label $k$ and unit step $m$ a complementary
+electric label exists just when $|k+m|\le N$. It may
+be zero or longitudinal, since \eqref{eq:force} uses
+all electric Clifford directions. The complete sum on
+these two polarizations is
+$20\,|m\wedge u(k)|^2/\mathcal V_{10}$.
+Indeed for $m$ a coordinate direction, a triple
+containing that direction is killed. Each other triple
+has twenty partitions of the remaining six directions
+between the two probes. The first probe differentiated
+at $m$ must be transverse, which is automatic here.
+Distinct input triples go to orthogonal entries. The
+labels $m$ and the second leg also fix $k$ uniquely.
+
+Hence on a coordinate triple $I$ in Fourier mode $k$,
+the normalized matrix is diagonal with entry
+\begin{equation}\label{eq:steps}
+ \#\{m=\pm e_l:\ l\notin I,\quad |k+m|\le N\}.
+\end{equation}
+There are at most fourteen such steps. If $k\ne0$ has
+a nonzero coordinate outside $I$, a step toward zero
+always works. Otherwise the coordinate three-form
+with legs $I$ is closed at $k$, so every transverse
+vector there has zero component along it. In $V_0$
+only transverse $C$ vectors occur. Thus all their
+components are killed by the product in
+\eqref{eq:poly}, even if $\mathcal A$ itself mixes
+transverse and closed directions. For the first shell
+only the step from $k$ to zero works on a transverse
+component. This proves the lemma.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{th:spinword}]
+Formula \eqref{eq:poly} has no constant term as a
+polynomial in $\mathcal A$. To start each positive
+power we need just
+\begin{align}
+ U_i=[S_i,V_0]&=i\dot S_i+\sum_j X_j[\dot P_i,S_j],
+                       \qquad \omega_i=1 .             \label{eq:start}
+\end{align}
+Indeed $S_i$ commutes with $H_B$ and the fields, and
+by \eqref{eq:si} the commutator with any constant spin
+matrix $B$ obeys
+\[
+                       [S_i,B]=-[\dot P_i,B].
+\]
+The same replacement is available for \emph{every}
+remaining outer commutator, since the result at each
+step is again a constant spin matrix. No insertion
+of an independently prepared spin probe occurs.
+
+If $X_i$ costs $x$ letters and $S_i$ costs $s$, the
+differentiated polynomial $\dot S_i$ still costs $s$,
+using second time derivatives if necessary.
+The starting bracket costs at most $x+1+s$ and a
+power $\mathcal A^l V_0$ therefore costs at most
+$x+s+2l$. With transverse probes the pairs $(x,s)$
+are $(3,9)$ and $(2,6)$ in the first and subsequent
+regimes. With closed probes they are $(2,3)$.
+Apply the lemma with $l\le1$ or $l\le14$ as appropriate,
+then use \eqref{eq:ins}. This proves the table and the
+reconstruction of $H$. The total number of differentiations
+in any expanded word is at most 29. In the larger lists
+$S_i$ uses at most one differentiation, $X$ none,
+and \eqref{eq:start} at most two, followed by at most
+27 first derivatives. On the transverse first shell
+$X$ uses one and $S_i$ at most three, giving at most
+six in all.
+\end{proof}
+
+\subsection{Precision and separated pulses}
+
+Write $t_l=\langle\mathcal A^l V_0\rangle$, measured by
+\eqref{eq:start} and the outer velocity brackets. Suppose
+each of the fourteen \emph{normalized sums} has absolute
+error at most $\sigma$. The resulting error on
+$\langle V_0\rangle$ is at most $14\sigma$, since the
+absolute coefficient sum in \eqref{eq:poly} is
+\[
+                     \prod_{j=1}^{14}(1+1/j)-1=14 .
+\]
+At the first shell one sum suffices with error $\sigma$.
+Using the first line of \eqref{eq:ins}, errors $\sigma_P$
+on the summed electric square and $\sigma_1$ on $V_1$
+therefore cost at most $3(\sigma_P+2\sigma_1+14\sigma)$
+on the strain. The normalization by $g^2$ and the number
+of summands cannot be suppressed when starting instead
+from raw readings.
+
+Here is a separate error rule in those readings.
+Expand the desired real expectation into ordered words.
+Use the sum $L_1$ of the absolute scalar coefficients,
+counting repetitions, or any upper bound. It is obtained
+without measuring the state. In particular use weight one
+for each raw letter, absolute value on scalars, addition
+for sums and multiplication for products, with a factor
+two for commutation. If $B_U$ bounds this weight for
+\eqref{eq:start}, a sufficient weight for the $l$th sum is
+\begin{equation}\label{eq:amplification}
+       \frac{B_U}{2}
+       \left(\frac{4\cdot1680\,\mathcal V_{10}}{20g^2}\right)^l.
+\end{equation}
+There are $1680^l$ tuples of lowest modes and $2l-1$
+outer brackets. For fixed $g\ne0$ all weights so obtained
+are at most polynomial in $N$. Indeed each coefficient
+of $X$ is obtained by one bounded inverse from the second
+shell on, followed at most by finite orthonormal changes
+of coordinates. The remaining sums have polynomially
+many terms with frequencies at most $N$, and all depths
+above are fixed. The large power in
+\eqref{eq:amplification} makes the loss at small $g$
+particularly relevant.
+
+For an explicit time prescription let $L$ be the maximal
+length and $D_*$ the maximal total derivative order of
+the expansion. Take $0<\tau\le1$. Within a word, put
+the first-time windows in the desired chronological
+order spaced by $4\tau$. For a derivative of order
+$d=0,1,2$ take its forward difference at spacing
+$\tau$ divided by $\tau^d$. Use real nonnegative
+unit-mass pulses of width at most $\tau/2$ starting
+at each sample. Windows for distinct letters are
+strictly separated even at order two. Use the same
+pulse profile at the different samples of a letter.
+Take $M_*$ bounding each ideal differentiated word
+with one further derivative in any one slot on the
+comparison interval, of length at most $(4L+4)\tau$.
+If each complex undifferentiated pulse word is known
+to absolute error $\delta$, the final error is at most
+\begin{equation}\label{eq:separated}
+        L_1\left((4L+4)L\,\tau M_*+
+                          (2/\tau)^{D_*}\delta\right).
+\end{equation}
+Indeed each divided difference is an average of the
+desired derivative over the forward increments, by
+the fundamental theorem of calculus. The pulse adds
+one more average. Moving the resulting times to the
+common origin gives the first term and the absolute
+binomial weights give the second. For preparations on
+a finite set of energy levels the required derivatives
+are bounded on compact time intervals by the common
+smooth domain and polynomial graph estimates. The
+numerical bound $M_*$ must still be supplied to claim
+a precision at finite separation.
+
+This experiment fixes the same energy origin along
+the entire metric path. Adding a metric-dependent
+multiple of identity to the action leaves every
+electric word unchanged and changes the strain by
+the derivative of that multiple minus twice its value.
+That change would violate the specified square
+normalization. The calculation determines the pressure
+of this extension with that normalization, including
+every forced spin term. It does not fix an allowed
+gravitational counterterm by electric measurements.
+
+\end{document}

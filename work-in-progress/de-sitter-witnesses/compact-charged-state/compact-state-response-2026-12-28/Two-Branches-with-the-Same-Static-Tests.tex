@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Two Branches with the Same Static Tests},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{Two Branches with the Same Static Tests}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EL}[2]{\href{https://github.com/Jason1649/Math/blob/0ed404fda5c058abbd26985cd7e2e51fb2f887a0/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Measurements-on-the-Projected-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\ST}[2]{\href{https://github.com/Jason1649/Math/blob/81e0fe0087aaa7271147882fcdc3ae7dd309a653/research/arithmetic-to-physics/de-sitter-witnesses/Two-States-of-the-Four-Cut-Regulator.tex\#L#1}{#2}}
+\newcommand{\REs}[2]{\href{https://github.com/Jason1649/Math/blob/aa0dc6a30aea5b4ee5f9edb697b83e22b8155dc7/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Energy-with-Restored-Modes.tex\#L#1}{#2}}
+\newcommand{\CO}[2]{\href{https://github.com/Jason1649/Math/blob/55f83b3cf17b0119ee64cedc46f685c5228d59c6/research/arithmetic-to-physics/de-sitter-witnesses/Coexact-Probes-at-One-Spatial-Cutoff.tex\#L#1}{#2}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sp}{\mathfrak S}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\jb}[2]{\{#1,#2\}}
+\newcommand{\lc}{\lambda_C}
+\newcommand{\C}{\mathbb C}
+\newcommand{\NR}[2]{\href{https://github.com/Jason1649/Math/blob/c049af05ea192f75a3c17bafd5b7961a488835cc/research/arithmetic-to-physics/de-sitter-witnesses/What-Nonlinear-Electric-Response-Determines.tex\#L#1}{#2}}
+\newcommand{\OD}[2]{\href{https://github.com/Jason1649/Math/blob/17e52a393ce2bff48caced655c5f4d0986f3d08f/research/arithmetic-to-physics/de-sitter-witnesses/An-Odd-Charge-on-the-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\oplusdot}{\mathbin{\dot+}}
+\newcommand{\WC}[2]{\href{https://github.com/Jason1649/Math/blob/18f5b2a8a7d127ead772b85e4dfff3b171b67743/research/arithmetic-to-physics/de-sitter-witnesses/What-the-Compact-Experiments-Determine.tex\#L#1}{#2}}
+\newcommand{\GR}[2]{\href{https://github.com/Jason1649/Math/blob/e94e21f754049b52fa2ded392d6e9a242d888674/research/arithmetic-to-physics/de-sitter-witnesses/A-Hidden-Ground-Pair-and-the-Returning-Modes.tex\#L#1}{#2}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\Scal}{\operatorname{Scal}}
+\newcommand{\sg}{\sigma}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\LLL}{\mathscr L}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On one compact spin quotient at one ordinary Page label we construct two scalar branches of a single eleven-dimensional action. At a common trial metric they agree on the retained equations, their entire first variation under static internal metric and warp perturbations, the stress response between disjoint internal regions, the four-dimensional tensor kinetic coefficient and the value of the matter action after the electric Legendre transform. Only one passes the external equation. A massive tensor harmonic or an overlapping stress measurement separates them. Even a common absolute value at a fixed metric can miss a derivative. We give a second construction with a flat and a positive branch and an unchanged complete linear spectrum at each solution. We put separate charge histories and the metric tests on a single pair of branch records, using a specified projected current. The experiments distinguish the granted operator laws from the further Ward identities needed in a microscopic theory. Both actions enlarge the ordinary theory.
+\end{abstract}
+
+\section{What is observed?}\label{sec:experiment}
+
+A \WC{445}{disjoint strain measurement} distinguished every pair of unequal flux coefficients in \emph{What the Compact Experiments Determine}, abbreviated WC. A separate \WC{536}{curvature example} defeated that measurement but changed the measured four-dimensional graviton coupling. Can both escape routes be closed by using both measurements? We allow in addition the entire first variation of the retained equations and a value of the absolute action at the trial metric.
+
+Use \IIref{121237}{the smooth spin quotient} $Y_r=S^7(r)/\Gamma$ of order $40$ in \emph{The Compact Charged State}, abbreviated II. Use the product of a four-dimensional Lorentzian space form and $Y_r$. Measure lengths in units of $r$ until stated otherwise, so the two sectional curvatures at the trial point are
+\[
+                    k=1/3,\qquad s=1 .
+\]
+Radii and couplings in the action are held fixed when differentiating. In other words our $k$ is the dimensionless product of the physical external curvature and the square of the reference radius. Use Einstein density $\Scal_{11}/2$. The ordinary electric four-form, with the ordinary Chern--Simons term of II, has $x=r^2 f^2/2=5$ and no internal component. Fix the Page integer and offset with positive sum by
+\[
+        N+\vartheta=\frac{\sqrt{10}\,r^6}{192\pi^2|\Gamma|\ell^6}
+\]
+as in \IIref{121568}{II}. Keep the ordinary field and its equation unchanged.
+
+For any additional action let $T$ be its Hilbert stress, with $\delta S=\tfrac12\int T^{ij}\delta g_{ij}\,\dif V$. Write the mixed stress on an externally symmetric geometry as $-\rho I_4\oplus\Pi$. In an isotropic background put $\Pi=\pi I_7$. Stresses here are in $r^{-2}$ units. Use the internal trace-reversed source
+\begin{equation}\label{eq:D}
+     D=\Pi-\tfrac19(\tr\Pi-4\rho)I_7,\qquad
+     D+\tfrac12(\tr D)I_7=\Pi+2\rho I_7 .
+\end{equation}
+The external trace-reversed coefficient is $(-5\rho-\tr\Pi)/9$. In particular a difference $\Delta D=0$, $\Delta\rho=c$ gives $\Delta\Pi=-2c I_7$, an external difference $c$ and a difference $15c$ in $\rho-\tr\Pi$.
+
+\paragraph{The measurement list.}
+Keep the common trial metric throughout the comparison. Retain the internal trace-reversed and mixed Einstein equations, matter equations, periods and conservation. Measure the first variation of the retained internal equation in mixed indices under
+\[
+                  \delta g_4=2H(y)g_4,\qquad \delta g_7=h(y)
+\]
+for arbitrary smooth $H$ and symmetric $h$. Relax the matter fields statically at the same periods on their own branch. Measure also the first variation of either stress block in a region disjoint from the strain, the massless four-dimensional tensor kinetic coefficient and the absolute matter density at the trial product, in the prescription below. The scalar expectation, its response, the local untraced stress and the external Einstein equation are withheld. The response of the matter equation means it remains solved, with no access to its individual unobserved terms. Gravity itself has not been integrated over. Ordinary field histories with prescribed metric and ordinary initial data may be included. These operations impose no equality of the gravity-mediated scattering of the two branches.
+
+\paragraph{The absolute value convention.}
+Use the value of the negative matter Lagrangian density after a Legendre transform in the electric field at fixed Page momentum. Use the same boundary convention for both branches. For the homogeneous electric field the original kinetic density $+f^2/4$ becomes $-f^2/4$ by subtraction of $f(f/2)$. There is no ordinary internal magnetic field on this background. The contribution to the specified positive density is therefore $x/2$. This agrees with the static Hamiltonian density per lapse and proper volume for this rigid matter experiment, with the metric treated as prescribed, including its curvature. It is not a gravitational Hamiltonian constraint. In particular a derivative of the density with respect to the metric can involve derivatives of the curvature operators. For the importance of the electric boundary condition see \IIref{120536}{the Page calculation in II}.
+
+\section{Two curvature polynomials}\label{sec:algebra}
+
+Use normalized Lovelock scalars, with $L_0=1$ and $L_1=\Scal$,
+\begin{equation}\label{eq:lovelock}
+ L_m=2^{-m}\,
+  \delta^{a_1 b_1\cdots a_m b_m}_{c_1 d_1\cdots c_m d_m}
+                   \prod_{\nu=1}^m R^{c_\nu d_\nu}{}_{a_\nu b_\nu}.
+\end{equation}
+Here the generalized delta is the determinant of ordinary deltas. Use the convention $R^{ab}{}_{cd}=k\delta^{ab}_{cd}$ on the external block, similarly for the internal block. In physical units each $L_m$ in a dimensionless polynomial denotes $r^{2m}L_m$ and the polynomial in the density carries the overall $r^{-2}$.
+
+Define $[d]_j=d!/(d-2j)!$ if $2j\le d$ and zero otherwise. Put
+\begin{equation}\label{eq:residual}
+       F_m(e,h)=\sum_{j=0}^m\binom mj [e]_j[h]_{m-j} k^j s^{m-j}.
+\end{equation}
+For $P=\sum_{m=0}^5 p_m L_m$ use $F_P(e,h)=\sum_m p_m F_m(e,h)$. Introduce the coefficients
+\begin{align}
+ A_j(P)&=\sum_{m\ge1} m p_m F_{m-1}(4-j,5+j),
+                                              &&0\le j\le2,\nonumber\\
+ C_j(P)&=\sum_{m\ge1} m p_m F_{m-1}(4-j,4+j),
+                                              &&0\le j\le3 .       \label{eq:coeff}
+\end{align}
+
+\begin{lemma}\label{lem:variation}
+On the product the value is $F_P(4,7)$. For a constant coefficient the external and internal mixed stress entries are $F_P(3,7)$ and $F_P(4,6)$, respectively. In a scalar variation of $P$ with respect to the metric each varied curvature term has the same contraction as for $L_1$ multiplied by $A_j(P)$, where $j$ is the number of external indices in the excluded pair. In the first variation of the mixed stress the analogous multipliers are $C_j(P)$, now for an excluded triple including the free index. In particular if all four $C_j$ vanish, the whole mixed stress has zero linearization under arbitrary metric variations.
+\end{lemma}
+\begin{proof}
+The mixed stress has the formula \eqref{eq:lovelock} with an extra free upper and lower index in the generalized delta. For $m=0$ it is $I$ and for $m=1$ it is minus twice the Einstein tensor. To see the general formula, the part of the variation of a curvature with a differentiated connection is a covariant curl. Integrate by parts. Metric compatibility removes the metrics and delta from the derivative, and antisymmetrization on any other curvature gives the differential Bianchi identity. The volume variation contributes $L_m I$. Varying the inverse metric in each remaining raised curvature slot supplies the other $2m$ signed terms of the expansion of the larger delta along its free row. This proves the formula for compactly supported variations. Nonconstant scalar coefficients will be treated by mixed second variations below.
+
+In a product orthonormal frame a background curvature requires equal unordered pairs in one block. Each contraction cancels a factor two from the normalization. Counting ordered distinct indices in each block gives \eqref{eq:residual}, and deletion of one index gives the two stresses. Upon differentiation in mixed indices the generalized delta has constant components. The variation of the raised curvature includes the variation of its metric factors. Choose the varied slot in $m$ ways and contract the others. For a surviving term the sets of free and varied indices above and below agree, as all other pairs already match. Their antisymmetrization is precisely the remaining delta of the Einstein expression. The other slots avoid those indices. They have the residual dimensions in \eqref{eq:coeff}, including when the perturbation mixes the two blocks. This proves the lemma.
+\end{proof}
+
+At $k=1/3,s=1$ take the following two explicit polynomials. The row $m$ gives the coefficient of $L_m$.
+\begin{center}
+\begin{tabular}{crr}
+\toprule
+$m$&$P$&$J$\\
+\midrule
+0&$-5839/2752$&$41123/2064$\\
+1&$-483/5504$&$-195/172$\\
+2&$423/22016$&$419/11008$\\
+3&$-99/44032$&$-9/11008$\\
+4&$217/1056768$&$0$\\
+5&$-83/10567680$&$0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substitution in \eqref{eq:residual}--\eqref{eq:coeff} gives
+\begin{align}
+  F_P(4,7)&=0,\qquad F_P(3,7)=-1,\qquad F_P(4,6)=-2,\nonumber\\
+  (C_0,C_1,C_2,C_3)(P)&=(0,0,-1/2,0), \label{eq:P}\\
+  F_J(4,7)&=0,\qquad (A_0,A_1,A_2)(J)=(0,1/8,-1/12). \label{eq:J}
+\end{align}
+For example as a function of the external curvature $z$ at $s=1$ the first value of $P$ is $9z^2-1$. The radius used in defining the coefficients stays fixed. We will use both the absence of a term linear in $z$ and the presence of its square.
+
+\section{An equal response to every static profile}\label{sec:pair}
+
+Give the ordinary action one canonical real scalar $\phi$ and additional density
+\begin{equation}\label{eq:action}
+       -\tfrac12|\nabla\phi|^2-V(\phi)+a(\phi)P+b(\phi)J .
+\end{equation}
+Choose two distinct points $A,B$ of the scalar line. Choose $c>0$, $\beta=\sqrt{12c}$ and $\mu=2/3$. Prescribe
+\[
+  V=39/2,\quad V'=0,\quad V''=\mu
+\]
+at both points. Set $a,a',a'',b,b',b''$ all zero at $A$. At $B$ use
+\[
+   (a,a',a'')=(c,0,0),\qquad (b,b',b'')=(0,\beta,0).
+\]
+Ordinary polynomial interpolation suffices. For points zero and one, for instance, take $V=39/2+(\mu/2)\phi^2(1-\phi)^2$. Thus the action is fixed once, with one scalar and no additional flux. We label differences $B-A$.
+
+\begin{theorem}\label{th:pair}
+At the common trial metric the two constant scalar backgrounds agree on the entire measurement list of Section~\ref{sec:experiment}. The common fixed-Page density is $22$. Their extra stresses differ by $\Delta\rho=c$, $\Delta\Pi=-2c I_7$. Only $A$ passes the external equation. In fact for every smooth static perturbation $(H,h)$ their relaxed first stress variations satisfy
+\begin{equation}\label{eq:result}
+          \Delta\delta\rho=-2cH,\qquad
+          \Delta\delta\Pi=4cH I_7,\qquad
+          \Delta\delta D=0 .
+\end{equation}
+Consequently even the full second variation of the reduced action between disjoint static sources agrees.
+\end{theorem}
+\begin{proof}
+The scalar and form equations hold at the base point by \eqref{eq:J} and parallelism. The common minimal part has $V=27-3x/2$ and $3k=6-x$ at $x=5$ as in \IIref{121490}{II}. By \eqref{eq:P} the branch difference has zero density value and exactly the stated stress. In particular $D$ and the mixed components agree while the external trace-reversed coefficient differs by $c$. The Legendre value is $39/2+5/2=22$.
+
+First vary the metric with the scalars frozen. An internal variation changes only the internal curvature slots. In Lemma~\ref{lem:variation} these use $C_0,C_1$ and $A_0$, all zero in \eqref{eq:P}--\eqref{eq:J} for the respective expressions. There is no variation of the added stress difference or of $J$ in that direction. For a warp variation the external sectional curvature changes by $-2kH$ and the mixed curvature in each external direction is $-\Hess_7 H$. Write $\Delta=\nabla^i\nabla_i$ for the internal Laplacian, nonpositive. In the next equations a difference between branches is written with indices to distinguish it from the Laplacian. The scalar variation is
+\begin{equation}\label{eq:mixed}
+            \delta J=-24 k A_2(J)H-8A_1(J)\Delta H
+                         =(\mu-\Delta)H .
+\end{equation}
+Indeed the curvature scalar has twelve ordered external pairs and two orders for each of the four external directions against an internal one. In the external mixed stress one external index has already been used. There are six ordered external pairs and three choices of external leg for the mixed pairs. In the internal stress all twelve external pairs remain. The mixed pairs with an internal free index would have coefficient $C_1(P)=0$. Thus
+\begin{align}
+ (\delta\rho_B-\delta\rho_A)_{\rm frozen}
+         &= c\big(12k C_3(P)H+6 C_2(P)\Delta H\big)=-3c\Delta H,\nonumber\\
+ (\delta\Pi_B-\delta\Pi_A)_{\rm frozen}
+         &=-24 c k C_2(P)H I_7=4cH I_7.                     \label{eq:frozen}
+\end{align}
+The ordinary response at fixed Page label is identical. It cancels even if nonlocal.
+
+Next solve the scalar equation. Its static linearization is $\mu-\Delta$ on both branches, strictly positive including on constants. At $B$ the linear source is $\beta\,\delta J$ so the response is exactly $\delta\phi_B=\beta H$. At $A$ the response is zero. The elliptic implicit function theorem, for example on $C^{2,\alpha}$ scalar fields and sufficiently smooth metrics, gives the local static branches. The ordinary electric Bianchi identity fixes $e^{4A_{\rm warp}} f$ to be constant with its value determined by the period. This also varies smoothly. All variations used here are therefore variations along actual static matter solutions.
+
+The scalar part of the stress response must include derivatives of the varying coefficients. Use mixed derivatives of the action on the closed internal manifold. By \eqref{eq:mixed}, for a scalar change $\eta$ the mixed variation paired with the warp test $H'$ is
+\[
+    \int\beta\eta(\mu-\Delta)H'\,\dif V_7
+       = -4\int H'\,\delta_\phi\rho\,\dif V_7 .
+\]
+There is zero mixed variation with $h'$, so $\delta_\phi\Pi=0$. Here neither the scalar gradient stress nor the potential gradient contributes at the constant critical point. Substituting $\eta=\beta H$ gives an extra $-3c(\mu-\Delta)H$ in $\delta\rho$. Adding to \eqref{eq:frozen} gives \eqref{eq:result}. Orthogonality of disjoint supports also kills the metric volume and index contacts in a mixed second derivative. The scalar relaxation has left a local differential response even though its inverse equation is elliptic.
+
+Finally consider a four-dimensional transverse traceless metric perturbation independent of $y$. The only tensor kinetic coefficient of the difference comes from $C_3(P)=0$, and $\delta J$ vanishes since the external scalar curvature has zero first variation on this perturbation. Equivalently the restriction of $P$ to arbitrary four-metrics at fixed internal product is the constant $-1$ plus $3/8$ times the four-dimensional Euler scalar. That scalar has zero local metric equation in four dimensions. The ordinary electric field and the scalar kinetic term supply no additional tensor kinetic term. This proves equality of the massless tensor coefficients.
+\end{proof}
+
+
+\subsection{Four ways to tell the branches apart}\label{sec:separate}
+
+\begin{enumerate}
+ \item Read an overlapping stress variation before trace reversal. For a unit $L^2$ warp test $H$, pairing the change of one seventh of the internal stress trace with $H$ gives difference $4c$. Absolute error below $2c$ separates the branches.
+ \item Measure the scalar response to the same test. Its difference is $\sqrt{12c}\,H$. Freezing this field in a purported measurement of the relaxed response would change the answer.
+ \item Vary the external curvature at fixed internal geometry, allowing matter to relax. One gets $\partial_k(\rho_B-\rho_A)=3c$ at the trial point. Indeed a constant warp multiplies the sectional curvature by $e^{-2H}$. Apply \eqref{eq:result} to the frame density.
+ \item Use an external transverse traceless perturbation with nonconstant internal profile $u(y)$. In the principal term with two internal derivatives the ratio of the coefficients of the full metric equation on $B$ and $A$ is $1-c$. The mixed sectional curvature in this variation is $-\nabla_i\nabla_j u$ times half the external tensor. The metric variation uses $C_2(P)=-1/2$, while the Einstein density has coefficient $1/2$. Thus the ratio is $(1/2-c/2)/(1/2)$. All scalar contractions of the varied curvature vanish for this tensor. Subtract the response for a constant internal profile to remove zeroth order terms. The \IIref{121237}{first nonconstant harmonic} has frequency squared $40$ in these units. This measurement compares coefficients at the trial geometry and makes no use of a particle spectrum for the failing branch there.
+\end{enumerate}
+
+The \WC{462}{differentiated Ward test of WC} is an independent check. The response of $\Pi+2\rho I_7$ agrees and the response to a constant warp differs by $-2c$ in the density. With disjoint probes the full difference in the Ward test is supplied by this constant mode. Dropping it would give the wrong conclusion even though the four-dimensional tensor kinetic coefficients agree.
+
+\paragraph{Solving for the metric.}
+When $c$ is small the failing branch predicts a nearby, genuinely different product solution. Write the internal sectional curvature in the fixed units as $s$ and let the external curvature be $z$. At the fixed Page label the ordinary strength is $5s^7$. Use the parameter $\eta=\sqrt c$, with the interpolating coefficients linear in their prescribed data. At $\eta=0$ the scalar derivative at either point has mass squared $\mu$. The internal equation at a constant critical scalar is
+\[
+             6s=\tfrac29 V+\tfrac53 s^7 .
+\]
+The derivative of its residual at one is $6-35/3\ne0$. It is independent of $z$. The external residual has derivative three in $z$. The product equations and scalar equation therefore have invertible Jacobian in $(s,z,\phi)$ at $\eta=0$. At the trial fields the only nonzero residual for $B$ is $-c$ in the external equation. The implicit function theorem and this triangular Jacobian give
+\[
+           s_B=1+O(c^{3/2}),\qquad
+           z_B=1/3+c/3+O(c^{3/2}),\qquad \phi_B=B+O(c^{3/2}).
+\]
+Here $B$ in the last expression denotes the chosen point on the scalar line. The solution $A$ stays at the trial point. Its bosonic linearization is \IIref{121490}{the gapped quotient calculation} with the extra scalar of mass squared $\mu$ in radius units. We do not infer the full stability of the nearby $B$ solution from the implicit function argument.
+
+\section{Keeping the complete linear spectrum in a second example}\label{sec:kernel}
+
+Replace the full static list by the volume variation and any specified finite list of the linear warp tests of \WC{258}{WC}. Still require equal absolute density, ordinary periods and field, and four-dimensional tensor kinetic coefficient. First we find a polynomial whose value escapes the whole linearized metric equation.
+
+\begin{lemma}\label{lem:kernel}
+For $0<k\le2/3$ and $s=1$ there is a unique polynomial $U=\sum_{m=0}^5 u_m L_m$ with
+\begin{equation}\label{eq:U}
+  F_U(4,7)=1,\qquad F_U(3,7)=F_U(4,6)=0,\qquad
+                        C_j(U)=0\quad (0\le j\le3).
+\end{equation}
+Its local metric equation and the entire linearization of that equation vanish on the product. It has degree five.
+\end{lemma}
+\begin{proof}
+Form the $4\times5$ matrix of the four $C_j$ on $L_1,\ldots,L_5$ at the given product. Let $v_m$ be $(-1)^{m-1}$ times the determinant after deleting column $m$. With $D(k)=5k^3-21k^2+35k-35$ the residual polynomials \eqref{eq:residual} give
+\begin{align}
+ \sum_m v_m \big(F_m(3,7)-F_m(4,6)\big)&=0,\nonumber\\
+ d=\sum_m v_m \big(F_m(4,7)-F_m(3,7)\big)
+                     &=-1834588569600\,k^2 D(k).                \label{eq:minor}
+\end{align}
+These determinant identities follow by expansion, also given in the companion checker. The last expression is nonzero in the stated interval since $D(k)<0$ there. Thus the matrix has rank four. Set $u_m=v_m/d$ for $m\ge1$ and $u_0=-\sum_{m\ge1}u_m F_m(3,7)$. This proves the equations and uniqueness. In particular
+\begin{equation}\label{eq:top}
+                 u_5=\frac{5k^3-20k^2+29k-16}{552960\, k^2 D(k)}
+                          >0 .
+\end{equation}
+The numerator increases to a negative value on this interval. Apply Lemma~\ref{lem:variation} including the mixed slots. The stress itself vanishes, so changing the index placement introduces no further variation.
+\end{proof}
+
+At fixed internal metric the restriction of $U$ to an arbitrary four-metric is exactly its four-dimensional Euler scalar divided by $24 k^2$. Indeed the constant and linear Einstein terms in that restriction vanish by $F_U(3,7)=C_3(U)=0$, and evaluation on the space form gives the remaining coefficient. This explains why the action value can be nonzero without a local tensor equation. The extra conditions in \eqref{eq:U} deal also with internal and mixed fluctuations that the four-dimensional observation alone would miss. The term is not topological on general eleven-metrics.
+
+\begin{theorem}\label{th:finite}
+For any fixed finite list of the linear warp probes of WC there is one enlarged action with a flat and a positive-curvature branch. At the common positive trial curvature they agree on those probes, the volume reading, the retained equations, the ordinary field and both periods, the four-dimensional tensor coupling and the absolute fixed-Page density. At their own curvatures both have the bosonic linear mass bound of WC. The disjoint pressure probe of WC distinguishes them.
+\end{theorem}
+\begin{proof}
+Use the \WC{258}{finite-list construction} with ordinary $x_0=3$ and one additional seven-form of fixed nonzero period. Let $x$ include both energies in the convention of WC. The two constant branches have $x_A=6,\ x_B=6-\delta$, $V=27-3x/2$ and require $3z=6-x$, with $\delta>0$ small. Their fixed-Page densities are $27-x$, differing by $\delta$. Use the positive trial point $k=\delta/3$. Add to the Lagrangian the term
+\[
+                             \delta\,\chi(\phi) U .
+\]
+Here $U$ is the polynomial of Lemma~\ref{lem:kernel} designed at this one $k$, and $\chi$ has values zero and one at $A$ and $B$, respectively, with vanishing gradient and Hessian at both. Such a polynomial is obtained by composing a linear coordinate separating the points with $10t^3-15t^4+6t^5$ on values zero and one.
+
+The added term subtracts $\delta$ from the prescribed density only on $B$. It changes no retained first response at the trial metric, by \eqref{eq:U} and the two scalar jets. On the positive solution its whole metric linearization vanishes. On the flat solution its coefficient, first derivative and second derivative all vanish. Consequently the \WC{226}{complete linear mass test} is preserved on each solution. In particular all propagating bosonic squared masses other than the graviton and three gauge vectors are at least $2/r^2$, with strict massive spin-two Higuchi inequality. The ordinary histories at a prescribed metric coincide with the same ordinary initial conditions. The disjoint pressure response still reads $x$ by \WC{445}{WC} since the added linearization is zero. This is why Theorem~\ref{th:pair} required a different example.
+\end{proof}
+
+For a numerical instance use the \WC{316}{two exact probes at $40,112$}, $\delta=(\sqrt{2506}-47)/99$. The common absolute density is now $21$. The positive trial misses the flat equation by $\delta$ in the dimensionless external trace-reversed coefficient. Either the disjoint pressure or the shell at $216$ exposes the difference.
+
+\paragraph{Price of the absolute adjustment.}
+Within the conditions \eqref{eq:U} one cannot perform this adjustment with a Lovelock action of degree at most four. In physical units the difference in the fifth-order coefficient is $\delta r^8 u_5$ and for $k=\delta/3\downarrow0$,
+\[
+                        \delta r^8 u_5
+                              \ \sim\ \frac{r^8}{134400\,\delta}.
+\]
+Thus a fixed microscopic bound $C\ell^8$ on that difference excludes this construction at sufficiently large $r/\ell$ and small $\delta$. We have fixed one action at one chosen radius and finite list. Removing the four-dimensional Euler contribution from the prescribed value at fixed internal metric would also undo the matching. See \IIref{10365}{the Euler warning in II}.
+
+
+\section{One joint record for the charge and the pressure}\label{sec:joint}
+
+Return to the first pair in Theorem~\ref{th:pair}. We now put an odd readout on the same two branch labels, which are the only classical alternatives in this experiment. We describe exactly how far this bridges the two tests.
+
+Work on the frozen, prescribed-metric sector at the common trial point. Give the scalar two sectors labelled by its constant values. The additional response fields used to compute the static derivatives are relaxed as before. The readout itself does not vary the metric or excite those fields. Use the fixed-Page value $h=22$ in the normalization of Section~\ref{sec:experiment} and a dimensionless factor $\eps>0$ as in \IIref{24}{the compact test}. Postulate that the measured square of the total charge on this sector is $\eps h$. This is a stronger calibration than access to normalized returns alone. We do not derive it from supergravity. A static finite Clifford register with Hamiltonian $hI$ in these units gives an exact representation. We specify no square law on the propagating scalar and graviton fluctuations.
+
+Use the scalar Laplacian $K=-r^2\Delta_7$ on $Y_r$, with volume normalized to one, and let $P_*$ be its spectral projection through eigenvalue $216$. The eigenvalues $40,112,216$ all occur by \WC{316}{the invariant harmonics in WC}. Use the real Hilbert space of projected profiles and two orthogonal copies of it with Hermitian Clifford fields $\gamma_0,\gamma_1$. Thus
+\[
+  \tfrac12\{\gamma_i(u),\gamma_j(v)\}=\delta_{ij}(u,v)I.
+\]
+Use the normalized trace state in the finite Clifford space, independently in either sector. Define the measured common reference and the charge at a real profile $f$ by
+\begin{align}
+ v(f)&=\sqrt{\eps h}\,\gamma_0(P_* f),\nonumber\\
+ q(f)&=v(f)+\sqrt\eps\,\gamma_1\big(p_\phi(K)P_* f\big),
+                                      \qquad p_\phi(0)=0.             \label{eq:q}
+\end{align}
+Here $p_\phi$ is a real polynomial in the Laplacian with coefficients fixed functions of the scalar in \eqref{eq:action}. The added term has zero integral and can be written as a divergence since the polynomial is divisible by $K$. All operations are conserved on the static sector and $q(1)=v(1)$, with the required total square. There is no new freely switchable branch sign. We can take $p_\phi=p_A+(a(\phi)/c)(p_B-p_A)$ using the very coefficient of $P$ in \eqref{eq:action}.
+
+\begin{theorem}\label{th:joint}
+There are two nested smooth masks $f_-,f_+$ on $Y_r$ with disjoint transition regions, and a single readout \eqref{eq:q}, for which the records of Theorem~\ref{th:pair} also agree on the following observations:
+\begin{itemize}
+ \item arbitrary words, including adjoints, in the common references $v(f)$, the total charge and either one of $q(f_-),q(f_+)$, with repetitions allowed,
+ \item products with the disclosed static metric readings, the fixed-Page value and independent prescribed-metric ordinary histories on any common preparation.
+\end{itemize}
+Writing $M=\tfrac12\langle\{q(f_-),q(f_+)\}\rangle$, the values on $A,B$ can be prescribed as $\eps m$ and $\eps(m+1)$ for any fixed real $m$. At the same time their missing pressures $\rho-\tr\Pi$ differ by $15c$. The interpolation of the two branch records has just one mixing weight for both tests.
+\end{theorem}
+\begin{proof}
+For $j=1,2,3$ let $a_j,b_j$ be the projections of $f_-,f_+$ onto the full eigenspaces at $40,112,216$, respectively. We need the three rows
+\[
+       R_j=\|a_j\|^2,\qquad S_j=\|b_j\|^2,\qquad T_j=(a_j,b_j)
+\]
+to make a nonsingular $3\times3$ matrix and the row $T$ to have both signs.
+
+To choose the masks, take the real projection kernels of the first two eigenspaces. Choose a point $x$ where both diagonal kernels are positive. This is possible by analyticity and nontriviality. As functions of the other point their inner product is zero and their product is positive near $x$, so the product is negative at some $y\ne x$. Take $f_-$ to be a smooth cutoff in a small ball about $x$, equal to one on a smaller ball. Take $f_+$ to be one minus such a cutoff about $y$, with disjoint balls. By continuity and orthogonality to constants, $T_1,T_2$ have opposite signs. Both profiles lie between zero and one, with the outer identically one near the support of the inner.
+
+Arbitrarily small smooth changes supported strictly inside the transition regions vary the three projected vectors for each profile in an open set of their direct sum. Indeed an orthogonal annihilator would be a finite real analytic sum of eigenfunctions vanishing on an open set, hence zero. Choose a finite list of smooth variations realizing a basis and take their amplitudes small enough to preserve both bounds and signs. The determinant is a nonzero polynomial in the two lists of projection coordinates. For example abstract pairs of coordinates $(1,0),(0,1),(1,1)$ on unit directions in the three spaces give nonzero determinant. Thus the nonsingularity condition can be imposed at the same time as the signs.
+
+Let $d$ solve $R\cdot d=S\cdot d=0,\ T\cdot d=1$. Choose a vector $w$ with each entry greater than $|d_j|$ and
+\[
+                     T\cdot w=m-h(P_* f_-,P_* f_+).
+\]
+This is possible by increasing an entry of the appropriate sign. Interpolate $p_A,p_B$ at the three positive eigenvalues with values $\sqrt{w_j},\sqrt{w_j+d_j}$ respectively and zero on every other eigenvalue in the projected list. This completes the single operator prescription. Its two separate squared lengths agree by the two orthogonality equations. The mixed products differ by $\eps$ and have the stated values.
+
+For each allowed single cut there is an orthogonal transformation of the second Clifford space carrying its improvement vector on $A$ to the corresponding one on $B$. It fixes the first copy pointwise and induces a trace-preserving star automorphism. Hence all the listed histories agree. The two transformations cannot be used simultaneously, since that would preserve the mixed product. Adjoining common scalar readings and the same ordinary experiment preserves the equality. Every table is a Gram table of operators on these spaces, so positivity and consistency upon truncating words hold at every length.
+\end{proof}
+
+For example let $F=\eps m$ be an independently specified target and put $b_0=(\rho-\tr\Pi)_A$. Among mixtures of these two records the exact line is
+\[
+       M=F+\eps t,\qquad \rho-\tr\Pi=b_0+15ct,\qquad 0\le t\le1 .
+\]
+Only $t=0$ satisfies the withheld external equation at the trial metric. The construction can also place the target on the failing branch by changing $m$. A square measurement on $(f_-+f_+)/2$ has endpoint separation $\eps/2$. Its absolute error must be below $\eps/4$ to guarantee separation on that single reading. The normalization of the target is adjustable in this readout class. The construction supplies no calculation of the geometric flux $M_i-Z_i$ of \Iref{13249}{I.(126)}.
+
+\subsection{An explicit smooth pair and exact Gram tables}\label{sec:tables}
+
+Here is an instance with the target read from the two common references themselves. On the unit cover in $\C^4$ put
+\[
+     z=|z_1|^2+|z_3|^2-|z_2|^2-|z_4|^2 .
+\]
+The diagonal generator of $\Gamma$ fixes $z$, and the signed cycle negates it. Thus even functions of $z$ descend. The two four-real-dimensional blocks have squared lengths with the beta$(2,2)$ law on the sphere. Hence $|z|$ has density $3(1-z^2)/2$ on $[0,1]$. Restriction of the positive scalar Laplacian gives $-4(1-z^2)\partial_z^2+16z\partial_z$. The functions $G_j(z)=C_{2j}^{3/2}(z)$, in Gegenbauer notation, have eigenvalues $4j(4j+6)$. They span the respective components for our profiles by completeness of even polynomials for this weight. Equivalently their lifts are invariant under the rotations of both blocks and their interchange, which commute with spectral projection on the cover.
+
+Let $U_i$ be independent uniform variables on $[-1,1]$ and $Y=\sum_{i\ge1}2^{-i}U_i$. Its characteristic function is the product of the corresponding sinc functions. Using arbitrarily many fixed initial factors gives rapid decay at infinity, so its density is smooth and supported on $[-1,1]$. Take the two cutoffs
+\[
+       f_-=\Pr\{|z|>3/4+Y/32\},\qquad
+       f_+=\Pr\{|z|>1/4+Y/32\}.
+\]
+These are deterministic functions obtained by averaging. They have separated transitions and flat plateaux. For $l=3/4,1/4$ their moments against $G_j$ for $0\le j\le3$ are
+\[
+        I_j(l)=\E\int_{l+Y/32}^1 G_j(z)\tfrac32(1-z^2)\,\dif z .
+\]
+All are rational. Indeed $Y$ has the law of $(U_1+Y')/2$ for an independent copy $Y'$. Hence $m_0=1$ and
+\[
+       m_n=\E Y^n=\frac{1}{2^n-1}
+          \sum_{\substack{0\le i<n\\n-i\ \mathrm{even}}}
+                              \binom ni \frac{m_i}{n-i+1} .
+\]
+Divide $I_j(3/4)^2,I_j(1/4)^2,I_j(3/4)I_j(1/4)$ by $\|G_j\|^2$ to get the rows $R,S,T$ for $1\le j\le3$. Their determinant is greater than $7/100000$. Take
+\[
+       w=\big(-32(T_2+T_3)/T_1,\,32,\,32\big).
+\]
+In this instance it suffices that $w,w+d$ are positive, which the exact arithmetic verifies. The two columns are approximately $(19.444,32,32)$ and $(27.038,15.280,41.904)$. By construction $T\cdot w=0$. In units of $\eps$ the reference contact and the two mixed values are
+\[
+          h(P_* f_-,P_* f_+)=1.733767\ldots,\qquad
+          M_A/\eps=1.733767\ldots,\qquad M_B/\eps=2.733767\ldots .
+\]
+For $c=1/100$ the pressure difference in radius units is $3/20$. No choice of $c$ is needed for the exact charge entries. The companion \texttt{check\_static\_branches.py} verifies the curvature identities, all rational moment calculations and the positive definiteness of \texttt{static-branch-A.csv} and \texttt{static-branch-B.csv}. In the order total, two references, two cuts, only the last off-diagonal pair differs.
+
+\paragraph{An exact locality attack.}
+In an unprojected equal-time graded-local realization with a linear charge density one has
+\[
+       \{q(f_-),q(f_+)\}=\{q(f_-),q(1)\}
+\]
+because $f_-$ and $1-f_+$ have separated supports. In particular, the stated joint failure would be impossible with that property and access to the total charge in the same run. Our sharp spectral projection violates precisely that property. With fixed smooth masks and fixed polynomials, extending the projection to increasing cutoffs makes the discrepancy decrease faster than any inverse power of the cutoff. Indeed before projection each polynomial is a local differential operator annihilating constants, so the improvement cross term vanishes, and the spectral tails of both smooth functions have that decay. This pair establishes a finite resolution ambiguity. It gives no uniform continuum ambiguity. A related \GR{155}{ground-state construction on the nonlinear Gauss space} keeps the interacting total charge with different hypotheses on the improvements.
+
+\paragraph{What the joint test leaves open.}
+The classical branches and the projected register implement one common assignment and one common statistical choice in the specified experiment. The register is an additional readout model. There is no quantization of the fluctuating metric, no derivation of a microscopic current on the quotient and no reason to assign its frozen total square to the full Hilbert stress. If one instead measures a positively weighted average of the absolute Hilbert energy at the product, the difference $c$ is immediately visible. With the retained internal equation fixed, the Ward identity makes this true on a connected warped geometry as well: the surviving density difference is a constant times $e^{-2A_{\rm warp}}$. An identification of that calibrated average with a measured charge square would rule out the mismatch. This is an additional physical law to establish.
+
+\end{document}

@@ -1,0 +1,362 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={A Hidden Ground Pair and the Returning Modes},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{A Hidden Ground Pair and the Returning Modes}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EL}[2]{\href{https://github.com/Jason1649/Math/blob/0ed404fda5c058abbd26985cd7e2e51fb2f887a0/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Measurements-on-the-Projected-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\ST}[2]{\href{https://github.com/Jason1649/Math/blob/81e0fe0087aaa7271147882fcdc3ae7dd309a653/research/arithmetic-to-physics/de-sitter-witnesses/Two-States-of-the-Four-Cut-Regulator.tex\#L#1}{#2}}
+\newcommand{\REs}[2]{\href{https://github.com/Jason1649/Math/blob/aa0dc6a30aea5b4ee5f9edb697b83e22b8155dc7/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Energy-with-Restored-Modes.tex\#L#1}{#2}}
+\newcommand{\CO}[2]{\href{https://github.com/Jason1649/Math/blob/55f83b3cf17b0119ee64cedc46f685c5228d59c6/research/arithmetic-to-physics/de-sitter-witnesses/Coexact-Probes-at-One-Spatial-Cutoff.tex\#L#1}{#2}}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\JJ}{\mathcal J}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Sp}{\mathfrak S}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\jb}[2]{\{#1,#2\}}
+\newcommand{\lc}{\lambda_C}
+\newcommand{\C}{\mathbb C}
+\newcommand{\NR}[2]{\href{https://github.com/Jason1649/Math/blob/c049af05ea192f75a3c17bafd5b7961a488835cc/research/arithmetic-to-physics/de-sitter-witnesses/What-Nonlinear-Electric-Response-Determines.tex\#L#1}{#2}}
+\newcommand{\OD}[2]{\href{https://github.com/Jason1649/Math/blob/17e52a393ce2bff48caced655c5f4d0986f3d08f/research/arithmetic-to-physics/de-sitter-witnesses/An-Odd-Charge-on-the-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\AAc}{\mathcal A}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Id}{\mathrm{Id}}
+\newcommand{\so}{\mathfrak{so}}
+\newcommand{\oplusdot}{\mathbin{\dot+}}
+\newcommand{\TD}[2]{\href{https://github.com/Jason1649/Math/blob/050c1a01c15d187ca50aabc66e6137d1d68a9144/research/arithmetic-to-physics/de-sitter-witnesses/Only-Transverse-Electric-Drives.tex\#L#1}{#2}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\eps}{\epsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ODg}[2]{\href{https://github.com/Jason1649/Math/blob/e2d4abdc8b979caf5b8127924b2895c448df88bc/research/arithmetic-to-physics/de-sitter-witnesses/An-Odd-Charge-on-the-Gauss-Space.tex\#L#1}{#2}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\UU}{\mathcal U}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct two ground vectors of the same interacting first-shell supercharge on a ten-torus, in the same parity sector, with equal scale derivative. Every electric history agrees. Even when each of two nested charge readings is interleaved arbitrarily with the common reference and the electric operations, the histories agree until both readings are used in one run. Their real mixed products differ by $\epsilon$ against a target accuracy of order $\epsilon^2$. The improvement is a specified conserved operator density on the projected space. No microscopic local supercurrent is assumed. A grading of the first-shell operator forces exact zero energy at every coupling. At the second shell the hiding mechanism disappears. For every larger full ball we prove that nonlinear transverse drives see the entire even Clifford algebra. Thus two states passing those stronger experiments cannot disagree on a fixed even charge product in this representation.
+\end{abstract}
+
+\section{One action and two tests}\label{sec:setup}
+
+The \IIref{33}{mixed test in The Compact Charged State}, or II, requires $C_{-+}=F_i+O(\eps^2)$ on one state, with $\eps=r^{-3}$. Agreement of separate histories leaves open how two operations act on the same preparation. We test this in the \OD{170}{canonical extension of An Odd Charge on the Gauss Space}, abbreviated OC. That extension imposes a first-order total charge with a square law and an affine response to closed electric sources. These are additional hypotheses. We keep the square and its metric derivative, and specify precisely the extra hypotheses on the two cut charges.
+
+Use a flat cubical ten-torus of radius one in dimensionless units, all three-form polarizations at integer labels $|m|\le N$, zero background, zero periods and zero canonical harmonic momentum. Put $T$ equal to the transverse list and $S$ to the closed list, including the $120$ constant triples. Let $p=-i\nabla_X$ on $L^2(T)$ and $A=(\dif^*\dif)^{1/2}|_T$. For $a\in T\oplus S$ let
+\begin{equation}\label{eq:connection}
+ B_a(X)=\int X\wedge(Ta/3+Sa/2)\wedge\dif X,\qquad
+ P_T=p-gB_T,\quad P_S=-gB_S,\quad g>0.
+\end{equation}
+Projections are taken after the indicated products. All relative signs use the order $T,S$ for the electric list. Use a minimal complex Clifford module for the real space
+\[
+                         \EE=T\oplus S\oplus\eta T .
+\]
+The notation $\eta T$ denotes a second copy of $T$. Write $C_i,C_s,\eta_i$ for the Hermitian generators. Different orthonormal directions anticommute and each squares to one. The total dimension of $\EE$ is even. The spin grading is chirality. Use
+\begin{align}
+ E&=C_T\cdot P_T+C_S\cdot P_S,\qquad M=\eta\cdot AX,\qquad
+ D=E+M,\quad Q=D/\sqrt2,\quad H=Q^2,\nonumber\\
+ H_t&=(e^{-2t}E+e^t M)^2/2,\qquad
+ \Pi(\psi)=\langle\psi,H'_0\psi\rangle-2\langle\psi,H\psi\rangle .
+                                                          \label{eq:scale}
+\end{align}
+The square and derivative are those of \ODg{280}{OC}, with the spatial list held fixed. In particular no spin contribution is dropped. By \OD{184}{the Clifford square},
+\begin{equation}\label{eq:spin}
+ H= \tfrac12(P^2+|AX|^2)I + V_0+V(X),\quad
+ 2V_0=-i\sum_{i,j\in T} C_i\eta_j A_{ji},\quad
+ 2V(X)= i\sum_{a<b} C_a C_b\,g\int a\wedge b\wedge\dif X .
+\end{equation}
+The sum includes all electric directions. We will use the \TD{84}{transverse response theorem} for precisely this affine matrix interaction.
+
+\section{Exact zero energy on the first shell}\label{sec:index}
+
+Take $1\le N<\sqrt2$. There are $20\cdot84=1680$ real transverse directions and $20\cdot36=720$ nonconstant closed directions. Denote the latter space by $S_e$ and the harmonic space by $S_h$. No three nonzero labels in this list sum to zero. Hence
+\begin{equation}\label{eq:inactive}
+                     B_T=0,\qquad B_{S_e}=0 .
+\end{equation}
+The harmonic coupling is nonzero. In each sine and cosine pair it is bilinear between the two standing phases. For instance choose two complementary triples among the nine legs perpendicular to a fixed momentum after reserving three for the harmonic test. A cosine on one and sine on the other have a nonzero constant wedge with the differential. Thus this list includes a quartic potential and a linear spin interaction for every $g>0$.
+
+\begin{theorem}\label{thm:index}
+At every real $g$ on the first shell,
+\[
+                \dim\ker D(g)\ge 2^{420}.
+\]
+There is equality at sufficiently small $|g|$. Every ground vector satisfies $H\psi=0$ and $\Pi(\psi)=0$. In particular the first alternative of the \ODg{318}{pressure dichotomy in OC} holds here.
+\end{theorem}
+\begin{proof}
+Use the \ODg{352}{exterior representation of the transverse spin} with $C_i=c_i+c_i^*$, $\eta_i=i(c_i-c_i^*)$ and $C_s=(-1)^{N_c}\otimes\beta_s$. Let $R$ fix all cosine coordinates and negate all sine coordinates. Lift it by pullback on the oscillator variables and the exterior action on the transverse spin, acting trivially on the closed spin. Call this lift $\widehat R$. It commutes with the free $D(0)$ because $R$ commutes with $A$ and rotates both transverse Clifford lists with the corresponding coordinates. It negates $C_S\cdot B_S(X)$ by the standing-phase observation. Consequently the involution
+\begin{equation}\label{eq:index}
+              J=(-1)^{N_c}\widehat R,\qquad J D(g) J=-D(g)
+\end{equation}
+works at every coupling. Here the transverse parity $P_c=(-1)^{N_c}\otimes I$ is different from total spin parity. In particular $P_c C_s=C_s P_c=I\otimes\beta_s$ for the closed generators, whereas $P_c$ anticommutes with $C_i,\eta_i$ on the transverse list. Thus there is just one sign reversal on each summand of $D$. On the free kernel it is $+I$, since the oscillator Gaussian and transverse exterior vacuum are fixed. The free kernel has the full remaining Clifford multiplicity $2^{(720+120)/2}$.
+
+Here are details ensuring that the signed count cannot be lost at large oscillator occupation. The self-adjoint realizations have common compactly supported smooth core by \OD{213}{OC}. For $g$ in any compact interval, the square and \eqref{eq:inactive} give the uniform bound
+\[
+          \|\nabla u\|^2+\||X|u\|^2
+                        \le C(\|D(g)u\|^2+\|u\|^2).
+\]
+Indeed $|g B_{S_h}|^2$ is nonnegative and the spin matrix grows at most linearly in $|X|$. This makes the resolvents at $i$ collectively compact by local Rellich and the tail bound. Convergence on the common core implies strong resolvent convergence by testing on $(D(g)-i)$ of the core. The same holds at $-i$. These imply norm resolvent continuity. Otherwise take unit inputs converging weakly along a subsequence. Collective compactness gives a strong limit of the outputs, which testing against the adjoint resolvent identifies with the limiting resolvent of the weak limit. Compactness of the latter gives a contradiction.
+
+About any fixed coupling choose a small symmetric spectral interval around zero with endpoints off spectrum. The finite spectral projection varies continuously in norm nearby and commutes with $J$. The trace of $J$ there is an integer and locally constant. Nonzero opposite eigenvalues contribute zero because $J$ exchanges them. Thus the trace on the kernel itself is constant over the real line and equals $2^{420}$. Near zero the whole interval has that rank if chosen sufficiently small. Finally $D\psi=0$ makes the quadratic form derivative in \eqref{eq:scale} vanish. The same argument works on the whole ground space, including its off-diagonal matrix elements.
+\end{proof}
+
+
+\section{The two preparations}\label{sec:pair}
+
+Choose five orthogonal real sine-cosine planes in $S_e$ at one unit axis. This uses five of its $36$ exact polarizations, with arbitrary fixed phases. Write $c_1,\ldots,c_{10}$ in this section for the corresponding Hermitian Clifford generators, in successive pairs. These are different from the exterior annihilators in the proof above. By \eqref{eq:inactive} they anticommute with $Q$ and commute with every $P(a)$ and $H_t$. Put
+\begin{align}
+ K&=i c_5 c_6,\qquad K'=i c_7 c_8,\qquad p_\pm=(I\pm K)/2,\nonumber\\
+ U&=c_1,\qquad V=c_1 p_++c_3 p_-,\qquad Z=c_9 . \label{eq:UV}
+\end{align}
+These $U,V,Z$ are odd Hermitian involutions, anticommute with $Q$, and satisfy
+\[
+             UZ+ZU=VZ+ZV=0,\qquad (UV+VU)/2=p_+ .
+\]
+No additional spectator spin has been appended to the charge representation.
+
+\subsection{One linear density and its common reference}\label{sec:density}
+
+Take two smooth nested cutoffs $f_-,f_+$ with disjoint transition zones. Choose nonnegative smooth unit-mass densities $\rho_0,\rho_1,\rho_2$ with supports in the three plateaux where $(f_-,f_+)$ take the values $(1,1),(0,1),(0,0)$ respectively. Put $b_j(f)=\int f\rho_j$. For fixed $a\in\R$ set
+\begin{align}
+ q_{\rm ref}(f)&=\sqrt\eps\,\big(b_0(f)Q+a(b_0(f)-b_2(f))Z\big),\nonumber\\
+ q(f)&=q_{\rm ref}(f)+\sqrt\eps\,\big((b_0(f)-b_1(f))U+
+                                  (b_1(f)-b_2(f))V\big). \label{eq:density}
+\end{align}
+Here we absorb the fixed units in \IIref{30}{the normalization of II} into the unnormalized operators. Take $r>0$ with $\eps=r^{-3}$ independently of the fixed spatial list. The same linear map applies to all profiles. It has $q(1)=q_{\rm ref}(1)=\sqrt\eps Q$, so the unnormalized total square is exactly the chosen Hamiltonian. All terms are conserved. The added densities have zero integral and are spatial divergences of smooth operator fields, for example by the mean-zero scalar Poisson equation. Conservation of this static density also holds with zero spatial current.
+
+The two cuts and their common reference read
+\[
+     q_-=\sqrt\eps(Q+aZ+U),\qquad q_+=\sqrt\eps(Q+aZ+V),
+       \qquad q_{\rm ref}(f_\pm)=\sqrt\eps(Q+aZ).
+\]
+The operators are specified on the same physical Gauss quotient. The finite-dimensional improvements preserve its prescribed momenta and periods. Their boundedness gives self-adjoint charges on the domain of $Q$. They are assigned as zero-integral additions to a smeared density. This construction establishes neither spacelike anticommutativity nor the dressing and current law of a microscopic local supergravity charge.
+
+\begin{theorem}[One ground preparation passes the mixed comparison]\label{thm:pair}
+There are two pure ground preparations $\psi_+,\psi_-$ of the same parity and the same scale derivative which agree in each of these two experiments at all lengths:
+\begin{enumerate}
+ \item use arbitrary electric operations, the dynamics, the total charge, the common reference and $q_-$, with adjoints and arbitrary intervening operations from this list,
+ \item use the same operations with $q_+$ in place of $q_-$.
+\end{enumerate}
+The metric family \eqref{eq:scale} may also be included. The statements hold for bounded functions of the specified self-adjoint observables, and for products on their common smooth domain. Yet
+\begin{equation}\label{eq:gap}
+ \begin{array}{c|cccc}
+       &\langle q_-^2\rangle&\langle q_+^2\rangle&
+         \langle q_{\rm ref}(f_\pm)^2\rangle&
+                   \tfrac12\langle q_-q_++q_+q_-\rangle\\ \hline
+  \psi_- &(a^2+1)\eps&(a^2+1)\eps&a^2\eps&a^2\eps\\
+  \psi_+ &(a^2+1)\eps&(a^2+1)\eps&a^2\eps&(a^2+1)\eps
+ \end{array}
+\end{equation}
+In particular the independently read reference square agrees with the mixed value on just one member of the pair.
+\end{theorem}
+
+\begin{proof}
+Use the even unitaries
+\[
+              S_0=c_5c_7,\qquad
+              L_0=(c_1-c_3)(c_2-c_4)/2 .
+\]
+Conjugation by $S_0$ reverses both $K,K'$ and fixes $U,c_3,Z$. Conjugation by $L_0$ interchanges $c_1,c_3$ and $c_2,c_4$, fixes the selectors and fixes $Z$. Both unitaries commute with each other, with $Q$ and with all the common operations, since each has even degree in the inactive Clifford directions. More explicitly $S_0$ fixes $q_-$ and $S_0 L_0$ fixes $q_+$.
+
+The ground space contains a nonzero subspace with $K=1,K'=-1$. In fact it is nonzero by Theorem~\ref{thm:index} and multiplication by individual inactive generators takes the joint eigenspaces into one another. Choose a unit vector $\psi_+$ there diagonalizing chirality and $L_0$, which commute and preserve the subspace. Let $\psi_-=S_0\psi_+$. It has the same chirality, reversed selector signs and the same energy. For the first experiment conjugate by $S_0$. For the second conjugate by $S_0 L_0$, which maps the initial vector to the same final ray. This proves the full agreement, including unbroken histories in each experiment. Repeating it on any pair of words gives equality of their Gram entries. The compensating plane makes $K+K'=0$ throughout these two preparations. In particular reversing the two selectors does not change their summed translation spin at the chosen momentum.
+
+Finally the separate squares are $\eps(H+a^2+1)$ and the mixed operator is $\eps(H+a^2+p_+)$. The real contacts of both with the reference equal $\eps(H+a^2)$. Use $H\psi_\pm=0$ to get \eqref{eq:gap}.
+\end{proof}
+
+\paragraph{A measurable distinction and a price.}
+The additional single profile $(f_-+f_+)/2$ has square expectations differing by $\eps/2$. If the separate squares are exact, absolute error less than $\eps/4$ in this extra reading separates the two values. Direct access to $K$ also breaks the pair. For the reference comparison of \IIref{103974}{II}, we have $C=L=a^2\eps$ and the mean norm square $U_{\rm norm}=(a^2+1)\eps$. Thus the upper norm allowance fails at order $\eps$, exactly where the mixed ambiguity occurs. The squared difference of the charges is $2\eps$ on $\psi_-$ and zero on $\psi_+$. The preparation with the calibrated mixed product need not have a small difference square. This example works also at $a=0$, where the reference square is fixed by the energy. At $a=1$ both the reference and the discrepancy are of first order in $\eps$. Mixtures give every value between the displayed endpoints with the same separate histories.
+
+The reference square here is a controlled calibration. We have not identified it with the geometrically calibrated $M_i-Z_i$ in I.(126). The two separate readings supplemented with all electric operations cannot enforce that identification. A physical current prescription forbidding \eqref{eq:density}, an uninterrupted mixed measurement or the additional norm bound would change the test. The common scale insertion vanishes, so neither state supplies the positive missing pressure.
+
+
+\section{Which spin degrees return with the modes?}\label{sec:visibility}
+
+We now attack the construction with the same normalized charge and the larger full Fourier list. Let $\AAc$ be the spin algebra of \TD{75}{Only Transverse Electric Drives}, generated by the linear coefficients of $V(X)$ under the constant $V_0$ evolution. Let $\Cl^0(U)$ denote the complex even Clifford algebra of a real subspace $U\subset\EE$, in the chosen representation.
+
+\begin{theorem}\label{thm:spin}
+For the full balls on the ten-torus, at any $g\ne0$,
+\begin{equation}\label{eq:visible}
+ \AAc=
+ \begin{cases}
+   \Cl^0(T\oplus S_h\oplus\eta T),&1\le N<\sqrt2,\\
+   \Cl^0(\EE),&N\ge\sqrt2.
+ \end{cases}
+\end{equation}
+Consequently at every $N\ge\sqrt2$, equality on the \TD{84}{all-order retarded experiments} with transverse electric fields forces equality of every fixed even polynomial reading on finite spectral preparations. For parity-preserving normal states, equality of the \TD{84}{driven distributions} forces equality of states.
+\end{theorem}
+
+Indeed in the minimal even-dimensional Clifford representation all even matrices are exactly the full matrices on the two separate chirality spaces. This follows by counting the linearly independent even Clifford monomials, or using the exterior model. The scalar degrees and these matrices together give the entire parity-preserving algebra. The charge product is even. The theorem makes no assertion that a given ground vector continues through a change of cutoff. It rules out any pair with the indicated stronger ambiguity in the larger theory.
+
+\subsection{The rotation algebra to be generated}\label{sec:rotations}
+
+Identify real skew matrices with bivectors $x\wedge y$ by the inner product, with the convention $z\mapsto x(y,z)-y(x,z)$. Clifford commutation of $i C(x) C(y)$ for orthogonal $x,y$ gives this rotation bracket up to a common nonzero factor. The constant spin matrix pairs each direction of $T$ with its copy in $\eta T$ at angular frequency $|m|$. This follows from $[C_i\eta_i,C_i]=-2\eta_i$ and \eqref{eq:spin}. Write $D_0$ in this section for that skew generator on $\EE$, zero on $S$. For $v\in T$ use the skew matrix on $T\oplus S$ with entries
+\[
+                      F_v(a,b)=\int a\wedge b\wedge\dif v .
+\]
+Extend by zero on $\eta T$. A common nonzero factor $g$ plays no role in the generated algebra. Let $\mathfrak g$ be the real Lie algebra generated by all these bivectors and closed under the derivation $[D_0,\,\cdot\,]$. We do not assume access to $D_0$ itself. Every corresponding Clifford bivector lies in $\AAc$ by finite-dimensional differentiation and commutation. It suffices to obtain all rotations of the spaces displayed in \eqref{eq:visible}. The reverse inclusions follow at once from the generators and \eqref{eq:inactive}.
+
+We will use two elementary operations.
+\begin{enumerate}
+ \item If rotations between every vector of two nonzero orthogonal spaces are known, their brackets give every rotation of the direct sum. More generally two such full rotation algebras on spaces sharing a direction generate the rotations on their sum. Take a common unit vector, bracket rotations through it, and use bilinearity on its orthogonal complement.
+ \item Suppose $\so(U)$ is known, $\dim U\ge3$, and a skew matrix $F$ is known. Then the Lie algebra contains $U\wedge \operatorname{ran}(\proj_{U^\perp}F|_U)$, where $\proj$ denotes orthogonal projection. Subtract the $U$--$U$ part. Commuting with rotations on $U$ kills the $U^\perp$--$U^\perp$ part and acts on the first slot of the cross part. Products of positive length in the skew matrix units on $U$ span all endomorphisms. Products through a third coordinate give off-diagonal units, then their products give the diagonal ones. This isolates any desired row and moves it to any desired direction of $U$.
+\end{enumerate}
+
+\subsection{Separating a shell without frequency collisions}\label{sec:isolate}
+
+Choose a radius $r_0$ in the list with $2r_0>N$ which cannot be the sum or absolute difference of two nonzero retained radii. At the first shell use $r_0=1$. For $N\ge\sqrt2$ take $r_0=\sqrt p$ for a prime $N^2/4<p\le N^2$. For instance with $l=\lfloor N^2/2\rfloor$ take $p=2$ if $l=1$, and otherwise a prime $l<p<2l$ by Bertrand's postulate. The four-square theorem supplies a lattice vector. If $\sqrt p=\sqrt a\pm\sqrt b$ up to sign for positive integers $a,b$, squaring forces $ab$ to be a square. The two radicands have the same squarefree part, which must be $p$. As $2\sqrt p>N$, both retained lengths would be $\sqrt p$, an impossibility for the desired sum or difference.
+
+The square of the derivation $[D_0,\,\cdot\,]$ has eigenvalues minus the squared rotation frequencies. Interpolate by a polynomial in this square to retain frequency $r_0$ of each $F_v$. There is no closed--closed part by Stokes. The transverse--transverse part has frequencies among sums and differences of nonzero radii. The closed--transverse part has the frequency of its transverse slot. We thus obtain just the cross matrices
+\[
+                          B(v)\in T_{r_0}\wedge S ,
+                 \qquad \eta B(v)\in(\eta T_{r_0})\wedge S ,
+\]
+where the subscript here denotes a shell of exactly that radius. The second matrix follows by one bracket with $D_0$ and normalization. Directions of $T_{r_0}$ have all been rotated with the same convention. At this stage no individual Fourier label has been selected by the frequency filter.
+
+\subsection{The harmonic contraction}\label{sec:contract}
+
+Complexify the Lie algebra and the real Fourier spaces with the complex \emph{bilinear} metric. Label $m$ pairs with $-m$. Take $v,w$ of a single label $m$ with $|m|=r_0$. Viewed as a bivector, $F_v$ has total label $m$ because a nonzero evaluation on labels $k,l$ needs $k+l=-m$ and the metric reverses both labels. Jacobi brackets preserve total label addition. In $[B(v),\eta B(w)]$ the only contraction is in the closed slots. Thus the two surviving labels each have length $r_0$ and sum to $2m$. Equality in the triangle inequality forces both to equal $m$. Each original bivector has total label $m$, so each of its contributing closed slots has label zero. This proves the harmonic reduction without postulating individual access to those slots.
+
+In the polarization space $W_m=\bigwedge^3(m^\perp)_\C$ let $J_s a=*_{m^\perp}(s\wedge a)$ for coordinate triples in an orthonormal frame of $m^\perp$. The harmonic columns of the two cross matrices are, up to a common nonzero factor, $J_s v$ and $\eta J_s w$. This is just the derivative $im$ and projection of the constant triple perpendicular to $m$. We have obtained the image of
+\begin{equation}\label{eq:contract}
+                 \mathcal K=\sum_s J_s\otimes J_s
+                         \quad\text{on } W_m\otimes W_m
+\end{equation}
+in $T_m\wedge \eta T_m$. In particular, the two polarizations can be varied independently.
+
+\begin{lemma}\label{lem:contract}
+The map \eqref{eq:contract} is invertible in dimension $84^2$.
+\end{lemma}
+\begin{proof}
+Group an ordered pair of triples by their two disjoint private sets $P,Q$ and their common set $R$, with $|R|=c$ and $|P|=|Q|=3-c$. Use the order $(R,P)$ in the first blade and $(R,Q)$ in the second, each constituent set in increasing order. The complement of $P\cup Q$ in the nine-space has size $3+2c$. For a contributing $s$ the output blades have order $(U,Q)$ and $(U,P)$, where $U$ is any $c$-set there disjoint from $R$. Once $U$ is fixed, $s$ is the remaining triple. The product of the Hodge signs compares the orders $(s,R,P,U,Q)$ and $(s,R,Q,U,P)$. Its sign is $(-1)^{(3-c)^2+2c(3-c)}$, independent of $R,U$. Thus up to a sign and exchange of private sets the map is the disjointness matrix on the $c$-subsets of a $(3+2c)$-set.
+
+For a direct proof of invertibility let $f_A(R)=\id_{A\subset R}$ for $|A|=j\le c$. The spaces spanned by these functions through successive sizes form an increasing filtration ending in all functions at $j=c$. The disjointness matrix takes $f_A$ to
+\[
+                   \binom{3+c-j}{c-j}
+                        \sum_{B\subseteq A}(-1)^{|B|}f_B .
+\]
+Indeed the output vanishes if the argument meets $A$ and otherwise counts the remaining choices. On each successive quotient the scalar is nonzero. This proves the claim, also for $c=0$.
+\end{proof}
+
+
+\subsection{From one label to the whole Clifford list}\label{sec:all}
+
+\begin{proof}[Proof of Theorem~\ref{thm:spin}]
+By Lemma~\ref{lem:contract} the complexified rotation algebra contains every $x_m\wedge\eta y_m$, and by conjugation every $x_{-m}\wedge\eta y_{-m}$, for the selected shell. We make explicit how to use these to separate rows. Choose dual basis vectors $e_i,\bar e_i$ of the two opposite labels. For $i\ne j$ bracket
+\[
+                   e_i\wedge\eta e_k,\qquad
+                   \bar e_j\wedge\eta\bar e_k .
+\]
+Only the $\eta$ contraction survives. We get $e_i\wedge\bar e_j$, acting by the off-diagonal matrix unit on $T_m$ and its negative transpose on $T_{-m}$. Thus we may apply products of these actions by repeated brackets with any cross matrix supported on $T_{\pm m}$ against $S$.
+
+Apply this to $B(v)$ for $v$ at label $m$. Its part at transverse label $-m$ is zero because a closed label $2m$ would exceed the cutoff. Its part at transverse label $m$ pairs only with the harmonic row. All other transverse labels are killed by the first such action. Products of the off-diagonal units include the diagonal ones. Hence the full cross space
+\[
+                        T_m\wedge\bigwedge^3(m^\perp)_\C
+\]
+is obtained, the second slot denoting harmonic triples. Indeed the harmonic rows as $v$ varies span this entire triple space, since a triple with $J_s v=0$ for all $v$ must vanish. Equivalently use the elementary complementary triples in the chosen basis. Conjugation gives the opposite label. Bracketing with $D_0$ gives the corresponding $\eta$ slots. Returning to real spaces is valid since the complexified algebra is the complexification of a real subspace.
+
+For two directions $m,n$ of the shell their harmonic spaces share every triple on $(m,n)^\perp$. Together the harmonic spaces span all of $S_h$. The signed permutations of any one nonzero label span the ten-space, and a triple orthogonal to every $\bigwedge^3 m^\perp$ would be divisible by each of these covectors. Four independent ones already force zero. The first rotation operation therefore gives the whole $\so(U)$ with
+\[
+                           U=T_{r_0}\oplus\eta T_{r_0}\oplus S_h .
+\]
+Now apply the second rotation operation to $F_v$ with a harmonic input. As $v$ ranges over any remaining label pair the output spans its transverse space. This uses the same complementary-triple matrices, with no momentum shift from the input. Thus all remaining transverse directions join $U$. Their $\eta$ partners follow by applying $[D_0,\,\cdot\,]$ to their rotations against the stationary harmonic directions. We have all rotations on $T\oplus\eta T\oplus S_h$. This completes the first-shell assertion.
+
+For $N\ge\sqrt2$ it remains to add $S_e$. By the second operation it suffices to show that no nonzero exact $s$ annihilates $\int a\wedge s\wedge\dif v$ for all transverse $a,v$. Work at any nonzero label $l$ of $s$. Test labels $-p,-q$ with $p+q=l$ both nonzero and retained. If $q$ is nonparallel to $l$ and $s_l\wedge q\ne0$, the test can be made nonzero: write $s_l=l\wedge b$ and choose the two polarization triples in the orthogonal eight-space of $l,q$ complementary to a nonzero coefficient of the two-form $b$ there. The other labels of $s$ cannot contribute.
+
+To finish, the available $q$ span $l^\perp$ after orthogonal projection. If $|l|=1$, take perpendicular unit axes, with the other length $\sqrt2$. Otherwise use each signed unit $e$ in a nonzero component of $l$, with sign towards that component. The other length is strictly smaller than $|l|$ and positive. For each zero component $j$ we can also use $q=e+e_j$, since $|l-q|^2=|l|^2-2|l\cdot e|+2\le |l|^2$. Discarding a parallel choice does not affect the projected span. A two-form in $l^\perp$ wedging to zero with this entire span is zero. Thus every exact direction joins the rotation algebra. All Clifford bivectors and therefore all their even products are visible. Apply \TD{283}{the field and spin reconstruction} to conclude.
+\end{proof}
+
+\paragraph{Which ambiguity was removed?}
+The first-shell pair works even with the full electric history, the prescribed scale variation and either charge together with the reference. A test of the odd charge after independent closed source offsets would expose the inactive generators directly in the \OD{184}{affine source formula of OC}. Such a test is withheld. After the second shell returns, no such offset is necessary for distinguishing states that disagree on the fixed even product. One still needs the richer driven experiments, which use arbitrary temporal resolution or unrestricted waiting. No stability constant or sufficiently large sample size for a noisy experiment follows from this argument.
+
+The \ODg{318}{zero-energy alternative of OC} is decided here at the first shell. The rotation calculation at the second shell decides which states can be told apart and does not decide its ground energy. The covered charge extension is much smaller than a gravitating state. The microscopic current, allowed improvements, wall data and absolute gravitational insertion still require independent physical input.
+
+
+\section{When even the dressings are unknown}\label{sec:gram}
+
+There is a further objection to using state determination here. Two putative completions might assign different operators to the same cut. We give a measurement of the mixed value allowing exactly that freedom. Keep the representation and the dynamics above at $N\ge\sqrt2$. Let the state $\rho$ be any density matrix. The two self-adjoint odd operators $q_a$, $a=-,+$, need only have finite second moments. Oddness means chirality conjugation takes the operator to its negative, including its domain. They need not have a known polynomial expression.
+
+Choose a bounded nonzero odd self-adjoint reference $R$, for instance $Q(1+Q^2)^{-1/2}$. It may annihilate the whole preparation. Use the bounded even observations
+\[
+              A=U^*e^{itP(v)}U
+\]
+of \TD{84}{the driven distribution test}, where $v$ is one fixed nonzero transverse direction, $U$ ranges over all finite drives and forward waits, and $t$ is real. For a pair of such observations put $Z_i=B_i R A_i$. Allow the following extra complex contacts, always on the same preparation:
+\begin{equation}\label{eq:contacts}
+     G_{ij}=\langle Z_i^*Z_j\rangle,\qquad
+     z_{ia}=\langle Z_i^* q_a\rangle,\qquad
+     n_a=\langle q_a^2\rangle .
+\end{equation}
+These are expectations of even words, with adjoints. The second moments and contacts may be interpreted as forms. This experiment is stronger than access to the individual final distributions. No contact on this list uses both unknown cut charges. In particular the common reference can be a function of the total charge even when the corrected current has no independent realization.
+
+\begin{theorem}\label{thm:gram}
+The readings \eqref{eq:contacts} determine
+$C_{-+}=\operatorname{Re}\langle q_-\rho^{1/2},q_+\rho^{1/2}\rangle_{\rm HS}$
+in every such realization. For a finite sublist, let $G^\dagger$ be the Moore--Penrose inverse. Then
+\begin{equation}\label{eq:radius}
+  \left|C_{-+}-\operatorname{Re}(z_-^*G^\dagger z_+)\right|
+          \le \prod_{a=-,+}\sqrt{n_a-z_a^*G^\dagger z_a}.
+\end{equation}
+Both factors tend to zero on exhausting the list by inclusion. There is a countable choice of experiments with this property.
+\end{theorem}
+\begin{proof}
+Use the Hilbert--Schmidt inner product linear in its second entry. Put $x_i=Z_i\rho^{1/2}$ and $y_a=q_a\rho^{1/2}$. Then \eqref{eq:contacts} is their Gram data with one entry omitted, up to conjugation. Projection onto the finite span of the $x_i$ gives the indicated center and residual norms. Apply Cauchy--Schwarz to the two residuals. No inversion is needed on null directions.
+
+By Theorem~\ref{thm:spin} and \TD{298}{the driven test}, the linear span of the $A$ is ultraweakly dense in the entire even algebra on $\HH=\HH_+\oplus\HH_-$. Indeed a trace-class functional on this algebra annihilating these observations also annihilates the identity. The adjoints are included. Split its Hermitian parts into positive and negative parts of equal trace. The normalized parts give indistinguishable parity-preserving normal states and hence coincide. The original functional is therefore zero.
+
+The span of the $Z_i$ is ultraweakly dense in the odd block space. Multiplication by a fixed bounded operator is separately ultraweakly continuous, so one can use arbitrary even $B,A$ in $B R A$ in the closure, first on the left and then on the right. The two off-diagonal blocks of $R$ are adjoints and both are nonzero. Multiplication on either side by rank-one maps in the diagonal blocks therefore produces every rank-one off-diagonal map. Finite-rank compressions finish the assertion.
+
+Now any Hilbert--Schmidt $w$ orthogonal to the $x_i$ defines the normal functional $Z\mapsto\Tr(\rho^{1/2} w^* Z)$ vanishing on that odd space. Truncate $q_a$ spectrally by $s\mapsto s\id_{|s|\le L}$, an odd bounded function. The truncations applied to $\rho^{1/2}$ converge to $y_a$ in Hilbert--Schmidt norm by the second moment. Thus $w$ is orthogonal to both $y_a$. This proves the convergence. Rational strengths, times and a countable dense list of transverse directions suffice by strong continuity of the unitaries and their adjoints, including the momentum kicks on the projected space.
+\end{proof}
+
+\paragraph{A finite certificate with experimental errors.}
+For any chosen coefficient columns $b_a$ replace the center in \eqref{eq:radius} by
+\[
+ c=\operatorname{Re}\big(z_-^* b_+ + b_-^* z_+ - b_-^* G b_+\big),\qquad
+ d_a=n_a-2\operatorname{Re}(b_a^*z_a)+b_a^* G b_a .
+\]
+Expanding the inner product of $y_a-\sum_i b_{ia}x_i$ gives
+$|C_{-+}-c|\le\sqrt{d_-d_+}$. The $d_a$ are expectations of positive squares. Suppose the reported Hermitian table and columns have entrywise absolute errors bounded by $\delta_G,\delta_{z,a},\delta_{n,a}$, respectively. Use the reported center and the reported $d_a$ enlarged by
+\[
+   \delta_{n,a}+2\|b_a\|_1\delta_{z,a}+\|b_a\|_1^2\delta_G .
+\]
+Add to the resulting radius
+\[
+          \|b_+\|_1\delta_{z,-}+\|b_-\|_1\delta_{z,+}
+                  +\|b_+\|_1\|b_-\|_1\delta_G .
+\]
+These are direct triangle inequalities, valid even for coefficients fitted to the data. Negative enlarged squared residuals rule out consistency. For a separately calibrated value $F_i$ with its own error, add that error to the radius of the difference. Inclusion in the chosen tolerance interval certifies the comparison and disjointness refutes it. An overlap alone is inconclusive. This supplies a stopping test conditional on the actual readings. There is no asserted uniform cost in $\eps$, $N$ or $g$. The two preparations in Theorem~\ref{thm:pair} show why the density argument is needed. At the first shell even an arbitrarily long list of these contacts can leave an order-$\eps$ ambiguity.
+
+\paragraph{If the common odd reference is withheld.}
+At every finite full cutoff $N\ge1$ there is an odd Hermitian involution $\Omega$ commuting with $H$. Indeed $\operatorname{sign}(D)$ works off the kernel. The signed kernel count for total chirality vanishes. It vanishes at zero coupling by the free closed spin multiplicity and is constant by the spectral interval proof of Theorem~\ref{thm:index} with total chirality. For the general list one bounds $\|(p-gB_T)u\|$ and $\||X|u\|$ by the graph norm uniformly on bounded coupling intervals using \eqref{eq:spin}. This bounds the ordinary gradient locally, enough for the same compactness proof. Thus the two chiral kernels can be exchanged unitarily to complete $\Omega$.
+
+Keep any one ground preparation of definite parity. Two possible density laws indexed by $\sigma=\pm1$ are
+\[
+ q^{(\sigma)}(f)=\sqrt\eps\big[b_2(f)Q+
+           (b_0(f)-b_1(f))\Omega+\sigma(b_1(f)-b_2(f))\Omega\big].
+\]
+Both conserve the same total charge. When the only odd entry allowed in a run is one of the two cuts, all histories interleaved with arbitrary common even operations agree. On the outer cut the two laws differ by a sign, which is invisible by conjugation with chirality. The inner cut is identical. Even separate runs with the total charge alone can be added. But $C_{-+}=\sigma\eps$. Thus the extra common odd reference in \eqref{eq:contacts} has a definite role even at large cutoff. These are again projected conserved densities with no asserted microscopic locality.
+
+\paragraph{Finite checks.}
+The companion \texttt{check\_hidden\_ground\_pair.py} verifies the Clifford and conjugation identities over the Gaussian rationals, the two parity actions, every Hodge sign on the $7056$ ordered polarization inputs, the disjointness counts and the splitting spans of all $200$ nonzero labels through the second shell. The operator and convergence arguments above are analytic.
+
+\end{document}

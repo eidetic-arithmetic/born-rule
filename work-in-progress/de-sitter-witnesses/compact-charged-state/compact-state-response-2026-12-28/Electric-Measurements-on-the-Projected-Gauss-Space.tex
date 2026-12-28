@@ -1,0 +1,385 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,
+ pdftitle={Electric Measurements on the Projected Gauss Space},
+ pdfauthor={Jason Gray and Nick Etz}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dif}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\Iref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Arithmetic-of-de-Sitter-Witnesses.tex\#L#1}{#2}}
+\newcommand{\IIref}[2]{\href{https://github.com/Jason1649/Math/blob/0e718bea5bcf074c31ffc7216dc8f9409c1a14bd/research/arithmetic-to-physics/de-sitter-witnesses/The-Compact-Charged-State.tex\#L#1}{#2}}
+\title{Electric Measurements on the Projected Gauss Space}
+\author{Jason Gray \and Nick Etz}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\energyref}[2]{\href{https://github.com/Jason1649/Math/blob/aa0dc6a30aea5b4ee5f9edb697b83e22b8155dc7/research/arithmetic-to-physics/de-sitter-witnesses/Electric-Energy-with-Restored-Modes.tex\#L#1}{#2}}
+\date{Research draft, 28 December 2026\\[3pt]\small Prepared with OpenAI assistance, including independent adversarial readings}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can two normal states have identical electric histories and different magnetic energy in the same nonlinear Gauss regulator? We prove that transverse electric pulses in an arbitrarily short window determine the state. We use chronological products, allow unbounded pulse strength and impose no occupation cutoff or equilibrium hypothesis. The proof separates the directions visible in the curvature and quartic potential from the directions controlled only by quadratic confinement. Six electric insertions or twenty transverse pulses suffice for a quadratic stress with coincident derivatives. For the weaker causal experiment one smooth separated pair attains the optimal order of error under two spectral moment bounds. We construct ground preparations witnessing all three losses, from duration, separation and noise. The regulator, electric operators and absolute subtraction must be fixed independently.
+\end{abstract}
+
+\section{Which experiments are available?}\label{sec:model}
+
+Take \IIref{13781}{the projected Gauss space of II}. Fix the spatial metric, finite real mode space $T\oplus S$ of relative three-forms, background $G_*$, periods, gauge, harmonic momentum and spectator labels. The closed subspace is $S$, its orthogonal complement is $T$, and the same letters denote projections. Write $X\in T$, $d=\dim T$, $A=(\dif^*\dif)^{1/2}|_T>0$ using the quadratic form on $T$. On $L^2(T)$ the gauge of \IIref{13830}{II} gives
+\begin{align}
+ \mathcal A_X(b)&=\int X\wedge Tb\wedge(G_*/2+\lambda_C\dif X/3)
+     +\int X\wedge Sb\wedge(G_*+\lambda_C\dif X/2), \nonumber\\
+ P(b)&=-i\partial_{Tb}+\langle q,Sb\rangle-\mathcal A_X(b),\qquad
+ H=\tfrac12\bigg(\sum_{j\in T\oplus S}P_j^2+|AX|^2\bigg). \label{eq:gauss}
+\end{align}
+Indices in sums refer to orthonormal bases. Here $q$ vanishes on exact directions and equals zero throughout in the primary sector. The background hypotheses of II include closedness, $G_*^2=0$ under wedge product, $\langle G_*,\dif X\rangle=0$, and vanishing of $\int b\wedge c\wedge G_*$ for closed $b,c$. Products are taken before compression. In particular
+\begin{equation}\label{eq:F}
+ F_{bc}(X)=[P(b),P(c)]/i=\int b\wedge c\wedge (G_*+\lambda_C\dif X).
+\end{equation}
+The operator on an exact direction is fixed by the nonlinear Gauss constraint. It still contributes to the Hamiltonian. We use the Friedrichs Hamiltonian with the chosen boundary data. Its additive scalar is immaterial to time evolution.
+
+\paragraph{The data.}
+One pulse is $K_b=\exp(iP(b))$ with $b\in T$ arbitrary. With $\alpha_t(B)=e^{itH}Be^{-itH}$, the readings in a window of length $\eta$ are the complex numbers
+\begin{equation}\label{eq:data}
+ \tr\big(\rho\, \alpha_{t_m}(K_{b_m})\cdots\alpha_{t_1}(K_{b_1})\big),
+ \qquad 0\le t_1\le\cdots\le t_m<\eta .
+\end{equation}
+The times may be required strictly increasing and interior, by strong continuity and normality. In particular two adjacent pulses can have either order. There is no reset inside the product. Access to this complex amplitude is an experimental hypothesis. Transition probabilities, separate preparations and symmetrized correlations have different information. We withhold all field moments, the state $\rho$ and the stress from the data.
+
+\paragraph{What is fixed in comparing states?}
+One action and one operator assignment must act in the same sector. Agreement at a metric does not specify the derivative of that assignment. A change $H(g)\mapsto H(g)+c(g)I$ drops out even of the full family \eqref{eq:data}. It shifts the derivative of the energy by $c'(g)$. Absolute calibration, local contacts, wall terms, other fields and the choice of preparation by a gravitational solution are independent issues. This experiment complements the \energyref{75}{small-coupling ground-state estimate} and includes the \energyref{262}{returning circle vertices} without a split into fields with and without a circle leg.
+
+\section{Chronological pulses separate every normal state}\label{sec:chrono}
+
+Allow any real polynomial connection of degree at most two on $T$. Let $P_T=-i\nabla-\mathcal A_T$ and let $P_S=q-LX-Q(X)$ be multiplication, with $L$ linear and $Q$ homogeneous quadratic. Then
+\begin{equation}\label{eq:W}
+ H=\tfrac12 P_T^2+W(X),\qquad
+ W(X)=\tfrac12|AX|^2+\tfrac12|q-LX-Q(X)|^2=\sum_{j=0}^4 W_j(X),
+\end{equation}
+where $W_j$ is homogeneous of degree $j$. Use $F_{jk}=[P_j,P_k]/i$ with $j,k\in T$ throughout this section. It is affine in $X$. Define
+\[
+ V=\operatorname{span}\{\nabla F_{jk},\ \nabla W_4(z): j,k\in T,\ z\in T\},
+ \qquad N=V^\perp,\qquad v=\dim V .
+\]
+The symbol $F_{\cdot b}$ denotes the vector with components $F_{jb}$ on $T$.
+
+\begin{theorem}\label{thm:chrono}
+For any $\eta>0$ the readings \eqref{eq:data} with $m\le 12v+4$ determine every normal state in \eqref{eq:W}. The assertion holds at any coupling. It includes the ordinary oscillator with $V=0$ and a magnetic connection whose curvature slopes span the entire coordinate space.
+\end{theorem}
+
+\begin{proof}
+For each $k$ let $\mathcal D_k$ be the intersection over all $\eta>0$ of the ultraweakly closed linear spans of the words in \eqref{eq:data} of length at most $k$. Include the empty word. Normal linear functionals are continuous in this topology. We will use
+\begin{equation}\label{eq:con}
+ \mathcal D_j\mathcal D_k\subseteq\mathcal D_{j+k},
+ \quad \alpha_t(B)C\in
+ \overline{\operatorname{span}}^{\,uw}(\text{words of length at most }j+k\text{ in }[0,\eta))
+\end{equation}
+for $B\in\mathcal D_j,C\in\mathcal D_k$ and $0<t<\eta$. For the second assertion place the earlier words in $[0,t)$ and the later ones in $[t,\eta)$. Take the two closures successively using separate ultraweak continuity. Now let $t$ decrease to zero for the first assertion. This permits nested limits without reversing a time interval.
+
+\paragraph{Curvature gives the first coordinates.}
+On smooth compactly supported functions the pulse translates by $b$ with phase
+$\exp(-i\int_0^1\mathcal A_{X+sb}(b)\,ds)$. This formula defines the unitary group along the line and gives its self-adjoint generator. Its conjugations are
+\begin{equation}\label{eq:shift}
+ K_b X K_b^*=X+b,\qquad
+ K_b P_T K_b^*=P_T+\int_0^1 F_{\cdot b}(X+sb)\,ds .
+\end{equation}
+In particular the rectangle $K_b K_c K_{-b}K_{-c}$ multiplies by
+$\exp(-iF_{bc}(X+(b+c)/2))$, by integration around its four sides. Removing the known constant gives multiplication by any character along $\nabla F_{bc}$ in $\mathcal D_4$. Both signs and arbitrary real multiples are available.
+
+\paragraph{A fast excursion gives the quartic directions.}
+Put $b=Rz$ for $R>0$, $f_z=F_{\cdot z}$ and $g_z=D_z f_z$, a constant vector. The translated kinetic momentum is $P_T+R f_z(X)+R^2 g_z/2$. In $K_{Rz}H K_{-Rz}$ the degree four in $R$ is scalar. The term of degree three is the sum of a scalar and
+\begin{equation}\label{eq:l}
+ \ell_z(X)=\langle\nabla W_4(z),X\rangle+
+         \tfrac12\langle g_z,f_z(X)-f_z(0)\rangle .
+\end{equation}
+Indeed $W_3(z)$ is constant in $X$, and the terms containing derivatives in the kinetic square have degree at most two in $R$. Subtract the two scalar terms of degrees four and three, collectively $c_R$, and divide by $R^3$. On $C_c^\infty$ the result converges to multiplication by $\ell_z$.
+
+For $s>0$ and $t=s/R^3$, the observable
+\[
+ e^{it c_R}\alpha_t(K_{Rz})K_{-Rz}
+   =e^{itH}\exp\!\left(-is\,\frac{K_{Rz}H K_{-Rz}-c_R}{R^3}\right)
+\]
+therefore converges strongly to $e^{-is\ell_z(X)}$. To see this directly, compare the two exponentials by integrating the difference of the generators on $e^{-iu\ell_z}\psi$, $0\le u\le s$, for $\psi\in C_c^\infty$. These vectors are smooth on one compact set, the error is $O_\psi(R^{-1})$, and all exponentials are unitary. The left factor tends strongly to the identity. Changing $z$ to $-z$ reverses $\ell_z$. Thus the characters of these slopes are in $\mathcal D_2$.
+
+Together the two lists of slopes span $V$ by \eqref{eq:l}. Choose a basis from the lists. Products and \eqref{eq:con} put every character of $X_V$ in $\mathcal D_{4v}$. Their linear span is ultraweakly dense in the bounded multipliers of $X_V$ by uniqueness of Fourier transforms of finite measures. We have obtained \emph{every} bounded function of these coordinates with the same length bound.
+
+\paragraph{The remaining directions.}
+Fix $n\in N$. Then $F$ is constant along $n$. The identity $\partial_j F_{kn}=\partial_k F_{jn}$ follows from $\dif F=0$. Consequently
+\[
+ F_{\cdot n}(X)=c_n+\nabla h_n(X_V),\qquad c_n=\operatorname{proj}_N F_{\cdot n}(0).
+\]
+Indeed the linear part is symmetric and kills $N$, and the constant component in $V$ has a linear primitive there. Next $W_4=\tfrac12|Q|^2$ is constant on every affine line parallel to $N$. Each component of $Q$ is then a bounded polynomial along that line, hence constant. It follows that with $B=A^2+L^*L$,
+\[
+ \partial_n W=\langle Bn,X\rangle+\langle Ln,Q(X_V)-q\rangle,
+ \qquad \partial_n^2 W=\langle n,Bn\rangle.
+\]
+Correct the pulse by $D_R=e^{iR h_n(X_V)}K_{Rn}$. Both $D_R$ and $D_R^*$ lie in $\mathcal D_{4v+1}$ by the previous step. Their action gives the exact identity
+\[
+ D_R H D_R^*=H+R M_n+\tfrac12 R^2(|c_n|^2+\langle n,Bn\rangle),
+ \qquad M_n=P(c_n)+\partial_n W .
+\]
+Use $t=1/R$ in $\alpha_t(D_R)D_R^*$ and remove the displayed scalar phase. This gives $e^{-iM_n}\in\mathcal D_{8v+2}$ by \eqref{eq:con} and the same strong limit argument. Here $M_n$ generates translation along $c_n$ with a smooth real potential. Its flow again preserves smoothness and compact support on bounded time intervals, so the integral comparison applies.
+
+The product $e^{-iM_n}K_{c_n}$ is multiplication by
+\[
+ \exp\!\left(-i\int_0^1\partial_n W(X-u c_n)\,du\right).
+\]
+Its exponent apart from $-i\langle\operatorname{proj}_N Bn,X_N\rangle$ is a known imaginary function of $X_V$. Remove this and insert any desired $V$ character in one multiplication. The compression of $B$ to $N$ is strictly positive. Varying $n$ gives every character of $X$ in $\mathcal D_{12v+3}$.
+
+\paragraph{Recovery of the state.}
+One more pulse gives all $e^{i\langle \xi,X\rangle}K_b$ in $\mathcal D_{12v+4}$. Their ultraweakly closed linear span contains every bounded multiplier times any one $K_b$ by Fourier uniqueness. Products and adjoints of these latter operators are again of this form, by the translation formula. An operator in their commutant is multiplication by a function invariant under every translation, hence scalar. The bicommutant theorem proves ultraweak density in all bounded operators. The difference of the two states vanishes there.
+\end{proof}
+
+\begin{corollary}\label{cor:rank}
+If the slopes of $F$ already span $T$, at most $4d+1$ pulses at a single time suffice. No evolution is needed. If $F$ is constant and $Q=0$, four pulses in an arbitrarily short window suffice.
+\end{corollary}
+\begin{proof}
+In the first case stop after the rectangle and use the last paragraph. In the second take $v=0$.
+\end{proof}
+
+The unbounded excursions, linear combinations and limiting times in the proof carry no uniform accuracy guarantee. Normality covers excited states and mixtures for which second moments may be infinite. Even when the moments exist, a state identification theorem alone gives no useful numerical error for an unbounded stress.
+
+\section{Fewer insertions for the stress}\label{sec:finite}
+
+A bare quadratic insertion here is a known real symmetric quadratic in $P$, $\dif X$ and constants, with any specified linear terms. Use the symmetrized product if two factors fail to commute. Centering subtracts the corresponding products of measured means. A known subtraction can then be applied. These operations include weights that mix different modes.
+
+\begin{proposition}\label{prop:force}
+For preparations supported on finitely many energy eigenvectors, chronological pulse amplitudes and their derivatives at coincident times determine all these insertions. With all electric components available, six electric insertions suffice. With only transverse components, twenty transverse pulses suffice, some differentiated. Neither bound depends on the number of modes.
+\end{proposition}
+\begin{proof}
+First include the closed electric components and write $\dot P_i=i[H,P_i]$. For $i\in T$,
+\begin{equation}\label{eq:force}
+ R_i=\tfrac12\sum_{j\in T\oplus S}\{P_j,F_{ij}\}-\dot P_i=(A^2 X)_i,
+ \qquad \dif X=\dif A^{-2}R .
+\end{equation}
+The braces denote the anticommutator. This follows by commuting through each square in \eqref{eq:gauss}. Insert $F_{ij}=[P_i,P_j]/i$. Each factor on the right in the magnetic reconstruction uses at most three electric insertions, and $\dot P_i$ uses one with a time derivative. This proves the first count.
+
+With only transverse measurements replace the sum by $j\in T$. The same calculation now gives $Y_i=\partial_i W$ in place of $R_i$. Write $Y_z=\langle z,Y\rangle$. Two translations and the central second difference give
+\begin{equation}\label{eq:jet}
+ K_z Y_z K_{-z}-2Y_z+K_{-z}Y_z K_z
+     =6\big(W_3(z)+\langle\nabla W_4(z),X\rangle\big).
+\end{equation}
+Indeed $Y_z(X+tz)$ has degree at most three in $t$. The difference is its second derivative at zero. Together with $F_{ij}$ these readings give $X_V$ linearly. On $N$ use the formula for $\partial_n W$ in Theorem~\ref{thm:chrono}. Invert the positive compression of $B$. The resulting $X_N$, and also $P_S=q-LX-Q(X_V)$, are polynomials of degree at most two in the list $P_T,F,Y$ and the translated $Y_z$ in \eqref{eq:jet}. Each entry costs at most five pulses. Every quadratic uses at most four entries. Multiplication here is on the same state, before taking expectations.
+
+For the derivatives, the common smooth domain $\bigcap_{j\ge0}\operatorname{Dom}H^j$ equals the Schwartz space. Here are details in this model. Local ellipticity first gives smoothness. For a real scalar cutoff weight $w$ the form identity
+\[
+  2\langle wu,Hwu\rangle
+    =2\operatorname{Re}\langle wu,wHu\rangle+\|(\nabla w)u\|^2
+\]
+and quadratic confinement give one more power of $|X|$ in $L^2$, and weighted first magnetic derivatives. Take $w=\langle X\rangle^m$ cut off smoothly at radius $R$ with derivative bounded by $C_m\langle X\rangle^{m-1}$. Induct on $m$ simultaneously for all smooth-domain vectors, including $Hu$, and let $R\to\infty$. Polynomial coefficients convert to ordinary first derivatives. The equation for $\Delta u$ gives all higher weighted derivatives by induction, applying the whole-space $H^2$ estimate to weighted derivatives of $u$. The converse follows from the differential expression and cutoff approximation. The two Fr\'echet topologies agree by the closed graph theorem.
+
+Thus evolution preserves this space smoothly in time and the pulse translations act smoothly in strength. Derivatives of a word with independently varied strengths and times exist at coincidence. Its values in the open time-order simplex determine the jet at the vertex by continuity of the derivatives. This is sufficient for all displayed products. For more general states one needs the corresponding domain and interchange of trace and derivative, or one may use Theorem~\ref{thm:chrono} with bounded pulses.
+\end{proof}
+
+\paragraph{Cost of the linear inversion.}
+For the full electric list let $a=\min\operatorname{spec} A$. Since $\|\dif A^{-2}\|=1/a$, an error $\epsilon$ in the operator norm of the raw second moment matrix of $R$ gives at most
+$\epsilon\|D\|_1/a^2$ in a magnetic quadratic with weight $D$ of trace norm $\|D\|_1$. For a mean error $\xi$ add $(2\|\langle R\rangle\|\xi+\xi^2)\|D\|/a^2$ when centering. For the \IIref{14116}{particular strip lower bound of II}, the linear gain is at most $1/0.0055$ in the indicated oscillator norms. The estimate starts \emph{after} taking the force combinations. In raw word coordinates each known linear combination costs the sum of the absolute coefficients times the respective errors. The derivatives, projection changes and high frequencies omitted from a spatial cutoff need their own budgets.
+
+\paragraph{An obstruction for the two-point experiment.}
+The ordered two-point functions in \IIref{125895}{the pressure experiment} are weaker data. For one free oscillator with frequency $\omega$, the number state $|1\rangle$ and the equal mixture of $|0\rangle,|2\rangle$ both have
+\[
+ \langle P(t)P(0)\rangle
+   =\tfrac{\omega}{2}\big(2 e^{-i\omega t}+e^{i\omega t}\big).
+\]
+Their fourth moments differ since $\langle n|P^4|n\rangle=3\omega^2(2n^2+2n+1)/4$. They agree on the quadratic stress. Even for all bounded pulse words, a uniform error $2\epsilon$ can hide a population $\epsilon$ at level $m$ in a ground preparation. It changes the electric variance by $\epsilon m\omega$. Thus the precision problem requires additional input.
+
+\section{One pair of separated pulses}\label{sec:pair}
+
+We now drop the assumption of access to pulse products of arbitrary order. The price of the weaker experiment can be determined even when the available times form a whole interval.
+
+\subsection{A lower bound from the causal response alone}
+
+Let $Z$ be a centered real electric observable in a stationary preparation with finite variance. Sums of such channels with nonnegative weights are allowed. Use the sign convention of \IIref{125903}{II},
+\[
+ K(t)=\langle Z(t) Z(0)\rangle=\int_{\R}e^{-i\omega t}\,d\mu(\omega),
+ \qquad r(t)=\tfrac i2\langle[Z(t),Z(0)]\rangle
+             =-\operatorname{Im} K(t),\qquad E_Z=K(0).
+\]
+The spectral measure $\mu$ is positive. Centering does not affect $r$. We ask for $E_Z$ from $r$ at lags $\delta\le t\le T_0$ with $0<\delta<T_0$. There is no measurement at coincidence. A ground preparation has support in $[0,\infty)$. For a two-sided estimate we use
+\begin{equation}\label{eq:MB}
+ \mu(\{0\})=0,\qquad
+ \int_0^\infty \omega^{-1}\,d\mu\le M,\qquad
+ \int_0^\infty \omega\,d\mu\le B,\qquad U=\sqrt{MB}.
+\end{equation}
+In this case $E_Z\le U$. We give regulator inputs for these bounds below.
+
+Choose $0<h<(T_0-\delta)/4$, $a=\delta+2h$, $b=T_0-2h$. Take any real nonnegative smooth $u$ of integral one supported inside $(-h,h)$. Define
+\begin{equation}\label{eq:w}
+ w(t)=\frac2\pi\left(\frac1t-\frac1b\right)\id_{[a,b]}(t),
+ \quad L=\|w\|_1=\frac2\pi\big(\log(b/a)-1+a/b\big),\quad v=\frac{w*u}{L}.
+\end{equation}
+Both $u,v$ are smooth probability profiles and every difference of a late and early time lies in $[\delta,T_0]$. The reading is the real number
+\[
+ I=L\iint v(t)u(t')r(t-t')\,dt\,dt'.
+\]
+
+\begin{theorem}[Separated measurement]\label{thm:separated}
+For every stationary positive kernel of finite mass, $I\le E_Z$. For a ground preparation satisfying \eqref{eq:MB},
+\begin{equation}\label{eq:window}
+ 0\le E_Z-I\le\frac{4M}{\pi b}
+                         +\left(\frac{2a}{\pi}+2h\right)B .
+\end{equation}
+A uniform error $\sigma$ on the normalized pair costs $L\sigma$ on either side.
+\end{theorem}
+\begin{proof}
+The multiplier of the sine transform in $I$ is $|\widehat u(\omega)|^2 g_{a,b}(\omega)$, where
+\[
+ g_{a,b}(\omega)=\frac2\pi\int_a^b(1/t-1/b)\sin(\omega t)\,dt .
+\]
+For $\omega>0$ put $x=\omega b$. Then
+\[
+ g_{0,b}(\omega)=\frac2\pi\int_0^x\frac{1-\cos y}{y^2}\,dy
+                 \in[0,1],
+ \qquad 1-g_{0,b}(\omega)\le\frac4{\pi x}.
+\]
+Here the integral to infinity is $\pi/2$, by Plancherel on an interval. The discarded integral over $[0,a]$ is
+\[
+ g_{0,a}(\omega)+\frac2\pi(1-a/b)\frac{1-\cos(\omega a)}{\omega a}.
+\]
+It is nonnegative, and its size is at most $2\omega a/\pi$ by $|\sin y|\le y$. Also $g_{0,b}\ge g_{0,a}$ and $(1-\cos y)/y\le1$ for $y>0$. Thus $-2/\pi\le g_{a,b}\le1$ for positive frequencies. Oddness gives $|g_{a,b}|\le1$ on the entire line. Finally $0\le1-|\widehat u(\omega)|^2\le 2h|\omega|$ by averaging over two times. Integrate the bounds against $\mu$.
+\end{proof}
+
+The lower bound needs neither a gap nor a frequency cutoff. It is a positive square estimate in frequency space, since the unmeasured part has weight $1-|\widehat u|^2 g_{a,b}\ge0$. A stationary zero mode or an excited population can make it very far from equality. A distribution with infinite positive bare mass needs another argument. In particular one cannot subtract two infinite terms in \eqref{eq:window}.
+
+\subsection{The two spectral prices on the projected Gauss space}\label{sec:sums}
+
+Take any ground density matrix of \eqref{eq:gauss} and $Z=P(e)$, $e\in T$. Write $X_e=\langle e,X\rangle$. Since $P(e)=i[H,X_e]$, its entire ground block vanishes, including at a degeneracy. Spectral resolution and the canonical commutator give
+\begin{equation}\label{eq:trksum}
+ \int\omega^{-1}\,d\mu
+     =\tfrac12\langle[X_e,[H,X_e]]\rangle=\tfrac12 |e|^2,\qquad
+ \int\omega\,d\mu=\tfrac12\langle[P(e),[H,P(e)]]\rangle.
+\end{equation}
+These identities use the domain argument of Proposition~\ref{prop:force}. The first is a fixed normalization of the transverse response. For the second the formula for any electric direction $e\in T\oplus S$ is
+\begin{equation}\label{eq:m1}
+  2\int\omega\,d\mu
+    = |A Te|^2+\sum_{j\in T\oplus S}
+        \big\langle F_{ej}^2-P_j\,D_{Te}F_{ej}\big\rangle .
+\end{equation}
+Indeed $i[H,P(e)]$ is the symmetric force from \eqref{eq:force} minus $\langle A^2 X,Te\rangle$. Commuting once more uses $[P(e),F_{ej}]=-iD_{Te}F_{ej}$ and this derivative is constant. Centering changes neither commutator.
+
+Here is a bound using the specified action alone. In vector notation let $F_{e\cdot}(X)=c+D X$ and let $E_0^+$ be any variational upper bound on the ground energy of \eqref{eq:gauss} with exactly the displayed constant convention. Then a valid first moment budget is
+\begin{equation}\label{eq:B}
+ 2B=|A Te|^2+
+   \big(|c|+\|D A^{-1}\|\sqrt{2E_0^+}\big)^2
+        +|D Te|\sqrt{2E_0^+}.
+\end{equation}
+Use $\langle |P|^2+|AX|^2\rangle\le2E_0^+$ and Cauchy--Schwarz. For instance use the \IIref{13888}{Gaussian trial of II}, with the chosen $q$ included. The upper bound can be extensive. A sharper measured first moment can replace it. A closed component needs its own inverse moment or a gap and control of its centered ground block. We cannot assign the transverse sum rule to that component.
+
+\paragraph{Connection to absolute pressure.}
+In a stationary regulated comparison write $S_y$ for the finite electric subtraction at the chosen metric, and $E_y$ for the sum of the centered bare variances in the observer frame. Thus the assigned electric term is $E_y-S_y$. Use the \IIref{125845}{closed pressure convention of II} with independently supplied $\mathcal P_*$, including any change from this prescription to the physical insertion. A necessary condition from the separated experiment is
+\begin{equation}\label{eq:price}
+  \mathcal P\ \le\ \mathcal P_*+
+  3\kappa_{11}^2\int_Y W(y)\big(S_y-I_y^{\rm obs}+L_y\sigma_y\big)\,dV_g .
+\end{equation}
+Here $W(y)$ is the warp weight of II and $L_y$ is the normalization in \eqref{eq:w}. Any omitted positive bare channels can be dropped from the lower bound if the full subtraction is kept. For ground channels satisfying \eqref{eq:MB} the error in the opposite direction is explicit in \eqref{eq:window}. This compares an observed response directly to the signed target without a free-field identification. It does not compute $\mathcal P_*$ or the absolute subtraction. The four-cut exterior uses its \IIref{95403}{own boundary functional}.
+
+\section{How much can all separated causal measurements miss?}\label{sec:width}
+
+For $M,B>0$ impose the stronger equality $\int\omega^{-1}\,d\mu=M$ in \eqref{eq:MB}. All measures below are positive on $(0,\infty)$. Let $\mathcal W$ be the largest possible difference of their masses, in the sense of a supremum, when
+\[
+             |r_+(t)-r_-(t)|\le 2\sigma
+                      \quad(\delta\le t\le T_0).
+\]
+This is the diameter consistent with one record whose worst error is $\sigma$. It also controls all normalized nonnegative pairs of smooth profiles on those lags. Conversely such pairs approximate individual lags. We keep only the causal part of the data.
+
+\begin{theorem}[Width of the variance interval]\label{thm:width}
+Write $U=\sqrt{MB}$, and $D(0)=0$, $D(\sigma)=\sigma(1+\log^+(U/\sigma))$ for $\sigma>0$. There are absolute positive upper and lower constants in
+\begin{equation}\label{eq:width}
+ \mathcal W\ \asymp\
+          \min\big\{U,\ M/T_0+B\delta+D(\sigma)\big\}.
+\end{equation}
+One pair as in Theorem~\ref{thm:separated} with a suitable choice of interval gives the upper order. The lower order holds even for discrete ground spectra. At zero noise the two spectra can agree on every positive odd moment, have identical causal readings throughout the window and disagree on the electric square.
+\end{theorem}
+
+\begin{proof}
+The trivial bound is $U$. For $0<\sigma<U$ use the subinterval with endpoints
+\[
+      \delta'=\max(\delta,\sigma/B),\qquad
+      T'=\min(T_0,M/\sigma).
+\]
+For $\sigma=0$ use the given interval. If $\delta'\ge T'/2$, either $M/T' \ge U/2$ or $B\delta'\ge U/2$. These terms are bounded above by $M/T_0+B\delta+\sigma$. Otherwise take $h<\delta'/8$ in the pulse construction on this subinterval. The deterministic errors have the required size and $\log(T'/\delta')\le2\log(U/\sigma)$ for positive noise. The two records differ on this pair by at most $2L\sigma$. This proves the upper bound.
+
+\paragraph{Exact loss from either endpoint.}
+Choose once and for all a nonzero, nonnegative $\psi\in C_c^\infty((1,2))$ and let $\varphi=\psi''$. For a time scale $s>0$ choose a frequency step $\nu>0$ so small that $\pi/\nu>\max(2s,T_0)$ and $\nu s$ is sufficiently small. On $[0,\pi/\nu]$ take the function $\varphi(t/s)$ and extend oddly and periodically. Its sine series has coefficients
+\begin{equation}\label{eq:packet}
+ a_j=\frac{2\nu s}{\pi}\int_1^2\varphi(u)\sin(j\nu s u)\,du,
+ \qquad j=1,2,\ldots .
+\end{equation}
+These decay rapidly for fixed $\nu,s$. At frequencies $\omega_j=j\nu$ they satisfy
+\begin{align}
+ \sum a_j/\omega_j&=0,\qquad \sum a_j\omega_j^{2k+1}=0\quad(k\ge0),
+        \qquad \sum a_j\ge c_0>0, \label{eq:mom}\\
+ \sum |a_j|/\omega_j&\le C s,\qquad
+                       \sum |a_j|\omega_j\le C/s . \nonumber
+\end{align}
+For the inverse moment use $\sum_{j\ge1}\sin(jx)/j=(\pi-x)/2$ on $(0,2\pi)$ and $\int\varphi=\int u\varphi=0$. The odd moments are derivatives at the origin, where the function vanishes. For the mass take Abel limits of the sine sum,
+\[
+ \sum a_j=\frac{\nu s}{\pi}\int_1^2\varphi(u)\cot(\nu s u/2)\,du
+       \ \longrightarrow\ \frac2\pi\int_1^2\frac{\varphi(u)}u\,du>0 .
+\]
+The last integral equals $2\int\psi(u)/u^3\,du$. The absolute bounds follow by summing
+$|a_j|\le C\nu s\min(j\nu s,(j\nu s)^{-4})$, from the sine bound and integration by parts. All constants are independent of $\nu,s$.
+
+Take the positive and negative parts of the signed sequence with weights
+$c_1\min(M/s,Bs)a_j$ at $\omega_j$. With $c_1$ small each uses at most half of each budget, with equal inverse moments. Add the same positive atom to both at a sufficiently low frequency to make the inverse moment exactly $M$, using at most the other half of the first moment. One can choose $\nu$ small enough to put this atom at $\nu$. This produces a mass difference at least $c_2\min(M/s,Bs)$.
+\begin{itemize}
+ \item For $s=\max(T_0,\sqrt{M/B})$ the signal lies beyond the window. The loss is at least $c_2\min(M/T_0,U)$.
+ \item For $s=\min(\delta/2,\sqrt{M/B})$ the signal lies before the window. The loss is at least $(c_2/2)\min(B\delta,U)$.
+\end{itemize}
+Here a signal is the difference of the two causal responses on the half period containing the experiment. These are exact equalities of functions on the window. Later periods need not agree.
+
+\paragraph{Loss from noise.}
+It suffices by monotonicity to consider $0<\sigma\le U$. Set $\epsilon=\sigma/32$ and
+\[
+    l=4\epsilon/M,\qquad H_1=B/(4\epsilon).
+\]
+Use a positive measure $\epsilon\,d\omega/\omega$ on $[l,H_1]$. It has mass $\epsilon\log(H_1/l)$ and uses at most one quarter of each budget. Its sine transform is bounded by $4\epsilon$ uniformly, by splitting at argument one and integrating the tail by parts. Compare with one atom at $l$ having the same inverse moment. Its mass is at most $\epsilon$. The first moment also fits, since $l\le H_1$. Complete both inverse moments with the same low atom. The mass difference is at least
+\[
+  \epsilon(\log(H_1/l)-1)
+       =\epsilon\big(2\log(U/(4\epsilon))-1\big)
+       \ \ge\ c_3 D(\sigma).
+\]
+For a discrete realization take positive quadrature of the first measure on its compact interval, accurate uniformly for $0\le t\le T_0$ and for both moments, and recompute the comparison atom. This is possible by uniform continuity with ample slack in the noise and budgets. Monotonicity handles $\sigma>U$. The largest of the three lower bounds gives the asserted order.
+\end{proof}
+
+\subsection{Realizing both records in one oscillator system}\label{sec:double}
+
+Here is the extent of the physical claim in the lower bound. Take two discrete measures of the proof on the union of their frequencies $\omega_j>0$, with missing weights set to zero. In either branch use independent oscillators with those same frequencies. Put
+\[
+ b_{\pm,j}=\sqrt{2\mu_{\pm,j}/\omega_j},\qquad
+                    \|b_\pm\|^2=2M .
+\]
+Then $Z_\pm=\sum b_{\pm,j}p_j$ has precisely the indicated vacuum spectral measure. The inverse moment makes the probed vector length the same. In finite dimension take a fixed unit vector $e$ and orthogonal maps $O_\pm$ sending $e$ to $b_\pm/\sqrt{2M}$. Introduce one conserved two-valued variable and the single block Hamiltonian
+\[
+ H_{\rm pair}=\sum_{\alpha=\pm}\Pi_\alpha\otimes
+  \tfrac12\big(|p|^2+|\operatorname{diag}(\omega_j)O_\alpha X|^2\big),
+ \qquad Z=\sqrt{2M}\,p_e .
+\]
+The probe, kinetic term, frequencies and ground energy are common. The two preparations are degenerate ground states. The hidden label changes the coupling of the laboratory direction to the normal modes. The difference of squares is the difference of masses with any common subtraction.
+
+For the countable exact example use bosonic Fock space with Hamiltonian $\sum\omega_j a_j^*a_j$ in each block and a common vacuum energy convention. Define the same laboratory canonical pair by the indicated rotations in the two normal-mode representations. This can be done directly on the algebra of linear fields. The vectors $b_\pm$ decrease faster than any power and the rotations can be reflections in directions proportional to $e-b_\pm/\sqrt{2M}$, with $e$ a basis vector. They preserve rapidly decreasing test sequences. Thus every field used has finite vacuum norm and the laboratory commutation relations are identical. Equivalently the rotations act in finite-dimensional canonical subspaces generated by these directions and their conjugate momenta. No equality of two infinite zero-point sums is used.
+
+These systems have an additional label. The example at zero noise also uses infinitely many frequencies. For a finite list of distinct delays one can realize exact agreement with finitely many oscillators by positive quadrature. To see this, normalize each measure by its mass and use its vector of the sine readings, $\omega$ and $1/\omega$. Its barycenter lies in the convex hull of its essential values on the support. Indeed approximate by finite sums for the closed hull, then restrict to a supporting face if on the relative boundary, where equality forces concentration on that face. Induction on dimension and the relative interior of the convex hull give the claim. A finite convex combination now suffices. This argument preserves the two moments and mass as well as the readings, but need not preserve all higher moments.
+
+The pair witnesses a limitation on inference from the one causal channel and the stated budgets. The full real part of $K(t)$ was withheld. For positive frequencies a full complex kernel on an open time interval is unique by continuation from a half-plane. Indeed the difference is bounded holomorphic below the real axis and continuous to the interval. If zero there it extends by reflection and vanishes identically. Fourier uniqueness gives the measure. This reasoning supplies no uniform precision estimate. The extra label also lies outside the fixed-sector comparison of Theorem~\ref{thm:chrono}.
+
+\paragraph{An exact finite control with both time orders.}
+At lag $\tau=\pi/2$ use the following three spectra. Each row has the indicated weight at \emph{each} of the two frequencies. The inverse moment is $1/2$ throughout.
+\[
+\begin{array}{cccc}
+\toprule
+ \text{frequencies}&\text{weight}&\text{first moment}&E_Z\\
+\midrule
+ 1,3 &3/8&3/2&3/4\\
+ 2,4 &2/3&4&4/3\\
+ 3,5 &15/16&15/2&15/8\\
+\bottomrule
+\end{array}
+\]
+Use the middle measure in one branch and $7/12$ of the first plus $5/12$ of the last in the other. Both first moments equal four. The full complex two-point function is zero at \emph{every odd multiple} of $\tau$ for either branch, since the two phases in each row cancel. Yet the variances are $4/3$ and $39/32$, a difference $11/96$. These are two ground preparations in the displayed five-frequency construction. Reading the real part at lag $\pi$ separates them. The cancellation applies to the point readings. A time profile with nonconstant Fourier magnitude changes the weights in these tests.
+
+\end{document}
